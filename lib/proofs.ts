@@ -1,4 +1,5 @@
 import { classify, verificationChecks, releaseLeanStatus } from "./proof-catalogue";
+import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
@@ -19,6 +20,7 @@ export type ProofRelease = {
   significance?: "Focused contribution" | "Substantial advance" | "Major advance";
   why_it_matters?: string;
   significance_source?: string;
+  proof_documents?: string[];
 };
 
 export function proofPath(release: ProofRelease) {
@@ -40,7 +42,7 @@ export async function getReleases() {
     loadManifest<ProofRelease>("portfolio.json"),
     loadManifest<LedgerEntry>("publications.json"),
   ]);
-  const releases = await Promise.all(rows.map(async ({ version, result, title, date, summary, what_this_settles, verification, verification_method, lean_status, previous_version, doi, explainer, significance, why_it_matters, significance_source }) => {
+  const releases = await Promise.all(rows.map(async ({ version, result, title, date, summary, what_this_settles, verification, verification_method, lean_status, previous_version, doi, explainer, significance, why_it_matters, significance_source, proof_documents }) => {
     if (!/^v\d+\.\d+\.\d+$/.test(version) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(result))
       throw new Error("Invalid proof address");
     const matchesRelease = (row: LedgerEntry) => row.version === version && row.result === result;
@@ -53,13 +55,13 @@ export async function getReleases() {
     const checks = verificationChecks(method, verification);
     const verificationLabel = method && verification !== method && !verification.startsWith(method + " · ")
       ? method + " · " + verification : verification;
-    return { ...classification, leanStatus: releaseLeanStatus(version, result, method, lean_status), checks, method, what_this_settles, previous_version, verificationLabel, version, result, title, date, summary, verification, explainer, significance, why_it_matters, significance_source,
+    return { ...classification, leanStatus: releaseLeanStatus(version, result, method, lean_status), checks, method, what_this_settles, previous_version, verificationLabel, version, result, title, date, summary, verification, explainer, significance, why_it_matters, significance_source, proof_documents,
       doi: doi && /^10\.5281\/zenodo\.\d+$/.test(doi) ? doi : undefined };
   }));
   return releases.reverse();
 }
 
-export async function getProofText(release: ProofRelease) {
+export async function getProofOverview(release: ProofRelease) {
   if (release.explainer?.trim()) return release.explainer;
   try {
     return await readFile(path.join(process.cwd(), "content", proofPath(release) + ".md"), "utf8");
@@ -67,4 +69,59 @@ export async function getProofText(release: ProofRelease) {
     if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
     throw error;
   }
+}
+
+const historicalCompanions: Record<string, string[]> = {
+  "v1.40.0/gessel-lin-zeng-eventual-four-deletion-comparison": ["FIXED-COLLAR.md", "MOVING-NEAR-ZERO.md"],
+  "v1.69.0/a181199-two-winding-reduction": ["SOURCE-OPERATOR.md", "WINDING-FORMULA.md"],
+};
+
+export type ProofDocument = { name: string; path: string; text: string; source: string; sha256: string };
+
+async function loadProofDocument(release: ProofRelease, name: string): Promise<ProofDocument | null> {
+  if (!/^[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(name)) throw new Error("Invalid proof filename");
+  const path = `results/${release.result}/${name}`;
+  const response = await fetch(`${rawSource}/${release.version}/${path}`, { next: { revalidate: 3600 } });
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error(`Could not load ${release.version}/${path} (${response.status})`);
+  const bytes = Buffer.from(await response.arrayBuffer());
+  const text = bytes.toString("utf8");
+  if (!text.trim()) throw new Error(`Empty proof file ${release.version}/${path}`);
+  const sha256 = createHash("sha256").update(bytes).digest("hex");
+  return { name, path, text, source: `${proofRepository}/blob/${release.version}/${path}`, sha256 };
+}
+
+export async function getProofEdition(release: ProofRelease) {
+  async function requireDocument(name: string) {
+    const document = await loadProofDocument(release, name);
+    if (!document) throw new Error(`Missing proof file ${release.version}/${release.result}/${name}`);
+    return document;
+  }
+
+  if (release.proof_documents?.length) {
+    const names = [...new Set(release.proof_documents)];
+    if (!names.some(name => name.endsWith(".md")) || names.some(name => !/\.(md|lean)$/.test(name)))
+      throw new Error("Invalid proof document list");
+    const documents = await Promise.all(names.map(requireDocument));
+    return {
+      written: documents.filter(document => document.name.endsWith(".md")),
+      formal: documents.filter(document => document.name.endsWith(".lean")),
+    };
+  }
+
+  const primary = await loadProofDocument(release, "PROOF.md");
+  if (primary) {
+    const companions = historicalCompanions[`${release.version}/${release.result}`] ?? [];
+    return { written: [primary, ...await Promise.all(companions.map(requireDocument))], formal: [] };
+  }
+
+  const [note, verification] = await Promise.all([
+    requireDocument("README.md"),
+    loadProofDocument(release, "LeanVerification.json"),
+  ]);
+  const modules: string[] = verification
+    ? JSON.parse(verification.text).modules
+    : release.result === "first-column" ? ["FirstColumn"] : [];
+  const formal = await Promise.all(modules.map(module => requireDocument(`${module}.lean`)));
+  return { written: [note], formal };
 }

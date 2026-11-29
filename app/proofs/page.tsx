@@ -50,7 +50,7 @@ export default async function ProofDirectory({ searchParams }: { searchParams: P
         {entry.significance && <p className="proof-check"><strong>Significance (our assessment)</strong> {entry.significance}</p>}
         <p className="proof-check"><strong>Verification</strong> {entry.verificationLabel}</p>
         <div className="proof-actions">
-          <Link href={proofPath(entry)}>Read note</Link>
+          <Link href={proofPath(entry)}>Read proof</Link>
           <a href={`${proofRepository}/tree/${entry.version}/results/${entry.result}`}>Verification files</a>
           <span>{entry.version}</span>
         </div>

@@ -3,7 +3,7 @@ import ProofMarkdown from "../../ProofMarkdown";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getProofText, getReleases, proofRepository } from "@/lib/proofs";
+import { getProofEdition, getProofOverview, getReleases, proofRepository } from "@/lib/proofs";
 
 export const revalidate = 60;
 
@@ -28,7 +28,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 export default async function ProofPage({ params }: { params: Promise<Params> }) {
   const release = await findRelease(params);
   const source = `${proofRepository}/tree/${release.version}/results/${release.result}`;
-  const text = await getProofText(release);
+  const [overview, edition] = await Promise.all([getProofOverview(release), getProofEdition(release)]);
+  const proofDocuments = Object.fromEntries(edition.written.map(({ name }) => [name, `#proof-${name.toLowerCase()}`]));
   const doi = release.doi;
   return (
     <main id="main" className="main container">
@@ -43,6 +44,7 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
         {release.previous_version && <p><Link href={`/proofs/${release.previous_version}/${release.result}`}>Earlier written release</Link></p>}
         {doi && <p className="sub"><a className="project-action" href={`https://doi.org/${doi}`}>Cite this result · {doi}</a></p>}
         <a className="project-action" href={source}>Proof files and verification code ↗</a>
+        <a className="project-action" href="#full-proof">Read the full proof ↓</a>
       </header>
       <article className="prose proof-text">
         {release.significance && release.why_it_matters && <section>
@@ -51,7 +53,32 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
           <p><ProofMarkdown inline>{release.why_it_matters}</ProofMarkdown></p>
           {release.significance_source?.startsWith("https://") && <p><a href={release.significance_source}>Independent source on significance</a></p>}
         </section>}
-        {text ? <ProofMarkdown source={source}>{text.replace(/^# [^\n]+\n/, "")}</ProofMarkdown> : <p><ProofMarkdown inline>{release.summary}</ProofMarkdown></p>}
+        {overview && <section>
+          <h2>Overview</h2>
+          <ProofMarkdown source={source.replace("/tree/", "/blob/") + "/"}>{overview.replace(/^# [^\n]+\n/, "")}</ProofMarkdown>
+        </section>}
+        <h2 id="full-proof">Full proof</h2>
+        {edition.written.map(document => (
+          <section className="proof-document" id={proofDocuments[document.name].slice(1)}
+            data-proof-version={release.version} data-proof-path={document.path}
+            data-proof-sha256={document.sha256} key={document.name}>
+            <ProofMarkdown source={document.source} documentLinks={proofDocuments}>
+              {document.text.replace(/^#{1,5}(?= )/gm, (heading) => "#".repeat(Math.min(6, heading.length + 2)))}
+            </ProofMarkdown>
+            <p className="proof-meta"><a href={document.source}>Source at {release.version} · {document.name}</a></p>
+          </section>
+        ))}
+        {!!edition.formal.length && <section className="proof-document">
+          <h3>Complete Lean source</h3>
+          {edition.formal.map(document => (
+            <details data-proof-version={release.version} data-proof-path={document.path}
+              data-proof-sha256={document.sha256} key={document.name}>
+              <summary>{document.name}</summary>
+              <pre><code className="language-lean">{document.text}</code></pre>
+              <p className="proof-meta"><a href={document.source}>Source at {release.version}</a></p>
+            </details>
+          ))}
+        </section>}
         <h2>Reproduce the result</h2>
         <p>Use the sources pinned to {release.version}. The tagged note lists the toolchain
             and commands for checking this result. <a href={source.replace("/tree/", "/blob/") + "/README.md"}>Read the reproduction instructions</a>.</p>

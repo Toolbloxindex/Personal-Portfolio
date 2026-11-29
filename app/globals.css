@@ -1738,6 +1738,15 @@ button {
 .proof-text pre { padding: 1rem; overflow-x: auto; background: var(--bg-hover); }
 .proof-text ol, .proof-text ul { padding-left: 1.5rem; }
 .proof-text li + li { margin-top: .6rem; }
+.proof-text .proof-document { min-width: 0; margin-block: 1.5rem 2rem; scroll-margin-top: 5rem; }
+.proof-document > * + * { margin-top: 1rem; }
+.proof-document h3 { margin-top: 1.5rem; }
+.proof-document h4, .proof-document h5 { margin-block: 1.5rem .5rem; }
+.proof-document details > summary { cursor: pointer; }
+.proof-document details > p { margin-top: .5rem; }
+.proof-text table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+.proof-text th, .proof-text td { padding: .45rem .7rem; border-bottom: 1px solid var(--border); text-align: left; }
+#full-proof { scroll-margin-top: 5rem; }
 
 .proof-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; padding-block: 1.5rem; border-block: 1px solid var(--border); }
 .proof-filters label { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; max-width: 100%; gap: .4rem; color: var(--text-2); font-size: .9rem; }
@@ -1762,5 +1771,15 @@ button {
   .proof-filters { display: grid; grid-template-columns: minmax(0, 1fr); }
 }
 
-.proof-text .katex-display { overflow-x: auto; overflow-y: hidden; padding-block: .4rem; }
+.proof-text .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: .4rem; }
 .proof-text .katex { font-size: 1.08em; }
+/* Keep the beginning of wide equations reachable when a display scrolls. */
+.proof-text .katex-display > .katex { display: table; margin-inline: auto; }
+.proof-text :not(.katex-display) > .katex {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: .1em;
+  vertical-align: middle;
+}

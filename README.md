@@ -27,8 +27,8 @@ All rights reserved. The code, design, images, videos, and content in this repos
 ### Publishing a proof on the portfolio
 
 The release publisher adds each verified result to the public portfolio manifest.
-The site refreshes that manifest automatically. Each entry includes the result,
-its scope, verification and a link to the tagged reproduction instructions.
-An optional local edition in `content/proofs` can add a short argument or example.
-Only public-facing copy belongs in the manifest. Keep working notes and
-infrastructure details in the private research record.
+The site refreshes the manifest automatically and renders the proof from the
+release tag. Include `proof_documents` when the proof spans several files.
+List the main Markdown proof first, then its companions. For a formal release
+with a proof in Lean, list the tagged `README.md` and the Lean modules in replay order.
+An optional overview in `content/proofs` can give a short argument or example.
