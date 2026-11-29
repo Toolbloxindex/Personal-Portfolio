@@ -29,7 +29,8 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
   const release = await findRelease(params);
   const source = `${proofRepository}/tree/${release.version}/results/${release.result}`;
   const [overview, edition] = await Promise.all([getProofOverview(release), getProofEdition(release)]);
-  const proofDocuments = Object.fromEntries(edition.written.map(({ name }) => [name, `#proof-${name.toLowerCase()}`]));
+  const proofDocuments = Object.fromEntries([...edition.written, ...edition.formal]
+    .map(({ name }) => [name, `#proof-${name.toLowerCase()}`]));
   const doi = release.doi;
   return (
     <main id="main" className="main container">
@@ -61,17 +62,20 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
         {edition.written.map(document => (
           <section className="proof-document" id={proofDocuments[document.name].slice(1)}
             data-proof-version={release.version} data-proof-path={document.path}
-            data-proof-sha256={document.sha256} key={document.name}>
+            data-proof-sha256={document.sha256} data-reader-sha256={document.reader?.sha256} key={document.name}>
             <ProofMarkdown source={document.source} documentLinks={proofDocuments} nestedHeadings>
               {document.text}
             </ProofMarkdown>
-            <p className="proof-meta"><a href={document.source}>Source at {release.version} · {document.name}</a></p>
+            <p className="proof-meta"><a href={document.source}>Source at {release.version} · {document.name}</a>
+              {document.reader && <> · <a href={document.reader.url}>Typeset GitHub edition</a></>}
+            </p>
           </section>
         ))}
         {!!edition.formal.length && <section className="proof-document">
           <h3>Complete Lean source</h3>
           {edition.formal.map(document => (
-            <details data-proof-version={release.version} data-proof-path={document.path}
+            <details id={proofDocuments[document.name].slice(1)}
+              data-proof-version={release.version} data-proof-path={document.path}
               data-proof-sha256={document.sha256} key={document.name}>
               <summary>{document.name}</summary>
               <pre><code className="language-lean">{document.text}</code></pre>
@@ -81,7 +85,7 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
         </section>}
         <h2>Reproduce the result</h2>
         <p>Use the sources pinned to {release.version}. The tagged note lists the toolchain
-            and commands for checking this result. <a href={source.replace("/tree/", "/blob/") + "/README.md"}>Read the reproduction instructions</a>.</p>
+            and commands for checking this result. <a href={edition.reproductionLink}>Read the reproduction instructions</a>.</p>
       </article>
     </main>
   );
