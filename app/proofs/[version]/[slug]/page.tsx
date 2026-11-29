@@ -62,8 +62,8 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
           <section className="proof-document" id={proofDocuments[document.name].slice(1)}
             data-proof-version={release.version} data-proof-path={document.path}
             data-proof-sha256={document.sha256} key={document.name}>
-            <ProofMarkdown source={document.source} documentLinks={proofDocuments}>
-              {document.text.replace(/^#{1,5}(?= )/gm, (heading) => "#".repeat(Math.min(6, heading.length + 2)))}
+            <ProofMarkdown source={document.source} documentLinks={proofDocuments} nestedHeadings>
+              {document.text}
             </ProofMarkdown>
             <p className="proof-meta"><a href={document.source}>Source at {release.version} · {document.name}</a></p>
           </section>
