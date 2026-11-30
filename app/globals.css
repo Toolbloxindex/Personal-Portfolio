@@ -1756,6 +1756,7 @@ button {
 .proof-filters button { background: var(--text); color: var(--bg); padding-inline: 1.4rem; cursor: pointer; }
 .proof-count, .proof-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1.25rem; font-size: .9rem; }
 .proof-count { padding-block: 1.25rem; }
+.proof-actions { margin-top: .55rem; }
 .proof-count a, .proof-actions a, .proof-index .more-links a { text-decoration: underline; text-underline-offset: .2em; }
 .proof-results { list-style: none; padding: 0; margin: 0; }
 .proof-count { scroll-margin-top: calc(var(--header-h) + 1rem); }

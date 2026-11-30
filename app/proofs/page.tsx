@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 type Query = Record<string, string | string[] | undefined>;
 const sizes = [10, 15, 20];
-const sorts = { importance: "Importance, then newest", date: "Newest first", difficulty: "Difficulty, highest first" };
+const sorts = { importance: "Importance", date: "Newest first", difficulty: "Highest difficulty" };
 const subjectValue = (area: string, subject: string) => `${area.slice(0, 2)} ${subject}`;
 
 export default async function ProofDirectory({ searchParams }: { searchParams: Promise<Query> }) {
@@ -69,6 +69,9 @@ export default async function ProofDirectory({ searchParams }: { searchParams: P
   const requestedPage = /^\d+$/.test(read("page")) ? Number(read("page")) : 1;
   const page = Math.min(pageCount, Math.max(1, requestedPage));
   const offset = (page - 1) * size;
+  const resultCount = matches.length > 1
+    ? `${offset + 1}–${Math.min(offset + size, matches.length)} of ${matches.length} results`
+    : matches.length === 1 ? "1 result" : "0 results";
   const hasFilters = [q, subject, difficulty, ...Object.values(filters)].some(Boolean);
   const state = { q, ...filters, subject, difficulty, sort, size: String(size) };
   function pageLink(number: number) {
@@ -85,7 +88,7 @@ export default async function ProofDirectory({ searchParams }: { searchParams: P
         <p className="sub">AI-assisted proofs, counterexamples, and partial results, with sources and verification records.</p>
       </header>
       <ProofSearch key={JSON.stringify(state)}>
-        <label className="proof-search-field">Search<input name="q" type="search" defaultValue={q} placeholder="Conjecture, author, or keyword" /></label>
+        <label className="proof-search-field">Search<input name="q" type="search" defaultValue={q} placeholder="Title, author, keyword" /></label>
         <button type="submit">Search</button>
         <div className="proof-filter-grid">
           {categoryFilters.map(([key, label]) => (
@@ -113,7 +116,7 @@ export default async function ProofDirectory({ searchParams }: { searchParams: P
         </div>
       </ProofSearch>
       <div className="proof-count" id="proof-results">
-        <strong role="status">{matches.length ? `${offset + 1}–${Math.min(offset + size, matches.length)} of ${matches.length} results` : "0 results"}</strong>
+        <strong role="status">{resultCount}</strong>
         {hasFilters && <Link href={`/proofs?sort=${sort}&size=${size}`} scroll={false}>Clear search and filters</Link>}
       </div>
       {matches.length === 0 && <p className="proof-empty">No results match the search and filters.</p>}
