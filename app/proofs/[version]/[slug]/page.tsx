@@ -1,4 +1,4 @@
-import { graffiti138Formalization } from "@/lib/proof-catalogue";
+import { cardLine, categoryLabel, graffiti138Formalization } from "@/lib/proof-catalogue";
 import ProofMarkdown from "../../ProofMarkdown";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -36,23 +36,25 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
     <main id="main" className="main container">
       <Link className="crumb" href="/proofs">Mathematical results</Link>
       <header className="page-head">
-        <p className="proof-meta">{[release.resultType, release.scope, release.leanStatus].filter(Boolean).join(" · ")} · <time dateTime={release.date}>{release.date}</time></p>
+        <p className="proof-meta">{cardLine(release)}{cardLine(release) && " · "}<time dateTime={release.date}>{release.date}</time></p>
         <h1 className="page-title">{release.title}</h1>
         <p className="sub"><strong>What this settles</strong> <ProofMarkdown inline>{release.what_this_settles ?? release.summary}</ProofMarkdown></p>
-        <p className="sub"><strong>Verification.</strong> {release.verificationLabel}</p>
+        <p className="sub"><strong>Verification.</strong> {release.verification}</p>
         {release.result === "wowii-138" && release.version === "v1.1.0" && <p><a href={graffiti138Formalization}>EvanDashRust’s Lean verification of the same 19-vertex counterexample</a></p>}
-        {release.checks.length > 1 && <p className="proof-meta">{release.checks.slice(1).map((check, index) => <span key={check}>{index > 0 && " · "}<Link href={`/proofs?verification=${encodeURIComponent(check)}`}>{check}</Link></span>)}</p>}
         {release.previous_version && <p><Link href={`/proofs/${release.previous_version}/${release.result}`}>Earlier written release</Link></p>}
         {doi && <p className="sub"><a className="project-action" href={`https://doi.org/${doi}`}>Cite this result · {doi}</a></p>}
         <a className="project-action" href={source}>Proof files and verification code ↗</a>
         <a className="project-action" href="#full-proof">Read the full proof ↓</a>
       </header>
       <article className="prose proof-text">
-        {release.significance && release.why_it_matters && <section>
-          <h2>Why it matters</h2>
-          <p className="proof-meta">Significance (our assessment) {release.significance}</p>
-          <p><ProofMarkdown inline>{release.why_it_matters}</ProofMarkdown></p>
-          {release.significance_source?.startsWith("https://") && <p><a href={release.significance_source}>Independent source on significance</a></p>}
+        {release.importance_reason && <section>
+          <h2>Classification and source</h2>
+          <p>{release.importance_reason}</p>
+          {release.claim_note && <p>{release.claim_note}</p>}
+          <p>{[categoryLabel("status_before", release.status_before), categoryLabel("priority", release.priority),
+            ...((release.recognition ?? []).map(item => categoryLabel("recognition", item)))].filter(Boolean).join(" · ")}</p>
+          {release.source_url && <p><a href={release.source_url}>Source of the question or result</a></p>}
+          {release.priority_evidence_url && <p><a href={release.priority_evidence_url}>Earlier proof or priority record</a></p>}
         </section>}
         {overview && <section>
           <h2>Overview</h2>

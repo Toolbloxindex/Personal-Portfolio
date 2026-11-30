@@ -1,10 +1,10 @@
-import { classify, verificationChecks, releaseLeanStatus } from "./proof-catalogue";
+import type { ProofClassification } from "./proof-catalogue";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
 export const proofRepository = "https://github.com/Toolbloxindex/solved-problems";
-export type ProofRelease = {
+export type ProofRelease = Partial<ProofClassification> & {
   version: string;
   result: string;
   title: string;
@@ -12,14 +12,9 @@ export type ProofRelease = {
   summary: string;
   what_this_settles?: string;
   verification: string;
-  verification_method?: string;
-  lean_status?: string;
   previous_version?: string;
   doi?: string;
   explainer?: string;
-  significance?: "Focused contribution" | "Substantial advance" | "Major advance";
-  why_it_matters?: string;
-  significance_source?: string;
   proof_documents?: string[];
 };
 
@@ -27,7 +22,7 @@ export function proofPath(release: ProofRelease) {
   return `/proofs/${release.version}/${release.result}`;
 }
 
-type LedgerEntry = { version: string; result: string; kind?: string; keywords?: string; subject?: string };
+type LedgerEntry = { version: string; result: string; keywords?: string };
 
 const rawSource = "https://raw.githubusercontent.com/Toolbloxindex/solved-problems";
 
@@ -42,22 +37,15 @@ export async function getReleases() {
     loadManifest<ProofRelease>("portfolio.json"),
     loadManifest<LedgerEntry>("publications.json"),
   ]);
-  const releases = await Promise.all(rows.map(async ({ version, result, title, date, summary, what_this_settles, verification, verification_method, lean_status, previous_version, doi, explainer, significance, why_it_matters, significance_source, proof_documents }) => {
-    if (!/^v\d+\.\d+\.\d+$/.test(version) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(result))
+  const publications = new Map(ledger.map(row => [`${row.version}/${row.result}`, row]));
+  const releases = rows.map(row => {
+    if (!/^v\d+\.\d+\.\d+$/.test(row.version) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(row.result))
       throw new Error("Invalid proof address");
-    const matchesRelease = (row: LedgerEntry) => row.version === version && row.result === result;
-    // The two main-branch manifests can refresh at different times after a release.
-    const record = ledger.find(matchesRelease) ??
-      (await loadManifest<LedgerEntry>("publications.json", version)).find(matchesRelease);
-    if (!record) throw new Error(`Missing publication record for ${version}/${result}`);
-    const classification = classify(result, record);
-    const method = verification_method ?? (result === "wowii-138" ? "Written proof" : /\bLean\b/i.test(verification) ? "Lean-verified proof" : undefined);
-    const checks = verificationChecks(method, verification);
-    const verificationLabel = method && verification !== method && !verification.startsWith(method + " · ")
-      ? method + " · " + verification : verification;
-    return { ...classification, leanStatus: releaseLeanStatus(version, result, method, lean_status), checks, method, what_this_settles, previous_version, verificationLabel, version, result, title, date, summary, verification, explainer, significance, why_it_matters, significance_source, proof_documents,
-      doi: doi && /^10\.5281\/zenodo\.\d+$/.test(doi) ? doi : undefined };
-  }));
+    const record = publications.get(`${row.version}/${row.result}`);
+    // The independently cached manifests can briefly be out of sync after publication.
+    return { ...row, keywords: record?.keywords,
+      doi: row.doi && /^10\.\d{4,9}\/[!-~]+$/.test(row.doi) ? row.doi : undefined };
+  });
   return releases.reverse();
 }
 

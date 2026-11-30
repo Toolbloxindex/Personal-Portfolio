@@ -1,69 +1,48 @@
-export const verificationMethods = ["Written proof", "Computer-assisted proof", "Lean-verified proof"];
+export const catalogueName = "Mathematical results";
 export const graffiti138Formalization = "https://github.com/EvanDashRust/Conjecture-Killers/tree/5ea46d1651c936693b8332082de8b45f9c670fab/Results/Graffiti138";
 
-export function releaseLeanStatus(version: string, result: string, method?: string, reported?: string) {
-  if (reported?.trim()) return reported.trim();
-  if (version === "v1.1.0" && result === "wowii-138") return "External Lean formalization";
-  if (version === "v1.13.0" && result === "armstrong-odd-two-ribbons") return "Partial formalization";
-  if (method === "Lean-verified proof") return "Formalized stated result";
-  if (method === "Written proof" || method === "Computer-assisted proof") return "No Lean proof in release";
-  return undefined;
-}
+export const labels = {
+  importance_tier: { A: "A · Major", B: "B · Notable", C: "C · Focused", D: "D · Verification" },
+  status_before: { open_problem: "Open problem", conjecture: "Conjecture", known_result: "Known result", exercise: "Exercise" },
+  source: { oeis: "OEIS", mathoverflow: "MathOverflow", arxiv: "arXiv", erdos: "Erdős Problems", literature: "Literature", original: "Original work", other: "Other" },
+  priority: { first_known: "First known", independent: "Independent", superseded_on_lefttosolve: "Superseded on LeftToSolve" },
+  recognition: { lefttosolve_credited: "Credited on LeftToSolve", pr_merged: "Proof PR merged", author_acknowledged: "Acknowledged by source author", doi: "DOI" },
+  result_type: { proof_of_conjecture: "Proof of conjecture", disproof_counterexample: "Counterexample", construction: "Construction", bound: "Bound", exact_values: "Exact values", correction: "Correction", new_proof_of_known: "New proof of known result", formalization_of_known: "Formalization of known result" },
+  scope: { full: "Full", partial: "Partial", supporting: "Supporting" },
+  assurance: { lean_full: "Lean (full)", lean_partial: "Lean (partial)", exact_computation: "Exact computation", written_reviewed: "Written (independently reviewed)", written_only: "Written" },
+} as const;
 
-export function verificationChecks(method: string | undefined, evidence: string) {
-  const checks = method ? [method] : [];
-  if (evidence.includes("independent AI mathematical review")) checks.push("Independent AI review");
-  if (evidence.includes("independent exact computation")) checks.push("Independent exact computation");
-  if (evidence.includes("exhaustive check of the")) checks.push("Exhaustive check");
-  if (evidence.includes("finite state checks on")) checks.push("Finite-case check");
-  return [...new Set(checks)];
-}
-
-export const catalogueName = "Mathematical results";
-export const resultSections = ["Proofs and counterexamples", "Progress on open problems", "Research notes"] as const;
-
-type ResultSection = (typeof resultSections)[number];
-type Classification = { subject: string; kind: string; keywords: string };
-
-// The first two tagged releases predate the catalogue classification fields.
-const legacy: Record<string, Classification> = {
-  "first-column": {
-    subject: "Algebraic combinatorics", kind: "Partial result",
-    keywords: "Bruce Sagan Joshua Swanson Conjecture 7.5 type B polynomials",
-  },
-  "wowii-138": {
-    subject: "Graph theory", kind: "Counterexample",
-    keywords: "Ermelinda DeLaViña Written on the Wall II Graffiti.pc Conjecture 138",
-  },
+type Categories = { [K in keyof typeof labels]: keyof (typeof labels)[K] };
+export type ProofClassification = Omit<Categories, "recognition"> & {
+  recognition: Categories["recognition"][];
+  importance_reason: string;
+  source_url: string;
+  subject_area: string;
+  subject: string;
+  difficulty: number;
+  claim_note?: string;
+  priority_evidence_url?: string;
 };
 
-const contributions: Record<string, string[]> = {
-  "nineteen-letter-subsequence-cover": ["Proof", "New proof of a known result"],
-  "unicyclic-independence-breaks": ["Proof", "Construction"],
-  "moll-signed-real-periods": ["Counterexample", "Corrected theorem"],
-  "consecutive-231-stack-delay": ["Proof", "Improved bound"],
-  "sparsity-of-integral-arctangent-sums": ["Proof", "Improved bound"],
-  "armstrong-six-ribbons": ["Proof", "Special case"],
-  "armstrong-odd-two-ribbons": ["Proof", "Special case"],
-};
+export const categoryFilters = [
+  ["importance_tier", "Importance"], ["status_before", "Status before"], ["source", "Source"],
+  ["priority", "Priority"], ["recognition", "Recognition"], ["result_type", "Result type"],
+  ["scope", "Scope"], ["assurance", "Assurance"],
+] as const;
 
-export function classify(result: string, record?: Partial<Classification>) {
-  const subject = record?.subject || legacy[result]?.subject || "";
-  const keywords = record?.keywords || legacy[result]?.keywords || "";
-  const type = record?.kind || legacy[result]?.kind;
-  // The combined Stirling paper is catalogued as a technical note and covers
-  // special cases of Conjecture 7.5.
-  const kind = result === "type-b-q-stirling-coefficients"
-    ? "Partial result" : type || "Research note";
-  const partial = ["Partial result", "Partial proof", "Partial counterexample"].includes(kind);
-  const baseType = kind === "Counterexample" || kind === "Partial counterexample" ? "Counterexample"
-    : partial || kind === "Proof" || kind === "Theorem" ? "Proof" : kind;
-  const types = contributions[result] ?? [baseType];
-  const resultType = types.join(" · ");
-  const scope = partial ? "Partial" : ["Proof", "Counterexample"].includes(baseType) ? "Full" : "Supporting work";
-  const section: ResultSection = scope === "Partial" ? "Progress on open problems"
-    : scope === "Full" ? "Proofs and counterexamples" : "Research notes";
-  return { subject, keywords, kind, section, resultType, types, scope };
+export function categoryLabel<K extends keyof Categories>(key: K, value?: Categories[K]) {
+  const options: Record<string, string> = labels[key];
+  return value ? options[value] : undefined;
+}
+
+export function cardLine(entry: Partial<ProofClassification>) {
+  return [
+    entry.importance_tier && `Tier ${entry.importance_tier}`,
+    entry.subject,
+    categoryLabel("result_type", entry.result_type),
+    categoryLabel("scope", entry.scope),
+    categoryLabel("assurance", entry.assurance),
+  ].filter(Boolean).join(" · ");
 }
 
 export function searchable(text: string) {
