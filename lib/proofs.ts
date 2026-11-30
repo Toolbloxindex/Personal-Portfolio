@@ -26,8 +26,10 @@ type LedgerEntry = { version: string; result: string; keywords?: string };
 
 const rawSource = "https://raw.githubusercontent.com/Toolbloxindex/solved-problems";
 
-async function loadManifest<T>(file: string, revision = "main"): Promise<T[]> {
-  const response = await fetch(`${rawSource}/${revision}/${file}`, { next: { revalidate: 60 } });
+async function loadManifest<T>(file: string): Promise<T[]> {
+  // Use a new cache key for the categorized portfolio during rollout.
+  const suffix = file === "portfolio.json" ? "?categorization=2" : "";
+  const response = await fetch(`${rawSource}/main/${file}${suffix}`, { next: { revalidate: 60 } });
   if (!response.ok) throw new Error(`Could not load ${file}`);
   return response.json();
 }
