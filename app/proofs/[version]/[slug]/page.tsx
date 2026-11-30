@@ -51,10 +51,9 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
           <h2>Classification and source</h2>
           <p>{release.importance_reason}</p>
           {release.claim_note && <p>{release.claim_note}</p>}
-          <p>{[categoryLabel("status_before", release.status_before), categoryLabel("priority", release.priority),
-            ...((release.recognition ?? []).map(item => categoryLabel("recognition", item)))].filter(Boolean).join(" · ")}</p>
+          <p>{[categoryLabel("status_before", release.status_before), categoryLabel("precedence", release.precedence)].filter(Boolean).join(" · ")}</p>
           {release.source_url && <p><a href={release.source_url}>Source of the question or result</a></p>}
-          {release.priority_evidence_url && <p><a href={release.priority_evidence_url}>Earlier proof or priority record</a></p>}
+          {release.priority_evidence_url && <p><a href={release.priority_evidence_url}>Evidence of precedence</a></p>}
         </section>}
         {overview && <section>
           <h2>Overview</h2>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { cardLine, catalogueName, categoryFilters, labels, searchable } from "@/lib/proof-catalogue";
+import { cardLine, catalogueName, categoryFilters, labels, normalizePrecedence, searchable } from "@/lib/proof-catalogue";
 import { getReleases, proofPath, proofRepository } from "@/lib/proofs";
 import ProofMarkdown from "./ProofMarkdown";
 import ProofSearch from "./ProofSearch";
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 type Query = Record<string, string | string[] | undefined>;
 const sizes = [10, 15, 20];
-const sorts = { importance: "Importance", date: "Newest first", difficulty: "Highest difficulty" };
+const sorts = { importance: "Importance", date: "Newest first" };
 const subjectValue = (area: string, subject: string) => `${area.slice(0, 2)} ${subject}`;
 
 export default async function ProofDirectory({ searchParams }: { searchParams: Promise<Query> }) {
@@ -30,24 +30,21 @@ export default async function ProofDirectory({ searchParams }: { searchParams: P
   }
   const groups = [...subjects].sort(([a], [b]) => a.localeCompare(b));
   const subjectOptions = groups.flatMap(([area, fields]) => [...fields].map(field => subjectValue(area, field)));
-  const difficulties = [...new Set(entries.flatMap(entry => entry.difficulty ? [entry.difficulty] : []))].sort((a, b) => a - b);
   const filters = Object.fromEntries(categoryFilters.map(([key]) => {
     const selected = read(key);
+    if (key === "precedence") return [key, normalizePrecedence(selected || read("priority")) ?? ""];
     return [key, Object.hasOwn(labels[key], selected) ? selected : ""];
   }));
   const subject = subjectOptions.includes(read("subject")) ? read("subject") : "";
-  const difficulty = difficulties.map(String).includes(read("difficulty")) ? read("difficulty") : "";
   const q = read("q");
   const sort = Object.hasOwn(sorts, read("sort")) ? read("sort") : "importance";
   const size = sizes.map(String).includes(read("size")) ? Number(read("size")) : 15;
   const terms = searchable(q).split(/\s+/).filter(Boolean);
   const matches = entries.filter(entry => {
     if (subject && (!entry.subject_area || !entry.subject || subjectValue(entry.subject_area, entry.subject) !== subject)) return false;
-    if (difficulty && String(entry.difficulty) !== difficulty) return false;
     for (const [key] of categoryFilters) {
       const selected = filters[key];
-      if (!selected) continue;
-      if (key === "recognition" ? !entry.recognition?.some(value => value === selected) : entry[key] !== selected) return false;
+      if (selected && entry[key] !== selected) return false;
     }
     if (!terms.length) return true;
     const index = searchable([
@@ -61,7 +58,6 @@ export default async function ProofDirectory({ searchParams }: { searchParams: P
       const tier = (a.importance_tier ?? "Z").localeCompare(b.importance_tier ?? "Z");
       if (tier) return tier;
     }
-    if (sort === "difficulty" && a.difficulty !== b.difficulty) return (b.difficulty ?? 0) - (a.difficulty ?? 0);
     return b.date.localeCompare(a.date) || b.version.localeCompare(a.version, "en", { numeric: true });
   });
 
@@ -72,8 +68,8 @@ export default async function ProofDirectory({ searchParams }: { searchParams: P
   const resultCount = matches.length > 1
     ? `${offset + 1}–${Math.min(offset + size, matches.length)} of ${matches.length} results`
     : matches.length === 1 ? "1 result" : "0 results";
-  const hasFilters = [q, subject, difficulty, ...Object.values(filters)].some(Boolean);
-  const state = { q, ...filters, subject, difficulty, sort, size: String(size) };
+  const hasFilters = [q, subject, ...Object.values(filters)].some(Boolean);
+  const state = { q, ...filters, subject, sort, size: String(size) };
   function pageLink(number: number) {
     const params = new URLSearchParams(Object.entries(state).filter(([, value]) => value));
     params.set("page", String(number));
@@ -102,10 +98,6 @@ export default async function ProofDirectory({ searchParams }: { searchParams: P
             {groups.map(([area, fields]) => <optgroup key={area} label={area}>
               {[...fields].sort().map(field => <option key={field} value={subjectValue(area, field)}>{field}</option>)}
             </optgroup>)}
-          </select></label>
-          <label>Difficulty<select name="difficulty" defaultValue={difficulty}>
-            <option value="">All difficulties</option>
-            {difficulties.map(value => <option key={value}>{value}</option>)}
           </select></label>
           <label>Sort<select name="sort" defaultValue={sort}>
             {Object.entries(sorts).map(([value, label]) => <option key={value} value={value}>{label}</option>)}

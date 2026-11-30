@@ -1,4 +1,4 @@
-import type { ProofClassification } from "./proof-catalogue";
+import { normalizePrecedence, type ProofClassification } from "./proof-catalogue";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
@@ -23,12 +23,13 @@ export function proofPath(release: ProofRelease) {
 }
 
 type LedgerEntry = { version: string; result: string; keywords?: string };
+type PortfolioEntry = Omit<ProofRelease, "precedence"> & { precedence?: string; priority?: string };
 
 const rawSource = "https://raw.githubusercontent.com/Toolbloxindex/solved-problems";
 
 async function loadManifest<T>(file: string): Promise<T[]> {
   // Use a new cache key for the categorized portfolio during rollout.
-  const suffix = file === "portfolio.json" ? "?categorization=2" : "";
+  const suffix = file === "portfolio.json" ? "?categorization=3" : "";
   const response = await fetch(`${rawSource}/main/${file}${suffix}`, { next: { revalidate: 60 } });
   if (!response.ok) throw new Error(`Could not load ${file}`);
   return response.json();
@@ -36,16 +37,16 @@ async function loadManifest<T>(file: string): Promise<T[]> {
 
 export async function getReleases() {
   const [rows, ledger] = await Promise.all([
-    loadManifest<ProofRelease>("portfolio.json"),
+    loadManifest<PortfolioEntry>("portfolio.json"),
     loadManifest<LedgerEntry>("publications.json"),
   ]);
   const publications = new Map(ledger.map(row => [`${row.version}/${row.result}`, row]));
-  const releases = rows.map(row => {
+  const releases = rows.map(({ priority, ...row }) => {
     if (!/^v\d+\.\d+\.\d+$/.test(row.version) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(row.result))
       throw new Error("Invalid proof address");
     const record = publications.get(`${row.version}/${row.result}`);
     // The independently cached manifests can briefly be out of sync after publication.
-    return { ...row, keywords: record?.keywords,
+    return { ...row, precedence: normalizePrecedence(row.precedence ?? priority ?? ""), keywords: record?.keywords,
       doi: row.doi && /^10\.\d{4,9}\/[!-~]+$/.test(row.doi) ? row.doi : undefined };
   });
   return releases.reverse();
