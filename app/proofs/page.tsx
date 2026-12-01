@@ -181,7 +181,7 @@ function FormalizationCard({ entry }: { entry: Formalization }) {
   return (
     <li className="proof-entry">
       <p className="proof-meta">{meta.join(" · ")}</p>
-      <h2><a href={entry.lean_file}>{entry.title}</a></h2>
+      <h2><Link href={`/proofs/formalizations/${encodeURIComponent(entry.id)}`}>{entry.title}</Link></h2>
       <p className="proof-reason">{entry.importance_reason}</p>
       <p><ProofMarkdown inline>{entry.conventions}</ProofMarkdown></p>
       <div className="proof-actions">

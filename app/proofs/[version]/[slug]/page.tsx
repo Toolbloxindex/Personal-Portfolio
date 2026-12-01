@@ -1,3 +1,4 @@
+import { BackLink } from "@/components/BackLink";
 import { cardLine, categoryLabel, graffiti138Formalization } from "@/lib/proof-catalogue";
 import ProofMarkdown from "../../ProofMarkdown";
 import type { Metadata } from "next";
@@ -34,7 +35,7 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
   const doi = release.doi;
   return (
     <main id="main" className="main container">
-      <Link className="crumb" href="/proofs">Mathematical results</Link>
+      <BackLink parent="/proofs" />
       <header className="page-head">
         <p className="proof-meta">{cardLine(release)}{cardLine(release) && " · "}<time dateTime={release.date}>{release.date}</time></p>
         <h1 className="page-title">{release.title}</h1>

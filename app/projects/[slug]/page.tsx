@@ -1,3 +1,4 @@
+import { BackLink } from "@/components/BackLink";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -38,9 +39,7 @@ export default async function ProjectDetail({
 
   return (
     <main id="main" className="main container">
-      <Link href="/projects" className="crumb">
-        ← All projects
-      </Link>
+      <BackLink parent="/projects" />
       <article>
         <header className="page-head project-head">
           <div className="page-head-main">

@@ -1,11 +1,21 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useTransition, type FormEvent, type ReactNode } from "react";
+import { proofsQueryKey } from "@/components/BackLink";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useTransition, type FormEvent, type ReactNode } from "react";
 
 export default function ProofSearch({ children }: { children: ReactNode }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
+
+  const query = useSearchParams().toString();
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(proofsQueryKey, query ? `?${query}` : "");
+    } catch {
+      // Filtering and browsing still work without session storage.
+    }
+  }, [query]);
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

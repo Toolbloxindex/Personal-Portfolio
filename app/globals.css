@@ -658,6 +658,11 @@ button {
   color: var(--text);
 }
 
+.back-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
 .article-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 260px;
