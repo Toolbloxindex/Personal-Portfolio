@@ -1,4 +1,4 @@
-import { normalizePrecedence, type ProofClassification } from "./proof-catalogue";
+import { normalizePrecedence, type Formalization, type ProofClassification } from "./proof-catalogue";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
@@ -31,8 +31,13 @@ async function loadManifest<T>(file: string): Promise<T[]> {
   // Use a new cache key for the categorized portfolio during rollout.
   const suffix = file === "portfolio.json" ? "?categorization=3" : "";
   const response = await fetch(`${rawSource}/main/${file}${suffix}`, { next: { revalidate: 60 } });
+  if (file === "formalizations.json" && response.status === 404) return [];
   if (!response.ok) throw new Error(`Could not load ${file}`);
   return response.json();
+}
+
+export function getFormalizations() {
+  return loadManifest<Formalization>("formalizations.json");
 }
 
 export async function getReleases() {
