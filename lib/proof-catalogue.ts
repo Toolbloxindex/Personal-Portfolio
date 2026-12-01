@@ -5,7 +5,8 @@ export const labels = {
   importance_tier: { A: "A · Major", B: "B · Notable", C: "C · Focused", D: "D · Verification" },
   status_before: { open_problem: "Open problem", conjecture: "Conjecture", known_result: "Known result", exercise: "Exercise" },
   problem_status: { open_problem: "Open problem", conjecture: "Conjecture", known_result: "Known result" },
-  proof_status: { none: "No proof listed", proved: "Proved", disproved: "Disproved" },
+  proof_status: { none: "No proof listed", proved: "Proved", disproved: "Disproved", partial: "Partially proved" },
+  acceptance: { accepted: "Accepted", superseded: "Superseded", published: "Published" },
   source: { oeis: "OEIS", mathoverflow: "MathOverflow", arxiv: "arXiv", erdos: "Erdős Problems", literature: "Literature", original: "Original work", other: "Other" },
   precedence: { first_known: "First known", independent: "Independent", superseded: "Superseded" },
   result_type: { proof_of_conjecture: "Proof of conjecture", disproof_counterexample: "Counterexample", construction: "Construction", bound: "Bound", exact_values: "Exact values", correction: "Correction", new_proof_of_known: "New proof of known result", formalization_of_known: "Formalization of known result" },
@@ -14,7 +15,7 @@ export const labels = {
 } as const;
 
 type Categories = { [K in keyof typeof labels]: keyof (typeof labels)[K] };
-export type ProofClassification = Omit<Categories, "problem_status" | "proof_status"> & {
+export type ProofClassification = Omit<Categories, "problem_status" | "proof_status" | "acceptance"> & {
   importance_reason: string;
   source_url: string;
   subject_area: string;
@@ -36,7 +37,7 @@ export const formalizationFilters = [
 
 export type Formalization = Pick<ProofClassification,
   "importance_tier" | "importance_reason" | "source" | "source_url" | "subject_area" | "subject">
-  & Pick<Categories, "problem_status" | "proof_status"> & {
+  & Pick<Categories, "problem_status" | "proof_status" | "acceptance"> & {
   id: string;
   title: string;
   date: string;

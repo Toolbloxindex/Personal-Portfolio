@@ -27,6 +27,7 @@ export default async function FormalizationPage({ params }: Props) {
     `Tier ${entry.importance_tier}`, entry.subject,
     categoryLabel("problem_status", entry.problem_status),
     categoryLabel("proof_status", entry.proof_status),
+    categoryLabel("acceptance", entry.acceptance),
   ].filter(Boolean).join(" · ");
 
   return (
