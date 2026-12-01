@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BackLink } from "@/components/BackLink";
+import { projects } from "@/lib/data";
 import { cardLine, catalogueName, categoryFilters, categoryLabel, formalizationFilters, labels, normalizePrecedence, searchable, type Formalization } from "@/lib/proof-catalogue";
 import { getFormalizations, getReleases, proofPath, proofRepository, type ProofRelease } from "@/lib/proofs";
 import ProofMarkdown from "./ProofMarkdown";
@@ -12,6 +14,8 @@ export const metadata: Metadata = {
 };
 
 type Query = Record<string, string | string[] | undefined>;
+const proofsProject = projects.find(project => project.primaryLink?.href === "/proofs");
+const proofsProjectPath = proofsProject ? `/projects/${proofsProject.slug}` : null;
 const sizes = [10, 15, 20];
 const sorts = { importance: "Importance", date: "Newest first" };
 const subjectValue = (area: string, subject: string) => `${area.slice(0, 2)} ${subject}`;
@@ -87,7 +91,8 @@ export default async function ProofDirectory({ searchParams }: { searchParams: P
 
   return (
     <main id="main" className="main container proof-index">
-      <Link className="crumb" href="/projects/solved-problems">About the project</Link>
+      <div><BackLink parent={proofsProjectPath ?? "/"} /></div>
+      {proofsProjectPath && <Link className="crumb" href={proofsProjectPath}>About the project</Link>}
       <header className="page-head">
         <h1 className="page-title">{catalogueName}</h1>
         <p className="sub">{formalizations
