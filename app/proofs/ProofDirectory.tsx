@@ -188,11 +188,11 @@ function ResultCard({ entry }: { entry: ProofRelease }) {
       <p className="proof-meta">{cardLine(entry) || "Categorization pending"}</p>
       <h2><Link href={proofPath(entry)} prefetch={false}>{entry.title}</Link></h2>
       {entry.importance_reason && <p className="proof-reason">{entry.importance_reason}</p>}
-      <p><ProofMarkdown inline>{entry.what_this_settles ?? entry.summary}</ProofMarkdown></p>
+      <p><ProofMarkdown inline>{entry.what_this_settles || entry.summary}</ProofMarkdown></p>
       {entry.claim_note && <p className="proof-check">{entry.claim_note}</p>}
       <div className="proof-actions">
         {entry.commitment ? <>
-          <Link href={proofPath(entry)} prefetch={false}>View commitment</Link>
+          <Link href={proofPath(entry)} prefetch={false}>View result</Link>
           <a href={entry.commitment.url}>Precedence record</a>
         </> : <>
           <Link href={proofPath(entry)} prefetch={false}>Read proof</Link>

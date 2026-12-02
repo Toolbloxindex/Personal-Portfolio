@@ -6,6 +6,13 @@ export function proofPath({ version, result }: { version: string; result: string
   return `/proofs/${version}/${result}`;
 }
 
+export function cleanProofText(text: string) {
+  return text.replace(/(?:\*\*)?Publication status(?:\*\*)?(?:\s*[:.]\s*|\s+is\s+)[^\n.!?]*[.!?]?\s*/gi, "")
+    .replace(/(?:The\s+)?(?:LeftToSolve\s+)?catalogue (?:label|kind)(?:\s*[:.]\s*|\s+is\s+)[^\n.!?]*[.!?]?\s*/gi, "")
+    .replace(/The timestamp records this audit\. Precedence is assessed from the public evidence available at publication\./g, "")
+    .trim();
+}
+
 export function formalizationPath(id: string) {
   return `/proofs/formalizations/${encodeURIComponent(id)}`;
 }

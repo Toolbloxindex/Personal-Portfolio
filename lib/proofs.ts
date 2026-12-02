@@ -1,4 +1,4 @@
-import { normalizePrecedence, proofPath, proofRepository, type Formalization, type ProofClassification } from "./proof-catalogue";
+import { cleanProofText, normalizePrecedence, proofPath, proofRepository, type Formalization, type ProofClassification } from "./proof-catalogue";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
@@ -11,6 +11,11 @@ export type ProofRelease = Partial<ProofClassification> & {
   date: string;
   summary: string;
   what_this_settles?: string;
+  source_question?: string;
+  method?: string;
+  statement_url?: string;
+  previous_commitment?: string;
+  priority_evidence?: string[];
   verification: string;
   previous_version?: string;
   keywords?: string;
@@ -23,6 +28,7 @@ export type ProofRelease = Partial<ProofClassification> & {
     statement_sha256: string;
     proof_sha256: string;
   };
+  precedence_record?: ProofRelease["commitment"];
 };
 
 type LedgerEntry = { version: string; result: string; keywords?: string };
@@ -55,17 +61,38 @@ export async function getReleases() {
     loadManifest<LedgerEntry>("publications.json"),
   ]);
   const publications = new Map(ledger.map(row => [`${row.version}/${row.result}`, row]));
-  const releases = rows.map(({ priority, ...row }) => {
+  const releases = rows.map(({ priority, ...row }): ProofRelease => {
     if (!/^v\d+\.\d+\.\d+$/.test(row.version) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(row.result))
       throw new Error("Invalid proof address");
-    if (row.commitment && !/^https:\/\/github\.com\/Toolbloxindex\/solved-problems\/blob\/[a-f0-9]{40}\/commitments\/COMMITMENTS\.jsonl$/.test(row.commitment.url))
-      throw new Error("Invalid commitment address");
+    for (const record of [row.commitment, row.precedence_record]) {
+      if (record && !/^https:\/\/github\.com\/Toolbloxindex\/solved-problems\/blob\/[a-f0-9]{40}\/commitments\/COMMITMENTS\.jsonl$/.test(record.url))
+        throw new Error("Invalid commitment address");
+    }
+    if (row.previous_commitment && !/^v\d+\.\d+\.\d+\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(row.previous_commitment))
+      throw new Error("Invalid previous commitment address");
     const record = publications.get(`${row.version}/${row.result}`);
+    const publicFields = {
+      version: row.version, result: row.result, date: row.date, title: row.title,
+      summary: cleanProofText(row.commitment ? row.what_this_settles || row.title : row.summary),
+      what_this_settles: cleanProofText(row.what_this_settles ?? ""),
+      source_question: cleanProofText(row.source_question ?? ""), statement_url: githubStatement(row.statement_url),
+      importance_tier: row.importance_tier, importance_reason: cleanProofText(row.importance_reason ?? ""),
+      status_before: row.status_before, source: row.source, source_url: row.source_url,
+      precedence: normalizePrecedence(row.precedence ?? priority ?? ""), result_type: row.result_type,
+      scope: row.scope, assurance: row.assurance, subject_area: row.subject_area, subject: row.subject,
+      claim_note: cleanProofText(row.claim_note ?? ""), verification: cleanProofText(row.verification ?? ""),
+    };
+    // Keep unreleased proof documents and descriptions out of the directory's client payload too.
+    if (row.commitment) return { ...publicFields, commitment: row.commitment };
     // The independently cached manifests can briefly be out of sync after publication.
-    return { ...row, precedence: normalizePrecedence(row.precedence ?? priority ?? ""), keywords: record?.keywords,
+    return { ...row, ...publicFields, keywords: record?.keywords,
       doi: row.doi && /^10\.\d{4,9}\/[!-~]+$/.test(row.doi) ? row.doi : undefined };
   });
   return releases.reverse();
+}
+
+function githubStatement(url?: string) {
+  if (url && /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/blob\/[\w./%-]+\.lean(?:#L\d+(?:-L\d+)?)?$/.test(url)) return url;
 }
 
 export async function getProofOverview(release: ProofRelease) {
@@ -104,6 +131,7 @@ async function loadProofDocument(release: ProofRelease, name: string): Promise<P
 }
 
 export async function getProofEdition(release: ProofRelease) {
+  if (release.commitment) throw new Error("Proof documents require a published release");
   const directory = `results/${release.result}`;
   const [formatting, verification] = await Promise.all([
     loadManifest<ReaderEdition>("proof-editions/formatting.json"),
@@ -156,9 +184,10 @@ export async function getProofEdition(release: ProofRelease) {
       : [await requireDocument("README.md")];
   }
 
-  const [typeset, formal] = await Promise.all([
-    Promise.all(written.map(typesetDocument)),
-    Promise.all(formalNames.map(requireDocument)),
-  ]);
+  const typeset = await Promise.all(written.map(typesetDocument));
+  const formal = formalNames.map(name => {
+    if (!/^[A-Za-z0-9][A-Za-z0-9_.-]*\.lean$/.test(name)) throw new Error("Invalid Lean filename");
+    return { name, source: `${proofRepository}/blob/${release.version}/${directory}/${name}` };
+  });
   return { written: typeset, formal, reproductionLink };
 }
