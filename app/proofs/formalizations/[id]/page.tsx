@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
+import proofData from "@/content/proof-data.json";
+import { formalizationMetadata, formalizationStructuredData } from "@/lib/proof-seo";
 import { notFound } from "next/navigation";
 import { BackLink } from "@/components/BackLink";
 import { categoryLabel } from "@/lib/proof-catalogue";
@@ -6,7 +9,7 @@ import { getFormalizations } from "@/lib/proofs";
 import ProofMarkdown from "../../ProofMarkdown";
 
 export const dynamic = "force-static";
-export const revalidate = 86400;
+export const dynamicParams = false;
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -23,7 +26,7 @@ async function findFormalization(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const entry = await findFormalization(params);
-  return { title: entry.title, description: entry.importance_reason };
+  return { ...formalizationMetadata(entry), other: { "proof-data-revision": proofData.revision } };
 }
 
 export default async function FormalizationPage({ params }: Props) {
@@ -37,6 +40,7 @@ export default async function FormalizationPage({ params }: Props) {
 
   return (
     <main id="main" className="main container">
+      <JsonLd value={formalizationStructuredData(entry)} />
       <BackLink parent="/proofs?kind=formalizations" />
       <header className="page-head">
         <p className="proof-meta">{classification} · <time dateTime={entry.date}>{entry.date}</time></p>

@@ -11,6 +11,7 @@ import {
 } from "@/lib/data";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/experience" },
   title: "Experience",
   description:
     "Work, education and skills: what Tomás Correia has built, from Veblen to BookHero, and everything in between.",

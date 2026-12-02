@@ -20,6 +20,7 @@ export async function generateMetadata({
   const project = projects.find((p) => p.slug === slug);
   if (!project) return {};
   return {
+    alternates: { canonical: `/projects/${project.slug}` },
     title: project.title,
     description: project.summary,
   };

@@ -78,10 +78,35 @@ function omitLeanCode() {
   };
 }
 
-export default function ProofMarkdown({ children, inline = false, source, documentLinks, nestedHeadings = false }: {
-  children: string; inline?: boolean; source?: string; documentLinks?: Record<string, string>; nestedHeadings?: boolean;
+function addProofAnchors(prefix?: string) {
+  return (tree: Root) => {
+    if (!prefix) return;
+    const anchors = new Map<string, string>();
+    const repeats = new Map<string, number>();
+    for (const child of tree.children) {
+      if (child.type !== "heading") continue;
+      const slug = child.children.map(part => "value" in part ? part.value : "").join("")
+        .toLowerCase().replace(/[^\p{L}\p{N} _-]/gu, "").trim().replace(/ +/g, "-");
+      if (!slug) continue;
+      const count = repeats.get(slug) ?? 0;
+      repeats.set(slug, count + 1);
+      const anchor = count ? `${slug}-${count}` : slug;
+      const id = `${prefix}-${anchor}`;
+      anchors.set(`#${anchor}`, `#${id}`);
+      child.data = { ...child.data, hProperties: { id } };
+    }
+    function updateLinks(node: Root["children"][number] | Root) {
+      if (node.type === "link" && anchors.has(node.url)) node.url = anchors.get(node.url)!;
+      if ("children" in node) node.children.forEach(child => updateLinks(child as Root["children"][number]));
+    }
+    updateLinks(tree);
+  };
+}
+
+export default function ProofMarkdown({ children, inline = false, source, documentLinks, nestedHeadings = false, anchorPrefix }: {
+  children: string; inline?: boolean; source?: string; documentLinks?: Record<string, string>; nestedHeadings?: boolean; anchorPrefix?: string;
 }) {
-  return <Markdown remarkPlugins={[remarkGfm, remarkMath, omitLeanCode]} rehypePlugins={[rehypeKatex]} components={{
+  return <Markdown remarkPlugins={[remarkGfm, remarkMath, omitLeanCode, [addProofAnchors, anchorPrefix]]} rehypePlugins={[rehypeKatex]} components={{
     ...(inline ? { p: "span" as const } : {}),
     ...(nestedHeadings ? { h1: "h3", h2: "h4", h3: "h5", h4: "h6", h5: "h6" } as const : {}),
     code: ({ children, className }) => {

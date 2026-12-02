@@ -27,8 +27,12 @@ All rights reserved. The code, design, images, videos, and content in this repos
 ### Publishing a proof on the portfolio
 
 The release publisher adds each verified result to the public portfolio manifest.
-The site refreshes the manifest automatically and renders the proof from the
-release tag. Include `proof_documents` when the proof spans several files.
+The factory updates `content/proof-data.json` when the public proof data changes.
+Each deployment prerenders the site, sitemap, robots and `llms.txt` from that
+archive revision and reads proof documents from the release tags. Include `proof_documents` when the proof spans several files.
 List the main Markdown proof first, then its companions. For a formal release
 with a proof in Lean, list the tagged `README.md` and the Lean modules in replay order.
 An optional overview in `content/proofs` can give a short argument or example.
+
+Set `GOOGLE_SITE_VERIFICATION` in the Vercel production build environment when
+the owner supplies a Search Console HTML-tag token, then redeploy.

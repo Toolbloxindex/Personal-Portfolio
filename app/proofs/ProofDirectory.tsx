@@ -3,8 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import type { ComponentProps } from "react";
-import { BackLink } from "@/components/BackLink";
-import { cardLine, catalogueName, categoryFilters, categoryLabel, formalizationFilters, formalizationPath, labels, normalizePrecedence, proofPath, proofRepository, searchable, type Formalization } from "@/lib/proof-catalogue";
+import { cardLine, categoryFilters, categoryLabel, formalizationFilters, formalizationPath, labels, normalizePrecedence, proofPath, proofRepository, searchable, type Formalization } from "@/lib/proof-catalogue";
 import type { ProofRelease } from "@/lib/proofs";
 import ProofMarkdown from "./ProofMarkdown";
 import ProofSearch from "./ProofSearch";
@@ -16,7 +15,6 @@ const subjectValue = (area: string, subject: string) => `${area.slice(0, 2)} ${s
 type Props = {
   results: ProofRelease[];
   statements: Formalization[];
-  proofsProjectPath: string | null;
 };
 
 export default function ProofDirectory(props: Props) {
@@ -24,7 +22,7 @@ export default function ProofDirectory(props: Props) {
   return <ProofDirectoryView {...props} query={query} />;
 }
 
-export function ProofDirectoryView({ results, statements, proofsProjectPath, query }: Props & {
+export function ProofDirectoryView({ results, statements, query }: Props & {
   query?: Pick<URLSearchParams, "getAll">;
 }) {
   const read = (key: string) => {
@@ -98,15 +96,7 @@ export function ProofDirectoryView({ results, statements, proofsProjectPath, que
   }
 
   return (
-    <main id="main" className="main container proof-index">
-      <div><BackLink parent="/" /></div>
-      {proofsProjectPath && <Link className="crumb" href={proofsProjectPath}>About the project</Link>}
-      <header className="page-head">
-        <h1 className="page-title">{catalogueName}</h1>
-        <p className="sub">{formalizations
-          ? "AI-assisted formal statements in Lean, with sources and modelling conventions."
-          : "AI-assisted proofs, counterexamples, and partial results, with sources, verification files, and timestamps."}</p>
-      </header>
+    <>
       <nav className="proof-kind" aria-label="Kind">
         <DirectoryLink href={resultLink} aria-current={formalizations ? undefined : "page"}>Results</DirectoryLink>
         <DirectoryLink href={formalizationLink} aria-current={formalizations ? "page" : undefined}>Formalizations</DirectoryLink>
@@ -160,7 +150,7 @@ export function ProofDirectoryView({ results, statements, proofsProjectPath, que
         {page < pageCount ? <DirectoryLink rel="next" href={pageLink(page + 1)}>Next</DirectoryLink> : <span aria-disabled="true">Next</span>}
       </nav>}
       {!formalizations && <div className="more-links"><a href="/proofs/feed.xml">Release feed (RSS)</a></div>}
-    </main>
+    </>
   );
 }
 

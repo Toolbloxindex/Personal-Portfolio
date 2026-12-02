@@ -1,34 +1,47 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import Link from "next/link";
+import { BackLink } from "@/components/BackLink";
 import { projects } from "@/lib/data";
 import { catalogueName, formalizationPath, proofPath } from "@/lib/proof-catalogue";
-import { getFormalizations, getReleases } from "@/lib/proofs";
+import { JsonLd } from "@/components/JsonLd";
+import { directoryDescription, directoryStructuredData, directoryTitle, getProofCatalogue } from "@/lib/proof-seo";
+import { pageMetadata } from "@/lib/site-metadata";
 import ProofDirectory, { ProofDirectoryView } from "./ProofDirectory";
 
+const directoryMetadata = pageMetadata("/proofs", directoryTitle, directoryDescription);
 export const metadata: Metadata = {
-  title: catalogueName,
-  description: "Browse AI-assisted proofs, counterexamples and progress on open problems by importance, subject and assurance.",
-  alternates: { types: { "application/rss+xml": "/proofs/feed.xml" } },
+  ...directoryMetadata,
+  alternates: { ...directoryMetadata.alternates, types: { "application/rss+xml": "/proofs/feed.xml" } },
 };
 
-export const revalidate = 86400;
+export const dynamic = "force-static";
 
 const proofsProject = projects.find(project => project.primaryLink?.href === "/proofs");
 const proofsProjectPath = proofsProject ? `/projects/${proofsProject.slug}` : null;
 
 export default async function ProofsPage() {
-  const [releases, statements] = await Promise.all([getReleases(), getFormalizations()]);
+  const { releases, proofs, formalizations: statements } = await getProofCatalogue();
   const superseded = new Set(releases.flatMap(row => row.previous_version
     ? [proofPath({ version: row.previous_version, result: row.result })]
     : []));
   const results = releases.filter(row => !superseded.has(proofPath(row)));
-  const props = { results, statements, proofsProjectPath };
+  const props = { results, statements };
 
   return <>
-    <Suspense fallback={<ProofDirectoryView {...props} />}>
-      <ProofDirectory {...props} />
-    </Suspense>
-    {/* Keep the statement links available to readers and the factory verifier without JavaScript. */}
+    <JsonLd value={directoryStructuredData(proofs, statements)} />
+    <main id="main" className="main container proof-index">
+      <div><BackLink parent="/" /></div>
+      {proofsProjectPath && <Link className="crumb" href={proofsProjectPath}>About the project</Link>}
+      <header className="page-head">
+        <h1 className="page-title">{catalogueName}</h1>
+        <p className="sub">AI-assisted proofs, counterexamples and formal statements, with sources and verification details.</p>
+      </header>
+      <Suspense fallback={<ProofDirectoryView {...props} />}>
+        <ProofDirectory {...props} />
+      </Suspense>
+    </main>
+    {/* Keep the statement links available to readers without JavaScript. */}
     <noscript>
       <section className="container" aria-label="Formalizations">
         <h2>Formalizations</h2>

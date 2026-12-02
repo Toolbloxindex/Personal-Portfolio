@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { Header } from "@/components/Header";
+import { siteName, siteOrigin } from "@/lib/site-metadata";
 import { Footer } from "@/components/Footer";
 import "./globals.css";
 
@@ -11,14 +12,15 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://thomascorreia.dev"),
+  metadataBase: new URL(siteOrigin),
   title: {
-    default: "Tomás Correia · Founder & Full-Stack Developer",
-    template: "%s · Tomás Correia",
+    default: `${siteName} · Founder & Full-Stack Developer`,
+    template: `%s · ${siteName}`,
   },
   description:
     "Tomás Correia is a founder and full-stack developer in Delft, NL. Founded Veblen at sixteen and BookHero at seventeen; now studying Computer Science at TU Delft.",
-  authors: [{ name: "Tomás Correia" }],
+  authors: [{ name: siteName }],
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION || undefined },
 };
 
 export const viewport: Viewport = {

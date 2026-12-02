@@ -1,39 +1,38 @@
+import { JsonLd } from "@/components/JsonLd";
+import proofData from "@/content/proof-data.json";
+import { getProofCatalogue, proofAssurance, proofMetadata, proofStructuredData } from "@/lib/proof-seo";
 import { BackLink } from "@/components/BackLink";
 import { cardLine, categoryLabel, cleanProofText, graffiti138Formalization } from "@/lib/proof-catalogue";
 import ProofMarkdown from "../../ProofMarkdown";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getProofEdition, getProofOverview, getReleases, proofRepository } from "@/lib/proofs";
+import { getProofEdition, getProofOverview, proofRepository } from "@/lib/proofs";
 
 export const dynamic = "force-static";
-export const revalidate = 86400;
+export const dynamicParams = false;
 
 type Params = { version: string; slug: string };
 
 export async function generateStaticParams() {
-  const paths = new Set((await getReleases()).flatMap(release => [
-    `${release.version}/${release.result}`,
-    ...(release.previous_commitment ? [release.previous_commitment] : []),
-  ]));
-  return Array.from(paths, path => {
-    const [version, slug] = path.split("/");
+  const { addresses } = await getProofCatalogue();
+  return Array.from(addresses.keys(), path => {
+    const [, , version, slug] = path.split("/");
     return { version, slug };
   });
 }
 
 async function findRelease(params: Promise<Params>) {
   const { version, slug } = await params;
-  const releases = await getReleases();
-  const release = releases.find(r => r.version === version && r.result === slug)
-    ?? releases.find(r => r.previous_commitment === `${version}/${slug}`);
-  if (!release) notFound();
-  return release;
+  const { addresses } = await getProofCatalogue();
+  const page = addresses.get(`/proofs/${version}/${slug}`);
+  if (!page) notFound();
+  return { ...page, canonicalRelease: addresses.get(page.canonical)!.release };
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
-  const release = await findRelease(params);
-  return { title: release.title, description: release.what_this_settles || release.summary };
+  const { canonicalRelease, canonical } = await findRelease(params);
+  return { ...proofMetadata(canonicalRelease, canonical), other: { "proof-data-revision": proofData.revision } };
 }
 
 const precedenceNotes = {
@@ -43,7 +42,7 @@ const precedenceNotes = {
 };
 
 export default async function ProofPage({ params }: { params: Promise<Params> }) {
-  const release = await findRelease(params);
+  const { release, canonicalRelease, canonical } = await findRelease(params);
   const pending = Boolean(release.commitment);
   const record = release.commitment ?? release.precedence_record;
   const source = `${proofRepository}/tree/${release.version}/results/${release.result}`;
@@ -70,9 +69,10 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
   const details = cardLine(release);
   return (
     <main id="main" className="main container">
+      <JsonLd value={proofStructuredData(canonicalRelease, canonical)} />
       <BackLink parent="/proofs" />
       <header className="page-head">
-        <p className="proof-meta">{details}{details && " · "}<time dateTime={release.date}>{release.date}</time>{pending && " · Proof pending"}</p>
+        <p className="proof-meta">{details}{details && " · "}<time dateTime={release.date}>{release.date}</time>{pending && " · Proof pending review"}</p>
         <h1 className="page-title">{release.title}</h1>
         {release.previous_version && <p><Link href={`/proofs/${release.previous_version}/${release.result}`}>Earlier written release</Link></p>}
         {release.doi && <p><a className="project-action" href={`https://doi.org/${release.doi}`}>Cite this result · {release.doi}</a></p>}
@@ -81,6 +81,7 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
         <section>
           <h2>What this settles</h2>
           <ProofMarkdown>{release.what_this_settles || release.summary || release.title}</ProofMarkdown>
+          <p>{proofAssurance(release)}</p>
         </section>
         <section>
           <h2>Source question</h2>
@@ -146,7 +147,7 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
             <section className="proof-document" id={documentLinks[document.name].slice(1)}
               data-proof-version={release.version} data-proof-path={document.path}
               data-proof-sha256={document.sha256} data-reader-sha256={document.reader?.sha256} key={document.name}>
-              <ProofMarkdown source={document.source} documentLinks={documentLinks} nestedHeadings>
+              <ProofMarkdown source={document.source} documentLinks={documentLinks} nestedHeadings anchorPrefix={documentLinks[document.name].slice(1)}>
                 {document.text}
               </ProofMarkdown>
               <p className="proof-meta"><a href={document.source}>Source at {release.version} · {document.name}</a>

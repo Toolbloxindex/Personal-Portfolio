@@ -2,6 +2,7 @@ import { cleanProofText, normalizePrecedence, proofPath, proofRepository, type F
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import proofData from "@/content/proof-data.json";
 
 export { proofPath, proofRepository } from "./proof-catalogue";
 export type ProofRelease = Partial<ProofClassification> & {
@@ -9,6 +10,7 @@ export type ProofRelease = Partial<ProofClassification> & {
   result: string;
   title: string;
   date: string;
+  date_modified?: string;
   summary: string;
   what_this_settles?: string;
   source_question?: string;
@@ -35,13 +37,10 @@ type LedgerEntry = { version: string; result: string; keywords?: string };
 type PortfolioEntry = Omit<ProofRelease, "precedence"> & { precedence?: string; priority?: string };
 
 const rawSource = "https://raw.githubusercontent.com/Toolbloxindex/solved-problems";
-const refreshDaily = { next: { revalidate: 86400 } };
+const immutableFetch = { cache: "force-cache", headers: { "User-Agent": "Toolbloxindex-LTS-Factory/1" } } as const;
 
 function fetchPublishedFile(file: string) {
-  const url = new URL(`${rawSource}/main/${file}`);
-  // The data cache can survive redeployments. Read the current archive on each new deployment.
-  if (process.env.VERCEL_URL) url.searchParams.set("deployment", process.env.VERCEL_URL);
-  return fetch(url.href, refreshDaily);
+  return fetch(`${rawSource}/${proofData.revision}/${file}`, immutableFetch);
 }
 
 async function loadManifest<T>(file: string): Promise<T[]> {
@@ -72,7 +71,7 @@ export async function getReleases() {
       throw new Error("Invalid previous commitment address");
     const record = publications.get(`${row.version}/${row.result}`);
     const publicFields = {
-      version: row.version, result: row.result, date: row.date, title: row.title,
+      version: row.version, result: row.result, date: row.date, date_modified: row.date_modified, title: row.title,
       summary: cleanProofText(row.commitment ? row.what_this_settles || row.title : row.summary),
       what_this_settles: cleanProofText(row.what_this_settles ?? ""),
       source_question: cleanProofText(row.source_question ?? ""), statement_url: githubStatement(row.statement_url),
@@ -84,7 +83,6 @@ export async function getReleases() {
     };
     // Keep unreleased proof documents and descriptions out of the directory's client payload too.
     if (row.commitment) return { ...publicFields, commitment: row.commitment };
-    // The independently cached manifests can briefly be out of sync after publication.
     return { ...row, ...publicFields, keywords: record?.keywords,
       doi: row.doi && /^10\.\d{4,9}\/[!-~]+$/.test(row.doi) ? row.doi : undefined };
   });
@@ -120,7 +118,7 @@ export type ProofDocument = {
 async function loadProofDocument(release: ProofRelease, name: string): Promise<ProofDocument | null> {
   if (!/^[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(name)) throw new Error("Invalid proof filename");
   const path = `results/${release.result}/${name}`;
-  const response = await fetch(`${rawSource}/${release.version}/${path}`, refreshDaily);
+  const response = await fetch(`${rawSource}/${release.version}/${path}`, immutableFetch);
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`Could not load ${release.version}/${path} (${response.status})`);
   const bytes = Buffer.from(await response.arrayBuffer());

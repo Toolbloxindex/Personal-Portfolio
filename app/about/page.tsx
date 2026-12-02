@@ -5,6 +5,7 @@ import { QuoteModal } from "@/components/QuoteModal";
 import { aboutGallery, aboutStory, photography, photo } from "@/lib/data";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "About me",
   description:
     "Tomás Correia — a letter about technology, science, endurance sport, space, and the pursuit of abundance.",
