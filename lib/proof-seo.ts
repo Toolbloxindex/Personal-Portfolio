@@ -104,13 +104,13 @@ export function proofClaim(release: ProofRelease) {
 const proofContext = [
   "See scope and sources.",
   "See the source and scope.",
-  "See the source question and scope.",
+  "See the source problem and scope.",
   "See the source and verification details.",
-  "See the source question and verification details.",
-  "See the original question, scope and verification details.",
-  "Read the original question, scope and proof verification records.",
-  "See the original question, mathematical scope and verification details.",
-  "See the source question, scope and verification details for this result.",
+  "See the source problem and verification details.",
+  "See the original problem, scope and verification details.",
+  "Read the original problem, scope and proof verification records.",
+  "See the original problem, mathematical scope and verification details.",
+  "See the source problem, scope and verification details for this result.",
 ];
 
 function describe(claims: string[], status: string, context: string[]) {
@@ -129,15 +129,22 @@ function describe(claims: string[], status: string, context: string[]) {
   return `${wholeWords.length + suffix.length >= 149 ? wholeWords : clipped.trimEnd()}…${suffix}`;
 }
 
+export function proofHistory(release: ProofRelease) {
+  const reason = release.importance_reason ?? "";
+  return /^The .+ problem had no posted answer for .+ by the audit\.$/.test(reason) ? reason : "";
+}
+
 export function proofMetadata(release: ProofRelease, canonical: string) {
+  const history = proofHistory(release).replace(/^The .+ problem had no posted answer for /, "Unanswered for ");
+  const status = [proofAssurance(release), history].filter(Boolean).join(" ");
   return pageMetadata(canonical, `${plainProse(release.title)} | ${proofLabel(release)}`,
-    describe([proofClaim(release), sentence(plainProse(release.title))], proofAssurance(release), proofContext),
+    describe([proofClaim(release), sentence(plainProse(release.title))], status, proofContext),
     release.commitment ? undefined : release.date);
 }
 
 export function formalizationMetadata(entry: Formalization) {
   return pageMetadata(formalizationPath(entry.id), plainProse(entry.title),
-    describe([sentence(plainProse(entry.importance_reason))], "A formal statement in Lean 4.", ["See the source question and modelling conventions."]));
+    describe([sentence(plainProse(entry.importance_reason))], "A formal statement in Lean 4.", ["See the source problem and modelling conventions."]));
 }
 
 const schema = "https://schema.org";
@@ -170,7 +177,7 @@ function resultGraph(entry: { title: string; source_url?: string; subject?: stri
 export function proofStructuredData(release: ProofRelease, canonical: string) {
   const doi = !release.commitment && release.doi ? `https://doi.org/${release.doi}` : undefined;
   const repository = `${proofRepository}/tree/${release.version}/results/${release.result}`;
-  const description = [proofClaim(release), proofAssurance(release)].filter(Boolean).join(" ");
+  const description = [proofClaim(release), proofAssurance(release), proofHistory(release)].filter(Boolean).join(" ");
   return resultGraph(release, canonical, {
     "@type": release.commitment ? "CreativeWork" : ["Article", "ScholarlyArticle"],
     description,

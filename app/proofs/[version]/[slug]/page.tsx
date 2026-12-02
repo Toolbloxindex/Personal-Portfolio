@@ -84,9 +84,9 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
           <p>{proofAssurance(release)}</p>
         </section>
         <section>
-          <h2>Source question</h2>
+          <h2>Source problem</h2>
           {release.source_question && <ProofMarkdown>{release.source_question}</ProofMarkdown>}
-          {release.source_url && <p><a href={release.source_url}>Read the original question or result</a></p>}
+          {release.source_url && <p><a href={release.source_url}>Read the original problem or result</a></p>}
         </section>
         <section>
           <h2>Scope and assurance</h2>

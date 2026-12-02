@@ -1,5 +1,5 @@
 import { formalizationPath, proofPath } from "@/lib/proof-catalogue";
-import { directoryDescription, getProofCatalogue, proofAssurance, proofClaim } from "@/lib/proof-seo";
+import { directoryDescription, getProofCatalogue, proofAssurance, proofClaim, proofHistory } from "@/lib/proof-seo";
 import { siteName, siteUrl } from "@/lib/site-metadata";
 
 export const dynamic = "force-static";
@@ -14,7 +14,7 @@ export async function GET() {
   const lines = [
     `# Mathematical results by ${siteName}`, "", `> ${directoryDescription}`, "",
     "## Proofs and counterexamples", "",
-    ...proofs.map(proof => item(proof.title, proofPath(proof), `${proofClaim(proof)} ${proofAssurance(proof)}`.trim())),
+    ...proofs.map(proof => item(proof.title, proofPath(proof), [proofClaim(proof), proofAssurance(proof), proofHistory(proof)].filter(Boolean).join(" "))),
     "", "## Formalizations", "",
     ...formalizations.map(entry => item(entry.title, formalizationPath(entry.id), "Formal statement in Lean 4.")), "",
   ];

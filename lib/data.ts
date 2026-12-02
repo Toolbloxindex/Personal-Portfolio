@@ -145,7 +145,7 @@ export const projects: Project[] = [
       {
         heading: "Reading the research notes",
         paragraphs: [
-          "Each note links the original question, gives the mathematical argument, and includes code you can run. I record what was checked and whether earlier work or independent review is known.",
+          "Each note links the original problem, gives the mathematical argument, and includes code you can run. I record what was checked and whether earlier work or independent review is known.",
         ],
       },
     ],

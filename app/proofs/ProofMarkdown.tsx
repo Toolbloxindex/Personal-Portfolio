@@ -78,6 +78,24 @@ function omitLeanCode() {
   };
 }
 
+// Reader text can come from older tagged proof editions.
+function useProblemWording() {
+  return (tree: Root) => {
+    function visit(node: Root["children"][number] | Root) {
+      if (node.type === "text") {
+        node.value = node.value.replace(/\bin question\b/g, "under consideration")
+          .replace(/\bquestions?\b/gi, word => {
+            const problem = word.toLowerCase().endsWith("s") ? "problems" : "problem";
+            if (word === word.toUpperCase()) return problem.toUpperCase();
+            return word[0] === word[0].toUpperCase() ? problem[0].toUpperCase() + problem.slice(1) : problem;
+          });
+      }
+      if ("children" in node) node.children.forEach(child => visit(child as Root["children"][number]));
+    }
+    visit(tree);
+  };
+}
+
 function addProofAnchors(prefix?: string) {
   return (tree: Root) => {
     if (!prefix) return;
@@ -106,7 +124,7 @@ function addProofAnchors(prefix?: string) {
 export default function ProofMarkdown({ children, inline = false, source, documentLinks, nestedHeadings = false, anchorPrefix }: {
   children: string; inline?: boolean; source?: string; documentLinks?: Record<string, string>; nestedHeadings?: boolean; anchorPrefix?: string;
 }) {
-  return <Markdown remarkPlugins={[remarkGfm, remarkMath, omitLeanCode, [addProofAnchors, anchorPrefix]]} rehypePlugins={[rehypeKatex]} components={{
+  return <Markdown remarkPlugins={[remarkGfm, remarkMath, omitLeanCode, [addProofAnchors, anchorPrefix], useProblemWording]} rehypePlugins={[rehypeKatex]} components={{
     ...(inline ? { p: "span" as const } : {}),
     ...(nestedHeadings ? { h1: "h3", h2: "h4", h3: "h5", h4: "h6", h5: "h6" } as const : {}),
     code: ({ children, className }) => {
