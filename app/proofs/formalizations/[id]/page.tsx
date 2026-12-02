@@ -5,9 +5,14 @@ import { categoryLabel } from "@/lib/proof-catalogue";
 import { getFormalizations } from "@/lib/proofs";
 import ProofMarkdown from "../../ProofMarkdown";
 
-export const revalidate = 60;
+export const dynamic = "force-static";
+export const revalidate = 86400;
 
 type Props = { params: Promise<{ id: string }> };
+
+export async function generateStaticParams() {
+  return (await getFormalizations()).map(({ id }) => ({ id }));
+}
 
 async function findFormalization(params: Props["params"]) {
   const { id } = await params;

@@ -1,21 +1,9 @@
 "use client";
 
-import { proofsQueryKey } from "@/components/BackLink";
-import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useTransition, type FormEvent, type ReactNode } from "react";
+import { useTransition, type FormEvent, type ReactNode } from "react";
 
 export default function ProofSearch({ children }: { children: ReactNode }) {
-  const router = useRouter();
   const [pending, startTransition] = useTransition();
-
-  const query = useSearchParams().toString();
-  useEffect(() => {
-    try {
-      sessionStorage.setItem(proofsQueryKey, query ? `?${query}` : "");
-    } catch {
-      // Filtering and browsing still work without session storage.
-    }
-  }, [query]);
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -24,7 +12,7 @@ export default function ProofSearch({ children }: { children: ReactNode }) {
       if (typeof value === "string" && value.trim()) params.set(name, value.trim());
     }
     params.set("page", "1");
-    startTransition(() => router.push(`/proofs?${params}`, { scroll: false }));
+    startTransition(() => window.history.pushState(null, "", `/proofs?${params}`));
   }
 
   return (

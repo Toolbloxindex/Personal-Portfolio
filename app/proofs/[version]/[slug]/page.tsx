@@ -6,7 +6,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProofEdition, getProofOverview, getReleases, proofRepository } from "@/lib/proofs";
 
-export const revalidate = 60;
+export const dynamic = "force-static";
+export const revalidate = 86400;
 
 type Params = { version: string; slug: string };
 

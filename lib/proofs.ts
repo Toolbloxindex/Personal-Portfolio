@@ -1,9 +1,9 @@
-import { normalizePrecedence, type Formalization, type ProofClassification } from "./proof-catalogue";
+import { normalizePrecedence, proofPath, proofRepository, type Formalization, type ProofClassification } from "./proof-catalogue";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
-export const proofRepository = "https://github.com/Toolbloxindex/solved-problems";
+export { proofPath, proofRepository } from "./proof-catalogue";
 export type ProofRelease = Partial<ProofClassification> & {
   version: string;
   result: string;
@@ -13,6 +13,7 @@ export type ProofRelease = Partial<ProofClassification> & {
   what_this_settles?: string;
   verification: string;
   previous_version?: string;
+  keywords?: string;
   doi?: string;
   explainer?: string;
   proof_documents?: string[];
@@ -24,19 +25,21 @@ export type ProofRelease = Partial<ProofClassification> & {
   };
 };
 
-export function proofPath(release: ProofRelease) {
-  return `/proofs/${release.version}/${release.result}`;
-}
-
 type LedgerEntry = { version: string; result: string; keywords?: string };
 type PortfolioEntry = Omit<ProofRelease, "precedence"> & { precedence?: string; priority?: string };
 
 const rawSource = "https://raw.githubusercontent.com/Toolbloxindex/solved-problems";
+const refreshDaily = { next: { revalidate: 86400 } };
+
+function fetchPublishedFile(file: string) {
+  const url = new URL(`${rawSource}/main/${file}`);
+  // The data cache can survive redeployments. Read the current archive on each new deployment.
+  if (process.env.VERCEL_URL) url.searchParams.set("deployment", process.env.VERCEL_URL);
+  return fetch(url.href, refreshDaily);
+}
 
 async function loadManifest<T>(file: string): Promise<T[]> {
-  // Use a new cache key for the categorized portfolio during rollout.
-  const suffix = file === "portfolio.json" ? "?categorization=3" : "";
-  const response = await fetch(`${rawSource}/main/${file}${suffix}`, { next: { revalidate: 60 } });
+  const response = await fetchPublishedFile(file);
   if (file === "formalizations.json" && response.status === 404) return [];
   if (!response.ok) throw new Error(`Could not load ${file}`);
   return response.json();
@@ -90,7 +93,7 @@ export type ProofDocument = {
 async function loadProofDocument(release: ProofRelease, name: string): Promise<ProofDocument | null> {
   if (!/^[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(name)) throw new Error("Invalid proof filename");
   const path = `results/${release.result}/${name}`;
-  const response = await fetch(`${rawSource}/${release.version}/${path}`, { next: { revalidate: 3600 } });
+  const response = await fetch(`${rawSource}/${release.version}/${path}`, refreshDaily);
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`Could not load ${release.version}/${path} (${response.status})`);
   const bytes = Buffer.from(await response.arrayBuffer());
@@ -119,7 +122,7 @@ export async function getProofEdition(release: ProofRelease) {
     const entry = readers.get(document.path);
     const reader = `proof-editions/${release.version}/${release.result}/${document.name}`;
     if (entry?.sha256 !== document.sha256 || entry.reader !== reader) return document;
-    const response = await fetch(`${rawSource}/main/${reader}`, { next: { revalidate: 60 } });
+    const response = await fetchPublishedFile(reader);
     if (!response.ok) throw new Error(`Could not load the typeset edition ${reader} (${response.status})`);
     const bytes = Buffer.from(await response.arrayBuffer());
     const text = bytes.toString("utf8");

@@ -1,5 +1,14 @@
 export const catalogueName = "Mathematical results";
 export const graffiti138Formalization = "https://github.com/EvanDashRust/Conjecture-Killers/tree/5ea46d1651c936693b8332082de8b45f9c670fab/Results/Graffiti138";
+export const proofRepository = "https://github.com/Toolbloxindex/solved-problems";
+
+export function proofPath({ version, result }: { version: string; result: string }) {
+  return `/proofs/${version}/${result}`;
+}
+
+export function formalizationPath(id: string) {
+  return `/proofs/formalizations/${encodeURIComponent(id)}`;
+}
 
 export const labels = {
   importance_tier: { A: "A · Major", B: "B · Notable", C: "C · Focused", D: "D · Verification" },
