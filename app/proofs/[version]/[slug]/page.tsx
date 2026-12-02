@@ -40,6 +40,7 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
         </header>
         <article className="prose proof-text">
           <h2>Precedence record</h2>
+          {release.precedence && <p>Precedence · {categoryLabel("precedence", release.precedence)}</p>}
           <p>{release.importance_reason}</p>
           {release.claim_note && <p>{release.claim_note}</p>}
           <p>{release.verification}</p>
