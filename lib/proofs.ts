@@ -16,6 +16,12 @@ export type ProofRelease = Partial<ProofClassification> & {
   doi?: string;
   explainer?: string;
   proof_documents?: string[];
+  commitment?: {
+    url: string;
+    audited_utc: string;
+    statement_sha256: string;
+    proof_sha256: string;
+  };
 };
 
 export function proofPath(release: ProofRelease) {
@@ -49,6 +55,8 @@ export async function getReleases() {
   const releases = rows.map(({ priority, ...row }) => {
     if (!/^v\d+\.\d+\.\d+$/.test(row.version) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(row.result))
       throw new Error("Invalid proof address");
+    if (row.commitment && !/^https:\/\/github\.com\/Toolbloxindex\/solved-problems\/blob\/[a-f0-9]{40}\/commitments\/COMMITMENTS\.jsonl$/.test(row.commitment.url))
+      throw new Error("Invalid commitment address");
     const record = publications.get(`${row.version}/${row.result}`);
     // The independently cached manifests can briefly be out of sync after publication.
     return { ...row, precedence: normalizePrecedence(row.precedence ?? priority ?? ""), keywords: record?.keywords,

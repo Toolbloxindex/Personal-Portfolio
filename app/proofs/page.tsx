@@ -97,7 +97,7 @@ export default async function ProofDirectory({ searchParams }: { searchParams: P
         <h1 className="page-title">{catalogueName}</h1>
         <p className="sub">{formalizations
           ? "AI-assisted formal statements in Lean, with sources and modelling conventions."
-          : "AI-assisted proofs, counterexamples, and partial results, with sources and verification records."}</p>
+          : "AI-assisted proofs, counterexamples, and partial results, with sources, verification files, and timestamps."}</p>
       </header>
       <nav className="proof-kind" aria-label="Kind">
         <Link href={resultLink} aria-current={formalizations ? undefined : "page"}>Results</Link>
@@ -172,8 +172,13 @@ function ResultCard({ entry }: { entry: ProofRelease }) {
       <p><ProofMarkdown inline>{entry.what_this_settles ?? entry.summary}</ProofMarkdown></p>
       {entry.claim_note && <p className="proof-check">{entry.claim_note}</p>}
       <div className="proof-actions">
-        <Link href={proofPath(entry)} prefetch={false}>Read proof</Link>
-        <a href={`${proofRepository}/tree/${entry.version}/results/${entry.result}`}>Verification files</a>
+        {entry.commitment ? <>
+          <Link href={proofPath(entry)} prefetch={false}>View commitment</Link>
+          <a href={entry.commitment.url}>Precedence record</a>
+        </> : <>
+          <Link href={proofPath(entry)} prefetch={false}>Read proof</Link>
+          <a href={`${proofRepository}/tree/${entry.version}/results/${entry.result}`}>Verification files</a>
+        </>}
         <time dateTime={entry.date}>{entry.date}</time>
       </div>
     </li>

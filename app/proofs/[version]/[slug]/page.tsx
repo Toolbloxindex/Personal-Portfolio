@@ -28,6 +28,32 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 
 export default async function ProofPage({ params }: { params: Promise<Params> }) {
   const release = await findRelease(params);
+  const commitment = release.commitment;
+  if (commitment) {
+    return (
+      <main id="main" className="main container">
+        <BackLink parent="/proofs" />
+        <header className="page-head">
+          <p className="proof-meta">{cardLine(release)}{" · "}<time dateTime={release.date}>{release.date}</time></p>
+          <h1 className="page-title">{release.title}</h1>
+          <p className="sub">{release.summary}</p>
+        </header>
+        <article className="prose proof-text">
+          <h2>Precedence record</h2>
+          <p>{release.importance_reason}</p>
+          {release.claim_note && <p>{release.claim_note}</p>}
+          <p>{release.verification}</p>
+          <dl>
+            <dt>Audited</dt><dd><time dateTime={commitment.audited_utc}>{commitment.audited_utc}</time></dd>
+            <dt>Statement SHA-256</dt><dd><code className="break-all">{commitment.statement_sha256}</code></dd>
+            <dt>Proof SHA-256</dt><dd><code className="break-all">{commitment.proof_sha256}</code></dd>
+          </dl>
+          <p><a href={commitment.url}>View the public commitment log</a></p>
+          {release.source_url && <p><a href={release.source_url}>Source of the question or result</a></p>}
+        </article>
+      </main>
+    );
+  }
   const source = `${proofRepository}/tree/${release.version}/results/${release.result}`;
   const [overview, edition] = await Promise.all([getProofOverview(release), getProofEdition(release)]);
   const proofDocuments = Object.fromEntries([...edition.written, ...edition.formal]
