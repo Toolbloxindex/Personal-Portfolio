@@ -12,7 +12,7 @@ export default function ProofSearch({ children }: { children: ReactNode }) {
       if (typeof value === "string" && value.trim()) params.set(name, value.trim());
     }
     params.set("page", "1");
-    startTransition(() => window.history.pushState(null, "", `/proofs?${params}`));
+    startTransition(() => window.history.replaceState(null, "", `/proofs?${params}`));
   }
 
   return (

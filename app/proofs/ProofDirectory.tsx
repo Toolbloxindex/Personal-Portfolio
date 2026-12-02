@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useEffect, type ComponentProps } from "react";
-import { BackLink, proofsQueryKey } from "@/components/BackLink";
+import type { ComponentProps } from "react";
+import { BackLink } from "@/components/BackLink";
 import { cardLine, catalogueName, categoryFilters, categoryLabel, formalizationFilters, formalizationPath, labels, normalizePrecedence, proofPath, proofRepository, searchable, type Formalization } from "@/lib/proof-catalogue";
 import type { ProofRelease } from "@/lib/proofs";
 import ProofMarkdown from "./ProofMarkdown";
@@ -21,15 +21,6 @@ type Props = {
 
 export default function ProofDirectory(props: Props) {
   const query = useSearchParams();
-  const queryString = query.toString();
-  useEffect(() => {
-    try {
-      sessionStorage.setItem(proofsQueryKey, queryString ? `?${queryString}` : "");
-    } catch {
-      // Filtering and browsing still work without session storage.
-    }
-  }, [queryString]);
-
   return <ProofDirectoryView {...props} query={query} />;
 }
 
@@ -108,7 +99,7 @@ export function ProofDirectoryView({ results, statements, proofsProjectPath, que
 
   return (
     <main id="main" className="main container proof-index">
-      <div><BackLink parent={proofsProjectPath ?? "/"} /></div>
+      <div><BackLink parent="/" /></div>
       {proofsProjectPath && <Link className="crumb" href={proofsProjectPath}>About the project</Link>}
       <header className="page-head">
         <h1 className="page-title">{catalogueName}</h1>
@@ -162,23 +153,21 @@ export function ProofDirectoryView({ results, statements, proofsProjectPath, que
           : <ResultCard key={proofPath(entry)} entry={entry} />)}
       </ul>
       {pageCount > 1 && <nav aria-label="Pagination" className="proof-pagination">
-        {page > 1 ? <DirectoryLink rel="prev" href={`${pageLink(page - 1)}#proof-results`}>Previous</DirectoryLink> : <span aria-disabled="true">Previous</span>}
+        {page > 1 ? <DirectoryLink rel="prev" href={pageLink(page - 1)}>Previous</DirectoryLink> : <span aria-disabled="true">Previous</span>}
         {Array.from({ length: pageCount }, (_, index) => index + 1).map(number => number === page
           ? <span key={number} aria-current="page" aria-label={`Page ${number}`}>{number}</span>
-          : <DirectoryLink key={number} aria-label={`Page ${number}`} href={`${pageLink(number)}#proof-results`}>{number}</DirectoryLink>)}
-        {page < pageCount ? <DirectoryLink rel="next" href={`${pageLink(page + 1)}#proof-results`}>Next</DirectoryLink> : <span aria-disabled="true">Next</span>}
+          : <DirectoryLink key={number} aria-label={`Page ${number}`} href={pageLink(number)}>{number}</DirectoryLink>)}
+        {page < pageCount ? <DirectoryLink rel="next" href={pageLink(page + 1)}>Next</DirectoryLink> : <span aria-disabled="true">Next</span>}
       </nav>}
       {!formalizations && <div className="more-links"><a href="/proofs/feed.xml">Release feed (RSS)</a></div>}
     </main>
   );
 }
 
-
 function DirectoryLink({ href, ...props }: Omit<ComponentProps<typeof Link>, "href"> & { href: string }) {
   return <Link {...props} href={href} prefetch={false} onNavigate={event => {
     event.preventDefault();
-    window.history.pushState(null, "", href);
-    if (href.endsWith("#proof-results")) document.getElementById("proof-results")?.scrollIntoView();
+    window.history.replaceState(null, "", href);
   }} />;
 }
 

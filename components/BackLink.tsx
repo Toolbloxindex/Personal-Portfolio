@@ -3,9 +3,12 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
-type WindowWithNavigation = Window & { navigation?: { canGoBack: boolean } };
-
-export const proofsQueryKey = "proofs:last-query";
+type WindowWithNavigation = Window & {
+  navigation?: {
+    currentEntry: NavigationHistoryEntry | null;
+    entries(): NavigationHistoryEntry[];
+  };
+};
 
 export function BackLink({ parent }: { parent: string }) {
   const router = useRouter();
@@ -13,21 +16,16 @@ export function BackLink({ parent }: { parent: string }) {
   return (
     <Link href={parent} className="crumb back-link" aria-label="Back" onNavigate={event => {
       event.preventDefault();
-      if ((window as WindowWithNavigation).navigation?.canGoBack) {
-        window.history.back();
-        return;
-      }
-
-      let destination = parent;
-      if (parent.startsWith("/proofs")) {
-        try {
-          const query = sessionStorage.getItem(proofsQueryKey);
-          if (query !== null) destination = query.startsWith("?") ? `/proofs${query}` : "/proofs";
-        } catch {
-          // The parent link also works when session storage is disabled.
+      const navigation = (window as WindowWithNavigation).navigation;
+      const previous = navigation?.currentEntry && navigation.entries()[navigation.currentEntry.index - 1]?.url;
+      if (previous) {
+        const { origin, pathname } = new URL(previous);
+        if (origin === window.location.origin && pathname !== window.location.pathname) {
+          window.history.back();
+          return;
         }
       }
-      router.replace(destination);
+      router.replace(parent);
     }}>
       <span aria-hidden="true">←</span> Back
     </Link>
