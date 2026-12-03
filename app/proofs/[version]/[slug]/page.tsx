@@ -60,7 +60,9 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
         <p className="proof-meta">{details}{details && " · "}<time dateTime={release.date}>{release.date}</time></p>
         <h1 className="page-title">{release.title}</h1>
         {release.previous_version && <p><Link href={`/proofs/${release.previous_version}/${release.result}`}>Earlier written release</Link></p>}
-        {release.doi && <p><a className="project-action" href={`https://doi.org/${release.doi}`}>Cite this result · {release.doi}</a></p>}
+        {release.doi && <p><a className="project-action" href={`https://doi.org/${release.doi}`}>
+          {release.doi.startsWith("10.5281/zenodo.") ? "Zenodo record" : "Cite this result"} · {release.doi}
+        </a></p>}
       </header>
       <article className="prose proof-text">
         <section>
@@ -105,12 +107,14 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
         </section>
         {edition && <>
           <h2 id="full-proof">Full proof</h2>
+          {edition.pdf && <p><a className="project-action" href={edition.pdf} download>Download PDF</a></p>}
           {formalProofOnly && <p><a href={leanProof.source}>Read the Lean proof on GitHub</a></p>}
           {documents.map(document => (
             <section className="proof-document" id={documentLinks[document.name].slice(1)}
               data-proof-version={release.version} data-proof-path={document.path}
               data-proof-sha256={document.sha256} data-reader-sha256={document.reader?.sha256} key={document.name}>
-              <ProofMarkdown source={document.source} documentLinks={documentLinks} nestedHeadings anchorPrefix={documentLinks[document.name].slice(1)}>
+              <ProofMarkdown source={document.source} documentLinks={documentLinks} nestedHeadings
+                anchorPrefix={documentLinks[document.name].slice(1)} preserveWording={Boolean(edition.pdf && document.reader)}>
                 {document.text}
               </ProofMarkdown>
               <p className="proof-meta"><a href={document.source}>Source at {release.version} · {document.name}</a>

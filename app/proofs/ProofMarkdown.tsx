@@ -124,14 +124,16 @@ function addProofAnchors(prefix?: string) {
   };
 }
 
-export default function ProofMarkdown({ children, inline = false, source, documentLinks, nestedHeadings = false, anchorPrefix }: {
+export default function ProofMarkdown({ children, inline = false, source, documentLinks, nestedHeadings = false, anchorPrefix, preserveWording }: {
   children: string; inline?: boolean; source?: string; documentLinks?: Record<string, string>; nestedHeadings?: boolean; anchorPrefix?: string;
+  preserveWording?: boolean;
 }) {
-  return <Markdown remarkPlugins={[remarkGfm, remarkMath, omitLeanCode, [addProofAnchors, anchorPrefix], useReaderWording]} rehypePlugins={[rehypeKatex]} components={{
+  return <Markdown remarkPlugins={[remarkGfm, remarkMath, omitLeanCode, [addProofAnchors, anchorPrefix],
+    ...(preserveWording ? [] : [useReaderWording])]} rehypePlugins={[rehypeKatex]} components={{
     ...(inline ? { p: "span" as const } : {}),
     ...(nestedHeadings ? { h1: "h3", h2: "h4", h3: "h5", h4: "h6", h5: "h6" } as const : {}),
     code: ({ children, className }) => {
-      const text = typeof children === "string" && displayLeanTerm(children);
+      const text = !preserveWording && typeof children === "string" && displayLeanTerm(children);
       return text || <code className={className}>{children}</code>;
     },
     a: ({ href, children }) => {
@@ -139,5 +141,5 @@ export default function ProofMarkdown({ children, inline = false, source, docume
       const target = local ?? (source && href && !href.startsWith("#") ? new URL(href, source).href : href);
       return <a href={target}>{children}</a>;
     },
-  }}>{normalizeMath(cleanProofText(children))}</Markdown>;
+  }}>{normalizeMath(preserveWording ? children : cleanProofText(children))}</Markdown>;
 }

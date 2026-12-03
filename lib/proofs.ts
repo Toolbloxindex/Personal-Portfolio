@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import proofData from "@/content/proof-data.json";
+import { proofPdfPath } from "./proof-pdf-path.mjs";
 
 export { proofPath, proofRepository } from "./proof-catalogue";
 export type ProofRelease = Partial<ProofClassification> & {
@@ -98,7 +99,10 @@ const historicalCompanions: Record<string, string[]> = {
   "v1.69.0/a181199-two-winding-reduction": ["SOURCE-OPERATOR.md", "WINDING-FORMULA.md"],
 };
 
-type ReaderEdition = { version: string; source: string; reader: string; sha256: string; reader_sha256?: string; typeset?: boolean };
+type ReaderEdition = {
+  version: string; source: string; reader: string; sha256: string; reader_sha256?: string; typeset?: boolean;
+  pdf?: string;
+};
 
 export type ProofDocument = {
   name: string; path: string; text: string; source: string; sha256: string;
@@ -127,6 +131,7 @@ export async function getProofEdition(release: ProofRelease) {
   ]);
   const readers = new Map(formatting.filter(entry => entry.typeset && entry.version === release.version)
     .map(entry => [entry.source, entry]));
+  const primaryEdition = readers.get(`${directory}/PROOF.md`);
 
   async function requireDocument(name: string) {
     const document = await loadProofDocument(release, name);
@@ -136,15 +141,22 @@ export async function getProofEdition(release: ProofRelease) {
 
   async function typesetDocument(document: ProofDocument) {
     const entry = readers.get(document.path);
-    const reader = `proof-editions/${release.version}/${release.result}/${document.name}`;
-    if (entry?.sha256 !== document.sha256 || entry.reader !== reader) return document;
+    if (entry?.sha256 !== document.sha256) return document;
+    const prefix = `proof-editions/${release.version}/${release.result}/`;
+    const reader = entry.reader;
+    const name = reader.slice(prefix.length);
+    if (!reader.startsWith(prefix) ||
+        !(name === document.name || document.name === "PROOF.md" &&
+          (/^PROOF-[a-f0-9]{16}\.md$/.test(name) || /^v2-[1-9][0-9]*\/PROOF\.md$/.test(name))))
+      throw new Error(`Invalid reader path for ${document.path}`);
     const response = await fetchPublishedFile(reader);
     if (!response.ok) throw new Error(`Could not load the typeset edition ${reader} (${response.status})`);
     const bytes = Buffer.from(await response.arrayBuffer());
     const text = bytes.toString("utf8");
     const sha256 = createHash("sha256").update(bytes).digest("hex");
     if (!text.trim() || sha256 !== entry.reader_sha256) throw new Error(`Invalid typeset edition ${reader}`);
-    return { ...document, text, reader: { url: `${proofRepository}/blob/main/${reader}`, sha256 } };
+    const revision = entry.pdf ? proofData.revision : "main";
+    return { ...document, text, reader: { url: `${proofRepository}/blob/${revision}/${reader}`, sha256 } };
   }
 
   const modules: string[] = verification
@@ -177,5 +189,8 @@ export async function getProofEdition(release: ProofRelease) {
     if (!/^[A-Za-z0-9][A-Za-z0-9_.-]*\.lean$/.test(name)) throw new Error("Invalid Lean filename");
     return { name, source: `${proofRepository}/blob/${release.version}/${directory}/${name}` };
   });
-  return { written: typeset, formal, reproductionLink };
+  const pdf = primaryEdition?.pdf && typeset.some(doc => doc.name === "PROOF.md" && doc.reader)
+    ? proofPdfPath(release.version, release.result)
+    : undefined;
+  return { written: typeset, formal, reproductionLink, pdf };
 }
