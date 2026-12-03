@@ -20,6 +20,7 @@ export type ProofRelease = Partial<ProofClassification> & {
   previous_commitment?: string;
   verification: string;
   previous_version?: string;
+  reader_version?: string;
   keywords?: string;
   doi?: string;
   explainer?: string;
@@ -71,6 +72,8 @@ export async function getReleases() {
   const releases = rows.map((row): ProofRelease => {
     if (!/^v\d+\.\d+\.\d+$/.test(row.version) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(row.result))
       throw new Error("Invalid proof address");
+    if (row.reader_version && !/^v\d+\.\d+\.\d+$/.test(row.reader_version))
+      throw new Error("Invalid proof reader tag");
     if (row.previous_commitment && !/^v\d+\.\d+\.\d+\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(row.previous_commitment))
       throw new Error("Invalid previous commitment address");
     const record = publications.get(`${row.version}/${row.result}`);
@@ -88,7 +91,7 @@ export async function getReleases() {
     };
     if (commitment) return { ...publicFields, commitment };
     return { ...publicFields, keywords: record?.keywords, method: row.method, explainer: row.explainer,
-      previous_version: row.previous_version, previous_commitment: row.previous_commitment, proof_documents: row.proof_documents,
+      previous_version: row.previous_version, reader_version: row.reader_version, previous_commitment: row.previous_commitment, proof_documents: row.proof_documents,
       doi: row.doi && /^10\.\d{4,9}\/[!-~]+$/.test(row.doi) ? row.doi : undefined };
   });
   return releases.reverse();
@@ -137,17 +140,17 @@ export type ProofDocument = {
   reader?: { url: string; sha256: string };
 };
 
-async function loadProofDocument(release: ProofRelease, name: string): Promise<ProofDocument | null> {
+async function loadProofDocument(release: ProofRelease, name: string, version = release.version): Promise<ProofDocument | null> {
   if (!/^[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(name)) throw new Error("Invalid proof filename");
   const path = `results/${release.result}/${name}`;
-  const response = await fetchArchiveFile(release.version, path);
+  const response = await fetchArchiveFile(version, path);
   if (response.status === 404) return null;
-  if (!response.ok) throw new Error(`Could not load ${release.version}/${path} (${response.status})`);
+  if (!response.ok) throw new Error(`Could not load ${version}/${path} (${response.status})`);
   const bytes = Buffer.from(await response.arrayBuffer());
   const text = bytes.toString("utf8");
-  if (!text.trim()) throw new Error(`Empty proof file ${release.version}/${path}`);
+  if (!text.trim()) throw new Error(`Empty proof file ${version}/${path}`);
   const sha256 = createHash("sha256").update(bytes).digest("hex");
-  return { name, path, text, source: `${proofRepository}/blob/${release.version}/${path}`, sha256 };
+  return { name, path, text, source: `${proofRepository}/blob/${version}/${path}`, sha256 };
 }
 
 export async function getProofEdition(release: ProofRelease) {
@@ -169,8 +172,13 @@ export async function getProofEdition(release: ProofRelease) {
 
   async function typesetDocument(document: ProofDocument) {
     const entry = readers.get(document.path);
-    if (entry?.sha256 !== document.sha256) {
-      if (entry?.pdf) throw new Error(`Invalid tagged source checksum for ${document.path}`);
+    if (!entry) return document;
+    if (entry.sha256 !== document.sha256 && entry.pdf && release.reader_version) {
+      const taggedReader = await loadProofDocument(release, document.name, release.reader_version);
+      if (taggedReader?.sha256 === entry.sha256) document = taggedReader;
+    }
+    if (entry.sha256 !== document.sha256) {
+      if (entry.pdf) throw new Error(`Invalid tagged source checksum for ${document.path}`);
       return document;
     }
     const prefix = `proof-editions/${release.version}/${release.result}/`;
