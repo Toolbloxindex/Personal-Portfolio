@@ -33,8 +33,20 @@ type PortfolioEntry = Omit<ProofRelease, "commitment"> & { commitment?: { url: s
 const rawSource = "https://raw.githubusercontent.com/Toolbloxindex/solved-problems";
 const immutableFetch = { cache: "force-cache", headers: { "User-Agent": "Toolbloxindex-LTS-Factory/1" } } as const;
 
+async function fetchArchiveFile(revision: string, file: string) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const response = await fetch(`${rawSource}/${revision}/${file}`, immutableFetch);
+      if (response.status < 500 && response.status !== 429 || attempt === 2) return response;
+    } catch (error) {
+      if (attempt === 2) throw error;
+    }
+    await new Promise(resolve => setTimeout(resolve, 750 * (attempt + 1)));
+  }
+}
+
 function fetchPublishedFile(file: string) {
-  return fetch(`${rawSource}/${proofData.revision}/${file}`, immutableFetch);
+  return fetchArchiveFile(proofData.revision, file);
 }
 
 async function loadManifest<T>(file: string): Promise<T[]> {
@@ -112,7 +124,7 @@ export type ProofDocument = {
 async function loadProofDocument(release: ProofRelease, name: string): Promise<ProofDocument | null> {
   if (!/^[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(name)) throw new Error("Invalid proof filename");
   const path = `results/${release.result}/${name}`;
-  const response = await fetch(`${rawSource}/${release.version}/${path}`, immutableFetch);
+  const response = await fetchArchiveFile(release.version, path);
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`Could not load ${release.version}/${path} (${response.status})`);
   const bytes = Buffer.from(await response.arrayBuffer());
