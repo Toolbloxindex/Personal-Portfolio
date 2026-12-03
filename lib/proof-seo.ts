@@ -43,7 +43,7 @@ export function proofAddresses(releases: ProofRelease[]) {
 function proofContent(release: ProofRelease) {
   return JSON.stringify([
     Boolean(release.commitment), release.what_this_settles || release.summary, release.scope,
-    release.result_type, release.assurance, release.verification, release.doi, release.claim_note,
+    release.result_type, release.assurance, release.verification, release.doi, release.collection_doi, release.claim_note,
     release.method || release.explainer, release.proof_documents,
   ]);
 }
@@ -183,6 +183,8 @@ function resultGraph(entry: { title: string; source_url?: string; subject?: stri
 
 export function proofStructuredData(release: ProofRelease, canonical: string) {
   const doi = !release.commitment && release.doi ? `https://doi.org/${release.doi}` : undefined;
+  const collection = !release.commitment && release.collection_doi
+    ? `https://doi.org/${release.collection_doi}` : undefined;
   const repository = `${proofRepository}/tree/${release.version}/results/${release.result}`;
   const description = [proofClaim(release), proofAssurance(release), proofHistory(release)].filter(Boolean).join(" ");
   return resultGraph(release, canonical, {
@@ -191,6 +193,7 @@ export function proofStructuredData(release: ProofRelease, canonical: string) {
     keywords: classificationLabels(release),
     identifier: doi ? { "@type": "PropertyValue", propertyID: "DOI", value: release.doi, url: doi }
       : `${release.version}/${release.result}`,
+    ...(collection ? { isPartOf: { "@type": "Collection", "@id": collection } } : {}),
     ...(release.commitment ? {} : { image: socialImage.url, sameAs: doi ? [doi, repository] : [repository] }),
   });
 }

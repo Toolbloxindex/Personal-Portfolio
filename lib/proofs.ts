@@ -23,6 +23,7 @@ export type ProofRelease = Partial<ProofClassification> & {
   reader_version?: string;
   keywords?: string;
   doi?: string;
+  collection_doi?: string;
   explainer?: string;
   proof_documents?: string[];
   commitment?: boolean;
@@ -92,7 +93,8 @@ export async function getReleases() {
     if (commitment) return { ...publicFields, commitment };
     return { ...publicFields, keywords: record?.keywords, method: row.method, explainer: row.explainer,
       previous_version: row.previous_version, reader_version: row.reader_version, previous_commitment: row.previous_commitment, proof_documents: row.proof_documents,
-      doi: row.doi && /^10\.\d{4,9}\/[!-~]+$/.test(row.doi) ? row.doi : undefined };
+      doi: row.doi && /^10\.\d{4,9}\/[!-~]+$/.test(row.doi) ? row.doi : undefined,
+      collection_doi: row.collection_doi && zenodoRecordId(row.collection_doi) ? row.collection_doi : undefined };
   });
   return releases.reverse();
 }
@@ -186,7 +188,7 @@ export async function getProofEdition(release: ProofRelease) {
     const name = reader.slice(prefix.length);
     const valid = reader.startsWith(prefix) &&
       (name === document.name || /^PROOF-[a-f0-9]{16}\.md$/.test(name) ||
-       entry.pdf && /^v2-[1-9][0-9]*\/PROOF\.md$/.test(name));
+       entry.pdf && /^(?:v2-[1-9][0-9]*|collection-[a-f0-9]{64})\/PROOF\.md$/.test(name));
     if (!valid) {
       if (entry.pdf) throw new Error(`Invalid v2 reader path for ${document.path}`);
       return document;

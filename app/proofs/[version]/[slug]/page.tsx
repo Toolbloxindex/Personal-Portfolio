@@ -58,6 +58,7 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
   const statement = release.statement_url ?? leanFiles.find(({ name }) => /(?:statement|claim)\.lean$/i.test(name))?.source;
   const method = release.method || overview;
   const details = cardLine(release);
+  const citation = release.collection_doi ?? release.doi;
   return (
     <main id="main" className="main container">
       <JsonLd value={proofStructuredData(canonicalRelease, canonical)} />
@@ -68,8 +69,8 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
           ? <ProofMarkdown inline preserveWording>{release.title}</ProofMarkdown>
           : release.title}</h1>
         {release.previous_version && <p><Link href={`/proofs/${release.previous_version}/${release.result}`}>Earlier written release</Link></p>}
-        {release.doi && <p><a className="project-action" href={`https://doi.org/${release.doi}`}>
-          {release.doi.startsWith("10.5281/zenodo.") ? "View on Zenodo" : "Cite this result"} · {release.doi}
+        {citation && <p><a className="project-action" href={`https://doi.org/${citation}`}>
+          {`${release.collection_doi ? "Included in" : "Cite"}: ${citation}`}
         </a></p>}
       </header>
       <article className="prose proof-text">

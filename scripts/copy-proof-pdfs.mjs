@@ -42,7 +42,8 @@ const pdfs = entries.map(entry => {
   const match = /^results\/([a-z0-9]+(?:-[a-z0-9]+)*)\/(?:PROOF|README)\.md$/.exec(entry.source);
   const target = match && proofPdfPath(entry.version, match[1]);
   const folder = target && `proof-editions/${entry.version}/${match[1]}/`;
-  const version = target && /^v2-[1-9][0-9]*\/proof\.pdf$/.test(entry.pdf.slice(folder.length));
+  const version = target && (/^v2-[1-9][0-9]*\/proof\.pdf$/.test(entry.pdf.slice(folder.length)) ||
+    entry.pdf === `${folder}collection-${entry.pdf_sha256}/proof.pdf`);
   if (!target || !version || !entry.pdf.startsWith(folder) || !/^[a-f0-9]{64}$/.test(entry.pdf_sha256) ||
       destinations.has(target)) {
     throw new Error(`Invalid or duplicated proof PDF manifest entry for ${entry.source}`);
