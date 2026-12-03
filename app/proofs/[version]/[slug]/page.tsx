@@ -7,7 +7,7 @@ import ProofMarkdown from "../../ProofMarkdown";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getProofEdition, getProofOverview, proofRepository } from "@/lib/proofs";
+import { getProofEdition, getProofOverview, getZenodoProofPdf, proofRepository } from "@/lib/proofs";
 
 export const dynamic = "force-static";
 export const dynamicParams = false;
@@ -41,6 +41,7 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
   const [overview, edition] = await Promise.all([
     getProofOverview(release), release.commitment ? null : getProofEdition(release),
   ]);
+  const pdf = edition && (edition.pdf ?? await getZenodoProofPdf(release.doi));
   const documents = edition?.written ?? [];
   const leanFiles = edition?.formal ?? [];
   const leanProof = leanFiles.find(file => file.name === "proof.lean");
@@ -63,7 +64,7 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
           : release.title}</h1>
         {release.previous_version && <p><Link href={`/proofs/${release.previous_version}/${release.result}`}>Earlier written release</Link></p>}
         {release.doi && <p><a className="project-action" href={`https://doi.org/${release.doi}`}>
-          {release.doi.startsWith("10.5281/zenodo.") ? "Zenodo record" : "Cite this result"} · {release.doi}
+          {release.doi.startsWith("10.5281/zenodo.") ? "View on Zenodo" : "Cite this result"} · {release.doi}
         </a></p>}
       </header>
       <article className="prose proof-text">
@@ -109,7 +110,7 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
         </section>
         {edition && <>
           <h2 id="full-proof">Full proof</h2>
-          {edition.pdf && <p><a className="project-action" href={edition.pdf} download>Download PDF</a></p>}
+          {pdf && <p><a className="project-action" href={pdf} download={Boolean(edition.pdf)}>Download PDF</a></p>}
           {formalProofOnly && <p><a href={leanProof.source}>Read the Lean proof on GitHub</a></p>}
           {documents.map(document => (
             <section className="proof-document" id={documentLinks[document.name].slice(1)}

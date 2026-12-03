@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import proofData from "@/content/proof-data.json";
-import { proofPdfPath } from "./proof-pdf-path.mjs";
+import { proofPdfPath, zenodoProofPdfIndex, zenodoRecordId } from "./proof-pdf-path.mjs";
 
 export { proofPath, proofRepository } from "./proof-catalogue";
 export type ProofRelease = Partial<ProofClassification> & {
@@ -106,6 +106,20 @@ export async function getProofOverview(release: ProofRelease) {
     if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
     throw error;
   }
+}
+
+let zenodoPdfIds: Promise<Set<string>> | undefined;
+
+export async function getZenodoProofPdf(doi?: string) {
+  const id = zenodoRecordId(doi);
+  if (!id) return;
+  zenodoPdfIds ??= readFile(path.join(process.cwd(), "content", zenodoProofPdfIndex), "utf8")
+    .then(text => new Set<string>(JSON.parse(text)))
+    .catch(error => {
+      if (process.env.NODE_ENV === "development" && error.code === "ENOENT") return new Set<string>();
+      throw error;
+    });
+  if ((await zenodoPdfIds).has(id)) return `https://zenodo.org/records/${id}/files/proof.pdf?download=1`;
 }
 
 const historicalCompanions: Record<string, string[]> = {
