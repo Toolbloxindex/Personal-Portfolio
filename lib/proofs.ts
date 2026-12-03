@@ -36,10 +36,12 @@ const immutableFetch = { cache: "force-cache", headers: { "User-Agent": "Toolblo
 async function fetchArchiveFile(revision: string, file: string) {
   for (let attempt = 0; ; attempt++) {
     try {
-      const response = await fetch(`${rawSource}/${revision}/${file}`, immutableFetch);
-      if (response.status < 500 && response.status !== 429 || attempt === 2) return response;
+      const response = await fetch(`${rawSource}/${revision}/${file}`, {
+        ...immutableFetch, signal: AbortSignal.timeout(20_000),
+      });
+      if (response.status < 500 && response.status !== 429 || attempt === 4) return response;
     } catch (error) {
-      if (attempt === 2) throw error;
+      if (attempt === 4) throw error;
     }
     await new Promise(resolve => setTimeout(resolve, 750 * (attempt + 1)));
   }
@@ -143,7 +145,7 @@ export async function getProofEdition(release: ProofRelease) {
   ]);
   const readers = new Map(formatting.filter(entry => entry.typeset && entry.version === release.version)
     .map(entry => [entry.source, entry]));
-  const primaryEdition = readers.get(`${directory}/PROOF.md`);
+  const primaryEdition = readers.get(`${directory}/PROOF.md`) ?? readers.get(`${directory}/README.md`);
 
   async function requireDocument(name: string) {
     const document = await loadProofDocument(release, name);
@@ -153,13 +155,16 @@ export async function getProofEdition(release: ProofRelease) {
 
   async function typesetDocument(document: ProofDocument) {
     const entry = readers.get(document.path);
-    if (entry?.sha256 !== document.sha256) return document;
+    if (entry?.sha256 !== document.sha256) {
+      if (entry?.pdf) throw new Error(`Invalid tagged source checksum for ${document.path}`);
+      return document;
+    }
     const prefix = `proof-editions/${release.version}/${release.result}/`;
     const reader = entry.reader;
     const name = reader.slice(prefix.length);
     const valid = reader.startsWith(prefix) &&
       (name === document.name || /^PROOF-[a-f0-9]{16}\.md$/.test(name) ||
-       document.name === "PROOF.md" && /^v2-[1-9][0-9]*\/PROOF\.md$/.test(name));
+       entry.pdf && /^v2-[1-9][0-9]*\/PROOF\.md$/.test(name));
     if (!valid) {
       if (entry.pdf) throw new Error(`Invalid v2 reader path for ${document.path}`);
       return document;
@@ -204,7 +209,7 @@ export async function getProofEdition(release: ProofRelease) {
     if (!/^[A-Za-z0-9][A-Za-z0-9_.-]*\.lean$/.test(name)) throw new Error("Invalid Lean filename");
     return { name, source: `${proofRepository}/blob/${release.version}/${directory}/${name}` };
   });
-  const pdf = primaryEdition?.pdf && typeset.some(doc => doc.name === "PROOF.md" && doc.reader)
+  const pdf = primaryEdition?.pdf && typeset.some(doc => doc.path === primaryEdition.source && doc.reader)
     ? proofPdfPath(release.version, release.result)
     : undefined;
   return { written: typeset, formal, reproductionLink, pdf };

@@ -58,7 +58,9 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
       <BackLink parent="/proofs" />
       <header className="page-head">
         <p className="proof-meta">{details}{details && " · "}<time dateTime={release.date}>{release.date}</time></p>
-        <h1 className="page-title">{release.title}</h1>
+        <h1 className="page-title">{edition?.pdf
+          ? <ProofMarkdown inline preserveWording>{release.title}</ProofMarkdown>
+          : release.title}</h1>
         {release.previous_version && <p><Link href={`/proofs/${release.previous_version}/${release.result}`}>Earlier written release</Link></p>}
         {release.doi && <p><a className="project-action" href={`https://doi.org/${release.doi}`}>
           {release.doi.startsWith("10.5281/zenodo.") ? "Zenodo record" : "Cite this result"} · {release.doi}

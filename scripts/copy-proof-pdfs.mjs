@@ -31,7 +31,7 @@ const entries = (await manifest.json()).filter(entry => entry.pdf !== undefined)
 await rm("public/proof-pdfs", { recursive: true, force: true });
 const destinations = new Set();
 const pdfs = entries.map(entry => {
-  const match = /^results\/([a-z0-9]+(?:-[a-z0-9]+)*)\/PROOF\.md$/.exec(entry.source);
+  const match = /^results\/([a-z0-9]+(?:-[a-z0-9]+)*)\/(?:PROOF|README)\.md$/.exec(entry.source);
   const target = match && proofPdfPath(entry.version, match[1]);
   const folder = target && `proof-editions/${entry.version}/${match[1]}/`;
   const version = target && /^v2-[1-9][0-9]*\/proof\.pdf$/.test(entry.pdf.slice(folder.length));
