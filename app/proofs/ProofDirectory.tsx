@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import type { ComponentProps } from "react";
-import { cardLine, categoryFilters, categoryLabel, formalizationFilters, formalizationPath, labels, proofPath, proofRepository, searchable, type Formalization } from "@/lib/proof-catalogue";
+import { cardLine, categoryFilters, categoryLabel, formalizationFilters, formalizationPath, labels, proofPath, proofRepository, searchable, tierLabel, type Formalization } from "@/lib/proof-catalogue";
 import type { ProofRelease } from "@/lib/proofs";
 import ProofMarkdown from "./ProofMarkdown";
 import ProofSearch from "./ProofSearch";
@@ -178,7 +178,7 @@ function ResultCard({ entry }: { entry: ProofRelease }) {
 }
 
 function FormalizationCard({ entry }: { entry: Formalization }) {
-  const meta = [`Tier ${entry.importance_tier}`, entry.subject,
+  const meta = [tierLabel(entry.importance_tier), entry.subject,
     categoryLabel("problem_status", entry.problem_status), categoryLabel("proof_status", entry.proof_status)];
   return (
     <li className="proof-entry">

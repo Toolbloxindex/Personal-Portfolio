@@ -1,9 +1,13 @@
-import { catalogueName, cleanProofText, formalizationPath, proofPath, type Formalization } from "./proof-catalogue";
+import { catalogueName, classificationLabels, cleanProofText, formalizationPath, labels, proofPath, type Formalization } from "./proof-catalogue";
 import { getFormalizations, getReleases, proofRepository, type ProofRelease } from "./proofs";
 import { pageMetadata, siteAuthor, siteUrl, socialImage } from "./site-metadata";
 
 export const directoryTitle = "Mathematical proofs, counterexamples and formalizations";
 export const directoryDescription = "Explore mathematical proofs, counterexamples and Lean 4 formalizations. Find what each result establishes and how it was verified.";
+export const directoryKeywords = [
+  ...Object.values(labels.importance_tier).map(label => `Tier ${label}`),
+  ...Object.values(labels.scope).map(label => `${label} scope`),
+];
 
 export function proofAddresses(releases: ProofRelease[]) {
   const byPath = new Map(releases.map(release => [proofPath(release), release]));
@@ -138,14 +142,16 @@ export function proofHistory(release: ProofRelease) {
 export function proofMetadata(release: ProofRelease, canonical: string) {
   const history = proofHistory(release).replace(/^The .+ problem had no posted answer for /, "Unanswered for ");
   const status = [proofAssurance(release), history].filter(Boolean).join(" ");
-  return pageMetadata(canonical, `${plainProse(release.title)} | ${proofLabel(release)}`,
+  const metadata = pageMetadata(canonical, `${plainProse(release.title)} | ${proofLabel(release)}`,
     describe([proofClaim(release), sentence(plainProse(release.title))], status, proofContext),
     release.commitment ? undefined : release.date);
+  return { ...metadata, keywords: classificationLabels(release) };
 }
 
 export function formalizationMetadata(entry: Formalization) {
-  return pageMetadata(formalizationPath(entry.id), plainProse(entry.title),
+  const metadata = pageMetadata(formalizationPath(entry.id), plainProse(entry.title),
     describe([sentence(plainProse(entry.importance_reason))], "A formal statement in Lean 4.", ["See the source problem and modelling conventions."]));
+  return { ...metadata, keywords: classificationLabels(entry) };
 }
 
 const schema = "https://schema.org";
@@ -182,6 +188,7 @@ export function proofStructuredData(release: ProofRelease, canonical: string) {
   return resultGraph(release, canonical, {
     "@type": release.commitment ? "CreativeWork" : ["Article", "ScholarlyArticle"],
     description,
+    keywords: classificationLabels(release),
     identifier: doi ? { "@type": "PropertyValue", propertyID: "DOI", value: release.doi, url: doi }
       : `${release.version}/${release.result}`,
     ...(release.commitment ? {} : { image: socialImage.url, sameAs: doi ? [doi, repository] : [repository] }),
@@ -190,7 +197,7 @@ export function proofStructuredData(release: ProofRelease, canonical: string) {
 
 export function formalizationStructuredData(entry: Formalization) {
   return resultGraph(entry, formalizationPath(entry.id), {
-    "@type": "CreativeWork", description: formalizationMetadata(entry).description,
+    "@type": "CreativeWork", description: formalizationMetadata(entry).description, keywords: classificationLabels(entry),
     identifier: entry.id, sameAs: entry.lean_file,
   });
 }
@@ -201,6 +208,7 @@ export function directoryStructuredData(releases: ProofRelease[], formalizations
   const url = siteUrl("/proofs");
   return {
     "@context": schema, "@type": "CollectionPage", url, name: directoryTitle, description: directoryDescription,
+    keywords: directoryKeywords,
     mainEntity: {
       "@type": "ItemList", numberOfItems: entries.length,
       itemListElement: entries.map(({ name, path }, index) => ({

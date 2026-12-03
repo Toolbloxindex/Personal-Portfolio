@@ -18,14 +18,14 @@ export function formalizationPath(id: string) {
 }
 
 export const labels = {
-  importance_tier: { A: "A · Major", B: "B · Notable", C: "C · Focused", D: "D · Verification" },
+  importance_tier: { A: "A · Major", B: "B · Notable", C: "C · Contributing", D: "D · Supporting" },
   status_before: { open_problem: "Open problem", conjecture: "Conjecture", known_result: "Known result", exercise: "Exercise" },
   problem_status: { open_problem: "Open problem", conjecture: "Conjecture", known_result: "Known result" },
   proof_status: { none: "No proof listed", proved: "Proved", disproved: "Disproved", partial: "Partially proved" },
   acceptance: { accepted: "Accepted", superseded: "Superseded", published: "Published" },
   source: { oeis: "OEIS", mathoverflow: "MathOverflow", arxiv: "arXiv", erdos: "Erdős Problems", literature: "Literature", original: "Original work", other: "Other" },
   result_type: { proof_of_conjecture: "Proof of conjecture", disproof_counterexample: "Counterexample", construction: "Construction", bound: "Bound", exact_values: "Exact values", correction: "Correction", new_proof_of_known: "New proof of known result", formalization_of_known: "Formalization of known result" },
-  scope: { full: "Full", partial: "Partial", supporting: "Supporting" },
+  scope: { full: "Full", partial: "Partial", supporting: "Auxiliary" },
   assurance: { lean_full: "Lean (full)", lean_partial: "Lean (partial)", exact_computation: "Exact computation", written_reviewed: "Written (independently reviewed)", written_only: "Written" },
 } as const;
 
@@ -66,9 +66,20 @@ export function categoryLabel<K extends keyof Categories>(key: K, value?: Catego
   return value ? options[value] : undefined;
 }
 
+export function tierLabel(tier?: ProofClassification["importance_tier"]) {
+  const label = categoryLabel("importance_tier", tier);
+  return label && `Tier ${label}`;
+}
+
+export function classificationLabels(entry: Pick<Partial<ProofClassification>, "importance_tier" | "scope">) {
+  const tier = tierLabel(entry.importance_tier);
+  const scope = categoryLabel("scope", entry.scope);
+  return [...(tier ? [tier] : []), ...(scope ? [`${scope} scope`] : [])];
+}
+
 export function cardLine(entry: Partial<ProofClassification>) {
   return [
-    entry.importance_tier && `Tier ${entry.importance_tier}`,
+    tierLabel(entry.importance_tier),
     entry.subject,
     categoryLabel("result_type", entry.result_type),
     categoryLabel("scope", entry.scope),

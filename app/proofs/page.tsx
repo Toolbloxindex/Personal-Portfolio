@@ -5,13 +5,14 @@ import { BackLink } from "@/components/BackLink";
 import { projects } from "@/lib/data";
 import { catalogueName, formalizationPath, proofPath } from "@/lib/proof-catalogue";
 import { JsonLd } from "@/components/JsonLd";
-import { directoryDescription, directoryStructuredData, directoryTitle, getProofCatalogue } from "@/lib/proof-seo";
+import { directoryDescription, directoryKeywords, directoryStructuredData, directoryTitle, getProofCatalogue } from "@/lib/proof-seo";
 import { pageMetadata } from "@/lib/site-metadata";
 import ProofDirectory, { ProofDirectoryView } from "./ProofDirectory";
 
 const directoryMetadata = pageMetadata("/proofs", directoryTitle, directoryDescription);
 export const metadata: Metadata = {
   ...directoryMetadata,
+  keywords: directoryKeywords,
   alternates: { ...directoryMetadata.alternates, types: { "application/rss+xml": "/proofs/feed.xml" } },
 };
 

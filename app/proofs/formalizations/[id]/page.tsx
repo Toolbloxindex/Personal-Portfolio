@@ -4,7 +4,7 @@ import proofData from "@/content/proof-data.json";
 import { formalizationMetadata, formalizationStructuredData } from "@/lib/proof-seo";
 import { notFound } from "next/navigation";
 import { BackLink } from "@/components/BackLink";
-import { categoryLabel } from "@/lib/proof-catalogue";
+import { categoryLabel, tierLabel } from "@/lib/proof-catalogue";
 import { getFormalizations } from "@/lib/proofs";
 import ProofMarkdown from "../../ProofMarkdown";
 
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function FormalizationPage({ params }: Props) {
   const entry = await findFormalization(params);
   const classification = [
-    `Tier ${entry.importance_tier}`, entry.subject,
+    tierLabel(entry.importance_tier), entry.subject,
     categoryLabel("problem_status", entry.problem_status),
     categoryLabel("proof_status", entry.proof_status),
     categoryLabel("acceptance", entry.acceptance),
