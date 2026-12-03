@@ -1,4 +1,4 @@
-import { cleanProofText, normalizePrecedence, proofPath, proofRepository, type Formalization, type ProofClassification } from "./proof-catalogue";
+import { cleanProofText, proofPath, proofRepository, type Formalization, type ProofClassification } from "./proof-catalogue";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
@@ -17,24 +17,17 @@ export type ProofRelease = Partial<ProofClassification> & {
   method?: string;
   statement_url?: string;
   previous_commitment?: string;
-  priority_evidence?: string[];
   verification: string;
   previous_version?: string;
   keywords?: string;
   doi?: string;
   explainer?: string;
   proof_documents?: string[];
-  commitment?: {
-    url: string;
-    audited_utc: string;
-    statement_sha256: string;
-    proof_sha256: string;
-  };
-  precedence_record?: ProofRelease["commitment"];
+  commitment?: boolean;
 };
 
 type LedgerEntry = { version: string; result: string; keywords?: string };
-type PortfolioEntry = Omit<ProofRelease, "precedence"> & { precedence?: string; priority?: string };
+type PortfolioEntry = Omit<ProofRelease, "commitment"> & { commitment?: { url: string } };
 
 const rawSource = "https://raw.githubusercontent.com/Toolbloxindex/solved-problems";
 const immutableFetch = { cache: "force-cache", headers: { "User-Agent": "Toolbloxindex-LTS-Factory/1" } } as const;
@@ -60,30 +53,27 @@ export async function getReleases() {
     loadManifest<LedgerEntry>("publications.json"),
   ]);
   const publications = new Map(ledger.map(row => [`${row.version}/${row.result}`, row]));
-  const releases = rows.map(({ priority, ...row }): ProofRelease => {
+  const releases = rows.map((row): ProofRelease => {
     if (!/^v\d+\.\d+\.\d+$/.test(row.version) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(row.result))
       throw new Error("Invalid proof address");
-    for (const record of [row.commitment, row.precedence_record]) {
-      if (record && !/^https:\/\/github\.com\/Toolbloxindex\/solved-problems\/blob\/[a-f0-9]{40}\/commitments\/COMMITMENTS\.jsonl$/.test(record.url))
-        throw new Error("Invalid commitment address");
-    }
     if (row.previous_commitment && !/^v\d+\.\d+\.\d+\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(row.previous_commitment))
       throw new Error("Invalid previous commitment address");
     const record = publications.get(`${row.version}/${row.result}`);
+    const commitment = Boolean(row.commitment && !row.proof_documents?.length);
     const publicFields = {
       version: row.version, result: row.result, date: row.date, date_modified: row.date_modified, title: row.title,
-      summary: cleanProofText(row.commitment ? row.what_this_settles || row.title : row.summary),
+      summary: cleanProofText(commitment ? row.what_this_settles || row.title : row.summary),
       what_this_settles: cleanProofText(row.what_this_settles ?? ""),
       source_question: cleanProofText(row.source_question ?? ""), statement_url: githubStatement(row.statement_url),
       importance_tier: row.importance_tier, importance_reason: cleanProofText(row.importance_reason ?? ""),
       status_before: row.status_before, source: row.source, source_url: row.source_url,
-      precedence: normalizePrecedence(row.precedence ?? priority ?? ""), result_type: row.result_type,
+      result_type: row.result_type,
       scope: row.scope, assurance: row.assurance, subject_area: row.subject_area, subject: row.subject,
       claim_note: cleanProofText(row.claim_note ?? ""), verification: cleanProofText(row.verification ?? ""),
     };
-    // Keep unreleased proof documents and descriptions out of the directory's client payload too.
-    if (row.commitment) return { ...publicFields, commitment: row.commitment };
-    return { ...row, ...publicFields, keywords: record?.keywords,
+    if (commitment) return { ...publicFields, commitment };
+    return { ...publicFields, keywords: record?.keywords, method: row.method, explainer: row.explainer,
+      previous_version: row.previous_version, previous_commitment: row.previous_commitment, proof_documents: row.proof_documents,
       doi: row.doi && /^10\.\d{4,9}\/[!-~]+$/.test(row.doi) ? row.doi : undefined };
   });
   return releases.reverse();

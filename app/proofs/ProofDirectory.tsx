@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import type { ComponentProps } from "react";
-import { cardLine, categoryFilters, categoryLabel, formalizationFilters, formalizationPath, labels, normalizePrecedence, proofPath, proofRepository, searchable, type Formalization } from "@/lib/proof-catalogue";
+import { cardLine, categoryFilters, categoryLabel, formalizationFilters, formalizationPath, labels, proofPath, proofRepository, searchable, type Formalization } from "@/lib/proof-catalogue";
 import type { ProofRelease } from "@/lib/proofs";
 import ProofMarkdown from "./ProofMarkdown";
 import ProofSearch from "./ProofSearch";
@@ -43,7 +43,6 @@ export function ProofDirectoryView({ results, statements, query }: Props & {
   const subjectOptions = groups.flatMap(([area, fields]) => [...fields].map(field => subjectValue(area, field)));
   const filters = Object.fromEntries(activeFilters.map(([key]) => {
     const selected = read(key);
-    if (key === "precedence") return [key, normalizePrecedence(selected || read("priority")) ?? ""];
     return [key, Object.hasOwn(labels[key], selected) ? selected : ""];
   }));
   const subject = subjectOptions.includes(read("subject")) ? read("subject") : "";
@@ -170,13 +169,8 @@ function ResultCard({ entry }: { entry: ProofRelease }) {
       <p><ProofMarkdown inline>{entry.what_this_settles || entry.summary}</ProofMarkdown></p>
       {entry.claim_note && <p className="proof-check">{entry.claim_note}</p>}
       <div className="proof-actions">
-        {entry.commitment ? <>
-          <Link href={proofPath(entry)} prefetch={false}>View result</Link>
-          <a href={entry.commitment.url}>Precedence record</a>
-        </> : <>
-          <Link href={proofPath(entry)} prefetch={false}>Read proof</Link>
-          <a href={`${proofRepository}/tree/${entry.version}/results/${entry.result}`}>Verification files</a>
-        </>}
+        <Link href={proofPath(entry)} prefetch={false}>{entry.commitment ? "View result" : "Read proof"}</Link>
+        {!entry.commitment && <a href={`${proofRepository}/tree/${entry.version}/results/${entry.result}`}>Verification files</a>}
         <time dateTime={entry.date}>{entry.date}</time>
       </div>
     </li>

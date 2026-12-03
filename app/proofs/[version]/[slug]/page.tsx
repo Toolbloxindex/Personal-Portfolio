@@ -37,16 +37,14 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 
 export default async function ProofPage({ params }: { params: Promise<Params> }) {
   const { release, canonicalRelease, canonical } = await findRelease(params);
-  const pending = Boolean(release.commitment);
-  const record = release.commitment ?? release.precedence_record;
   const source = `${proofRepository}/tree/${release.version}/results/${release.result}`;
-  const [overview, edition] = pending ? [null, null] : await Promise.all([
-    getProofOverview(release), getProofEdition(release),
+  const [overview, edition] = await Promise.all([
+    getProofOverview(release), release.commitment ? null : getProofEdition(release),
   ]);
   const documents = edition?.written ?? [];
   const leanFiles = edition?.formal ?? [];
   const leanProof = leanFiles.find(file => file.name === "proof.lean");
-  const proofOnGitHub = leanProof && documents.length === 1 && documents[0].name === "README.md";
+  const formalProofOnly = leanProof && documents.length === 1 && documents[0].name === "README.md";
   const documentLinks = Object.fromEntries([
     ...documents.map(({ name }) => [name, `#proof-${name.toLowerCase()}`]),
     ...leanFiles.map(({ name, source }) => [name, source]),
@@ -59,7 +57,7 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
       <JsonLd value={proofStructuredData(canonicalRelease, canonical)} />
       <BackLink parent="/proofs" />
       <header className="page-head">
-        <p className="proof-meta">{details}{details && " · "}<time dateTime={release.date}>{release.date}</time>{pending && " · Proof pending review"}</p>
+        <p className="proof-meta">{details}{details && " · "}<time dateTime={release.date}>{release.date}</time></p>
         <h1 className="page-title">{release.title}</h1>
         {release.previous_version && <p><Link href={`/proofs/${release.previous_version}/${release.result}`}>Earlier written release</Link></p>}
         {release.doi && <p><a className="project-action" href={`https://doi.org/${release.doi}`}>Cite this result · {release.doi}</a></p>}
@@ -85,12 +83,12 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
           {release.verification && <ProofMarkdown>{release.verification}</ProofMarkdown>}
           {release.importance_reason && <ProofMarkdown>{release.importance_reason}</ProofMarkdown>}
         </section>
-        {edition && <section>
+        {(method || edition) && <section>
           <h2>Method</h2>
           {method && cleanProofText(method) && <ProofMarkdown source={source.replace("/tree/", "/blob/") + "/"} nestedHeadings>
             {method.replace(/^# [^\n]+\n/, "")}
           </ProofMarkdown>}
-          <p><a href="#full-proof">Read the full proof</a></p>
+          {edition && <p><a href="#full-proof">Read the full proof</a></p>}
         </section>}
         <section>
           <h2>Lean statement</h2>
@@ -102,30 +100,13 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
           </ul>}
           {release.result === "wowii-138" && release.version === "v1.1.0" && <p><a href={graffiti138Formalization}>EvanDashRust’s Lean verification of the same 19-vertex counterexample</a></p>}
           {!statement && !leanFiles.length && release.result !== "wowii-138" && <p>
-            {pending ? "A public Lean statement is unavailable for this result." : <a href="#full-proof">Read the statement in the written edition</a>}
+            {edition ? <a href="#full-proof">Read the statement in the written edition</a> : "A public Lean statement is unavailable for this result."}
           </p>}
-        </section>
-        {pending && <aside className="proof-pending" aria-label="Proof availability">
-          <strong>Awaiting upstream acceptance</strong>
-          <p>Full proof published after the problem is accepted upstream. Precedence record below.</p>
-        </aside>}
-        <section>
-          <h2>Precedence record</h2>
-          {release.precedence && <p>Precedence · {categoryLabel("precedence", release.precedence)}</p>}
-          {record ? <>
-            <dl className="proof-facts">
-              <dt>Audited</dt><dd><time dateTime={record.audited_utc}>{record.audited_utc}</time></dd>
-              <dt>Statement SHA-256</dt><dd><code>{record.statement_sha256}</code></dd>
-              <dt>Proof SHA-256</dt><dd><code>{record.proof_sha256}</code></dd>
-            </dl>
-            <p><a href={record.url}>View the public commitment log</a></p>
-          </> : <p><a href={release.priority_evidence_url ?? source}>
-            {release.priority_evidence_url ? "View precedence evidence" : "View the dated GitHub release"}
-          </a></p>}
         </section>
         {edition && <>
           <h2 id="full-proof">Full proof</h2>
-          {proofOnGitHub ? <p><a href={leanProof.source}>Read the Lean proof on GitHub</a></p> : documents.map(document => (
+          {formalProofOnly && <p><a href={leanProof.source}>Read the Lean proof on GitHub</a></p>}
+          {documents.map(document => (
             <section className="proof-document" id={documentLinks[document.name].slice(1)}
               data-proof-version={release.version} data-proof-path={document.path}
               data-proof-sha256={document.sha256} data-reader-sha256={document.reader?.sha256} key={document.name}>

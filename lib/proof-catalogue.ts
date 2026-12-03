@@ -24,7 +24,6 @@ export const labels = {
   proof_status: { none: "No proof listed", proved: "Proved", disproved: "Disproved", partial: "Partially proved" },
   acceptance: { accepted: "Accepted", superseded: "Superseded", published: "Published" },
   source: { oeis: "OEIS", mathoverflow: "MathOverflow", arxiv: "arXiv", erdos: "Erdős Problems", literature: "Literature", original: "Original work", other: "Other" },
-  precedence: { first_known: "First known", independent: "Independent", superseded: "Superseded" },
   result_type: { proof_of_conjecture: "Proof of conjecture", disproof_counterexample: "Counterexample", construction: "Construction", bound: "Bound", exact_values: "Exact values", correction: "Correction", new_proof_of_known: "New proof of known result", formalization_of_known: "Formalization of known result" },
   scope: { full: "Full", partial: "Partial", supporting: "Supporting" },
   assurance: { lean_full: "Lean (full)", lean_partial: "Lean (partial)", exact_computation: "Exact computation", written_reviewed: "Written (independently reviewed)", written_only: "Written" },
@@ -37,12 +36,11 @@ export type ProofClassification = Omit<Categories, "problem_status" | "proof_sta
   subject_area: string;
   subject: string;
   claim_note?: string;
-  priority_evidence_url?: string;
 };
 
 export const categoryFilters = [
   ["importance_tier", "Importance"], ["status_before", "Status before"], ["source", "Source"],
-  ["precedence", "Precedence"], ["result_type", "Result type"],
+  ["result_type", "Result type"],
   ["scope", "Scope"], ["assurance", "Assurance"],
 ] as const;
 
@@ -62,11 +60,6 @@ export type Formalization = Pick<ProofClassification,
   conventions: string;
   result_url?: string;
 };
-
-export function normalizePrecedence(value: string) {
-  const precedence = value === "superseded_on_lefttosolve" ? "superseded" : value;
-  return Object.hasOwn(labels.precedence, precedence) ? precedence as Categories["precedence"] : undefined;
-}
 
 export function categoryLabel<K extends keyof Categories>(key: K, value?: Categories[K]) {
   const options: Record<string, string> = labels[key];

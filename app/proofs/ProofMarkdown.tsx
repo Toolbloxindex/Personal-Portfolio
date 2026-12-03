@@ -85,6 +85,7 @@ function useReaderWording() {
       if (node.type === "text") {
         node.value = node.value.replace(/\bPrior work\b/g, "Related results")
           .replace(/\bprior work\b/g, "earlier research")
+          .replace(/\bvertical precedence\b/g, "vertical order")
           .replace(/\bin question\b/g, "under consideration")
           .replace(/\bquestions?\b/gi, word => {
             const problem = word.toLowerCase().endsWith("s") ? "problems" : "problem";

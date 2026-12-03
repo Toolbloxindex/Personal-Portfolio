@@ -3,7 +3,7 @@ import { getFormalizations, getReleases, proofRepository, type ProofRelease } fr
 import { pageMetadata, siteAuthor, siteUrl, socialImage } from "./site-metadata";
 
 export const directoryTitle = "Mathematical proofs, counterexamples and formalizations";
-export const directoryDescription = "Explore mathematical proofs, counterexamples and Lean 4 formalizations. Find what each result establishes, how it was verified and which proofs await review.";
+export const directoryDescription = "Explore mathematical proofs, counterexamples and Lean 4 formalizations. Find what each result establishes and how it was verified.";
 
 export function proofAddresses(releases: ProofRelease[]) {
   const byPath = new Map(releases.map(release => [proofPath(release), release]));
@@ -28,9 +28,10 @@ export function proofAddresses(releases: ProofRelease[]) {
   const addresses = new Map<string, { release: ProofRelease; canonical: string }>();
   for (const [path, release] of byPath) addresses.set(path, { release, canonical: canonical(path) });
   for (const release of releases) {
-    if (!release.previous_commitment) continue;
+    if (!release.previous_commitment || release.commitment) continue;
     const alias = `/proofs/${release.previous_commitment}`;
-    if (!addresses.has(alias)) addresses.set(alias, { release, canonical: canonical(proofPath(release)) });
+    const previous = addresses.get(alias);
+    if (!previous || previous.release.commitment) addresses.set(alias, { release, canonical: canonical(proofPath(release)) });
   }
   return addresses;
 }
@@ -64,11 +65,11 @@ const assuranceText = {
 
 export function proofAssurance(release: ProofRelease) {
   const assurance = release.assurance ? assuranceText[release.assurance] : undefined;
-  return [assurance, release.commitment && "The full proof is pending review."].filter(Boolean).join(" ");
+  return [assurance, release.commitment && "The full proof is awaiting publication."].filter(Boolean).join(" ");
 }
 
 function proofLabel(release: ProofRelease) {
-  if (release.commitment) return "Proof pending review";
+  if (release.commitment) return "Proof awaiting publication";
   const result = release.result_type === "disproof_counterexample" ? "Counterexample" : "Proof";
   if (release.assurance === "lean_full") return `${result} verified in Lean 4`;
   if (release.assurance === "lean_partial") return `${result} with partial Lean 4 verification`;
