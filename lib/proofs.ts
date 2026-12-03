@@ -145,10 +145,13 @@ export async function getProofEdition(release: ProofRelease) {
     const prefix = `proof-editions/${release.version}/${release.result}/`;
     const reader = entry.reader;
     const name = reader.slice(prefix.length);
-    if (!reader.startsWith(prefix) ||
-        !(name === document.name || document.name === "PROOF.md" &&
-          (/^PROOF-[a-f0-9]{16}\.md$/.test(name) || /^v2-[1-9][0-9]*\/PROOF\.md$/.test(name))))
-      throw new Error(`Invalid reader path for ${document.path}`);
+    const valid = reader.startsWith(prefix) &&
+      (name === document.name || /^PROOF-[a-f0-9]{16}\.md$/.test(name) ||
+       document.name === "PROOF.md" && /^v2-[1-9][0-9]*\/PROOF\.md$/.test(name));
+    if (!valid) {
+      if (entry.pdf) throw new Error(`Invalid v2 reader path for ${document.path}`);
+      return document;
+    }
     const response = await fetchPublishedFile(reader);
     if (!response.ok) throw new Error(`Could not load the typeset edition ${reader} (${response.status})`);
     const bytes = Buffer.from(await response.arrayBuffer());
