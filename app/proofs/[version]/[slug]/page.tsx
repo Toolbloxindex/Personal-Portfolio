@@ -35,12 +35,6 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return { ...proofMetadata(canonicalRelease, canonical), other: { "proof-data-revision": proofData.revision } };
 }
 
-const precedenceNotes = {
-  first_known: "We found no solution that predates this work.",
-  independent: "An earlier or concurrent solution was found after this work was done.",
-  superseded: "Another solver submitted or had a solution accepted before ours.",
-};
-
 export default async function ProofPage({ params }: { params: Promise<Params> }) {
   const { release, canonicalRelease, canonical } = await findRelease(params);
   const pending = Boolean(release.commitment);
@@ -59,13 +53,6 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
   ]);
   const statement = release.statement_url ?? leanFiles.find(({ name }) => /(?:statement|claim)\.lean$/i.test(name))?.source;
   const method = release.method || overview;
-  const priorWork = pending ? undefined : release.priority_evidence?.find(item =>
-    !/lefttosolve|publication status|catalogue label/i.test(item),
-  );
-  const prior = priorWork?.replace(/^\d{4}-\d{2}-\d{2}\s+—\s+/, "").match(/^(.*?)\s+(https:\/\/\S+)$/);
-  const precedenceNote = release.precedence === "independent" && release.status_before === "known_result"
-    ? "An earlier proof of this result is known."
-    : release.precedence && precedenceNotes[release.precedence];
   const details = cardLine(release);
   return (
     <main id="main" className="main container">
@@ -105,11 +92,6 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
           </ProofMarkdown>}
           <p><a href="#full-proof">Read the full proof</a></p>
         </section>}
-        <section>
-          <h2>Prior work</h2>
-          {prior && <p><ProofMarkdown inline>{prior[1]}</ProofMarkdown>{" "}<a href={prior[2]}>Reference</a></p>}
-          {precedenceNote && <p>{precedenceNote}</p>}
-        </section>
         <section>
           <h2>Lean statement</h2>
           {statement && <p><a href={statement}>View the Lean statement on GitHub</a></p>}
