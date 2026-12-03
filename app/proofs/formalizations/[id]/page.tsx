@@ -89,12 +89,19 @@ export default async function FormalizationPage({ params }: Props) {
           <p><a href={entry.lean_file}>Lean statement on GitHub</a></p>
         </section>
         <p>Formalized with AI assistance. Explanatory text licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
-      </article> : <article>
+      </article> : <article className="prose proof-text">
+        <section>
+          <h2>Source problem</h2>
+          <p><a href={entry.source_url}>Original problem</a></p>
+        </section>
+        {entry.reading && <section>
+          <h2>What the formal statement says</h2>
+          <ProofMarkdown>{entry.reading}</ProofMarkdown>
+        </section>}
         <h2>Modelling conventions</h2>
         <ProofMarkdown>{entry.conventions}</ProofMarkdown>
         <div className="proof-actions">
           <a href={entry.lean_file}>Lean statement</a>
-          <a href={entry.source_url}>Source claim</a>
           {entry.result_url && <a href={entry.result_url}>Read result</a>}
         </div>
       </article>}

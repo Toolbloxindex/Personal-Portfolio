@@ -59,6 +59,7 @@ export type Formalization = Pick<ProofClassification,
   lean_file: string;
   conventions: string;
   result_url?: string;
+  reading?: string;
   publication?: {
     source_problem: string;
     source_year: string;
