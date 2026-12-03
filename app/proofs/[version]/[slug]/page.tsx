@@ -2,7 +2,7 @@ import { JsonLd } from "@/components/JsonLd";
 import proofData from "@/content/proof-data.json";
 import { getProofCatalogue, proofAssurance, proofMetadata, proofStructuredData } from "@/lib/proof-seo";
 import { BackLink } from "@/components/BackLink";
-import { cardLine, categoryLabel, cleanProofText, graffiti138Formalization } from "@/lib/proof-catalogue";
+import { cardLine, categoryLabel, cleanProofText, formalizationPath, graffiti138Formalization } from "@/lib/proof-catalogue";
 import ProofMarkdown from "../../ProofMarkdown";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -24,10 +24,15 @@ export async function generateStaticParams() {
 
 async function findRelease(params: Promise<Params>) {
   const { version, slug } = await params;
-  const { addresses } = await getProofCatalogue();
+  const { addresses, formalizations } = await getProofCatalogue();
   const page = addresses.get(`/proofs/${version}/${slug}`);
   if (!page) notFound();
-  return { ...page, canonicalRelease: addresses.get(page.canonical)!.release };
+  const canonicalRelease = addresses.get(page.canonical)!.release;
+  const resultAddresses = [`/proofs/${version}/${slug}`, page.canonical];
+  const formalization = formalizations.find(entry => entry.result_url && resultAddresses.some(
+    path => entry.result_url === `https://www.tomdco.com${path}` || entry.result_url === `https://tomdco.com${path}`,
+  ));
+  return { ...page, canonicalRelease, formalization };
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
@@ -36,7 +41,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 }
 
 export default async function ProofPage({ params }: { params: Promise<Params> }) {
-  const { release, canonicalRelease, canonical } = await findRelease(params);
+  const { release, canonicalRelease, canonical, formalization } = await findRelease(params);
   const source = `${proofRepository}/tree/${release.version}/results/${release.result}`;
   const [overview, edition] = await Promise.all([
     getProofOverview(release), release.commitment ? null : getProofEdition(release),
@@ -97,6 +102,7 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
         </section>}
         <section>
           <h2>Lean statement</h2>
+          {formalization && <p><Link href={formalizationPath(formalization.id)}>Read the formal statement</Link></p>}
           {statement && <p><a href={statement}>View the Lean statement on GitHub</a></p>}
           {leanFiles.some(file => file.source !== statement) && <ul>
             {leanFiles.filter(file => file.source !== statement).map(file => (

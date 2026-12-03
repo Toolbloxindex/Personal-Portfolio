@@ -59,6 +59,18 @@ export type Formalization = Pick<ProofClassification,
   lean_file: string;
   conventions: string;
   result_url?: string;
+  publication?: {
+    source_problem: string;
+    source_year: string;
+    formal_statement: string;
+    scope_notes: string;
+    checker_revision: string;
+    statement_sha256: string;
+    status: "open" | "proved_by_us" | "proved_elsewhere" | "lefttosolve_pr" | "merged_upstream";
+    pr_url?: string;
+    upstream_url?: string;
+    external_proof_url?: string;
+  };
 };
 
 export function categoryLabel<K extends keyof Categories>(key: K, value?: Categories[K]) {

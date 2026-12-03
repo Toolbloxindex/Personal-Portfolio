@@ -29,13 +29,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { ...formalizationMetadata(entry), other: { "proof-data-revision": proofData.revision } };
 }
 
+const statusLabels = {
+  open: "Open",
+  proved_by_us: "Proved by us",
+  proved_elsewhere: "Proved elsewhere",
+  lefttosolve_pr: "Filed with LeftToSolve",
+  merged_upstream: "Merged upstream",
+};
+
 export default async function FormalizationPage({ params }: Props) {
   const entry = await findFormalization(params);
+  const record = entry.publication;
   const classification = [
     tierLabel(entry.importance_tier), entry.subject,
     categoryLabel("problem_status", entry.problem_status),
-    categoryLabel("proof_status", entry.proof_status),
-    categoryLabel("acceptance", entry.acceptance),
+    ...(record ? [] : [
+      categoryLabel("proof_status", entry.proof_status),
+      categoryLabel("acceptance", entry.acceptance),
+    ]),
   ].filter(Boolean).join(" · ");
 
   return (
@@ -47,7 +58,38 @@ export default async function FormalizationPage({ params }: Props) {
         <h1 className="page-title">{entry.title}</h1>
         <p className="sub">{entry.importance_reason}</p>
       </header>
-      <article>
+      {record ? <article className="prose proof-text">
+        <section>
+          <h2>Source problem</h2>
+          <p><a href={entry.source_url}>Original problem</a> ({record.source_year})</p>
+          <ProofMarkdown>{record.source_problem}</ProofMarkdown>
+        </section>
+        <section>
+          <h2>What the formal statement says</h2>
+          <ProofMarkdown>{record.formal_statement}</ProofMarkdown>
+        </section>
+        <section>
+          <h2>Scope notes</h2>
+          <ProofMarkdown>{entry.conventions}</ProofMarkdown>
+          <ProofMarkdown>{record.scope_notes}</ProofMarkdown>
+        </section>
+        <section>
+          <h2>Status</h2>
+          <p>{entry.proof_status === "disproved" ? "Disproved by us" : statusLabels[record.status]}.
+            {entry.result_url && <> <a href={entry.result_url}>{entry.proof_status === "partial" ? "Read the partial result" : "Read our result"}</a>.</>}
+            {record.pr_url && <> <a href={record.pr_url}>LeftToSolve PR</a>.</>}
+            {record.upstream_url && <> <a href={record.upstream_url}>Upstream statement</a>.</>}
+            {record.external_proof_url && <> <a href={record.external_proof_url}>Upstream proof</a>.</>}
+          </p>
+        </section>
+        <section>
+          <h2>Verification</h2>
+          <p>Accepted by the official LeftToSolve checker at pin <code>{record.checker_revision}</code>.</p>
+          <p>Statement SHA-256 <code>{record.statement_sha256}</code></p>
+          <p><a href={entry.lean_file}>Lean statement on GitHub</a></p>
+        </section>
+        <p>Formalized with AI assistance. Explanatory text licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+      </article> : <article>
         <h2>Modelling conventions</h2>
         <ProofMarkdown>{entry.conventions}</ProofMarkdown>
         <div className="proof-actions">
@@ -55,7 +97,7 @@ export default async function FormalizationPage({ params }: Props) {
           <a href={entry.source_url}>Source claim</a>
           {entry.result_url && <a href={entry.result_url}>Read result</a>}
         </div>
-      </article>
+      </article>}
     </main>
   );
 }
