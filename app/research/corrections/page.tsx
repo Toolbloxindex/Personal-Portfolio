@@ -9,7 +9,7 @@ import ProofMarkdown from "../ProofMarkdown";
 export const dynamic = "force-static";
 
 export const metadata = {
-  ...pageMetadata("/proofs/corrections", "Corrections", "A dated record of corrections to published mathematical results."),
+  ...pageMetadata("/research/corrections", "Corrections", "A dated record of corrections to published mathematical results."),
   other: { "proof-data-revision": proofData.revision },
 };
 
@@ -28,12 +28,12 @@ function Claim({ value }: { value: PublishedClaim }) {
 export default async function CorrectionsPage() {
   const records = (await getCorrections()).slice().reverse();
   return <main id="main" className="main container">
-    <BackLink parent="/proofs" />
+    <BackLink parent="/research" />
     <header className="page-head"><h1 className="page-title">Corrections</h1></header>
     <div className="prose proof-text">
       {records.length === 0 && <p>No corrections have been published.</p>}
       {records.map(record => <article key={record.id} id={`correction-${record.id}`}>
-        <h2><Link href={`/proofs/${record.address}`}>
+        <h2><Link href={`/research/${record.address}`}>
           <ProofMarkdown inline preserveWording>{record.after.title}</ProofMarkdown>
         </Link></h2>
         <p><time dateTime={record.date}>{record.date}</time></p>

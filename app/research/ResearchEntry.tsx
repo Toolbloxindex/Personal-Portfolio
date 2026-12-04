@@ -1,0 +1,75 @@
+import type { ReactNode } from "react";
+import { BackLink } from "@/components/BackLink";
+import { plainProse } from "@/lib/research-entry";
+import { siteAuthor, siteUrl } from "@/lib/site-metadata";
+import ProofMarkdown from "./ProofMarkdown";
+import PublicationLicense from "./PublicationLicense";
+import ResearchBadges, { type Badged } from "./ResearchBadges";
+
+type Props = {
+  entry: Badged & { title: string };
+  description: string;
+  path: string;
+  sourceCode: string;
+  sourceLabel?: string;
+  pdf?: string;
+  doi?: string;
+  edition?: string;
+  extra?: { label: string; url: string }[];
+  result: ReactNode;
+  scope: ReactNode;
+  proof: ReactNode;
+  verification: ReactNode;
+  verificationLabel?: string;
+  references: ReactNode;
+  credits: ReactNode;
+  correctionId?: string;
+  back?: string;
+  children: ReactNode;
+};
+
+function bibValue(text: string) {
+  return text.replaceAll("\\", "\\textbackslash{}").replace(/[{}%&#_]/g, "\\$&");
+}
+
+export default function ResearchEntry({ entry, description, path, sourceCode, sourceLabel = "Source code / Lean", pdf, doi,
+  edition, extra, result, scope, proof, verification, verificationLabel, references, credits, correctionId,
+  back = "/research", children }: Props) {
+  const bibtex = [
+    `@misc{correia-${path.split("/").at(-1)},`,
+    `  author = {${siteAuthor.name}},`,
+    `  title = {${bibValue(plainProse(entry.title))}},`,
+    `  year = {${entry.published_at.slice(0, 4)}},`,
+    ...(edition ? [`  version = {${edition}},`] : []),
+    ...(doi ? [`  doi = {${doi}},`] : []),
+    `  url = {${siteUrl(path)}}`,
+    "}",
+  ].join("\n");
+  return <main id="main" className="main container research-entry">
+    {children}
+    <BackLink parent={back} />
+    <article data-claim-correction={correctionId}>
+      <header className="research-header">
+        <h1 className="page-title"><ProofMarkdown inline preserveWording>{entry.title}</ProofMarkdown></h1>
+        <p className="research-description">{description}</p>
+        <ResearchBadges entry={entry} verification={verificationLabel} />
+      </header>
+      <nav className="research-actions" aria-label="Publication actions">
+        {pdf && <a href={pdf}>PDF</a>}
+        {doi && <a href={`https://doi.org/${doi}`}>DOI</a>}
+        <a href={sourceCode}>{sourceLabel}</a>
+        <a href="#cite">Cite</a>
+        {extra?.map(({ label, url }) => <a href={url} key={url}>{label}</a>)}
+      </nav>
+      <div className="prose proof-text">
+        <section><h2>Result</h2>{result}</section>
+        <section><h2>Source and scope</h2>{scope}</section>
+        <section><h2 id="full-proof">Proof</h2>{proof}</section>
+        <section><h2>Verification</h2>{verification}</section>
+        <section><h2>References</h2>{references}</section>
+        <section><h2>Credits and license</h2>{credits}<PublicationLicense /></section>
+        <details id="cite" open><summary>BibTeX citation</summary><pre><code>{bibtex}</code></pre></details>
+      </div>
+    </article>
+  </main>;
+}

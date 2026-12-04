@@ -1,4 +1,5 @@
-import { catalogueName, classificationLabels, cleanProofText, formalizationPath, labels, proofPath, type Formalization } from "./proof-catalogue";
+import { entryDescription, plainProse } from "./research-entry";
+import { catalogueName, classificationLabels, formalizationPath, labels, proofPath, type Formalization } from "./proof-catalogue";
 import { getFormalizations, getReleases, proofRepository, type ProofRelease } from "./proofs";
 import { researchPapers, researchPaperPath, researchPaperPdf, type ResearchPaper } from "./research-papers";
 import { pageMetadata, siteAuthor, siteUrl, socialImage } from "./site-metadata";
@@ -34,7 +35,7 @@ export function proofAddresses(releases: ProofRelease[]) {
   for (const [path, release] of byPath) addresses.set(path, { release, canonical: canonical(path) });
   for (const release of releases) {
     if (!release.previous_commitment || release.commitment) continue;
-    const alias = `/proofs/${release.previous_commitment}`;
+    const alias = `/research/${release.previous_commitment}`;
     const previous = addresses.get(alias);
     if (!previous || previous.release.commitment) addresses.set(alias, { release, canonical: canonical(proofPath(release)) });
   }
@@ -82,77 +83,18 @@ function proofLabel(release: ProofRelease) {
   return result;
 }
 
-function plainProse(value: string) {
-  return cleanProofText(value)
-    .replace(/^(?:```|~~~)[^\n]*\n[\s\S]*?^(?:```|~~~)[^\n]*$/gm, " ")
-    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
-    .replace(/\$`([^`]+)`\$/g, "$$$1$$")
-    .replace(/`[^`]*`/g, " ")
-    .replace(/\\(?:operatorname|mathrm|mathbb|text)\{([^{}]*)\}/g, "$1")
-    .replace(/\\(?:geq?|leq?|neq?|cdot|times|in|to|ldots|dots|rho|pi|alpha|beta)(?![a-z])/g, token => ({
-      ge: " ≥ ", geq: " ≥ ", le: " ≤ ", leq: " ≤ ", ne: " ≠ ", neq: " ≠ ", cdot: "·", times: "×",
-      in: " ∈ ", to: " → ", ldots: "…", dots: "…", rho: "ρ", pi: "π", alpha: "α", beta: "β",
-    })[token.slice(1)] ?? token)
-    .replace(/\$|\*\*/g, "")
-    .replace(/\s+/g, " ").trim();
-}
-
-function sentence(value: string) {
-  return /[.!?]$/.test(value) ? value : `${value}.`;
-}
-
-export function proofClaim(release: ProofRelease) {
-  const claim = plainProse(release.what_this_settles || release.summary || release.title);
-  // Use the existing descriptive title when the claim needs typeset math.
-  return sentence(!claim || /\\[a-z]+|[{}]/i.test(claim) ? plainProse(release.title) : claim);
-}
-
-const proofContext = [
-  "See scope and sources.",
-  "See the source and scope.",
-  "See the source problem and scope.",
-  "See the source and verification details.",
-  "See the source problem and verification details.",
-  "See the original problem, scope and verification details.",
-  "Read the original problem, scope and proof verification records.",
-  "See the original problem, mathematical scope and verification details.",
-  "See the source problem, scope and verification details for this result.",
-];
-
-function describe(claims: string[], status: string, context: string[]) {
-  const descriptions = claims.map(claim => [claim, status].filter(Boolean).join(" "));
-  const candidates = [...descriptions, ...descriptions.flatMap(text => context.map(note => `${text} ${note}`))];
-  const complete = candidates.find(text => text.length >= 150 && text.length <= 160);
-  if (complete) return complete;
-
-  const overlong = descriptions.find(text => text.length > 160);
-  const text = overlong ? claims[descriptions.indexOf(overlong)] : candidates.find(text => text.length > 160);
-  if (!text) return candidates.at(-1)!;
-  const suffix = overlong && status ? ` ${status}` : "";
-  const limit = 159 - suffix.length;
-  const clipped = text.slice(0, limit);
-  const wholeWords = clipped.replace(/\s+\S*$/, "").replace(/[ ,;:.]+$/, "");
-  return `${wholeWords.length + suffix.length >= 149 ? wholeWords : clipped.trimEnd()}…${suffix}`;
-}
-
-export function proofHistory(release: ProofRelease) {
-  const reason = release.importance_reason ?? "";
-  return /^The .+ problem had no posted answer for .+ by the audit\.$/.test(reason) ? reason : "";
-}
-
 export function proofMetadata(release: ProofRelease, canonical: string) {
-  const history = proofHistory(release).replace(/^The .+ problem had no posted answer for /, "Unanswered for ");
-  const status = [proofAssurance(release), history].filter(Boolean).join(" ");
-  const metadata = pageMetadata(canonical, `${plainProse(release.title)} | ${proofLabel(release)}`,
-    describe([proofClaim(release), sentence(plainProse(release.title))], status, proofContext),
-    release.commitment ? undefined : release.date);
-  return { ...metadata, keywords: classificationLabels(release) };
+  return { ...pageMetadata(canonical, `${plainProse(release.title)} | ${proofLabel(release)}`,
+    entryDescription(release), release.commitment ? undefined : release.published_at), keywords: classificationLabels(release) };
+}
+
+export function formalizationDescription(entry: Formalization) {
+  return entryDescription({ title: entry.title, summary: entry.publication?.formal_statement || entry.reading });
 }
 
 export function formalizationMetadata(entry: Formalization) {
-  const metadata = pageMetadata(formalizationPath(entry.id), plainProse(entry.title),
-    describe([sentence(plainProse(entry.importance_reason))], "A formal statement in Lean 4.", ["See the source problem and modelling conventions."]));
-  return { ...metadata, keywords: classificationLabels(entry) };
+  return { ...pageMetadata(formalizationPath(entry.id), plainProse(entry.title), formalizationDescription(entry)),
+    keywords: classificationLabels(entry) };
 }
 
 const schema = "https://schema.org";
@@ -160,13 +102,13 @@ const schema = "https://schema.org";
 function breadcrumbs(name: string, path: string) {
   return {
     "@type": "BreadcrumbList",
-    itemListElement: [[siteAuthor.name, "/"], [catalogueName, "/proofs"], [name, path]].map(([name, path], index) => ({
+    itemListElement: [[siteAuthor.name, "/"], [catalogueName, "/research"], [name, path]].map(([name, path], index) => ({
       "@type": "ListItem", position: index + 1, name, item: siteUrl(path),
     })),
   };
 }
 
-function resultGraph(entry: { title: string; source_url?: string; subject?: string; date: string; date_modified?: string }, path: string,
+function resultGraph(entry: { title: string; source_url?: string; subject?: string; date: string; date_modified?: string; published_at: string }, path: string,
   properties: Record<string, unknown>) {
   const title = plainProse(entry.title);
   const url = siteUrl(path);
@@ -174,7 +116,7 @@ function resultGraph(entry: { title: string; source_url?: string; subject?: stri
     "@context": schema,
     "@graph": [{
       "@id": `${url}#result`, url, name: title, headline: title, author: siteAuthor,
-      datePublished: entry.date, dateModified: lastModified(entry), inLanguage: "en",
+      datePublished: entry.published_at, dateModified: entry.date_modified ?? entry.published_at, inLanguage: "en",
       about: { "@type": "Thing", name: entry.subject || title },
       ...(entry.source_url && /^https?:\/\//.test(entry.source_url) ? { citation: entry.source_url } : {}),
       ...properties,
@@ -187,10 +129,9 @@ export function proofStructuredData(release: ProofRelease, canonical: string) {
   const collection = !release.commitment && release.collection_doi
     ? `https://doi.org/${release.collection_doi}` : undefined;
   const repository = `${proofRepository}/tree/${release.version}/results/${release.result}`;
-  const description = [proofClaim(release), proofAssurance(release), proofHistory(release)].filter(Boolean).join(" ");
   return resultGraph(release, canonical, {
-    "@type": release.commitment ? "CreativeWork" : ["Article", "ScholarlyArticle"],
-    description,
+    "@type": release.commitment ? "CreativeWork" : "ScholarlyArticle",
+    description: entryDescription(release),
     keywords: classificationLabels(release),
     identifier: doi ? { "@type": "PropertyValue", propertyID: "DOI", value: release.doi, url: doi }
       : `${release.version}/${release.result}`,
@@ -201,7 +142,7 @@ export function proofStructuredData(release: ProofRelease, canonical: string) {
 
 export function formalizationStructuredData(entry: Formalization) {
   return resultGraph(entry, formalizationPath(entry.id), {
-    "@type": "CreativeWork", description: formalizationMetadata(entry).description, keywords: classificationLabels(entry),
+    "@type": "ScholarlyArticle", description: formalizationDescription(entry), keywords: classificationLabels(entry),
     identifier: entry.id, sameAs: entry.lean_file,
   });
 }
@@ -210,7 +151,7 @@ export function researchPaperStructuredData(paper: ResearchPaper) {
   const doi = `https://doi.org/${paper.doi}`;
   return resultGraph(paper, researchPaperPath(paper), {
     "@type": "ScholarlyArticle",
-    description: paper.summary,
+    description: entryDescription(paper),
     keywords: classificationLabels(paper),
     identifier: { "@type": "PropertyValue", propertyID: "DOI", value: paper.doi, url: doi },
     encoding: { "@type": "MediaObject", contentUrl: siteUrl(researchPaperPdf(paper)), encodingFormat: "application/pdf" },
@@ -222,7 +163,7 @@ export function directoryStructuredData(releases: ProofRelease[], formalizations
   const entries = [...researchPapers.map(paper => ({ name: paper.title, path: researchPaperPath(paper) })),
     ...releases.map(release => ({ name: release.title, path: proofPath(release) })),
     ...formalizations.map(entry => ({ name: entry.title, path: formalizationPath(entry.id) }))];
-  const url = siteUrl("/proofs");
+  const url = siteUrl("/research");
   return {
     "@context": schema, "@type": "CollectionPage", url, name: directoryTitle, description: directoryDescription,
     keywords: directoryKeywords,

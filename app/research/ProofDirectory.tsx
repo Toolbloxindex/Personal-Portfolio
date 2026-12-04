@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import type { ComponentProps } from "react";
-import { cardLine, categoryFilters, categoryLabel, formalizationFilters, formalizationPath, labels, proofPath, proofRepository, searchable, tierLabel, type Formalization } from "@/lib/proof-catalogue";
-import { researchPaperPath, researchPaperPdf, type ResearchPaper } from "@/lib/research-papers";
+import { categoryFilters, formalizationFilters, formalizationPath, labels, proofPath, searchable, type Formalization } from "@/lib/proof-catalogue";
+import { researchPaperPath, type ResearchPaper } from "@/lib/research-papers";
 import type { ProofRelease } from "@/lib/proofs";
+import { entryDescription, newestFirst } from "@/lib/research-entry";
+import ResearchBadges from "./ResearchBadges";
 import ProofMarkdown from "./ProofMarkdown";
 import ProofSearch from "./ProofSearch";
 
@@ -73,8 +75,7 @@ export function ProofDirectoryView({ results, statements, query }: Props & {
       const tier = (a.importance_tier ?? "Z").localeCompare(b.importance_tier ?? "Z");
       if (tier) return tier;
     }
-    return b.date.localeCompare(a.date) ||
-      ("version" in a && "version" in b ? b.version.localeCompare(a.version, "en", { numeric: true }) : 0);
+    return newestFirst(a, b) || cardPath(a).localeCompare(cardPath(b));
   });
 
   const pageCount = Math.max(1, Math.ceil(matches.length / size));
@@ -89,13 +90,13 @@ export function ProofDirectoryView({ results, statements, query }: Props & {
   const kind = formalizations ? "formalizations" : "";
   const state = { kind, q, ...filters, subject, sort, size: String(size) };
   const display = new URLSearchParams({ sort, size: String(size) });
-  const resultLink = `/proofs?${display}`;
+  const resultLink = `/research?${display}`;
   display.set("kind", "formalizations");
-  const formalizationLink = `/proofs?${display}`;
+  const formalizationLink = `/research?${display}`;
   function pageLink(number: number) {
     const params = new URLSearchParams(Object.entries(state).filter(([, value]) => value));
     params.set("page", String(number));
-    return `/proofs?${params}`;
+    return `/research?${params}`;
   }
 
   return (
@@ -143,7 +144,7 @@ export function ProofDirectoryView({ results, statements, query }: Props & {
       <ul className="proof-results">
         {matches.slice(offset, offset + size).map(entry => "lean_file" in entry
           ? <FormalizationCard key={entry.id} entry={entry} />
-          : <ResultCard key={resultPath(entry)} entry={entry} />)}
+          : <ResultCard key={cardPath(entry)} entry={entry} />)}
       </ul>
       {pageCount > 1 && <nav aria-label="Pagination" className="proof-pagination">
         {page > 1 ? <DirectoryLink rel="prev" href={pageLink(page - 1)}>Previous</DirectoryLink> : <span aria-disabled="true">Previous</span>}
@@ -152,7 +153,6 @@ export function ProofDirectoryView({ results, statements, query }: Props & {
           : <DirectoryLink key={number} aria-label={`Page ${number}`} href={pageLink(number)}>{number}</DirectoryLink>)}
         {page < pageCount ? <DirectoryLink rel="next" href={pageLink(page + 1)}>Next</DirectoryLink> : <span aria-disabled="true">Next</span>}
       </nav>}
-      {!formalizations && <div className="more-links"><a href="/proofs/feed.xml">Release feed (RSS)</a></div>}
     </>
   );
 }
@@ -164,51 +164,23 @@ function DirectoryLink({ href, ...props }: Omit<ComponentProps<typeof Link>, "hr
   }} />;
 }
 
-function resultPath(entry: DirectoryResult) {
+function cardPath(entry: DirectoryResult | Formalization) {
+  if ("lean_file" in entry) return formalizationPath(entry.id);
   return "slug" in entry ? researchPaperPath(entry) : proofPath(entry);
 }
 
 function ResultCard({ entry }: { entry: DirectoryResult }) {
-  const paper = "slug" in entry ? entry : null;
-  const url = resultPath(entry);
-  const commitment = "commitment" in entry && entry.commitment;
-  const summary = "what_this_settles" in entry && entry.what_this_settles || entry.summary;
-  const repository = "version" in entry ? `${proofRepository}/tree/${entry.version}/results/${entry.result}` : entry.repository;
-  return (
-    <li className="proof-entry">
-      <p className="proof-meta">{cardLine(entry) || "Categorization pending"}</p>
-      <h2><Link href={url} prefetch={false}>{entry.title}</Link></h2>
-      {entry.importance_reason && <p className="proof-reason">{entry.importance_reason}</p>}
-      <p><ProofMarkdown inline>{summary}</ProofMarkdown></p>
-      {entry.claim_note && <p className="proof-check">{entry.claim_note}</p>}
-      <div className="proof-actions">
-        <Link href={url} prefetch={false}>{paper ? "Read paper" : commitment ? "View result" : "Read proof"}</Link>
-        {!commitment && <a href={repository}>Verification files</a>}
-        {paper && <>
-          <a href={researchPaperPdf(paper)} download>Download PDF</a>
-          <a href={`https://doi.org/${paper.doi}`}>DOI</a>
-        </>}
-        <time dateTime={entry.date}>{entry.date}</time>
-      </div>
-    </li>
-  );
+  return <li className="proof-entry">
+    <h2><Link href={cardPath(entry)} prefetch={false}><ProofMarkdown inline preserveWording>{entry.title}</ProofMarkdown></Link></h2>
+    <p>{entryDescription(entry)}</p>
+    <ResearchBadges entry={entry} />
+  </li>;
 }
 
 function FormalizationCard({ entry }: { entry: Formalization }) {
-  const meta = [tierLabel(entry.importance_tier), entry.subject,
-    categoryLabel("problem_status", entry.problem_status), categoryLabel("proof_status", entry.proof_status)];
-  return (
-    <li className="proof-entry">
-      <p className="proof-meta">{meta.join(" · ")}</p>
-      <h2><Link href={formalizationPath(entry.id)}>{entry.title}</Link></h2>
-      <p className="proof-reason">{entry.importance_reason}</p>
-      <p><ProofMarkdown inline>{entry.conventions}</ProofMarkdown></p>
-      <div className="proof-actions">
-        <a href={entry.lean_file}>Lean statement</a>
-        <a href={entry.source_url}>Source claim</a>
-        {entry.result_url && <a href={entry.result_url}>Read result</a>}
-        <time dateTime={entry.date}>{entry.date}</time>
-      </div>
-    </li>
-  );
+  return <li className="proof-entry">
+    <h2><Link href={formalizationPath(entry.id)} prefetch={false}>{entry.title}</Link></h2>
+    <p>{entryDescription({ title: entry.title, summary: entry.publication?.formal_statement || entry.reading })}</p>
+    <ResearchBadges entry={entry} verification="Lean statement" />
+  </li>;
 }

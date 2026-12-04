@@ -34,14 +34,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={inter.variable} data-scroll-behavior="smooth">
-      <style
-        href="critical-header-styles"
-        precedence="default"
-      >{`/* critical: applied before the main stylesheet loads, prevents the mobile header/toggle flash on refresh. Mirrors --bg, --text and --header-h in globals.css. */
-        .menu-toggle{display:none;background:transparent;border:0;color:#f2eded}
-        @media(max-width:760px){.menu-toggle{display:inline-flex}}
-        .site-header{position:fixed;top:0;left:0;right:0;height:80px;background:#131010}
-      `}</style>
       <body>
         <Header />
         {children}

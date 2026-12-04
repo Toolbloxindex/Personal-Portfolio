@@ -4,7 +4,7 @@ import rehypeKatex from "rehype-katex";
 import remarkGfm from "remark-gfm";
 import type { Root } from "mdast";
 import { cleanProofText } from "@/lib/proof-catalogue";
-import "katex/dist/katex.min.css";
+
 
 // Preserve code examples while translating GitHub-specific and legacy math delimiters.
 function normalizeMath(text: string) {
@@ -124,22 +124,42 @@ function addProofAnchors(prefix?: string) {
   };
 }
 
-export default function ProofMarkdown({ children, inline = false, source, documentLinks, nestedHeadings = false, anchorPrefix, preserveWording }: {
+// Keep body headings inside the surrounding section and avoid skipped levels.
+function nestHeadings() {
+  return (tree: Root) => {
+    function headingsIn(node: Root | Root["children"][number]): Extract<Root["children"][number], { type: "heading" }>[] {
+      if (node.type === "heading") return [node];
+      return "children" in node ? node.children.flatMap(child => headingsIn(child as Root["children"][number])) : [];
+    }
+    const headings = headingsIn(tree);
+    const minimum = Math.min(...headings.map(heading => heading.depth));
+    let previous = 2;
+    for (const heading of headings) {
+      const level = Math.min(heading.depth - minimum + 3, previous + 1, 6);
+      heading.depth = level as typeof heading.depth;
+      previous = level;
+    }
+  };
+}
+
+export default function ProofMarkdown({ children, inline = false, source, documentLinks, nestedHeadings = true, anchorPrefix, preserveWording }: {
   children: string; inline?: boolean; source?: string; documentLinks?: Record<string, string>; nestedHeadings?: boolean; anchorPrefix?: string;
   preserveWording?: boolean;
 }) {
   return <Markdown remarkPlugins={[remarkGfm, remarkMath, omitLeanCode, [addProofAnchors, anchorPrefix],
-    ...(preserveWording ? [] : [useReaderWording])]} rehypePlugins={[rehypeKatex]} components={{
-    ...(inline ? { p: "span" as const } : {}),
-    ...(nestedHeadings ? { h1: "h3", h2: "h4", h3: "h5", h4: "h6", h5: "h6" } as const : {}),
+    ...(preserveWording ? [] : [useReaderWording]), ...(nestedHeadings && !inline ? [nestHeadings] : [])]} rehypePlugins={[rehypeKatex]}
+    components={{
+    ...(inline ? { p: "span", h1: "span", h2: "span", h3: "span", h4: "span", h5: "span", h6: "span" } as const : {}),
     code: ({ children, className }) => {
       const text = !preserveWording && typeof children === "string" && displayLeanTerm(children);
       return text || <code className={className}>{children}</code>;
     },
     a: ({ href, children }) => {
+      if (inline) return <span>{children}</span>;
       const local = href && documentLinks?.[href.replace(/^\.\//, "")];
       const target = local ?? (source && href && !href.startsWith("#") ? new URL(href, source).href : href);
-      return <a href={target}>{children}</a>;
+      const canonical = target?.replace(/^(https?:\/\/(?:www\.)?tomdco\.com)?\/proofs(?=[/?#]|$)/, "$1/research");
+      return <a href={canonical}>{children}</a>;
     },
   }}>{normalizeMath(preserveWording ? children : cleanProofText(children))}</Markdown>;
 }
