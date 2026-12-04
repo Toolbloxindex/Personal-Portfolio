@@ -61,6 +61,7 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
   const statement = release.statement_url ?? leanFiles.find(({ name }) => /(?:statement|claim)\.lean$/i.test(name))?.source;
   const parsed = documents.map(document => ({ document, sections: proofSections(document.text) }));
   const primary = revisedClaim ? undefined : parsed.at(0)?.sections;
+  const primarySource = documents.at(0)?.source;
   const claim = release.what_this_settles || release.summary || release.title;
   const sourceQuestion = !/^The linked source describes/.test(release.source_question ?? "") && release.source_question;
   const [scope, ...setup] = primary?.scope.split(/\n\s*\n/) ?? [];
@@ -78,13 +79,15 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
 
   return <ResearchEntry entry={release} description={entryDescription(release)} path={canonical} sourceCode={sourceCode}
     pdf={pdf} doi={doi} edition={release.version} correctionId={correction?.id}
-    result={<ProofMarkdown preserveWording>{[...statementSetup, primary?.result || claim].join("\n\n")}</ProofMarkdown>}
+    result={<ProofMarkdown source={primarySource} documentLinks={documentLinks} preserveWording>
+      {[...statementSetup, primary?.result || claim].join("\n\n")}
+    </ProofMarkdown>}
     scope={<>
-      {sourceQuestion && <ProofMarkdown preserveWording>{sourceQuestion}</ProofMarkdown>}
+      {sourceQuestion && <ProofMarkdown source={primarySource} documentLinks={documentLinks} preserveWording>{sourceQuestion}</ProofMarkdown>}
       {release.source_url && <p><a href={release.source_url}>Original problem or result</a>{release.source_credit && ` · ${release.source_credit}`}</p>}
-      {scope && scope !== sourceQuestion && <ProofMarkdown preserveWording>{scope}</ProofMarkdown>}
+      {scope && scope !== sourceQuestion && <ProofMarkdown source={primarySource} documentLinks={documentLinks} preserveWording>{scope}</ProofMarkdown>}
       {claim !== (primary?.result || claim) && <ProofMarkdown preserveWording>{claim}</ProofMarkdown>}
-      {!release.source_credit && sourceReference && <ProofMarkdown preserveWording>{sourceReference}</ProofMarkdown>}
+      {!release.source_credit && sourceReference && <ProofMarkdown source={primarySource} documentLinks={documentLinks} preserveWording>{sourceReference}</ProofMarkdown>}
     </>}
     proof={revisedClaim ? <>
       <p>The archived proof accompanies the earlier claim. See <a href={`/research/corrections#correction-${correction?.id}`}>the corrected claim</a>.</p>
@@ -116,9 +119,9 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
       {release.collection_doi && release.doi && <p><a href={`https://doi.org/${release.collection_doi}`}>Zenodo collection</a></p>}
     </>}
     credits={<>
-      {credit && <ProofMarkdown preserveWording>{credit}</ProofMarkdown>}
-      {provenance.filter(paragraph => paragraph !== credit).map(paragraph => <ProofMarkdown key={paragraph} preserveWording>{paragraph}</ProofMarkdown>)}
-      {primary?.credits ? <ProofMarkdown preserveWording>{primary.credits}</ProofMarkdown>
+      {credit && <ProofMarkdown source={primarySource} documentLinks={documentLinks} preserveWording>{credit}</ProofMarkdown>}
+      {provenance.filter(paragraph => paragraph !== credit).map(paragraph => <ProofMarkdown key={paragraph} source={primarySource} documentLinks={documentLinks} preserveWording>{paragraph}</ProofMarkdown>)}
+      {primary?.credits ? <ProofMarkdown source={primarySource} documentLinks={documentLinks} preserveWording>{primary.credits}</ProofMarkdown>
         : release.ai_assisted && <p>AI-assisted proof development, verification or exposition.</p>}
       {correction && <p>Corrected <time dateTime={correction.date}>{correction.date}</time>.{" "}
         <a href={`/research/corrections#correction-${correction.id}`}>See what changed</a>{" · "}
