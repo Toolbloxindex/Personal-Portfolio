@@ -1,7 +1,9 @@
-import { cleanProofText, proofPath, proofRepository, type Formalization, type ProofClassification } from "./proof-catalogue";
+import { cleanProofText, proofRepository, type Formalization, type ProofClassification } from "./proof-catalogue";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import legacyPublicationTimes from "@/content/legacy-publication-times.json";
+import { publicationTime, researchUrl } from "./research-entry";
 import proofData from "@/content/proof-data.json";
 import { proofPdfPath, zenodoProofPdfIndex, zenodoRecordId } from "./proof-pdf-path.mjs";
 
@@ -11,6 +13,7 @@ export type ProofRelease = Partial<ProofClassification> & {
   result: string;
   title: string;
   date: string;
+  published_at: string;
   date_modified?: string;
   summary: string;
   what_this_settles?: string;
@@ -27,11 +30,15 @@ export type ProofRelease = Partial<ProofClassification> & {
   explainer?: string;
   proof_documents?: string[];
   publication_license?: boolean;
+  ai_assisted?: boolean;
+  statement_credit?: string;
+  source_credit?: string;
   commitment?: boolean;
 };
 
-type LedgerEntry = { version: string; result: string; keywords?: string };
-type PortfolioEntry = Omit<ProofRelease, "commitment"> & { commitment?: { url: string } };
+type LedgerEntry = { version: string; result: string; date: string; keywords?: string };
+type PortfolioEntry = Omit<ProofRelease, "commitment" | "published_at"> & { commitment?: { url: string }; published_at?: string };
+const legacyTimes: Record<string, string> = legacyPublicationTimes;
 
 const rawSource = "https://raw.githubusercontent.com/Toolbloxindex/solved-problems";
 const immutableFetch = { cache: "force-cache", headers: { "User-Agent": "Toolbloxindex-LTS-Factory/1" } } as const;
@@ -61,8 +68,11 @@ async function loadManifest<T>(file: string): Promise<T[]> {
   return response.json();
 }
 
-export function getFormalizations() {
-  return loadManifest<Formalization>("formalizations.json");
+export async function getFormalizations() {
+  const rows = await loadManifest<Omit<Formalization, "published_at"> & { published_at?: string }>("formalizations.json");
+  return rows.map((row): Formalization => ({ ...row,
+    published_at: publicationTime(row.published_at ?? row.date), result_url: researchUrl(row.result_url),
+  }));
 }
 
 export type PublishedClaim = Pick<Partial<ProofClassification>, "scope" | "importance_tier" | "precedence" | "importance_reason" | "claim_note"> & {
@@ -103,7 +113,9 @@ export async function getReleases() {
     const commitment = Boolean(row.commitment && !row.proof_documents?.length);
     const publicFields = {
       version: row.version, result: row.result, date: row.date, date_modified: row.date_modified, title: row.title,
-      publication_license: row.publication_license,
+      published_at: publicationTime(row.published_at ?? legacyTimes[row.version] ?? record?.date ?? row.date),
+      publication_license: row.publication_license, ai_assisted: row.ai_assisted,
+      statement_credit: row.statement_credit, source_credit: row.source_credit,
       summary: cleanProofText(commitment ? row.what_this_settles || row.title : row.summary),
       what_this_settles: cleanProofText(row.what_this_settles ?? ""),
       source_question: cleanProofText(row.source_question ?? ""), statement_url: githubStatement(row.statement_url),
@@ -129,7 +141,7 @@ function githubStatement(url?: string) {
 export async function getProofOverview(release: ProofRelease) {
   if (release.explainer?.trim()) return release.explainer;
   try {
-    return await readFile(path.join(process.cwd(), "content", proofPath(release) + ".md"), "utf8");
+    return await readFile(path.join(process.cwd(), "content/proofs", release.version, `${release.result}.md`), "utf8");
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
     throw error;

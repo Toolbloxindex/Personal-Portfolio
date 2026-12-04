@@ -4,9 +4,13 @@ My personal portfolio website, showcasing my projects, startups, creative work, 
 
 ## Mathematical Research
 
-[Browse Mathematical Research](https://www.tomdco.com/proofs).
+[Browse Mathematical Research](https://www.tomdco.com/research).
 
-To publish a standalone paper, add its reviewed claim status, scope, tier, DOI and verification links to `lib/research-papers.ts`. Use a unique lowercase slug and put the released PDF at `public/proofs/<slug>.pdf`. The manifest generates `/proofs/<slug>`, its entry in the main listing, its canonical metadata and its sitemap entry. Update the archive README link and send IndexNow after verifying the deployed page and PDF. The paper's later editions keep the same site slug.
+To publish a standalone paper, add the reviewed result, claim status, scope, source credit, references, DOI, certificate and replay links to `lib/research-papers.ts`. Set `published_at` to the release timestamp in ISO 8601 UTC. Add the published PDF as `public/research/<slug>.pdf` and the readable proof or a faithful mathematical excerpt as `content/research/<slug>.md`. Use a unique lowercase slug and retain it across editions. The same template generates the page, canonical metadata, directory card, RSS item and sitemap URL.
+
+Link the archive README to `https://www.tomdco.com/research/<slug>`. Build and check the GitHub branch preview before promoting it. Verify the production page and PDF before submitting the canonical URL to IndexNow.
+
+Factory entries use the pinned `portfolio.json` and proof edition Markdown. The templates use `what_this_settles` or `summary` for the description, `published_at` for publication order, and published Markdown headings to place the theorem, proof, references and credits. The site exports static files to `out/`. Vercel handles the legacy `/proofs` redirects.
 
 ## Tech Stack
 
@@ -26,6 +30,6 @@ npm run dev
 
 This repository is public for viewing and educational purposes only.
 
-All rights reserved. The code, design, images, videos, and content in this repository may not be copied, modified, redistributed, or used in personal or commercial projects without explicit permission from the author.
+The licenses shown on Mathematical Research pages apply to those publications. Other rights are reserved. The remaining code, design, images, videos, and content in this repository may not be copied, modified, redistributed, or used in personal or commercial projects without explicit permission from the author.
 
 © 2026 Tomás Correia

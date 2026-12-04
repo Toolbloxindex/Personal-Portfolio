@@ -1,0 +1,17 @@
+Let $`h`$ denote the fold of the extracted negative $`K_4`$ core and $`t`$ the number of positive triangles in its bounded faces. We call $`h+t`$ its score. We first prove the common reduction, using the fold-14 part of the proof and its computation before applying the fold-16 part. The numbering of imported results follows the specified arXiv versions. A separate derivation checks the strictness and the case ranges.
+
+### Normalization and extraction
+
+Let $`K=K_{1,2,2,2}`$ with apex $`0`$ and opposite pairs $`\{i,-i\}`$ for $`i=1,2,3`$. A cover is a finite simple graph with a label map inducing a bijection on each vertex’s neighborhood. A fold-$`n`$ cover has $`n`$ vertices of each label. An octahedral triangle is a triangle of $`K`$ with one label from each opposite pair. Its lift is the union of the vertices and edges over the triangle. Each vertex of this lift has degree two within the lift, so its components are simple cycles. Their labels repeat in the order of the base triangle, and their lengths are multiples of three. A lift cycle is short when its length is three and long otherwise.
+
+## Computation
+
+### Cores and port quotas
+
+We enumerate the reduced maps $`X`$ on $`2a`$ vertices for $`2\le a\le5`$. The primary generator enumerates nonnegative square edge multiplicity matrices with each margin equal to three. It sorts rows to quotient by apex-side relabeling, retains connected graphs, and tries both cyclic orders at each cubic vertex. The orbits of dart reversal followed by vertex rotation are the faces of the orientable map. The map is spherical exactly when $`|F|=a+2`$ by Euler characteristic. A code rooted at a dart from the apex side, traversing by reversal and rotation, determines the whole map. The least such code quotients by bipartition-preserving oriented map isomorphism. The independent computation generates the matrices as unions of three perfect matchings and obtains face orbits by disjoint-set gluing. A cubic bipartite multigraph decomposes into three perfect matchings by Hall’s theorem and iteration. Thus the independent domain is also exhaustive.
+
+For each spherical map, every weak composition of $`b=h-a`$ over the $`3a`$ edges describes the bead counts. We try every choice of outer face and test the perimeter and shared-bead constraints from §3. For each pair of inner faces we use ANP25, Proposition 2, with $`q`$ the larger length divided by three. We canonicalize with the indicated outer face and bead weights preserved. We drop cores whose internal nontriangular faces all have length nine or whose perimeter forces the score above 11. The independent program places beads by multisets of edge indices and compares all canonical map records and all stage counts..
+
+### Results
+
+At score at most ten, each of the 14 quota-feasible cases has an empty two-tree disk. This proves Theorem 1 by the reduction for the minimum possible fold of 14. At score eleven, the 74 new cases all have $`(h,t)=(6,5)`$. They have occupancies $`(1,1,3)`$ in 40 cases and $`(1,2,2)`$ in 34, up to face order. Each has an empty required disk. Across the 40 three-tree disks, 22,968,576 single-tree endpoint tuples yield 358,704 fitting trees, with 167,969,420 port-compatible pairs and 254,262 separated pairs. None of the 40 compatibility graphs contains a three-clique. Both programs agree per disk and case. Thus all 88 quota-feasible cases have an empty required disk and the number of candidate global joins is zero. With Theorem 1 established, the reduction at minimum possible fold 16 proves Theorem 2.

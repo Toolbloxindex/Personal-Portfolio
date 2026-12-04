@@ -125,7 +125,7 @@ export const projects: Project[] = [
     year: "2026",
     role: "Independent mathematics research",
     summary: "I’m building an autonomous math research lab to explore how AI agents can tackle open conjectures.",
-    primaryLink: { label: "Mathematical Research", href: "/proofs" },
+    primaryLink: { label: "Mathematical Research", href: "/research" },
     stack: ["Python", "Lean"],
     links: [{ label: "Source and verification code", href: "https://github.com/Toolbloxindex/solved-problems", external: true }],
     body: [

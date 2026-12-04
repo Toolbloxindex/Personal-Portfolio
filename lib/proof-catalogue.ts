@@ -3,7 +3,7 @@ export const graffiti138Formalization = "https://github.com/EvanDashRust/Conject
 export const proofRepository = "https://github.com/Toolbloxindex/solved-problems";
 
 export function proofPath({ version, result }: { version: string; result: string }) {
-  return `/proofs/${version}/${result}`;
+  return `/research/${version}/${result}`;
 }
 
 export function cleanProofText(text: string) {
@@ -14,7 +14,7 @@ export function cleanProofText(text: string) {
 }
 
 export function formalizationPath(id: string) {
-  return `/proofs/formalizations/${encodeURIComponent(id)}`;
+  return `/research/formalizations/${encodeURIComponent(id)}`;
 }
 
 export const labels = {
@@ -56,8 +56,10 @@ export type Formalization = Pick<ProofClassification,
   id: string;
   title: string;
   date: string;
+  published_at: string;
   date_modified?: string;
   lean_file: string;
+  authored_by_us?: boolean;
   conventions: string;
   result_url?: string;
   reading?: string;

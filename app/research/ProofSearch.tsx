@@ -12,11 +12,11 @@ export default function ProofSearch({ children }: { children: ReactNode }) {
       if (typeof value === "string" && value.trim()) params.set(name, value.trim());
     }
     params.set("page", "1");
-    startTransition(() => window.history.replaceState(null, "", `/proofs?${params}`));
+    startTransition(() => window.history.replaceState(null, "", `/research?${params}`));
   }
 
   return (
-    <form action="/proofs" role="search" className="proof-filters" aria-busy={pending}
+    <form action="/research" role="search" className="proof-filters" aria-busy={pending}
       onSubmit={submit} onChange={event => {
         if (event.target instanceof HTMLSelectElement) event.currentTarget.requestSubmit();
       }}>

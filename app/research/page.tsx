@@ -10,16 +10,16 @@ import { researchPapers } from "@/lib/research-papers";
 import { pageMetadata } from "@/lib/site-metadata";
 import ProofDirectory, { ProofDirectoryView } from "./ProofDirectory";
 
-const directoryMetadata = pageMetadata("/proofs", directoryTitle, directoryDescription);
+const directoryMetadata = pageMetadata("/research", directoryTitle, directoryDescription);
 export const metadata: Metadata = {
   ...directoryMetadata,
   keywords: directoryKeywords,
-  alternates: { ...directoryMetadata.alternates, types: { "application/rss+xml": "/proofs/feed.xml" } },
+  alternates: { ...directoryMetadata.alternates, types: { "application/rss+xml": "/research/feed.xml" } },
 };
 
 export const dynamic = "force-static";
 
-const proofsProject = projects.find(project => project.primaryLink?.href === "/proofs");
+const proofsProject = projects.find(project => project.primaryLink?.href === "/research");
 const proofsProjectPath = proofsProject ? `/projects/${proofsProject.slug}` : null;
 
 export default async function ProofsPage() {
@@ -38,7 +38,6 @@ export default async function ProofsPage() {
       <header className="page-head">
         <h1 className="page-title">{catalogueName}</h1>
         <p className="sub">{directoryDescription} Published papers include a PDF and DOI.</p>
-        <Link href="/proofs/corrections">Corrections</Link>
       </header>
       <Suspense fallback={<ProofDirectoryView {...props} />}>
         <ProofDirectory {...props} />

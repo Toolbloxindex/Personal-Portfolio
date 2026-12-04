@@ -1,5 +1,6 @@
+import { entryDescription } from "@/lib/research-entry";
 import { classificationLabels, formalizationPath, proofPath, type ProofClassification } from "@/lib/proof-catalogue";
-import { directoryDescription, directoryTitle, getProofCatalogue, proofAssurance, proofClaim, proofHistory } from "@/lib/proof-seo";
+import { directoryDescription, directoryTitle, getProofCatalogue } from "@/lib/proof-seo";
 import { researchPapers, researchPaperPath } from "@/lib/research-papers";
 import { siteName, siteUrl } from "@/lib/site-metadata";
 
@@ -16,8 +17,8 @@ export async function GET() {
   const lines = [
     `# ${directoryTitle} by ${siteName}`, "", `> ${directoryDescription}`, "",
     "## Results", "",
-    ...researchPapers.map(paper => item(paper.title, researchPaperPath(paper), `${paper.summary} ${paper.claim_note}`, paper)),
-    ...proofs.map(proof => item(proof.title, proofPath(proof), [proofClaim(proof), proofAssurance(proof), proofHistory(proof)].filter(Boolean).join(" "), proof)),
+    ...researchPapers.map(paper => item(paper.title, researchPaperPath(paper), entryDescription(paper), paper)),
+    ...proofs.map(proof => item(proof.title, proofPath(proof), entryDescription(proof), proof)),
     "", "## Formalizations", "",
     ...formalizations.map(entry => item(entry.title, formalizationPath(entry.id), "Formal statement in Lean 4.", entry)), "",
   ];
