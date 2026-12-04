@@ -15,6 +15,7 @@ type Props = {
   pdf?: string;
   doi?: string;
   edition?: string;
+  publishedEdition?: { path: string; version: string; doi: string; pdf?: string };
   extra?: { label: string; url: string }[];
   result: ReactNode;
   scope: ReactNode;
@@ -33,7 +34,7 @@ function bibValue(text: string) {
 }
 
 export default function ResearchEntry({ entry, description, path, sourceCode, sourceLabel = "Source code / Lean", pdf, doi,
-  edition, extra, result, scope, proof, verification, verificationLabel, references, credits, correctionId,
+  edition, publishedEdition, extra, result, scope, proof, verification, verificationLabel, references, credits, correctionId,
   back = "/research", children }: Props) {
   const bibtex = [
     `@misc{correia-${path.split("/").at(-1)},`,
@@ -45,6 +46,9 @@ export default function ResearchEntry({ entry, description, path, sourceCode, so
     `  url = {${siteUrl(path)}}`,
     "}",
   ].join("\n");
+  const actionPdf = pdf ?? publishedEdition?.pdf;
+  const actionDoi = doi ?? publishedEdition?.doi;
+  const editionNote = publishedEdition ? "published-edition-note" : undefined;
   return <main id="main" className="main container research-entry">
     {children}
     <BackLink parent={back} />
@@ -55,12 +59,16 @@ export default function ResearchEntry({ entry, description, path, sourceCode, so
         <ResearchBadges entry={entry} verification={verificationLabel} />
       </header>
       <nav className="research-actions" aria-label="Publication actions">
-        {pdf && <a href={pdf}>PDF</a>}
-        {doi && <a href={`https://doi.org/${doi}`}>DOI</a>}
+        {actionPdf && <a href={actionPdf} aria-describedby={editionNote}>PDF</a>}
+        {actionDoi && <a href={`https://doi.org/${actionDoi}`} aria-describedby={editionNote}>DOI</a>}
         <a href={sourceCode}>{sourceLabel}</a>
         <a href="#cite">Cite</a>
         {extra?.map(({ label, url }) => <a href={url} key={url}>{label}</a>)}
       </nav>
+      {publishedEdition && <p className="research-publication-note" id={editionNote}>
+        {actionPdf ? "PDF and DOI are for " : "The DOI is for "}
+        <a href={publishedEdition.path}>the published edition ({publishedEdition.version})</a>.
+      </p>}
       <div className="prose proof-text">
         <section><h2>Result</h2>{result}</section>
         <section><h2>Source and scope</h2>{scope}</section>

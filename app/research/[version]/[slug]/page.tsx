@@ -1,4 +1,5 @@
 import { JsonLd } from "@/components/JsonLd";
+import archivedPublications from "@/content/archived-publication-links.json";
 import proofData from "@/content/proof-data.json";
 import { formalizationPath, graffiti138Formalization, proofPath } from "@/lib/proof-catalogue";
 import { getProofCatalogue, proofAssurance, proofMetadata, proofStructuredData } from "@/lib/proof-seo";
@@ -15,6 +16,7 @@ export const dynamic = "force-static";
 export const dynamicParams = false;
 
 type Params = { version: string; slug: string };
+const publishedEditions: Record<string, string> = archivedPublications;
 
 export async function generateStaticParams() {
   const { addresses } = await getProofCatalogue();
@@ -33,7 +35,9 @@ async function findRelease(params: Promise<Params>) {
   const canonicalRelease = addresses.get(page.canonical)!.release;
   const resultAddresses = [path, page.canonical].flatMap(address => [siteUrl(address), `https://tomdco.com${address}`]);
   const formalization = formalizations.find(entry => entry.result_url && resultAddresses.includes(entry.result_url));
-  return { ...page, canonicalRelease, formalization };
+  const publishedPath = publishedEditions[path];
+  const publishedRelease = addresses.get(publishedPath)?.release;
+  return { ...page, canonicalRelease, formalization, publishedPath, publishedRelease };
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
@@ -42,7 +46,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 }
 
 export default async function ProofPage({ params }: { params: Promise<Params> }) {
-  const { release, canonicalRelease, canonical, formalization } = await findRelease(params);
+  const { release, canonicalRelease, canonical, formalization, publishedPath, publishedRelease } = await findRelease(params);
   const source = `${proofRepository}/tree/${release.version}/results/${release.result}`;
   const [edition, corrections] = await Promise.all([
     release.commitment ? null : getProofEdition(release), getCorrections(),
@@ -76,9 +80,15 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
   const credit = release.statement_credit || primary?.statementCredit || parsed.flatMap(({ sections }) =>
     sections.scope.match(/[^\n]*\bstatement (?:credited to|by) [^\n]*/gi) ?? []).at(0);
   const doi = release.doi ?? release.collection_doi;
+  const publishedEdition = !pdf && !doi && publishedRelease?.doi && !publishedRelease.commitment ? {
+    path: publishedPath,
+    version: publishedRelease.version,
+    doi: publishedRelease.doi,
+    pdf: (await getProofEdition(publishedRelease)).pdf ?? await getZenodoProofPdf(publishedRelease.doi),
+  } : undefined;
 
   return <ResearchEntry entry={release} description={entryDescription(release)} path={canonical} sourceCode={sourceCode}
-    pdf={pdf} doi={doi} edition={release.version} correctionId={correction?.id}
+    pdf={pdf} doi={doi} publishedEdition={publishedEdition} edition={release.version} correctionId={correction?.id}
     result={<ProofMarkdown source={primarySource} documentLinks={documentLinks} preserveWording>
       {[...statementSetup, primary?.result || claim].join("\n\n")}
     </ProofMarkdown>}
