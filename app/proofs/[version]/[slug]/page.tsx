@@ -48,6 +48,9 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
     getProofOverview(release), release.commitment ? null : getProofEdition(release), getCorrections(),
   ]);
   const history = corrections.filter(entry => entry.address === `${release.version}/${release.result}`);
+  const paperEdition = release.verification?.includes(
+    `[Download the paper PDF](/proof-pdfs/${release.version}/${release.result}.pdf)`,
+  ) ?? false;
   const correction = history.at(-1);
   const revisedClaim = history.some(entry => entry.claim_changed);
   const republished = history.some(entry => entry.republished_doi && entry.republished_doi === release.doi);
@@ -102,7 +105,7 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
             {correction && <><dt>Precedence</dt><dd>{categoryLabel("precedence", correction.after.precedence)}</dd></>}
           </dl>
           {release.claim_note && <ProofMarkdown>{release.claim_note}</ProofMarkdown>}
-          {release.verification && <ProofMarkdown>{release.verification}</ProofMarkdown>}
+          {release.verification && <ProofMarkdown preserveWording={paperEdition}>{release.verification}</ProofMarkdown>}
           {release.importance_reason && <ProofMarkdown>{release.importance_reason}</ProofMarkdown>}
         </section>
         {!revisedClaim && (method || edition) && <section>
@@ -129,7 +132,7 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
         {revisedClaim ? <section>
           <h2 id="full-proof">Archived proof</h2>
           <p><a href={source}>Tagged proof and verification files</a></p>
-          {pdf && <p><a href={pdf}>{republished ? "Download PDF" : "Original PDF"}</a></p>}
+          {pdf && <p><a href={pdf}>{republished || paperEdition ? "Download PDF" : "Original PDF"}</a></p>}
           {documents.map(document => <p key={document.name}><a href={document.reader?.url ?? document.source}>
             Archived {document.name}
           </a></p>)}
