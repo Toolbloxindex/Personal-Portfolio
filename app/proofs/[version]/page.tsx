@@ -7,6 +7,7 @@ import { researchPaperStructuredData } from "@/lib/proof-seo";
 import { researchPapers, researchPaperPath, researchPaperPdf } from "@/lib/research-papers";
 import { pageMetadata, siteAuthor, siteUrl } from "@/lib/site-metadata";
 import ProofMarkdown from "../ProofMarkdown";
+import PublicationLicense from "../PublicationLicense";
 
 export const dynamic = "force-static";
 export const dynamicParams = false;
@@ -53,6 +54,7 @@ export default async function ResearchPaperPage({ params }: { params: Promise<Pa
         <p>{siteAuthor.name} · Independent researcher · Version {paper.edition}</p>
       </header>
       <article className="prose proof-text">
+        {(paper.importance_tier === "B" || !paper.publishedBeforeLicenseLine) && <PublicationLicense />}
         <h2>Claim status</h2>
         <p>{paper.claim_note}</p>
         <ul>
@@ -70,7 +72,7 @@ export default async function ResearchPaperPage({ params }: { params: Promise<Pa
         {paper.certificateSha256 && <>
           <h2>Data and code availability</h2>
           <p>Certificate archive SHA-256 <code style={{ overflowWrap: "anywhere" }}>{paper.certificateSha256}</code>.</p>
-          <p>The paper is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and the code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>.</p>
+          {paper.importance_tier !== "B" && paper.publishedBeforeLicenseLine && <p>The paper is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and the code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>.</p>}
         </>}
         <h2>How to cite</h2>
         <p>{siteAuthor.name}. <cite>{paper.title}</cite>. Version {paper.edition}, {paper.date.slice(0, 4)}. Zenodo. <a href={doiUrl}>{paper.doi}</a>.</p>

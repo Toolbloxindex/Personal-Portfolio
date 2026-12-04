@@ -26,6 +26,7 @@ export type ProofRelease = Partial<ProofClassification> & {
   collection_doi?: string;
   explainer?: string;
   proof_documents?: string[];
+  publication_license?: boolean;
   commitment?: boolean;
 };
 
@@ -78,6 +79,7 @@ export type ProofCorrection = {
   after: PublishedClaim;
   edition: string;
   claim_changed: boolean;
+  republished_doi?: string;
 };
 
 export function getCorrections() {
@@ -101,6 +103,7 @@ export async function getReleases() {
     const commitment = Boolean(row.commitment && !row.proof_documents?.length);
     const publicFields = {
       version: row.version, result: row.result, date: row.date, date_modified: row.date_modified, title: row.title,
+      publication_license: row.publication_license,
       summary: cleanProofText(commitment ? row.what_this_settles || row.title : row.summary),
       what_this_settles: cleanProofText(row.what_this_settles ?? ""),
       source_question: cleanProofText(row.source_question ?? ""), statement_url: githubStatement(row.statement_url),

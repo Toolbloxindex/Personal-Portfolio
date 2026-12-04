@@ -7,6 +7,7 @@ import { BackLink } from "@/components/BackLink";
 import { categoryLabel, tierLabel } from "@/lib/proof-catalogue";
 import { getFormalizations } from "@/lib/proofs";
 import ProofMarkdown from "../../ProofMarkdown";
+import PublicationLicense from "../../PublicationLicense";
 
 export const dynamic = "force-static";
 export const dynamicParams = false;
@@ -40,6 +41,7 @@ const statusLabels = {
 export default async function FormalizationPage({ params }: Props) {
   const entry = await findFormalization(params);
   const record = entry.publication;
+  const licensed = entry.importance_tier === "B" || entry.publication_license || entry.date > "2026-12-04";
   const classification = [
     tierLabel(entry.importance_tier), entry.subject,
     categoryLabel("problem_status", entry.problem_status),
@@ -59,6 +61,7 @@ export default async function FormalizationPage({ params }: Props) {
         <p className="sub">{entry.importance_reason}</p>
       </header>
       {record ? <article className="prose proof-text">
+        {licensed && <PublicationLicense />}
         <section>
           <h2>Source problem</h2>
           <p><a href={entry.source_url}>Original problem</a> ({record.source_year})</p>
@@ -88,8 +91,9 @@ export default async function FormalizationPage({ params }: Props) {
           <p>Statement SHA-256 <code>{record.statement_sha256}</code></p>
           <p><a href={entry.lean_file}>Lean statement on GitHub</a></p>
         </section>
-        <p>Formalized with AI assistance. Explanatory text licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+        <p>Formalized with AI assistance.{!licensed && <> Explanatory text licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</>}</p>
       </article> : <article className="prose proof-text">
+        {licensed && <PublicationLicense />}
         <section>
           <h2>Source problem</h2>
           <p><a href={entry.source_url}>Original problem</a></p>

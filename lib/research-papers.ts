@@ -17,6 +17,7 @@ export type ResearchPaper = Pick<ProofClassification,
   files: { label: string; url: string }[];
   keywords?: string;
   previousDoi?: string;
+  publishedBeforeLicenseLine?: true;
   certificateSha256?: string;
 };
 
@@ -25,6 +26,7 @@ export const researchPapers: ResearchPaper[] = [
     slug: "negami-fold14",
     title: "A computer-assisted exclusion of 14-fold planar covers of K₁,₂,₂,₂",
     date: "2026-12-04",
+    publishedBeforeLicenseLine: true,
     edition: "1.2",
     doi: "10.5281/zenodo.24843416",
     previousDoi: "10.5281/zenodo.24842695",
@@ -54,6 +56,7 @@ export const researchPapers: ResearchPaper[] = [
     slug: "integer-complexity-a52",
     title: "Integer complexity of 2ᵃ 3ᵇ through a = 52 (computer-verified)",
     date: "2026-12-04",
+    publishedBeforeLicenseLine: true,
     edition: "1.0",
     doi: "10.5281/zenodo.24842952",
     importance_tier: "C",

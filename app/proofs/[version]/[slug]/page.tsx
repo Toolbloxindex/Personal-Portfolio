@@ -4,6 +4,7 @@ import { getProofCatalogue, proofAssurance, proofMetadata, proofStructuredData }
 import { BackLink } from "@/components/BackLink";
 import { cardLine, categoryLabel, cleanProofText, formalizationPath, graffiti138Formalization } from "@/lib/proof-catalogue";
 import ProofMarkdown from "../../ProofMarkdown";
+import PublicationLicense from "../../PublicationLicense";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -49,6 +50,7 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
   const history = corrections.filter(entry => entry.address === `${release.version}/${release.result}`);
   const correction = history.at(-1);
   const revisedClaim = history.some(entry => entry.claim_changed);
+  const republished = history.some(entry => entry.republished_doi && entry.republished_doi === release.doi);
   const pdf = edition && (edition.pdf ?? await getZenodoProofPdf(release.doi));
   const documents = edition?.written ?? [];
   const leanFiles = edition?.formal ?? [];
@@ -77,6 +79,7 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
         </a></p>}
       </header>
       <article className="prose proof-text" data-claim-correction={correction?.id}>
+        {(release.importance_tier === "B" || release.publication_license || release.date > "2026-12-04") && <PublicationLicense />}
         {correction && <p>Corrected <time dateTime={correction.date}>{correction.date}</time>.{" "}
           <Link href={`/proofs/corrections#correction-${correction.id}`}>See what changed</Link>{" · "}
           <a href={`${proofRepository}/blob/${proofData.revision}/${correction.edition}`}>Corrected GitHub edition</a>
@@ -126,7 +129,7 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
         {revisedClaim ? <section>
           <h2 id="full-proof">Archived proof</h2>
           <p><a href={source}>Tagged proof and verification files</a></p>
-          {pdf && <p><a href={pdf}>Original PDF</a></p>}
+          {pdf && <p><a href={pdf}>{republished ? "Download PDF" : "Original PDF"}</a></p>}
           {documents.map(document => <p key={document.name}><a href={document.reader?.url ?? document.source}>
             Archived {document.name}
           </a></p>)}
