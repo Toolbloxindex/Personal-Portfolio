@@ -23,6 +23,40 @@ export type ResearchPaper = Pick<ProofClassification,
 
 export const researchPapers: ResearchPaper[] = [
   {
+    "slug": "geodetic-blocks-diameter-three",
+    "title": "A computer-verified census of geodetic blocks of diameter three beyond order 25",
+    "date": "2026-12-04",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24845422",
+    "claim_note": "Computer-verified, two independent implementations, no human expert check.",
+    "summary": "We exhaust all possible shortest-path trees and same-layer edge completions at orders 26, 27, 28, and 29, finding no finite simple 2-connected geodetic graph of diameter exactly three and minimum degree at least three. Computer-verified, two independent implementations, no human expert check.",
+    "aiUse": "OpenAI Codex (GPT-6 family) developed the search and coverage audit, ran both implementations and the controls, checked the references, and drafted the paper. Claude scoped the research and continuation. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/2d2ac70fad919e26b5bf7bfe4d8f5c875a27a213/research/geodetic-blocks-diameter-three",
+    "certificateSha256": "77c939102b37ce3747e9fc3099fc0244608431ea28341899e43a189bf388ec5d",
+    "importance_tier": "C",
+    "status_before": "conjecture",
+    "source": "literature",
+    "source_url": "https://doi.org/10.1016/j.ejc.2023.103886",
+    "result_type": "bound",
+    "scope": "partial",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics",
+    "subject": "Graph theory",
+    "keywords": "geodetic graphs, graph census, unique shortest paths, diameter three, exhaustive search",
+    "files": [
+      {
+        "label": "Download certificates and replay code",
+        "url": "https://zenodo.org/records/24845422/files/geodetic-blocks-diameter-three-certificates.tar.gz?download=1"
+      },
+      {
+        "label": "Download the LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24845422/files/geodetic-blocks-diameter-three-sources.tar.gz?download=1"
+      }
+    ],
+    "theorem": "At each of orders 26, 27, 28, and 29, there are zero isomorphism classes of finite simple 2-connected geodetic graphs of diameter exactly three and minimum degree at least three. In combination with the prior census, any such graph has at least 30 vertices.",
+    "importance_reason": "Extends the published exclusion through order 29 and raises the necessary order of a possible example to 30."
+  },
+  {
     slug: "negami-fold14",
     title: "A computer-assisted exclusion of planar covers of K₁,₂,₂,₂ below fold 18",
     date: "2026-12-04",
