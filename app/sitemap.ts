@@ -14,5 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [{ url: siteUrl("/") }, { url: siteUrl("/proofs"), lastModified: latest },
     { url: siteUrl("/proofs/corrections"), lastModified: corrections.map(entry => entry.date).sort().at(-1) },
     { url: siteUrl("/research/negami-fold14"), lastModified: "2026-12-04" },
+    { url: siteUrl("/research"), lastModified: "2026-12-04" },
+    { url: siteUrl("/research/integer-complexity-a52"), lastModified: "2026-12-04" },
     ...entries];
 }
