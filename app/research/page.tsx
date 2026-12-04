@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import Link from "next/link";
 import { BackLink } from "@/components/BackLink";
 import { projects } from "@/lib/data";
@@ -8,7 +7,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { directoryDescription, directoryKeywords, directoryStructuredData, directoryTitle, getProofCatalogue } from "@/lib/proof-seo";
 import { researchPapers } from "@/lib/research-papers";
 import { pageMetadata } from "@/lib/site-metadata";
-import ProofDirectory, { ProofDirectoryView } from "./ProofDirectory";
+import ProofDirectory from "./ProofDirectory";
 
 const directoryMetadata = pageMetadata("/research", directoryTitle, directoryDescription);
 export const metadata: Metadata = {
@@ -39,9 +38,7 @@ export default async function ProofsPage() {
         <h1 className="page-title">{catalogueName}</h1>
         <p className="sub">{directoryDescription} Published papers include a PDF and DOI.</p>
       </header>
-      <Suspense fallback={<ProofDirectoryView {...props} />}>
-        <ProofDirectory {...props} />
-      </Suspense>
+      <ProofDirectory {...props} />
     </main>
     {/* Keep the statement links available to readers without JavaScript. */}
     <noscript>
