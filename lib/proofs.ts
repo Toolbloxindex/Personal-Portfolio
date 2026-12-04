@@ -96,13 +96,34 @@ export function getCorrections() {
   return loadManifest<ProofCorrection>("corrections.json");
 }
 
+const releaseTimes = new Map<string, Promise<string>>();
+
+function githubPublicationTime(version: string) {
+  let stamp = releaseTimes.get(version);
+  if (!stamp) {
+    // During migration, an older publisher can advance the pin before it emits timestamps.
+    stamp = fetch(`https://api.github.com/repos/Toolbloxindex/solved-problems/releases/tags/${version}`, {
+      ...immutableFetch, signal: AbortSignal.timeout(10_000),
+    }).then(async response => {
+      if (!response.ok) throw new Error(`Could not load publication time for ${version} (${response.status})`);
+      const release = await response.json();
+      if (release.tag_name !== version || typeof release.published_at !== "string") {
+        throw new Error(`Missing publication time for ${version}`);
+      }
+      return publicationTime(release.published_at);
+    });
+    releaseTimes.set(version, stamp);
+  }
+  return stamp;
+}
+
 export async function getReleases() {
   const [rows, ledger] = await Promise.all([
     loadManifest<PortfolioEntry>("portfolio.json"),
     loadManifest<LedgerEntry>("publications.json"),
   ]);
   const publications = new Map(ledger.map(row => [`${row.version}/${row.result}`, row]));
-  const releases = rows.map((row): ProofRelease => {
+  const releases = await Promise.all(rows.map(async (row): Promise<ProofRelease> => {
     if (!/^v\d+\.\d+\.\d+$/.test(row.version) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(row.result))
       throw new Error("Invalid proof address");
     if (row.reader_version && !/^v\d+\.\d+\.\d+$/.test(row.reader_version))
@@ -111,9 +132,12 @@ export async function getReleases() {
       throw new Error("Invalid previous commitment address");
     const record = publications.get(`${row.version}/${row.result}`);
     const commitment = Boolean(row.commitment && !row.proof_documents?.length);
+    const timestamp = row.published_at ?? legacyTimes[row.version] ?? (
+      !commitment && /^v0\.0\.\d{12}$/.test(row.version) ? await githubPublicationTime(row.version) : record?.date ?? row.date
+    );
     const publicFields = {
       version: row.version, result: row.result, date: row.date, date_modified: row.date_modified, title: row.title,
-      published_at: publicationTime(row.published_at ?? legacyTimes[row.version] ?? record?.date ?? row.date),
+      published_at: publicationTime(timestamp),
       publication_license: row.publication_license, ai_assisted: row.ai_assisted,
       statement_credit: row.statement_credit, source_credit: row.source_credit,
       summary: cleanProofText(commitment ? row.what_this_settles || row.title : row.summary),
@@ -130,7 +154,7 @@ export async function getReleases() {
       previous_version: row.previous_version, reader_version: row.reader_version, previous_commitment: row.previous_commitment, proof_documents: row.proof_documents,
       doi: row.doi && /^10\.\d{4,9}\/[!-~]+$/.test(row.doi) ? row.doi : undefined,
       collection_doi: row.collection_doi && zenodoRecordId(row.collection_doi) ? row.collection_doi : undefined };
-  });
+  }));
   return releases.reverse();
 }
 
