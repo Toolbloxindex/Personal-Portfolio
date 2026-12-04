@@ -55,13 +55,33 @@ function fetchPublishedFile(file: string) {
 
 async function loadManifest<T>(file: string): Promise<T[]> {
   const response = await fetchPublishedFile(file);
-  if (file === "formalizations.json" && response.status === 404) return [];
+  if (["formalizations.json", "corrections.json"].includes(file) && response.status === 404) return [];
   if (!response.ok) throw new Error(`Could not load ${file}`);
   return response.json();
 }
 
 export function getFormalizations() {
   return loadManifest<Formalization>("formalizations.json");
+}
+
+export type PublishedClaim = Pick<Partial<ProofClassification>, "scope" | "importance_tier" | "precedence" | "importance_reason" | "claim_note"> & {
+  title: string;
+  what_this_settles: string;
+};
+
+export type ProofCorrection = {
+  id: string;
+  address: string;
+  date: string;
+  reason: string;
+  before: PublishedClaim;
+  after: PublishedClaim;
+  edition: string;
+  claim_changed: boolean;
+};
+
+export function getCorrections() {
+  return loadManifest<ProofCorrection>("corrections.json");
 }
 
 export async function getReleases() {

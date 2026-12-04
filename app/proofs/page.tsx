@@ -37,6 +37,7 @@ export default async function ProofsPage() {
       <header className="page-head">
         <h1 className="page-title">{catalogueName}</h1>
         <p className="sub">AI-assisted proofs, counterexamples and formal statements, with sources and verification details.</p>
+        <Link href="/proofs/corrections">Corrections</Link>
       </header>
       <Suspense fallback={<ProofDirectoryView {...props} />}>
         <ProofDirectory {...props} />

@@ -1,0 +1,49 @@
+import Link from "next/link";
+import { BackLink } from "@/components/BackLink";
+import { categoryLabel, tierLabel } from "@/lib/proof-catalogue";
+import { getCorrections, type PublishedClaim } from "@/lib/proofs";
+import { pageMetadata } from "@/lib/site-metadata";
+import proofData from "@/content/proof-data.json";
+import ProofMarkdown from "../ProofMarkdown";
+
+export const dynamic = "force-static";
+
+export const metadata = {
+  ...pageMetadata("/proofs/corrections", "Corrections", "A dated record of corrections to published mathematical results."),
+  other: { "proof-data-revision": proofData.revision },
+};
+
+function Claim({ value }: { value: PublishedClaim }) {
+  const labels = [categoryLabel("scope", value.scope), tierLabel(value.importance_tier),
+    categoryLabel("precedence", value.precedence)].filter(Boolean);
+  return <>
+    <p><strong><ProofMarkdown inline preserveWording>{value.title}</ProofMarkdown></strong></p>
+    <ProofMarkdown preserveWording>{value.what_this_settles}</ProofMarkdown>
+    {value.claim_note && <ProofMarkdown preserveWording>{value.claim_note}</ProofMarkdown>}
+    <p>{labels.join(" · ")}</p>
+    {value.importance_reason && <ProofMarkdown preserveWording>{value.importance_reason}</ProofMarkdown>}
+  </>;
+}
+
+export default async function CorrectionsPage() {
+  const records = (await getCorrections()).slice().reverse();
+  return <main id="main" className="main container">
+    <BackLink parent="/proofs" />
+    <header className="page-head"><h1 className="page-title">Corrections</h1></header>
+    <div className="prose proof-text">
+      {records.length === 0 && <p>No corrections have been published.</p>}
+      {records.map(record => <article key={record.id} id={`correction-${record.id}`}>
+        <h2><Link href={`/proofs/${record.address}`}>
+          <ProofMarkdown inline preserveWording>{record.after.title}</ProofMarkdown>
+        </Link></h2>
+        <p><time dateTime={record.date}>{record.date}</time></p>
+        <h3>Previous claim</h3>
+        <Claim value={record.before} />
+        <h3>Corrected claim</h3>
+        <Claim value={record.after} />
+        <h3>Reason</h3>
+        <ProofMarkdown preserveWording>{record.reason}</ProofMarkdown>
+      </article>)}
+    </div>
+  </main>;
+}

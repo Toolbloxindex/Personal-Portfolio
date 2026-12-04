@@ -7,7 +7,7 @@ import ProofMarkdown from "../../ProofMarkdown";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getProofEdition, getProofOverview, getZenodoProofPdf, proofRepository } from "@/lib/proofs";
+import { getCorrections, getProofEdition, getProofOverview, getZenodoProofPdf, proofRepository } from "@/lib/proofs";
 
 export const dynamic = "force-static";
 export const dynamicParams = false;
@@ -43,9 +43,12 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 export default async function ProofPage({ params }: { params: Promise<Params> }) {
   const { release, canonicalRelease, canonical, formalization } = await findRelease(params);
   const source = `${proofRepository}/tree/${release.version}/results/${release.result}`;
-  const [overview, edition] = await Promise.all([
-    getProofOverview(release), release.commitment ? null : getProofEdition(release),
+  const [overview, edition, corrections] = await Promise.all([
+    getProofOverview(release), release.commitment ? null : getProofEdition(release), getCorrections(),
   ]);
+  const history = corrections.filter(entry => entry.address === `${release.version}/${release.result}`);
+  const correction = history.at(-1);
+  const revisedClaim = history.some(entry => entry.claim_changed);
   const pdf = edition && (edition.pdf ?? await getZenodoProofPdf(release.doi));
   const documents = edition?.written ?? [];
   const leanFiles = edition?.formal ?? [];
@@ -73,7 +76,11 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
           {`${release.collection_doi ? "Included in" : "Cite"}: ${citation}`}
         </a></p>}
       </header>
-      <article className="prose proof-text">
+      <article className="prose proof-text" data-claim-correction={correction?.id}>
+        {correction && <p>Corrected <time dateTime={correction.date}>{correction.date}</time>.{" "}
+          <Link href={`/proofs/corrections#correction-${correction.id}`}>See what changed</Link>{" · "}
+          <a href={`${proofRepository}/blob/${proofData.revision}/${correction.edition}`}>Corrected GitHub edition</a>
+        </p>}
         <section>
           <h2>What this settles</h2>
           <ProofMarkdown>{release.what_this_settles || release.summary || release.title}</ProofMarkdown>
@@ -89,12 +96,13 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
           <dl className="proof-facts">
             <dt>Scope</dt><dd>{categoryLabel("scope", release.scope)}</dd>
             <dt>Assurance</dt><dd>{categoryLabel("assurance", release.assurance)}</dd>
+            {correction && <><dt>Precedence</dt><dd>{categoryLabel("precedence", correction.after.precedence)}</dd></>}
           </dl>
           {release.claim_note && <ProofMarkdown>{release.claim_note}</ProofMarkdown>}
           {release.verification && <ProofMarkdown>{release.verification}</ProofMarkdown>}
           {release.importance_reason && <ProofMarkdown>{release.importance_reason}</ProofMarkdown>}
         </section>
-        {(method || edition) && <section>
+        {!revisedClaim && (method || edition) && <section>
           <h2>Method</h2>
           {method && cleanProofText(method) && <ProofMarkdown source={source.replace("/tree/", "/blob/") + "/"} nestedHeadings>
             {method.replace(/^# [^\n]+\n/, "")}
@@ -115,7 +123,14 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
             {edition ? <a href="#full-proof">Read the statement in the written edition</a> : "A public Lean statement is unavailable for this result."}
           </p>}
         </section>
-        {edition && <>
+        {revisedClaim ? <section>
+          <h2 id="full-proof">Archived proof</h2>
+          <p><a href={source}>Tagged proof and verification files</a></p>
+          {pdf && <p><a href={pdf}>Original PDF</a></p>}
+          {documents.map(document => <p key={document.name}><a href={document.reader?.url ?? document.source}>
+            Archived {document.name}
+          </a></p>)}
+        </section> : edition && <>
           <h2 id="full-proof">Full proof</h2>
           {pdf && <p><a className="project-action" href={pdf} download={Boolean(edition.pdf)}>Download PDF</a></p>}
           {formalProofOnly && <p><a href={leanProof.source}>Read the Lean proof on GitHub</a></p>}

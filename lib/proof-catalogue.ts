@@ -25,7 +25,8 @@ export const labels = {
   acceptance: { accepted: "Accepted", superseded: "Superseded", published: "Published" },
   source: { oeis: "OEIS", mathoverflow: "MathOverflow", arxiv: "arXiv", erdos: "Erdős Problems", literature: "Literature", original: "Original work", other: "Other" },
   result_type: { proof_of_conjecture: "Proof of conjecture", disproof_counterexample: "Counterexample", construction: "Construction", bound: "Bound", exact_values: "Exact values", correction: "Correction", new_proof_of_known: "New proof of known result", formalization_of_known: "Formalization of known result" },
-  scope: { full: "Full", partial: "Partial", supporting: "Auxiliary" },
+  scope: { full: "Full", partial: "Partial", supporting: "Auxiliary", special_case: "Special case", degenerate: "Degenerate case" },
+  precedence: { first_known: "First known", independent: "Independent", superseded: "Superseded" },
   assurance: { lean_full: "Lean (full)", lean_partial: "Lean (partial)", exact_computation: "Exact computation", written_reviewed: "Written (independently reviewed)", written_only: "Written" },
 } as const;
 
@@ -87,7 +88,7 @@ export function tierLabel(tier?: ProofClassification["importance_tier"]) {
 export function classificationLabels(entry: Pick<Partial<ProofClassification>, "importance_tier" | "scope">) {
   const tier = tierLabel(entry.importance_tier);
   const scope = categoryLabel("scope", entry.scope);
-  return [...(tier ? [tier] : []), ...(scope ? [`${scope} scope`] : [])];
+  return [...(tier ? [tier] : []), ...(scope ? [scope] : [])];
 }
 
 export function cardLine(entry: Partial<ProofClassification>) {
