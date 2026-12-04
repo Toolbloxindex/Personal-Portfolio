@@ -6,6 +6,7 @@ import { projects } from "@/lib/data";
 import { catalogueName, formalizationPath, proofPath } from "@/lib/proof-catalogue";
 import { JsonLd } from "@/components/JsonLd";
 import { directoryDescription, directoryKeywords, directoryStructuredData, directoryTitle, getProofCatalogue } from "@/lib/proof-seo";
+import { researchPapers } from "@/lib/research-papers";
 import { pageMetadata } from "@/lib/site-metadata";
 import ProofDirectory, { ProofDirectoryView } from "./ProofDirectory";
 
@@ -27,7 +28,7 @@ export default async function ProofsPage() {
     ? [proofPath({ version: row.previous_version, result: row.result })]
     : []));
   const results = releases.filter(row => !superseded.has(proofPath(row)));
-  const props = { results, statements };
+  const props = { results: [...researchPapers, ...results], statements };
 
   return <>
     <JsonLd value={directoryStructuredData(proofs, statements)} />
@@ -36,7 +37,7 @@ export default async function ProofsPage() {
       {proofsProjectPath && <Link className="crumb" href={proofsProjectPath}>About the project</Link>}
       <header className="page-head">
         <h1 className="page-title">{catalogueName}</h1>
-        <p className="sub">AI-assisted proofs, counterexamples and formal statements, with sources and verification details.</p>
+        <p className="sub">{directoryDescription} Published papers include a PDF and DOI.</p>
         <Link href="/proofs/corrections">Corrections</Link>
       </header>
       <Suspense fallback={<ProofDirectoryView {...props} />}>

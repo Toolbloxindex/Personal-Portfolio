@@ -1,9 +1,10 @@
 import { catalogueName, classificationLabels, cleanProofText, formalizationPath, labels, proofPath, type Formalization } from "./proof-catalogue";
 import { getFormalizations, getReleases, proofRepository, type ProofRelease } from "./proofs";
+import { researchPapers, researchPaperPath, researchPaperPdf, type ResearchPaper } from "./research-papers";
 import { pageMetadata, siteAuthor, siteUrl, socialImage } from "./site-metadata";
 
-export const directoryTitle = "Mathematical proofs, counterexamples and formalizations";
-export const directoryDescription = "Explore mathematical proofs, counterexamples and Lean 4 formalizations. Find what each result establishes and how it was verified.";
+export const directoryTitle = catalogueName;
+export const directoryDescription = "Research papers, Lean 4 proofs and computer-verified results from our AI-assisted mathematics lab. See each claim, its status and how it was checked.";
 export const directoryKeywords = [
   ...Object.values(labels.importance_tier).map(label => `Tier ${label}`),
   ...Object.values(labels.scope).map(label => `${label} scope`),
@@ -205,8 +206,21 @@ export function formalizationStructuredData(entry: Formalization) {
   });
 }
 
+export function researchPaperStructuredData(paper: ResearchPaper) {
+  const doi = `https://doi.org/${paper.doi}`;
+  return resultGraph(paper, researchPaperPath(paper), {
+    "@type": "ScholarlyArticle",
+    description: paper.summary,
+    keywords: classificationLabels(paper),
+    identifier: { "@type": "PropertyValue", propertyID: "DOI", value: paper.doi, url: doi },
+    encoding: { "@type": "MediaObject", contentUrl: siteUrl(researchPaperPdf(paper)), encodingFormat: "application/pdf" },
+    sameAs: [doi, paper.repository],
+  });
+}
+
 export function directoryStructuredData(releases: ProofRelease[], formalizations: Formalization[]) {
-  const entries = [...releases.map(release => ({ name: release.title, path: proofPath(release) })),
+  const entries = [...researchPapers.map(paper => ({ name: paper.title, path: researchPaperPath(paper) })),
+    ...releases.map(release => ({ name: release.title, path: proofPath(release) })),
     ...formalizations.map(entry => ({ name: entry.title, path: formalizationPath(entry.id) }))];
   const url = siteUrl("/proofs");
   return {

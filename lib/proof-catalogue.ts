@@ -1,4 +1,4 @@
-export const catalogueName = "Mathematical results";
+export const catalogueName = "Mathematical Research";
 export const graffiti138Formalization = "https://github.com/EvanDashRust/Conjecture-Killers/tree/5ea46d1651c936693b8332082de8b45f9c670fab/Results/Graffiti138";
 export const proofRepository = "https://github.com/Toolbloxindex/solved-problems";
 

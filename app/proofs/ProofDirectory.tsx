@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import type { ComponentProps } from "react";
 import { cardLine, categoryFilters, categoryLabel, formalizationFilters, formalizationPath, labels, proofPath, proofRepository, searchable, tierLabel, type Formalization } from "@/lib/proof-catalogue";
+import { researchPaperPath, researchPaperPdf, type ResearchPaper } from "@/lib/research-papers";
 import type { ProofRelease } from "@/lib/proofs";
 import ProofMarkdown from "./ProofMarkdown";
 import ProofSearch from "./ProofSearch";
@@ -12,8 +13,10 @@ const sizes = [10, 15, 20];
 const sorts = { importance: "Importance", date: "Newest first" };
 const subjectValue = (area: string, subject: string) => `${area.slice(0, 2)} ${subject}`;
 
+type DirectoryResult = ProofRelease | ResearchPaper;
+
 type Props = {
-  results: ProofRelease[];
+  results: DirectoryResult[];
   statements: Formalization[];
 };
 
@@ -48,7 +51,7 @@ export function ProofDirectoryView({ results, statements, query }: Props & {
   const subject = subjectOptions.includes(read("subject")) ? read("subject") : "";
   const q = read("q");
   const sort = Object.hasOwn(sorts, read("sort")) ? read("sort") : "importance";
-  const size = sizes.map(String).includes(read("size")) ? Number(read("size")) : 15;
+  const size = sizes.map(String).includes(read("size")) ? Number(read("size")) : 20;
   const terms = searchable(q).split(/\s+/).filter(Boolean);
   const matches = entries.filter(entry => {
     if (subject && (!entry.subject_area || !entry.subject || subjectValue(entry.subject_area, entry.subject) !== subject)) return false;
@@ -60,7 +63,8 @@ export function ProofDirectoryView({ results, statements, query }: Props & {
     if (!terms.length) return true;
     const common = [entry.title, entry.importance_reason, entry.subject, entry.subject_area];
     const details = "lean_file" in entry ? [entry.id, entry.conventions] :
-      [entry.result, entry.summary, entry.what_this_settles, entry.explainer, entry.claim_note, entry.keywords, entry.doi];
+      "slug" in entry ? [entry.slug, entry.summary, entry.claim_note, entry.keywords, entry.doi] :
+        [entry.result, entry.summary, entry.what_this_settles, entry.explainer, entry.claim_note, entry.keywords, entry.doi];
     const index = searchable([...common, ...details].filter(Boolean).join(" "));
     return terms.every(term => index.includes(term));
   });
@@ -139,7 +143,7 @@ export function ProofDirectoryView({ results, statements, query }: Props & {
       <ul className="proof-results">
         {matches.slice(offset, offset + size).map(entry => "lean_file" in entry
           ? <FormalizationCard key={entry.id} entry={entry} />
-          : <ResultCard key={proofPath(entry)} entry={entry} />)}
+          : <ResultCard key={resultPath(entry)} entry={entry} />)}
       </ul>
       {pageCount > 1 && <nav aria-label="Pagination" className="proof-pagination">
         {page > 1 ? <DirectoryLink rel="prev" href={pageLink(page - 1)}>Previous</DirectoryLink> : <span aria-disabled="true">Previous</span>}
@@ -160,17 +164,30 @@ function DirectoryLink({ href, ...props }: Omit<ComponentProps<typeof Link>, "hr
   }} />;
 }
 
-function ResultCard({ entry }: { entry: ProofRelease }) {
+function resultPath(entry: DirectoryResult) {
+  return "slug" in entry ? researchPaperPath(entry) : proofPath(entry);
+}
+
+function ResultCard({ entry }: { entry: DirectoryResult }) {
+  const paper = "slug" in entry ? entry : null;
+  const url = resultPath(entry);
+  const commitment = "commitment" in entry && entry.commitment;
+  const summary = "what_this_settles" in entry && entry.what_this_settles || entry.summary;
+  const repository = "version" in entry ? `${proofRepository}/tree/${entry.version}/results/${entry.result}` : entry.repository;
   return (
     <li className="proof-entry">
       <p className="proof-meta">{cardLine(entry) || "Categorization pending"}</p>
-      <h2><Link href={proofPath(entry)} prefetch={false}>{entry.title}</Link></h2>
+      <h2><Link href={url} prefetch={false}>{entry.title}</Link></h2>
       {entry.importance_reason && <p className="proof-reason">{entry.importance_reason}</p>}
-      <p><ProofMarkdown inline>{entry.what_this_settles || entry.summary}</ProofMarkdown></p>
+      <p><ProofMarkdown inline>{summary}</ProofMarkdown></p>
       {entry.claim_note && <p className="proof-check">{entry.claim_note}</p>}
       <div className="proof-actions">
-        <Link href={proofPath(entry)} prefetch={false}>{entry.commitment ? "View result" : "Read proof"}</Link>
-        {!entry.commitment && <a href={`${proofRepository}/tree/${entry.version}/results/${entry.result}`}>Verification files</a>}
+        <Link href={url} prefetch={false}>{paper ? "Read paper" : commitment ? "View result" : "Read proof"}</Link>
+        {!commitment && <a href={repository}>Verification files</a>}
+        {paper && <>
+          <a href={researchPaperPdf(paper)} download>Download PDF</a>
+          <a href={`https://doi.org/${paper.doi}`}>DOI</a>
+        </>}
         <time dateTime={entry.date}>{entry.date}</time>
       </div>
     </li>
