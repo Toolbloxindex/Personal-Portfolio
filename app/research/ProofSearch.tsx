@@ -1,6 +1,7 @@
 "use client";
 
 import { useTransition, type FormEvent, type ReactNode } from "react";
+import { replaceDirectoryQuery } from "./directory-query";
 
 export default function ProofSearch({ children }: { children: ReactNode }) {
   const [pending, startTransition] = useTransition();
@@ -12,7 +13,7 @@ export default function ProofSearch({ children }: { children: ReactNode }) {
       if (typeof value === "string" && value.trim()) params.set(name, value.trim());
     }
     params.set("page", "1");
-    startTransition(() => window.history.replaceState(null, "", `/research?${params}`));
+    startTransition(() => replaceDirectoryQuery(`/research?${params}`));
   }
 
   return (

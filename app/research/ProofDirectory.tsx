@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import type { ComponentProps } from "react";
 import { categoryFilters, formalizationFilters, formalizationPath, labels, proofPath, searchable, type Formalization } from "@/lib/proof-catalogue";
 import { researchPaperPath, type ResearchPaper } from "@/lib/research-papers";
@@ -10,6 +9,7 @@ import { entryDescription, newestFirst } from "@/lib/research-entry";
 import ResearchBadges from "./ResearchBadges";
 import ProofMarkdown from "./ProofMarkdown";
 import ProofSearch from "./ProofSearch";
+import { replaceDirectoryQuery, useDirectoryQuery } from "./directory-query";
 
 const sizes = [10, 15, 20];
 const sorts = { importance: "Importance", date: "Newest first" };
@@ -23,11 +23,11 @@ type Props = {
 };
 
 export default function ProofDirectory(props: Props) {
-  const query = useSearchParams();
+  const query = useDirectoryQuery();
   return <ProofDirectoryView {...props} query={query} />;
 }
 
-export function ProofDirectoryView({ results, statements, query }: Props & {
+function ProofDirectoryView({ results, statements, query }: Props & {
   query?: Pick<URLSearchParams, "getAll">;
 }) {
   const read = (key: string) => {
@@ -160,7 +160,7 @@ export function ProofDirectoryView({ results, statements, query }: Props & {
 function DirectoryLink({ href, ...props }: Omit<ComponentProps<typeof Link>, "href"> & { href: string }) {
   return <Link {...props} href={href} prefetch={false} onNavigate={event => {
     event.preventDefault();
-    window.history.replaceState(null, "", href);
+    replaceDirectoryQuery(href);
   }} />;
 }
 
