@@ -54,7 +54,7 @@ export const researchPapers: ResearchPaper[] = [
       }
     ],
     "theorem": "At each of orders 26, 27, 28, and 29, there are zero isomorphism classes of finite simple 2-connected geodetic graphs of diameter exactly three and minimum degree at least three. In combination with the prior census, any such graph has at least 30 vertices.",
-    "importance_reason": "Extends the published exclusion through order 29 and raises the necessary order of a possible example to 30."
+    "importance_reason": "Partial result of a Tier B problem under §2. The source asks whether such a minimum-degree-three diameter-three block exists. The exact census extends Stober and Weiß (10.1016/j.ejc.2023.103886) through order 29 for the stated graph class."
   },
   {
     slug: "negami-fold14",
@@ -63,8 +63,8 @@ export const researchPapers: ResearchPaper[] = [
     edition: "2.0",
     doi: "10.5281/zenodo.24845436",
     previousDoi: "10.5281/zenodo.24843416",
-    importance_tier: "C",
-    importance_reason: "Raises the lower bound on the fold of a planar cover of this graph to 18.",
+    importance_tier: "B",
+    importance_reason: "Partial result of a Tier A problem under §2. The open problem is Negami’s planar cover conjecture. The certified search raises the published lower bound to fold 18 (Annor, Nikolayevsky and Payne, 10.1007/s00373-025-02983-w).",
     status_before: "conjecture",
     source: "literature",
     source_url: "https://doi.org/10.1007/s00373-025-02983-w",
@@ -93,7 +93,7 @@ export const researchPapers: ResearchPaper[] = [
     edition: "1.0",
     doi: "10.5281/zenodo.24842952",
     importance_tier: "C",
-    importance_reason: "Extends Harry Altman’s published all-b bound from a ≤ 48 to a ≤ 52.",
+    importance_reason: "Partial result of a Tier B problem under §2. Altman’s conjecture asks for the formula at all exponents of 2 and 3. Two exact computations extend Altman’s all-b result from a ≤ 48 to a ≤ 52 (arXiv:1606.03635v2, Theorem 1.6).",
     status_before: "conjecture",
     source: "arxiv",
     source_url: "https://arxiv.org/abs/1606.03635v2",
