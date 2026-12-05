@@ -203,46 +203,70 @@ const papers: ResearchPaper[] = [
   },
   {
     "slug": "jones-positive-length-17-four-braids-negative-full-twist",
-    "title": "No knot closure of a positive length-17 four-braid followed by one negative full twist has Jones polynomial 1",
+    "title": "Every knot closure of a positive length-29 four-braid followed by two negative full twists has Jones polynomial different from 1: a computer-assisted proof",
     "date": "2026-12-05",
-    "published_at": "2026-12-05T12:41:31Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.24862208",
-    "summary": "After one negative full twist, every knot closed from a positive four-braid of length 17 has Jones polynomial different from 1.",
-    "short_description": "After one negative full twist, every knot closed from a positive four-braid of length 17 has Jones polynomial different from 1.",
-    "theorem": "For every positive word b of length 17 in the standard generators of the four-strand braid group, if the closure of b followed by one negative full twist is a knot, its normalized Jones polynomial differs from 1.",
-    "claim_note": "Known result with an independently reproduced exact computation and separate machine review. Human expert verification and Lean formalization remain outstanding. The external census was used as a cited theorem.",
-    "aiUse": "OpenAI GPT-6.2 Sol assisted the original computation and separate red-team review. OpenAI Codex checked the sources and prepared and verified this edition. The author takes responsibility for the published content.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/c145d78be9b497640c1e862c393c19fc73f2a933/research/jones-positive-length-17-four-braids-negative-full-twist",
+    "published_at": "2026-12-05T15:06:56Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.24865902",
+    "previousDoi": "10.5281/zenodo.24862208",
+    "summary": "Every knot closed from a positive length-29 four-braid followed by two negative full twists has Jones polynomial different from 1.",
+    "short_description": "Every knot closed from a positive length-29 four-braid followed by two negative full twists has Jones polynomial different from 1.",
+    "theorem": "In $B_4$, put $\\Delta=\\sigma_1\\sigma_2\\sigma_3\\sigma_1\\sigma_2\\sigma_1$. For every positive word $b$ of length 29 in the standard generators, if $K=\\widehat{b\\Delta^{-4}}$ is a knot, then $V_K(t)\\ne1$, normalized by $V_U=1$. This family contains a knot of crossing number 27 and braid index four.",
+    "claim_note": "Exact computation independently reproduced; machine-reviewed only.",
+    "aiUse": "OpenAI Codex (GPT-6 family) performed the length-29 reduction, coding, computation and separate red-team review. OpenAI Responses API (gpt-6.2-sol high) assisted version 1 and prepared this edition. OpenAI Codex checked and released this edition. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/25dbcbc934c71bd3644776e2712d1decc46b3f17/research/jones-positive-length-17-four-braids-negative-full-twist/v2",
     "source": "literature",
     "source_url": "https://doi.org/10.4171/AIHPD/213",
+    "result_type": "exact_values",
     "assurance": "exact_computation",
     "subject_area": "57 Manifolds and cell complexes",
     "subject": "Knot theory",
-    "keywords": "Jones polynomial, four-strand braids, unknot detection, full twist",
-    "sourceCredit": "Dmitriy Korzun, Elena Lanina and Alexey Sleptsov, §4.5",
-    "remainsOpen": "This covers the entire writhe-five, one-negative-full-twist family proposed by Korzun, Lanina and Sleptsov in Section 4.5. The general Jones unknot conjecture and the larger twist families remain open here.",
+    "keywords": "Jones polynomial, four-strand braids, unknot detection, negative full twist, Garside normal form",
+    "sourceCredit": "Dmitriy Korzun, Elena Lanina and Alexey Sleptsov, §4.5 (fixed-twist family); Vaughan Jones (general question)",
+    "remainsOpen": "Full refers only to the fixed writhe-five, two-negative-full-twist family. The general Jones unknot conjecture, unrestricted four-braid detection, and larger fixed-twist families are not settled here. No human expert review or Lean verification has been completed.",
+    "certificateSha256": "32bb37c900f3bd190819844c2e7177d056c547b97b192153ca32b4e2619c31b0",
+    "proofSource": "jones-positive-length-29-four-braids-two-negative-full-twists.tex",
     "references": [
       {
-        "label": "Dmitriy Korzun, Elena Lanina and Alexey Sleptsov, Closed 4-braids and the Jones unknot conjecture, §4.5 (2026, online 2025)",
+        "label": "Korzun–Lanina–Sleptsov, §4.5 (online 2025)",
         "url": "https://doi.org/10.4171/AIHPD/213"
       },
       {
-        "label": "Hugh R. Morton, Seifert circles and knot polynomials, Corollaries 1 and 4 (1986)",
+        "label": "Tuzun–Sikora, 23-crossing theorem (7 September 2018)",
+        "url": "https://arxiv.org/abs/1809.02285v1"
+      },
+      {
+        "label": "Tuzun–Sikora, 24-crossing theorem (2021)",
+        "url": "https://doi.org/10.1142/S0218216521500206"
+      },
+      {
+        "label": "Stoimenow, Corollary 6.3",
+        "url": "https://arxiv.org/abs/math/0606255v2"
+      },
+      {
+        "label": "Morton, Seifert circles and knot polynomials (1986)",
         "url": "https://doi.org/10.1017/S0305004100063982"
       },
       {
-        "label": "Robert E. Tuzun and Adam S. Sikora, Verification of the Jones unknot conjecture up to 24 crossings, Theorem 1 (2021)",
-        "url": "https://doi.org/10.1142/S0218216521500206"
+        "label": "Dehornoy, Combinatorics of normal sequences of braids",
+        "url": "https://arxiv.org/abs/math/0511114v1"
+      },
+      {
+        "label": "Kauffman, State models and the Jones polynomial (1987)",
+        "url": "https://doi.org/10.1016/0040-9383(87)90009-7"
       }
     ],
     "files": [
       {
-        "label": "Replay sources and evidence",
-        "url": "https://zenodo.org/records/24862208/files/jones-positive-length-17-four-braids-negative-full-twist-sources.tar.gz?download=1"
+        "label": "Certificates and replay code",
+        "url": "https://zenodo.org/records/24865902/files/jones-positive-length-29-four-braids-two-negative-full-twists-certificates.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24865902/files/jones-positive-length-29-four-braids-two-negative-full-twists-sources.tar.gz?download=1"
       }
     ],
-    ...{"importance_tier": "D", "importance_reason": "Known mathematics (§2). All knot closures of a positive length-17 four-braid times one negative full twist shorten to 23 crossings and are nontrivial by Morton (1986, Corollaries 1 and 4), so Tuzun–Sikora (2021, Theorem 1) excludes unit Jones on the exact whole family.", "tier_reason": "Known mathematics (§2). All knot closures of a positive length-17 four-braid times one negative full twist shorten to 23 crossings and are nontrivial by Morton (1986, Corollaries 1 and 4), so Tuzun–Sikora (2021, Theorem 1) excludes unit Jones on the exact whole family.", "status_before": "known_result", "scope": "full", "result_type": "new_proof_of_known", "precedence": "superseded"}
+    ...{"importance_tier": "B", "importance_reason": "Full result under §2. Korzun, Lanina and Sleptsov (DOI 10.4171/AIHPD/213, §4.5, pp. 742–743) leave the fixed-twist writhe-five search open, and every knot closure of a positive length-29 four-braid times two negative full twists has nonunit Jones, including a member of crossing number 27 and braid index four.", "tier_reason": "Full result under §2. Korzun, Lanina and Sleptsov (DOI 10.4171/AIHPD/213, §4.5, pp. 742–743) leave the fixed-twist writhe-five search open, and every knot closure of a positive length-29 four-braid times two negative full twists has nonunit Jones, including a member of crossing number 27 and braid index four.", "status_before": "open_problem", "scope": "full", "version_of": "10.5281/zenodo.24862208", "carried_forward": {"status_before": "known_result", "scope": "full", "importance_tier": "D", "precedence": "superseded", "result_type": "new_proof_of_known", "source": "https://arxiv.org/abs/1809.02285v1", "date": "2018-09-07", "locator": "Opening theorem, page 1; applies after Artin shortening and Morton nontriviality.", "own_version": "10.5281/zenodo.24862208", "own_issued_at": "2026-12-05T12:41:31Z", "own_computation": "476ebcf"}}
   },
   {
     "slug": "bollen-conditions-online-graphic-rota",
