@@ -29,6 +29,56 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "boolean-12-cube-diameter-six",
+    "title": "Every subset of the Boolean 12-cube of Hamming diameter exactly 6 partitions into at most 13 parts of Hamming diameter at most 5",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T16:33:16Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24867751",
+    "summary": "Any subset of the Boolean 12-cube with Hamming diameter 6 splits into at most 13 parts, each of Hamming diameter at most 5.",
+    "short_description": "Any subset of the Boolean 12-cube with Hamming diameter 6 splits into at most 13 parts, each of Hamming diameter at most 5.",
+    "theorem": "Every subset of the Boolean 12-cube of Hamming diameter exactly 6 partitions into at most 13 sets of Hamming diameter at most 5.",
+    "claim_note": "Machine-reviewed only. Two checkers independently reconstructed the nine cases and their finite certificates. DRAT-trim verified all nine reverse unit propagation traces. An independent AI review checked the written reduction. Human expert review and Lean formalization remain pending.",
+    "aiUse": "OpenAI Responses API (GPT-6.2 Sol high) assisted the mathematical reduction, code, certificate checks and exposition. A separate session of the same model independently reviewed them on 5 December 2026. OpenAI Codex prepared this edition.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/c099b69701c76256fe4d3e2a4c95375ca9a7d63d/research/boolean-12-cube-diameter-six",
+    "source": "literature",
+    "source_url": "https://doi.org/10.1007/3-540-45506-x_12",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics",
+    "subject": "Discrete geometry",
+    "keywords": "Borsuk problem, Boolean cube, Hamming distance, certified graph coloring",
+    "sourceCredit": "Günter M. Ziegler posed the low-dimensional 0/1-Borsuk question in 2001, following Karol Borsuk’s 1933 Euclidean partition problem. Tomás Correia is credited for this special-case statement.",
+    "remainsOpen": "This settles the (12,6) instance of Ziegler’s 0/1-Borsuk question. The optimal number of parts and the diameter-eight case in dimension 12 remain open here.",
+    "references": [
+      {
+        "label": "Günter M. Ziegler, Coloring Hamming Graphs, Optimal Binary Codes, and the 0/1-Borsuk Problem in Low Dimensions (2001), §3",
+        "url": "https://doi.org/10.1007/3-540-45506-x_12"
+      },
+      {
+        "label": "Igor Batmanov and Vsevolod Voronov, The Borsuk Problem for Subsets of the Vertices of the Boolean Cube in Dimensions 10 and 11 (25 November 2026), Theorem 1 and Proposition 10",
+        "url": "https://arxiv.org/abs/2504.01233v2"
+      },
+      {
+        "label": "Jonathan P. McCammond and Günter M. Ziegler, The 0/1-Borsuk Conjecture Is Generically True for Each Fixed Diameter (6 April 2000), §7",
+        "url": "https://web.math.ucsb.edu/~mccammon/papers/borsuk.pdf"
+      },
+      {
+        "label": "Tomás Correia, Boolean 12-cube diameter-four partition bound (5 December 2026)",
+        "url": "https://doi.org/10.5281/zenodo.24866425"
+      }
+    ],
+    "proofSource": "proof.tex",
+    "certificateSha256": "4c3ac235cab5b86149354b3e28b6eaf0c98b3d33830ae48539c329a5d98fe625",
+    "files": [
+      {
+        "label": "Certificates and replay source",
+        "url": "https://zenodo.org/records/24867751/files/boolean-12-cube-diameter-six-sources-and-certificates.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. Every Hamming-diameter-six subset of the Boolean 12-cube partitions into at most 13 sets of diameter at most five, settling the (12,6) instance of Ziegler’s Borsuk(d;k) (§3, doi:10.1007/3-540-45506-x_12), which is outside Batmanov–Voronov’s Proposition 10 (arXiv:2504.01233v2).", "tier_reason": "Special case under §2. The formal statement is narrower than its source. Every Hamming-diameter-six subset of the Boolean 12-cube partitions into at most 13 sets of diameter at most five, settling the (12,6) instance of Ziegler’s Borsuk(d;k) (§3, doi:10.1007/3-540-45506-x_12), which is outside Batmanov–Voronov’s Proposition 10 (arXiv:2504.01233v2).", "status_before": "open_problem", "scope": "special_case", "classification": {"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. Every Hamming-diameter-six subset of the Boolean 12-cube partitions into at most 13 sets of diameter at most five, settling the (12,6) instance of Ziegler’s Borsuk(d;k) (§3, doi:10.1007/3-540-45506-x_12), which is outside Batmanov–Voronov’s Proposition 10 (arXiv:2504.01233v2).", "tier_reason": "Special case under §2. The formal statement is narrower than its source. Every Hamming-diameter-six subset of the Boolean 12-cube partitions into at most 13 sets of diameter at most five, settling the (12,6) instance of Ziegler’s Borsuk(d;k) (§3, doi:10.1007/3-540-45506-x_12), which is outside Batmanov–Voronov’s Proposition 10 (arXiv:2504.01233v2).", "status_before": "open_problem", "scope": "special_case", "claim_note": "The reviewed statement fixes dimension 12 and Hamming diameter 6; it neither covers all positive diameters in dimension 12 nor determines the optimal number of parts."}}
+  },
+  {
     "slug": "moore-57-order-275-rotating-leaf-constraints",
     "title": "Rotating SmallGroup(275,3) Actions on an srg(3250,57,0,1) Have Leaf Pair Conjugate to t^±2 and Exclude Equal Anchors with Affine Central Charts",
     "date": "2026-12-05",
