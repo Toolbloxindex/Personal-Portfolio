@@ -29,6 +29,55 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "exact-ten-exceptional-dehn-filling-pairs",
+    "title": "Exactly 38 reversing-only exceptional Dehn filling pairs in the one-cusped minimal ten-tetrahedron census",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T17:05:52Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24868314",
+    "summary": "Of 540,610 same-parent exceptional Dehn filling pairs in the one-cusped exact-ten census, 38 match by orientation reversal and 36 are parent-induced.",
+    "short_description": "Of 540,610 same-parent exceptional Dehn filling pairs in the one-cusped exact-ten census, 38 match by orientation reversal and 36 are parent-induced.",
+    "theorem": "**Theorem.** For orientable finite-volume one-cusped hyperbolic 3-manifolds of minimal ideal size ten, exactly 38 of the 540,610 unordered pairs of distinct exceptional slopes on a common parent give homeomorphic closed fillings. Each occurs on a different parent and admits only orientation-reversing matches with the extending orientations. A parent homeomorphism exchanges 36 pairs. The other two parents are chiral. Thirty-seven pairs have slope intersection number one, and one pair has number two.\n",
+    "claim_note": "Machine-reviewed only. Exact topology and verified cusp intervals rely on Li’s census and the indicated software. Lean formalization and independent human review remain outstanding.",
+    "aiUse": "OpenAI Responses API (gpt-6.2-sol high) developed the computation and write-up and independently reviewed and replayed the third stage. OpenAI Codex (GPT-6) independently reviewed the second stage, checked the archived ledgers and prepared this edition. Tomás Correia takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/7dd7a89e7da8239b6b9908c954993fe5c8b72394/research/exact-ten-exceptional-dehn-filling-pairs",
+    "source": "literature",
+    "source_url": "https://arxiv.org/html/2512.02142v2",
+    "result_type": "exact_values",
+    "assurance": "exact_computation",
+    "subject_area": "57 Manifolds and cell complexes",
+    "subject": "Geometric topology",
+    "keywords": "Dehn surgery, chirally cosmetic surgery, exceptional Dehn filling, hyperbolic 3-manifolds",
+    "sourceCredit": "Shana Yunsheng Li, The complete 10-tetrahedra census of orientable cusped hyperbolic 3-manifolds, Theorems 1 and 14",
+    "remainsOpen": "An exceptional slope gives a nonhyperbolic filling. The census has no restriction on parent homology. The classification leaves reversing pairs of hyperbolic fillings open here. Li’s recognition table lists equal names for 37 of the pairs. Goerner, Haraway, Hoffman and Trnkova proved the absence of orientation-preserving pairs and certified the remaining reversing pair in their preprint submitted 22 September 2026. The December computation independently corroborates those results. Project stages 1–3 are dated 5 December 2026 and precede this first public edition.",
+    "certificateSha256": "9c15ad6b1ba80522fdb748c7693cb5ec5d3a4445f1cd568e96cfe5c8593e6f8d",
+    "references": [
+      {
+        "label": "Shana Yunsheng Li, The complete 10-tetrahedra census of orientable cusped hyperbolic 3-manifolds, Theorems 1 and 14",
+        "url": "https://arxiv.org/html/2512.02142v2"
+      },
+      {
+        "label": "Shana Yunsheng Li, 10-tetrahedron census data, v2.1 (1 September 2026)",
+        "url": "https://doi.org/10.7910/DVN/BFEXZA"
+      },
+      {
+        "label": "Matthias Goerner, Robert C. Haraway III, Neil R. Hoffman and Maria Trnkova, Verified Length Spectrum and Margulis number for Hyperbolic 3-Manifolds (22 September 2026), Theorem 1.1 and Proof 17.1",
+        "url": "https://arxiv.org/html/2609.26663v1#S17"
+      },
+      {
+        "label": "Qiuyu Ren, Families of cosmetic surgeries (2026), acknowledgments",
+        "url": "https://arxiv.org/abs/2604.02672v1"
+      }
+    ],
+    "files": [
+      {
+        "label": "Replay sources and certificates",
+        "url": "https://zenodo.org/records/24868314/files/exact-ten-exceptional-dehn-filling-pairs-sources.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "C", "importance_reason": "Special case under §2. On Li's exact-ten one-cusped exceptional census (arXiv:2512.02142v2, Theorems 1 and 14), exactly 38 of 540,610 pairs are reversing-only, 36 parent-induced and two on chiral parents without induction, with distances 37 at one and one at two.", "tier_reason": "Special case under §2. On Li's exact-ten one-cusped exceptional census (arXiv:2512.02142v2, Theorems 1 and 14), exactly 38 of 540,610 pairs are reversing-only, 36 parent-induced and two on chiral parents without induction, with distances 37 at one and one at two.", "status_before": "open_problem", "scope": "special_case", "classification": {"importance_tier": "C", "importance_reason": "Special case under §2. On Li's exact-ten one-cusped exceptional census (arXiv:2512.02142v2, Theorems 1 and 14), exactly 38 of 540,610 pairs are reversing-only, 36 parent-induced and two on chiral parents without induction, with distances 37 at one and one at two.", "tier_reason": "Special case under §2. On Li's exact-ten one-cusped exceptional census (arXiv:2512.02142v2, Theorems 1 and 14), exactly 38 of 540,610 pairs are reversing-only, 36 parent-induced and two on chiral parents without induction, with distances 37 at one and one at two.", "status_before": "open_problem", "scope": "special_case"}, "precedence": "first_known"}
+  },
+  {
     "slug": "principal-dihedral-block-weight-dimensions",
     "title": "Weight dimensions and dimension-decreasing bijections for principal 2-blocks with nonabelian dihedral defect",
     "date": "2026-12-05",
