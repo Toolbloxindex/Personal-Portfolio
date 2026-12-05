@@ -29,6 +29,87 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "unique-minimum-triangulation-odd-lens-spaces-l3n2",
+    "title": "The unique minimum triangulation of L(3n,2) for odd n ≥ 5: a computer-assisted proof",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T23:34:06Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24878365",
+    "summary": "For odd n ≥ 5, every minimum triangulation of L(3n,2) is combinatorially isomorphic to its minimal layered triangulation.",
+    "short_description": "For odd n ≥ 5, every minimum triangulation of L(3n,2) is combinatorially isomorphic to its minimal layered triangulation.",
+    "theorem": "**Theorem 1.** For every odd integer $n\\ge5$, any generalized face-paired triangulation of $L(3n,2)$ with $(3n-3)/2$ tetrahedra is combinatorially isomorphic to its minimal layered triangulation. This is the established minimum.",
+    "proofSource": "unique-minimum-triangulation-odd-lens-spaces-l3n2.tex",
+    "claim_note": "Machine-reviewed only. An independent AI reviewed the written proof and reproduced the finite checks. Human specialist review and Lean formalization remain pending.",
+    "aiUse": "Codex (OpenAI GPT-6) derived the proof, wrote the exposition and code, and checked sources. An independent Codex session audited the mathematics and wrote a separate replay. A further Codex session prepared the publication. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/435b4d1b75a6d870ca8516d63c4b94e5d0ed197f/research/unique-minimum-triangulation-odd-lens-spaces-l3n2",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/0805.2425v1#page=2",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "57 Manifolds and cell complexes",
+    "subject": "3-manifolds",
+    "keywords": "lens spaces, minimal triangulations, layered triangulations, folded surfaces",
+    "sourceCredit": "William Jaco, Hyam Rubinstein and Stephan Tillmann, Conjecture 4.",
+    "remainsOpen": "The theorem proves the uniqueness clause of Conjecture 4 for odd n at least 5 in this family. The 2011 Burton–Regina census already gives uniqueness at n = 5 and 7. Priority at n = 9 remains unresolved. Priority is claimed only for odd n at least 11. The general lens-space conjecture remains open beyond its established families.",
+    "references": [
+      {
+        "label": "Jaco and Rubinstein, §6, p. 54",
+        "url": "https://arxiv.org/pdf/math/0603601v1#page=54"
+      },
+      {
+        "label": "Jaco, Rubinstein and Tillmann, Conjecture 4",
+        "url": "https://arxiv.org/pdf/0805.2425v1#page=2"
+      },
+      {
+        "label": "Lackenby and Purcell, Theorem 1.1 and §11",
+        "url": "https://link.springer.com/article/10.1007/s00208-023-02790-9"
+      },
+      {
+        "label": "Hobkirk and Spreer, Theorem 1.1 and §4",
+        "url": "https://arxiv.org/html/2611.41185v1#S4"
+      },
+      {
+        "label": "Burton, Theorem 4.6 and its last proof paragraph",
+        "url": "https://arxiv.org/html/math/0604584#S4.SS2"
+      },
+      {
+        "label": "Burton, 2011 census, §6.2, Theorem 9 and Table 3",
+        "url": "https://arxiv.org/pdf/1101.3091v2#page=13"
+      },
+      {
+        "label": "Regina closed orientable census: L(15,2) and L(21,2)",
+        "url": "https://regina-normal.github.io/census/closed-or-census-11.rga"
+      },
+      {
+        "label": "Matveev, Fominykh and Vesnin, Remark 3.5",
+        "url": "https://www.mathnet.ru/eng/rm9829"
+      },
+      {
+        "label": "Matveev and Tarkaev, §§2.1 and 4",
+        "url": "https://www.mathnet.ru/eng/cheb910"
+      },
+      {
+        "label": "Matveev, §2.3.3 E, p. 77",
+        "url": "https://doi.org/10.1007/978-3-540-45899-9"
+      },
+      {
+        "label": "Correia, 5 December 2026, tetrahedron count, Theorem 1",
+        "url": "https://doi.org/10.5281/zenodo.24876721"
+      },
+      {
+        "label": "Correia, 5 December 2026, equality reduction, Theorem 2 and §§1–3",
+        "url": "https://doi.org/10.5281/zenodo.24877453"
+      }
+    ],
+    "files": [
+      {
+        "label": "Sources and replay evidence",
+        "url": "https://zenodo.org/records/24878365/files/unique-minimum-triangulation-odd-lens-spaces-l3n2-sources.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "B", "importance_reason": "Partial result of a Tier A problem under §2. Conjecture 4 asserts layered minimality for all lens spaces and uniqueness of the minimum except for S³, RP³ and L(3,1) (https://arxiv.org/pdf/0805.2425v1#page=2). For every odd n≥5, all (3n−3)/2-tetrahedron generalized triangulations of L(3n,2) are combinatorially isomorphic to its minimal layered triangulation, establishing the uniqueness clause of Jaco–Rubinstein–Tillmann Conjecture 4 on this subfamily with priority claimed only for odd n≥11 (https://arxiv.org/pdf/0805.2425v1#page=2).", "tier_reason": "Partial result of a Tier A problem under §2. Conjecture 4 asserts layered minimality for all lens spaces and uniqueness of the minimum except for S³, RP³ and L(3,1) (https://arxiv.org/pdf/0805.2425v1#page=2). For every odd n≥5, all (3n−3)/2-tetrahedron generalized triangulations of L(3n,2) are combinatorially isomorphic to its minimal layered triangulation, establishing the uniqueness clause of Jaco–Rubinstein–Tillmann Conjecture 4 on this subfamily with priority claimed only for odd n≥11 (https://arxiv.org/pdf/0805.2425v1#page=2).", "status_before": "conjecture", "scope": "partial", "precedence": "first_known"}
+  },
+  {
     "slug": "frobenius-kernel-order-bounds-for-prime-class-counts",
     "title": "Superlinear order for abelian-kernel odd-order Frobenius witnesses at almost all prime class counts, with linear-order nonabelian-kernel witnesses on an Eisenstein-norm family",
     "date": "2026-12-05",
