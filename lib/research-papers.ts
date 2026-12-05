@@ -28,6 +28,58 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "clay-lu-positive-surgery-bound",
+    "title": "Non-left-orderability of Clay–Lu fillings at finite rational slopes r₁ ≥ 2n+1 and r₂ ≥ 2 for n ≥ 1",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T03:29:33Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24852328",
+    "summary": "Clay–Lu fillings have non-left-orderable fundamental groups for finite rational slopes r₁ ≥ 2n+1 and r₂ ≥ 2, with the torus knot first and n ≥ 1.",
+    "short_description": "Clay–Lu fillings have non-left-orderable fundamental groups for finite rational slopes r₁ ≥ 2n+1 and r₂ ≥ 2, with the torus knot first and n ≥ 1.",
+    "theorem": "For each integer n ≥ 1 and finite rational r₁ ≥ 2n+1 and r₂ ≥ 2, the fundamental group of (r₁, r₂)-surgery on Clay–Lu’s Figure 1 link ℒₙ is non-left-orderable. The first slope is on the T(2, 2n+1) component and the second on the unknot, in Clay–Lu’s framed coordinates.",
+    "claim_note": "Written proof with independent AI review and finite exact word checks. Human expert review and Lean verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6.2) found and generalized the word calculation, developed the endpoint argument and drafted the proof. A separate Codex session (GPT-6) reviewed it and implemented an independent audit. Codex (GPT-6 family) checked precedence and prepared this edition.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/df5badb5c981b5e9a7fc327b6c659f8eedda7066/research/clay-lu-positive-surgery-bound",
+    "source": "literature",
+    "source_url": "https://arxiv.org/html/2505.01564v1#S1",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "57 Manifolds and cell complexes",
+    "subject": "Low-dimensional topology",
+    "keywords": "Dehn surgery, left-orderability, L-space conjecture, link groups",
+    "sourceCredit": "Adam Clay and Junyu Lu",
+    "remainsOpen": "Clay and Lu (2 May 2025, Theorem 1.1) and Lu (2026, Theorem 6.1.7) proved the open rectangle r₁ > 2n+2 and r₂ > 2. Clay–Lu’s Lemma 4.4 also yields r₁ = 2n+2 for r₂ > 2. The strip r₁ ≥ 2n+1 and 1 < r₂ < 2 remains open in the Clay–Lu positive-slope prediction.",
+    "references": [
+      {
+        "label": "Source and posers: Adam Clay and Junyu Lu, Order-detection and non-left-orderable surgeries on links (2025)",
+        "url": "https://arxiv.org/html/2505.01564v1#S1"
+      },
+      {
+        "label": "Written statement credit: Tomás Correia’s AI-assisted research",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/df5badb5c981b5e9a7fc327b6c659f8eedda7066/research/clay-lu-positive-surgery-bound"
+      },
+      {
+        "label": "Fan Ding, Youlin Li and Zhongtao Wu, Nonexistence and existence of fillable contact structures on 3-manifolds (2025 revision)",
+        "url": "https://arxiv.org/abs/2111.02151v3"
+      },
+      {
+        "label": "Louise Moser, Elementary surgery along a torus knot (1971)",
+        "url": "https://doi.org/10.2140/pjm.1971.38.737"
+      },
+      {
+        "label": "Steven Boyer, Cameron McA. Gordon and Liam Watson, On L-spaces and left-orderable fundamental groups (2013)",
+        "url": "https://arxiv.org/abs/1107.5016v1"
+      }
+    ],
+    "files": [
+      {
+        "label": "Proof sources and word replay",
+        "url": "https://zenodo.org/records/24852328/files/clay-lu-positive-surgery-bound-sources.zip?download=1"
+      }
+    ],
+    ...{"importance_tier": "C", "importance_reason": "Partial result of a Tier B problem under §2. The full positive-slope prediction for this family asks for non-left-orderability at every finite rational r1≥2n+1 and r2≥1 for n≥1, as stated in Clay–Lu §1 (https://arxiv.org/html/2505.01564v1#S1) and Lu Remark 6.1.8 (https://mspace.lib.umanitoba.ca/server/api/core/bitstreams/8aca54a0-cf6b-480e-a034-f5670c7ae88b/content#page=96). For each n≥1 the result extends the non-left-orderability bound for finite rational fillings on Clay–Lu’s Figure 1 link from r1>2n+2 and r2>2 in Clay–Lu Theorem 1.1 (https://arxiv.org/html/2505.01564v1#S1) and Lu Theorem 6.1.7 (https://mspace.lib.umanitoba.ca/server/api/core/bitstreams/8aca54a0-cf6b-480e-a034-f5670c7ae88b/content#page=95) to r1≥2n+1 and r2≥2 in torus-knot-first coordinates.", "tier_reason": "Partial result of a Tier B problem under §2. The full positive-slope prediction for this family asks for non-left-orderability at every finite rational r1≥2n+1 and r2≥1 for n≥1, as stated in Clay–Lu §1 (https://arxiv.org/html/2505.01564v1#S1) and Lu Remark 6.1.8 (https://mspace.lib.umanitoba.ca/server/api/core/bitstreams/8aca54a0-cf6b-480e-a034-f5670c7ae88b/content#page=96). For each n≥1 the result extends the non-left-orderability bound for finite rational fillings on Clay–Lu’s Figure 1 link from r1>2n+2 and r2>2 in Clay–Lu Theorem 1.1 (https://arxiv.org/html/2505.01564v1#S1) and Lu Theorem 6.1.7 (https://mspace.lib.umanitoba.ca/server/api/core/bitstreams/8aca54a0-cf6b-480e-a034-f5670c7ae88b/content#page=95) to r1≥2n+1 and r2≥2 in torus-knot-first coordinates.", "status_before": "conjecture", "scope": "partial"}
+  },
+  {
     "slug": "geodetic-blocks-diameter-three-order-30",
     "title": "No 30-vertex geodetic block of diameter exactly three and minimum degree at least three",
     "date": "2026-12-05",
