@@ -29,6 +29,52 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "boolean-12-cube-diameter-eight-triangle-free",
+    "title": "A 13-part diameter-seven bound for exact diameter-eight subsets of the Boolean 12-cube with triangle-free distance-eight graphs",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T19:10:20Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24871422",
+    "summary": "Diameter-eight subsets of the Boolean 12-cube with triangle-free distance-eight graphs split into at most 13 parts of Hamming diameter at most seven.",
+    "short_description": "Diameter-eight subsets of the Boolean 12-cube with triangle-free distance-eight graphs split into at most 13 parts of Hamming diameter at most seven.",
+    "theorem": "Let S be a subset of the Boolean 12-cube of Hamming diameter exactly eight. If the graph on S joining pairs at Hamming distance eight is triangle-free, then S admits a partition into at most 13 parts, each of Hamming diameter at most seven.",
+    "claim_note": "Machine-reviewed only. An independent AI session reviewed the written reduction and replayed the finite checks. Human expert review and Lean formalization remain pending.",
+    "aiUse": "OpenAI Codex (GPT-6 family, exact model variant and effort unavailable) assisted the mathematical reduction, search, code and exposition. A separate Codex session independently reviewed the result on 5 December 2026. OpenAI Codex prepared this edition and replayed the certificates.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/f26cdd299f3363d3a6e480fa7b66bfc6d70199bf/research/boolean-12-cube-diameter-eight-triangle-free",
+    "source": "literature",
+    "source_url": "https://doi.org/10.1007/3-540-45506-x_12",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "52 Convex and discrete geometry",
+    "subject": "Discrete geometry",
+    "keywords": "Borsuk problem, Boolean cube, Hamming distance, certified graph coloring, triangle-free graphs",
+    "sourceCredit": "Günter M. Ziegler posed the parameterized 0/1-Borsuk question in 2001, following Karol Borsuk’s 1933 Euclidean partition problem. Tomás Correia is credited for this special-case statement.",
+    "remainsOpen": "The diameter-eight case with a diameter triangle and optimality of the 13-part bound remain open here.",
+    "references": [
+      {
+        "label": "Günter M. Ziegler, Coloring Hamming Graphs, Optimal Binary Codes, and the 0/1-Borsuk Problem in Low Dimensions (2001), §§2–3",
+        "url": "https://doi.org/10.1007/3-540-45506-x_12"
+      },
+      {
+        "label": "Igor Batmanov and Vsevolod Voronov, The Borsuk Problem for Subsets of the Vertices of the Boolean Cube in Dimensions 10 and 11 (2026), Theorem 1, Propositions 4 and 7, and §3",
+        "url": "https://arxiv.org/abs/2504.01233v2"
+      },
+      {
+        "label": "Igor Batmanov and Vsevolod Voronov, BorsukResearch dimension-12 triangle-free search driver (24 April 2026)",
+        "url": "https://github.com/igorbat/BorsukResearch/blob/c65aca081457d449c530371581b3d3c23aca1748/cpp_bool_cube_n10_n11_n12/experiments/v2_n12k8_2.cpp"
+      }
+    ],
+    "proofSource": "proof.tex",
+    "certificateSha256": "7f834cae66203fb6c0788cc29e912f35942e7653284c146c8e65a056ecd7e2e6",
+    "files": [
+      {
+        "label": "Certificates and replay source",
+        "url": "https://zenodo.org/records/24871422/files/boolean-12-cube-diameter-eight-triangle-free-sources-and-certificates.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. Every exact Hamming-diameter-eight subset of the Boolean 12-cube with a triangle-free distance-eight graph partitions into at most 13 parts of diameter at most seven, a structural special case of Günter M. Ziegler’s Borsuk(12;8) problem in §§2–3 (doi:10.1007/3-540-45506-X_12).", "tier_reason": "Special case under §2. The formal statement is narrower than its source. Every exact Hamming-diameter-eight subset of the Boolean 12-cube with a triangle-free distance-eight graph partitions into at most 13 parts of diameter at most seven, a structural special case of Günter M. Ziegler’s Borsuk(12;8) problem in §§2–3 (doi:10.1007/3-540-45506-X_12).", "status_before": "open_problem", "scope": "special_case", "classification": {"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. Every exact Hamming-diameter-eight subset of the Boolean 12-cube with a triangle-free distance-eight graph partitions into at most 13 parts of diameter at most seven, a structural special case of Günter M. Ziegler’s Borsuk(12;8) problem in §§2–3 (doi:10.1007/3-540-45506-X_12).", "tier_reason": "Special case under §2. The formal statement is narrower than its source. Every exact Hamming-diameter-eight subset of the Boolean 12-cube with a triangle-free distance-eight graph partitions into at most 13 parts of diameter at most seven, a structural special case of Günter M. Ziegler’s Borsuk(12;8) problem in §§2–3 (doi:10.1007/3-540-45506-X_12).", "status_before": "open_problem", "scope": "special_case", "claim_note": "The written theorem fixes dimension 12 and Hamming diameter exactly eight and requires a triangle-free distance-eight graph. The source question at (12,8) allows diameter triangles."}}
+  },
+  {
     "slug": "moore-57-order-275-four-chart-fourier-modes",
     "title": "Exactly Four Nonaffine Central Leaf Charts Force at Least Two Higher Modes in One Chart and Zero Doubled Slope in a Faithful SmallGroup(275,3) Action Rotating the C11-Fixed Pentagon of an srg(3250,57,0,1)",
     "date": "2026-12-05",
