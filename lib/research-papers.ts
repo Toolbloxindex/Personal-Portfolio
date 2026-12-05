@@ -29,6 +29,72 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "cycle-five-flow-positivity-cutoff",
+    "title": "With zero extendible 5-flow counts, universal equalities and nonnegativity force bad cycle counts to vanish exactly through length 11 (computer-assisted)",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T14:10:01Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24864519",
+    "summary": "If extendible 5-flow boundary counts are zero, universal equalities and nonnegativity force the other counts to vanish through cycle length 11 only.",
+    "short_description": "If extendible 5-flow boundary counts are zero, universal equalities and nonnegativity force the other counts to vanish through cycle length 11 only.",
+    "theorem": "For $3\\le n\\le11$, every nonnegative vector in the partition-incidence span that vanishes on all cycle-extendible nowhere-zero 5-flow boundaries is zero. For every $n\\ge12$, a dihedrally invariant integral incidence vector instead vanishes on every extendible boundary and is strictly positive on every nonextendible boundary. It satisfies all universal homogeneous count equalities and gives positive totals on every replacement support meeting the bad set, including each one-edge contraction.",
+    "claim_note": "Machine-reviewed only: independently AI-reviewed written proof with independently reproduced exact finite computations; no Lean formalization or human expert review.",
+    "aiUse": "OpenAI Responses API (gpt-6.2-sol high) developed the proof, code, computations and draft. OpenAI Codex (GPT-6 family) independently reviewed the result and ran a separate exact implementation. OpenAI Codex prepared and checked the publication. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/e3348e316c918ae6256904b906a2d90f4d542f4b/research/cycle-five-flow-positivity-cutoff",
+    "source": "literature",
+    "source_url": "https://www.collectionscanada.gc.ca/obj/thesescanada/vol2/002/MR35279.PDF#page=74",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "05 Combinatorics",
+    "subject": "Graph theory",
+    "keywords": "nowhere-zero flows, Farkas criterion, partition incidence, cycle reduction, Tutte 5-flow conjecture",
+    "sourceCredit": "Zhentao Li (Farkas criterion question, 2007) and William Thomas Tutte (5-flow conjecture, 1954)",
+    "remainsOpen": "The witness concerns universal homogeneous count equalities for unrestricted networks and coordinate nonnegativity. Its realizability as the count vector of an actual cubic exterior is outside the result. The girth bound remains 12 in the checked literature. Tutte’s conjecture, extra exterior constraints and replacements supported entirely on extendible boundaries remain outside the conclusion.",
+    "references": [
+      {
+        "label": "Li (2007), Theorem 2.3.3, the paragraph after Corollary 5.0.5 and §5.2",
+        "url": "https://www.collectionscanada.gc.ca/obj/thesescanada/vol2/002/MR35279.PDF#page=74"
+      },
+      {
+        "label": "Korcsok (2015), Theorem 2.10 and Table 2.3",
+        "url": "https://invenio.nusl.cz/record/467347?ln=en"
+      },
+      {
+        "label": "Hušek, Korcsok and Šámal (2016), Theorem 4 and Table 1",
+        "url": "https://bgw.labri.fr/2016/bgw2016-booklet.pdf#page=170"
+      },
+      {
+        "label": "Kochol (2010), girth at least eleven",
+        "url": "https://doi.org/10.1016/j.jctb.2009.12.001"
+      },
+      {
+        "label": "Tutte (1954), original 5-flow conjecture",
+        "url": "https://doi.org/10.4153/cjm-1954-010-9"
+      },
+      {
+        "label": "Correia (2026), earlier project span paper",
+        "url": "https://doi.org/10.5281/zenodo.24862778"
+      }
+    ],
+    "certificateSha256": "57eaf03d6b217b223c4ca78d21c3eaccfaf875b422dc403614e3b9bb5be4cd59",
+    "files": [
+      {
+        "label": "Certificate archive and replay code",
+        "url": "https://zenodo.org/records/24864519/files/cycle-five-flow-positivity-cutoff-certificates.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24864519/files/cycle-five-flow-positivity-cutoff-sources.tar.gz?download=1"
+      }
+    ],
+    "importance_tier": "B",
+    "importance_reason": "Full result under §2. Universal homogeneous count equalities and nonnegativity force all bad cycle-boundary counts to vanish for lengths 3–11, while a dihedrally invariant integral incidence witness is zero on every good boundary and positive on every bad one from length 12, settling Zhentao Li’s Farkas criterion question for one-edge contraction (2007, text after Corollary 5.0.5 and §5.2, https://www.collectionscanada.gc.ca/obj/thesescanada/vol2/002/MR35279.PDF#page=74).",
+    "status_before": "open_problem",
+    "scope": "full",
+    "proofSource": "cycle-five-flow-positivity-cutoff.tex",
+    ...{"tier_reason": "Full result under §2. Universal homogeneous count equalities and nonnegativity force all bad cycle-boundary counts to vanish for lengths 3–11, while a dihedrally invariant integral incidence witness is zero on every good boundary and positive on every bad one from length 12, settling Zhentao Li’s Farkas criterion question for one-edge contraction (2007, text after Corollary 5.0.5 and §5.2, https://www.collectionscanada.gc.ca/obj/thesescanada/vol2/002/MR35279.PDF#page=74).", "precedence": "first_known", "priority_instances": [{"part": "Length 11 averaged cycle rank 1,699", "source": "https://invenio.nusl.cz/record/467347?ln=en", "locator": "Table 2.3", "year": 2015, "precedence": "independent", "status_before": "known_result", "importance_tier": "D", "result_type": "new_proof_of_known"}, {"part": "Length 12 averaged good rank 5,550 and ordinary span obstructions at lengths 12 and 13", "source": "https://bgw.labri.fr/2016/bgw2016-booklet.pdf#page=170", "locator": "Table 1 and note (a)", "year": 2016, "precedence": "independent", "status_before": "known_result", "importance_tier": "D"}, {"part": "Unaveraged span obstruction from length 22", "source": "https://uwspace.uwaterloo.ca/items/1db8d607-8a53-4ce5-8c63-261b90350e33", "locator": "Theorem 5.0.4, crediting Sergei Norine", "year": 2007, "precedence": "independent", "status_before": "known_result", "importance_tier": "D"}]}
+  },
+  {
     "slug": "cycle-extendible-five-flow-boundaries",
     "title": "Cycle-extendible 5-flow boundaries do not span the rational partition-incidence space for any n ≥ 12, with or without dihedral averaging (computer-assisted)",
     "date": "2026-12-05",
