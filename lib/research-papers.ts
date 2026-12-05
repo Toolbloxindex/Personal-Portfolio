@@ -29,6 +29,59 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "order-10-mols-primitive-nonsolvable-columns",
+    "title": "Order-ten orthogonal triples formed by column permutations fixing a common column require a primitive nonsolvable action on the other nine columns",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T15:28:21+00:00",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24866405",
+    "summary": "An order-ten orthogonal triple of column copies with a common fixed column requires the maps to act primitively and nonsolvably on the other nine.",
+    "short_description": "An order-ten orthogonal triple of column copies with a common fixed column requires the maps to act primitively and nonsolvably on the other nine.",
+    "theorem": "Let $L$ be a Latin square of order ten, and let $P,Q$ be column permutations fixing a common column $c_0$. Write $(LD)(r,c)=L(r,D(c))$ for a column permutation $D$. If $L,LP,LQ$ are pairwise orthogonal, then $\\langle P,Q\\rangle$ acts primitively and nonsolvably on the nine columns other than $c_0$. The assertion allows independent relabeling of symbols in the three squares.",
+    "claim_note": "Machine-reviewed only. A separate GPT-6 Codex session independently enumerated all 66 marked classes, replayed all 23 Stage 6 trees (1,501,977 nodes), the eleven inherited intransitive trees (4,978,597 nodes) and the inherited commuting case (21,459,456 nodes). Its direct-overlay search also excluded all 23 Stage 6 cases after rebasing the squares and relabeling the columns. The checker used GCC 15.2.0 and the inventory used CPython 3.14.4. The order-three branch relies on the published census of McKay, Meynert and Myrvold, whose scope and applicability were reviewed. Human expert review and Lean verification remain outstanding.",
+    "aiUse": "GPT-6 Codex assisted the mathematics, code and exposition. Separate GPT-6 Codex sessions performed the independent machine review and checked external precedence for this edition.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/f3a11b11d5f621023e2e8a8833a9268e5a533e1d/research/order-10-mols-primitive-nonsolvable-columns",
+    "source": "literature",
+    "source_url": "https://doi.org/10.37236/9049",
+    "result_type": "proof_of_conjecture",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics",
+    "subject": "Combinatorics (general)",
+    "keywords": "Latin squares, orthogonality, column permutations, primitive permutation groups, exact cover",
+    "sourceCredit": "Gerold Jäger, Klas Markström, Lars-Daniel Öhman and Denys Shcherbak, Question 14.",
+    "remainsOpen": "A special case of Jäger, Markström, Öhman and Shcherbak’s Question 14. Fixed column maps and symbol bijections give isotopisms on every common row prefix. This theorem leaves the primitive nonsolvable common-fixed-column case and the distinct equality column case outside its scope. The general stepwise co-isotopic and unrestricted existence questions remain open in the cited literature.",
+    "references": [
+      {
+        "label": "Jäger, Markström, Öhman and Shcherbak, Question 14 (2024)",
+        "url": "https://doi.org/10.37236/9049"
+      },
+      {
+        "label": "McKay, Meynert and Myrvold, §4 (2007)",
+        "url": "https://doi.org/10.1002/jcd.20105"
+      },
+      {
+        "label": "Wanless, §6, Theorem 8 (2001)",
+        "url": "https://doi.org/10.1006/eujc.2001.0518"
+      },
+      {
+        "label": "Correia, intransitive column actions (5 December 2026)",
+        "url": "https://doi.org/10.5281/zenodo.24866138"
+      },
+      {
+        "label": "Tomás Correia research project with GPT-6 Codex, statement credit",
+        "url": "https://www.tomdco.com/"
+      }
+    ],
+    "files": [
+      {
+        "label": "Sources and certificates",
+        "url": "https://zenodo.org/records/24866405/files/order-10-mols-primitive-nonsolvable-columns-sources.tar.gz?download=1"
+      }
+    ],
+    "certificateSha256": "345e056b9476a12269d260bd8bd9c8cfb9b393fced46ba3428d329f2e1286234",
+    ...{"importance_tier": "C", "importance_reason": "Special case under §2. An orthogonal triple of order ten formed from one Latin square and two independently symbol-relabelled column copies with a common fixed column requires the two column maps to generate a primitive nonsolvable action on the other nine columns, a special case of Jäger et al., Question 14, https://doi.org/10.37236/9049.", "tier_reason": "Special case under §2. An orthogonal triple of order ten formed from one Latin square and two independently symbol-relabelled column copies with a common fixed column requires the two column maps to generate a primitive nonsolvable action on the other nine columns, a special case of Jäger et al., Question 14, https://doi.org/10.37236/9049.", "status_before": "open_problem", "scope": "special_case", "classification": {"importance_tier": "C", "importance_reason": "Special case under §2. An orthogonal triple of order ten formed from one Latin square and two independently symbol-relabelled column copies with a common fixed column requires the two column maps to generate a primitive nonsolvable action on the other nine columns, a special case of Jäger et al., Question 14, https://doi.org/10.37236/9049.", "tier_reason": "Special case under §2. An orthogonal triple of order ten formed from one Latin square and two independently symbol-relabelled column copies with a common fixed column requires the two column maps to generate a primitive nonsolvable action on the other nine columns, a special case of Jäger et al., Question 14, https://doi.org/10.37236/9049.", "status_before": "open_problem", "scope": "special_case"}, "precedence": "first_known"}
+  },
+  {
     "slug": "boolean-12-cube-diameter-four",
     "title": "Every subset of the Boolean 12-cube of Hamming diameter exactly 4 partitions into at most 12 parts of Hamming diameter at most 3",
     "date": "2026-12-05",
