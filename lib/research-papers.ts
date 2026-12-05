@@ -29,6 +29,55 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "moore-57-order-275-five-nonaffine-charts",
+    "title": "A Faithful SmallGroup(275,3) Action Rotating the Order-11 Fixed Pentagon of an srg(3250,57,0,1) Requires At Least Five Nonaffine Central Leaf Charts",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T19:53:02Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24873018",
+    "summary": "A faithful rotating order-275 action on the degree-57 Moore graph requires at least five nonaffine central leaf charts.",
+    "short_description": "A faithful rotating order-275 action on the degree-57 Moore graph requires at least five nonaffine central leaf charts.",
+    "theorem": "Let a simple undirected strongly regular graph with parameters $(3250,57,0,1)$ admit a faithful action of $G=\\operatorname{SmallGroup}(275,3)=C_5\\times(C_{11}\\rtimes C_5)$ rotating the pentagon fixed by its order-11 subgroup. Use the leaf coordinates based on the fixed-point-free complement $t$ that rotates that pentagon by one edge, and the leaf base for which the leaf edges have labels $t^{\\pm2}$. Among the ten regular far orbits, **at least five have nonaffine $C_5$ leaf charts**.",
+    "aiUse": "OpenAI Codex (GPT-6) derived the proof, implemented and ran the exact checks, and wrote the result on 5 December 2026 UTC. OpenAI Responses API (gpt-6.2-sol high) independently reviewed the argument and reproduced the finite checks. OpenAI Codex prepared this edition. Tomás Correia takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/98ba257671f2d60f47817e0df90fcd59df6ab3b2/research/moore-57-order-275-five-nonaffine-charts",
+    "source": "literature",
+    "source_url": "https://yawara.github.io/moore57/orders/275.html",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "05 Combinatorics",
+    "subject": "Graph theory",
+    "keywords": "degree-57 Moore graph, graph automorphisms, strongly regular graphs, equitable partitions",
+    "sourceCredit": "Yawara Ishida, order-275 tracker and problem context. Tomás Correia, statement author for this result.",
+    "remainsOpen": "This excludes the rotating action with at most four nonaffine central charts. Actions with five through ten charts, Ishida’s unrestricted action and existence of the degree-57 Moore graph remain open.",
+    "references": [
+      {
+        "label": "Statement author: Tomás Correia",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/98ba257671f2d60f47817e0df90fcd59df6ab3b2/research/moore-57-order-275-five-nonaffine-charts/STATEMENT.md"
+      },
+      {
+        "label": "Yawara Ishida, degree-57 Moore graph tracker, order 275 (2026)",
+        "url": "https://yawara.github.io/moore57/orders/275.html"
+      },
+      {
+        "label": "Yawara Ishida, No involutions in the missing Moore graph, arXiv:2606.29183v2 (8 July 2026)",
+        "url": "https://arxiv.org/abs/2606.29183v2"
+      },
+      {
+        "label": "Martin Mačaj and Jozef Širáň, Search for properties of the missing Moore graph (2010)",
+        "url": "https://doi.org/10.1016/j.laa.2009.07.018"
+      }
+    ],
+    "proofSource": "code/Stage16Leaf.lean",
+    "certificateSha256": "06f4a09c6c2ec6d71fcac4ac7551e6d898022b5b3e7309b01241746d41e676c6",
+    "files": [
+      {
+        "label": "Certificate, replay and source archive",
+        "url": "https://zenodo.org/records/24873018/files/moore-57-order-275-five-nonaffine-charts-sources.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. For Ishida's open SmallGroup(275,3) action (https://yawara.github.io/moore57/orders/275.html), any faithful action on an srg(3250,57,0,1) rotating the order-11 fixed pentagon has nonaffine central leaf charts in at least five of its ten regular far orbits in the specified t^±2 coordinates.", "tier_reason": "Special case under §2. The formal statement is narrower than its source. For Ishida's open SmallGroup(275,3) action (https://yawara.github.io/moore57/orders/275.html), any faithful action on an srg(3250,57,0,1) rotating the order-11 fixed pentagon has nonaffine central leaf charts in at least five of its ten regular far orbits in the specified t^±2 coordinates.", "status_before": "open_problem", "scope": "special_case", "claim_note": "This excludes only the rotating subcase with at most four nonaffine central charts, not Ishida's unrestricted action; Lean checks two scalar identities, not the graph theorem."}
+  },
+  {
     "slug": "boolean-12-cube-diameter-eight-triangle-median",
     "title": "At most 13 parts of diameter at most seven for same-parity diameter-eight subsets of the Boolean 12-cube with no diameter four-clique and a diameter triangle with all singly adjacent points within four of its median",
     "date": "2026-12-05",
