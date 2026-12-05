@@ -29,6 +29,55 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "order-10-mols-doubly-transitive-columns",
+    "title": "The copy maps of an orthogonal order-ten column-copy triple generate a doubly transitive group when the relative fixed columns are distinct",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T15:56:52+00:00",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24867068",
+    "summary": "For pairwise orthogonal order-ten column-copy triples with distinct relative fixed columns, the copy maps generate a doubly transitive group.",
+    "short_description": "For pairwise orthogonal order-ten column-copy triples with distinct relative fixed columns, the copy maps generate a doubly transitive group.",
+    "theorem": "Let $L$ be a Latin square of order ten and let $P,Q$ be column permutations, with $(LG)(r,c)=L(r,G(c))$. Suppose $P,Q,QP^{-1}$ have distinct fixed columns. If $L,LP,LQ$ are pairwise orthogonal, then $\\langle P,Q\\rangle$ is transitive on ordered pairs of distinct columns. Independent symbol relabelings are allowed.",
+    "claim_note": "Computer-verified and independently machine-reviewed only. Human expert review and Lean verification remain outstanding. The order-three branch uses the published McKay–Meynert–Myrvold census.",
+    "aiUse": "OpenAI gpt-6.2-sol high assisted the reduction, code, computation and exposition. A separate GPT-6 Codex session independently reviewed the result and replayed the certificates. OpenAI Codex prepared this edition.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/448af24639cf4d760200adce6bb93ed999e41ca2/research/order-10-mols-doubly-transitive-columns",
+    "source": "literature",
+    "source_url": "https://doi.org/10.37236/9049",
+    "result_type": "proof_of_conjecture",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics",
+    "subject": "Algebraic combinatorics",
+    "keywords": "Latin squares, orthogonality, column permutations, double transitivity, exact cover",
+    "sourceCredit": "Gerold Jäger, Klas Markström, Lars-Daniel Öhman and Denys Shcherbak, Question 14.",
+    "remainsOpen": "A special case of Jäger, Markström, Öhman and Shcherbak’s Question 14. Fixed column maps and independent symbol bijections give isotopisms on every common row prefix. Existence in the doubly transitive branch, general stepwise co-isotopy and unrestricted order-ten triple existence remain open.",
+    "references": [
+      {
+        "label": "Jäger, Markström, Öhman and Shcherbak, Enumeration of Sets of Mutually Orthogonal Latin Rectangles (2024), Question 14",
+        "url": "https://doi.org/10.37236/9049"
+      },
+      {
+        "label": "McKay, Meynert and Myrvold, Small Latin squares, quasigroups, and loops (2007), §6",
+        "url": "https://doi.org/10.1002/jcd.20105"
+      },
+      {
+        "label": "Keedwell, Concerning the existence of triples of pairwise almost orthogonal 10×10 Latin squares (1980)",
+        "url": "https://combinatorialpress.com/ars/vol9/"
+      },
+      {
+        "label": "Tomás Correia research project with GPT-6 Codex, statement credit",
+        "url": "https://www.tomdco.com/"
+      }
+    ],
+    "files": [
+      {
+        "label": "Sources and certificates",
+        "url": "https://zenodo.org/records/24867068/files/order-10-mols-doubly-transitive-columns-sources.tar.gz?download=1"
+      }
+    ],
+    "certificateSha256": "410a286b3646157035281f5b691e46738401dba37c0a2c5dd1a0d6790352672a",
+    ...{"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. If an order-ten Latin square and two independently symbol-relabelled column copies are pairwise orthogonal and their three relative maps have distinct fixed columns, the copy maps generate a doubly transitive group, a restriction of Jäger et al., Question 14, https://doi.org/10.37236/9049.", "tier_reason": "Special case under §2. The formal statement is narrower than its source. If an order-ten Latin square and two independently symbol-relabelled column copies are pairwise orthogonal and their three relative maps have distinct fixed columns, the copy maps generate a doubly transitive group, a restriction of Jäger et al., Question 14, https://doi.org/10.37236/9049.", "status_before": "open_problem", "scope": "special_case", "classification": {"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. If an order-ten Latin square and two independently symbol-relabelled column copies are pairwise orthogonal and their three relative maps have distinct fixed columns, the copy maps generate a doubly transitive group, a restriction of Jäger et al., Question 14, https://doi.org/10.37236/9049.", "tier_reason": "Special case under §2. The formal statement is narrower than its source. If an order-ten Latin square and two independently symbol-relabelled column copies are pairwise orthogonal and their three relative maps have distinct fixed columns, the copy maps generate a doubly transitive group, a restriction of Jäger et al., Question 14, https://doi.org/10.37236/9049.", "status_before": "open_problem", "scope": "special_case", "claim_note": "The theorem requires two fixed column maps and three distinct relative fixed columns, whereas Question 14 permits general isotopisms on each common row prefix."}, "precedence": "first_known"}
+  },
+  {
     "slug": "rank-five-rota-eight-parallel-classes",
     "title": "Five transversal bases in rank five with at most eight nonloop parallel classes, via universal fifth-row completion",
     "date": "2026-12-05",
