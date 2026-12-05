@@ -28,6 +28,62 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "geodetic-blocks-diameter-three-order-31",
+    "title": "No 31-vertex geodetic block of diameter exactly three and minimum degree at least three",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T04:38:59Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24853026",
+    "summary": "No 31-vertex 2-connected geodetic graph has diameter exactly three and minimum degree at least three.",
+    "short_description": "No 31-vertex 2-connected geodetic graph has diameter exactly three and minimum degree at least three.",
+    "theorem": "There is no finite simple 2-connected graph on 31 vertices with a unique shortest path between each vertex pair, diameter exactly three, and minimum degree at least three.",
+    "claim_note": "Computer-verified and independently machine-reviewed. Both implementations share the reduction and symmetry argument. No Lean certificate or human expert verification.",
+    "aiUse": "OpenAI Codex (GPT-6 family) assisted the implementation, execution, literature checks, exposition and independent red-team review. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/a1e33d20e33593e3adb0a646cfe054621fbc8094/research/geodetic-blocks-diameter-three-order-31",
+    "source": "literature",
+    "source_url": "https://doi.org/10.1016/j.ejc.2023.103886",
+    "result_type": "exact_values",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics",
+    "subject": "Graph theory",
+    "keywords": "geodetic graphs, diameter three, exhaustive search, graph census",
+    "sourceCredit": "Asaf Etgar and Nati Linial, Problem 1",
+    "remainsOpen": "Together with the published censuses through order 30, this makes 32 the lower bound for an example in Etgar and Linial’s Problem 1. Existence at orders 32 and above remains open in the literature checked.",
+    "references": [
+      {
+        "label": "Asaf Etgar and Nati Linial, On the connectivity and diameter of geodetic graphs, Problem 1 (2024)",
+        "url": "https://doi.org/10.1016/j.ejc.2023.103886"
+      },
+      {
+        "label": "K. R. Parthasarathy and N. Srinivasan, Geodetic blocks of diameter three (1984)",
+        "url": "https://doi.org/10.1007/BF02579221"
+      },
+      {
+        "label": "Florian Stober and Armin Weiß, Geodetic Graphs: Experiments and New Constructions (2026)",
+        "url": "https://doi.org/10.37236/13950"
+      },
+      {
+        "label": "Tomás Correia, No 30-vertex geodetic block of diameter exactly three and minimum degree at least three (2026)",
+        "url": "https://doi.org/10.5281/zenodo.24852047"
+      }
+    ],
+    "files": [
+      {
+        "label": "Primary search transcripts",
+        "url": "https://zenodo.org/records/24853026/files/primary31.tar.gz?download=1"
+      },
+      {
+        "label": "Independent search transcripts",
+        "url": "https://zenodo.org/records/24853026/files/independent31.tar.gz?download=1"
+      },
+      {
+        "label": "Replay sources and evidence",
+        "url": "https://zenodo.org/records/24853026/files/geodetic-blocks-diameter-three-order-31-sources.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "C", "importance_reason": "Partial result of a Tier B problem under §2. Etgar and Linial ask whether a geodetic block of diameter exactly three and minimum degree at least three exists at any order (Problem 1, doi:10.1016/j.ejc.2023.103886). There are zero finite simple 2-connected geodetic graphs on 31 vertices with diameter exactly three and minimum degree at least three, extending the published order-30 census (doi:10.5281/zenodo.24852047) for Etgar–Linial Problem 1 (doi:10.1016/j.ejc.2023.103886).", "tier_reason": "Partial result of a Tier B problem under §2. Etgar and Linial ask whether a geodetic block of diameter exactly three and minimum degree at least three exists at any order (Problem 1, doi:10.1016/j.ejc.2023.103886). There are zero finite simple 2-connected geodetic graphs on 31 vertices with diameter exactly three and minimum degree at least three, extending the published order-30 census (doi:10.5281/zenodo.24852047) for Etgar–Linial Problem 1 (doi:10.1016/j.ejc.2023.103886).", "status_before": "open_problem", "scope": "partial", "precedence": "first_known"}
+  },
+  {
     "slug": "clay-lu-positive-surgery-bound",
     "title": "Non-left-orderability of Clay–Lu fillings at finite rational slopes r₁ ≥ 2n+1 and r₂ ≥ 2 for n ≥ 1",
     "date": "2026-12-05",
