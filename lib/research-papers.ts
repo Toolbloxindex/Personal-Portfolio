@@ -29,6 +29,55 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "order-10-mols-intransitive-columns",
+    "title": "No order-ten orthogonal triple from column permutations with a common fixed column and an intransitive action on the other nine columns",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T15:14:45+00:00",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24866138",
+    "summary": "Two column maps fixing the same column and acting intransitively on the other nine cannot give an order-ten orthogonal triple.",
+    "short_description": "Two column maps fixing the same column and acting intransitively on the other nine cannot give an order-ten orthogonal triple.",
+    "theorem": "Let $L$ be a Latin square of order ten, and let $P,Q$ be column permutations fixing a common column $c_0$. Write $(LD)(r,c)=L(r,D(c))$ for a column permutation $D$. If $\\langle P,Q\\rangle$ is intransitive on the nine columns other than $c_0$, then $L,LP,LQ$ cannot be pairwise orthogonal. The assertion allows independent relabeling of symbols in the three squares.",
+    "claim_note": "Machine-reviewed only. A separate GPT-6 Codex session independently enumerated all 24 classes, rebuilt the checker with GCC 15.2.0 and replayed all 11 exact-cover trees (4,978,597 nodes). A second search using the original square roles confirmed every certificate case. The order-three branch relies on the published computation of McKay, Meynert and Myrvold. Its scope was checked against the source, and its computation was outside the replay. Human expert review and Lean verification remain outstanding.",
+    "aiUse": "GPT-6 Codex assisted the mathematics, code and exposition. Separate GPT-6 Codex sessions performed the independent machine review and checked external precedence for this edition.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/18e8508122a98f4f2abb57f3db4cdb09c328eea9/research/order-10-mols-intransitive-columns",
+    "source": "literature",
+    "source_url": "https://doi.org/10.37236/9049",
+    "result_type": "proof_of_conjecture",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics",
+    "subject": "Combinatorics (general)",
+    "keywords": "Latin squares, orthogonality, column permutations, exact cover",
+    "sourceCredit": "Gerold Jäger, Klas Markström, Lars-Daniel Öhman and Denys Shcherbak, Question 14",
+    "remainsOpen": "A special case of Jäger, Markström, Öhman and Shcherbak’s Question 14. Fixed column maps and symbol bijections give isotopisms on every common row prefix. The transitive action and distinct-equality-column cases are outside this edition. The general stepwise co-isotopic, co-isotopic and unrestricted cases remain open in the cited literature.",
+    "references": [
+      {
+        "label": "Jäger, Markström, Öhman and Shcherbak, Question 14 (2024)",
+        "url": "https://doi.org/10.37236/9049"
+      },
+      {
+        "label": "McKay, Meynert and Myrvold, §4 (2007)",
+        "url": "https://doi.org/10.1002/jcd.20105"
+      },
+      {
+        "label": "Keedwell, same-column near triples (1980)",
+        "url": "https://combinatorialpress.com/ars/vol9/"
+      },
+      {
+        "label": "Tomás Correia research project with GPT-6 Codex, statement credit",
+        "url": "https://www.tomdco.com/"
+      }
+    ],
+    "files": [
+      {
+        "label": "Sources and certificates",
+        "url": "https://zenodo.org/records/24866138/files/order-10-mols-intransitive-columns-sources.tar.gz?download=1"
+      }
+    ],
+    "certificateSha256": "ca603e9c6224812d6dcfd5113622d5c0cbf240384031f6d1a87d32ef4d01b133",
+    ...{"importance_tier": "C", "importance_reason": "Special case under §2. An order-ten Latin square and its two column-permuted copies cannot form an orthogonal triple, even with independent symbol relabeling of all three squares, when both maps fix a common column and their group is intransitive on the other nine columns, a special case of Jäger et al., Question 14, https://doi.org/10.37236/9049.", "tier_reason": "Special case under §2. An order-ten Latin square and its two column-permuted copies cannot form an orthogonal triple, even with independent symbol relabeling of all three squares, when both maps fix a common column and their group is intransitive on the other nine columns, a special case of Jäger et al., Question 14, https://doi.org/10.37236/9049.", "status_before": "open_problem", "scope": "special_case", "classification": {"importance_tier": "C", "importance_reason": "Special case under §2. An order-ten Latin square and its two column-permuted copies cannot form an orthogonal triple, even with independent symbol relabeling of all three squares, when both maps fix a common column and their group is intransitive on the other nine columns, a special case of Jäger et al., Question 14, https://doi.org/10.37236/9049.", "tier_reason": "Special case under §2. An order-ten Latin square and its two column-permuted copies cannot form an orthogonal triple, even with independent symbol relabeling of all three squares, when both maps fix a common column and their group is intransitive on the other nine columns, a special case of Jäger et al., Question 14, https://doi.org/10.37236/9049.", "status_before": "open_problem", "scope": "special_case"}, "precedence": "first_known"}
+  },
+  {
     "slug": "centrally-symmetric-four-polytope-edges",
     "proofSource": "paper/centrally-symmetric-four-polytope-edges.tex",
     "title": "Centrally symmetric four-polytopes: at most 7n²/16 − n/2 − r(4−r)/4 edges for even n ≥ 12, and a computer-assisted exact maximum of 56 at n = 12",
