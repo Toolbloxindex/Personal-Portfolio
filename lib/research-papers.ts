@@ -29,6 +29,56 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "boolean-12-cube-diameter-eight-edge-covers",
+    "title": "At most 13 parts of diameter at most seven for same-parity diameter-eight subsets of the Boolean 12-cube under two diameter-edge conditions",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T18:02:48Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24869463",
+    "summary": "Two edge conditions give at most 13 parts of diameter at most seven for same-parity diameter-eight subsets of the Boolean 12-cube.",
+    "short_description": "Two edge conditions give at most 13 parts of diameter at most seven for same-parity diameter-eight subsets of the Boolean 12-cube.",
+    "theorem": "Let S be a subset of the Boolean 12-cube of Hamming diameter exactly eight whose vertices all have the same weight parity. Fix a diameter edge. Its eight differing coordinates are the edge coordinates, and its four agreeing coordinates are the outside coordinates. A wing is the unordered pair of additional vertices of a distance-eight four-clique containing the edge. An input point blocks a wing if its distance to either wing vertex exceeds eight. A wing is compatible when no input point blocks it. Wing vertices may lie outside S. Measure supports and projections after translation by the first endpoint. The set S partitions into at most 13 parts of Hamming diameter at most seven if some diameter edge satisfies either condition. (1) For some pair of edge coordinates, at least 19 of the 20 wings separating that pair are compatible. A wing separates the pair if each wing vertex has exactly one of the two coordinates in its edge support. (2) Each input point blocks at most one of the 35 wings, and the outside projection lies in a four-cube Hamming ball of radius two.",
+    "claim_note": "Machine-reviewed only. An independent AI session reviewed the written reduction and replayed the finite checks. Human expert review and Lean formalization remain pending.",
+    "aiUse": "OpenAI Codex (GPT-6 family, exact model variant and effort unavailable) assisted the mathematical reduction, search, checkers and exposition. A separate Codex session independently reviewed the result on 5 December 2026. OpenAI Codex prepared this edition and replayed the certificates.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/3fb5004cddc8a7b4690a2b6b2b62833f61df4dfa/research/boolean-12-cube-diameter-eight-edge-covers",
+    "source": "literature",
+    "source_url": "https://doi.org/10.1007/3-540-45506-x_12",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics",
+    "subject": "Discrete geometry",
+    "keywords": "Borsuk problem, Boolean cube, Hamming distance, certified graph coloring",
+    "sourceCredit": "Günter M. Ziegler posed the parameterized 0/1-Borsuk question in 2001, following Karol Borsuk’s 1933 Euclidean partition problem. Tomás Correia is credited for this special-case statement.",
+    "remainsOpen": "The unrestricted diameter-eight case in dimension 12 and optimality of the bounds remain open here.",
+    "references": [
+      {
+        "label": "Günter M. Ziegler, Coloring Hamming Graphs, Optimal Binary Codes, and the 0/1-Borsuk Problem in Low Dimensions (2001), §3",
+        "url": "https://doi.org/10.1007/3-540-45506-x_12"
+      },
+      {
+        "label": "Igor Batmanov and Vsevolod Voronov, The Borsuk Problem for Subsets of the Vertices of the Boolean Cube in Dimensions 10 and 11 (25 November 2026), Theorem 1 and Propositions 4 and 7",
+        "url": "https://arxiv.org/abs/2504.01233v2"
+      },
+      {
+        "label": "Jonathan P. McCammond and Günter M. Ziegler, The 0/1-Borsuk Conjecture is Generically True for Each Fixed Diameter, Theorems 7.1–7.3",
+        "url": "https://web.math.ucsb.edu/~mccammon/papers/borsuk.pdf"
+      },
+      {
+        "label": "Tomás Correia, Boolean 12-cube diameter-eight shared-edge criterion (5 December 2026)",
+        "url": "https://doi.org/10.5281/zenodo.24868785"
+      }
+    ],
+    "proofSource": "proof.tex",
+    "certificateSha256": "cdbe864b63f0f5c646cea0d7385b9b06618182ae010c82c7aee219504517fd3e",
+    "files": [
+      {
+        "label": "Certificates and replay source",
+        "url": "https://zenodo.org/records/24869463/files/boolean-12-cube-diameter-eight-edge-covers-sources-and-certificates.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. A same-parity subset of the Boolean 12-cube of Hamming diameter eight admits at most 13 parts of diameter at most seven if a diameter edge has at least 19 of 20 separating wings compatible for a differing-coordinate pair, or if each point blocks at most one of its 35 wings and its outside projection lies in a radius-two four-cube ball, giving two structural cases of Ziegler’s Borsuk(12;8) in §3 (doi:10.1007/3-540-45506-x_12).", "tier_reason": "Special case under §2. The formal statement is narrower than its source. A same-parity subset of the Boolean 12-cube of Hamming diameter eight admits at most 13 parts of diameter at most seven if a diameter edge has at least 19 of 20 separating wings compatible for a differing-coordinate pair, or if each point blocks at most one of its 35 wings and its outside projection lies in a radius-two four-cube ball, giving two structural cases of Ziegler’s Borsuk(12;8) in §3 (doi:10.1007/3-540-45506-x_12).", "status_before": "open_problem", "scope": "special_case", "classification": {"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. A same-parity subset of the Boolean 12-cube of Hamming diameter eight admits at most 13 parts of diameter at most seven if a diameter edge has at least 19 of 20 separating wings compatible for a differing-coordinate pair, or if each point blocks at most one of its 35 wings and its outside projection lies in a radius-two four-cube ball, giving two structural cases of Ziegler’s Borsuk(12;8) in §3 (doi:10.1007/3-540-45506-x_12).", "tier_reason": "Special case under §2. The formal statement is narrower than its source. A same-parity subset of the Boolean 12-cube of Hamming diameter eight admits at most 13 parts of diameter at most seven if a diameter edge has at least 19 of 20 separating wings compatible for a differing-coordinate pair, or if each point blocks at most one of its 35 wings and its outside projection lies in a radius-two four-cube ball, giving two structural cases of Ziegler’s Borsuk(12;8) in §3 (doi:10.1007/3-540-45506-x_12).", "status_before": "open_problem", "scope": "special_case", "claim_note": "The proof requires a same-parity input and one of the two edge hypotheses at Hamming diameter exactly eight in dimension 12, leaving unrestricted Borsuk(12;8) and optimality open here."}}
+  },
+  {
     "slug": "sharper-dehn-filling-core-link-cutoff",
     "title": "A sharper computer-assisted Dehn filling cutoff for core-link recognition and restriction of homeomorphisms",
     "date": "2026-12-05",
