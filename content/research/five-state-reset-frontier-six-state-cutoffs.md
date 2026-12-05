@@ -29,3 +29,61 @@ For the upper computation, fix the graph of actual double fibers up to relabelin
 In an alphabet avoiding resets through five letters, its rank-five/six subalphabet must also avoid these resets. The rank bound applies to that subalphabet even if it is nonsynchronizing. Thus a live pool with $a$ high-rank and $b$ lower-rank maps retains at most $\min(a,3119)+b$ actual letters.
 
 At 5000 letters there must be a letter of rank between two and four. Fix the smallest minimum-rank image $S$ in the orbit under the stabilizer of the collapse downset. An actual letter sends the full set to $S$, so at least five more letters are required from $S$ and every superset. If a candidate map $f$ sends $S$ into the one-letter collapse downset after any of its first three powers, it is excluded. Applying these rules to the subset-distance interval search exhausts all 16142 downset representatives. The independent computation repeats the two exclusions with separate implementations. The full rank-five/six threshold-five alphabet gives attainment at every size from 5000 to 11519 by keeping its unary decrement.
+
+### The six-state pair extrema
+
+An alphabet synchronizes exactly when every pair merges. To reset the
+full set, repeatedly merge two states in the current image. For a pair
+$P$ with distance at least four, let $D$ be the graph of one-letter
+collapses and $X$ the set of images of $P$ under the letters. Every map
+in the alphabet merges only pairs in $D$, sends $P$ into $X$, and sends
+each member of $X$ to an unmerged pair outside $D$. Conversely the full
+pool of maps obeying those conditions preserves distance at least
+four. Thus enumeration of the graph and pair orbits and the admissible
+image sets reduces the upper bound to finite pool counts and pair
+reachability. The largest synchronizing pool has 2519 letters.
+
+For a concrete witness, keep the 2499 nonidentity maps fixing state 5,
+sending state 0 into $B=\{0,1,2,3\}$ and sending the other leaves
+arbitrarily into $\{0,1,2,3,4\}$. Add the 20 maps sending 5 into $B$,
+all of $B$ to 5, and state 4 to any point other than the image of 5.
+The pair $\{0,5\}$ remains a star edge through two letters, and each
+letter separates the endpoints of every star edge. For a four-step
+reset, apply a map taking all leaves to 1 and fixing 5, then one fixing
+5 and 0 and sending 1 to 4, then the second-type map sending 5 to 0
+and 4 to 1, then repeat the first map.
+
+For a nonsynchronizing alphabet the nonempty graph of unmergeable
+pairs is preserved by every letter. The independent computation counts
+the nonidentity endomorphisms of all 155 nonempty graph orbits. A star
+attains the maximum: maps fixing the center send leaves freely into
+leaves, and maps taking the center to a leaf send all leaves to the
+center. Excluding identity gives 3129. The star count is due to
+Fernandes, Koppitz and Musunthia.
+
+### The 3500-letter cutoff
+
+Every basic alphabet with at least 3130 letters has pair distances at
+most three by the two extrema. An avoiding alphabet therefore cannot
+contain a map of rank one or two. The earlier rank-five/six bound
+rules out minimum rank at least five. In fact there are at most 2400
+rank-five maps in any avoiding alphabet. Add all 719 nonidentity
+permutations to its rank-five subalphabet. A reset of length at most
+five with these ranks would have to decrease size at each step, so it
+could not use any of the added permutations. Apply the 3119 cap to
+the augmented rank-five/six alphabet.
+
+Fix the graph of one-letter pair collapses up to relabeling and a
+minimum-rank image under its stabilizer. Each such image needs at
+least five further letters to reset. For rank four enumerate the exact
+collection of these images. Track the supports for each image and
+each edge of the collapse graph. With $U$ an upper distance bound, a
+map whose $j$th power sends a required image $I$ to a subset with
+$j+U(f^j(I))<5$ cannot remain. Propagate bounds under inclusion and
+repeat the subset-distance interval split with the 2400 rank-five
+cap. The completed checks exclude minimum rank three at 3130 and
+minimum rank four at 3500. The independent implementation uses
+forward deadline propagation, a separately ordered suffix pass and
+its own graph orbit ordering. The unary decrement in the old
+threshold-five alphabet gives attainment at every size from 3500
+through 11519.

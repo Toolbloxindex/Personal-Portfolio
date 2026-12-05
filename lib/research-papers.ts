@@ -1335,17 +1335,17 @@ const papers: ResearchPaper[] = [
   },
   {
     "slug": "five-state-reset-frontier-six-state-cutoffs",
-    "title": "The complete five-state basic reset frontier and six-state threshold-six bounds: a computer-assisted 3119-letter maximum for ranks five and six and a 5000-letter cutoff for all ranks",
+    "title": "The complete five-state basic reset frontier and six-state bounds: 2519 letters for synchronizers with pair distance at least four, 3129 for nonsynchronizers, and the 3500-letter five-step cutoff (computer-assisted)",
     "date": "2026-12-05",
-    "published_at": "2026-12-05T18:37:34Z",
-    "edition": "3.0",
-    "doi": "10.5281/zenodo.24870147",
-    "summary": "Completes the five-state reset frontier, classifies rank-five and rank-six alphabets at threshold six, and proves a 5000-letter cutoff for all ranks.",
-    "short_description": "Completes the five-state reset frontier, classifies rank-five and rank-six alphabets at threshold six, and proves a 5000-letter cutoff for all ranks.",
-    "theorem": "For basic synchronizing five-state DFAs, the possible alphabet sizes at exact reset thresholds 3, 4, 5 and 6 are, respectively, 1–2219, 1–1319, 2–407 and 2–203. These complete the five-state fixed-alphabet frontier. The largest five-state alphabet with threshold at least 6 has 215 letters and attains threshold 7. On six states the largest basic alphabets at thresholds at least 3 and at least 4 have 35027 and 15551 letters, respectively, attained at those exact thresholds. A 5039-letter six-state example attains threshold 5. The six-state upper bounds at thresholds 3 and 4 also apply to nonsynchronizing alphabets. On six states, exact threshold 5 is attained for precisely 1–11519 basic letters. The unique largest alphabet avoiding reset words of length at most four consists of all nonidentity maps of ranks five and six. If such an alphabet includes a map of rank at most four, it has at most 10799 letters. Every basic six-state alphabet of at least 9500 letters resets in at most five steps. The largest reset threshold is 5 for 9500–11519 letters and 4 for 11520–15551 letters. For six-state basic alphabets of ranks five and six, exact threshold six occurs precisely at sizes 2–3119. At 3119 letters the optimizer is unique up to relabeling, and avoidance through length six forces at most 3118 letters in this rank class. For each n≥3 the distinguished-state family attains exact threshold n at every size from 2 through ((n−1)²+1)(n−1)!−1 with ranks at least n−1. Every basic six-state alphabet of at least 5000 letters resets within five steps, without any rank restriction. Thus 3119≤M₆(6)≤4999 and d(6,k)=5 for 5000≤k≤11519.",
-    "claim_note": "Machine-reviewed only. Independent implementations exhaust the decisive cutoffs and check the extremizing alphabets. The all-state construction has an independently reviewed written proof. The upper computations are rerunnable and have no portable upper certificate, Lean proof or human expert confirmation.",
-    "aiUse": "OpenAI Codex (GPT-6 family) assisted the mathematical reductions, implementation, computations, literature review, exposition and publication of Version 3, with a separate Codex session conducting the independent review. OpenAI Responses API (gpt-6.2-sol high) assisted Version 2, and the earlier editions record their AI provenance. The author takes responsibility for the content as published.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/de54d4c62400bdbf1ea227bd5720634d27b02f36/research/five-state-reset-frontier-six-state-cutoffs/v3",
+    "published_at": "2026-12-05T19:46:12Z",
+    "edition": "4.0",
+    "doi": "10.5281/zenodo.24872762",
+    "summary": "Completes the five-state basic reset frontier and proves six-state pair maxima of 2519 and 3129 and a 3500-letter cutoff for five-step resets.",
+    "short_description": "Completes the five-state basic reset frontier and proves six-state pair maxima of 2519 and 3129 and a 3500-letter cutoff for five-step resets.",
+    "theorem": "For basic synchronizing five-state DFAs, the possible alphabet sizes at exact reset thresholds 3, 4, 5 and 6 are, respectively, 1–2219, 1–1319, 2–407 and 2–203. These complete the five-state fixed-alphabet frontier. The largest five-state alphabet with threshold at least 6 has 215 letters and attains threshold 7. On six states the largest basic alphabets at thresholds at least 3 and at least 4 have 35027 and 15551 letters, respectively, attained at those exact thresholds. A 5039-letter six-state example attains threshold 5. The six-state upper bounds at thresholds 3 and 4 also apply to nonsynchronizing alphabets. On six states, exact threshold 5 is attained for precisely 1–11519 basic letters. The unique largest alphabet avoiding reset words of length at most four consists of all nonidentity maps of ranks five and six. If such an alphabet includes a map of rank at most four, it has at most 10799 letters. Every basic six-state alphabet of at least 9500 letters resets in at most five steps. The largest reset threshold is 5 for 9500–11519 letters and 4 for 11520–15551 letters. For six-state basic alphabets of ranks five and six, exact threshold six occurs precisely at sizes 2–3119. At 3119 letters the optimizer is unique up to relabeling, and avoidance through length six forces at most 3118 letters in this rank class. For each n≥3 the distinguished-state family attains exact threshold n at every size from 2 through ((n−1)²+1)(n−1)!−1 with ranks at least n−1. Every basic six-state alphabet of at least 5000 letters resets within five steps, without any rank restriction. Thus 3119≤M₆(6)≤4999 and d(6,k)=5 for 5000≤k≤11519. On six states the largest synchronizing basic alphabet with a pair needing at least four steps to merge has 2519 letters, attained with maximum pair distance exactly four. The largest nonsynchronizing basic alphabet has 3129 letters, attained by the nonidentity endomorphisms of a six-vertex star. Therefore all synchronizing basic alphabets of size at least 2520 have pair distances at most three, and all basic alphabets of size at least 3130 have finite pair distances at most three. Every six-state basic alphabet with at least 3130 letters and no reset through length five has minimum rank exactly four. At least 3500 letters force a reset within five steps. Consequently 3119 ≤ M₆(6) ≤ 3499 and d(6,k)=5 for 3500–11519.",
+    "claim_note": "Machine-reviewed only. Independent implementations exhaust the decisive cutoffs and check the extremizing alphabets. The general construction has an independently reviewed written proof. The upper computations are rerunnable and have no portable upper certificate, Lean proof or human expert confirmation.",
+    "aiUse": "OpenAI Codex (GPT-6 family) assisted the mathematical reductions, implementation, computations, literature review, exposition and publication of Version 4, with a separate Codex session conducting the independent review. Earlier editions record their AI provenance, including OpenAI Responses API gpt-6.2-sol high. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/43c8a4a8d3a3fc0a32213f85c6da3e549e250e9a/research/five-state-reset-frontier-six-state-cutoffs/v4",
     "source": "arxiv",
     "source_url": "https://arxiv.org/abs/1902.05331v1",
     "result_type": "bound",
@@ -1354,8 +1354,8 @@ const papers: ResearchPaper[] = [
     "subject": "Automata theory",
     "proofSource": "paper/five-state-reset-frontier-six-state-cutoffs.tex",
     "keywords": "synchronizing automata, reset threshold, alphabet size, Černý conjecture",
-    "sourceCredit": "Michiel de Bondt posed the missing general-basic rows in §3 and Figure 4 (2019). Tomás Correia wrote the statements of this edition.",
-    "remainsOpen": "The five-state family uses previously published exact rows at thresholds 1, 2 and 7–16. The sharp 3119-letter maximum at threshold at least six applies to ranks five and six. On six states the exact fixed-alphabet maximum remains unresolved for sizes 360–4999, the unrestricted at-least-six maximum lies in 3119–4999, and the 359-letter threshold-13 proposal remains open. External priority checks were targeted.",
+    "sourceCredit": "Michiel de Bondt identified the missing general-basic rows in §3 and Figure 4 (2019). Tomás Correia is the author of this edition.",
+    "remainsOpen": "This edition completes the five-state general-basic family left open by Michiel de Bondt and uses his published exact rows at thresholds 1, 2 and 7–16. The sharp 3119-letter maximum at threshold at least six applies to ranks five and six. On six states the exact fixed-alphabet maximum remains unresolved for sizes 360–3499. The unrestricted at-least-six maximum lies in 3119–3499, and the 359-letter threshold-13 proposal remains open. External priority checks were targeted.",
     "references": [
       {
         "label": "Michiel de Bondt, Slowly synchronizing DFAs of 7 states and maximal slowly synchronizing DFAs, §3 and Figs. 3–4 (2019)",
@@ -1406,6 +1406,22 @@ const papers: ResearchPaper[] = [
         "url": "https://doi.org/10.5281/zenodo.24869011"
       },
       {
+        "label": "Peter J. Cameron, Dixon’s theorem and random synchronization, Theorems 3.3 and 5.1 (2013)",
+        "url": "https://doi.org/10.1016/j.disc.2012.06.002"
+      },
+      {
+        "label": "João Araújo and Peter J. Cameron, Primitive Groups Synchronize Non-uniform Maps of Extreme Ranks, Theorem 5 (2014 preprint)",
+        "url": "https://arxiv.org/abs/1306.4827v2"
+      },
+      {
+        "label": "Vítor Hugo Fernandes, Jörg Koppitz and Tiwadee Musunthia, Presentations for monoids of endomorphisms of a star graph, §2 (2024 preprint)",
+        "url": "https://arxiv.org/abs/2501.00222v1"
+      },
+      {
+        "label": "Tomás Correia, version 3 of this article (5 December 2026)",
+        "url": "https://doi.org/10.5281/zenodo.24870147"
+      },
+      {
         "label": "Tomás Correia, statement author",
         "url": "https://www.tomdco.com/"
       }
@@ -1413,15 +1429,15 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Computation, data and replay",
-        "url": "https://zenodo.org/records/24870147/files/five-state-reset-frontier-six-state-cutoffs-certificates.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24872762/files/five-state-reset-frontier-six-state-cutoffs-certificates.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/24870147/files/five-state-reset-frontier-six-state-cutoffs-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24872762/files/five-state-reset-frontier-six-state-cutoffs-sources.tar.gz?download=1"
       }
     ],
-    "certificateSha256": "0270daca3d44c4c4d55b8a4eea7f5d6284e311cb705b67f23ce85b32c6a60130",
-    ...{"importance_tier": "B", "importance_reason": "Full result under §2. Version 3 retains the full solution of the general-basic five-state rows left open in Michiel de Bondt, arXiv:1902.05331v1, §3 Fig. 4, and gives the sharp rank-five/six threshold-six classification and unrestricted 5000-letter cutoff on six states.", "tier_reason": "Full result under §2. Version 3 retains the full solution of the general-basic five-state rows left open in Michiel de Bondt, arXiv:1902.05331v1, §3 Fig. 4, and gives the sharp rank-five/six threshold-six classification and unrestricted 5000-letter cutoff on six states.", "status_before": "open_problem", "scope": "full", "version_of": "10.5281/zenodo.24869011", "classification": {"importance_tier": "B", "importance_reason": "Full result under §2. Version 3 retains the full solution of the general-basic five-state rows left open in Michiel de Bondt, arXiv:1902.05331v1, §3 Fig. 4, and gives the sharp rank-five/six threshold-six classification and unrestricted 5000-letter cutoff on six states.", "tier_reason": "Full result under §2. Version 3 retains the full solution of the general-basic five-state rows left open in Michiel de Bondt, arXiv:1902.05331v1, §3 Fig. 4, and gives the sharp rank-five/six threshold-six classification and unrestricted 5000-letter cutoff on six states.", "status_before": "open_problem", "scope": "full", "version_of": "10.5281/zenodo.24869011"}, "precedence": {"new_results": "Targeted external checks on 5 December 2026 found no pre-emption of the carried or new ranges, cutoffs and construction.", "published_dependencies": "De Bondt (14 February 2019), Figure 4 and printed p. 12, and de Bondt–Don–Zantema (2017), Theorem 1.", "own_earlier_doi": "https://doi.org/10.5281/zenodo.24865844", "previous_version": "https://doi.org/10.5281/zenodo.24869011", "carried_forward_results": ["The complete five-state frontier including the four exact ranges and the at-least-six maximum of 215", "The sharp six-state maxima 35027 and 15551, including the nonsynchronizing upper exclusions and the induced fixed-alphabet bands", "The 5039-letter exact-threshold-five witness", "All Version 2 results, including the 11519 maximum and uniqueness, the rank-at-most-four exclusion at 10800, the unrestricted cutoff at 9500, and the fixed-alphabet bands at 9500–11519 and 11520–15551"]}}
+    "certificateSha256": "ebf970ad677dbc06c5af8c314575ca0c880d84989ba1155371487eb2ee420f1f",
+    ...{"importance_tier": "B", "importance_reason": "Full result under §2. Version 4 retains the complete solution of the five-state general-basic rows left open in Michiel de Bondt, arXiv:1902.05331v1, §3 Fig. 4, and establishes the six-state 2519/3129 pair extrema and the 3500-letter reset cutoff.", "tier_reason": "Full result under §2. Version 4 retains the complete solution of the five-state general-basic rows left open in Michiel de Bondt, arXiv:1902.05331v1, §3 Fig. 4, and establishes the six-state 2519/3129 pair extrema and the 3500-letter reset cutoff.", "status_before": "open_problem", "scope": "full", "version_of": "10.5281/zenodo.24870147", "classification": {"importance_tier": "B", "importance_reason": "Full result under §2. Version 4 retains the complete solution of the five-state general-basic rows left open in Michiel de Bondt, arXiv:1902.05331v1, §3 Fig. 4, and establishes the six-state 2519/3129 pair extrema and the 3500-letter reset cutoff.", "tier_reason": "Full result under §2. Version 4 retains the complete solution of the five-state general-basic rows left open in Michiel de Bondt, arXiv:1902.05331v1, §3 Fig. 4, and establishes the six-state 2519/3129 pair extrema and the 3500-letter reset cutoff.", "status_before": "open_problem", "scope": "full", "version_of": "10.5281/zenodo.24870147"}, "precedence": {"new_results": "Targeted external checks on 5 December 2026 found no pre-emption of the carried or new ranges, cutoffs and construction.", "published_dependencies": "De Bondt (14 February 2019), Figure 4 and printed p. 12, and de Bondt–Don–Zantema (2017), Theorem 1.", "own_earlier_doi": "https://doi.org/10.5281/zenodo.24865844", "previous_version": "https://doi.org/10.5281/zenodo.24869011", "carried_forward_results": ["The complete five-state frontier including the four exact ranges and the at-least-six maximum of 215", "The sharp six-state maxima 35027 and 15551, including the nonsynchronizing upper exclusions and the induced fixed-alphabet bands", "The 5039-letter exact-threshold-five witness", "All Version 2 results, including the 11519 maximum and uniqueness, the rank-at-most-four exclusion at 10800, the unrestricted cutoff at 9500, and the fixed-alphabet bands at 9500–11519 and 11520–15551"]}}
   },
   {
     "slug": "no-two-suppression-edge-cut-12-cycle-exterior",
