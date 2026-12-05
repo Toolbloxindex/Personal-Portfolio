@@ -29,6 +29,54 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "mixed-split-join-cover-tree-strict-balance",
+    "title": "Balance above 1/3 outside two mixed split–join cover-tree patterns, with necessary graft conditions for equality",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T16:01:58Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24867148",
+    "summary": "Cover trees with the specified three split–join pairs have balance above 1/3 outside two short path patterns, whose equality cases must obey graft restrictions.",
+    "short_description": "Cover trees with the specified three split–join pairs have balance above 1/3 outside two short path patterns, whose equality cases must obey graft restrictions.",
+    "theorem": "Let $P$ be a finite poset with a tree as its undirected cover graph, with covers directed upward. A split has at least two upper covers and a join has at least two lower covers. Suppose the complete set of **strict** split–join pairs is\n$$\\{(s,t),(s,v),(u,t)\\},\\qquad s\\parallel u,\\quad t\\parallel v.$$\nLet $k,\\ell,r$ be the numbers of edges on the directed paths $s\\to t$, $s\\to v$, $u\\to t$, respectively. For a uniform linear extension, write $p(x,y)=\\Pr(x\\prec y)$ and $\\delta(P)=\\max_{x\\ne y}\\min(p(x,y),p(y,x))$.\n\n**Theorem.** If $k\\ge2$, $\\max(\\ell,r)\\ge3$, or $\\ell=r=1$, then $\\delta(P)>1/3$.\n\nConsequently, a putative equality tree with the indicated incidence has $(k,\\ell,r)=(1,1,2)$ or $(1,2,2)$ up to duality. It also has no extra outgoing branch at $s$ or extra incoming branch at $t$. If $\\ell=2$, the forest grafted inward at $v$ off the path is either a singleton or $T\\oplus C_1$, where $T=C_2\\sqcup C_1$, and the incoming forest at $s$ is nonempty. If $\\ell=1$, the graft at $v$ is a singleton and the incoming forest at $s$ is empty. The dual restrictions hold on the other side. This is a restriction of Anish Gupta's Question 17 [G] and leaves the two indicated one-edge patterns, other split–join incidence patterns, and the general equality question open.",
+    "claim_note": "Written proof independently reviewed by AI. Human expert and Lean verification are pending. Exact finite checks support the unbounded theorem and certify the 14 finite residual diagrams.",
+    "aiUse": "OpenAI Codex (GPT-6) assisted literature screening, derivation, exact replay and exposition. Separate OpenAI Codex sessions performed independent AI review and publication preparation.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/fb569aa0f7f3747f26e09af1816477a2165d8da5/research/mixed-split-join-cover-tree-strict-balance",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/2607.23926v2",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "Combinatorics",
+    "subject": "Combinatorics (general)",
+    "keywords": "posets, cover forests, linear extensions, balance constants",
+    "sourceCredit": "Anish Gupta, Question 17",
+    "remainsOpen": "This edition leaves equality in the two short patterns and the unrestricted locus open.",
+    "references": [
+      {
+        "label": "Anish Gupta, Balance Constants, Majority Cycles, and the Gold Partition Conjecture through Fourteen Elements (2026), Question 17 and Proposition 3",
+        "url": "https://arxiv.org/abs/2607.23926v2"
+      },
+      {
+        "label": "Imed Zaguia, The 1/3–2/3 Conjecture for Ordered Sets whose Cover Graph is a Forest (2019), §2 and Theorem 6",
+        "url": "https://arxiv.org/abs/1610.00809v3"
+      },
+      {
+        "label": "Nanjie Ma, A sharp 8/21 balance gap for series-parallel posets (2026), CP77, §§2–3",
+        "url": "https://doi.org/10.5281/zenodo.24484692"
+      },
+      {
+        "label": "Tomás Correia research project (statement credit), fed-terminal and shared-endpoint theorem (2026), §§1–2",
+        "url": "https://doi.org/10.5281/zenodo.24866951"
+      }
+    ],
+    "files": [
+      {
+        "label": "Replay source and finite check outputs",
+        "url": "https://zenodo.org/records/24867148/files/mixed-split-join-cover-tree-strict-balance-sources.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. For this mixed incidence δ>1/3 if k≥2, max(ℓ,r)≥3, or ℓ=r=1, and any remaining equality tree must satisfy the stated graft restrictions, settling this restriction of Anish Gupta’s Question 17 (arXiv:2607.23926v2).", "tier_reason": "Special case under §2. The formal statement is narrower than its source. For this mixed incidence δ>1/3 if k≥2, max(ℓ,r)≥3, or ℓ=r=1, and any remaining equality tree must satisfy the stated graft restrictions, settling this restriction of Anish Gupta’s Question 17 (arXiv:2607.23926v2).", "status_before": "open_problem", "scope": "special_case", "classification": {"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. For this mixed incidence δ>1/3 if k≥2, max(ℓ,r)≥3, or ℓ=r=1, and any remaining equality tree must satisfy the stated graft restrictions, settling this restriction of Anish Gupta’s Question 17 (arXiv:2607.23926v2).", "tier_reason": "Special case under §2. The formal statement is narrower than its source. For this mixed incidence δ>1/3 if k≥2, max(ℓ,r)≥3, or ℓ=r=1, and any remaining equality tree must satisfy the stated graft restrictions, settling this restriction of Anish Gupta’s Question 17 (arXiv:2607.23926v2).", "status_before": "open_problem", "scope": "special_case", "claim_note": "The claim concerns finite cover trees with exactly the strict pairs (s,t),(s,v),(u,t), s∥u and t∥v. It proves strictness under the stated path-length disjunction and gives necessary graft conditions for equality in the two remaining patterns (1,1,2) and (1,2,2) up to duality. It leaves equality in those patterns and the unrestricted locus open."}}
+  },
+  {
     "slug": "order-10-mols-doubly-transitive-columns",
     "title": "The copy maps of an orthogonal order-ten column-copy triple generate a doubly transitive group when the relative fixed columns are distinct",
     "date": "2026-12-05",
