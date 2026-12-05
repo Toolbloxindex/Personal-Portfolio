@@ -357,19 +357,19 @@ const papers: ResearchPaper[] = [
   },
   {
     "slug": "generalized-conway-r3-infinite-concordance-order",
-    "title": "Infinite smooth concordance order of generalized Conway knots for r = 3–14 and every nonzero twist",
+    "title": "Infinite smooth concordance order for generalized Conway knots with 3 ≤ r ≤ 20 and every nonzero twist (computer-assisted)",
     "date": "2026-12-05",
-    "published_at": "2026-12-05T11:53:55Z",
-    "edition": "3.0",
-    "doi": "10.5281/zenodo.24861299",
-    "previousDoi": "10.5281/zenodo.24860291",
-    "summary": "Every generalized Conway knot with 3 ≤ r ≤ 14 and nonzero twist has infinite smooth concordance order by an odd-prime seed criterion.",
-    "short_description": "Every generalized Conway knot with 3 ≤ r ≤ 14 and nonzero twist has infinite smooth concordance order by an odd-prime seed criterion.",
-    "theorem": "Let $C_{r,n}$ be the generalized Conway knot in the left panel of Golla and Pinzón-Caicedo's Figure 2. Use reduced ordinary Khovanov homology $V_p(K)$ over $\\mathbb F_p$, with Sano's quantum convention, the based quotient by the marked dot, and the reduced unknot in grading $(0,0)$. Write $E=\\mathsf e$ and $\\delta=q+2h$.\n\n**Theorem 1.** Let $r\\ge2$ and let $p$ be any odd prime. On the negative twist ray $n<0$, the dimensions of the targets and ranks of\n\n$$\nE:V_p^{2,-4}\\longrightarrow V_p^{0,0},\\qquad\nE^2:V_p^{3,-6}\\longrightarrow V_p^{-1,2}\n$$\n\nare independent of $n$. If both maps are onto at $n=-1$ for some odd prime $p$, then $C_{r,n}$ has infinite order in smooth knot concordance for every nonzero integer $n$. The choice of prime can depend on $r$.\n\n**Theorem 2.** For every integer $3\\le r\\le14$ and every integer $n\\ne0$, $C_{r,n}$ has infinite order in smooth knot concordance. Every positive connected-sum multiple therefore fails to bound a smooth disk in $B^4$.\n\n**Proposition 3.** For $r=8$ and every $n<0$, the mod-three ranks and target dimensions in Theorem 1 are $(12,12)$ and $(3,4)$. On the same seed over $\\mathbb F_5$ they are $(12,12)$ and $(4,4)$. At $r=14$ the corresponding pairs are $(21,21)$ and $(6,7)$ over $\\mathbb F_3$, and $(21,21)$ and $(7,7)$ over $\\mathbb F_5$. In particular the mod-three surjectivity hypothesis fails at two values of $r$ in the nontrivial range of the conjecture. At $r=8$, on the negative twist ray, a reduced unknot $\\mathbb F_3[E]$-summand occurs in the homology of the $m$-fold connected sum exactly when the positive integer $m$ is even.",
-    "claim_note": "Computer-assisted written proof with independent AI review and exact finite checks. Human expert verification and Lean formalization remain pending.",
-    "aiUse": "OpenAI Codex (GPT-6) developed the proof, code and exposition, and reviewed the proof and replayed the certificates in a separate session. Codex prepared this edition.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/d7af2ac39f322b47fd4eb8368ce65b44d98ea296/research/generalized-conway-r3-infinite-concordance-order/v3",
-    "proofSource": "STAGE-8-CHARACTERISTICS.md",
+    "published_at": "2026-12-05T13:16:13Z",
+    "edition": "4.0",
+    "doi": "10.5281/zenodo.24862888",
+    "previousDoi": "10.5281/zenodo.24861299",
+    "summary": "Every generalized Conway knot with 3 ≤ r ≤ 20 and a nonzero twist has infinite order in smooth knot concordance.",
+    "short_description": "Every generalized Conway knot with 3 ≤ r ≤ 20 and a nonzero twist has infinite order in smooth knot concordance.",
+    "theorem": "Let $C_{r,n}$ be the generalized Conway knot in Figure 2 left of Golla and Pinzón-Caicedo. For every integer $3\\le r\\le20$ and every integer $n\\ne0$, $C_{r,n}$ has infinite order in smooth knot concordance. In particular, no positive connected-sum power bounds a smooth disk in $B^4$.",
+    "claim_note": "Machine-reviewed only. Independently AI-reviewed written proof with exact finite checks. Human expert verification and Lean formalization remain pending.",
+    "aiUse": "OpenAI Codex (GPT-6) developed the proof, code and exposition. A separate Codex session reviewed the mathematics and replayed the certificates. OpenAI Responses API (GPT-6.2 Sol) prepared the publication edition, and a fresh OpenAI Codex (GPT-6) session checked and released it.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/bd7b250a7f9c54c1b365c363c01426649a3771aa/research/generalized-conway-r3-infinite-concordance-order/v4",
+    "proofSource": "STAGE-10-CONSOLIDATION.md",
     "source": "literature",
     "source_url": "https://arxiv.org/abs/2609.22378v1",
     "result_type": "exact_values",
@@ -377,34 +377,54 @@ const papers: ResearchPaper[] = [
     "subject_area": "57 Manifolds and cell complexes",
     "subject": "Knot theory",
     "keywords": "generalized Conway knots, smooth concordance order, Khovanov homology",
-    "sourceCredit": "Marco Golla and Juanita Pinzón-Caicedo posed Conjecture 1.4. The statement here uses their Figure 2 (left) and Sano’s reduced grading.",
-    "remainsOpen": "The nontrivial branches with r ≥ 15 and n ≠ 0 remain open here, up to r ↦ −r−1. Mirroring changes the sign of n.",
+    "sourceCredit": "Marco Golla and Juanita Pinzón-Caicedo posed Conjecture 1.4. The knot convention is their Figure 2, left panel.",
+    "remainsOpen": "The result is full for the retained fixed r = 3 branch and partial for the two-parameter conjecture. Nontrivial branches starting at r = 21 and the general smooth slice–ribbon conjecture remain open here.",
     "references": [
       {
         "label": "Marco Golla and Juanita Pinzón-Caicedo, The Conway knot has infinite order in smooth concordance (2026), Conjecture 1.4 and Figure 2",
         "url": "https://arxiv.org/abs/2609.22378v1"
       },
       {
+        "label": "Chiara Donatone, Marc Kegel, Lukas Lewark and Paula Truöl, The Conway knot has infinite concordance order (2026), Remark 20",
+        "url": "https://arxiv.org/abs/2606.30422v2"
+      },
+      {
         "label": "Taketo Sano, y-ified Khovanov homology, Koszul duality, and knot concordance (2026), Theorems 3 and 5.42",
         "url": "https://arxiv.org/abs/2612.02249v1"
       },
       {
-        "label": "Chris McDaniel, Shujian Chen, Anthony Iarrobino and Pedro Macias Marques, Free extensions and Lefschetz properties (2018 preprint), Lemma 2.12 and §2.2",
+        "label": "Bryan Boehnke, Conan Gillis, Hanwen Liu and Shuhang Xue, The purely cosmetic surgery conjecture is true for the Kinoshita-Terasaka and Conway knot families (2020), §§3 and 3.3",
+        "url": "https://arxiv.org/abs/2009.00522v1"
+      },
+      {
+        "label": "Dror Bar-Natan, Fast Khovanov Homology Computations (2007), Lemmas 4.1 and 4.2",
+        "url": "https://doi.org/10.1142/S0218216507005294"
+      },
+      {
+        "label": "Nathan M. Dunfield, Robert Lipshitz and Dirk Schütz, Local equivalence and refinements of Rasmussen’s s-invariant (2025), Lemma 2.15",
+        "url": "https://arxiv.org/abs/2312.09114v3"
+      },
+      {
+        "label": "Chris McDaniel, Shujian Chen, Anthony Iarrobino and Pedro Macias Marques, Free extensions and Lefschetz properties, with an application to rings of relative coinvariants (2018), Lemma 2.12",
         "url": "https://arxiv.org/abs/1807.05869v2"
       },
       {
-        "label": "Nathan M. Dunfield, Robert Lipshitz and Dirk Schütz, Local equivalence and refinements of Rasmussen’s s-invariant (2025 preprint), Lemma 2.15",
-        "url": "https://arxiv.org/abs/2312.09114v3"
+        "label": "Peter Ozsváth and Zoltán Szabó, Knot Floer homology, genus bounds, and mutation (2004), Theorem 1.2",
+        "url": "https://doi.org/10.1016/j.topol.2003.09.009"
+      },
+      {
+        "label": "Lisa Piccirillo, The Conway knot is not slice (2020)",
+        "url": "https://doi.org/10.4007/annals.2020.191.2.5"
       }
     ],
-    "certificateSha256": "977cbd46dbc5538063d354e7107544bc0ed41eedbb00b91e1c2e27c6ad72d31c",
+    "certificateSha256": "b1fd23d86d8b7a126cc317660118cd5a2775ac2f2f7411a017090ee090e54039",
     "files": [
       {
         "label": "Full proof, certificates and replay code",
-        "url": "https://zenodo.org/records/24861299/files/generalized-conway-odd-prime-certificates.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24862888/files/generalized-conway-order-r3-through-r20-certificates.tar.gz?download=1"
       }
     ],
-    ...{"importance_tier": "B", "importance_reason": "Full result under §2. The odd-prime criterion adds complete rows r=7–14 to the project’s earlier r=3–6 proofs, giving infinite smooth concordance order for every nonzero twist in the r=3–14 family of Golla and Pinzón-Caicedo’s Conjecture 1.4.", "tier_reason": "Full result under §2. The odd-prime criterion adds complete rows r=7–14 to the project’s earlier r=3–6 proofs, giving infinite smooth concordance order for every nonzero twist in the r=3–14 family of Golla and Pinzón-Caicedo’s Conjecture 1.4.", "status_before": "conjecture", "scope": "full", "precedence": "first_known"}
+    ...{"importance_tier": "B", "importance_reason": "Full result under §2. For every n≠0 the knots C_{3,n} have infinite smooth concordance order, completing the fixed r=3 family left open by Golla and Pinzón-Caicedo’s Conjecture 1.4 (https://arxiv.org/html/2609.22378v1#S1.SS1, https://doi.org/10.5281/zenodo.24856509).", "tier_reason": "Full result under §2. For every n≠0 the knots C_{3,n} have infinite smooth concordance order, completing the fixed r=3 family left open by Golla and Pinzón-Caicedo’s Conjecture 1.4 (https://arxiv.org/html/2609.22378v1#S1.SS1, https://doi.org/10.5281/zenodo.24856509).", "status_before": "conjecture", "scope": "full", "version_of": "10.5281/zenodo.24861299", "precedence": "first_known"}
   },
   {
     "slug": "generalized-conway-r4-nonzero-twists",
