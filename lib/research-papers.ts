@@ -1301,26 +1301,26 @@ const papers: ResearchPaper[] = [
   {
     "slug": "vol-det-20-crossings-nine-twist-regions",
     "proofSource": "proof.tex",
-    "title": "A computer-assisted proof of the volume–determinant inequality for hyperbolic knots admitting a reduced prime twist-reduced alternating diagram with exactly nine twist regions",
+    "title": "A computer-assisted proof of the volume–determinant inequality for hyperbolic links admitting a reduced prime alternating diagram with at most nine twist regions",
     "date": "2026-12-05",
-    "published_at": "2026-12-05T16:46:58Z",
-    "edition": "2.0",
-    "doi": "10.5281/zenodo.24867986",
-    "summary": "The volume–determinant inequality holds for hyperbolic knots with a reduced prime twist-reduced alternating diagram of nine twist regions.",
-    "short_description": "The volume–determinant inequality holds for hyperbolic knots with a reduced prime twist-reduced alternating diagram of nine twist regions.",
-    "theorem": "**Theorem 1.** Let $K$ be a hyperbolic knot in $S^3$ admitting a reduced, prime, twist-reduced alternating diagram with exactly nine twist regions. Then\n\n$$\\operatorname{vol}(S^3\\setminus K)<2\\pi\\log\\det(K).$$\n\n**Theorem 2.** Let $K$ be a hyperbolic knot in $S^3$ admitting a reduced, prime alternating diagram with exactly 20 crossings and nine diagrammatic twist regions. Then\n\n$$\\operatorname{vol}(S^3\\setminus K)<2\\pi\\log\\det(K).$$\n\nTwist-reducedness is unnecessary in this theorem.",
-    "claim_note": "Machine-reviewed only. Two exact sweeps and the retained 20-crossing computation were independently replayed. Human expert review and Lean formalization remain outstanding.",
-    "aiUse": "OpenAI Responses API (gpt-6.2-sol high) developed the proof, code and computations and performed the separate red-team review on 5 December 2026. OpenAI Codex prepared the publication.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/5f239b20c7c649e1bc0f273867e0fdc8167fd54d/research/vol-det-nine-twist-regions",
+    "published_at": "2026-12-05T18:06:53Z",
+    "edition": "3.0",
+    "doi": "10.5281/zenodo.24869528",
+    "summary": "The volume–determinant inequality holds for hyperbolic links with a reduced prime alternating diagram of at most nine twist regions.",
+    "short_description": "The volume–determinant inequality holds for hyperbolic links with a reduced prime alternating diagram of at most nine twist regions.",
+    "theorem": "**Theorem 1.** Let $L\\subset S^3$ be a hyperbolic link admitting a reduced, prime alternating diagram with **at most nine** twist regions. Then\n\n$$\\operatorname{vol}(S^3\\setminus L)<2\\pi\\log\\det(L).$$\n\n**Corollary 2 (retained second-edition theorem).** For every hyperbolic knot $K\\subset S^3$ admitting a reduced, prime, twist-reduced alternating diagram with exactly nine twist regions, $\\operatorname{vol}(S^3\\setminus K)<2\\pi\\log\\det(K)$, without a crossing restriction.\n\n**Corollary 3 (retained first-edition theorem).** For every hyperbolic knot $K\\subset S^3$ admitting a reduced, prime alternating diagram with exactly 20 crossings and nine diagrammatic twist regions, $\\operatorname{vol}(S^3\\setminus K)<2\\pi\\log\\det(K)$, without assuming twist-reducedness.",
+    "claim_note": "Machine-reviewed only. Two complete exact sweeps were independently replayed and the written reduction was independently AI-reviewed. Human expert review and Lean formalization remain outstanding.",
+    "aiUse": "OpenAI Responses API (gpt-6.2-sol high) developed the proof, code and exact computations and performed the separate red-team review on 5 December 2026. OpenAI Codex prepared the publication.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/6a7d741d5683883cde5532a79b9bd52257e5af77/research/vol-det-alternating-links-at-most-nine-twist-regions",
     "source": "arxiv",
     "source_url": "https://arxiv.org/abs/1411.7915v4",
     "result_type": "proof_of_conjecture",
     "assurance": "exact_computation",
     "subject_area": "57 Manifolds and cell complexes",
     "subject": "Knot theory",
-    "keywords": "Vol-Det conjecture, hyperbolic knots, alternating diagrams, twist regions, exact computation",
+    "keywords": "Vol-Det conjecture, hyperbolic links, alternating diagrams, twist regions, exact computation",
     "sourceCredit": "Abhijit Champanerkar, Ilya Kofman and Jessica S. Purcell, Conjecture 1.10 (arXiv:1411.7915v4)",
-    "remainsOpen": "The result covers the full twist-reduced nine-region knot family. The 20-crossing theorem retains its weaker diagram hypothesis. The general alternating-link conjecture and arbitrary nine-region diagrams without twist-reducedness outside the retained row remain open here.",
+    "remainsOpen": "The theorem covers every component count and every crossing count, including witnesses that are not twist-reduced. It implies both earlier editions’ knot results. The general alternating-link conjecture extends beyond this bounded-twist family and remains open.",
     "references": [
       {
         "label": "Abhijit Champanerkar, Ilya Kofman, Jessica S. Purcell, Geometrically and diagrammatically maximal knots (2016)",
@@ -1365,20 +1365,44 @@ const papers: ResearchPaper[] = [
       {
         "label": "Tomás Correia, The Vol–Det inequality for hyperbolic knots with a reduced prime alternating diagram of 20 crossings and nine twist regions (2026)",
         "url": "https://doi.org/10.5281/zenodo.24866511"
+      },
+      {
+        "label": "Tomás Correia, A computer-assisted proof of the volume–determinant inequality for hyperbolic knots admitting a reduced prime twist-reduced alternating diagram with exactly nine twist regions (2026)",
+        "url": "https://doi.org/10.5281/zenodo.24867986"
+      },
+      {
+        "label": "Kunio Murasugi, Jones polynomials and classical conjectures in knot theory (1987)",
+        "url": "https://doi.org/10.1016/0040-9383(87)90058-9"
+      },
+      {
+        "label": "Simone Flaccovio, The volume–determinant inequality for alternating ARA braid closures (2026)",
+        "url": "https://doi.org/10.5281/zenodo.23716877"
+      },
+      {
+        "label": "Simone Flaccovio, The volume-determinant inequality for Turk's head links (2026)",
+        "url": "https://doi.org/10.5281/zenodo.23867651"
+      },
+      {
+        "label": "Abhijit Champanerkar, Ilya Kofman, Matilde Lalín, Mahler measure and the Vol-Det conjecture (2018)",
+        "url": "https://doi.org/10.1112/jlms.12200"
       }
     ],
     "files": [
       {
         "label": "Source and certificates",
-        "url": "https://zenodo.org/records/24867986/files/vol-det-nine-twist-regions-certificates.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24869528/files/vol-det-alternating-links-at-most-nine-twist-regions-certificates.tar.gz?download=1"
+      },
+      {
+        "label": "Second edition",
+        "url": "https://doi.org/10.5281/zenodo.24867986"
       },
       {
         "label": "First edition",
         "url": "https://doi.org/10.5281/zenodo.24866511"
       }
     ],
-    "certificateSha256": "cca44c2333dcaf1dbd8e9f613eba5e512dd210ce67f0bb6fb43b7f4ad92101a7",
-    ...{"importance_tier": "B", "importance_reason": "Full result under §2. Proves CKP Conjecture 1.10 (arXiv:1411.7915v4) for every hyperbolic knot admitting a reduced prime twist-reduced alternating diagram with exactly nine twist regions and no crossing restriction, the family left unclaimed by Hughes edition 3 p. 2 and only covered from 37061 crossings by Egorov–Vesnin Theorem 1 (arXiv:2411.11711v2), and retains the distinct 20-crossing result.", "tier_reason": "Full result under §2. Proves CKP Conjecture 1.10 (arXiv:1411.7915v4) for every hyperbolic knot admitting a reduced prime twist-reduced alternating diagram with exactly nine twist regions and no crossing restriction, the family left unclaimed by Hughes edition 3 p. 2 and only covered from 37061 crossings by Egorov–Vesnin Theorem 1 (arXiv:2411.11711v2), and retains the distinct 20-crossing result.", "status_before": "conjecture", "scope": "full", "version_of": "10.5281/zenodo.24866511", "classification": {"importance_tier": "B", "importance_reason": "Full result under §2. Proves CKP Conjecture 1.10 (arXiv:1411.7915v4) for every hyperbolic knot admitting a reduced prime twist-reduced alternating diagram with exactly nine twist regions and no crossing restriction, the family left unclaimed by Hughes edition 3 p. 2 and only covered from 37061 crossings by Egorov–Vesnin Theorem 1 (arXiv:2411.11711v2), and retains the distinct 20-crossing result.", "tier_reason": "Full result under §2. Proves CKP Conjecture 1.10 (arXiv:1411.7915v4) for every hyperbolic knot admitting a reduced prime twist-reduced alternating diagram with exactly nine twist regions and no crossing restriction, the family left unclaimed by Hughes edition 3 p. 2 and only covered from 37061 crossings by Egorov–Vesnin Theorem 1 (arXiv:2411.11711v2), and retains the distinct 20-crossing result.", "status_before": "conjecture", "scope": "full", "version_of": "10.5281/zenodo.24866511"}, "precedence": "no earlier external proof located"}
+    "certificateSha256": "3906abc726a5acc9f0d86fd14004a62a5b25d7e9e9d83b1c47e31c8e4231a03f",
+    ...{"importance_tier": "B", "importance_reason": "Full result under §2. Verifies CKP Conjecture 1.10 (arXiv:1411.7915v4) for all hyperbolic links admitting a reduced prime alternating diagram with at most nine twist regions, without crossing, component or twist-reducedness restrictions, completing a family left open by Egorov–Vesnin Theorem 1 and Hughes edition 3 Theorems 1–2.", "tier_reason": "Full result under §2. Verifies CKP Conjecture 1.10 (arXiv:1411.7915v4) for all hyperbolic links admitting a reduced prime alternating diagram with at most nine twist regions, without crossing, component or twist-reducedness restrictions, completing a family left open by Egorov–Vesnin Theorem 1 and Hughes edition 3 Theorems 1–2.", "status_before": "conjecture", "scope": "full", "version_of": "10.5281/zenodo.24867986", "classification": {"importance_tier": "B", "importance_reason": "Full result under §2. Verifies CKP Conjecture 1.10 (arXiv:1411.7915v4) for all hyperbolic links admitting a reduced prime alternating diagram with at most nine twist regions, without crossing, component or twist-reducedness restrictions, completing a family left open by Egorov–Vesnin Theorem 1 and Hughes edition 3 Theorems 1–2.", "tier_reason": "Full result under §2. Verifies CKP Conjecture 1.10 (arXiv:1411.7915v4) for all hyperbolic links admitting a reduced prime alternating diagram with at most nine twist regions, without crossing, component or twist-reducedness restrictions, completing a family left open by Egorov–Vesnin Theorem 1 and Hughes edition 3 Theorems 1–2.", "status_before": "conjecture", "scope": "full", "version_of": "10.5281/zenodo.24867986"}, "precedence": "no earlier external proof located"}
   },
   {
     "slug": "order-10-mols-primitive-nonsolvable-columns",
