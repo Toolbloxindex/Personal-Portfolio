@@ -29,6 +29,84 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "principal-dihedral-block-weight-dimensions",
+    "title": "Weight dimensions and dimension-decreasing bijections for principal 2-blocks with nonabelian dihedral defect",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T16:52:13Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24868071",
+    "summary": "The involution class count determines the local weight dimensions, and each weight pairs with a global simple of at least its dimension.",
+    "short_description": "The involution class count determines the local weight dimensions, and each weight pairs with a global simple of at least its dimension.",
+    "theorem": "Let $G$ be finite with a dihedral Sylow $2$-subgroup of order at least $8$, let $k=\\overline{\\mathbb F}_2$, and let $b_0$ be the principal block idempotent of $kG$. If $c$ is the number of $G$-conjugacy classes of involutions, the local weight dimensions are one $1$ and $3-c$ copies of $2$. There is a bijection from the global irreducible Brauer characters in $b_0$ to these weights whose local dimension is at most the global dimension in each pair.\n\nFor odd prime powers $q\\equiv\\pm1\\pmod 8$, the principal block of $\\operatorname{PSL}_2(q)$ has sorted global degrees $(1,(q-1)/2,(q-1)/2)$ and local dimensions $(1,2,2)$.",
+    "claim_note": "Machine-reviewed only. An independent AI review checked the written proof and replayed the finite sample calculations. Human expert verification and Lean formalization remain outstanding.",
+    "aiUse": "OpenAI Responses API (gpt-6.2-sol high) was used for the proof, literature checks, sample code and independent red-team review on 5 December 2026. OpenAI Codex (GPT-6 family) prepared this edition. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/738a7e2c9c51d769f1edcd5eda47b8d32ff5aaff/research/principal-dihedral-block-weight-dimensions",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/2611.05271v2",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "20 Group theory and generalizations",
+    "subject": "Modular representation theory",
+    "proofSource": "paper/principal-dihedral-block-weight-dimensions.tex",
+    "keywords": "Alperin weights, dihedral defect, principal blocks, modular representation theory",
+    "sourceCredit": "Xin Huang and Hanxiao Li posed the dimension refinement in Conjecture 1.2 (2026). Tomás Correia is the author of this edition.",
+    "remainsOpen": "This proves the dimension-only comparison for the full principal nonabelian-dihedral family. Nonprincipal blocks, equivariant bijections and the general Huang–Li conjecture remain outside the result.",
+    "references": [
+      {
+        "label": "Xin Huang and Hanxiao Li, Alperin weight bijections and dimensions of simple modules, Conjecture 1.2 and Theorems 1.3–1.5 (2026)",
+        "url": "https://arxiv.org/abs/2611.05271v2"
+      },
+      {
+        "label": "J. L. Alperin, Weights for finite groups (1987)",
+        "url": "https://doi.org/10.1090/pspum/047.1/933373"
+      },
+      {
+        "label": "Richard Brauer, Some applications of the theory of blocks of characters of finite groups III, §VII (1966)",
+        "url": "https://doi.org/10.1016/0021-8693(66)90013-5"
+      },
+      {
+        "label": "Karin Erdmann, Principal blocks of groups with dihedral Sylow 2-subgroups (1977)",
+        "url": "https://doi.org/10.1080/00927877708822186"
+      },
+      {
+        "label": "Shigeo Koshitani and Caroline Lassueur, Splendid Morita equivalences for principal 2-blocks with dihedral defect groups, §§2.5 and 5, Corollary 8.1 (2019 online, 2020 issue)",
+        "url": "https://doi.org/10.1007/s00209-019-02301-0"
+      },
+      {
+        "label": "Koshitani–Lassueur, exact preprint version",
+        "url": "https://arxiv.org/abs/1712.09274v2"
+      },
+      {
+        "label": "David Craven and Adam Glesser, Fusion systems on small p-groups, Theorem 5.3 (2012)",
+        "url": "https://doi.org/10.1090/S0002-9947-2012-05580-2"
+      },
+      {
+        "label": "Radha Kessar and Markus Linckelmann, A block theoretic proof of Thompson’s A × B-Lemma, p. 1 (2021)",
+        "url": "https://arxiv.org/abs/2105.07954v1"
+      },
+      {
+        "label": "Patrick Serwene, Reduction Theorems for Generalised Block Fusion Systems, Theorem 2.18 (2022)",
+        "url": "https://arxiv.org/abs/2201.04930v2"
+      },
+      {
+        "label": "Tomás Correia, statement author",
+        "url": "https://www.tomdco.com/"
+      }
+    ],
+    "files": [
+      {
+        "label": "Supporting calculations and replay",
+        "url": "https://zenodo.org/records/24868071/files/principal-dihedral-block-weight-dimensions-supporting-calculations.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24868071/files/principal-dihedral-block-weight-dimensions-sources.tar.gz?download=1"
+      }
+    ],
+    "certificateSha256": "83fd8ba26125a3ef10806a671b6159abb2b0970814ebb5065fa1e56ed92a4d4d",
+    ...{"importance_tier": "B", "importance_reason": "Full result under §2. Huang–Li, arXiv:2611.05271v2, Conjecture 1.2 and Theorems 1.3–1.5, leave the nontrivial principal nonabelian-dihedral family uncovered as a family; this result gives local dimensions one 1 and 3−c copies of 2 and proves the required dimension-decreasing bijection throughout it.", "tier_reason": "Full result under §2. Huang–Li, arXiv:2611.05271v2, Conjecture 1.2 and Theorems 1.3–1.5, leave the nontrivial principal nonabelian-dihedral family uncovered as a family; this result gives local dimensions one 1 and 3−c copies of 2 and proves the required dimension-decreasing bijection throughout it.", "status_before": "conjecture", "scope": "full", "classification": {"importance_tier": "B", "importance_reason": "Full result under §2. Huang–Li, arXiv:2611.05271v2, Conjecture 1.2 and Theorems 1.3–1.5, leave the nontrivial principal nonabelian-dihedral family uncovered as a family; this result gives local dimensions one 1 and 3−c copies of 2 and proves the required dimension-decreasing bijection throughout it.", "tier_reason": "Full result under §2. Huang–Li, arXiv:2611.05271v2, Conjecture 1.2 and Theorems 1.3–1.5, leave the nontrivial principal nonabelian-dihedral family uncovered as a family; this result gives local dimensions one 1 and 3−c copies of 2 and proves the required dimension-decreasing bijection throughout it.", "status_before": "conjecture", "scope": "full"}, "precedence": {"new_results": "No earlier external proof found in targeted checks on 5 December 2026.", "project_provenance": "Internal reserve 9260de3 and stage proof 4dcfad3 on 5 December 2026.", "carried_forward_results": []}}
+  },
+  {
     "slug": "boolean-12-cube-diameter-six",
     "title": "Every subset of the Boolean 12-cube of Hamming diameter exactly 6 partitions into at most 13 parts of Hamming diameter at most 5",
     "date": "2026-12-05",
