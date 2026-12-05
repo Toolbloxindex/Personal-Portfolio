@@ -29,6 +29,67 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "cycle-extendible-five-flow-boundaries",
+    "title": "Cycle-extendible 5-flow boundaries do not span the rational partition-incidence space for any n ≥ 12, with or without dihedral averaging (computer-assisted)",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T13:12:17Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24862778",
+    "summary": "At every length 12 or more, cycle-extendible 5-flow boundaries fail to span the full rational partition-incidence space, with or without dihedral averaging.",
+    "short_description": "At every length 12 or more, cycle-extendible 5-flow boundaries fail to span the full rational partition-incidence space, with or without dihedral averaging.",
+    "theorem": "For every integer $n\\ge12$, the partition-incidence rows of balanced nonzero $\\mathbb Z_5$ boundaries that extend to a nowhere-zero flow on the cyclically ordered $n$-cycle span a proper subspace of the full rational row space. The same strict nonspan holds for the dihedrally averaged rows.",
+    "claim_note": "Machine-reviewed only: independently AI-reviewed written proof with independently reproduced exact finite checks; no Lean formalization or human expert review.",
+    "aiUse": "OpenAI Codex (GPT-6 family) carried out the literature search, devised the proof and computations, and independently reviewed and replayed them. OpenAI Responses API (gpt-6.2-sol high) prepared the manuscript and verification record. OpenAI Codex checked and released this edition. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/c7b9398753d3129aa1a365e927a69202d75e9b24/research/cycle-extendible-five-flow-boundaries",
+    "source": "literature",
+    "source_url": "https://uwspace.uwaterloo.ca/items/1db8d607-8a53-4ce5-8c63-261b90350e33",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "05 Combinatorics",
+    "subject": "Graph theory",
+    "keywords": "nowhere-zero flows, rational rank, partition incidence, dihedral averaging, Tutte 5-flow conjecture",
+    "sourceCredit": "Zhentao Li and Sergei Norine (previous threshold); William Thomas Tutte (5-flow conjecture)",
+    "remainsOpen": "The obstruction concerns the span criterion, not the existence of 5-flows or the girth of a smallest counterexample. Tutte’s 5-flow conjecture and girth at least 13 remain open in the checked literature. Positivity-aware exterior-flow constraints are not ruled out.",
+    "references": [
+      {
+        "label": "Li (2007), Theorem 5.0.4, attributed to Sergei Norine",
+        "url": "https://uwspace.uwaterloo.ca/items/1db8d607-8a53-4ce5-8c63-261b90350e33"
+      },
+      {
+        "label": "Hušek, Korcsok and Šámal (2016), Figure 2 and Table 1",
+        "url": "https://bgw.labri.fr/2016/bgw2016-booklet.pdf#page=170"
+      },
+      {
+        "label": "Korcsok (2015), Theorem 2.10 and Table 2.3",
+        "url": "https://invenio.nusl.cz/record/467347?ln=en"
+      },
+      {
+        "label": "Kochol (2010), girth at least eleven",
+        "url": "https://doi.org/10.1016/j.jctb.2009.12.001"
+      },
+      {
+        "label": "W. T. Tutte (1954), original 5-flow conjecture",
+        "url": "https://doi.org/10.4153/cjm-1954-010-9"
+      }
+    ],
+    "certificateSha256": "a864155c7e74b1b2d6fb3efe434097e116ebf9b7c41670fe23d445c3fae646d9",
+    "files": [
+      {
+        "label": "Certificate archive and replay code",
+        "url": "https://zenodo.org/records/24862778/files/cycle-extendible-five-flow-boundaries-certificates.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24862778/files/cycle-extendible-five-flow-boundaries-sources.tar.gz?download=1"
+      }
+    ],
+    "importance_tier": "B",
+    "importance_reason": "Full result under §2. Cycle-extendible boundaries fail to span the full rational partition-incidence space at every length n≥12, with and without dihedral averaging, extending Li’s Norine-attributed n≥22 theorem (https://www.collectionscanada.gc.ca/obj/thesescanada/vol2/002/MR35279.PDF#page=72) beyond the n=12,13 cases already implied by the 2016 Bordeaux Table 1 (https://bgw.labri.fr/2016/bgw2016-booklet.pdf#page=170).",
+    "status_before": "open_problem",
+    "scope": "full",
+    ...{"tier_reason": "Full result under §2. Cycle-extendible boundaries fail to span the full rational partition-incidence space at every length n≥12, with and without dihedral averaging, extending Li’s Norine-attributed n≥22 theorem (https://www.collectionscanada.gc.ca/obj/thesescanada/vol2/002/MR35279.PDF#page=72) beyond the n=12,13 cases already implied by the 2016 Bordeaux Table 1 (https://bgw.labri.fr/2016/bgw2016-booklet.pdf#page=170).", "precedence": "first_known", "priority_instances": [{"part": "Length 12 and 13 span obstructions (averaged and unaveraged), and length 12 adjacent-pair union rank 6,226", "source": "https://bgw.labri.fr/2016/bgw2016-booklet.pdf#page=170", "year": 2016, "precedence": "independent", "status_before": "known_result", "importance_tier": "D", "result_type": "new_proof_of_known"}, {"part": "Length 11 averaged cycle rank 1,699 (control)", "source": "https://invenio.nusl.cz/record/467347?ln=en", "locator": "Table 2.3", "year": 2015, "precedence": "independent", "status_before": "known_result", "importance_tier": "D", "result_type": "new_proof_of_known"}, {"part": "Unaveraged obstruction for n ≥ 22", "source": "https://uwspace.uwaterloo.ca/items/1db8d607-8a53-4ce5-8c63-261b90350e33", "locator": "Theorem 5.0.4; credits Sergei Norine", "year": 2007, "precedence": "independent", "status_before": "known_result", "importance_tier": "D", "result_type": "new_proof_of_known"}]}
+  },
+  {
     "slug": "jones-positive-length-17-four-braids-negative-full-twist",
     "title": "No knot closure of a positive length-17 four-braid followed by one negative full twist has Jones polynomial 1",
     "date": "2026-12-05",
