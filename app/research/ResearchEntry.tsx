@@ -4,6 +4,7 @@ import { plainProse } from "@/lib/research-entry";
 import { siteAuthor, siteUrl } from "@/lib/site-metadata";
 import ProofMarkdown from "./ProofMarkdown";
 import PublicationLicense from "./PublicationLicense";
+import PalomarRegistration from "./PalomarRegistration";
 import ResearchBadges, { type Badged } from "./ResearchBadges";
 
 type Props = {
@@ -25,6 +26,7 @@ type Props = {
   references: ReactNode;
   credits: ReactNode;
   correctionId?: string;
+  palomarAddress?: string;
   back?: string;
   children: ReactNode;
 };
@@ -35,7 +37,7 @@ function bibValue(text: string) {
 
 export default function ResearchEntry({ entry, description, path, sourceCode, sourceLabel = "Source code / Lean", pdf, doi,
   edition, publishedEdition, extra, result, scope, proof, verification, verificationLabel, references, credits, correctionId,
-  back = "/research", children }: Props) {
+  back = "/research", palomarAddress, children }: Props) {
   const bibtex = [
     `@misc{correia-${path.split("/").at(-1)},`,
     `  author = {${siteAuthor.name}},`,
@@ -48,6 +50,8 @@ export default function ResearchEntry({ entry, description, path, sourceCode, so
   ].join("\n");
   const actionPdf = pdf ?? publishedEdition?.pdf;
   const actionDoi = doi ?? publishedEdition?.doi;
+  const zenodoRecord = /^10\.5281\/zenodo\.([1-9]\d*)$/.exec(doi ?? "")?.[1];
+  const registrationAddress = palomarAddress ?? (zenodoRecord ? `zenodo/${zenodoRecord}` : undefined);
   const editionNote = publishedEdition ? "published-edition-note" : undefined;
   return <main id="main" className="main container research-entry">
     {children}
@@ -63,6 +67,7 @@ export default function ResearchEntry({ entry, description, path, sourceCode, so
         {actionDoi && <a href={`https://doi.org/${actionDoi}`} aria-describedby={editionNote}>DOI</a>}
         <a href={sourceCode}>{sourceLabel}</a>
         <a href="#cite">Cite</a>
+        {registrationAddress && <PalomarRegistration address={registrationAddress} />}
         {extra?.map(({ label, url }) => <a href={url} key={url}>{label}</a>)}
       </nav>
       {publishedEdition && <p className="research-publication-note" id={editionNote}>
