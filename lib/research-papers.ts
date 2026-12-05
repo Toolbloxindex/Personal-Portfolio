@@ -29,6 +29,58 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "cover-forest-posets-balance-fibres-and-eventual-equality",
+    "title": "Compact balance spectra, stabilized sub-half fibres and three eventual 1/3 equality types for cover-forest posets",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T15:13:55Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24866116",
+    "summary": "For posets with forest cover graphs, counts at each balance below 1/2 stabilize, and exactly three types per order eventually attain 1/3.",
+    "short_description": "For posets with forest cover graphs, counts at each balance below 1/2 stabilize, and exactly three types per order eventually attain 1/3.",
+    "theorem": "For a finite poset $P$, write $p_P(x,y)$ for the probability that $x$ precedes $y$ in a uniform random linear extension, and put $\\delta(P)=\\max_{x\\ne y}\\min\\{p_P(x,y),p_P(y,x)\\}$, with value zero on chains including the empty poset. Let $C_j$ denote the $j$-element chain, $\\oplus$ ordinal sum, $\\sqcup$ disjoint union, and $T=C_2\\sqcup C_1$. A **forest poset** has a forest as its undirected cover graph. A nonempty poset is **ordinally indecomposable** if it cannot be written as an ordinal sum of two nonempty posets. Let $\\pi(P)$ be its maximum incomparability degree. For $0\\le r<1/2$, take an integer $D(r)\\ge2$ such that any finite nonempty $Q$ with $\\pi(Q)\\ge D(r)$ has $\\delta(Q)>r$; such an integer exists by [Ai, Theorem 3]. Put $M(r)=2D(r)-2$.\n\n1. **Finite cores and exact fibre structure.** Every ordinally indecomposable forest poset $P$ of order at least two has $\\pi(P)\\ge\\lceil |P|/2\\rceil$. Consequently, if $\\delta(P)\\le r$, each factor of its finest ordinal decomposition has at most $M(r)$ elements. A decomposable forest poset is uniquely of the form $L\\oplus C_k\\oplus U$, $k\\ge1$, where $L$ is empty or a forest with at least two cover components, each with a greatest element, and $U$ is empty or a forest with at least two cover components, each with a least element. Conversely all such sums are forest posets. Thus, up to isomorphism, each fibre $\\delta^{-1}(r)$ within forest posets consists of a finite set of indecomposable exceptions (and the empty poset at $r=0$), and finitely many families $\\{L\\oplus C_k\\oplus U:k\\ge1\\}$ for fixed ordered pairs $(L,U)$ of admissible ends with $\\max(\\delta(L),\\delta(U))=r$. Each end has size at most $M(r)$. At $r=0$ the fibre is just the chains, with the one-point chain listed only once. In particular, the number of isomorphism types in such a fibre at order $n$ is constant for $n>2M(r)$.\n2. **Topology and a strict-value gap.** Both the set of forest balance constants and the set at each fixed width $w\\ge2$ are compact, countably infinite, and have $1/2$ as their only accumulation point; their intersection with $[0,r]$ is finite for each $r<1/2$. The same statements hold on restricting to connected cover trees. At width one the spectrum is $\\{0\\}$. In particular there is an absolute $\\eta>0$ such that every forest poset of balance strictly above $1/3$ has balance at least $1/3+\\eta$.\n3. **Eventual equality classification.** If $P$ is a decomposable forest poset, $\\delta(P)=1/3$ if and only if its nonempty ends in the normal form are all copies of $T$, with at least one nonempty end. Therefore for every $n\\ge7$ with $n>M(1/3)$, the order-$n$ equality types among **all** forest posets are exactly $T\\oplus C_{n-3}$, $C_{n-3}\\oplus T$, and $T\\oplus C_{n-6}\\oplus T$. Every forest equality case of width at least three, if any, is ordinally indecomposable of order at most $M(1/3)$. No numerical $D(r)$ is supplied, and the proof does **not** exclude additional equality cases of orders between 15 and $M(1/3)$.",
+    "claim_note": "Written proof independently reviewed by AI. Human expert and Lean verification are pending. The finite regressions exercise bounded instances. The all-orders argument uses Aires’s Theorem 3. The author audit covered 48,959 forest isomorphism types through order 10 and the independent checker covered 65,989 labeled inputs through order 6.",
+    "aiUse": "OpenAI Responses API (GPT-6.2 Sol high) assisted the mathematical research, implementation, exposition and separate mathematical review on 5 December 2026. OpenAI Codex prepared this edition.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/682490aed5e551d6257c72e6aecfc9c62bf276e1/research/cover-forest-posets-balance-fibres-and-eventual-equality",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/1811.01500v2",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "05 Combinatorics",
+    "subject": "Combinatorics (general)",
+    "keywords": "posets, cover forests, linear extensions, balance constants",
+    "sourceCredit": "Ashwin Sah, Question 5.5; Anish Gupta, Question 17",
+    "remainsOpen": "Only cover-forest spectra and fibres below 1/2 are described; equality at 1/3 is classified for decomposable forests and all forests at n≥7 above the nonexplicit cutoff M(1/3), leaving the finite residual and the unrestricted questions open.",
+    "references": [
+      {
+        "label": "Ashwin Sah, Question 5.5 (2021)",
+        "url": "https://arxiv.org/abs/1811.01500v2"
+      },
+      {
+        "label": "Anish Gupta, Question 17 and Proposition 3 (30 July 2026)",
+        "url": "https://arxiv.org/abs/2607.23926v2"
+      },
+      {
+        "label": "Max Aires, Theorem 3 (25 September 2026)",
+        "url": "https://arxiv.org/abs/2609.30895v1"
+      },
+      {
+        "label": "Imed Zaguia, Theorem 6 and §2 (2019)",
+        "url": "https://arxiv.org/abs/1610.00809v3"
+      },
+      {
+        "label": "Nanjie Ma, series-parallel equality, §3 (23 November 2026)",
+        "url": "https://doi.org/10.5281/zenodo.24484692"
+      }
+    ],
+    "files": [
+      {
+        "label": "Replay source and finite check outputs",
+        "url": "https://zenodo.org/records/24866116/files/cover-forest-posets-balance-fibres-and-eventual-equality-sources.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. For cover forests the sharp half-order range bound gives bounded ordinal cores, unique fixed-end chain families and stabilized counts below 1/2, compact spectra accumulating only at 1/2 including fixed widths w≥2 and connected trees, a strict-value gap above 1/3, and exactly three eventual order-n equality types, restricting Sah Question 5.5 (arXiv:1811.01500v2) and Gupta Question 17 (arXiv:2607.23926v2).", "tier_reason": "Special case under §2. The formal statement is narrower than its source. For cover forests the sharp half-order range bound gives bounded ordinal cores, unique fixed-end chain families and stabilized counts below 1/2, compact spectra accumulating only at 1/2 including fixed widths w≥2 and connected trees, a strict-value gap above 1/3, and exactly three eventual order-n equality types, restricting Sah Question 5.5 (arXiv:1811.01500v2) and Gupta Question 17 (arXiv:2607.23926v2).", "status_before": "open_problem", "scope": "special_case", "classification": {"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. For cover forests the sharp half-order range bound gives bounded ordinal cores, unique fixed-end chain families and stabilized counts below 1/2, compact spectra accumulating only at 1/2 including fixed widths w≥2 and connected trees, a strict-value gap above 1/3, and exactly three eventual order-n equality types, restricting Sah Question 5.5 (arXiv:1811.01500v2) and Gupta Question 17 (arXiv:2607.23926v2).", "tier_reason": "Special case under §2. The formal statement is narrower than its source. For cover forests the sharp half-order range bound gives bounded ordinal cores, unique fixed-end chain families and stabilized counts below 1/2, compact spectra accumulating only at 1/2 including fixed widths w≥2 and connected trees, a strict-value gap above 1/3, and exactly three eventual order-n equality types, restricting Sah Question 5.5 (arXiv:1811.01500v2) and Gupta Question 17 (arXiv:2607.23926v2).", "status_before": "open_problem", "scope": "special_case", "claim_note": "Only cover-forest spectra and fibres below 1/2 are described; equality at 1/3 is classified for decomposable forests and all forests at n≥7 above the nonexplicit cutoff M(1/3), leaving the finite residual and the unrestricted questions open."}}
+  },
+  {
     "slug": "order-10-mols-intransitive-columns",
     "title": "No order-ten orthogonal triple from column permutations with a common fixed column and an intransitive action on the other nine columns",
     "date": "2026-12-05",
