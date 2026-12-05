@@ -29,6 +29,75 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "zaremba-seven-exponent-45",
+    "title": "Computer-assisted continued fractions for 7^(45·2^j), j ≥ 0, with digits at most five and endpoints from two to four",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T15:19:55Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24866259",
+    "summary": "Every denominator 7^(45·2^j), j ≥ 0, has a reduced fraction with canonical continued-fraction digits at most five and both end digits between two and four.",
+    "short_description": "Every denominator 7^(45·2^j), j ≥ 0, has a reduced fraction with canonical continued-fraction digits at most five and both end digits between two and four.",
+    "theorem": "For every integer j ≥ 0, there is a reduced fraction in (0,1) with denominator 7^(45·2^j) whose canonical simple continued fraction has at least two digits, all in {1,2,3,4,5}, with first and last in {2,3,4}. At j = 0 the numerator can be 22416077890849759739015837091772759830.",
+    "claim_note": "Machine-reviewed only. Two exact-arithmetic checkers verify the seed, and an independent AI review checked the written induction. Human expert and Lean verification are pending.",
+    "aiUse": "OpenAI models assisted the search, checking code, proof reconstruction and exposition. The research and independent review used gpt-6.2-sol high in separate Responses API sessions. OpenAI Codex prepared this edition. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/ec9c69c26a6cb176f655142acbd49ee99c1a2ae8/research/zaremba-seven-exponent-45",
+    "source": "literature",
+    "source_url": "https://mathdiscoveries.org/results/zaremba-powers-of-7",
+    "result_type": "construction",
+    "assurance": "written_reviewed",
+    "subject_area": "11 Number theory",
+    "subject": "Diophantine",
+    "keywords": "Zaremba conjecture, continued fractions, partial quotients, powers of seven, folding",
+    "sourceCredit": "Tyler B. Hughes, Math Discoveries Edition 3 (29 November 2026), Conjecture 5(2), exponent-45 item",
+    "remainsOpen": "This settles the exponent-45 item of Hughes’s Conjecture 5(2) at bound five and propagates it along its doubling family. The smaller-bound items, the S1 seed at 43 and the bound-five problem for all powers of seven remain open here. The literature search found no earlier external proof of the exact claim within the sources checked.",
+    "certificateSha256": "6d1d2df593d6743bd22f84f9d84aec79b315b90a9dedb4c1a42e8ba66788bfc5",
+    "references": [
+      {
+        "label": "Tyler B. Hughes, Math Discoveries Edition 3 (29 November 2026), Conjecture 5(2), exponent-45 item",
+        "url": "https://mathdiscoveries.org/static/papers/zaremba-powers-of-7/2026-11-29-v3/zaremba-powers-of-7-2026-11-29-v3-paper.pdf"
+      },
+      {
+        "label": "Stanisław K. Zaremba, La méthode des « bons treillis » pour le calcul des intégrales multiples (1972)",
+        "url": "https://doi.org/10.1016/B978-0-12-775950-0.50009-1"
+      },
+      {
+        "label": "Michel Mendès France, Sur les fractions continues limitées (1973)",
+        "url": "https://doi.org/10.4064/aa-23-2-207-215"
+      },
+      {
+        "label": "Harald Niederreiter, Dyadic fractions with small partial quotients (1986)",
+        "url": "https://doi.org/10.1007/BF01559394"
+      },
+      {
+        "label": "Takao Komatsu, On a Zaremba’s conjecture for powers (2005)",
+        "url": "https://doi.org/10.5644/SJM.01.1.02"
+      },
+      {
+        "label": "ShinnYih Huang, An improvement to Zaremba’s conjecture (2015)",
+        "url": "https://doi.org/10.1007/s00039-015-0327-6"
+      },
+      {
+        "label": "Elias Dubno, Zaremba’s conjecture for geometric sequences (2024)",
+        "url": "https://doi.org/10.1080/00029890.2024.2323902"
+      },
+      {
+        "label": "Nikita Shulga, Radical bound for Zaremba’s conjecture (2024)",
+        "url": "https://doi.org/10.1112/blms.13087"
+      }
+    ],
+    "files": [
+      {
+        "label": "Seed certificate and replay",
+        "url": "https://zenodo.org/records/24866259/files/zaremba-seven-exponent-45-certificates.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24866259/files/zaremba-seven-exponent-45-sources.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "B", "importance_reason": "Full result under §2. Hughes, Math Discoveries Edition 3 (2026-11-29), Conjecture 5(2), explicitly asks for bound five at n=45; the verified theorem settles that question with an explicit S1 seed and proves the same canonical endpoint and digit bounds for every denominator 7^(45·2^j), j≥0 (https://mathdiscoveries.org/results/zaremba-powers-of-7).", "tier_reason": "Full result under §2. Hughes, Math Discoveries Edition 3 (2026-11-29), Conjecture 5(2), explicitly asks for bound five at n=45; the verified theorem settles that question with an explicit S1 seed and proves the same canonical endpoint and digit bounds for every denominator 7^(45·2^j), j≥0 (https://mathdiscoveries.org/results/zaremba-powers-of-7).", "status_before": "open_problem", "scope": "full"}
+  },
+  {
     "slug": "connected-12-cycle-exterior",
     "title": "Every 12-Cycle in a Smallest Counterexample to Tutte’s Nowhere-Zero 5-Flow Conjecture Has Connected Vertex-Deleted Exterior",
     "date": "2026-12-05",
