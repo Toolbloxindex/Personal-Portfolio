@@ -29,6 +29,56 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "boolean-12-cube-diameter-eight-projection-fibres",
+    "title": "At most 13 parts of diameter at most seven for same-parity diameter-eight subsets of the Boolean 12-cube with a radius-two projection ball, at most one outside fibre and at most one blocked wing per noncentral in-ball point",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T18:36:50Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24870139",
+    "summary": "A radius-two projection condition allowing one outside fibre gives a 13-part diameter-seven bound for same-parity diameter-eight subsets of the Boolean 12-cube.",
+    "short_description": "A radius-two projection condition allowing one outside fibre gives a 13-part diameter-seven bound for same-parity diameter-eight subsets of the Boolean 12-cube.",
+    "theorem": "Let S be a same-weight-parity subset of the Boolean 12-cube with Hamming diameter exactly eight. Suppose S has a diameter edge with endpoints a and b. Project onto the four coordinates on which a and b agree. A wing is the pair of other vertices of a distance-eight four-clique in the cube containing the edge. A point blocks a wing if its distance from either of those vertices exceeds eight. Assume a closed Hamming ball of radius two contains the common projection of a and b and misses at most one occupied projected value. Each point of S projecting into the ball away from its center blocks at most one wing of the edge. The blocker count is unrestricted at the center and at any exceptional projected value, which may represent multiple points. Then S partitions into at most 13 parts of Hamming diameter at most seven.",
+    "claim_note": "Machine-reviewed only. An independent AI session reviewed the written reduction and replayed the finite checks. Human expert review and Lean formalization remain pending.",
+    "aiUse": "OpenAI Codex (GPT-6 family, exact model variant and effort unavailable) assisted the mathematical reduction, search, checkers and exposition. A separate Codex session independently reviewed the result on 5 December 2026. OpenAI Codex prepared this edition and replayed the certificates.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/3fd4d012954447c3659da1aa57ec246b19402ceb/research/boolean-12-cube-diameter-eight-projection-fibres",
+    "source": "literature",
+    "source_url": "https://doi.org/10.1007/3-540-45506-x_12",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "52 Convex and discrete geometry",
+    "subject": "Discrete geometry",
+    "keywords": "Borsuk problem, Boolean cube, Hamming distance, certified graph coloring",
+    "sourceCredit": "Günter M. Ziegler posed the parameterized 0/1-Borsuk question in 2001, following Karol Borsuk’s 1933 Euclidean partition problem. Tomás Correia is credited for this special-case statement.",
+    "remainsOpen": "The unrestricted diameter-eight case in dimension 12 and optimality of the bounds remain open here.",
+    "references": [
+      {
+        "label": "Günter M. Ziegler, Coloring Hamming Graphs, Optimal Binary Codes, and the 0/1-Borsuk Problem in Low Dimensions (2001), §3",
+        "url": "https://doi.org/10.1007/3-540-45506-x_12"
+      },
+      {
+        "label": "Igor Batmanov and Vsevolod Voronov, The Borsuk Problem for Subsets of the Vertices of the Boolean Cube in Dimensions 10 and 11 (25 November 2026), Theorem 1 and Propositions 4 and 7",
+        "url": "https://arxiv.org/abs/2504.01233v2"
+      },
+      {
+        "label": "Jonathan P. McCammond and Günter M. Ziegler, The 0/1-Borsuk Conjecture is Generically True for Each Fixed Diameter, Theorems 7.1–7.3",
+        "url": "https://web.math.ucsb.edu/~mccammon/papers/borsuk.pdf"
+      },
+      {
+        "label": "Tomás Correia, Boolean 12-cube diameter-eight edge-cover criteria (5 December 2026)",
+        "url": "https://doi.org/10.5281/zenodo.24869463"
+      }
+    ],
+    "proofSource": "proof.tex",
+    "certificateSha256": "aa36811af1f0c3339af74295190ea64d2e34cdaaca532d31684c02420f75491c",
+    "files": [
+      {
+        "label": "Certificates and replay source",
+        "url": "https://zenodo.org/records/24870139/files/boolean-12-cube-diameter-eight-projection-fibres-sources-and-certificates.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. The 13-part bound with part diameter at most seven holds for same-parity diameter-eight subsets of the Boolean 12-cube when a diameter edge projects into a radius-two ball with at most one occupied outside fibre and each point over a noncentral in-ball value blocks at most one wing, a structural case of Ziegler’s Borsuk(12;8), §§2–3, doi:10.1007/3-540-45506-x_12.", "tier_reason": "Special case under §2. The formal statement is narrower than its source. The 13-part bound with part diameter at most seven holds for same-parity diameter-eight subsets of the Boolean 12-cube when a diameter edge projects into a radius-two ball with at most one occupied outside fibre and each point over a noncentral in-ball value blocks at most one wing, a structural case of Ziegler’s Borsuk(12;8), §§2–3, doi:10.1007/3-540-45506-x_12.", "status_before": "open_problem", "scope": "special_case", "classification": {"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. The 13-part bound with part diameter at most seven holds for same-parity diameter-eight subsets of the Boolean 12-cube when a diameter edge projects into a radius-two ball with at most one occupied outside fibre and each point over a noncentral in-ball value blocks at most one wing, a structural case of Ziegler’s Borsuk(12;8), §§2–3, doi:10.1007/3-540-45506-x_12.", "tier_reason": "Special case under §2. The formal statement is narrower than its source. The 13-part bound with part diameter at most seven holds for same-parity diameter-eight subsets of the Boolean 12-cube when a diameter edge projects into a radius-two ball with at most one occupied outside fibre and each point over a noncentral in-ball value blocks at most one wing, a structural case of Ziegler’s Borsuk(12;8), §§2–3, doi:10.1007/3-540-45506-x_12.", "status_before": "open_problem", "scope": "special_case", "claim_note": "The theorem requires one weight parity, exact Hamming diameter eight and the stated edge, projection and blocker hypotheses in dimension 12, with unrestricted blocker counts over the center and any exceptional projected value."}}
+  },
+  {
     "slug": "moore-57-order-275-four-chart-matching",
     "title": "Exactly Four Nonaffine Central Leaf Charts Force an Empty Stabilized Matching in a Faithful SmallGroup(275,3) Action on an srg(3250,57,0,1) Rotating the C11-Fixed Pentagon",
     "date": "2026-12-05",
