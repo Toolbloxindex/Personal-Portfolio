@@ -41,6 +41,7 @@ const papers: ResearchPaper[] = [
     "claim_note": "Computer-assisted and independently AI-reviewed. Exact finite matrix ranks are replayable. Two diagram-to-matrix paths agree on the twelve finite cases. Human expert verification and Lean formalization remain pending.",
     "aiUse": "OpenAI Codex (GPT-6 family) developed the mathematical reduction, code, computations and exposition. A separate Codex session reviewed the proof and wrote the independent rank and window checks. Codex prepared the publication and replayed the release archive. The author takes responsibility for the content as published.",
     "repository": "https://github.com/Toolbloxindex/solved-problems/tree/faa2ed6ee5088712390351ea7b1ab863718bd32d/research/generalized-conway-r4-infinite-concordance-order",
+    "proofSource": "generalized-conway-r4-infinite-concordance-order.tex",
     "source": "literature",
     "source_url": "https://arxiv.org/abs/2609.22378v1",
     "result_type": "exact_values",
