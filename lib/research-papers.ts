@@ -29,6 +29,56 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "boolean-12-cube-diameter-eight-shared-edge",
+    "title": "At most 13 parts of diameter at most 7 for same-parity diameter-8 subsets of the Boolean 12-cube with at least 25 compatible distance-8 four-cliques through one edge",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T17:28:29Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24868785",
+    "summary": "Same-parity diameter-8 subsets of the 12-cube split into at most 13 smaller-diameter parts if one edge has at least 25 compatible distance-8 four-cliques.",
+    "short_description": "Same-parity diameter-8 subsets of the 12-cube split into at most 13 smaller-diameter parts if one edge has at least 25 compatible distance-8 four-cliques.",
+    "theorem": "Let S be a subset of the Boolean 12-cube with Hamming diameter exactly eight and a single weight parity. If at least 25 of the 35 possible distance-eight four-cliques through one diameter edge are compatible with S, then S partitions into at most 13 sets of Hamming diameter at most seven. In a distance-eight four-clique all six pairwise distances are eight. It is compatible if each vertex is within distance eight of every point of S.",
+    "claim_note": "Machine-reviewed only. Independent checkers verified the finite coloring, coverage and orbit counts. An independent AI review checked the written reduction. Human expert review and Lean formalization remain pending.",
+    "aiUse": "OpenAI Responses API (GPT-6.2 Sol high) assisted the mathematical reduction, search, code, certificate checks and exposition. A separate session of the same model independently reviewed them on 5 December 2026. OpenAI Codex prepared this edition.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/0838a10964dd8b45566998e2bba8368bf88fabb2/research/boolean-12-cube-diameter-eight-shared-edge",
+    "source": "literature",
+    "source_url": "https://doi.org/10.1007/3-540-45506-x_12",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics",
+    "subject": "Discrete geometry",
+    "keywords": "Borsuk problem, Boolean cube, Hamming distance, certified graph coloring",
+    "sourceCredit": "Günter M. Ziegler posed the parameterized 0/1-Borsuk question in 2001, following Karol Borsuk’s 1933 Euclidean partition problem. Tomás Correia is credited for this special-case statement.",
+    "remainsOpen": "The unrestricted diameter-eight case, the all-positive-diameters question in dimension 12 and the optimality of the 25-clique threshold remain open here.",
+    "references": [
+      {
+        "label": "Günter M. Ziegler, Coloring Hamming Graphs, Optimal Binary Codes, and the 0/1-Borsuk Problem in Low Dimensions (2001), §3",
+        "url": "https://doi.org/10.1007/3-540-45506-x_12"
+      },
+      {
+        "label": "Igor Batmanov and Vsevolod Voronov, The Borsuk Problem for Subsets of the Vertices of the Boolean Cube in Dimensions 10 and 11 (25 November 2026), Theorem 1 and Propositions 4 and 7",
+        "url": "https://arxiv.org/abs/2504.01233v2"
+      },
+      {
+        "label": "Tomás Correia, Boolean 12-cube diameter-four partition bound (5 December 2026)",
+        "url": "https://doi.org/10.5281/zenodo.24866425"
+      },
+      {
+        "label": "Tomás Correia, Boolean 12-cube diameter-six partition bound (5 December 2026)",
+        "url": "https://doi.org/10.5281/zenodo.24867751"
+      }
+    ],
+    "proofSource": "proof.tex",
+    "certificateSha256": "45a1f80fdebf89d69e3fd9f1465024da2f2ddea0e3ddf1a3f28531b459eadb03",
+    "files": [
+      {
+        "label": "Certificates and replay source",
+        "url": "https://zenodo.org/records/24868785/files/boolean-12-cube-diameter-eight-shared-edge-sources-and-certificates.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. The 13-part bound for same-parity diameter-eight subsets of the Boolean 12-cube with at least 25 of 35 compatible distance-eight four-cliques at one diameter edge is a structural special case of Ziegler’s Borsuk(12;8), posed in §3 (doi:10.1007/3-540-45506-x_12).", "tier_reason": "Special case under §2. The formal statement is narrower than its source. The 13-part bound for same-parity diameter-eight subsets of the Boolean 12-cube with at least 25 of 35 compatible distance-eight four-cliques at one diameter edge is a structural special case of Ziegler’s Borsuk(12;8), posed in §3 (doi:10.1007/3-540-45506-x_12).", "status_before": "open_problem", "scope": "special_case", "classification": {"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. The 13-part bound for same-parity diameter-eight subsets of the Boolean 12-cube with at least 25 of 35 compatible distance-eight four-cliques at one diameter edge is a structural special case of Ziegler’s Borsuk(12;8), posed in §3 (doi:10.1007/3-540-45506-x_12).", "tier_reason": "Special case under §2. The formal statement is narrower than its source. The 13-part bound for same-parity diameter-eight subsets of the Boolean 12-cube with at least 25 of 35 compatible distance-eight four-cliques at one diameter edge is a structural special case of Ziegler’s Borsuk(12;8), posed in §3 (doi:10.1007/3-540-45506-x_12).", "status_before": "open_problem", "scope": "special_case", "claim_note": "The reviewed theorem assumes same weight parity and a diameter edge with at most ten blocked four-cliques; it does not settle all diameter-eight subsets, all positive diameters in dimension 12, or threshold optimality."}}
+  },
+  {
     "slug": "moore-57-order-275-rotating-nonaffine-charts",
     "title": "Faithful SmallGroup(275,3) Actions on an srg(3250,57,0,1) Rotating the C11-Fixed Pentagon Require at Least Four Nonaffine Central Leaf Charts",
     "date": "2026-12-05",
