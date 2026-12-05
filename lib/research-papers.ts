@@ -28,6 +28,79 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "dunfield-census-lower-bounds",
+    "title": "Computer-assisted census bounds: at least 111,117 non-left-orderable fundamental groups and 191,266 three-way equivalences among Dunfield’s 307,301 hyperbolic rational homology 3-spheres",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T06:33:10Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24854726",
+    "summary": "In Dunfield’s census, at least 111,117 manifolds have non-left-orderable fundamental group and at least 191,266 satisfy the three-way equivalence.",
+    "short_description": "In Dunfield’s census, at least 111,117 manifolds have non-left-orderable fundamental group and at least 191,266 satisfy the three-way equivalence.",
+    "theorem": "Among the 307,301 distinct hyperbolic rational homology 3-spheres in Dunfield’s census, at least 111,117 have non-left-orderable fundamental group. For at least 191,266 census members the three statements in Dunfield’s Conjecture 1.2 are equivalent.",
+    "claim_note": "Computer-verified and independently replayed. Human expert review and Lean formalization remain pending.",
+    "aiUse": "OpenAI Codex (GPT-6 family) developed the slope reduction and certificates, ran the computation and drafted the proof. A separate Codex session reviewed the mathematics and independently reimplemented the checks. Codex (GPT-6 family) prepared this edition. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/c7e3d09ad95a0b7ce2b100cd94293e29e50af0e3/research/dunfield-census-lower-bounds",
+    "source": "literature",
+    "source_url": "https://doi.org/10.2140/gt.2020.24.2075",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "57 Manifolds and cell complexes",
+    "subject": "Low-dimensional topology",
+    "keywords": "left-orderability, L-space conjecture, hyperbolic 3-manifolds, Dehn filling, census",
+    "sourceCredit": "Steven Boyer, Cameron McA. Gordon and Liam Watson (orderability conjecture); Peter Ozsváth, Zoltán Szabó and András Juhász (foliation condition); Nathan M. Dunfield (census and formulation used here)",
+    "remainsOpen": "The computation uses Dunfield’s archived census, hyperbolicity and Floer results, and SnapPy 3.3.2 for marked groups and closed triangulations. The remaining census classifications and the general L-space conjecture remain open.",
+    "certificateSha256": "26c158adc9a605ba7b3cb931c31aeb70477dcd3b2bd7b322273b76aa9cf2b594",
+    "references": [
+      {
+        "label": "Boyer, Gordon and Watson (2013), Conjecture 3",
+        "url": "https://doi.org/10.1007/s00208-012-0852-7"
+      },
+      {
+        "label": "Juhász (2014), Conjecture 5",
+        "url": "https://arxiv.org/abs/1310.3418v3"
+      },
+      {
+        "label": "Dunfield (2020), Theorems 1.6 and 5.1 and Remark 5.6",
+        "url": "https://doi.org/10.2140/gt.2020.24.2075"
+      },
+      {
+        "label": "Dunfield (2019), Census data, v1.0",
+        "url": "https://doi.org/10.7910/DVN/LCYXPO"
+      },
+      {
+        "label": "Calegari and Dunfield (2003), §8 and the census table",
+        "url": "https://doi.org/10.1007/s00222-002-0271-6"
+      },
+      {
+        "label": "Santoro (2023), thesis, Proposition 3.2.9",
+        "url": "https://doi.org/10.25429/santoro-diego_phd2023-12-19"
+      },
+      {
+        "label": "Santoro (2024), Theorem 1.5 and Proposition 4.8",
+        "url": "https://doi.org/10.2140/agt.2024.24.3455"
+      },
+      {
+        "label": "Clay and Lu (2 May 2025), Theorem 1.2",
+        "url": "https://arxiv.org/abs/2505.01564v1"
+      },
+      {
+        "label": "Li (2026), Theorem 17 and §4.3",
+        "url": "https://doi.org/10.4230/LIPIcs.SoCG.2026.73"
+      }
+    ],
+    "files": [
+      {
+        "label": "Download certificates and replay code",
+        "url": "https://zenodo.org/records/24854726/files/dunfield-census-lower-bounds-certificates.tar.gz?download=1"
+      },
+      {
+        "label": "Download LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24854726/files/dunfield-census-lower-bounds-sources.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "B", "importance_reason": "Full result under §2. Independent replay establishes at least 111,117 non-left-orderable groups and 191,266 instances of three-way equivalence among the same 307,301 distinct census manifolds, improving Dunfield’s published lower bounds of 110,940 and 191,089 in Theorems 1.6 and 5.1 (https://doi.org/10.2140/gt.2020.24.2075).", "tier_reason": "Full result under §2. Independent replay establishes at least 111,117 non-left-orderable groups and 191,266 instances of three-way equivalence among the same 307,301 distinct census manifolds, improving Dunfield’s published lower bounds of 110,940 and 191,089 in Theorems 1.6 and 5.1 (https://doi.org/10.2140/gt.2020.24.2075).", "status_before": "conjecture", "scope": "full", "precedence": "first_known"}
+  },
+  {
     "slug": "generalized-conway-nonzero-twists",
     "title": "A computer-assisted proof of smooth non-sliceness for every nonzero twist of the generalized Conway knots C₃,ₙ",
     "date": "2026-12-05",
