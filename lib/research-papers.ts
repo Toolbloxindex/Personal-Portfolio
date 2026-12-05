@@ -28,6 +28,75 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "generalized-conway-r4-nonzero-twists",
+    "title": "A computer-assisted proof of smooth non-sliceness for every nonzero twist of the generalized Conway knots C₄,ₙ",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T07:21:39Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24855640",
+    "summary": "Every nonzero twist in the r = 4 generalized Conway family is smoothly non-slice.",
+    "short_description": "Every nonzero twist in the r = 4 generalized Conway family is smoothly non-slice.",
+    "theorem": "For every integer n ≠ 0, the generalized Conway knot C₄,ₙ in Figure 2 left of Golla and Pinzón-Caicedo fails to bound a smooth disk in the standard four-ball. In particular, each of these knots is non-ribbon.",
+    "claim_note": "Computer-assisted and independently AI-reviewed. Exact finite matrix ranks are replayable. The complete diagram-to-operator runs share one backend. Human expert verification and Lean formalization remain pending.",
+    "aiUse": "OpenAI Codex (GPT-6 family) developed the reduction, code and exposition, performed an independent machine review and cross-checks in a separate session, and prepared the publication. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/d208fccbe88a1e24929c2610db926164a7755db2/research/generalized-conway-r4-nonzero-twists",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2609.22378v1",
+    "result_type": "exact_values",
+    "assurance": "written_reviewed",
+    "subject_area": "57 Manifolds and cell complexes",
+    "subject": "Knot theory",
+    "keywords": "generalized Conway knots, smooth sliceness, Khovanov homology, knot concordance",
+    "sourceCredit": "Marco Golla and Juanita Pinzón-Caicedo, Figure 2 (left)",
+    "remainsOpen": "The theorem classifies smooth sliceness for the nonzero twists in the r = 4 branch. Sano previously proved the case |n| = 1 up to mirror. Smooth concordance orders at r = 4 and the general slice–ribbon question remain open in the sources checked.",
+    "references": [
+      {
+        "label": "Marco Golla and Juanita Pinzón-Caicedo, The Conway knot has infinite order in smooth concordance (2026)",
+        "url": "https://arxiv.org/abs/2609.22378v1"
+      },
+      {
+        "label": "Taketo Sano, y-ified Khovanov homology, Koszul duality, and knot concordance (2026)",
+        "url": "https://arxiv.org/abs/2612.02249v1"
+      },
+      {
+        "label": "Chiara Donatone, Marc Kegel, Lukas Lewark and Paula Truöl, The Conway knot has infinite concordance order (2026)",
+        "url": "https://arxiv.org/abs/2606.30422v2"
+      },
+      {
+        "label": "Dror Bar-Natan, Fast Khovanov Homology Computations (2007)",
+        "url": "https://doi.org/10.1142/S0218216507005294"
+      },
+      {
+        "label": "Nathan M. Dunfield and Sherry Gong, Ribbon concordances and slice obstructions: experiments and examples (2025)",
+        "url": "https://arxiv.org/abs/2512.21825v1"
+      },
+      {
+        "label": "Peter Ozsváth and Zoltán Szabó, Knot Floer homology, genus bounds, and mutation (2004)",
+        "url": "https://doi.org/10.1016/j.topol.2003.09.009"
+      },
+      {
+        "label": "Lisa Piccirillo, The Conway knot is not slice (2020)",
+        "url": "https://doi.org/10.4007/annals.2020.191.2.5"
+      },
+      {
+        "label": "Tomás Correia, A computer-assisted proof of smooth non-sliceness for every nonzero twist of the generalized Conway knots C₃,ₙ (2026)",
+        "url": "https://doi.org/10.5281/zenodo.24853170"
+      }
+    ],
+    "certificateSha256": "3f16a9bb76916addd4c371d976a4ce63bd443b02f99b6cfb5da9e220c37d0930",
+    "files": [
+      {
+        "label": "Download certificates and replay code",
+        "url": "https://zenodo.org/records/24855640/files/generalized-conway-r4-nonzero-twists-certificates.tar.gz?download=1"
+      },
+      {
+        "label": "Download LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24855640/files/generalized-conway-r4-nonzero-twists-sources.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "B", "importance_reason": "Full result under §2. Smooth non-sliceness for every nonzero twist of C₄,ₙ completes the r=4 branch of Golla–Pinzón-Caicedo Figure 2 beyond the single absolute parameter in Sano’s Theorem 3 (arXiv:2609.22378v1 and arXiv:2612.02249v1).", "tier_reason": "Full result under §2. Smooth non-sliceness for every nonzero twist of C₄,ₙ completes the r=4 branch of Golla–Pinzón-Caicedo Figure 2 beyond the single absolute parameter in Sano’s Theorem 3 (arXiv:2609.22378v1 and arXiv:2612.02249v1).", "status_before": "open_problem", "scope": "full", "precedence": "first_known"}
+  },
+  {
     "slug": "dunfield-census-lower-bounds",
     "title": "Computer-assisted census bounds: at least 111,117 non-left-orderable fundamental groups and 191,266 three-way equivalences among Dunfield’s 307,301 hyperbolic rational homology 3-spheres",
     "date": "2026-12-05",
