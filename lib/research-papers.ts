@@ -29,6 +29,55 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "moore-57-order-275-matched-rows",
+    "title": "Three Doubles per Matched Row, Quartic Support Zero or at Least Six with Two Edges, and Ranks Three and Four at Supports Four and Five with One Edge in the Rotating SmallGroup(275,3) Action on the Degree-57 Moore Graph",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T20:56:28Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24875103",
+    "summary": "A rotating order-275 action forces three doubles per matched row and restricts quartic chart support by matching size and rank.",
+    "short_description": "A rotating order-275 action forces three doubles per matched row and restricts quartic chart support by matching size and rank.",
+    "theorem": "Let a simple undirected strongly regular graph with parameters $(3250,57,0,1)$ admit a faithful action of $G=\\operatorname{SmallGroup}(275,3)=C_5\\times(C_{11}\\rtimes C_5)$ rotating the pentagon fixed by the order-11 subgroup $K$. Write $H=K\\times Z$ with $Z=C_5$. Choose the fixed-point-free complement $t$ that advances the pentagon by one edge, and use the leaf base with internal labels $t^{\\pm2}$.\n\n1. In each **matched** stabilized row of the compressed orbit matrix, the mixed entries $V_{ib}$ into one $H$-phase of a regular far orbit are at most two. The row has exactly three entries equal to two, three equal to one, and four equal to zero. The three pairs of labels in the double columns have absolute central differences $0,1,2$ in some order.\n2. Write $q$ for the ten-vector of quartic coefficients of the central leaf charts in these coordinates and $B=C-2I$ over $\\mathbf F_5$, with $C$ the compressed moving block. If the stabilized matching has **two edges**, either $q=0$ or $q$ has support **at least six**. If the matching has **one edge**, support four requires $\\operatorname{rank} B=3$ and support five requires $\\operatorname{rank} B=4$.\n\nIn particular, exactly five nonaffine charts with two stabilized matching edges would all have degree at most three. The conclusions apply to both displacement profiles and every multiplier of $t$ on $K$. The unrestricted action and the degree-57 Moore graph remain open. [Ishida's order-275 tracker](https://yawara.github.io/moore57/orders/275.html) · [Earlier quartic restriction](https://doi.org/10.5281/zenodo.24874228)",
+    "aiUse": "OpenAI Codex (GPT-6) derived the proof, implemented the exact checks and wrote the result on 5 December 2026 UTC. A separate OpenAI Codex session independently reviewed the proof and replayed the finite checks. OpenAI Codex prepared this edition. Tomás Correia takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/adc30e20c9e9d3e5a70a261813f799be00eadc7d/research/moore-57-order-275-matched-rows",
+    "source": "literature",
+    "source_url": "https://yawara.github.io/moore57/orders/275.html",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "05 Combinatorics",
+    "subject": "Graph theory",
+    "keywords": "degree-57 Moore graph, graph automorphisms, strongly regular graphs, equitable partitions",
+    "sourceCredit": "Yawara Ishida, order-275 tracker and problem context. Tomás Correia, statement author for this result.",
+    "remainsOpen": "These necessary conditions cover both displacement profiles and every multiplier of the complement on the order-11 subgroup. The unrestricted action and existence of the degree-57 Moore graph remain open.",
+    "references": [
+      {
+        "label": "Statement author: Tomás Correia",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/adc30e20c9e9d3e5a70a261813f799be00eadc7d/research/moore-57-order-275-matched-rows/STATEMENT.md"
+      },
+      {
+        "label": "Yawara Ishida, degree-57 Moore graph tracker, order 275 (2026)",
+        "url": "https://yawara.github.io/moore57/orders/275.html"
+      },
+      {
+        "label": "Yawara Ishida, No involutions in the missing Moore graph, arXiv:2606.29183v2 (8 July 2026)",
+        "url": "https://arxiv.org/abs/2606.29183v2"
+      },
+      {
+        "label": "Martin Mačaj and Jozef Širáň, Search for properties of the missing Moore graph (2010)",
+        "url": "https://doi.org/10.1016/j.laa.2009.07.018"
+      }
+    ],
+    "proofSource": "code/Stage18Matched.lean",
+    "certificateSha256": "f2f67702a4618045c6722dbcffb3baa07e2e372f7996bac082266bbde82f5efb",
+    "files": [
+      {
+        "label": "Certificate, replay and source archive",
+        "url": "https://zenodo.org/records/24875103/files/moore-57-order-275-matched-rows-sources.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. For Ishida’s open SmallGroup(275,3) action (https://yawara.github.io/moore57/orders/275.html), in the faithful rotating srg(3250,57,0,1) case each matched stabilized row has three doubles with absolute differences 0, 1, 2, three singles and four zeros, while in the fixed-point-free t^±2 leaf coordinates two edges force zero or at least six quartic charts and one edge forces rank(C−2I) three at support four and four at support five over F5.", "tier_reason": "Special case under §2. The formal statement is narrower than its source. For Ishida’s open SmallGroup(275,3) action (https://yawara.github.io/moore57/orders/275.html), in the faithful rotating srg(3250,57,0,1) case each matched stabilized row has three doubles with absolute differences 0, 1, 2, three singles and four zeros, while in the fixed-point-free t^±2 leaf coordinates two edges force zero or at least six quartic charts and one edge forces rank(C−2I) three at support four and four at support five over F5.", "status_before": "open_problem", "scope": "special_case", "claim_note": "The written theorem gives necessary conditions on matched rows and quartic coefficients in the rotating action. Lean covers the difference-bin arithmetic and finite support tests on 19 literal bases."}
+  },
+  {
     "slug": "boolean-12-cube-diameter-eight-short-triangle",
     "title": "At most 13 parts of diameter at most seven for same-parity diameter-eight subsets of the Boolean 12-cube with a compatible side-four anchor triangle and at most two nonadjacent singly incident points",
     "date": "2026-12-05",
