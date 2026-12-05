@@ -29,6 +29,56 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "no-two-suppression-edge-cut-12-cycle-exterior",
+    "title": "No Two-Edge Cut Uses Two Suppression Edges After Suppressing a Connected Bridgeless 12-Cycle Exterior in a Smallest Counterexample to Tutte’s Nowhere-Zero 5-Flow Conjecture",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T16:10:53Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24867306",
+    "summary": "In a smallest counterexample to Tutte’s 5-flow conjecture, a connected bridgeless 12-cycle exterior has no two-edge cut formed by suppressing two vertices.",
+    "short_description": "In a smallest counterexample to Tutte’s 5-flow conjecture, a connected bridgeless 12-cycle exterior has no two-edge cut formed by suppressing two vertices.",
+    "theorem": "Let $G$ minimize $|V|+|E|$ among counterexamples to William Thomas Tutte’s nowhere-zero 5-flow conjecture. If $C$ is a 12-cycle with connected bridgeless exterior $H=G-V(C)$, then the cubic graph obtained by suppressing the degree-two vertices of $H$ has no two-edge cut consisting entirely of edges created by suppression.",
+    "claim_note": "Machine-reviewed only. An independent AI review checked the written reduction and reproduced the exact finite step. Human expert verification and Lean formalization remain outstanding.",
+    "aiUse": "OpenAI Codex (GPT-6) developed the proof, code and exposition on 5 December 2026 UTC. A separate OpenAI Codex (GPT-6) session reviewed the proof and wrote the independent checker. Codex prepared and verified this edition. Tomás Correia takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/96e3ba80c3173040460a525bb63dec5ab1e48b70/research/no-two-suppression-edge-cut-12-cycle-exterior",
+    "source": "literature",
+    "source_url": "https://doi.org/10.4153/CJM-1954-010-9",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "05 Combinatorics",
+    "subject": "Graph theory",
+    "keywords": "nowhere-zero flows, Tutte 5-flow conjecture, cycle reduction, cyclic edge-connectivity",
+    "sourceCredit": "William Thomas Tutte, conjecture and source statement (1954). Tomás Correia, statement author for this result.",
+    "remainsOpen": "This excludes one type of two-edge cut at the known girth-12 threshold. Cuts containing an unsuppressed edge, girth at least 13, and the general conjecture remain open.",
+    "references": [
+      {
+        "label": "William Thomas Tutte, A Contribution to the Theory of Chromatic Polynomials (1954), Conjecture II and pp. 83–84",
+        "url": "https://doi.org/10.4153/CJM-1954-010-9"
+      },
+      {
+        "label": "Martin Kochol, Reduction of the 5-Flow Conjecture to cyclically 6-edge-connected snarks (2004), Theorem 1",
+        "url": "https://doi.org/10.1016/S0095-8956(03)00080-7"
+      },
+      {
+        "label": "Radek Hušek, Peter Korcsok and Robert Šámal, On Girth of Minimal Counterexample to 5-Flow Conjecture (2016), Theorem 4",
+        "url": "https://bgw.labri.fr/2016/bgw2016-booklet.pdf#page=168"
+      },
+      {
+        "label": "Zhentao Li, Algebraic Methods for Reducibility in Nowhere-Zero Flows (2007), §2.2",
+        "url": "https://uwspace.uwaterloo.ca/bitstreams/4737c361-063f-416a-862d-b6551f288a3d/download#page=33"
+      }
+    ],
+    "proofSource": "proof.tex",
+    "certificateSha256": "5965bef8b56b3eb3bffdff8709f8f57565544f0b9a5f219383ea4d6f26a79cdf",
+    "files": [
+      {
+        "label": "Checkers, replay and source archive",
+        "url": "https://zenodo.org/records/24867306/files/no-two-suppression-edge-cut-12-cycle-exterior-sources.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "C", "importance_reason": "Special case under §2. In a minimum-|V|+|E| counterexample to William Thomas Tutte’s nowhere-zero 5-flow conjecture, suppressing the degree-two vertices of a connected bridgeless 12-cycle exterior yields no two-edge cut composed entirely of suppression edges, a structural special case at the girth-12 baseline of Hušek, Korcsok and Šámal (2016, Theorem 4, https://bgw.labri.fr/2016/bgw2016-booklet.pdf#page=168).", "tier_reason": "Special case under §2. In a minimum-|V|+|E| counterexample to William Thomas Tutte’s nowhere-zero 5-flow conjecture, suppressing the degree-two vertices of a connected bridgeless 12-cycle exterior yields no two-edge cut composed entirely of suppression edges, a structural special case at the girth-12 baseline of Hušek, Korcsok and Šámal (2016, Theorem 4, https://bgw.labri.fr/2016/bgw2016-booklet.pdf#page=168).", "status_before": "conjecture", "scope": "special_case"}
+  },
+  {
     "slug": "mixed-split-join-cover-tree-strict-balance",
     "title": "Balance above 1/3 outside two mixed split–join cover-tree patterns, with necessary graft conditions for equality",
     "date": "2026-12-05",
