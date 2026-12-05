@@ -29,6 +29,49 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "jones-positive-length-17-four-braids-negative-full-twist",
+    "title": "No knot closure of a positive length-17 four-braid followed by one negative full twist has Jones polynomial 1",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T12:41:31Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24862208",
+    "summary": "After one negative full twist, every knot closed from a positive four-braid of length 17 has Jones polynomial different from 1.",
+    "short_description": "After one negative full twist, every knot closed from a positive four-braid of length 17 has Jones polynomial different from 1.",
+    "theorem": "For every positive word b of length 17 in the standard generators of the four-strand braid group, if the closure of b followed by one negative full twist is a knot, its normalized Jones polynomial differs from 1.",
+    "claim_note": "Known result with an independently reproduced exact computation and separate machine review. Human expert verification and Lean formalization remain outstanding. The external census was used as a cited theorem.",
+    "aiUse": "OpenAI GPT-6.2 Sol assisted the original computation and separate red-team review. OpenAI Codex checked the sources and prepared and verified this edition. The author takes responsibility for the published content.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/c145d78be9b497640c1e862c393c19fc73f2a933/research/jones-positive-length-17-four-braids-negative-full-twist",
+    "source": "literature",
+    "source_url": "https://doi.org/10.4171/AIHPD/213",
+    "assurance": "exact_computation",
+    "subject_area": "57 Manifolds and cell complexes",
+    "subject": "Knot theory",
+    "keywords": "Jones polynomial, four-strand braids, unknot detection, full twist",
+    "sourceCredit": "Dmitriy Korzun, Elena Lanina and Alexey Sleptsov, §4.5",
+    "remainsOpen": "This covers the entire writhe-five, one-negative-full-twist family proposed by Korzun, Lanina and Sleptsov in Section 4.5. The general Jones unknot conjecture and the larger twist families remain open here.",
+    "references": [
+      {
+        "label": "Dmitriy Korzun, Elena Lanina and Alexey Sleptsov, Closed 4-braids and the Jones unknot conjecture, §4.5 (2026, online 2025)",
+        "url": "https://doi.org/10.4171/AIHPD/213"
+      },
+      {
+        "label": "Hugh R. Morton, Seifert circles and knot polynomials, Corollaries 1 and 4 (1986)",
+        "url": "https://doi.org/10.1017/S0305004100063982"
+      },
+      {
+        "label": "Robert E. Tuzun and Adam S. Sikora, Verification of the Jones unknot conjecture up to 24 crossings, Theorem 1 (2021)",
+        "url": "https://doi.org/10.1142/S0218216521500206"
+      }
+    ],
+    "files": [
+      {
+        "label": "Replay sources and evidence",
+        "url": "https://zenodo.org/records/24862208/files/jones-positive-length-17-four-braids-negative-full-twist-sources.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "D", "importance_reason": "Known mathematics (§2). All knot closures of a positive length-17 four-braid times one negative full twist shorten to 23 crossings and are nontrivial by Morton (1986, Corollaries 1 and 4), so Tuzun–Sikora (2021, Theorem 1) excludes unit Jones on the exact whole family.", "tier_reason": "Known mathematics (§2). All knot closures of a positive length-17 four-braid times one negative full twist shorten to 23 crossings and are nontrivial by Morton (1986, Corollaries 1 and 4), so Tuzun–Sikora (2021, Theorem 1) excludes unit Jones on the exact whole family.", "status_before": "known_result", "scope": "full", "result_type": "new_proof_of_known", "precedence": "superseded"}
+  },
+  {
     "slug": "bollen-conditions-online-graphic-rota",
     "title": "Losing forest positions satisfying Bollen’s tests in online graphic Rota: a computer-assisted rank-five classification and lifts to every rank at least seven",
     "date": "2026-12-05",
