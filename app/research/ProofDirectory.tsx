@@ -126,7 +126,7 @@ function ProofDirectoryView({ results, statements, query }: Props & {
             <option value="">All</option>
             {Object.entries(labels.proof_status).map(([value, name]) => <option value={value} key={value}>{name}</option>)}
           </select></label>}
-          <label>Sort<select name="sort" defaultValue={sort}>
+          <label>Sort<select name="sort" defaultValue={sort} disabled={!query}>
             {Object.entries(sorts).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
           </select></label>
           <label>{formalizations ? "Formalizations per page" : "Results per page"}<select name="size" defaultValue={size}>

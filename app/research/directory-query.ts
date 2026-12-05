@@ -12,12 +12,12 @@ function subscribe(listener: () => void) {
 }
 
 const browserSearch = () => window.location.search;
-const staticSearch = () => "";
+const staticSearch = () => null;
 
 export function useDirectoryQuery() {
-  // Match the static HTML on the first render, then read the live URL.
+  // Use the default directory view until hydration can read the live URL.
   const search = useSyncExternalStore(subscribe, browserSearch, staticSearch);
-  return new URLSearchParams(search);
+  return search === null ? undefined : new URLSearchParams(search);
 }
 
 export function replaceDirectoryQuery(href: string) {
