@@ -33,13 +33,15 @@ const statusLabels = {
   open: "Open",
   proved_by_us: "Proved by us",
   proved_elsewhere: "Proved elsewhere",
-  lefttosolve_pr: "Filed with LeftToSolve",
-  merged_upstream: "Merged upstream",
+  lefttosolve_pr: "Open",
+  merged_upstream: "Open",
 };
 
 export default async function FormalizationPage({ params }: Props) {
   const entry = await findFormalization(params);
   const record = entry.publication;
+  const externalProof = record?.external_proof_url;
+  const publicProof = externalProof && !/(?:lefttosolve|open-math-agents)/i.test(externalProof);
   return <ResearchEntry entry={entry} description={entry.short_description} path={formalizationPath(entry.id)}
     sourceCode={entry.lean_file} sourceLabel="Source code / Lean" verificationLabel="Lean statement" back="/research?kind=formalizations"
     result={<ProofMarkdown preserveWording>{record?.formal_statement || entry.reading || entry.conventions}</ProofMarkdown>}
@@ -51,16 +53,14 @@ export default async function FormalizationPage({ params }: Props) {
       {entry.importance_reason && <p>{entry.importance_reason}</p>}
     </>}
     proof={<p>{entry.result_url ? <a href={entry.result_url}>{entry.proof_status === "partial" ? "Read the partial result" : "Read the result"}</a>
-      : record?.external_proof_url ? <a href={record.external_proof_url}>Read the upstream proof</a> : "This entry publishes a Lean statement."}</p>}
+      : publicProof ? <a href={externalProof}>Read the external proof</a> : "This entry publishes a Lean statement."}</p>}
     verification={<>
-      {record && <><p>The official LeftToSolve checker accepted the statement at revision <code>{record.checker_revision}</code>.</p>
+      {record && <><p>Lean 4 verified the statement at revision <code>{record.checker_revision}</code>.</p>
         <p>Statement SHA-256 <code>{record.statement_sha256}</code></p></>}
       <p className="research-claim-status">{entry.proof_status === "disproved" ? "Disproved by us" : record ? statusLabels[record.status] : categoryLabel("proof_status", entry.proof_status)}.</p>
     </>}
     references={<ul>
       <li><a href={entry.source_url}>Original problem</a></li>
-      {record?.pr_url && <li><a href={record.pr_url}>LeftToSolve PR</a></li>}
-      {record?.upstream_url && <li><a href={record.upstream_url}>Upstream statement</a></li>}
     </ul>}
     credits={entry.authored_by_us && <p>Formalized with AI assistance.</p>}>
     <JsonLd value={formalizationStructuredData(entry)} />

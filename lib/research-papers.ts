@@ -336,14 +336,15 @@ const papers: ResearchPaper[] = [
     "title": "Every odd conjugacy class count from 5 through 100,000,001 occurs in finite nonabelian groups of odd order: a computer-assisted proof",
     "date": "2026-12-05",
     "published_at": "2026-12-05T21:42:31Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.24876329",
+    "edition": "1.1",
+    "doi": "10.5281/zenodo.24876979",
+    "previousDoi": "10.5281/zenodo.24876329",
     "summary": "Every odd integer from 5 through 100,000,001 is the number of conjugacy classes of a finite nonabelian group of odd order.",
     "short_description": "Every odd integer from 5 through 100,000,001 is the number of conjugacy classes of a finite nonabelian group of odd order.",
     "theorem": "For every odd integer $t$ with $5\\le t\\le100{,}000{,}001$, there is a finite nonabelian group $G$ of odd order with exactly $t$ conjugacy classes. For each prime $t$ in this interval there is a prime $p$ with $3\\le p<t$ and $p\\le1049$ such that $q=1+p(t-p)$ is prime.",
     "claim_note": "Machine-reviewed only. Three exact computations produced identical witnesses. The written proof received independent AI review. Lean formalization and independent human review remain pending.",
     "aiUse": "OpenAI Codex (GPT-6 family) developed the reductions, search code and exposition and prepared the publication. A separate OpenAI gpt-6.2-sol high session reviewed the mathematics and wrote the third checker on 5 December 2026. The author takes responsibility for the content as published.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/1c2956352637d8efeff3b14d3681481b64e56daf/research/odd-conjugacy-class-counts-through-100000001",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/d5f11b797424f244eebb201a6710c1a86f7d8c12/research/odd-conjugacy-class-counts-through-100000001",
     "source": "literature",
     "source_url": "https://arxiv.org/abs/1401.0300v51",
     "result_type": "construction",
@@ -391,14 +392,14 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Supporting calculations and replay",
-        "url": "https://zenodo.org/records/24876329/files/odd-conjugacy-class-counts-through-100000001-certificates.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24876979/files/odd-conjugacy-class-counts-through-100000001-certificates.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/24876329/files/odd-conjugacy-class-counts-through-100000001-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24876979/files/odd-conjugacy-class-counts-through-100000001-sources.tar.gz?download=1"
       }
     ],
-    "certificateSha256": "b031c14a523f58ceeabcb58837dba73797e5cf1e597958654d1e7e077cfa1f9f",
+    "certificateSha256": "373ee279a958f5c08a637c1a5e57f9004d047e9eef56f5f79425157b0547d020",
     ...{"importance_tier": "B", "importance_reason": "Partial result of a Tier A problem under §2. Desmond MacHale asks for a finite nonabelian odd-order group with exactly t conjugacy classes for every odd integer t>3 (Kourovka Notebook, Problem 20.51). Every odd 5≤t≤100000001 is realized by a nonabelian finite odd-order group, with prime/prime Frobenius witnesses at p≤1049 for prime t, extending the reproduced prime-target portion of Buckley–MacHale's reported range (2013, p. 18).", "tier_reason": "Partial result of a Tier A problem under §2. Desmond MacHale asks for a finite nonabelian odd-order group with exactly t conjugacy classes for every odd integer t>3 (Kourovka Notebook, Problem 20.51). Every odd 5≤t≤100000001 is realized by a nonabelian finite odd-order group, with prime/prime Frobenius witnesses at p≤1049 for prime t, extending the reproduced prime-target portion of Buckley–MacHale's reported range (2013, p. 18).", "status_before": "open_problem", "scope": "partial", "classification": {"importance_tier": "B", "importance_reason": "Partial result of a Tier A problem under §2. Desmond MacHale asks for a finite nonabelian odd-order group with exactly t conjugacy classes for every odd integer t>3 (Kourovka Notebook, Problem 20.51). Every odd 5≤t≤100000001 is realized by a nonabelian finite odd-order group, with prime/prime Frobenius witnesses at p≤1049 for prime t, extending the reproduced prime-target portion of Buckley–MacHale's reported range (2013, p. 18).", "tier_reason": "Partial result of a Tier A problem under §2. Desmond MacHale asks for a finite nonabelian odd-order group with exactly t conjugacy classes for every odd integer t>3 (Kourovka Notebook, Problem 20.51). Every odd 5≤t≤100000001 is realized by a nonabelian finite odd-order group, with prime/prime Frobenius witnesses at p≤1049 for prime t, extending the reproduced prime-target portion of Buckley–MacHale's reported range (2013, p. 18).", "status_before": "open_problem", "scope": "partial"}, "precedence": "first_known", "format": "S199 approved research article (LuaLaTeX)"}
   },
   {
@@ -3892,15 +3893,15 @@ const papers: ResearchPaper[] = [
     "title": "Infinite smooth concordance order for generalized Conway knots with 3 ≤ r ≤ 20 and every nonzero twist (computer-assisted)",
     "date": "2026-12-05",
     "published_at": "2026-12-05T13:16:13Z",
-    "edition": "4.0",
-    "doi": "10.5281/zenodo.24862888",
+    "edition": "4.1",
+    "doi": "10.5281/zenodo.24877129",
     "previousDoi": "10.5281/zenodo.24861299",
     "summary": "Every generalized Conway knot with 3 ≤ r ≤ 20 and a nonzero twist has infinite order in smooth knot concordance.",
     "short_description": "Every generalized Conway knot with 3 ≤ r ≤ 20 and a nonzero twist has infinite order in smooth knot concordance.",
     "theorem": "Let $C_{r,n}$ be the generalized Conway knot in Figure 2 left of Golla and Pinzón-Caicedo. For every integer $3\\le r\\le20$ and every integer $n\\ne0$, $C_{r,n}$ has infinite order in smooth knot concordance. In particular, no positive connected-sum power bounds a smooth disk in $B^4$.",
     "claim_note": "Machine-reviewed only. Independently AI-reviewed written proof with exact finite checks. Human expert verification and Lean formalization remain pending.",
     "aiUse": "OpenAI Codex (GPT-6) developed the proof, code and exposition. A separate Codex session reviewed the mathematics and replayed the certificates. OpenAI Responses API (GPT-6.2 Sol) prepared the publication edition, and a fresh OpenAI Codex (GPT-6) session checked and released it.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/bd7b250a7f9c54c1b365c363c01426649a3771aa/research/generalized-conway-r3-infinite-concordance-order/v4",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/d5f11b797424f244eebb201a6710c1a86f7d8c12/research/generalized-conway-r3-infinite-concordance-order/v4.1",
     "proofSource": "STAGE-10-CONSOLIDATION.md",
     "source": "literature",
     "source_url": "https://arxiv.org/abs/2609.22378v1",
@@ -3951,9 +3952,11 @@ const papers: ResearchPaper[] = [
     ],
     "certificateSha256": "b1fd23d86d8b7a126cc317660118cd5a2775ac2f2f7411a017090ee090e54039",
     "files": [
+      {"label": "Corrected version 2 PDF", "url": "https://zenodo.org/records/24877129/files/conway-v2-corrected.pdf?download=1"},
+      {"label": "Corrected version 3 PDF", "url": "https://zenodo.org/records/24877129/files/conway-v3-corrected.pdf?download=1"},
       {
         "label": "Full proof, certificates and replay code",
-        "url": "https://zenodo.org/records/24862888/files/generalized-conway-order-r3-through-r20-certificates.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24877129/files/generalized-conway-order-r3-through-r20-certificates.tar.gz?download=1"
       }
     ],
     ...{"importance_tier": "B", "importance_reason": "Full result under §2. For every n≠0 the knots C_{3,n} have infinite smooth concordance order, completing the fixed r=3 family left open by Golla and Pinzón-Caicedo’s Conjecture 1.4 (https://arxiv.org/html/2609.22378v1#S1.SS1, https://doi.org/10.5281/zenodo.24856509).", "tier_reason": "Full result under §2. For every n≠0 the knots C_{3,n} have infinite smooth concordance order, completing the fixed r=3 family left open by Golla and Pinzón-Caicedo’s Conjecture 1.4 (https://arxiv.org/html/2609.22378v1#S1.SS1, https://doi.org/10.5281/zenodo.24856509).", "status_before": "conjecture", "scope": "full", "version_of": "10.5281/zenodo.24861299", "precedence": "first_known"}
@@ -4385,15 +4388,15 @@ const papers: ResearchPaper[] = [
     "title": "Every finite planar cover of K₁,₂,₂,₂ has fold at least 30",
     "date": "2026-12-05",
     "published_at": "2026-12-05T10:54:13Z",
-    "edition": "7.0",
-    "doi": "10.5281/zenodo.24860231",
+    "edition": "7.2",
+    "doi": "10.5281/zenodo.24877091",
     "previousDoi": "10.5281/zenodo.24854580",
     "summary": "Every finite planar cover of K₁,₂,₂,₂ has fold at least 30.",
     "short_description": "Every finite planar cover of K₁,₂,₂,₂ has fold at least 30.",
     "theorem": "Every finite planar cover of $K_{1,2,2,2}$ has positive fold divisible by six and fold at least 30. In particular, folds 26 and 28 are impossible.",
     "claim_note": "Machine-reviewed only. Independent AI review reproduced all 100 witness relations on 531,441 states and rejected 18 altered controls. Human expert and Lean verification remain outstanding. The review did not rerun the full fold-30 branch traversals.",
     "aiUse": "OpenAI Codex (GPT-6 family) reconstructed the witness, developed the structural reductions, wrote and ran checkers, prepared the exposition and independently red-teamed the result. Claude directed the campaign. OpenAI Codex prepared this edition. The author takes responsibility for the content as published.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/7ba1ea5e6c666cfd0a614541b634cd23bbe68be9/research/negami-fold14",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/d5f11b797424f244eebb201a6710c1a86f7d8c12/research/negami-fold14",
     "proofSource": "edition-v7/PROOF.md",
     "source": "literature",
     "source_url": "https://doi.org/10.1016/0012-365X(88)90090-8",
@@ -4437,7 +4440,7 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Replay sources and verification evidence",
-        "url": "https://zenodo.org/records/24860231/files/negami-fold30-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24877091/files/negami-fold30-sources.tar.gz?download=1"
       }
     ],
     "certificateSha256": "2ffc527f714649544ac86a7936d8ee0a5669cb6de4cb395cd40c88ff9f2160d5",
@@ -4498,8 +4501,8 @@ export const archivedResearchPapers: ResearchPaper[] = [
     "title": "A one-seed criterion for generalized Conway knots and infinite smooth concordance order for r = 3–6, every nonzero twist",
     "date": "2026-12-05",
     "published_at": "2026-12-05T11:01:09Z",
-    "edition": "2.0",
-    "doi": "10.5281/zenodo.24860291",
+    "edition": "2 (corrected archive)",
+    "doi": "10.5281/zenodo.24877129",
     "previousDoi": "10.5281/zenodo.24856509",
     "summary": "Every generalized Conway knot with 3 ≤ r ≤ 6 and nonzero twist has infinite smooth concordance order by a one-seed criterion.",
     "short_description": "Every generalized Conway knot with 3 ≤ r ≤ 6 and nonzero twist has infinite smooth concordance order by a one-seed criterion.",
