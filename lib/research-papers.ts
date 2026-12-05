@@ -29,6 +29,51 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "six-state-threshold-13-alphabet-bounds",
+    "title": "Alphabet bounds for basic six-state DFAs at reset threshold 13: maximum pair reset distance at most three, maximum pair reset distance and minimum rank both four, or no strong connectivity",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T15:00:58Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24865844",
+    "summary": "At reset threshold 13, six-state automata in three restricted classes have alphabet bounds of 359, 125, and 133, respectively.",
+    "short_description": "At reset threshold 13, six-state automata in three restricted classes have alphabet bounds of 359, 125, and 133, respectively.",
+    "theorem": "An alphabet is basic if its letters induce distinct maps and none is the identity. Consider complete synchronizing DFAs. For a nonempty subset $S$ of the state set $Q$, let $d(S)$ be the shortest length of a word taking $S$ to a singleton. Write $t=d(Q)$ for the reset threshold, $p=\\max_{|P|=2}d(P)$ for the maximum pair reset distance, and rank for the size of a letter's image.\n\n1. For $n\\ge 3$ states, if $t=3n-5$ and $p\\le 3$, the basic alphabet is contained in a relabeling of de Bondt's construction. In particular, for six states and $t=13$, the maximum is 359 and is attained uniquely up to relabeling in this class.\n2. For six states and $t=13$, if $p=4$ and the minimum letter rank is four, the exact maximum is 125 (computer-assisted).\n3. For six states and $t=13$, any basic alphabet of a DFA that is not strongly connected has at most 133 letters; sharpness of 133 is not claimed. If a state is fixed by every letter, the exact maximum is 37 (computer-assisted). The sharp maxima on the three possible sorted state-to-sink distance profiles $(0,1,2,3,3,4)$, $(0,1,2,3,4,4)$, and $(0,1,2,3,4,5)$ are 29, 37, and 34, respectively.",
+    "claim_note": "Machine-reviewed only. The containment theorem and reductions are written and independently AI-reviewed. The finite maxima use exact interval search, witness BFS, and, for the sink upper cutoffs, additional SAT certificates checked in LRAT. No Lean formalization or human expert audit.",
+    "aiUse": "OpenAI Responses API, gpt-6.2-sol high, assisted with mathematical development, literature checks, code, replay, independent red-team review, and exposition.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/3069655d3f8e430a5cb383db4d18ce1e36314a5d/research/six-state-threshold-13-alphabet-bounds",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/1902.05331v1",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "05 Combinatorics",
+    "subject": "Combinatorics (general)",
+    "keywords": "synchronizing automata, reset threshold, alphabet size, pair reset distance",
+    "sourceCredit": "Michiel de Bondt, §3 p. 12 (14 February 2019)",
+    "remainsOpen": "This establishes restricted cases of Michiel de Bondt’s conjecture, not the unrestricted upper bound. A six-state threshold-13 counterexample with at least 360 letters would have to be strongly connected and have either maximum pair reset distance four and minimum letter rank five, or maximum pair reset distance at least five. Figure 4 of the source, together with the known six-state threshold bound of 25, also rules out thresholds above 13 at 360 or more letters.",
+    "references": [
+      {
+        "label": "Michiel de Bondt (14 February 2019), §3 p. 12 and Figs. 3–4: conjecture, construction, and alphabet ranges",
+        "url": "https://arxiv.org/abs/1902.05331v1"
+      },
+      {
+        "label": "Michiel de Bondt, Henk Don and Hans Zantema (DLT 2017), Theorem 1: small-state threshold bound",
+        "url": "https://arxiv.org/abs/1703.07618v3"
+      },
+      {
+        "label": "Tomás Correia, statement author",
+        "url": "https://www.tomdco.com/"
+      }
+    ],
+    "files": [
+      {
+        "label": "Source and certificates",
+        "url": "https://zenodo.org/records/24865844/files/six-state-threshold-13-alphabet-bounds-sources.tar.gz?download=1"
+      }
+    ],
+    "certificateSha256": "108d603ec447cdd0ff48e166e42ddd4e11b767689fa77af9fd82f6c5027527b9",
+    ...{"importance_tier": "C", "importance_reason": "Partial result of a Tier B problem under §2. Michiel de Bondt, arXiv:1902.05331v1, §3 p. 12, proposes that 359 is the largest basic alphabet of a six-state DFA at reset threshold 13 and supplies the attaining construction. The formal statement is narrower than its source. For basic synchronizing DFAs with reset threshold 3n−5 and maximum pair reset distance at most three, the alphabet is contained in a conjugate of de Bondt’s construction (sharp 359 and unique at six states); at six states and threshold 13 the p=4/minimum-rank-four maximum is 125, the not-strongly-connected bound is 133, and the sink maximum is 37 (profile maxima 29, 37, 34), answering restricted cases of Michiel de Bondt’s proposal in arXiv:1902.05331v1, §3 p. 12.", "tier_reason": "Partial result of a Tier B problem under §2. Michiel de Bondt, arXiv:1902.05331v1, §3 p. 12, proposes that 359 is the largest basic alphabet of a six-state DFA at reset threshold 13 and supplies the attaining construction. The formal statement is narrower than its source. For basic synchronizing DFAs with reset threshold 3n−5 and maximum pair reset distance at most three, the alphabet is contained in a conjugate of de Bondt’s construction (sharp 359 and unique at six states); at six states and threshold 13 the p=4/minimum-rank-four maximum is 125, the not-strongly-connected bound is 133, and the sink maximum is 37 (profile maxima 29, 37, 34), answering restricted cases of Michiel de Bondt’s proposal in arXiv:1902.05331v1, §3 p. 12.", "status_before": "conjecture", "scope": "partial", "classification": {"importance_tier": "C", "importance_reason": "Partial result of a Tier B problem under §2. Michiel de Bondt, arXiv:1902.05331v1, §3 p. 12, proposes that 359 is the largest basic alphabet of a six-state DFA at reset threshold 13 and supplies the attaining construction. The formal statement is narrower than its source. For basic synchronizing DFAs with reset threshold 3n−5 and maximum pair reset distance at most three, the alphabet is contained in a conjugate of de Bondt’s construction (sharp 359 and unique at six states); at six states and threshold 13 the p=4/minimum-rank-four maximum is 125, the not-strongly-connected bound is 133, and the sink maximum is 37 (profile maxima 29, 37, 34), answering restricted cases of Michiel de Bondt’s proposal in arXiv:1902.05331v1, §3 p. 12.", "tier_reason": "Partial result of a Tier B problem under §2. Michiel de Bondt, arXiv:1902.05331v1, §3 p. 12, proposes that 359 is the largest basic alphabet of a six-state DFA at reset threshold 13 and supplies the attaining construction. The formal statement is narrower than its source. For basic synchronizing DFAs with reset threshold 3n−5 and maximum pair reset distance at most three, the alphabet is contained in a conjugate of de Bondt’s construction (sharp 359 and unique at six states); at six states and threshold 13 the p=4/minimum-rank-four maximum is 125, the not-strongly-connected bound is 133, and the sink maximum is 37 (profile maxima 29, 37, 34), answering restricted cases of Michiel de Bondt’s proposal in arXiv:1902.05331v1, §3 p. 12.", "status_before": "conjecture", "scope": "partial", "claim_note": "Does not handle strongly connected six-state threshold-13 DFAs with maximum pair reset distance four and minimum letter rank five, or maximum pair reset distance at least five; it does not prove the unrestricted 359-letter upper bound or its general-n analogue."}, "precedence": "first_known"}
+  },
+  {
     "slug": "cycle-five-flow-positivity-cutoff",
     "title": "With zero extendible 5-flow counts, universal equalities and nonnegativity force bad cycle counts to vanish exactly through length 11 (computer-assisted)",
     "date": "2026-12-05",
