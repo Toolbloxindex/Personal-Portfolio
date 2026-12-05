@@ -29,6 +29,55 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "tetrahedron-minimum-odd-lens-spaces-l3n2",
+    "title": "For every odd n at least 5, the tetrahedron minimum of L(3n,2) is (3n−3)/2",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T22:16:32Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24876721",
+    "summary": "For every odd n ≥ 5, a smallest face-paired triangulation of L(3n,2) has (3n−3)/2 tetrahedra.",
+    "short_description": "For every odd n ≥ 5, a smallest face-paired triangulation of L(3n,2) has (3n−3)/2 tetrahedra.",
+    "theorem": "**Theorem 1.** For every odd integer $n\\ge5$ and both nonzero $x\\in H_2(L(3n,2);\\mathbb F_3)$,\n$$\\chi_3(x)=(3-n)/2,\\qquad c(L(3n,2))=(3n-3)/2.$$\n\nHere $\\chi_3$ is the maximum Euler characteristic over nonseparating unweighted folded representatives. The triangulations in $c$ are generalized triangulations by face-paired tetrahedra. Orientations of the lens spaces do not affect the conclusions.\n\n**Theorem 2.** Let $M$ be closed, connected and oriented with $\\dim H_2(M;\\mathbb F_3)=1$, and let $X\\subset M$ be an embedded nonseparating $\\mathbb Z_3$-folded surface representing a nonzero class $x$. Suppose the connected degree-three cyclic cover $\\widetilde M$ dual to $x$ is a rational homology sphere, with deck generator $g$. If $X$ has $r$ singular circles with one degree-three boundary (twisted) and $s$ singular circles with three degree-one boundaries (straight), then\n\n$$\n |\\eta_g(\\widetilde M)|\\ \\le\\ -\\chi(X)+r/3-s+1\\ \\le\\ \\tfrac43(-\\chi(X))+\\tfrac53. \\tag{1}\n$$\n\nHere $\\eta_g$ is the equivariant signature eta invariant in the boundary $G$-signature formula. The two nonidentity deck elements give the same value.",
+    "proofSource": "proof.tex",
+    "claim_note": "Written proof with independent AI mathematical review and finite arithmetic and local-case checks. The full theorem has no Lean formalization or independent human verification.",
+    "aiUse": "OpenAI gpt-6.2-sol high assisted the derivation, code and draft. Codex (GPT-6) performed the independent review and prepared this edition. The author takes responsibility for the published content.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/d81a8da6bffd8dbd53b7f76f4870ecda7121d103/research/tetrahedron-minimum-odd-lens-spaces-l3n2",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/0805.2425v1#page=2",
+    "result_type": "exact_values",
+    "assurance": "written_reviewed",
+    "subject_area": "57 Manifolds and cell complexes",
+    "subject": "3-manifolds",
+    "keywords": "lens spaces, triangulation complexity, folded surfaces, equivariant signature",
+    "sourceCredit": "William Jaco, Hyam Rubinstein and Stephan Tillmann, Conjecture 4 and its following complexity prediction",
+    "remainsOpen": "This is a partial result on the layered-triangulation conjecture. Uniqueness of the minimizing triangulations and the complexity formula for other lens-space families remain outside this result. Tarkaev’s census already gives c(L(15,2)) = 6, c(L(21,2)) = 9 and c(L(27,2)) = 12. Vesnin, Matveev and Fominykh report those census results in Remark 3.5 (2018).",
+    "references": [
+      {
+        "label": "Jaco, Rubinstein and Tillmann (2009), Conjecture 4 and the complexity prediction",
+        "url": "https://arxiv.org/pdf/0805.2425v1#page=2"
+      },
+      {
+        "label": "Hobkirk and Spreer (2026), The Complexity of L(3n,1), §§3–4",
+        "url": "https://arxiv.org/abs/2611.41185v1"
+      },
+      {
+        "label": "Atiyah, Patodi and Singer (1975), Spectral asymmetry and Riemannian geometry II, §2",
+        "url": "https://doi.org/10.1017/S0305004100051872"
+      },
+      {
+        "label": "Vesnin, Matveev and Fominykh (2018), Remark 3.5, reporting Tarkaev’s census",
+        "url": "https://doi.org/10.1070/RM9829"
+      }
+    ],
+    "files": [
+      {
+        "label": "Sources and replay evidence",
+        "url": "https://zenodo.org/records/24876721/files/tetrahedron-minimum-odd-lens-spaces-l3n2-sources.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "D", "importance_reason": "Partial result of a Tier C problem under §2. Jaco–Rubinstein–Tillmann Conjecture 4 asserts layered minimality for lens spaces and uniqueness with its stated exceptions, with the complexity prediction E(p,q)−3 immediately below for p>3 (https://arxiv.org/pdf/0805.2425v1#page=2). For all odd n≥5 the exact tetrahedron minimum c(L(3n,2))=(3n−3)/2 proves part of the prediction immediately after Jaco–Rubinstein–Tillmann Conjecture 4, with χ₃(x)=(3−n)/2 for both nonzero x and a supporting rank-one equivariant signature estimate (https://arxiv.org/pdf/0805.2425v1#page=2).", "tier_reason": "Partial result of a Tier C problem under §2. Jaco–Rubinstein–Tillmann Conjecture 4 asserts layered minimality for lens spaces and uniqueness with its stated exceptions, with the complexity prediction E(p,q)−3 immediately below for p>3 (https://arxiv.org/pdf/0805.2425v1#page=2). For all odd n≥5 the exact tetrahedron minimum c(L(3n,2))=(3n−3)/2 proves part of the prediction immediately after Jaco–Rubinstein–Tillmann Conjecture 4, with χ₃(x)=(3−n)/2 for both nonzero x and a supporting rank-one equivariant signature estimate (https://arxiv.org/pdf/0805.2425v1#page=2).", "status_before": "conjecture", "scope": "partial", "precedence": "first_known"}
+  },
+  {
     "slug": "plane-thrackle-edge-bound-1991-1602",
     "title": "Plane Thrackles on at Least Six Vertices Have at Most (1991n−2058)/1602 Edges (Computer-Assisted)",
     "date": "2026-12-05",
