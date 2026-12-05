@@ -29,6 +29,54 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "unique-split-join-cover-tree-balance",
+    "title": "Balance above 1/3 in cover trees with exactly one strict split–join pair, and equality in cover forests with at most one per component",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T15:40:11Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24866713",
+    "summary": "Cover trees with exactly one strict split–join pair have balance above 1/3, and four forms attain 1/3 in forests with at most one pair per component.",
+    "short_description": "Cover trees with exactly one strict split–join pair have balance above 1/3, and four forms attain 1/3 in forests with at most one pair per component.",
+    "theorem": "Direct every cover of a finite poset $P$ upward. A **split** has at least two upper covers and a **join** has at least two lower covers. Count ordered pairs $(s,t)$ of a split and a join only when $s<t$ is strict. For distinct vertices, $p(x,y)$ is the probability that $x$ precedes $y$ in a uniform random linear extension. Write $\\delta(P)=\\max_{x\\ne y}\\min(p(x,y),p(y,x))$, with value zero if there are no pairs. Write $C_k$ for a $k$-element chain (allowing $k=0$), $T=C_2\\sqcup C_1$, $\\sqcup$ for disjoint union and $\\oplus$ for ordinal sum.\n\n**Theorem.** If the undirected cover graph of $P$ is a tree and there is exactly one strictly ordered split–join pair $(s,t)$, then some $p(x,y)$ belongs to $(1/3,2/3)$, so $\\delta(P)>1/3$. Neither $s$ nor $t$ need be extremal.\n\n**Corollary.** Among non-chains with forest cover graph in which each component has at most one strictly ordered split–join pair, equality $\\delta=1/3$ holds precisely for\n$$T,\\qquad T\\oplus C_k,\\qquad C_k\\oplus T,\\qquad T\\oplus C_k\\oplus T\\quad(k\\ge1)$$\nup to isomorphism. Every other non-chain in this class has $\\delta>1/3$.",
+    "claim_note": "Written proof independently reviewed by AI. Human expert and Lean verification are pending. Exact counts and an independent recount verify the eleven finite cases in the all-orders argument.",
+    "aiUse": "OpenAI Responses API (GPT-6.2 Sol high) assisted the mathematical research, implementation, exposition and separate mathematical review on 5 December 2026. OpenAI Codex prepared this edition.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/88ea2fdccb0ca16a8ba417235b26cf504f584bf5/research/unique-split-join-cover-tree-balance",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/2607.23926v2",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "05 Combinatorics",
+    "subject": "Combinatorics (general)",
+    "keywords": "posets, cover forests, linear extensions, balance constants",
+    "sourceCredit": "Anish Gupta, Question 17",
+    "remainsOpen": "The strict bound needs exactly one strictly ordered split–join pair in a cover tree but does not require extremal endpoints; the forest classification assumes at most one such pair per component and does not settle unrestricted forest or poset equality.",
+    "references": [
+      {
+        "label": "Anish Gupta, Question 17 and Proposition 3 (30 July 2026)",
+        "url": "https://arxiv.org/abs/2607.23926v2"
+      },
+      {
+        "label": "Imed Zaguia, Theorem 6 and §2 (2019)",
+        "url": "https://arxiv.org/abs/1610.00809v3"
+      },
+      {
+        "label": "Nanjie Ma, CP77, series-parallel equality, §§2–3 (23 November 2026)",
+        "url": "https://doi.org/10.5281/zenodo.24484692"
+      },
+      {
+        "label": "Nanjie Ma, CP80, modular N-closure, Theorem 1 (24 November 2026)",
+        "url": "https://doi.org/10.5281/zenodo.24511532"
+      }
+    ],
+    "files": [
+      {
+        "label": "Replay source and finite check outputs",
+        "url": "https://zenodo.org/records/24866713/files/unique-split-join-cover-tree-balance-sources.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. Every cover tree with exactly one split strictly below a join has δ>1/3, and the non-chain equality types in forests with at most one such pair per component are exactly T, T⊕C_k, C_k⊕T and T⊕C_k⊕T (T=C₂⊔C₁, k≥1), restricting Anish Gupta’s Question 17 (arXiv:2607.23926v2).", "tier_reason": "Special case under §2. The formal statement is narrower than its source. Every cover tree with exactly one split strictly below a join has δ>1/3, and the non-chain equality types in forests with at most one such pair per component are exactly T, T⊕C_k, C_k⊕T and T⊕C_k⊕T (T=C₂⊔C₁, k≥1), restricting Anish Gupta’s Question 17 (arXiv:2607.23926v2).", "status_before": "open_problem", "scope": "special_case", "classification": {"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. Every cover tree with exactly one split strictly below a join has δ>1/3, and the non-chain equality types in forests with at most one such pair per component are exactly T, T⊕C_k, C_k⊕T and T⊕C_k⊕T (T=C₂⊔C₁, k≥1), restricting Anish Gupta’s Question 17 (arXiv:2607.23926v2).", "tier_reason": "Special case under §2. The formal statement is narrower than its source. Every cover tree with exactly one split strictly below a join has δ>1/3, and the non-chain equality types in forests with at most one such pair per component are exactly T, T⊕C_k, C_k⊕T and T⊕C_k⊕T (T=C₂⊔C₁, k≥1), restricting Anish Gupta’s Question 17 (arXiv:2607.23926v2).", "status_before": "open_problem", "scope": "special_case", "claim_note": "The strict bound needs exactly one strictly ordered split–join pair in a cover tree but does not require extremal endpoints; the forest classification assumes at most one such pair per component and does not settle unrestricted forest or poset equality."}}
+  },
+  {
     "slug": "bridgeless-connected-12-cycle-exterior",
     "title": "Connected 12-Cycle Exteriors in a Smallest Counterexample to Tutte’s Nowhere-Zero 5-Flow Conjecture Are Bridgeless",
     "date": "2026-12-05",
