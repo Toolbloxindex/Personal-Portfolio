@@ -1,7 +1,8 @@
 import Link from "next/link";
+import individual from "./individual.json";
 import { BackLink } from "@/app/research/BackLink";
 import { categoryLabel, tierLabel } from "@/lib/proof-catalogue";
-import { getCorrections, type PublishedClaim } from "@/lib/proofs";
+import { getCorrections, type ProofCorrection, type PublishedClaim } from "@/lib/proofs";
 import { pageMetadata } from "@/lib/site-metadata";
 import proofData from "@/content/proof-data.json";
 import ProofMarkdown from "../ProofMarkdown";
@@ -26,7 +27,9 @@ function Claim({ value }: { value: PublishedClaim }) {
 }
 
 export default async function CorrectionsPage() {
-  const records = (await getCorrections()).slice().reverse();
+  const individualCorrections = individual as ProofCorrection[];
+  const records = [...(await getCorrections()).slice().reverse(), ...individualCorrections]
+    .sort((a, b) => b.date.localeCompare(a.date));
   return <main id="main" className="main container">
     <BackLink parent="/research" />
     <header className="page-head"><h1 className="page-title">Corrections</h1></header>
