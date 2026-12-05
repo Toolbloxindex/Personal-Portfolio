@@ -29,6 +29,56 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "boolean-12-cube-diameter-four",
+    "title": "Every subset of the Boolean 12-cube of Hamming diameter exactly 4 partitions into at most 12 parts of Hamming diameter at most 3",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T15:27:23Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24866425",
+    "summary": "Any subset of the Boolean 12-cube with Hamming diameter 4 splits into at most 12 parts, each of Hamming diameter at most 3.",
+    "short_description": "Any subset of the Boolean 12-cube with Hamming diameter 4 splits into at most 12 parts, each of Hamming diameter at most 3.",
+    "theorem": "Every subset of the Boolean 12-cube of Hamming diameter exactly 4 is a disjoint union of at most 12 subsets of Hamming diameter at most 3.",
+    "claim_note": "Machine-reviewed only. Two independent checkers verified the explicit colorings and their domains. The review replayed the coverage certificates and checked the written reduction. Human expert review and Lean formalization remain pending.",
+    "aiUse": "OpenAI Responses API (GPT-6.2 Sol high) assisted the mathematical reduction, code, certificate checks and exposition, and a separate session of the same model independently reviewed them on 5 December 2026. OpenAI Codex prepared this edition.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/a59c01c8bba707fea45cb043bde3460b631c3aca/research/boolean-12-cube-diameter-four",
+    "source": "literature",
+    "source_url": "https://doi.org/10.1007/3-540-45506-x_12",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics",
+    "subject": "Discrete geometry",
+    "keywords": "Borsuk problem, Boolean cube, Hamming distance, certified graph coloring",
+    "sourceCredit": "Günter M. Ziegler, low-dimensional 0/1-Borsuk question (2001), from Karol Borsuk’s original partition problem (1933). Tomás Correia, statement for this special case.",
+    "remainsOpen": "This is one diameter class of the question of whether every positive-diameter subset of the Boolean 12-cube admits at most 13 parts of smaller diameter. This edition leaves the diameter-six and diameter-eight classes and the optimal diameter-four bound open.",
+    "references": [
+      {
+        "label": "Günter M. Ziegler, Coloring Hamming Graphs, Optimal Binary Codes, and the 0/1-Borsuk Problem in Low Dimensions (2001)",
+        "url": "https://doi.org/10.1007/3-540-45506-x_12"
+      },
+      {
+        "label": "Igor Batmanov and Vsevolod Voronov, The Borsuk Problem for Subsets of the Vertices of the Boolean Cube in Dimensions 10 and 11 (25 November 2026), Theorem 1 and Propositions 8–10",
+        "url": "https://arxiv.org/abs/2504.01233v2"
+      },
+      {
+        "label": "Igor Batmanov and Vsevolod Voronov, BorsukResearch, dimension-12 diameter-four experiment (24 April 2026)",
+        "url": "https://github.com/igorbat/BorsukResearch/blob/c65aca081457d449c530371581b3d3c23aca1748/cpp_bool_cube_n10_n11_n12/experiments/v2_n12k4.cpp#L7-L44"
+      },
+      {
+        "label": "Jonathan P. McCammond and Günter M. Ziegler, The 0/1-Borsuk Conjecture Is Generically True for Each Fixed Diameter (6 April 2000), Corollary 5.3 and §7",
+        "url": "https://web.math.ucsb.edu/~mccammon/papers/borsuk.pdf"
+      }
+    ],
+    "proofSource": "proof.tex",
+    "certificateSha256": "3d6cded412cd5eeeb66e6b36ea773e5522ed65f85346747239c4f459909ff645",
+    "files": [
+      {
+        "label": "Certificates and replay source",
+        "url": "https://zenodo.org/records/24866425/files/boolean-12-cube-diameter-four-sources.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. Hamming diameter exactly 4 in the Boolean 12-cube admits at most 12 parts of diameter at most 3, a special case of Ziegler's low-dimensional 0/1-Borsuk question (doi:10.1007/3-540-45506-x_12) beyond Batmanov–Voronov Theorem 1 (arXiv:2504.01233v2).", "tier_reason": "Special case under §2. The formal statement is narrower than its source. Hamming diameter exactly 4 in the Boolean 12-cube admits at most 12 parts of diameter at most 3, a special case of Ziegler's low-dimensional 0/1-Borsuk question (doi:10.1007/3-540-45506-x_12) beyond Batmanov–Voronov Theorem 1 (arXiv:2504.01233v2).", "status_before": "open_problem", "scope": "special_case", "classification": {"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. Hamming diameter exactly 4 in the Boolean 12-cube admits at most 12 parts of diameter at most 3, a special case of Ziegler's low-dimensional 0/1-Borsuk question (doi:10.1007/3-540-45506-x_12) beyond Batmanov–Voronov Theorem 1 (arXiv:2504.01233v2).", "tier_reason": "Special case under §2. The formal statement is narrower than its source. Hamming diameter exactly 4 in the Boolean 12-cube admits at most 12 parts of diameter at most 3, a special case of Ziegler's low-dimensional 0/1-Borsuk question (doi:10.1007/3-540-45506-x_12) beyond Batmanov–Voronov Theorem 1 (arXiv:2504.01233v2).", "status_before": "open_problem", "scope": "special_case", "claim_note": "The reviewed written statement fixes Hamming diameter to 4 and proves at most 12 parts there, not at most 13 for all positive diameters; no optimality or Lean formalization is claimed."}}
+  },
+  {
     "slug": "moore-57-order-275-pointwise-exclusion",
     "title": "No Faithful SmallGroup(275,3) Action on an srg(3250,57,0,1) Fixes the C11-Fixed Pentagon Pointwise",
     "date": "2026-12-05",
