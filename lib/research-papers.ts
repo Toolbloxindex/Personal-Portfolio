@@ -29,6 +29,52 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "boolean-12-cube-diameter-eight-triangle-median",
+    "title": "At most 13 parts of diameter at most seven for same-parity diameter-eight subsets of the Boolean 12-cube with no diameter four-clique and a diameter triangle with all singly adjacent points within four of its median",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T19:49:38Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24872902",
+    "summary": "Same-parity diameter-eight subsets of the 12-cube split into at most 13 smaller parts under a triangle median condition and a four-clique exclusion.",
+    "short_description": "Same-parity diameter-eight subsets of the 12-cube split into at most 13 smaller parts under a triangle median condition and a four-clique exclusion.",
+    "theorem": "Let S be a subset of the Boolean 12-cube of Hamming diameter exactly eight, with all words of the same weight parity. Join two words of S when their Hamming distance is eight. Suppose the resulting graph contains no four-clique and has a triangle a,b,c. Let m be the word formed by the coordinatewise majority of a,b,c. Assume that each point of S at distance eight from exactly one of a,b,c has Hamming distance at most four from m. Then S partitions into at most 13 parts, each of Hamming diameter at most seven.",
+    "claim_note": "Machine-reviewed only. An independent AI session reviewed the written reduction and replayed the finite checks. Human expert review and Lean formalization remain pending.",
+    "aiUse": "OpenAI Codex (GPT-6 family, exact model variant and effort unavailable) assisted the mathematical reduction, search, code and exposition. A separate Codex session independently reviewed the result on 5 December 2026. OpenAI Codex prepared this edition and replayed the certificates.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/e675d747160330c418d33c2c1d9650b0e75217de/research/boolean-12-cube-diameter-eight-triangle-median",
+    "source": "literature",
+    "source_url": "https://doi.org/10.1007/3-540-45506-x_12",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "52 Convex and discrete geometry",
+    "subject": "Discrete geometry",
+    "keywords": "Borsuk problem, Boolean cube, Hamming distance, certified graph coloring, diameter graphs, coordinatewise median",
+    "sourceCredit": "Günter M. Ziegler posed the parameterized 0/1-Borsuk question in 2001, following Karol Borsuk’s 1933 Euclidean partition problem. Tomás Correia is credited for this special-case statement.",
+    "remainsOpen": "The remaining four-clique-free diameter-eight cases and the unrestricted Borsuk(12;8) problem remain open here, as does optimality of the 13-part bound.",
+    "references": [
+      {
+        "label": "Günter M. Ziegler, Coloring Hamming Graphs, Optimal Binary Codes, and the 0/1-Borsuk Problem in Low Dimensions (2001), §§2–3",
+        "url": "https://doi.org/10.1007/3-540-45506-x_12"
+      },
+      {
+        "label": "Igor Batmanov and Vsevolod Voronov, The Borsuk Problem for Subsets of the Vertices of the Boolean Cube in Dimensions 10 and 11 (2026), Theorem 1, Propositions 4 and 7, and §3",
+        "url": "https://arxiv.org/abs/2504.01233v2"
+      },
+      {
+        "label": "Igor Batmanov and Vsevolod Voronov, BorsukResearch dimension-12 diameter-eight search driver (24 April 2026)",
+        "url": "https://github.com/igorbat/BorsukResearch/blob/c65aca081457d449c530371581b3d3c23aca1748/cpp_bool_cube_n10_n11_n12/experiments/v2_n12k8.cpp"
+      }
+    ],
+    "proofSource": "proof.tex",
+    "certificateSha256": "63456d8c8bf0d79fc7adcbda081b0b27d79a8afb9fdc2f4f2dec31aa8f89fca2",
+    "files": [
+      {
+        "label": "Certificates and replay source",
+        "url": "https://zenodo.org/records/24872902/files/boolean-12-cube-diameter-eight-triangle-median-sources-and-certificates.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. Every same-parity Hamming-diameter-eight subset of the Boolean 12-cube with a four-clique-free diameter graph and a diameter triangle whose singly adjacent points lie within Hamming distance four of its coordinatewise median partitions into at most 13 parts of diameter at most seven, a structural special case of Günter M. Ziegler’s Borsuk(12;8) problem in §§2–3 (doi:10.1007/3-540-45506-x_12).", "tier_reason": "Special case under §2. The formal statement is narrower than its source. Every same-parity Hamming-diameter-eight subset of the Boolean 12-cube with a four-clique-free diameter graph and a diameter triangle whose singly adjacent points lie within Hamming distance four of its coordinatewise median partitions into at most 13 parts of diameter at most seven, a structural special case of Günter M. Ziegler’s Borsuk(12;8) problem in §§2–3 (doi:10.1007/3-540-45506-x_12).", "status_before": "open_problem", "scope": "special_case", "classification": {"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. Every same-parity Hamming-diameter-eight subset of the Boolean 12-cube with a four-clique-free diameter graph and a diameter triangle whose singly adjacent points lie within Hamming distance four of its coordinatewise median partitions into at most 13 parts of diameter at most seven, a structural special case of Günter M. Ziegler’s Borsuk(12;8) problem in §§2–3 (doi:10.1007/3-540-45506-x_12).", "tier_reason": "Special case under §2. The formal statement is narrower than its source. Every same-parity Hamming-diameter-eight subset of the Boolean 12-cube with a four-clique-free diameter graph and a diameter triangle whose singly adjacent points lie within Hamming distance four of its coordinatewise median partitions into at most 13 parts of diameter at most seven, a structural special case of Günter M. Ziegler’s Borsuk(12;8) problem in §§2–3 (doi:10.1007/3-540-45506-x_12).", "status_before": "open_problem", "scope": "special_case", "claim_note": "The written theorem adds a common parity, absence of a diameter four-clique, and existence of a diameter triangle satisfying the median condition to the arbitrary exact-diameter input at (12,8) in the source."}}
+  },
+  {
     "slug": "equal-volume-dehn-filling-slope-bound",
     "title": "The longer normalized slope length is below 9.503 for equal-volume closed hyperbolic Dehn fillings of a one-cusped parent when the shorter length is at most 8.5 (computer-assisted)",
     "date": "2026-12-05",
