@@ -1,4 +1,4 @@
-import { cleanProofText, type ProofClassification } from "./proof-catalogue";
+import type { ProofClassification } from "./proof-catalogue";
 
 const segmenter = new Intl.Segmenter("en", { granularity: "sentence" });
 
@@ -7,7 +7,7 @@ export function plainProse(value: string) {
     ge: " ≥ ", geq: " ≥ ", le: " ≤ ", leq: " ≤ ", ne: " ≠ ", neq: " ≠ ", cdot: "·", times: "×",
     in: " ∈ ", to: " → ", ldots: "…", dots: "…", rho: "ρ", pi: "π", alpha: "α", beta: "β",
   };
-  return cleanProofText(value)
+  return value
     .replace(/^(?:```|~~~)[^\n]*\n[\s\S]*?^(?:```|~~~)[^\n]*$/gm, " ")
     .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
     .replace(/\$`([^`]+)`\$/g, "$1")
@@ -17,20 +17,19 @@ export function plainProse(value: string) {
     .replace(/\s+/g, " ").trim();
 }
 
-const metadataProse = /\b(?:[a-f0-9]{12,40}|upstream Lean repository|statement (?:credit|author)|statement (?:is )?credited|official checker verified|claim.status|AI[ -](?:assisted|generated|disclosure)|human expert (?:check|review))\b|\bauthor\s*:/i;
+const metadataProse = /\b(?:(?=[a-f0-9]*[0-9])(?=[a-f0-9]*[a-f])[a-f0-9]{12,40}|upstream Lean repository|statement (?:credit|author)|statement (?:is )?credited|official checker verified|claim.status|AI[ -](?:assisted|generated|disclosure)|human expert (?:check|review))\b|\bauthor\s*:/i;
 
-export function entryDescription(entry: { title: string; summary?: string; what_this_settles?: string }) {
-  const title = plainProse(entry.title);
-  for (const value of [entry.what_this_settles, entry.summary, title]) {
-    if (!value) continue;
-    for (const { segment } of segmenter.segment(plainProse(value))) {
-      const text = segment.trim().replace(/, with human expert review.*$/i, "");
-      if (!text || metadataProse.test(text) || (/\\[a-z]+/i.test(text) && value !== title)) continue;
-      if (text.length > 160) return `${text.slice(0, 159).replace(/\s+\S*$/, "").replace(/[ ,;:.]+$/, "")}…`;
-      return /[.!?]$/.test(text) ? text : `${text}.`;
-    }
+export function validateShortDescription(value: unknown, address: string): asserts value is string {
+  const end = /[.!?][”’"')\]]*$/;
+  const ellipsis = /(?:…|\u2025|\.{2,})[.!?\s”’"')\]]*$/;
+  const abbreviation = /\b(?:e\.g|i\.e|i\.i\.d|cf|vs|Mr|Ms|Dr|Prof|St|Fig|Eq|No|et al)\.(?=\s)/gi;
+  const boundary = /[.!?][”’"')\]]*\s+/;
+  if (typeof value !== "string" || value !== value.trim() || [...value].length > 220 ||
+      !/\p{L}/u.test(value) || /[\p{Cc}\\`$]|https?:\/\/|<\/?[A-Za-z][\w-]*(?:\s[^<>]*)?\/?>|\[[^\]]+\]\(/u.test(value) ||
+      metadataProse.test(value) || !end.test(value) || ellipsis.test(value) ||
+      boundary.test(value.replace(abbreviation, "abbr")) || Array.from(segmenter.segment(value.replace(abbreviation, "abbr"))).length !== 1) {
+    throw new Error(`${address}: short_description must be one complete plain-language sentence of at most 220 characters, without a trailing ellipsis`);
   }
-  return "See the mathematical statement and its scope.";
 }
 
 export function publicationTime(value: string) {

@@ -5,7 +5,7 @@ import type { ComponentProps } from "react";
 import { categoryFilters, formalizationFilters, formalizationPath, labels, proofPath, searchable, type Formalization } from "@/lib/proof-catalogue";
 import { researchPaperPath, type ResearchPaper } from "@/lib/research-papers";
 import type { ProofRelease } from "@/lib/proofs";
-import { entryDescription, newestFirst } from "@/lib/research-entry";
+import { newestFirst } from "@/lib/research-entry";
 import ResearchBadges from "./ResearchBadges";
 import ProofMarkdown from "./ProofMarkdown";
 import ProofSearch from "./ProofSearch";
@@ -172,7 +172,7 @@ function cardPath(entry: DirectoryResult | Formalization) {
 function ResultCard({ entry }: { entry: DirectoryResult }) {
   return <li className="proof-entry">
     <h2><Link href={cardPath(entry)} prefetch={false}><ProofMarkdown inline preserveWording>{entry.title}</ProofMarkdown></Link></h2>
-    <p>{entryDescription(entry)}</p>
+    <p>{entry.short_description}</p>
     <ResearchBadges entry={entry} />
   </li>;
 }
@@ -180,7 +180,7 @@ function ResultCard({ entry }: { entry: DirectoryResult }) {
 function FormalizationCard({ entry }: { entry: Formalization }) {
   return <li className="proof-entry">
     <h2><Link href={formalizationPath(entry.id)} prefetch={false}>{entry.title}</Link></h2>
-    <p>{entryDescription({ title: entry.title, summary: entry.publication?.formal_statement || entry.reading })}</p>
+    <p>{entry.short_description}</p>
     <ResearchBadges entry={entry} verification="Lean statement" />
   </li>;
 }

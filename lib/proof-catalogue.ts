@@ -55,6 +55,7 @@ export type Formalization = Pick<ProofClassification,
   & Pick<Categories, "problem_status" | "proof_status" | "acceptance"> & {
   id: string;
   title: string;
+  short_description: string;
   date: string;
   published_at: string;
   date_modified?: string;

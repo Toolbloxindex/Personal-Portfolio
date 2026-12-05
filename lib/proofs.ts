@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import legacyPublicationTimes from "@/content/legacy-publication-times.json";
-import { publicationTime, researchUrl } from "./research-entry";
+import { publicationTime, researchUrl, validateShortDescription } from "./research-entry";
 import proofData from "@/content/proof-data.json";
 import { proofPdfPath, zenodoProofPdfIndex, zenodoRecordId } from "./proof-pdf-path.mjs";
 
@@ -16,6 +16,7 @@ export type ProofRelease = Partial<ProofClassification> & {
   published_at: string;
   date_modified?: string;
   summary: string;
+  short_description: string;
   what_this_settles?: string;
   source_question?: string;
   method?: string;
@@ -70,9 +71,10 @@ async function loadManifest<T>(file: string): Promise<T[]> {
 
 export async function getFormalizations() {
   const rows = await loadManifest<Omit<Formalization, "published_at"> & { published_at?: string }>("formalizations.json");
-  return rows.map((row): Formalization => ({ ...row,
-    published_at: publicationTime(row.published_at ?? row.date), result_url: researchUrl(row.result_url),
-  }));
+  return rows.map((row): Formalization => {
+    validateShortDescription(row.short_description, `formalizations.json/${row.id}`);
+    return { ...row, published_at: publicationTime(row.published_at ?? row.date), result_url: researchUrl(row.result_url) };
+  });
 }
 
 export type PublishedClaim = Pick<Partial<ProofClassification>, "scope" | "importance_tier" | "precedence" | "importance_reason" | "claim_note"> & {
@@ -130,6 +132,7 @@ export async function getReleases() {
       throw new Error("Invalid proof reader tag");
     if (row.previous_commitment && !/^v\d+\.\d+\.\d+\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(row.previous_commitment))
       throw new Error("Invalid previous commitment address");
+    validateShortDescription(row.short_description, `portfolio.json/${row.version}/${row.result}`);
     const record = publications.get(`${row.version}/${row.result}`);
     const commitment = Boolean(row.commitment && !row.proof_documents?.length);
     const timestamp = row.published_at ?? legacyTimes[row.version] ?? (
@@ -137,7 +140,7 @@ export async function getReleases() {
     );
     const publicFields = {
       version: row.version, result: row.result, date: row.date, date_modified: row.date_modified, title: row.title,
-      published_at: publicationTime(timestamp),
+      published_at: publicationTime(timestamp), short_description: row.short_description,
       publication_license: row.publication_license, ai_assisted: row.ai_assisted,
       statement_credit: row.statement_credit, source_credit: row.source_credit,
       summary: cleanProofText(commitment ? row.what_this_settles || row.title : row.summary),

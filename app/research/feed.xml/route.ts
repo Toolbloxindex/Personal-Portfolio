@@ -1,6 +1,6 @@
 import { catalogueName, categoryLabel, classificationLabels, proofPath, type ProofClassification } from "@/lib/proof-catalogue";
 import { getProofCatalogue } from "@/lib/proof-seo";
-import { entryDescription, newestFirst } from "@/lib/research-entry";
+import { newestFirst } from "@/lib/research-entry";
 import { researchPapers, researchPaperPath } from "@/lib/research-papers";
 import { siteUrl } from "@/lib/site-metadata";
 
@@ -8,14 +8,14 @@ export const dynamic = "force-static";
 
 const escapeXml = (s: string) => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
-type Item = Partial<ProofClassification> & { title: string; published_at: string; path: string; summary: string; what_this_settles?: string };
+type Item = Partial<ProofClassification> & { title: string; published_at: string; path: string; short_description: string };
 
 function item(entry: Item) {
   const url = escapeXml(siteUrl(entry.path));
   const categories = [categoryLabel("result_type", entry.result_type), ...classificationLabels(entry)]
     .filter(category => category !== undefined)
     .map(category => `<category>${escapeXml(category)}</category>`).join("");
-  return `<item><title>${escapeXml(entry.title)}</title><link>${url}</link><guid>${url}</guid><pubDate>${new Date(entry.published_at).toUTCString()}</pubDate>${categories}<description>${escapeXml(entryDescription(entry))}</description></item>`;
+  return `<item><title>${escapeXml(entry.title)}</title><link>${url}</link><guid>${url}</guid><pubDate>${new Date(entry.published_at).toUTCString()}</pubDate>${categories}<description>${escapeXml(entry.short_description)}</description></item>`;
 }
 
 export async function GET() {

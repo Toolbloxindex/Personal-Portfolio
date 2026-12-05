@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
 import proofData from "@/content/proof-data.json";
-import { formalizationDescription, formalizationMetadata, formalizationStructuredData } from "@/lib/proof-seo";
+import { formalizationMetadata, formalizationStructuredData } from "@/lib/proof-seo";
 import { notFound } from "next/navigation";
 import { formalizationPath, categoryLabel } from "@/lib/proof-catalogue";
 import { getFormalizations } from "@/lib/proofs";
@@ -40,7 +40,7 @@ const statusLabels = {
 export default async function FormalizationPage({ params }: Props) {
   const entry = await findFormalization(params);
   const record = entry.publication;
-  return <ResearchEntry entry={entry} description={formalizationDescription(entry)} path={formalizationPath(entry.id)}
+  return <ResearchEntry entry={entry} description={entry.short_description} path={formalizationPath(entry.id)}
     sourceCode={entry.lean_file} sourceLabel="Source code / Lean" verificationLabel="Lean statement" back="/research?kind=formalizations"
     result={<ProofMarkdown preserveWording>{record?.formal_statement || entry.reading || entry.conventions}</ProofMarkdown>}
     scope={<>

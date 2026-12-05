@@ -1828,4 +1828,4 @@ button {
 .research-entry :is(#cite, #full-proof) { scroll-margin-top: calc(var(--header-h) + 1rem); }
 .research-entry #cite summary { cursor: pointer; }
 .research-entry .proof-text img { max-width: 100%; height: auto; }
-.proof-entry h2 a { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+.proof-entry h2 { overflow-wrap: anywhere; }

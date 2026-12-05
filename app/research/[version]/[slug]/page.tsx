@@ -5,7 +5,6 @@ import { formalizationPath, graffiti138Formalization, proofPath } from "@/lib/pr
 import { getProofCatalogue, proofAssurance, proofMetadata, proofStructuredData } from "@/lib/proof-seo";
 import { getCorrections, getProofEdition, getProofOverview, getZenodoProofPdf, proofRepository } from "@/lib/proofs";
 import { proofSections } from "@/lib/proof-sections";
-import { entryDescription } from "@/lib/research-entry";
 import { siteUrl } from "@/lib/site-metadata";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -87,7 +86,7 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
     pdf: (await getProofEdition(publishedRelease)).pdf ?? await getZenodoProofPdf(publishedRelease.doi),
   } : undefined;
 
-  return <ResearchEntry entry={release} description={entryDescription(release)} path={canonical} sourceCode={sourceCode}
+  return <ResearchEntry entry={release} description={release.short_description} path={canonical} sourceCode={sourceCode}
     pdf={pdf} doi={doi} publishedEdition={publishedEdition} edition={release.version} correctionId={correction?.id}
     result={<ProofMarkdown source={primarySource} documentLinks={documentLinks} preserveWording>
       {[...statementSetup, primary?.result || claim].join("\n\n")}

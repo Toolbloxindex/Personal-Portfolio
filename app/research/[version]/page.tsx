@@ -4,7 +4,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { classificationLabels } from "@/lib/proof-catalogue";
-import { entryDescription } from "@/lib/research-entry";
 import { researchPaperStructuredData } from "@/lib/proof-seo";
 import { researchPapers, researchPaperPath, researchPaperPdf } from "@/lib/research-papers";
 import { pageMetadata, siteAuthor, siteUrl } from "@/lib/site-metadata";
@@ -30,7 +29,7 @@ async function findPaper(params: Promise<Params>) {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const paper = await findPaper(params);
   return {
-    ...pageMetadata(researchPaperPath(paper), paper.title, entryDescription(paper), paper.published_at),
+    ...pageMetadata(researchPaperPath(paper), paper.title, paper.short_description, paper.published_at),
     keywords: classificationLabels(paper),
     other: {
       citation_title: paper.title,
@@ -46,12 +45,12 @@ export default async function ResearchPaperPage({ params }: { params: Promise<Pa
   const paper = await findPaper(params);
   const proof = await readFile(path.join(process.cwd(), "content/research", `${paper.slug}.md`), "utf8");
   const pdf = researchPaperPdf(paper);
-  return <ResearchEntry entry={paper} description={entryDescription(paper)} path={researchPaperPath(paper)} sourceCode={paper.repository}
+  return <ResearchEntry entry={paper} description={paper.short_description} path={researchPaperPath(paper)} sourceCode={paper.repository}
     pdf={pdf} doi={paper.doi} edition={paper.edition} extra={paper.files}
     result={<ProofMarkdown preserveWording>{paper.theorem}</ProofMarkdown>}
     scope={<>
       <p><a href={paper.source_url}>Original problem or result</a> · {paper.sourceCredit}</p>
-      <p>{entryDescription(paper)} {paper.remainsOpen}</p>
+      <p>{paper.short_description} {paper.remainsOpen}</p>
     </>}
     proof={<>
       <ProofMarkdown preserveWording>{proof}</ProofMarkdown>

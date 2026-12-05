@@ -1,4 +1,4 @@
-import { publicationTime } from "./research-entry";
+import { publicationTime, validateShortDescription } from "./research-entry";
 import type { ProofClassification } from "./proof-catalogue";
 
 export type ResearchPaper = Pick<ProofClassification,
@@ -13,6 +13,7 @@ export type ResearchPaper = Pick<ProofClassification,
   doi: string;
   claim_note: string;
   summary: string;
+  short_description: string;
   theorem: string;
   aiUse: string;
   repository: string;
@@ -34,6 +35,7 @@ const papers: ResearchPaper[] = [
     "edition": "1.0",
     "doi": "10.5281/zenodo.24845422",
     "claim_note": "Computer-verified, two independent implementations, no human expert check.",
+    "short_description": "No 2-connected geodetic graph of diameter three and minimum degree at least three has 26, 27, 28, or 29 vertices.",
     "summary": "No 2-connected geodetic graph of diameter three and minimum degree at least three has 26, 27, 28, or 29 vertices.",
     "sourceCredit": "Stober and Weiß",
     "remainsOpen": "The existence of a graph with these properties at order 30 or above remains open.",
@@ -92,6 +94,7 @@ const papers: ResearchPaper[] = [
     "subject": "Graph theory",
     "keywords": "Negami planar cover semi-cover Tomás Correia",
     "claim_note": "Computer-assisted result. The finite search is machine-checked by two implementations with replayable certificates. An independent AI red-team found no gap. Human expert review of the mathematical reduction and its code correspondence is pending.",
+    "short_description": "The graph K₁,₂,₂,₂ has no planar cover of positive fold below 20.",
     "summary": "The graph K₁,₂,₂,₂ has no planar cover of positive fold below 20.",
     "theorem": "There is no $18$-fold planar cover of $K_{1,2,2,2}$. Consequently, $K_{1,2,2,2}$ has no planar cover of positive fold less than $20$.",
     "aiUse": "OpenAI Codex (GPT-6 family) derived the perimeter bound, implemented and ran the search, and drafted the exposition. An independent Codex session audited the previous checker bug, checked the cited results, reviewed the argument, replayed the certificates and performed independent spot tests. Claude directed the research stages. The author takes responsibility for the content as published.",
@@ -133,6 +136,7 @@ const papers: ResearchPaper[] = [
     subject: "Number theory (general)",
     keywords: "integer complexity a52 low-defect polynomials Altman Tomás Correia",
     claim_note: "Computer-verified result: two independently implemented pipelines agree on all 3,672,706 frontier records, with replayable certificates. Human expert review is pending.",
+    short_description: "We prove that the integer complexity of 2ᵃ 3ᵇ is 2a + 3b for integers 0 ≤ a ≤ 52 and b ≥ 0 with a + b > 0.",
     summary: "We prove that the integer complexity of 2ᵃ 3ᵇ is 2a + 3b for integers 0 ≤ a ≤ 52 and b ≥ 0 with a + b > 0. The calculation extends Harry Altman’s published all-b bound a ≤ 48 using his low-defect polynomial covers and two independently implemented exhaustive searches with matching replayable certificates.",
     theorem: "For all nonnegative integers $a$ and $b$ with $a \\leq 52$ and $a+b>0$, the integer complexity of $2^a3^b$ is $2a+3b$. The paper extends Harry Altman’s published bound using his low-defect polynomial method. [Altman, Theorem 1.6 (arXiv v2)](https://arxiv.org/abs/1606.03635v2).",
     aiUse: "OpenAI Codex derived the specialized reduction from Altman’s method, implemented and cross-checked the computation, drafted the exposition, and reviewed the replay evidence. Tomás Correia takes responsibility for the content as published.",
@@ -143,7 +147,10 @@ const papers: ResearchPaper[] = [
   },
 ];
 
-export const researchPapers = papers.map(paper => ({ ...paper, published_at: publicationTime(paper.published_at) }));
+export const researchPapers = papers.map(paper => {
+  validateShortDescription(paper.short_description, `research-papers/${paper.slug}`);
+  return { ...paper, published_at: publicationTime(paper.published_at) };
+});
 
 export function researchPaperPath({ slug }: ResearchPaper) {
   return `/research/${slug}`;

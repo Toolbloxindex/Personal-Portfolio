@@ -1,4 +1,4 @@
-import { entryDescription, plainProse } from "./research-entry";
+import { plainProse } from "./research-entry";
 import { catalogueName, classificationLabels, formalizationPath, labels, proofPath, type Formalization } from "./proof-catalogue";
 import { getFormalizations, getReleases, proofRepository, type ProofRelease } from "./proofs";
 import { researchPapers, researchPaperPath, researchPaperPdf, type ResearchPaper } from "./research-papers";
@@ -85,15 +85,11 @@ function proofLabel(release: ProofRelease) {
 
 export function proofMetadata(release: ProofRelease, canonical: string) {
   return { ...pageMetadata(canonical, `${plainProse(release.title)} | ${proofLabel(release)}`,
-    entryDescription(release), release.commitment ? undefined : release.published_at), keywords: classificationLabels(release) };
-}
-
-export function formalizationDescription(entry: Formalization) {
-  return entryDescription({ title: entry.title, summary: entry.publication?.formal_statement || entry.reading });
+    release.short_description, release.commitment ? undefined : release.published_at), keywords: classificationLabels(release) };
 }
 
 export function formalizationMetadata(entry: Formalization) {
-  return { ...pageMetadata(formalizationPath(entry.id), plainProse(entry.title), formalizationDescription(entry)),
+  return { ...pageMetadata(formalizationPath(entry.id), plainProse(entry.title), entry.short_description),
     keywords: classificationLabels(entry) };
 }
 
@@ -131,7 +127,7 @@ export function proofStructuredData(release: ProofRelease, canonical: string) {
   const repository = `${proofRepository}/tree/${release.version}/results/${release.result}`;
   return resultGraph(release, canonical, {
     "@type": release.commitment ? "CreativeWork" : "ScholarlyArticle",
-    description: entryDescription(release),
+    description: release.short_description,
     keywords: classificationLabels(release),
     identifier: doi ? { "@type": "PropertyValue", propertyID: "DOI", value: release.doi, url: doi }
       : `${release.version}/${release.result}`,
@@ -142,7 +138,7 @@ export function proofStructuredData(release: ProofRelease, canonical: string) {
 
 export function formalizationStructuredData(entry: Formalization) {
   return resultGraph(entry, formalizationPath(entry.id), {
-    "@type": "ScholarlyArticle", description: formalizationDescription(entry), keywords: classificationLabels(entry),
+    "@type": "ScholarlyArticle", description: entry.short_description, keywords: classificationLabels(entry),
     identifier: entry.id, sameAs: entry.lean_file,
   });
 }
@@ -151,7 +147,7 @@ export function researchPaperStructuredData(paper: ResearchPaper) {
   const doi = `https://doi.org/${paper.doi}`;
   return resultGraph(paper, researchPaperPath(paper), {
     "@type": "ScholarlyArticle",
-    description: entryDescription(paper),
+    description: paper.short_description,
     keywords: classificationLabels(paper),
     identifier: { "@type": "PropertyValue", propertyID: "DOI", value: paper.doi, url: doi },
     encoding: { "@type": "MediaObject", contentUrl: siteUrl(researchPaperPdf(paper)), encodingFormat: "application/pdf" },
