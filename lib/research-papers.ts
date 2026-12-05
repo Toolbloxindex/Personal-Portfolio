@@ -317,38 +317,50 @@ const papers: ResearchPaper[] = [
   },
   {
     "slug": "erdos-largest-term-1949",
-    "title": "Exactly 130 Pairs Below 10¹⁰⁰⁰ in Erdős’s 1949 Largest-Term Problem",
+    "title": "Exactly 398 Pairs with m < 10³⁰⁰⁰ in Erdős’s 1949 Largest-Term Problem (Computer-Assisted)",
     "date": "2026-12-05",
-    "published_at": "2026-12-05T21:21:25Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.24875798",
-    "summary": "Exactly 130 pairs satisfy both inequalities in Erdős’s 1949 largest-term problem for 3 ≤ m < 10¹⁰⁰⁰.",
-    "short_description": "Exactly 130 pairs satisfy both inequalities in Erdős’s 1949 largest-term problem for 3 ≤ m < 10¹⁰⁰⁰.",
-    "theorem": "There are exactly **130** ordered pairs of integers \\((m,n)\\) with \\(3\\le m<10^{1000}\\), \\(n\\ge1\\), and\n\\[\n 2(m-2)^n < (m-1)^n,\\qquad \\sum_{k=1}^{m-1} k^n>m^n.\n\\]\nThey are precisely the first two columns of [`data/census-1000.tsv`](https://github.com/Toolbloxindex/solved-problems/blob/main/research/erdos-largest-term-1949/data/census-1000.tsv). Exactly 50 of these have \\(m<10^{399}\\), and exactly 80 have \\(10^{399}\\le m<10^{1000}\\). The strict \\(m\\)-cutoff imposes no separate bound on \\(n\\).",
-    "aiUse": "OpenAI Responses API (gpt-6.2-sol high) assisted with the reduction, code, and exposition and independently reviewed and replayed the result in a separate session on 5 December 2026 UTC. OpenAI Codex (GPT-6) prepared this edition and reran the checks. Tomás Correia takes responsibility for the content as published.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/99acdece48c7f8db0c09f5ea13559744285f7560/research/erdos-largest-term-1949",
+    "published_at": "2026-12-05T21:54:06Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.24876493",
+    "summary": "Exactly 398 pairs satisfy both strict inequalities in Erdős’s 1949 largest-term problem for 3 ≤ m < 10³⁰⁰⁰.",
+    "short_description": "Exactly 398 pairs satisfy both strict inequalities in Erdős’s 1949 largest-term problem for 3 ≤ m < 10³⁰⁰⁰.",
+    "theorem": "There are exactly **398** ordered pairs of integers $(m,n)$ with $3\\le m<10^{3000}$, $n\\ge1$,\n$$\n 2(m-2)^n<(m-1)^n,\\qquad \\sum_{k=1}^{m-1} k^n>m^n. \\tag{1}\n$$\nThe nested exact counts are 50 for $m<10^{399}$ and 130 for $m<10^{1000}$. Thus 268 pairs have $10^{1000}\\le m<10^{3000}$. The theorem uses both strict inequalities and places the cutoff only on $m$.",
+    "aiUse": "OpenAI Codex (GPT-6 family) developed the mathematical reduction, software and exposition. A separate Codex session checked the sources, reviewed the proofs and wrote an independent verifier on 5 December 2026 UTC. Codex prepared this release and replayed the exact computation. Tomás Correia takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/19ae5eefbdd3067d902dedec4482fba09e2adb1c/research/erdos-largest-term-1949/v2",
     "source": "literature",
     "source_url": "https://doi.org/10.2307/2306056",
     "result_type": "exact_values",
     "assurance": "exact_computation",
-    "claim_note": "Machine-reviewed only. Two independent exact computations agree on every row. Human expert verification and a Lean proof are pending.",
+    "claim_note": "Machine-reviewed only. Theorem 1 is an exact computer-assisted census with independent row-level reproduction. Theorem 2 is a written derivation independently machine-reviewed. Human expert and Lean kernel verification remain pending.",
     "subject_area": "11 Number theory",
     "subject": "Diophantine",
     "keywords": "continued fractions, sums of powers, Diophantine inequalities, exact computation",
-    "sourceCredit": "Paul Erdős posed Advanced Problem 4347 in 1949. Tomás Correia is credited with the finite census statement.",
-    "remainsOpen": "The census covers the stated finite range in m and every positive integer exponent. Whether infinitely many pairs satisfy both inequalities remains open.",
+    "sourceCredit": "Paul Erdős posed Advanced Problem 4347 in 1949. Tomás Correia is credited with the census and multiplier statements.",
+    "remainsOpen": "The finite census covers every positive integer exponent. Whether infinitely many pairs satisfy both strict inequalities remains open. The logarithmic upper bound is equivalent to the weighted continued-fraction condition in Theorem 2, which remains open.",
     "references": [
       {
         "label": "Statement author: Tomás Correia",
-        "url": "https://github.com/Toolbloxindex/solved-problems/blob/99acdece48c7f8db0c09f5ea13559744285f7560/research/erdos-largest-term-1949/STATEMENT.md"
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/19ae5eefbdd3067d902dedec4482fba09e2adb1c/research/erdos-largest-term-1949/v2/STATEMENT.md"
       },
       {
         "label": "Paul Erdős, Advanced Problem 4347, American Mathematical Monthly 56 (1949), p. 343",
         "url": "https://doi.org/10.2307/2306056"
       },
       {
-        "label": "M. R. Best and H. J. J. te Riele, On a conjecture of Erdős concerning sums of powers of integers, NW 23/76 (1976)",
-        "url": "https://zbmath.org/3510388"
+        "label": "Jan van de Lune, On a conjecture of Erdős I, ZW 54/75 (1975)",
+        "url": "https://ir.cwi.nl/pub/6891"
+      },
+      {
+        "label": "Jan van de Lune and H. J. J. te Riele, On a conjecture of Erdős II, ZW 56/75 (1975)",
+        "url": "https://ir.cwi.nl/pub/6889"
+      },
+      {
+        "label": "M. R. Best and H. J. J. te Riele, On a conjecture of Erdős concerning sums of powers of integers, NW 23/76 (1976), Theorem 7",
+        "url": "https://ir.cwi.nl/pub/9046/9046D.pdf#page=16"
+      },
+      {
+        "label": "Richard K. Guy, Unsolved Problems in Number Theory, 2nd edition (1994), D7",
+        "url": "https://doi.org/10.1007/978-1-4899-3585-4"
       },
       {
         "label": "Elham Mehdi-Nezhad and Amir M. Rahimi, A two-sided continued-fraction criterion for the Erdős–Moser equation and Erdős’s 1949 problem, arXiv:2611.28637v1 (2026), Theorem 9",
@@ -356,18 +368,26 @@ const papers: ResearchPaper[] = [
       },
       {
         "label": "Elham Mehdi-Nezhad and Amir M. Rahimi, Uniform estimates for the Erdős–Moser equation and its analogue in arithmetic progressions, arXiv:2610.39315v2 (2026), Theorems 5.5 and 6.6",
-        "url": "https://arxiv.org/abs/2610.39315v2"
+        "url": "https://arxiv.org/html/2610.39315v2"
+      },
+      {
+        "label": "Kevin O’Bryant, The sequence of fractional parts of roots, Acta Arithmetica 169 (2015), §6",
+        "url": "https://doi.org/10.4064/aa169-4-4"
+      },
+      {
+        "label": "Version 1 (5 December 2026)",
+        "url": "https://doi.org/10.5281/zenodo.24875798"
       }
     ],
-    "proofSource": "code/verify.py",
-    "certificateSha256": "731a3277428c79f656bbf68faa69a1278836756f024989f1130ccd1d8541d699",
+    "proofSource": "code/stage2_checks.py",
+    "certificateSha256": "ab66960087d10bbaff79bf0bc4862dc3e5cb115b60a639bb1056de1c9fab5a3c",
     "files": [
       {
         "label": "Certificate, replay and source archive",
-        "url": "https://zenodo.org/records/24875798/files/erdos-largest-term-1949-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24876493/files/erdos-largest-term-1949-sources.tar.gz?download=1"
       }
     ],
-    ...{"importance_tier": "C", "importance_reason": "The exact question or bound lacks a qualifying research source (§2 M1). The exact census for integers 3 ≤ m < 10^1000, n ≥ 1 with 2(m−2)^n < (m−1)^n and Σ_{k=1}^{m−1} k^n > m^n has 130 pairs (50 below 10^399 and 80 in the added range), extending Mehdi-Nezhad–Rahimi, arXiv:2611.28637v1, Theorem 9.", "tier_reason": "The exact question or bound lacks a qualifying research source (§2 M1). The exact census for integers 3 ≤ m < 10^1000, n ≥ 1 with 2(m−2)^n < (m−1)^n and Σ_{k=1}^{m−1} k^n > m^n has 130 pairs (50 below 10^399 and 80 in the added range), extending Mehdi-Nezhad–Rahimi, arXiv:2611.28637v1, Theorem 9.", "status_before": "open_problem", "scope": "full", "precedence": "first_known"}
+    ...{"importance_tier": "B", "importance_reason": "Partial result of a Tier A problem under §2. Guy, Unsolved Problems in Number Theory, D7, asks whether infinitely many integer pairs satisfy (K) and (M), equivalent to the two strict largest-term inequalities by finite geometric domination. Exactly 398 ordered pairs meet both strict largest-term inequalities for 3 ≤ m < 10^3000 and n ≥ 1, extending Mehdi-Nezhad–Rahimi, arXiv:2611.28637v1, Theorem 9, from 10^399 and carrying the multiplier correction in Theorem 2.", "tier_reason": "Partial result of a Tier A problem under §2. Guy, Unsolved Problems in Number Theory, D7, asks whether infinitely many integer pairs satisfy (K) and (M), equivalent to the two strict largest-term inequalities by finite geometric domination. Exactly 398 ordered pairs meet both strict largest-term inequalities for 3 ≤ m < 10^3000 and n ≥ 1, extending Mehdi-Nezhad–Rahimi, arXiv:2611.28637v1, Theorem 9, from 10^399 and carrying the multiplier correction in Theorem 2.", "status_before": "open_problem", "scope": "partial", "version_of": "10.5281/zenodo.24875798", "precedence": "first_known"}
   },
   {
     "slug": "moore-57-order-275-matched-rows",
