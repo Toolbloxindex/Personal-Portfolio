@@ -29,6 +29,59 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "order-10-mols-common-fixed-column",
+    "title": "No pairwise orthogonal triple of order-ten column copies with a common fixed column",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T15:42:03+00:00",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24866738",
+    "summary": "An order-ten Latin square and two independently symbol-relabelled column copies cannot be pairwise orthogonal if both column maps fix a common column.",
+    "short_description": "An order-ten Latin square and two independently symbol-relabelled column copies cannot be pairwise orthogonal if both column maps fix a common column.",
+    "theorem": "Let $L$ be a Latin square of order ten and let $P,Q$ be permutations of its columns. For a column permutation $G$ write $(LG)(r,c)=L(r,G(c))$. If $P$ and $Q$ fix a common column, then $L,LP,LQ$ cannot be pairwise orthogonal, even after independent symbol relabelings of the three squares.\n\nEquivalently, in a pairwise orthogonal triple of this form, $P,Q,QP^{-1}$ each fix exactly one column and these three columns are distinct.",
+    "claim_note": "Computer-verified and independently machine-reviewed only. Human expert review and Lean verification remain outstanding. The order-three branch uses the published McKay–Meynert–Myrvold census.",
+    "aiUse": "GPT-6 Codex assisted the mathematics, code, computation and exposition. A separate GPT-6 Codex session independently reviewed the theorem and replayed the certificates. OpenAI Codex prepared this edition.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/c16bbc697b744f5f787c7a04d093bad180218767/research/order-10-mols-common-fixed-column",
+    "source": "literature",
+    "source_url": "https://doi.org/10.37236/9049",
+    "result_type": "proof_of_conjecture",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics",
+    "subject": "Combinatorics (general)",
+    "keywords": "Latin squares, orthogonality, column permutations, permutation groups, exact cover",
+    "sourceCredit": "Gerold Jäger, Klas Markström, Lars-Daniel Öhman and Denys Shcherbak, Question 14.",
+    "remainsOpen": "A special case of Jäger, Markström, Öhman and Shcherbak’s Question 14. Fixed column maps and independent symbol bijections give isotopisms on every common row prefix. The distinct-fixed-column case, general stepwise co-isotopy and unrestricted existence remain open.",
+    "references": [
+      {
+        "label": "Jäger, Markström, Öhman and Shcherbak, Enumeration of Sets of Mutually Orthogonal Latin Rectangles (2024), Question 14",
+        "url": "https://doi.org/10.37236/9049"
+      },
+      {
+        "label": "McKay, Meynert and Myrvold, Small Latin squares, quasigroups, and loops (2007), §4",
+        "url": "https://doi.org/10.1002/jcd.20105"
+      },
+      {
+        "label": "Wanless, Answers to Questions by Dénes on Latin Power Sets (2001), Theorem 8",
+        "url": "https://doi.org/10.1006/eujc.2001.0518"
+      },
+      {
+        "label": "Keedwell, Concerning the existence of triples of pairwise almost orthogonal 10×10 Latin squares (1980)",
+        "url": "https://combinatorialpress.com/ars/vol9/"
+      },
+      {
+        "label": "Tomás Correia research project with GPT-6 Codex, statement credit",
+        "url": "https://www.tomdco.com/"
+      }
+    ],
+    "files": [
+      {
+        "label": "Sources and certificates",
+        "url": "https://zenodo.org/records/24866738/files/order-10-mols-common-fixed-column-sources.tar.gz?download=1"
+      }
+    ],
+    "certificateSha256": "08adeb6d7aa07c107618b63d136f160e8bdb5f563c8d065c3d91624f5bcc5733",
+    ...{"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. An order-ten Latin square and two independently symbol-relabelled column copies cannot be pairwise orthogonal when both column maps fix a common column, a special case of Jäger et al., Question 14, https://doi.org/10.37236/9049.", "tier_reason": "Special case under §2. The formal statement is narrower than its source. An order-ten Latin square and two independently symbol-relabelled column copies cannot be pairwise orthogonal when both column maps fix a common column, a special case of Jäger et al., Question 14, https://doi.org/10.37236/9049.", "status_before": "open_problem", "scope": "special_case", "classification": {"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. An order-ten Latin square and two independently symbol-relabelled column copies cannot be pairwise orthogonal when both column maps fix a common column, a special case of Jäger et al., Question 14, https://doi.org/10.37236/9049.", "tier_reason": "Special case under §2. The formal statement is narrower than its source. An order-ten Latin square and two independently symbol-relabelled column copies cannot be pairwise orthogonal when both column maps fix a common column, a special case of Jäger et al., Question 14, https://doi.org/10.37236/9049.", "status_before": "open_problem", "scope": "special_case", "claim_note": "The theorem requires fixed column maps preserving every row and a common column. Question 14 permits general isotopisms on each common row prefix."}, "precedence": "first_known"}
+  },
+  {
     "slug": "unique-split-join-cover-tree-balance",
     "title": "Balance above 1/3 in cover trees with exactly one strict split–join pair, and equality in cover forests with at most one per component",
     "date": "2026-12-05",
