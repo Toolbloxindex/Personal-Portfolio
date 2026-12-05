@@ -29,6 +29,55 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "moore-57-order-275-four-chart-fourier-modes",
+    "title": "Exactly Four Nonaffine Central Leaf Charts Force at Least Two Higher Modes in One Chart and Zero Doubled Slope in a Faithful SmallGroup(275,3) Action Rotating the C11-Fixed Pentagon of an srg(3250,57,0,1)",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T19:08:58Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24871296",
+    "summary": "With exactly four nonaffine charts, the rotating order-275 action forces at least two higher Fourier modes in one chart and zero doubled slope.",
+    "short_description": "With exactly four nonaffine charts, the rotating order-275 action forces at least two higher Fourier modes in one chart and zero doubled slope.",
+    "theorem": "Suppose a simple undirected strongly regular graph with parameters $(3250,57,0,1)$ admits a faithful action of $G=\\operatorname{SmallGroup}(275,3)=C_5\\times(C_{11}\\rtimes C_5)$ rotating the pentagon fixed by its order-11 subgroup. Use leaf phases $s\\in\\mathbf F_5$ indexed by the fixed-point-free complement $t$ that moves the pentagon by one edge, and the leaf base for which the leaf edges have labels $t^{\\pm2}$. Let $\\mu$ be the order-five multiplier of conjugation by $t$ on $C_{11}$. Suppose exactly four of the ten regular far orbits have a nonaffine $C_5$ leaf chart. In at least one of those four orbits the $C_{11}$ leaf chart has at least two nonzero coefficients among $\\mu^{2s},\\mu^{3s},\\mu^{4s}$ in its expansion over $\\mathbf F_{11}$.\n\nIn this branch the two affine charts at the doubled slope both have slope zero. Their orbits have no stabilized neighbors, contain two neighbors per vertex internally, have ten to one another and have five to each other moving orbit. Exactly one of the two orbits has a central internal inverse pair. The two inverse pairs have equal nonzero absolute central offset. Their mutual block has central multiplicities zero at 0, two at the two internal offsets, and three at the two other residues.",
+    "aiUse": "OpenAI Codex (GPT-6) derived the proof, implemented and ran the exact checks, and wrote the result on 5 December 2026 UTC. A separate Codex (GPT-6) session independently reviewed the argument and reproduced the finite checks. Codex prepared this edition. Tomás Correia takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/f9071df70fae453addef894e66eb4a8d4503d00a/research/moore-57-order-275-four-chart-fourier-modes",
+    "source": "literature",
+    "source_url": "https://yawara.github.io/moore57/orders/275.html",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "05 Combinatorics",
+    "subject": "Graph theory",
+    "keywords": "degree-57 Moore graph, graph automorphisms, strongly regular graphs, equitable partitions",
+    "sourceCredit": "Yawara Ishida, order-275 tracker and problem context. Tomás Correia, statement author for this result.",
+    "remainsOpen": "The general four-chart branch, actions with more nonaffine charts, the full rotating action and the existence of the degree-57 Moore graph remain open.",
+    "references": [
+      {
+        "label": "Yawara Ishida, degree-57 Moore graph tracker, order 275 (2026)",
+        "url": "https://yawara.github.io/moore57/orders/275.html"
+      },
+      {
+        "label": "Yawara Ishida, No involutions in the missing Moore graph, arXiv:2606.29183v2 (8 July 2026)",
+        "url": "https://arxiv.org/abs/2606.29183v2"
+      },
+      {
+        "label": "Martin Mačaj and Jozef Širáň, Search for properties of the missing Moore graph (2010)",
+        "url": "https://doi.org/10.1016/j.laa.2009.07.018"
+      },
+      {
+        "label": "Tomás Correia, Four-chart matching exclusion (5 December 2026, project provenance)",
+        "url": "https://doi.org/10.5281/zenodo.24869909"
+      }
+    ],
+    "proofSource": "code/redteam15_check.py",
+    "certificateSha256": "ce8ded8af8681a5b289414d8afb7f8796f95822728039bbe476193a5d3f2c745",
+    "files": [
+      {
+        "label": "Certificate, replay and source archive",
+        "url": "https://zenodo.org/records/24871296/files/moore-57-order-275-four-chart-fourier-modes-sources.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. In Ishida's open SmallGroup(275,3) action on srg(3250,57,0,1) (https://yawara.github.io/moore57/orders/275.html), a faithful rotating action with exactly four nonaffine central leaf charts forces at least two higher C11 Fourier modes in one of those charts and the stated zero-slope doubled-block structure.", "tier_reason": "Special case under §2. The formal statement is narrower than its source. In Ishida's open SmallGroup(275,3) action on srg(3250,57,0,1) (https://yawara.github.io/moore57/orders/275.html), a faithful rotating action with exactly four nonaffine central leaf charts forces at least two higher C11 Fourier modes in one of those charts and the stated zero-slope doubled-block structure.", "status_before": "open_problem", "scope": "special_case", "claim_note": "The exclusion concerns the at-most-one-higher-mode subcase with exactly four nonaffine central charts, with conditional degree, inverse-pair and central multiplicity conclusions for its doubled affine block."}
+  },
+  {
     "slug": "frankl-union-closed-families-at-most-66",
     "title": "Every union-closed family of at most 66 distinct finite sets with nonempty union has an element in at least half its members (computer-assisted)",
     "date": "2026-12-05",
