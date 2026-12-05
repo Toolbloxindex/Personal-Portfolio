@@ -29,6 +29,72 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "generalized-conway-infinite-concordance-order",
+    "title": "Infinite smooth concordance order for generalized Conway knots with r ≥ 3 and n ≠ 0 (computer-assisted)",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T15:36:04Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24866357",
+    "summary": "Every Figure 2 left generalized Conway knot with r ≥ 3 and nonzero twist has infinite order in smooth knot concordance.",
+    "short_description": "Every Figure 2 left generalized Conway knot with r ≥ 3 and nonzero twist has infinite order in smooth knot concordance.",
+    "theorem": "For every integer $r\\ge3$ and every integer $n\\ne0$, the generalized Conway knot $C_{r,n}$ in Figure 2 left of Golla and Pinzón-Caicedo has infinite order in smooth knot concordance. Every positive connected-sum multiple of each such knot is smoothly non-slice.\n\nFor every $r\\ge3$, the two maps $E:H^{2,-4}(Q_r)\\to H^{0,0}(Q_r)$ and $E^2:H^{3,-6}(Q_r)\\to H^{-1,2}(Q_r)$ on the first two upper columns of the $n=-1$ seed are surjective over $\\mathbb Q$. For $r\\ge21$, images of integral all-turnback cycles of deficit width at most three span both targets.",
+    "claim_note": "Machine-reviewed only. Two independent AI reviews and exact certificate replays passed. Human expert verification and Lean formalization remain pending.",
+    "aiUse": "OpenAI Codex (GPT-6) developed and drafted the proof, wrote and ran the checkers, and assisted with publication. A separate Codex session and OpenAI GPT-6.2 Sol (high, Responses API) independently reviewed the mathematics and replayed the certificates. A further Codex session independently reconstructed the polynomial matrices.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/21e862cb9eba1def099fd1e6ad7f19268d30dc56/research/generalized-conway-infinite-concordance-order",
+    "proofSource": "STAGE-14-UNIFORM.md",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/html/2609.22378v1#S1.SS1",
+    "result_type": "exact_values",
+    "assurance": "written_reviewed",
+    "subject_area": "57 Manifolds and cell complexes",
+    "subject": "Knot theory",
+    "keywords": "generalized Conway knots, smooth knot concordance, Khovanov homology",
+    "sourceCredit": "Marco Golla and Juanita Pinzón-Caicedo posed Conjecture 1.4 and gave the Figure 2 left diagram.",
+    "remainsOpen": "The theorem and the external r = 2 case cover the nontrivial range of Conjecture 1.4 up to symmetry. The printed wording includes the unknot parameters r = −2, −1, 1. The correction-term expectation and linear-independence question remain open here.",
+    "references": [
+      {
+        "label": "Golla and Pinzón-Caicedo (2026), Theorem 1.3, Conjecture 1.4 and Figure 2",
+        "url": "https://arxiv.org/html/2609.22378v1#S1.SS1"
+      },
+      {
+        "label": "Donatone, Kegel, Lewark and Truöl (2026), Remark 20",
+        "url": "https://arxiv.org/html/2606.30422v2#Thmtheorem20"
+      },
+      {
+        "label": "Sano (2026), Theorems 3 and 5.42",
+        "url": "https://arxiv.org/html/2612.02249v1#S5.Thmthm42"
+      },
+      {
+        "label": "Boehnke, Gillis, Liu and Xue (2020), §3, equation (9)",
+        "url": "https://arxiv.org/html/2009.00522v1#S3"
+      },
+      {
+        "label": "Correia (2026), v3.0, odd-prime criterion",
+        "url": "https://doi.org/10.5281/zenodo.24861299"
+      },
+      {
+        "label": "Correia (2026), v4.0, width-one reduction and finite branch",
+        "url": "https://doi.org/10.5281/zenodo.24862888"
+      },
+      {
+        "label": "Tomás Correia, statement author",
+        "url": "https://www.tomdco.com/"
+      }
+    ],
+    "files": [
+      {
+        "label": "Certificates and code",
+        "url": "https://zenodo.org/records/24866357/files/generalized-conway-infinite-concordance-order-certificates.tar.gz?download=1"
+      },
+      {
+        "label": "Paper source",
+        "url": "https://zenodo.org/records/24866357/files/generalized-conway-infinite-concordance-order-sources.tar.gz?download=1"
+      }
+    ],
+    "certificateSha256": "4bfc9d564701a6e300bf9cffb8e1c660b3cee2b92e3666e829668704d6a188f3",
+    ...{"importance_tier": "B", "importance_reason": "Full result under §2. Every Figure 2 left knot C_{r,n} with r≥3 and n≠0 has infinite smooth concordance order, completing the nontrivial range of Golla–Pinzón-Caicedo’s Conjecture 1.4 beyond their r=2 Theorem 1.3 (https://arxiv.org/html/2609.22378v1#S1.SS1; STAGE-14-UNIFORM.md, Theorem 1).", "tier_reason": "Full result under §2. Every Figure 2 left knot C_{r,n} with r≥3 and n≠0 has infinite smooth concordance order, completing the nontrivial range of Golla–Pinzón-Caicedo’s Conjecture 1.4 beyond their r=2 Theorem 1.3 (https://arxiv.org/html/2609.22378v1#S1.SS1; STAGE-14-UNIFORM.md, Theorem 1).", "status_before": "conjecture", "scope": "full", "classification": {"importance_tier": "B", "importance_reason": "Full result under §2. Every Figure 2 left knot C_{r,n} with r≥3 and n≠0 has infinite smooth concordance order, completing the nontrivial range of Golla–Pinzón-Caicedo’s Conjecture 1.4 beyond their r=2 Theorem 1.3 (https://arxiv.org/html/2609.22378v1#S1.SS1; STAGE-14-UNIFORM.md, Theorem 1).", "tier_reason": "Full result under §2. Every Figure 2 left knot C_{r,n} with r≥3 and n≠0 has infinite smooth concordance order, completing the nontrivial range of Golla–Pinzón-Caicedo’s Conjecture 1.4 beyond their r=2 Theorem 1.3 (https://arxiv.org/html/2609.22378v1#S1.SS1; STAGE-14-UNIFORM.md, Theorem 1).", "status_before": "conjecture", "scope": "full", "claim_note": "The printed r,n≠0 conjecture includes unknot parameters r=−2,−1,1, which are not asserted; the exact theorem and the external r=2 result give the nontrivial domain up to symmetry (https://arxiv.org/html/2009.00522v1#S3, equation (9) and next sentence)."}, "precedence": "first_known"}
+  },
+  {
     "slug": "vol-det-20-crossings-nine-twist-regions",
     "proofSource": "proof.tex",
     "title": "The Vol–Det inequality for hyperbolic knots with a reduced prime alternating diagram of 20 crossings and nine twist regions",
