@@ -29,6 +29,54 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "split-join-cover-tree-strict-balance",
+    "title": "Balance above 1/3 for cover trees with at least two fed terminal joins or at least two strict split–join pairs all sharing one split, and their duals",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T15:51:26Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24866951",
+    "summary": "Two fed terminal joins or at least two strict split–join pairs all at one split force balance above 1/3 in cover trees, as do the dual conditions.",
+    "short_description": "Two fed terminal joins or at least two strict split–join pairs all at one split force balance above 1/3 in cover trees, as do the dual conditions.",
+    "theorem": "Direct covers upward. A **split** has at least two upper covers; a **join** has at least two lower covers. Let $R(P)$ be the set of ordered pairs $(s,t)$ of a split and a join with $s<t$ strictly. A **terminal join** is a join with no strictly higher join. Say it is **fed from a minimum** if there is a directed cover path from a minimal vertex to the join such that every vertex of the path except the join has exactly one upper cover in the whole poset. Write $p(x,y)$ for the probability that $x$ precedes $y$ in a uniform random linear extension and $\\delta(P)=\\max_{x\\ne y}\\min(p(x,y),p(y,x))$, with zero for an empty maximum.\n\n**Theorem.** For a finite cover tree $P$, $\\delta(P)>1/3$ in either of the following situations, or their order duals:\n\n1. There are at least two terminal joins fed from minima.\n2. $|R(P)|\\ge2$ and all members of $R(P)$ have the same split.\n\nIn particular, $\\delta(P)>1/3$ for every cover tree with exactly two strictly ordered split–join pairs. The shared-endpoint assertion allows arbitrarily many pairs, for example when one split has an outgoing arm to each of arbitrarily many joins. The theorem does not bound $\\delta$ quantitatively away from $1/3$, or cover general trees with several splits below joins.\n\n**Corollary.** Let $P$ be a finite non-chain cover forest and suppose every component either has at most two strict split–join pairs or satisfies one of the theorem's conditions (including its duals). Then $\\delta(P)\\ge1/3$, and equality holds exactly for\n$$T,\\qquad T\\oplus C_k,\\qquad C_k\\oplus T,\\qquad T\\oplus C_k\\oplus T\\quad(k\\ge1),$$\nwhere $T=C_2\\sqcup C_1$, $C_k$ is a $k$-element chain, $\\sqcup$ is disjoint union and $\\oplus$ is ordinal sum. Here and below $C_0$ denotes the empty chain. The corollary uses the preceding campaign proof for exactly one pair. The original source is Anish Gupta's Question 17 [G], which asks for the equality locus at all orders without a cover-graph restriction.",
+    "claim_note": "Written proof independently reviewed by AI. Human expert and Lean verification are pending. Exact finite checks support the unbounded theorem and certify the inherited eleven-case residual.",
+    "aiUse": "OpenAI Responses API (gpt-6.2-sol high) assisted source review, proof, code and exposition. OpenAI Codex performed the independent AI review and prepared this edition in separate sessions.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/28c5ca197ad26fad7104b7de8153c509bb1ec5e7/research/split-join-cover-tree-strict-balance",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/2607.23926v2",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "05 Combinatorics",
+    "subject": "Combinatorics (general)",
+    "keywords": "posets, cover forests, linear extensions, balance constants",
+    "sourceCredit": "Anish Gupta, Question 17",
+    "remainsOpen": "Equality for unrestricted cover forests and general finite posets remains open here.",
+    "references": [
+      {
+        "label": "Anish Gupta, Balance Constants, Majority Cycles, and the Gold Partition Conjecture through Fourteen Elements (2026), Question 17 and Proposition 3",
+        "url": "https://arxiv.org/abs/2607.23926v2"
+      },
+      {
+        "label": "Imed Zaguia, The 1/3–2/3 Conjecture for Ordered Sets whose Cover Graph is a Forest (2019), §2 and Theorem 6",
+        "url": "https://arxiv.org/abs/1610.00809v3"
+      },
+      {
+        "label": "Nanjie Ma, A sharp 8/21 balance gap for series-parallel posets (2026), CP77, §§2–3",
+        "url": "https://doi.org/10.5281/zenodo.24484692"
+      },
+      {
+        "label": "Tomás Correia research project (statement credit), one-pair theorem (2026), Theorem and §1",
+        "url": "https://doi.org/10.5281/zenodo.24866713"
+      }
+    ],
+    "files": [
+      {
+        "label": "Replay source and finite check outputs",
+        "url": "https://zenodo.org/records/24866951/files/split-join-cover-tree-strict-balance-sources.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. The stated cover trees have δ>1/3 and the indicated non-chain forests have equality exactly at T, T⊕C_k, C_k⊕T and T⊕C_k⊕T for T=C₂⊔C₁ and k≥1, settling this restriction of Anish Gupta’s Question 17 (arXiv:2607.23926v2).", "tier_reason": "Special case under §2. The formal statement is narrower than its source. The stated cover trees have δ>1/3 and the indicated non-chain forests have equality exactly at T, T⊕C_k, C_k⊕T and T⊕C_k⊕T for T=C₂⊔C₁ and k≥1, settling this restriction of Anish Gupta’s Question 17 (arXiv:2607.23926v2).", "status_before": "open_problem", "scope": "special_case", "classification": {"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. The stated cover trees have δ>1/3 and the indicated non-chain forests have equality exactly at T, T⊕C_k, C_k⊕T and T⊕C_k⊕T for T=C₂⊔C₁ and k≥1, settling this restriction of Anish Gupta’s Question 17 (arXiv:2607.23926v2).", "tier_reason": "Special case under §2. The formal statement is narrower than its source. The stated cover trees have δ>1/3 and the indicated non-chain forests have equality exactly at T, T⊕C_k, C_k⊕T and T⊕C_k⊕T for T=C₂⊔C₁ and k≥1, settling this restriction of Anish Gupta’s Question 17 (arXiv:2607.23926v2).", "status_before": "open_problem", "scope": "special_case", "claim_note": "The theorem restricts to cover trees with at least two fed terminal joins or at least two strict split–join pairs sharing one split, including the dual conditions and the exactly-two consequence. The forest corollary requires every component to meet one of these criteria or have at most two pairs."}}
+  },
+  {
     "slug": "order-10-mols-common-fixed-column",
     "title": "No pairwise orthogonal triple of order-ten column copies with a common fixed column",
     "date": "2026-12-05",
