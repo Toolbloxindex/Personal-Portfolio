@@ -1,14 +1,22 @@
 ## Equality and the tetrahedron types
 
 Use the canonical folded surface $X$ for either nonzero mod-three class, the four tetrahedron types of [HS26, Definition 2.3](https://arxiv.org/html/2611.41185v1), and $A$ for the set of zero-valued edges incident only to type-1 tetrahedra. Let $a_e,b_e,c_e,d_e$ count the preimages of a zero-valued edge $e$ in the four types, in order. Define
-$$s(e)=a_e/2+5b_e/6+2c_e/3+d_e,\qquad \psi(e)=s(e)-3+3\mathbf 1_{e\in A}.$$
+
+$$
+s(e)=a_e/2+5b_e/6+2c_e/3+d_e,\qquad \psi(e)=s(e)-3+3\mathbf 1_{e\in A}.
+$$
+
 Every minimum triangulation under consideration is one-vertex and $0$-efficient [JR03, Theorem 6.1](https://arxiv.org/pdf/math/0207158#page=72). Our lens spaces are orientable, closed and irreducible, have nonzero $H^1(-;\mathbb F_3)$, and avoid the small exceptional triangulations in [JRT09, Propositions 8–10](https://arxiv.org/pdf/0805.2425v1). The fold is nonseparating by [HS26, Lemma 2.4](https://arxiv.org/html/2611.41185v1) and connected by [H26, Lemma 4.8](https://arxiv.org/pdf/2610.09422v1) since the ambient mod-three second homology has rank one.
 
 Normalize by repeatedly replacing the central zero-valued edge in a four-distinct-tetrahedron octahedral model by a nonzero diagonal whenever there is one. This is the local move of [HS26, Lemma 3.4 and Figure 4](https://arxiv.org/html/2611.41185v1#S3). The octahedron is formed by the four distinct tetrahedra with their face pairs around the central edge. Re-triangulate that abstract ball relative to its boundary and retain every gluing on the boundary, including identifications between its own boundary faces. This preserves the manifold and replaces just the central edge. The cocycle on the new triangulation is obtained by using vertex potentials in the abstract model, since its boundary pairings are unchanged. Each step strictly reduces the zero-edge count, so this procedure terminates at a normalized triangulation. It includes the three cases $1122,1232,2233$ in [HS26, Lemma 3.4](https://arxiv.org/html/2611.41185v1#S3).
 
 In the normalized triangulation the proofs of [HS26, Lemmas 3.2–3.5 and Proposition 3.7](https://arxiv.org/html/2611.41185v1) give
-$$ \chi_3(x)-\chi(X)\ge |A|,\qquad S:=\sum_{\phi(e)=0}\psi(e)\ge0,
-\qquad t=3-3\chi_3(x)+S+3\bigl(\chi_3(x)-\chi(X)-|A|\bigr). \tag{1}$$
+
+$$
+\chi_3(x)-\chi(X)\ge |A|,\qquad S:=\sum_{\phi(e)=0}\psi(e)\ge0,
+\qquad t=3-3\chi_3(x)+S+3\bigl(\chi_3(x)-\chi(X)-|A|\bigr). \tag{1}
+$$
+
 For $q=2$ these are the same transferred inequalities as in [C26, §5](https://doi.org/10.5281/zenodo.24876721). In particular the block boundary argument uses rank one, the vertex link $S^2$, and separation by closed orientable surfaces in a lens space. The identity is [HS26, equations (4), (5) and (8)](https://arxiv.org/html/2611.41185v1) before inserting the particular norm value. For both $q=1$ and the target $q=2$ family the known minima have $t=3-3\chi_3(x)$. Therefore $S=0$ and $\chi(X)+|A|=\chi_3(x)$.
 
 Let $E_3$ be the set of edges meeting type-3 tetrahedra. All edges in $E_3$ have zero value. Each edge outside $E_3$ has nonnegative surplus by [HS26, Lemma 3.4](https://arxiv.org/html/2611.41185v1#S3) and normalization. By [HS26, Lemma 3.5 and Proposition 3.7](https://arxiv.org/html/2611.41185v1#S3), the sum over $E_3$ is nonnegative by itself. Thus every zero-valued edge outside $E_3$ has surplus zero. In particular $A=\varnothing$, because its edges lie outside $E_3$ and have $\psi(e)=s(e)>0$. Now $\chi(X)=\chi_3(x)$.
@@ -22,10 +30,12 @@ Consider the tetrahedra of type 4 and the tetrahedra of type 1 whose zero edges 
 ## The signature equality
 
 Write $r,s$ for the counts of twisted and straight bindings respectively. Twisted means a single boundary circle covering the binding with degree three. Straight means three degree-one boundary circles. Let $G$ be the total genus of the cut surface and let $f$ be its component count. The cyclic cover of a lens space is a rational homology sphere. The character is dual to $X$, and the nonseparation and rank-one hypotheses of [C26, Theorem 2](https://doi.org/10.5281/zenodo.24876721) hold. Its proof, before discarding the genus and straight-binding terms, gives
+
 $$
- |\eta_g|\le \tfrac43(-\chi(X))+\tfrac53-\tfrac23G-\tfrac43s,
+|\eta_g|\le \tfrac43(-\chi(X))+\tfrac53-\tfrac23G-\tfrac43s,
  \qquad f\le s+1. \tag{2}
 $$
+
 The sharper intermediate inequality is $|\eta_g|\le 2G+\frac43r+2s-2f+1$. Here $\eta_g$ is the equivariant signature eta invariant for a nonidentity deck element of the three-fold cover.
 
 For $L(3n,1)$ the coset average [C26, §4](https://doi.org/10.5281/zenodo.24876721) has magnitude $4n/3-1$. Indeed the average of $\cot^2(y+j\pi/n)$ over $0\le j<n$, with $y=\pi/(3n)$, is $n\csc^2(ny)-1=4n/3-1$ by the differentiated sine product. Since $-\chi(X)=n-2$, (2) forces $G=s=0$, so $f=1$ and $r=n$. For $L(3n,2)$, $|\eta_g|=(4m-1)/3$ and $-\chi(X)=m-1$ by [C26, Theorem 1 and §4](https://doi.org/10.5281/zenodo.24876721). The difference between the first two terms of the right side of (2) and the left side is $2/3$, so $s=0$, $G\le1$, and $f=1$. The cut surface Euler characteristic gives $r=m+1-2G$. For $G=1$ the intermediate bound is exact. In particular the fixed-point contribution attains its maximum possible magnitude $r/3$, which requires all the twisted-handle fixed point terms to have the same sign.
