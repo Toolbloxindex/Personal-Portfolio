@@ -29,6 +29,87 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "sharper-dehn-filling-core-link-cutoff",
+    "title": "A sharper computer-assisted Dehn filling cutoff for core-link recognition and restriction of homeomorphisms",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T17:53:07Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24869280",
+    "summary": "A lower normalized-length threshold identifies the filling cores as the shortest primitive geodesics and forces homeomorphisms to respect them up to isotopy.",
+    "short_description": "A lower normalized-length threshold identifies the filling cores as the shortest primitive geodesics and forces homeomorphisms to respect them up to isotopy.",
+    "theorem": "For every filled cusp let the normalized length of its slope be its Euclidean length divided by the square root of the horotorus area. For a tuple of slopes let $L^{-2}$ be the sum of those inverse squared lengths. At least one cusp is filled. Write $\\sigma=\\operatorname{sys}(N)$ for the length of a shortest closed geodesic in the complete parent. Define\n$$\nB(\\sigma)=\\min_{(a,c)\\in\\mathcal T}\\max\\{a,\\sqrt{2\\pi/\\sigma+c}\\},\n$$\nwhere the entries of $\\mathcal T$ are exact terminating decimals.\n\n$$\n\\begin{array}{c|rrrrrrrrr}\na&9.96&10.2&10.5&11&12&14&16&20&30\\\\\nc&55.75&53&50.25&47.25&43.75&41&38.75&38&36.5\n\\end{array}\n$$\n\n**Theorem 1.** Suppose $N$ is complete, orientable, cusped, finite-volume and hyperbolic. If a tuple of Dehn filling slopes has $L\\geq B(\\sigma)$, then its filling is hyperbolic. The cores of the attached solid tori are isotopic to a geodesic link $\\Sigma$ with an embedded tubular neighborhood of radius greater than $1$. Every primitive closed geodesic of length at most $\\operatorname{len}(\\Sigma)$ is a component of $\\Sigma$.\n\n**Corollary 2.** If the filled manifolds for two tuples on $N$, each of normalized length at least $B(\\sigma)$, are homeomorphic, then every homeomorphism between them is isotopic to one that carries their core links to one another and restricts to a homeomorphism of $N$ taking the first tuple to the second. In particular, if $N$ has one cusp, a purely cosmetic pair or a chirally cosmetic pair of inequivalent slopes contains a slope of normalized length strictly less than $B(\\sigma)$.\n",
+    "claim_note": "Computer-assisted, machine-reviewed only. Independent rational replay checked the scalar inequalities. The written proof uses published geometric theorems. Independent human review and Lean formalization remain outstanding.",
+    "aiUse": "OpenAI Codex (GPT-6) developed the proof, code and draft and prepared this edition. The independent machine review used the OpenAI Responses API (gpt-6.2-sol high) to check the reduction, literature and computations and to implement an independent rational replay. Tomás Correia takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/31c01221cf2e9e9d528e7760a335acd33bfb8683/research/sharper-dehn-filling-core-link-cutoff",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2403.10448v3",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "57 Manifolds and cell complexes",
+    "subject": "Geometric topology",
+    "keywords": "Dehn filling, cosmetic surgery, systole, hyperbolic 3-manifolds, cone deformation",
+    "sourceCredit": "David Futer, Jessica S. Purcell and Saul Schleimer, Excluding cosmetic surgeries on hyperbolic 3-manifolds, Theorems 3.19 and 3.23",
+    "remainsOpen": "The theorem includes partial fillings and improves the published explicit cutoff for every positive systole. It gives a smaller shorter-slope search disk. Sharp cutoff constants and the classification of non-induced reversing hyperbolic fillings on the exact-ten census remain open here. Goerner, Haraway, Hoffman and Trnkova established the oriented census conclusion through eleven tetrahedra in their 22 September 2026 preprint. The project’s 5 December 2026 exceptional-filling classification (10.5281/zenodo.24868314) is a separate publication cited for context.",
+    "certificateSha256": "bb8031beb289360dfc59cc87eefe6b8d46f219d362c8a5c1cd82ee4bca255b84",
+    "references": [
+      {
+        "label": "David Futer, Jessica S. Purcell and Saul Schleimer, Excluding cosmetic surgeries on hyperbolic 3-manifolds, Theorems 3.19 and 3.23",
+        "url": "https://arxiv.org/abs/2403.10448v3"
+      },
+      {
+        "label": "David Futer, Jessica S. Purcell and Saul Schleimer, Effective bilipschitz bounds on drilling and filling (2022)",
+        "url": "https://doi.org/10.2140/gt.2022.26.1077"
+      },
+      {
+        "label": "Craig D. Hodgson and Steven P. Kerckhoff, The shape of hyperbolic Dehn surgery space (2008)",
+        "url": "https://doi.org/10.2140/gt.2008.12.1033"
+      },
+      {
+        "label": "Cameron McA. Gordon, Dehn surgery on knots, 1990 ICM lecture, Conjecture 6.1 (1991)",
+        "url": "https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM1990.1/ICM1990.1.ocr.pdf"
+      },
+      {
+        "label": "Robert Meyerhoff, A lower bound for the volume of hyperbolic 3-manifolds (1987)",
+        "url": "https://doi.org/10.4153/CJM-1987-053-6"
+      },
+      {
+        "label": "David Gabai, G. Robert Meyerhoff and Nathaniel Thurston, Homotopy hyperbolic 3-manifolds are hyperbolic (2003)",
+        "url": "https://doi.org/10.4007/annals.2003.157.335"
+      },
+      {
+        "label": "Friedhelm Waldhausen, On irreducible 3-manifolds which are sufficiently large (1968)",
+        "url": "https://doi.org/10.2307/1970594"
+      },
+      {
+        "label": "Gopal Prasad, Strong rigidity of Q-rank 1 lattices (1973)",
+        "url": "https://doi.org/10.1007/BF01418789"
+      },
+      {
+        "label": "Shana Yunsheng Li, The complete 10-tetrahedra census of orientable cusped hyperbolic 3-manifolds (v2, 4 March 2026)",
+        "url": "https://arxiv.org/abs/2512.02142v2"
+      },
+      {
+        "label": "Matthias Goerner, Robert C. Haraway III, Neil R. Hoffman and Maria Trnkova, Verified Length Spectrum and Margulis number for Hyperbolic 3-Manifolds (v1, 22 September 2026)",
+        "url": "https://arxiv.org/abs/2609.26663v1"
+      },
+      {
+        "label": "Qiuyu Ren, Families of cosmetic surgeries (2026)",
+        "url": "https://doi.org/10.1093/imrn/rnag273"
+      },
+      {
+        "label": "Tomás Correia, Exact-ten exceptional Dehn filling pairs (5 December 2026), project provenance",
+        "url": "https://doi.org/10.5281/zenodo.24868314"
+      }
+    ],
+    "files": [
+      {
+        "label": "Replay sources and certificates",
+        "url": "https://zenodo.org/records/24869280/files/sharper-dehn-filling-core-link-cutoff-sources.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "B", "importance_reason": "Full result under §2. For every complete orientable finite-volume cusped hyperbolic parent, the nine-row cutoff (from (9.96,55.75) to (30,36.5)) recognizes the primitive core link and restricts filling homeomorphisms below Futer–Purcell–Schleimer’s explicit (9.97,56) cutoff (JoCG 16 (2025), Theorem 3.19 and Lemma 3.21), and admits (L, σ) = (10.2, 0.124) missed by their refined Theorem 3.23.", "tier_reason": "Full result under §2. For every complete orientable finite-volume cusped hyperbolic parent, the nine-row cutoff (from (9.96,55.75) to (30,36.5)) recognizes the primitive core link and restricts filling homeomorphisms below Futer–Purcell–Schleimer’s explicit (9.97,56) cutoff (JoCG 16 (2025), Theorem 3.19 and Lemma 3.21), and admits (L, σ) = (10.2, 0.124) missed by their refined Theorem 3.23.", "status_before": "open_problem", "scope": "full", "classification": {"importance_tier": "B", "importance_reason": "Full result under §2. For every complete orientable finite-volume cusped hyperbolic parent, the nine-row cutoff (from (9.96,55.75) to (30,36.5)) recognizes the primitive core link and restricts filling homeomorphisms below Futer–Purcell–Schleimer’s explicit (9.97,56) cutoff (JoCG 16 (2025), Theorem 3.19 and Lemma 3.21), and admits (L, σ) = (10.2, 0.124) missed by their refined Theorem 3.23.", "tier_reason": "Full result under §2. For every complete orientable finite-volume cusped hyperbolic parent, the nine-row cutoff (from (9.96,55.75) to (30,36.5)) recognizes the primitive core link and restricts filling homeomorphisms below Futer–Purcell–Schleimer’s explicit (9.97,56) cutoff (JoCG 16 (2025), Theorem 3.19 and Lemma 3.21), and admits (L, σ) = (10.2, 0.124) missed by their refined Theorem 3.23.", "status_before": "open_problem", "scope": "full"}, "precedence": "first_known"}
+  },
+  {
     "slug": "frankl-union-closed-families-at-most-64",
     "title": "Frankl’s union-closed sets conjecture for families of at most 64 sets (computer-assisted)",
     "date": "2026-12-05",
