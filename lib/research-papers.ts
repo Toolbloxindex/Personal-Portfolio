@@ -28,6 +28,62 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "geodetic-blocks-diameter-three-order-30",
+    "title": "No 30-vertex geodetic block of diameter exactly three and minimum degree at least three",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T03:02:02Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24852047",
+    "summary": "No 30-vertex 2-connected geodetic graph has diameter exactly three and minimum degree at least three.",
+    "short_description": "No 30-vertex 2-connected geodetic graph has diameter exactly three and minimum degree at least three.",
+    "theorem": "There is no finite simple 2-connected graph on 30 vertices with a unique shortest path between each vertex pair, diameter exactly three, and minimum degree at least three.",
+    "claim_note": "Computer-verified by two implementations with a shared reduction. No Lean certificate or human expert verification.",
+    "aiUse": "OpenAI Codex (GPT-6 family) assisted the implementation, execution, literature checks, exposition and independent red-team review. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/83167d1dfd9a249b4a7fb8c5ce2cabbd154edbcf/research/geodetic-blocks-diameter-three-order-30",
+    "source": "literature",
+    "source_url": "https://doi.org/10.1016/j.ejc.2023.103886",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics",
+    "subject": "Graph theory",
+    "keywords": "geodetic graphs, diameter three, exhaustive search, graph census",
+    "sourceCredit": "Asaf Etgar and Nati Linial, Problem 1",
+    "remainsOpen": "Together with the published censuses through order 29, this makes 31 the lower bound for an example in Etgar and Linial’s Problem 1. Existence at larger orders remains open.",
+    "references": [
+      {
+        "label": "Asaf Etgar and Nati Linial, On the connectivity and diameter of geodetic graphs, Problem 1 (2024)",
+        "url": "https://doi.org/10.1016/j.ejc.2023.103886"
+      },
+      {
+        "label": "K. R. Parthasarathy and N. Srinivasan, Geodetic blocks of diameter three (1984)",
+        "url": "https://doi.org/10.1007/BF02579221"
+      },
+      {
+        "label": "Florian Stober and Armin Weiß, Geodetic Graphs: Experiments and New Constructions (2026)",
+        "url": "https://doi.org/10.37236/13950"
+      },
+      {
+        "label": "Tomás Correia, A computer-verified census of geodetic blocks of diameter three beyond order 25 (2026)",
+        "url": "https://doi.org/10.5281/zenodo.24845422"
+      }
+    ],
+    "files": [
+      {
+        "label": "Primary search transcripts",
+        "url": "https://zenodo.org/records/24852047/files/primary30.tar.gz?download=1"
+      },
+      {
+        "label": "Independent search transcripts",
+        "url": "https://zenodo.org/records/24852047/files/independent30.tar.gz?download=1"
+      },
+      {
+        "label": "Replay sources and evidence",
+        "url": "https://zenodo.org/records/24852047/files/geodetic-blocks-diameter-three-order-30-sources.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "C", "importance_reason": "Partial result of a Tier B problem under §2. Etgar and Linial ask whether a geodetic block of diameter exactly three and minimum degree at least three exists at any order (Problem 1, doi:10.1016/j.ejc.2023.103886). There are zero finite simple 2-connected geodetic graphs on 30 vertices with diameter exactly three and minimum degree at least three, extending the published census (doi:10.5281/zenodo.24845422) for Etgar–Linial Problem 1 (doi:10.1016/j.ejc.2023.103886).", "tier_reason": "Partial result of a Tier B problem under §2. Etgar and Linial ask whether a geodetic block of diameter exactly three and minimum degree at least three exists at any order (Problem 1, doi:10.1016/j.ejc.2023.103886). There are zero finite simple 2-connected geodetic graphs on 30 vertices with diameter exactly three and minimum degree at least three, extending the published census (doi:10.5281/zenodo.24845422) for Etgar–Linial Problem 1 (doi:10.1016/j.ejc.2023.103886).", "status_before": "open_problem", "scope": "partial"}
+  },
+  {
     "slug": "geodetic-blocks-diameter-three",
     "title": "A computer-verified census of geodetic blocks of diameter three beyond order 25",
     "date": "2026-12-04",
