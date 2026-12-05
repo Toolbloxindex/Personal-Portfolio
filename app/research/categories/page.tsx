@@ -25,7 +25,8 @@ export default function CategoriesPage() {
         <h2>C · Contributing</h2>
         <p>Covers a narrow result such as a catalogue formula, a special case, a correction, or exact values over a finite range.</p>
         <h2>D · Supporting</h2>
-        <p>Covers known results, including new proofs and formalizations of them, as well as degenerate cases and single-instance refutations of general claims.</p>
+        <p>Covers results already explicitly known or recorded as solved, new proofs and formalizations of known results, degenerate cases, and single-instance refutations of general claims.</p>
+        <p>An observed resolution gives the first explicit, fully attributed verification that a problem posed as open follows from published results. It sits one tier below an original full solution. An A-level problem becomes B and a B-level problem becomes C.</p>
         <h2>Partial results and badges</h2>
         <p>A partial result is placed one tier below what the full result would earn, with B as the highest possible tier. A formal statement narrower than the source claim is capped at C.</p>
         <p>Badges show the tier, how much of the original claim the result covers, and how the work was verified. Entries also show their publication date.</p>

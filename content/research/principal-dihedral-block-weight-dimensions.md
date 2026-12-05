@@ -1,6 +1,6 @@
 ## Attribution correction
 
-Version 4.0 corrects the attribution and classification of versions 2.0 and 3.0 to Tier D (known result). The metacyclic case follows from Benjamin Sambale’s numerical Alperin weight result (Corollary 8.2) and David A. Craven and Adam Glesser’s fusion classification (Theorems 1.1 and 5.3) by a short degree argument. The wreathed extension in version 3 follows by the same degree argument using Craven and Glesser’s wreathed fusion cases and the principal-block counts of Shigeo Koshitani, Caroline Lassueur and Benjamin Sambale (Theorems 3.2–3.3). The contribution is an explicit verification against Xin Huang and Hanxiao Li’s projected Brauer-idempotent formulation in Conjecture 1.2.
+Version 4.0 corrects the attribution of versions 2.0 and 3.0. The metacyclic result is Tier C under the observed-resolution rule. The metacyclic case follows from Benjamin Sambale’s numerical Alperin weight result (Corollary 8.2) and David A. Craven and Adam Glesser’s fusion classification (Theorems 1.1 and 5.3) by a short degree argument. The wreathed extension in version 3 follows by the same degree argument using Craven and Glesser’s wreathed fusion cases and the principal-block counts of Shigeo Koshitani, Caroline Lassueur and Benjamin Sambale (Theorems 3.2–3.3). The contribution is an explicit verification against Xin Huang and Hanxiao Li’s projected Brauer-idempotent formulation in Conjecture 1.2.
 
 ## The principal local calculation
 
