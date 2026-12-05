@@ -16,7 +16,8 @@ export default function CategoriesPage() {
       </header>
       <div className="prose proof-text">
         <h2>A · Major</h2>
-        <p>Fully settles a named or well-known open problem or conjecture with a documented history.</p>
+        <p>Fully settles a problem from a recognized curated list, a named conjecture, or a conjecture explicitly numbered in a research paper or arXiv preprint. The numbered-conjecture route requires at least one author with a permanent research or faculty position, past or present, or at least ten prior research publications.</p>
+        <p>Problem age, citations and publication venue do not affect Tier A.</p>
         <h2>B · Notable</h2>
         <p>Settles an open problem posed in a paper or by a named author, improves a published bound, or fully solves a nontrivial family left open by its source. This tier requires independent evidence of mathematical importance.</p>
         <h2>C · Contributing</h2>

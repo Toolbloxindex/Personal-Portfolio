@@ -59,7 +59,8 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
   const correctedClaim = claimCorrection ? `/research/corrections#correction-${claimCorrection.id}`
     : successor && proofPath(successor);
   const edition = release.commitment ? null : await getProofEdition(release, { archived: requiresInline && Boolean(correctedClaim), inline: requiresInline });
-  const pdf = edition?.pdf ?? await getZenodoProofPdf(release.doi);
+  const archivalPaper = address === "v1.68.0/a181198-order-two" ? "/research/a181198-order-two-v1.68.0.pdf" : undefined;
+  const pdf = edition?.pdf ?? archivalPaper ?? await getZenodoProofPdf(release.doi);
   const documents = edition?.written ?? [];
   const leanFiles = edition?.formal ?? [];
   const sourceCode = leanFiles.find(file => file.name === "proof.lean")?.source ?? source;
@@ -106,6 +107,7 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
       {release.source_url && <p><a href={release.source_url}>Original problem or result</a>{release.source_credit && ` · ${release.source_credit}`}</p>}
       {scope && scope !== sourceQuestion && <ProofMarkdown source={primarySource} documentLinks={documentLinks} preserveWording>{scope}</ProofMarkdown>}
       {claim !== (primary?.result || claim) && <ProofMarkdown preserveWording>{claim}</ProofMarkdown>}
+      {release.importance_tier === "A" && <p>{release.importance_reason}</p>}
       {!release.source_credit && sourceReference && <ProofMarkdown source={primarySource} documentLinks={documentLinks} preserveWording>{sourceReference}</ProofMarkdown>}
     </>}
     proof={revisedClaim && !requiresInline ? <>
