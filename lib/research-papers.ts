@@ -29,6 +29,55 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "moore-57-order-275-rank-four-sectors",
+    "title": "Rank-Four Rotating SmallGroup(275,3) Actions on the Degree-57 Moore Graph Force Mixed Rows into im(C−2I) and Restrict Chart Degrees When Quartics Are Absent",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T21:28:45Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24876052",
+    "summary": "At rank four, rotating order-275 actions force mixed rows into the moving-block image and restrict leaf chart degrees when quartics are absent.",
+    "short_description": "At rank four, rotating order-275 actions force mixed rows into the moving-block image and restrict leaf chart degrees when quartics are absent.",
+    "theorem": "Let a simple undirected strongly regular graph with parameters $(3250,57,0,1)$ admit a faithful action of $G=\\operatorname{SmallGroup}(275,3)=C_5\\times(C_{11}\\rtimes C_5)$ rotating the pentagon fixed by the order-11 subgroup $K$. Write $z$ for a generator of the central $C_5$. Choose the fixed-point-free complement $t$ that advances the pentagon by one edge, and the leaf base for which the leaf edges have labels $t^{\\pm2}$. Let $B=C-2I$ over $\\mathbf F_5$, with $C$ the compressed moving block and $V$ the mixed block. Assume $\\operatorname{rank} B=4$.\n\n1. Every row of $V$, regarded as a column, belongs to $\\operatorname{im}B$. One of the eight compressed rank-four matrices left by the matched-row cap is impossible, irrespective of the degrees of the leaf charts.\n2. If all ten central leaf charts have degree at most three, either exactly **five** are nonaffine and all five are quadratic, or **at least eight** are nonaffine and at least six are cubic. In the five-quadratic case, one stabilized matching edge requires the displacement-85 profile. With two matching edges, the new inverse-form test leaves precisely the two endpoints of one matching edge as candidates for the displacement-85 class, with the edge determined by the matrix and the squared quadratic coefficients. The displacement-125 profile passes this test in the two-edge case.",
+    "aiUse": "OpenAI Codex (GPT-6) derived the proof, implemented the exact tests and wrote the result on 5 December 2026 UTC. A separate OpenAI Codex (GPT-6) session independently reviewed it and wrote a third checker. OpenAI Codex prepared this edition. Tomás Correia takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/a14009983c5f15317c1c0c781e29293e72c9bf67/research/moore-57-order-275-rank-four-sectors",
+    "source": "literature",
+    "source_url": "https://yawara.github.io/moore57/orders/275.html",
+    "result_type": "bound",
+    "assurance": "lean_partial",
+    "subject_area": "05 Combinatorics",
+    "subject": "Graph theory",
+    "keywords": "degree-57 Moore graph, graph automorphisms, strongly regular graphs, equitable partitions",
+    "sourceCredit": "Yawara Ishida, order-275 tracker and problem context. Tomás Correia, statement author for this result.",
+    "remainsOpen": "These are necessary conditions. Rank three, the remaining rank-four patterns, the unrestricted action and the existence of the degree-57 Moore graph remain open.",
+    "references": [
+      {
+        "label": "Statement author: Tomás Correia",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/a14009983c5f15317c1c0c781e29293e72c9bf67/research/moore-57-order-275-rank-four-sectors/STATEMENT.md"
+      },
+      {
+        "label": "Yawara Ishida, degree-57 Moore graph tracker, order 275 (2026)",
+        "url": "https://yawara.github.io/moore57/orders/275.html"
+      },
+      {
+        "label": "Yawara Ishida, No involutions in the missing Moore graph, arXiv:2606.29183v2 (8 July 2026)",
+        "url": "https://arxiv.org/abs/2606.29183v2"
+      },
+      {
+        "label": "Martin Mačaj and Jozef Širáň, Search for properties of the missing Moore graph (2010)",
+        "url": "https://doi.org/10.1016/j.laa.2009.07.018"
+      }
+    ],
+    "proofSource": "code/Stage19Sectors.lean",
+    "certificateSha256": "0b326e7b615903446e022aaf654e9a3a9874eced96103b627a40a499ad2e2c60",
+    "files": [
+      {
+        "label": "Certificate, replay and source archive",
+        "url": "https://zenodo.org/records/24876052/files/moore-57-order-275-rank-four-sectors-sources.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. For Ishida’s open SmallGroup(275,3) action (https://yawara.github.io/moore57/orders/275.html), rank-four rotating quotients force all mixed rows into im(C−2I), excluding one of eight matrices, and in the t^±2 leaf coordinates with no quartics require exactly five quadratics or at least eight nonaffine charts including at least six cubics, with five quadratics forcing profile 85 at one matching edge and admitting profile 125 or just the two profile-85 indices of one edge in the inverse-form test at two edges.", "tier_reason": "Special case under §2. The formal statement is narrower than its source. For Ishida’s open SmallGroup(275,3) action (https://yawara.github.io/moore57/orders/275.html), rank-four rotating quotients force all mixed rows into im(C−2I), excluding one of eight matrices, and in the t^±2 leaf coordinates with no quartics require exactly five quadratics or at least eight nonaffine charts including at least six cubics, with five quadratics forcing profile 85 at one matching edge and admitting profile 125 or just the two profile-85 indices of one edge in the inverse-form test at two edges.", "status_before": "open_problem", "scope": "special_case", "claim_note": "The written theorem gives necessary conditions for rank-four rotating actions, with chart conclusions restricted to degree at most three. Lean covers scalar identities and a literal residue witness."}
+  },
+  {
     "slug": "boolean-12-cube-diameter-eight-fifteen",
     "title": "At most 15 parts of Hamming diameter at most seven for diameter-eight subsets of the Boolean 12-cube (computer-assisted)",
     "date": "2026-12-05",
