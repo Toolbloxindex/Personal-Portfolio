@@ -68,48 +68,61 @@ const papers: ResearchPaper[] = [
   },
   {
     "slug": "negami-fold14",
-    "title": "A computer-assisted exclusion of planar covers of K₁,₂,₂,₂ below fold 20",
-    "date": "2026-12-04",
-    "published_at": "2026-12-04T23:39:38Z",
-    "edition": "3.0",
-    sourceCredit: "Seiya Negami, with the previous bound by Annor, Nikolayevsky and Payne",
-    remainsOpen: "Higher even folds and the full planar cover conjecture remain open.",
-    references: [
-      { label: "Negami, The spherical genus and virtually planar graphs", url: "https://doi.org/10.1016/0012-365x(88)90090-8" },
-      { label: "Annor, Nikolayevsky and Payne, planar semi-cover reduction", url: "https://doi.org/10.1007/s00373-025-02983-w" },
-      { label: "Archdeacon and Richter, On the parity of planar covers", url: "https://doi.org/10.1002/jgt.3190140208" },
-      { label: "Correia, previous edition excluding folds below 18", url: "https://doi.org/10.5281/zenodo.24845436" },
-    ],
-    "doi": "10.5281/zenodo.24849683",
-    "previousDoi": "10.5281/zenodo.24845436",
-    "importance_tier": "B",
-    "importance_reason": "Improves the published lower bound from 18 to 20 for the base graph of Negami’s conjecture.",
-    "status_before": "conjecture",
+    "title": "A computer-assisted exclusion of 20-fold planar covers of K₁,₂,₂,₂",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T02:49:58Z",
+    "edition": "4.0",
+    "doi": "10.5281/zenodo.24851894",
+    "previousDoi": "10.5281/zenodo.24849683",
     "source": "literature",
-    "source_url": "https://doi.org/10.1007/s00373-025-02983-w",
+    "source_url": "https://doi.org/10.1016/0012-365x(88)90090-8",
     "result_type": "bound",
-    "scope": "partial",
     "assurance": "exact_computation",
     "subject_area": "05 Combinatorics",
     "subject": "Graph theory",
-    "keywords": "Negami planar cover semi-cover Tomás Correia",
-    "claim_note": "Computer-assisted result. The finite search is machine-checked by two implementations with replayable certificates. An independent AI red-team found no gap. Human expert review of the mathematical reduction and its code correspondence is pending.",
-    "short_description": "The graph K₁,₂,₂,₂ has no planar cover of positive fold below 20.",
-    "summary": "The graph K₁,₂,₂,₂ has no planar cover of positive fold below 20.",
-    "theorem": "There is no $18$-fold planar cover of $K_{1,2,2,2}$. Consequently, $K_{1,2,2,2}$ has no planar cover of positive fold less than $20$.",
-    "aiUse": "OpenAI Codex (GPT-6 family) derived the perimeter bound, implemented and ran the search, and drafted the exposition. An independent Codex session audited the previous checker bug, checked the cited results, reviewed the argument, replayed the certificates and performed independent spot tests. Claude directed the research stages. The author takes responsibility for the content as published.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/bbf2b9abe79d51c70b304abc5c943c3346722ffc/research/negami-fold14",
+    "keywords": "Negami conjecture, planar cover, semi-cover, topological graph theory, computer-assisted proof",
+    "claim_note": "Computer-assisted result. The finite computation was independently replayed and an independent AI red-team found no gap. Human expert review of the reduction and its correspondence to code is pending. The result uses no Lean proof.",
+    "summary": "The graph K₁,₂,₂,₂ has no planar cover of positive fold below 22.",
+    "short_description": "The graph K₁,₂,₂,₂ has no planar cover of positive fold below 22.",
+    "theorem": "There is no $20$-fold planar cover of $K_{1,2,2,2}$. Consequently, $K_{1,2,2,2}$ has no planar cover of positive fold less than $22$.",
+    "aiUse": "OpenAI Codex (GPT-6 family) developed and ran the finite search, drafted and prepared the paper, and, in a separate session, reviewed the reduction, replayed the certificates and ran independent disk spot checks. Claude directed the research stages. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/f95b434053abb808918101210bf0a9a9a43a6fda/research/negami-fold14",
+    "certificateSha256": "6ebf70042cd903f34733fbf3191b6b40fe81fed219b12d9a946d88b6b19c6741",
+    "sourceCredit": "Seiya Negami, with the previous journal bound by Annor, Nikolayevsky and Payne",
+    "remainsOpen": "Even folds from 22 onward and the full planar cover conjecture remain open.",
     "files": [
       {
         "label": "Download certificates and replay code",
-        "url": "https://zenodo.org/records/24849683/files/negami-fold18-certificates.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24851894/files/negami-fold20-certificates.tar.gz?download=1"
       },
       {
         "label": "Download the LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/24849683/files/negami-below-fold20-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24851894/files/negami-fold20-sources.tar.gz?download=1"
       }
     ],
-    "certificateSha256": "cd15961e9d955e238944773323205830518c731de5faa3b552e3ab1c65f88798"
+    "references": [
+      {
+        "label": "Negami, The spherical genus and virtually planar graphs",
+        "url": "https://doi.org/10.1016/0012-365x(88)90090-8"
+      },
+      {
+        "label": "Hliněný and Thomas, equivalence with the single-graph problem",
+        "url": "https://doi.org/10.1002/jgt.10177"
+      },
+      {
+        "label": "Archdeacon and Richter, On the parity of planar covers",
+        "url": "https://doi.org/10.1002/jgt.3190140208"
+      },
+      {
+        "label": "Annor, Nikolayevsky and Payne, 2025 lower bound and semi-cover reduction",
+        "url": "https://doi.org/10.1007/s00373-025-02983-w"
+      },
+      {
+        "label": "Annor, Nikolayevsky and Payne, 2026 structural restrictions",
+        "url": "https://arxiv.org/abs/2412.19560v3"
+      }
+    ],
+    ...{"importance_tier": "B", "importance_reason": "Partial result of a Tier A problem under §2. Excluding all finite planar covers of K_{1,2,2,2} would settle Negami's planar cover conjecture by the equivalence in Hliněný–Thomas, Corollary 1.5 and Theorem 1.6 (https://thomas.math.gatech.edu/PAP/cover.pdf#page=4). Excluding 20-fold planar covers of K_{1,2,2,2} raises the lower bound on positive cover fold from 20 (Correia Version 3, https://doi.org/10.5281/zenodo.24849683) to 22 by parity.", "tier_reason": "Partial result of a Tier A problem under §2. Excluding all finite planar covers of K_{1,2,2,2} would settle Negami's planar cover conjecture by the equivalence in Hliněný–Thomas, Corollary 1.5 and Theorem 1.6 (https://thomas.math.gatech.edu/PAP/cover.pdf#page=4). Excluding 20-fold planar covers of K_{1,2,2,2} raises the lower bound on positive cover fold from 20 (Correia Version 3, https://doi.org/10.5281/zenodo.24849683) to 22 by parity.", "status_before": "open_problem", "scope": "partial", "precedence": "first_known"}
   },
   {
     slug: "integer-complexity-a52",
