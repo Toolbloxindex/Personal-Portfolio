@@ -29,6 +29,68 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "bollen-conditions-online-graphic-rota",
+    "title": "Losing forest positions satisfying Bollen’s tests in online graphic Rota: a computer-assisted rank-five classification and lifts to every rank at least seven",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T12:35:54Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24862039",
+    "summary": "Bollen’s tests allow exactly seven losing position types at rank five and allow losing forest positions in every rank from seven onward.",
+    "short_description": "Bollen’s tests allow exactly seven losing position types at rank five and allow losing forest positions in every rank from seven onward.",
+    "theorem": "Rank five has a winning strategy from the empty position. Exactly seven orbits of losing forest positions pass Bollen’s three tests. All seven occur after three inputs and have prefixes passing the tests after every row. At each position some fourth tree allows an adaptive fifth-tree defeat against every fourth reply. For each of these fourth trees, every fixed fifth tree allows a joint completion. Losing forest tuples passing the tests exist with two inputs left in every rank at least seven, with legal prefixes realizing the final tuples in every even rank at least ten.",
+    "claim_note": "Machine-reviewed only. Rank five uses independently reproduced exact computation. The lift uses an independently AI-reviewed written proof and finite spot checks. Human expert review and Lean formalization remain outstanding.",
+    "aiUse": "OpenAI Codex (GPT-6 family) developed the reductions, proof, code and tests. Separate Codex sessions independently reviewed the result and prepared this edition. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/6a0b9377ac272820896a97eb5320c6b3e99904a8/research/bollen-conditions-online-graphic-rota",
+    "proofSource": "BOLLEN-CONDITIONS.md",
+    "source": "literature",
+    "source_url": "https://pure.tue.nl/ws/portalfiles/portal/47000103/784914-1.pdf#page=45",
+    "result_type": "disproof_counterexample",
+    "assurance": "written_reviewed",
+    "subject_area": "05 Combinatorics",
+    "subject": "Graph theory",
+    "keywords": "Rota’s basis conjecture, graphic matroids, online algorithms, spanning trees, exact computation",
+    "sourceCredit": "Guus P. Bollen, thesis Chapter 5, p. 38 after Conjecture 5.9",
+    "remainsOpen": "Full negative answer to Guus Bollen’s question about completeness of (5.1), (5.2) and (5.4) for a winning continuation. The rank-five existence result is a special case of the general existence question. The exhibited rank-five histories can be avoided by a winning strategy. In the larger ranks, the three tests hold at the endpoint of the constructed prefixes. Rank six for the completeness question, other higher-rank prefix realizations, and graphic online existence from the empty state in general remain open here.",
+    "certificateSha256": "922fad64344541f0978681511b53b2af533359c59f52a210b77a4637945b45e8",
+    "references": [
+      {
+        "label": "Guus P. Bollen (31 August 2014), Chapter 5, printed pp. 29–39",
+        "url": "https://pure.tue.nl/ws/portalfiles/portal/47000103/784914-1.pdf#page=45"
+      },
+      {
+        "label": "Guus P. Bollen and Jan Draisma (2015), Question 2.1 and Theorem 2.3",
+        "url": "https://doi.org/10.1007/s10801-014-0562-1"
+      },
+      {
+        "label": "Philip Hall (1935), Theorem 1",
+        "url": "https://doi.org/10.1112/jlms/s1-10.37.26"
+      },
+      {
+        "label": "Rosa Huang and Gian-Carlo Rota (1994), original written conjecture",
+        "url": "https://doi.org/10.1016/0012-365X(94)90114-7"
+      },
+      {
+        "label": "Anant Asthana and Shreev Goyal (1 November 2023), Conjecture 1.1 and §5",
+        "url": "https://arxiv.org/abs/2310.19242v2"
+      },
+      {
+        "label": "Markus Kirchweger, Manfred Scheucher and Stefan Szeider (2022), §§1.2 and 5.1",
+        "url": "https://doi.org/10.4230/LIPIcs.SAT.2022.4"
+      }
+    ],
+    "files": [
+      {
+        "label": "Download certificates and replay code",
+        "url": "https://zenodo.org/records/24862039/files/bollen-conditions-online-graphic-rota-certificates.tar.gz?download=1"
+      },
+      {
+        "label": "Download LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24862039/files/bollen-conditions-online-graphic-rota-sources.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "B", "importance_reason": "Full result under §2. Bollen’s 2014 thesis, Chapter 5 p. 38, asks whether (5.1), (5.2) and (5.4) characterize success, and the result gives seven reachable adaptive losses at rank five despite a winning empty state and admissible losses in every rank at least seven, with legal prefix realizations at even ranks at least ten (https://pure.tue.nl/ws/portalfiles/portal/47000103/784914-1.pdf#page=45).", "tier_reason": "Full result under §2. Bollen’s 2014 thesis, Chapter 5 p. 38, asks whether (5.1), (5.2) and (5.4) characterize success, and the result gives seven reachable adaptive losses at rank five despite a winning empty state and admissible losses in every rank at least seven, with legal prefix realizations at even ranks at least ten (https://pure.tue.nl/ws/portalfiles/portal/47000103/784914-1.pdf#page=45).", "status_before": "open_problem", "scope": "full", "precedence": "first_known"}
+  },
+  {
     "slug": "generalized-conway-r5-infinite-concordance-order",
     "title": "Every nonzero twist of the generalized Conway knots C₅,ₙ has infinite smooth concordance order: a computer-assisted proof",
     "date": "2026-12-05",
