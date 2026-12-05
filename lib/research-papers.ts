@@ -29,6 +29,71 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "unique-minimum-triangulation-odd-lens-spaces-l3n1",
+    "title": "The unique minimum triangulation of L(3n,1) for odd n ≥ 7",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T22:51:47Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24877453",
+    "summary": "For odd n ≥ 7, every smallest triangulation of L(3n,1) is combinatorially isomorphic to its minimal layered triangulation.",
+    "short_description": "For odd n ≥ 7, every smallest triangulation of L(3n,1) is combinatorially isomorphic to its minimal layered triangulation.",
+    "theorem": "**Theorem 1.** For every odd $n\\ge7$, all generalized face-paired triangulations of $L(3n,1)$ with $3n-3$ tetrahedra are combinatorially isomorphic to its minimal layered triangulation. By [HS26, Theorem 1.1], $3n-3$ is the minimum. The proof below also applies for $n\\ge2$ without the parity restriction.\n\n**Theorem 2.** Let $n\\ge5$ be odd and put $m=(n-1)/2$. From any minimal triangulation of $L(3n,2)$, one can reach a minimal triangulation $T$ by a sequence of $4$–$4$ moves, each strictly reducing the number of mod-three zero edges. For each such normalized $T$ as defined below the canonical fold is norm-maximizing, its cut surface is connected, and all its bindings have one boundary component of degree three. Its capped cut surface has genus $G\\in\\{0,1\\}$. The case $G=0$ forces $T$ and the starting triangulation to be minimal layered. In the case $G=1$ the graph defined in §3 has first Betti number two and $m-1$ vertices, and all the twisted-handle fixed point terms have the same sign. The theorem leaves the existence of this genus-one case open.",
+    "proofSource": "unique-minimum-triangulation-odd-lens-spaces-l3n1.tex",
+    "claim_note": "Machine-reviewed only. An independent AI reviewed the written proof and replayed finite checks. Human specialist verification and Lean formalization remain outstanding.",
+    "aiUse": "Codex (OpenAI GPT-6) assisted the derivation, writing and code. A separate Codex session performed the independent mathematical review and finite checks. OpenAI gpt-6.2-sol assisted the cited signature estimate. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/fd85ce047883feddb8ddac019faa1aab72d93701/research/unique-minimum-triangulation-odd-lens-spaces-l3n1",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/0805.2425v1#page=2",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "57 Manifolds and cell complexes",
+    "subject": "3-manifolds",
+    "keywords": "lens spaces, minimal triangulations, folded surfaces, equivariant signature",
+    "sourceCredit": "William Jaco, Hyam Rubinstein and Stephan Tillmann, Conjecture 4. William Hobkirk and Jonathan Spreer, §4 item 1.",
+    "remainsOpen": "This is partial progress on the layered-triangulation conjecture. The existence of the genus-one case for odd L(3n,2) remains open, as does the general lens-space conjecture. The sharp counts are due to Hobkirk and Spreer for L(3n,1) and to the cited 5 December 2026 paper for odd L(3n,2).",
+    "references": [
+      {
+        "label": "Jaco, Rubinstein and Tillmann (2009), Conjecture 4, Theorem 1, §2.5 and Lemma 14",
+        "url": "https://arxiv.org/pdf/0805.2425v1#page=2"
+      },
+      {
+        "label": "Hobkirk and Spreer (2026), Theorem 1.1 and §4 item 1",
+        "url": "https://arxiv.org/html/2611.41185v1#S4"
+      },
+      {
+        "label": "Hobkirk (2026), Lemma 4.8 and Theorem 4.21",
+        "url": "https://arxiv.org/pdf/2610.09422v1"
+      },
+      {
+        "label": "Burton (2007), Theorems 4.4 and 4.5",
+        "url": "https://people.smp.uq.edu.au/BenjaminBurton/papers/burton07-enumeration.pdf#page=13"
+      },
+      {
+        "label": "Correia (5 December 2026), Theorems 1–2 and §§3–5",
+        "url": "https://doi.org/10.5281/zenodo.24876721"
+      },
+      {
+        "label": "Jaco and Rubinstein (2006), §6, p. 54",
+        "url": "https://arxiv.org/pdf/math/0603601v1#page=54"
+      },
+      {
+        "label": "Jaco and Rubinstein (2003), Theorem 6.1",
+        "url": "https://arxiv.org/pdf/math/0207158#page=72"
+      },
+      {
+        "label": "Matveev (2007), §2.3.3 E",
+        "url": "https://doi.org/10.1007/978-3-540-45899-9"
+      }
+    ],
+    "files": [
+      {
+        "label": "Sources and replay evidence",
+        "url": "https://zenodo.org/records/24877453/files/unique-minimum-triangulation-odd-lens-spaces-l3n1-sources.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "B", "importance_reason": "Partial result of a Tier A problem under §2. Jaco–Rubinstein–Tillmann Conjecture 4, arXiv v1 p. 2 and journal p. 158, asserts layered minimality for lens spaces and uniqueness of the minimum except for S³, RP³ and L(3,1) (https://arxiv.org/pdf/0805.2425v1#page=2). For all odd n≥7 the minimal layered triangulation of L(3n,1) is the unique minimum up to combinatorial isomorphism, as predicted by Jaco–Rubinstein–Tillmann Conjecture 4, and for odd n≥5 the L(3n,2) equality analysis leaves only the stated genus-one alternative to layeredness (https://arxiv.org/pdf/0805.2425v1#page=2).", "tier_reason": "Partial result of a Tier A problem under §2. Jaco–Rubinstein–Tillmann Conjecture 4, arXiv v1 p. 2 and journal p. 158, asserts layered minimality for lens spaces and uniqueness of the minimum except for S³, RP³ and L(3,1) (https://arxiv.org/pdf/0805.2425v1#page=2). For all odd n≥7 the minimal layered triangulation of L(3n,1) is the unique minimum up to combinatorial isomorphism, as predicted by Jaco–Rubinstein–Tillmann Conjecture 4, and for odd n≥5 the L(3n,2) equality analysis leaves only the stated genus-one alternative to layeredness (https://arxiv.org/pdf/0805.2425v1#page=2).", "status_before": "conjecture", "scope": "partial", "precedence": "first_known"}
+  },
+  {
     "slug": "character-table-derived-length-order-bound",
     "title": "Finite soluble groups of derived lengths two and four with identical character tables have order at least 32,768",
     "date": "2026-12-05",
