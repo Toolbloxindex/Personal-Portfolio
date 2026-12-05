@@ -29,6 +29,55 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "moore-57-order-275-four-chart-matching",
+    "title": "Exactly Four Nonaffine Central Leaf Charts Force an Empty Stabilized Matching in a Faithful SmallGroup(275,3) Action on an srg(3250,57,0,1) Rotating the C11-Fixed Pentagon",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T18:29:13Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24869909",
+    "summary": "Exactly four nonaffine central leaf charts force an empty stabilized matching in the rotating order-275 action.",
+    "short_description": "Exactly four nonaffine central leaf charts force an empty stabilized matching in the rotating order-275 action.",
+    "theorem": "Let a simple undirected strongly regular graph with parameters $(3250,57,0,1)$ admit a faithful action of $G=C_5\\times(C_{11}\\rtimes C_5)=\\operatorname{SmallGroup}(275,3)$ rotating the pentagon fixed by its order-11 subgroup. Use the [rotating quotient](https://github.com/Toolbloxindex/solved-problems/blob/main/research/moore-57-order-275-four-chart-matching/ORDER275-ROTATING-QUOTIENT.md) and [central leaf charts](https://github.com/Toolbloxindex/solved-problems/blob/main/research/moore-57-order-275-four-chart-matching/ORDER275-NONAFFINE-CHARTS.md). If exactly four of the ten regular far orbits have nonaffine central leaf charts, then the stabilized matching $X$ is empty. In particular, using the project's [earlier four-chart bound](https://doi.org/10.5281/zenodo.24868573), a nonempty $X$ requires at least five nonaffine central leaf charts. The case of exactly four with $X=0$, the group-action problem, and the existence of the graph remain unresolved.",
+    "aiUse": "OpenAI gpt-6.2-sol high via the Responses API produced the derivation, search code, checks and write-up on 5 December 2026 UTC. A separate session of the same model independently reviewed the argument and reproduced the finite checks. OpenAI Codex prepared this edition. Tomás Correia takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/8f0a19d9d0093d66aa7cbd17a3f1740de3004927/research/moore-57-order-275-four-chart-matching",
+    "source": "literature",
+    "source_url": "https://yawara.github.io/moore57/orders/275.html",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "05 Combinatorics",
+    "subject": "Graph theory",
+    "keywords": "degree-57 Moore graph, graph automorphisms, strongly regular graphs, equitable partitions",
+    "sourceCredit": "Yawara Ishida, order-275 tracker and problem context. Tomás Correia, statement author for this result.",
+    "remainsOpen": "The four-chart case with an empty matching, the unrestricted rotating action, and the existence of the degree-57 Moore graph remain open.",
+    "references": [
+      {
+        "label": "Yawara Ishida, Moore (57, 2) tracker, order 275 (2026)",
+        "url": "https://yawara.github.io/moore57/orders/275.html"
+      },
+      {
+        "label": "Yawara Ishida, No involutions in the missing Moore graph, arXiv:2606.29183v2 (8 July 2026)",
+        "url": "https://arxiv.org/abs/2606.29183v2"
+      },
+      {
+        "label": "Martin Mačaj and Jozef Širáň, Search for properties of the missing Moore graph (2010)",
+        "url": "https://doi.org/10.1016/j.laa.2009.07.018"
+      },
+      {
+        "label": "Tomás Correia, Four-chart lower bound (5 December 2026, project provenance)",
+        "url": "https://doi.org/10.5281/zenodo.24868573"
+      }
+    ],
+    "proofSource": "code/stage14_slots.py",
+    "certificateSha256": "8e5e6ef98ec6827c2596e62e9c8a6d221394a71169076847d81529c0e5230899",
+    "files": [
+      {
+        "label": "Certificate, replay and source archive",
+        "url": "https://zenodo.org/records/24869909/files/moore-57-order-275-four-chart-matching-sources.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. For Ishida’s open SmallGroup(275,3) action on srg(3250,57,0,1) (https://yawara.github.io/moore57/orders/275.html), any faithful action rotating the C11-fixed pentagon and having exactly four nonaffine central leaf charts among its ten regular far orbits has an empty stabilized matching; with Correia’s earlier bound (https://doi.org/10.5281/zenodo.24868573), a nonempty matching requires at least five.", "tier_reason": "Special case under §2. The formal statement is narrower than its source. For Ishida’s open SmallGroup(275,3) action on srg(3250,57,0,1) (https://yawara.github.io/moore57/orders/275.html), any faithful action rotating the C11-fixed pentagon and having exactly four nonaffine central leaf charts among its ten regular far orbits has an empty stabilized matching; with Correia’s earlier bound (https://doi.org/10.5281/zenodo.24868573), a nonempty matching requires at least five.", "status_before": "open_problem", "scope": "special_case", "claim_note": "Only the nonempty-matching subcase with exactly four nonaffine charts is excluded here; the unrestricted rotating action remains open."}
+  },
+  {
     "slug": "faithful-self-similarity-three-generator-class-three",
     "title": "Faithful first-level-transitive self-similarity for torsion-free nilpotent groups of class three on at most three generators",
     "date": "2026-12-05",
