@@ -30,6 +30,7 @@ export type ResearchPaper = Pick<ProofClassification,
 const papers: ResearchPaper[] = [
   {
     "slug": "centrally-symmetric-four-polytope-edges",
+    "proofSource": "paper/centrally-symmetric-four-polytope-edges.tex",
     "title": "Centrally symmetric four-polytopes: at most 7n²/16 − n/2 − r(4−r)/4 edges for even n ≥ 12, and a computer-assisted exact maximum of 56 at n = 12",
     "date": "2026-12-05",
     "published_at": "2026-12-05T15:10:32Z",
