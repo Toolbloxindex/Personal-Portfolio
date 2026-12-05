@@ -289,12 +289,12 @@ const papers: ResearchPaper[] = [
   },
   {
     "slug": "negami-fold14",
-    "title": "A computer-assisted exclusion of 22-fold planar covers of K₁,₂,₂,₂",
+    "title": "A computer-assisted exclusion of 24-fold planar covers of K₁,₂,₂,₂",
     "date": "2026-12-05",
-    "published_at": "2026-12-05T03:48:30Z",
-    "edition": "5.0",
-    "doi": "10.5281/zenodo.24852498",
-    "previousDoi": "10.5281/zenodo.24851894",
+    "published_at": "2026-12-05T06:23:58Z",
+    "edition": "6.0",
+    "doi": "10.5281/zenodo.24854580",
+    "previousDoi": "10.5281/zenodo.24852498",
     "source": "literature",
     "source_url": "https://doi.org/10.1016/0012-365x(88)90090-8",
     "result_type": "bound",
@@ -303,22 +303,22 @@ const papers: ResearchPaper[] = [
     "subject": "Graph theory",
     "keywords": "Negami conjecture, planar cover, semi-cover, topological graph theory, computer-assisted proof",
     "claim_note": "Computer-assisted result. An independent AI red-team reviewed the reduction and replayed the finite computation. Human expert review and Lean verification remain outstanding.",
-    "summary": "The graph K₁,₂,₂,₂ has no 22-fold planar cover, raising the lower bound on positive fold to 24.",
-    "short_description": "The graph K₁,₂,₂,₂ has no 22-fold planar cover, raising the lower bound on positive fold to 24.",
-    "theorem": "There is no $22$-fold planar cover of $K_{1,2,2,2}$. If $K_{1,2,2,2}$ has a finite planar cover, its fold is an even integer at least $24$.",
-    "aiUse": "OpenAI Codex (GPT-6 family) extended the reduction, implemented and ran the search, and prepared the exposition. In a separate session, Codex reviewed the reduction, replayed the computation and ran independently implemented checks. Claude directed the research stages. The author takes responsibility for the content as published.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/b6869576d36b887a33174623e5db119d184e0aaa/research/negami-fold14",
-    "certificateSha256": "bfdb8f3a8117b3f8493bc40c7f1221e3e69af07cdeb235ba3ff99aae60e599aa",
-    "sourceCredit": "Seiya Negami posed the conjecture. Annor, Nikolayevsky and Payne established the journal bound of 14. Correia Version 4 gave the previous published bound of 22.",
-    "remainsOpen": "Even folds from 24 onward and the full planar cover conjecture remain open.",
+    "summary": "The graph K₁,₂,₂,₂ has no 24-fold planar cover, raising the lower bound on positive fold to 26.",
+    "short_description": "The graph K₁,₂,₂,₂ has no 24-fold planar cover, raising the lower bound on positive fold to 26.",
+    "theorem": "There is no $24$-fold planar cover of $K_{1,2,2,2}$. If $K_{1,2,2,2}$ has a finite planar cover, its fold is an even integer at least $26$.",
+    "aiUse": "OpenAI Codex (GPT-6 family) extended the reduction, implemented and ran the exact computation, and drafted the exposition. In a separate session, Codex reviewed the reduction, replayed the computation and ran independently implemented checks. Codex prepared the publication. Claude directed the research stages. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/6afbd0a6211185f1bd708d0eafed6dd3e1be8a63/research/negami-fold14",
+    "certificateSha256": "c9300caf6cb059d394f5e6555eea4dfa0ed4eb4284c26a1ac21cf5839b82df29",
+    "sourceCredit": "Seiya Negami posed the conjecture. Annor, Nikolayevsky and Payne established the journal bound of 14. Correia Version 5 gave the previous published bound of 24.",
+    "remainsOpen": "Even folds from 26 onward and the full planar cover conjecture remain open.",
     "files": [
       {
         "label": "Download certificates and replay code",
-        "url": "https://zenodo.org/records/24852498/files/negami-fold22-certificates.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24854580/files/negami-fold24-certificates.tar.gz?download=1"
       },
       {
         "label": "Download the LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/24852498/files/negami-fold22-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24854580/files/negami-fold24-sources.tar.gz?download=1"
       }
     ],
     "references": [
@@ -343,11 +343,11 @@ const papers: ResearchPaper[] = [
         "url": "https://arxiv.org/abs/2412.19560v3"
       },
       {
-        "label": "Correia Version 4, previous lower bound of 22",
-        "url": "https://doi.org/10.5281/zenodo.24851894"
+        "label": "Correia Version 5, previous lower bound of 24",
+        "url": "https://doi.org/10.5281/zenodo.24852498"
       }
     ],
-    ...{"importance_tier": "B", "importance_reason": "Partial result of a Tier A problem under §2. Excluding all finite planar covers of K_{1,2,2,2} is equivalent to Negami's planar cover conjecture by Hliněný–Thomas, Corollary 1.5 and Theorem 1.6 (https://thomas.math.gatech.edu/PAP/cover.pdf#page=4). Excluding 22-fold planar covers of K_{1,2,2,2} raises its published lower bound on positive planar-cover fold from 22 (Correia Version 4, https://doi.org/10.5281/zenodo.24851894) to 24 by Archdeacon–Richter parity (https://doi.org/10.1002/jgt.3190140208).", "tier_reason": "Partial result of a Tier A problem under §2. Excluding all finite planar covers of K_{1,2,2,2} is equivalent to Negami's planar cover conjecture by Hliněný–Thomas, Corollary 1.5 and Theorem 1.6 (https://thomas.math.gatech.edu/PAP/cover.pdf#page=4). Excluding 22-fold planar covers of K_{1,2,2,2} raises its published lower bound on positive planar-cover fold from 22 (Correia Version 4, https://doi.org/10.5281/zenodo.24851894) to 24 by Archdeacon–Richter parity (https://doi.org/10.1002/jgt.3190140208).", "status_before": "open_problem", "scope": "partial", "precedence": "first_known"}
+    ...{"importance_tier": "B", "importance_reason": "Partial result of a Tier A problem under §2. Excluding all finite planar covers of K_{1,2,2,2} is equivalent to Negami's planar cover conjecture by Hliněný–Thomas, Corollary 1.5 and Theorem 1.6 (https://thomas.math.gatech.edu/PAP/cover.pdf#page=4). Excluding 24-fold planar covers of K_{1,2,2,2} raises its published lower bound on positive planar-cover fold from 24 (Correia Version 5, https://doi.org/10.5281/zenodo.24852498) to 26 by Archdeacon–Richter parity (https://doi.org/10.1002/jgt.3190140208).", "tier_reason": "Partial result of a Tier A problem under §2. Excluding all finite planar covers of K_{1,2,2,2} is equivalent to Negami's planar cover conjecture by Hliněný–Thomas, Corollary 1.5 and Theorem 1.6 (https://thomas.math.gatech.edu/PAP/cover.pdf#page=4). Excluding 24-fold planar covers of K_{1,2,2,2} raises its published lower bound on positive planar-cover fold from 24 (Correia Version 5, https://doi.org/10.5281/zenodo.24852498) to 26 by Archdeacon–Richter parity (https://doi.org/10.1002/jgt.3190140208).", "status_before": "open_problem", "scope": "partial", "precedence": "first_known"}
   },
   {
     slug: "integer-complexity-a52",
