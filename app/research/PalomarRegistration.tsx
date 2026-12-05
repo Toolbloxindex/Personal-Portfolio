@@ -10,7 +10,7 @@ const idPattern = /^PALOMAR-\d{4}-\d{2}-\d{2}-\d{6}$/;
 let feed: Promise<StatusFeed> | undefined;
 
 function registryLink(record?: Status) {
-  if (record?.status !== "registered" || typeof record.id !== "string" || !idPattern.test(record.id)) return;
+  if (record?.status?.toLowerCase() !== "registered" || typeof record.id !== "string" || !idPattern.test(record.id)) return;
   const url = new URL("https://palomar-registry.org/entry.html");
   url.searchParams.set("id", record.id);
   if (record.url) {
