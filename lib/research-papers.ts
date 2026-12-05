@@ -29,6 +29,60 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "frankl-union-closed-families-at-most-64",
+    "title": "Frankl’s union-closed sets conjecture for families of at most 64 sets (computer-assisted)",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T17:46:04Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24869125",
+    "summary": "A union-closed family of at most 64 distinct finite sets with nonempty union has a point in at least half its members.",
+    "short_description": "A union-closed family of at most 64 distinct finite sets with nonempty union has a point in at least half its members.",
+    "theorem": "Every union-closed family of at most 64 distinct finite sets with nonempty union has an element occurring in at least half its members.",
+    "claim_note": "Machine-reviewed only. Independent AI review and exact certificate replay support the computer-assisted written proof. The written reductions have not been checked by a human expert or verified in Lean. The general conjecture remains open.",
+    "aiUse": "OpenAI Responses API (GPT-6.2 Sol, high reasoning) assisted the mathematical reductions, code, checks, exposition and independent review. OpenAI Codex prepared the release.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/03207609011564cc75c1ded66e4bcb3c2297c227/research/frankl-union-closed-families-at-most-64",
+    "source": "literature",
+    "proofSource": "frankl-union-closed-families-at-most-64.tex",
+    "certificateSha256": "e173a2db816f397add87cd685db84c73dc2ca0dc82b2e542bc1268addcbaa2d7",
+    "source_url": "https://doi.org/10.5281/zenodo.24386036",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "Combinatorics",
+    "subject": "Combinatorics (general)",
+    "keywords": "union-closed sets, Frankl conjecture, extremal set theory, SAT certificates",
+    "sourceCredit": "Péter Frankl (original conjecture, 1979). Tomás Correia (exact theorem and article).",
+    "remainsOpen": "The general conjecture remains open beyond 64 members.",
+    "references": [
+      {
+        "label": "Yancheng Jason Peng, Frankl’s union-closed sets conjecture for families of at most 62 sets (2026)",
+        "url": "https://doi.org/10.5281/zenodo.24386036"
+      },
+      {
+        "label": "Jean-Claude Renaud, Is the union-closed sets conjecture the best possible? (1991)",
+        "url": "https://doi.org/10.1017/S1446788700034236"
+      },
+      {
+        "label": "Bojan Vučković and Miodrag Živković, The 12-element case of Frankl’s conjecture (2017)",
+        "url": "https://ipsitransactions.org/journals/papers/tir/2017jan/p9.pdf"
+      },
+      {
+        "label": "Henning Bruhn and Oliver Schaudt, The journey of the union-closed sets conjecture (2013)",
+        "url": "https://arxiv.org/abs/1309.3297v2"
+      }
+    ],
+    "files": [
+      {
+        "label": "CNFs and LRAT certificates",
+        "url": "https://zenodo.org/records/24869125/files/frankl-union-closed-families-at-most-64-certificates.tar.gz?download=1"
+      },
+      {
+        "label": "Paper sources and review evidence",
+        "url": "https://zenodo.org/records/24869125/files/frankl-union-closed-families-at-most-64-sources.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "B", "importance_reason": "Full result under §2. Every union-closed family of at most 64 distinct finite sets with nonempty union has an element occurring in at least half its members, improving Yancheng Jason Peng’s unrestricted bound of 62 (doi:10.5281/zenodo.24386036, Theorem 1.1 and §9, which leaves size 63 unfinished).", "tier_reason": "Full result under §2. Every union-closed family of at most 64 distinct finite sets with nonempty union has an element occurring in at least half its members, improving Yancheng Jason Peng’s unrestricted bound of 62 (doi:10.5281/zenodo.24386036, Theorem 1.1 and §9, which leaves size 63 unfinished).", "status_before": "open_problem", "scope": "full", "classification": {"importance_tier": "B", "importance_reason": "Full result under §2. Every union-closed family of at most 64 distinct finite sets with nonempty union has an element occurring in at least half its members, improving Yancheng Jason Peng’s unrestricted bound of 62 (doi:10.5281/zenodo.24386036, Theorem 1.1 and §9, which leaves size 63 unfinished).", "tier_reason": "Full result under §2. Every union-closed family of at most 64 distinct finite sets with nonempty union has an element occurring in at least half its members, improving Yancheng Jason Peng’s unrestricted bound of 62 (doi:10.5281/zenodo.24386036, Theorem 1.1 and §9, which leaves size 63 unfinished).", "status_before": "open_problem", "scope": "full"}}
+  },
+  {
     "slug": "online-rota-known-rank-five-ternary-nine-parallel-classes",
     "title": "Irrevocable placement of five sequential bases into five labelled basis columns in known rank-five ternary matroids with at most nine nonloop parallel classes",
     "date": "2026-12-05",
