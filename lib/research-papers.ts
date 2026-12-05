@@ -29,6 +29,52 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "boolean-12-cube-diameter-eight-short-triangle",
+    "title": "At most 13 parts of diameter at most seven for same-parity diameter-eight subsets of the Boolean 12-cube with a compatible side-four anchor triangle and at most two nonadjacent singly incident points",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T20:41:37Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24874652",
+    "summary": "Same-parity diameter-eight subsets of the Boolean 12-cube split into at most 13 smaller parts under a side-four anchor triangle condition.",
+    "short_description": "Same-parity diameter-eight subsets of the Boolean 12-cube split into at most 13 smaller parts under a side-four anchor triangle condition.",
+    "theorem": "Let S be a subset of the Boolean 12-cube of Hamming diameter exactly eight whose words all have the same weight parity. Suppose three words a, b and c of that parity have pairwise Hamming distance four, and every point of S is within Hamming distance eight of each anchor. The anchors may lie outside S. Let E be the set of points of S at Hamming distance eight from exactly one anchor. If E has at most two points, with Hamming distance at most six when both occur, then S partitions into at most 13 parts, each of Hamming diameter at most seven.",
+    "claim_note": "Machine-reviewed only. An independent AI session reviewed the written reduction and replayed the finite checks. Human expert review and Lean formalization remain pending.",
+    "aiUse": "OpenAI Codex (GPT-6 family, exact model variant and effort unavailable) assisted the mathematical reduction, search, code and exposition. A separate Codex session independently reviewed the result on 5 December 2026. OpenAI Codex prepared this edition and replayed the certificates.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/8d89fce6e55cd487794482ed4b47f02202f70ea3/research/boolean-12-cube-diameter-eight-short-triangle",
+    "source": "literature",
+    "source_url": "https://doi.org/10.1007/3-540-45506-x_12",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "52 Convex and discrete geometry",
+    "subject": "Discrete geometry",
+    "keywords": "Borsuk problem, Boolean cube, Hamming distance, certified graph coloring, diameter graphs, side-four anchor triangles",
+    "sourceCredit": "Günter M. Ziegler posed the parameterized 0/1-Borsuk question in 2001, following Karol Borsuk’s 1933 Euclidean partition problem. Tomás Correia is credited for this special-case statement.",
+    "remainsOpen": "The unrestricted Borsuk(12;8) problem and optimality of the 13-part bound remain open here.",
+    "references": [
+      {
+        "label": "Günter M. Ziegler, Coloring Hamming Graphs, Optimal Binary Codes, and the 0/1-Borsuk Problem in Low Dimensions (2001), §§2–3",
+        "url": "https://doi.org/10.1007/3-540-45506-x_12"
+      },
+      {
+        "label": "Igor Batmanov and Vsevolod Voronov, The Borsuk Problem for Subsets of the Vertices of the Boolean Cube in Dimensions 10 and 11 (2026), Theorem 1, Propositions 4 and 7, and §3",
+        "url": "https://arxiv.org/abs/2504.01233v2"
+      },
+      {
+        "label": "Igor Batmanov and Vsevolod Voronov, BorsukResearch dimension-12 diameter-eight search driver (24 April 2026)",
+        "url": "https://github.com/igorbat/BorsukResearch/blob/c65aca081457d449c530371581b3d3c23aca1748/cpp_bool_cube_n10_n11_n12/experiments/v2_n12k8.cpp"
+      }
+    ],
+    "proofSource": "proof.tex",
+    "certificateSha256": "2ca0ffb7408811123e2037310adf0575a9d485ffd5dc104d91f9a05088042a39",
+    "files": [
+      {
+        "label": "Certificates and replay source",
+        "url": "https://zenodo.org/records/24874652/files/boolean-12-cube-diameter-eight-short-triangle-sources-and-certificates.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. The 13-part diameter-at-most-seven bound for same-parity exact-diameter-eight subsets of the Boolean 12-cube with three same-parity anchors at pairwise distance four and within eight of every input point, and at most two input points at distance eight from exactly one anchor with mutual distance at most six when both occur, is a structural case of Günter M. Ziegler’s Borsuk(12;8), §§2–3, https://doi.org/10.1007/3-540-45506-x_12.", "tier_reason": "Special case under §2. The formal statement is narrower than its source. The 13-part diameter-at-most-seven bound for same-parity exact-diameter-eight subsets of the Boolean 12-cube with three same-parity anchors at pairwise distance four and within eight of every input point, and at most two input points at distance eight from exactly one anchor with mutual distance at most six when both occur, is a structural case of Günter M. Ziegler’s Borsuk(12;8), §§2–3, https://doi.org/10.1007/3-540-45506-x_12.", "status_before": "open_problem", "scope": "special_case", "classification": {"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. The 13-part diameter-at-most-seven bound for same-parity exact-diameter-eight subsets of the Boolean 12-cube with three same-parity anchors at pairwise distance four and within eight of every input point, and at most two input points at distance eight from exactly one anchor with mutual distance at most six when both occur, is a structural case of Günter M. Ziegler’s Borsuk(12;8), §§2–3, https://doi.org/10.1007/3-540-45506-x_12.", "tier_reason": "Special case under §2. The formal statement is narrower than its source. The 13-part diameter-at-most-seven bound for same-parity exact-diameter-eight subsets of the Boolean 12-cube with three same-parity anchors at pairwise distance four and within eight of every input point, and at most two input points at distance eight from exactly one anchor with mutual distance at most six when both occur, is a structural case of Günter M. Ziegler’s Borsuk(12;8), §§2–3, https://doi.org/10.1007/3-540-45506-x_12.", "status_before": "open_problem", "scope": "special_case", "claim_note": "The written theorem adds common parity and a compatible side-four triangle of possibly external anchors with at most two nonadjacent singly incident points to the arbitrary exact-diameter input at (12,8) in the source."}}
+  },
+  {
     "slug": "moore-57-order-275-quartic-charts",
     "title": "Zero or at Least Four Quartic Central Leaf Charts in a Faithful SmallGroup(275,3) Action Rotating the Order-11 Fixed Pentagon of an srg(3250,57,0,1)",
     "date": "2026-12-05",
