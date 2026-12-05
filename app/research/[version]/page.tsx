@@ -6,7 +6,7 @@ import { JsonLd } from "@/app/research/JsonLd";
 import { classificationLabels } from "@/lib/proof-catalogue";
 import { requireInlineProof } from "@/lib/proof-sections";
 import { researchPaperStructuredData } from "@/lib/proof-seo";
-import { researchPapers, researchPaperPath, researchPaperPdf } from "@/lib/research-papers";
+import { archivedResearchPapers, researchPapers, researchPaperPath, researchPaperPdf } from "@/lib/research-papers";
 import { pageMetadata, siteAuthor, siteUrl } from "@/lib/site-metadata";
 import ProofMarkdown from "../ProofMarkdown";
 import ResearchEntry from "../ResearchEntry";
@@ -15,14 +15,15 @@ export const dynamic = "force-static";
 export const dynamicParams = false;
 
 type Params = { version: string };
+const editions = [...researchPapers, ...archivedResearchPapers];
 
 export function generateStaticParams() {
-  return researchPapers.map(paper => ({ version: paper.slug }));
+  return editions.map(paper => ({ version: paper.slug }));
 }
 
 async function findPaper(params: Promise<Params>) {
   const { version } = await params;
-  const paper = researchPapers.find(entry => entry.slug === version);
+  const paper = editions.find(entry => entry.slug === version);
   if (!paper) notFound();
   return paper;
 }
@@ -52,12 +53,14 @@ export default async function ResearchPaperPage({ params }: { params: Promise<Pa
     requireInlineProof([proof], paper.slug);
   }
   const proofSource = paper.proofSource && `${paper.repository.replace("/tree/", "/blob/")}/${paper.proofSource}`;
+  const earlierPaper = archivedResearchPapers.find(entry => entry.doi === paper.previousDoi);
   return <ResearchEntry entry={paper} description={paper.short_description} path={researchPaperPath(paper)} sourceCode={paper.repository}
     pdf={pdf} doi={paper.doi} edition={paper.edition} extra={paper.files}
     result={<ProofMarkdown preserveWording>{paper.theorem}</ProofMarkdown>}
     scope={<>
       <p><a href={paper.source_url}>Original problem or result</a> · {paper.sourceCredit}</p>
       <p>{paper.short_description} {paper.remainsOpen}</p>
+      <p>{paper.importance_reason}</p>
     </>}
     proof={<>
       <div data-inline-proof={requiresInline ? "true" : undefined} data-proof-source={proofSource}>
@@ -73,6 +76,7 @@ export default async function ResearchPaperPage({ params }: { params: Promise<Pa
     references={<ul>
       {paper.references.map(({ label, url }) => <li key={url}><a href={url}>{label}</a></li>)}
       {paper.previousDoi && <li><a href={`https://doi.org/${paper.previousDoi}`}>Earlier edition on Zenodo</a></li>}
+      {earlierPaper && <li><a href={researchPaperPath(earlierPaper)}>Earlier paper on this site</a></li>}
     </ul>}
     credits={<><p>Paper and statement by {siteAuthor.name}.</p><p>{paper.aiUse}</p></>}>
     <JsonLd value={researchPaperStructuredData(paper)} />

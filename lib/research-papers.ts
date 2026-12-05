@@ -237,7 +237,7 @@ const papers: ResearchPaper[] = [
         "url": "https://zenodo.org/records/24861299/files/generalized-conway-odd-prime-certificates.tar.gz?download=1"
       }
     ],
-    ...{"importance_tier": "C", "importance_reason": "Partial result of a Tier B problem under §2. Golla–Pinzón-Caicedo’s Conjecture 1.4 (arXiv:2609.22378v1, Figure 2) asks for infinite smooth concordance order throughout the nontrivial range r≥3 and n≠0 beyond Theorem 1.3, up to r↦−r−1 and with the unknot exceptions of arXiv:2009.00522 §3 removed. Stage 8 Theorems 1–2 and Proposition 3 extend the odd-prime one-seed criterion to every r≥2, give infinite smooth concordance order for all 3≤r≤14 and n≠0, and establish the characteristic-three defects, characteristic-five rescues and r=8 parity statement within Golla–Pinzón-Caicedo’s Figure 2 family (arXiv:2609.22378v1).", "tier_reason": "Partial result of a Tier B problem under §2. Golla–Pinzón-Caicedo’s Conjecture 1.4 (arXiv:2609.22378v1, Figure 2) asks for infinite smooth concordance order throughout the nontrivial range r≥3 and n≠0 beyond Theorem 1.3, up to r↦−r−1 and with the unknot exceptions of arXiv:2009.00522 §3 removed. Stage 8 Theorems 1–2 and Proposition 3 extend the odd-prime one-seed criterion to every r≥2, give infinite smooth concordance order for all 3≤r≤14 and n≠0, and establish the characteristic-three defects, characteristic-five rescues and r=8 parity statement within Golla–Pinzón-Caicedo’s Figure 2 family (arXiv:2609.22378v1).", "status_before": "conjecture", "scope": "partial", "precedence": "first_known"}
+    ...{"importance_tier": "B", "importance_reason": "Full result under §2. The odd-prime criterion adds complete rows r=7–14 to the project’s earlier r=3–6 proofs, giving infinite smooth concordance order for every nonzero twist in the r=3–14 family of Golla and Pinzón-Caicedo’s Conjecture 1.4.", "tier_reason": "Full result under §2. The odd-prime criterion adds complete rows r=7–14 to the project’s earlier r=3–6 proofs, giving infinite smooth concordance order for every nonzero twist in the r=3–14 family of Golla and Pinzón-Caicedo’s Conjecture 1.4.", "status_before": "conjecture", "scope": "full", "precedence": "first_known"}
   },
   {
     "slug": "generalized-conway-r4-nonzero-twists",
@@ -675,6 +675,7 @@ const papers: ResearchPaper[] = [
     "claim_note": "Machine-reviewed only. Independent AI review reproduced all 100 witness relations on 531,441 states and rejected 18 altered controls. Human expert and Lean verification remain outstanding. The review did not rerun the full fold-30 branch traversals.",
     "aiUse": "OpenAI Codex (GPT-6 family) reconstructed the witness, developed the structural reductions, wrote and ran checkers, prepared the exposition and independently red-teamed the result. Claude directed the campaign. OpenAI Codex prepared this edition. The author takes responsibility for the content as published.",
     "repository": "https://github.com/Toolbloxindex/solved-problems/tree/7ba1ea5e6c666cfd0a614541b634cd23bbe68be9/research/negami-fold14",
+    "proofSource": "edition-v7/PROOF.md",
     "source": "literature",
     "source_url": "https://doi.org/10.1016/0012-365X(88)90090-8",
     "result_type": "bound",
@@ -682,7 +683,7 @@ const papers: ResearchPaper[] = [
     "subject_area": "05 Combinatorics",
     "subject": "Graph theory",
     "keywords": "Negami conjecture, planar cover, graph theory, computer-assisted proof",
-    "sourceCredit": "Seiya Negami posed the planar cover conjecture. Statement for this edition by Tomás Correia. Josse van Dobben de Bruyn announced six-divisibility on 23 June 2025 at GEMS for joint work with David E. Roberson, with credit to related work by Slofstra and Zhang. The archived witness is an independent reconstruction of the announced result. The original proof route was unavailable for comparison. With Version 6, the announcement already implies the bound of 30. Version 7 credits the 2025 announcement, which already excludes folds 14, 16, 20, 22, 26 and 28. Earlier editions retain their version DOIs, including the independent exclusions at folds 18 and 24.",
+    "sourceCredit": "Seiya Negami posed the planar cover conjecture. Statement for this edition by Tomás Correia. Josse van Dobben de Bruyn announced six-divisibility on 23 June 2025 at GEMS for joint work with David E. Roberson, with credit to related work by Slofstra and Zhang. The archived witness is an independent reconstruction of the announced result. The original proof route was unavailable for comparison. The announced divisibility and the project’s exclusions at folds 18 and 24 together give the fold-30 lower bound. Version 7 credits the 2025 announcement, which already excludes folds 14, 16, 20, 22, 26 and 28. Earlier editions retain their version DOIs, including the independent exclusions at folds 18 and 24.",
     "remainsOpen": "Fold 30 and the existence of a finite planar cover remain open.",
     "references": [
       {
@@ -690,7 +691,7 @@ const papers: ResearchPaper[] = [
         "url": "https://doi.org/10.1016/0012-365X(88)90090-8"
       },
       {
-        "label": "Josse van Dobben de Bruyn and David E. Roberson, six-divisibility announcement at GEMS (23 June 2025)",
+        "label": "Josse van Dobben de Bruyn and David E. Roberson, Harmonic homomorphisms, leaking non-abelian flows, and Negami’s conjecture, GEMS 2025 (23 June), talk presented by van Dobben de Bruyn",
         "url": "https://www.savbb.sk/conf/gems25/abstracts.html"
       },
       {
@@ -700,6 +701,14 @@ const papers: ResearchPaper[] = [
       {
         "label": "Dan Archdeacon and R. Bruce Richter, On the parity of planar covers (1990)",
         "url": "https://doi.org/10.1002/jgt.3190140208"
+      },
+      {
+        "label": "Dickson Y. B. Annor, Yuri Nikolayevsky and Michael S. Payne, K₁,₂,₂,₂ has no n-fold planar cover for n < 14 (2025)",
+        "url": "https://doi.org/10.1007/s00373-025-02983-w"
+      },
+      {
+        "label": "Tomás Correia, Version 5, exclusion at fold 18 carried forward (2026)",
+        "url": "https://doi.org/10.5281/zenodo.24852498"
       },
       {
         "label": "Tomás Correia, Version 6, exclusion below fold 26 (2026)",
@@ -713,7 +722,7 @@ const papers: ResearchPaper[] = [
       }
     ],
     "certificateSha256": "2ffc527f714649544ac86a7936d8ee0a5669cb6de4cb395cd40c88ff9f2160d5",
-    ...{"importance_tier": "D", "importance_reason": "Known mathematics (§2). Every finite planar cover of K_{1,2,2,2} has fold at least 30 by the six-divisibility theorem announced at GEMS in 2025 (https://www.savbb.sk/conf/gems25/abstracts.html) and the Version 6 bound of 26 (https://doi.org/10.5281/zenodo.24854580).", "tier_reason": "Known mathematics (§2). Every finite planar cover of K_{1,2,2,2} has fold at least 30 by the six-divisibility theorem announced at GEMS in 2025 (https://www.savbb.sk/conf/gems25/abstracts.html) and the Version 6 bound of 26 (https://doi.org/10.5281/zenodo.24854580).", "status_before": "known_result", "scope": "partial", "precedence": "superseded"}
+    ...{"importance_tier": "B", "importance_reason": "Partial result of a Tier A problem under §2. Ruling out all finite planar covers of this graph would settle Negami’s planar cover conjecture (Hliněný–Thomas, Corollary 1.5 and Theorem 1.6). The fold-30 lower bound improves the published bound of 14 (Annor, Nikolayevsky and Payne) and needs the project's exclusions at folds 18 and 24 together with the external GEMS 2025 six-divisibility theorem.", "tier_reason": "Partial result of a Tier A problem under §2. Ruling out all finite planar covers of this graph would settle Negami’s planar cover conjecture (Hliněný–Thomas, Corollary 1.5 and Theorem 1.6). The fold-30 lower bound improves the published bound of 14 (Annor, Nikolayevsky and Payne) and needs the project's exclusions at folds 18 and 24 together with the external GEMS 2025 six-divisibility theorem.", "status_before": "conjecture", "scope": "partial", "precedence": "first_known"}
   },
   {
     slug: "integer-complexity-a52",
@@ -763,3 +772,57 @@ export function researchPaperPath({ slug }: ResearchPaper) {
 export function researchPaperPdf(paper: ResearchPaper) {
   return `${researchPaperPath(paper)}.pdf`;
 }
+
+export const archivedResearchPapers: ResearchPaper[] = [
+  {
+    "slug": "generalized-conway-r3-infinite-concordance-order-v2",
+    "title": "A one-seed criterion for generalized Conway knots and infinite smooth concordance order for r = 3–6, every nonzero twist",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T11:01:09Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.24860291",
+    "previousDoi": "10.5281/zenodo.24856509",
+    "summary": "Every generalized Conway knot with 3 ≤ r ≤ 6 and nonzero twist has infinite smooth concordance order by a one-seed criterion.",
+    "short_description": "Every generalized Conway knot with 3 ≤ r ≤ 6 and nonzero twist has infinite smooth concordance order by a one-seed criterion.",
+    "theorem": "Let $C_{r,n}$ be the generalized Conway knot in the left panel of Figure 2 of Golla and Pinzón-Caicedo. For integers $r\\ge2$ and $n<0$, let $V_{r,n}=\\widetilde{\\mathrm{Kh}}(C_{r,n};\\mathbb F_3)$ in Sano’s convention, with the reduced unknot in grading $(0,0)$. Write $E=\\mathsf e$, of bidegree $(-2,4)$, and $\\delta=q+2h$.\n\n1. The homology of the horizontal-smoothing column and $V_{r,n}$ vanish on $\\delta=0$ in homological degrees $h<-1$.\n2. At fixed $r$, the target dimensions and ranks of $E\\colon V_{r,n}^{2,-4}\\to V_{r,n}^{0,0}$ and $E^2\\colon V_{r,n}^{3,-6}\\to V_{r,n}^{-1,2}$ are independent of $n<0$. If both maps are surjective at $n=-1$, then every $C_{r,n}$ with $n\\ne0$ has infinite order in smooth knot concordance.\n3. For every integer $3\\le r\\le6$ and every integer $n\\ne0$, $C_{r,n}$ has infinite order in smooth knot concordance. Every positive connected-sum multiple therefore fails to bound a smooth disk in $B^4$.\n4. For integers $r\\ge2$ and $n\\ne0$, the Jones polynomial of $C_{r,n}$ has breadth $4r+2|n|$.",
+    "claim_note": "Computer-assisted written proof with independent AI review and exact finite checks. Human expert verification and Lean formalization remain pending.",
+    "aiUse": "OpenAI Codex (GPT-6) developed the proof, code and exposition, and reviewed the proof and replayed the certificates in a separate session. Codex prepared this edition. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/a9ec4b59b7164260bf910a5f6c40f4e1410b08b1/research/generalized-conway-r3-infinite-concordance-order/v2",
+    "proofSource": "STAGE-7-UNIFORM.md",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2609.22378v1",
+    "result_type": "exact_values",
+    "assurance": "written_reviewed",
+    "subject_area": "57 Manifolds and cell complexes",
+    "subject": "Knot theory",
+    "keywords": "generalized Conway knots, smooth concordance order, Khovanov homology",
+    "sourceCredit": "Marco Golla and Juanita Pinzón-Caicedo posed Conjecture 1.4. The statement here uses their Figure 2 (left) and Sano’s reduced grading.",
+    "remainsOpen": "The two seed surjections for r ≥ 7 remain open here. The parameter symmetry r ↦ −r−1 covers the other nontrivial branches, and mirroring changes the sign of n.",
+    "references": [
+      {
+        "label": "Marco Golla and Juanita Pinzón-Caicedo, The Conway knot has infinite order in smooth concordance (2026), Conjecture 1.4 and Figure 2",
+        "url": "https://arxiv.org/abs/2609.22378v1"
+      },
+      {
+        "label": "Taketo Sano, y-ified Khovanov homology, Koszul duality, and knot concordance (2026)",
+        "url": "https://arxiv.org/abs/2612.02249v1"
+      },
+      {
+        "label": "Dror Bar-Natan, Fast Khovanov Homology Computations (2006 preprint), Lemmas 4.1–4.2",
+        "url": "https://arxiv.org/abs/math/0606318v1"
+      },
+      {
+        "label": "Nathan M. Dunfield, Robert Lipshitz and Dirk Schütz, Local equivalence and refinements of Rasmussen’s s-invariant (2025 preprint), Lemma 2.15",
+        "url": "https://arxiv.org/abs/2312.09114v3"
+      }
+    ],
+    "certificateSha256": "b44736fdfbc7a1d4b403215dc7744b5b49980cce6b01405e121f07c812225cfa",
+    "files": [
+      {
+        "label": "Full proof, certificates and replay code",
+        "url": "https://zenodo.org/records/24860291/files/generalized-conway-one-seed-certificates.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "B", "importance_reason": "Full result under §2. The uniform one-seed criterion and the new r=6 row give infinite smooth concordance order for every nonzero twist in the r=3–6 family of Golla and Pinzón-Caicedo’s Conjecture 1.4, incorporating the project's earlier r=3–5 proofs.", "tier_reason": "Full result under §2. The uniform one-seed criterion and the new r=6 row give infinite smooth concordance order for every nonzero twist in the r=3–6 family of Golla and Pinzón-Caicedo’s Conjecture 1.4, incorporating the project's earlier r=3–5 proofs.", "status_before": "conjecture", "scope": "full", "precedence": "first_known"}
+  },
+];
