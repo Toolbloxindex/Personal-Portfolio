@@ -609,7 +609,7 @@ const papers: ResearchPaper[] = [
     "theorem": "For each c in {43,45} and every integer j ≥ 0, there is a reduced fraction in (0,1) with denominator 7^(c·2^j) whose canonical simple continued fraction has at least two digits, all in {1,2,3,4,5}, with first and last in {2,3,4}.",
     "claim_note": "Machine-reviewed only. Lean verifies the two full existence theorems and independent AI review checked statement fidelity. Human expert verification is pending.",
     "aiUse": "OpenAI gpt-6.2-sol high in separate Responses API sessions assisted search, formalization, arithmetic checks, exposition and independent review. OpenAI Codex prepared and verified this edition. The author takes responsibility for the content as published.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/641fa8dee8c3dec8fbf5e75f7f43f328c7b58374/research/zaremba-seven-exponent-45/v2",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/4b94306b0b210dacac612d731d52b5fb6762a8e8/research/zaremba-seven-exponent-45/v2",
     "proofSource": "lean/SevenRays.lean",
     "source": "literature",
     "source_url": "https://mathdiscoveries.org/results/zaremba-powers-of-7",
