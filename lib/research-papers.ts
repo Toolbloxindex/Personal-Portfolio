@@ -29,6 +29,54 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "directed-spine-forest-balance",
+    "title": "The 1/3 equality cases for directed-spine cover forests and strict balance for pendant stems with an outward leaf before the join and an inward leaf at it",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T19:30:59Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24871654",
+    "summary": "Non-chain cover forests with directed spines and pendant leaves have four balance-1/3 forms. A specified pendant stem forces strict balance.",
+    "short_description": "Non-chain cover forests with directed spines and pendant leaves have four balance-1/3 forms. A specified pendant stem forces strict balance.",
+    "theorem": "For a finite poset $P$ let $p(a,b)$ be the probability that $a$ precedes $b$ in a uniform random linear extension. Its balance constant is $\\delta(P)=\\max_{a\\ne b}\\min(p(a,b),1-p(a,b))$, with an empty maximum set to zero. Direct the cover edges upward. Write $C_k$ for a $k$-element chain, $\\sqcup$ for disjoint union, and $\\oplus$ for ordinal sum.\n\n**Theorem.** (1) Suppose the cover graph of a finite poset contains a directed cover path $x_1<\\cdots<x_n<t$, $n\\ge1$, and a leaf $w$ outside the path with cover $w<t$. Every neighbor of $x_i$ off that path is a leaf of the whole undirected cover graph. At least one of those leaves is above its attachment vertex $x_i$. Then $\\delta(P)>1/3$. For $n\\ge6$,\n$$\n\\delta(P)\\ge \\frac{565}{1642}>\\frac13 .\n$$\nThe rest of the cover graph may attach at $t$ with any orientation. Both claims hold for the order dual.\n\n**Theorem.** (2) Suppose $P$ is a finite non-chain cover forest in which every component has a directed cover path such that every vertex off the path is a leaf adjacent to the path. A path consisting of one vertex is allowed. Then $\\delta(P)\\ge1/3$, with equality up to isomorphism precisely for\n$$\nT,\\qquad T\\oplus C_k,\\qquad C_k\\oplus T,\\qquad T\\oplus C_k\\oplus T,\n\\qquad T=C_2\\sqcup C_1,\\quad k\\ge1.\n$$\nThis determines the indicated restriction of Anish Gupta's Question 17. The full cover-forest equality problem and Gupta's general question remain open here.",
+    "claim_note": "Machine-reviewed only. Independent AI review checked the written proofs and replayed 7,407 exact rational inequalities across 1,299 short-stem patterns. Human expert and Lean verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6) assisted literature screening, derivation, implementation and exposition. A separate Codex (GPT-6) session independently reviewed the proofs and replayed the finite checks. OpenAI Codex prepared this edition.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/277e81fec67d65dc0a233debd22cf31f240551cd/research/directed-spine-forest-balance",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/2607.23926v2",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "Combinatorics",
+    "subject": "Combinatorics (general)",
+    "keywords": "posets, cover forests, linear extensions, balance constants",
+    "sourceCredit": "Anish Gupta, Question 17 (30 July 2026). Tomás Correia, statement author for this result.",
+    "remainsOpen": "Gupta verified necessity through order 14 and all-orders attainment. Zaguia proved the closed lower bound for all non-chain cover forests. Unrestricted cover-forest equality and the question for all finite posets remain open here.",
+    "references": [
+      {
+        "label": "Anish Gupta, Balance Constants, Majority Cycles, and the Gold Partition Conjecture through Fourteen Elements (30 July 2026), Proposition 3 and Question 17",
+        "url": "https://arxiv.org/abs/2607.23926v2"
+      },
+      {
+        "label": "Imed Zaguia, The 1/3–2/3 Conjecture for Ordered Sets whose Cover Graph is a Forest (2019), Theorem 6",
+        "url": "https://arxiv.org/abs/1610.00809v3"
+      },
+      {
+        "label": "Nanjie Ma, A sharp 8/21 balance gap for series-parallel posets, generating functions of Cov(2,2) series-parallel orders, and plane Hasse drawings of bounded degree (23 November 2026), §§2–3",
+        "url": "https://doi.org/10.5281/zenodo.24484692"
+      },
+      {
+        "label": "Tomás Correia, Balance above 1/3 in cover trees with exactly one strict split–join pair, and equality in cover forests with at most one per component (5 December 2026), §6",
+        "url": "https://doi.org/10.5281/zenodo.24866713"
+      }
+    ],
+    "files": [
+      {
+        "label": "Replay source and finite check outputs",
+        "url": "https://zenodo.org/records/24871654/files/directed-spine-forest-balance-sources.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. A pendant stem with an outward leaf before its terminal join and a separate inward leaf at that join forces δ>1/3 and δ≥565/1642 for at least six preterminal path vertices, and non-chain directed-spine cover forests have δ≥1/3 with equality exactly for T, T⊕C_k, C_k⊕T and T⊕C_k⊕T for T=C₂⊔C₁ and k≥1, settling this restriction of Anish Gupta’s Question 17 (https://arxiv.org/abs/2607.23926v2).", "tier_reason": "Special case under §2. The formal statement is narrower than its source. A pendant stem with an outward leaf before its terminal join and a separate inward leaf at that join forces δ>1/3 and δ≥565/1642 for at least six preterminal path vertices, and non-chain directed-spine cover forests have δ≥1/3 with equality exactly for T, T⊕C_k, C_k⊕T and T⊕C_k⊕T for T=C₂⊔C₁ and k≥1, settling this restriction of Anish Gupta’s Question 17 (https://arxiv.org/abs/2607.23926v2).", "status_before": "open_problem", "scope": "special_case", "classification": {"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. A pendant stem with an outward leaf before its terminal join and a separate inward leaf at that join forces δ>1/3 and δ≥565/1642 for at least six preterminal path vertices, and non-chain directed-spine cover forests have δ≥1/3 with equality exactly for T, T⊕C_k, C_k⊕T and T⊕C_k⊕T for T=C₂⊔C₁ and k≥1, settling this restriction of Anish Gupta’s Question 17 (https://arxiv.org/abs/2607.23926v2).", "tier_reason": "Special case under §2. The formal statement is narrower than its source. A pendant stem with an outward leaf before its terminal join and a separate inward leaf at that join forces δ>1/3 and δ≥565/1642 for at least six preterminal path vertices, and non-chain directed-spine cover forests have δ≥1/3 with equality exactly for T, T⊕C_k, C_k⊕T and T⊕C_k⊕T for T=C₂⊔C₁ and k≥1, settling this restriction of Anish Gupta’s Question 17 (https://arxiv.org/abs/2607.23926v2).", "status_before": "open_problem", "scope": "special_case", "claim_note": "Gupta asks about all finite posets, whereas the equality theorem requires a cover forest with a directed cover spine and only pendant leaves off it in each component, and the local strictness theorem and its dual require the stated pendant stem."}}
+  },
+  {
     "slug": "boolean-12-cube-diameter-eight-triangle-free",
     "title": "A 13-part diameter-seven bound for exact diameter-eight subsets of the Boolean 12-cube with triangle-free distance-eight graphs",
     "date": "2026-12-05",
