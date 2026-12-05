@@ -29,6 +29,76 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "character-table-derived-length-order-bound",
+    "title": "Finite soluble groups of derived lengths two and four with identical character tables have order at least 32,768",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T22:51:39Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24877472",
+    "summary": "Finite soluble groups of derived lengths two and four with identical ordinary character tables must have order at least 32,768.",
+    "short_description": "Finite soluble groups of derived lengths two and four with identical ordinary character tables must have order at least 32,768.",
+    "theorem": "Let G and H be finite soluble groups of derived lengths exactly two and four, respectively, with identical ordinary complex character tables up to independent row and column permutations. Their common order is at least 32,768. If both are p-groups, p⁵ divides the order of the abelianization of H and their common order is at least p¹⁵.",
+    "claim_note": "Machine-reviewed only. An independent AI session reviewed the written proof and replayed exact GAP controls. Human expert and Lean verification are pending.",
+    "aiUse": "OpenAI Responses API (GPT-6.2 Sol) assisted proof development, source checks, GAP controls and exposition. Separate OpenAI Codex (GPT-6) sessions performed independent review and prepared this edition. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/2cba96b78f660e82a813a0e071c836b095342f80/research/character-table-derived-length-order-bound",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/1401.0300v51#page=165",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "20 Group theory and generalizations",
+    "subject": "Character theory",
+    "keywords": "character tables, derived length, finite soluble groups, Clifford theory, finite p-groups",
+    "sourceCredit": "Sandro Mattarei, Kourovka Notebook, 21st edition, problem 20.55, p. 165",
+    "remainsOpen": "Partial result for Kourovka Notebook problem 20.55. The existence of such pairs and sharpness of the lower bounds remain open. The finite controls check examples and the universe of pairs is covered by the written argument.",
+    "proofSource": "paper/character-table-derived-length-order-bound.tex",
+    "certificateSha256": "ea9d93be701c29dc85b9acbbf4f41a66ac9e5dc780cc95351f57d8eac4c7a876",
+    "references": [
+      {
+        "label": "Sandro Mattarei, Kourovka Notebook, 21st edition, problem 20.55, p. 165",
+        "url": "https://arxiv.org/pdf/1401.0300v51#page=165"
+      },
+      {
+        "label": "Sandro Mattarei, Warwick thesis (1992), Question 7.4.3, p. 136",
+        "url": "https://wrap.warwick.ac.uk/id/eprint/109415/1/WRAP_Theses_Mattarei_1992.pdf#page=139"
+      },
+      {
+        "label": "Sandro Mattarei, Warwick thesis (1992), Lemma 3.2.1(i)–(iii)",
+        "url": "https://wrap.warwick.ac.uk/id/eprint/109415/1/WRAP_Theses_Mattarei_1992.pdf#page=39"
+      },
+      {
+        "label": "William Cocke, Steve Goldstein and Michael Stemper (2019), Example 1.1 and §4.1, Table 3",
+        "url": "https://arxiv.org/abs/1907.07633v1"
+      },
+      {
+        "label": "Michael C. Slattery (1988), Theorem A and Proposition 2.12",
+        "url": "https://doi.org/10.1017/S0017089500007266"
+      },
+      {
+        "label": "Susan Evans-Riley (2001), pp. 171–172",
+        "url": "https://doi.org/10.1017/S0004972700019791"
+      },
+      {
+        "label": "W. J. Wong (1964), Theorem 1",
+        "url": "https://doi.org/10.1017/S1446788700023375"
+      },
+      {
+        "label": "Csaba Schneider (2006), Lemma 2.1(a)",
+        "url": "https://doi.org/10.5486/PMD.2006.3591"
+      }
+    ],
+    "files": [
+      {
+        "label": "GAP controls and replay",
+        "url": "https://zenodo.org/records/24877472/files/character-table-derived-length-order-bound-controls.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24877472/files/character-table-derived-length-order-bound-sources.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "B", "importance_reason": "Partial result of a Tier A problem under §2. Sandro Mattarei asks whether finite soluble groups of derived lengths exactly two and four can have identical character tables in the 21st Kourovka Notebook, problem 20.55, printed p. 165. Orbit-degree obstruction Theorem 1 excludes finite soluble ordinary-table 2/4 pairs through order 32767 and forces p^5 to divide the abelianization order and common order at least p^15 for p-group pairs, extending the range through 16383 implied by Slattery Theorem A, Evans-Riley pp. 171–172 and the Mattarei mixed-order argument.", "tier_reason": "Partial result of a Tier A problem under §2. Sandro Mattarei asks whether finite soluble groups of derived lengths exactly two and four can have identical character tables in the 21st Kourovka Notebook, problem 20.55, printed p. 165. Orbit-degree obstruction Theorem 1 excludes finite soluble ordinary-table 2/4 pairs through order 32767 and forces p^5 to divide the abelianization order and common order at least p^15 for p-group pairs, extending the range through 16383 implied by Slattery Theorem A, Evans-Riley pp. 171–172 and the Mattarei mixed-order argument.", "status_before": "open_problem", "scope": "partial"}
+  },
+  {
     "slug": "frobenius-order-lower-bound-for-norm-prime-class-counts",
     "title": "A superlinear order lower bound for odd-order abelian-kernel Frobenius groups at almost all Eisenstein-norm prime class counts",
     "date": "2026-12-05",
