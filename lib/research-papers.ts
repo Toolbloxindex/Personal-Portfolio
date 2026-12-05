@@ -40,7 +40,7 @@ const papers: ResearchPaper[] = [
     "theorem": "Every eleven-point subset of the closed unit square contains a triangle of ordinary area at most 221/5000.",
     "claim_note": "Computer-verified by exhaustive exact replay and independently machine-reviewed. The reviewer replayed the same checker and used separate oracles for the partition and selected rules. No Lean formalization or human expert verification.",
     "aiUse": "OpenAI Codex (GPT-6 family) assisted the mathematical reduction, exact checker, computations and exposition. Separate Codex sessions performed the independent red-team review and prepared this edition. The author takes responsibility for the content as published.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/dc4ee9f67f603b8bc4d3c4531f715fc17f246d6e/research/heilbronn-square-eleven-upper-bound",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/19a1578999c7d2ae1d7790d91a580f6d06c61808/research/heilbronn-square-eleven-upper-bound",
     "source": "literature",
     "source_url": "https://link.springer.com/chapter/10.1007/0-387-29929-7_12",
     "result_type": "bound",
