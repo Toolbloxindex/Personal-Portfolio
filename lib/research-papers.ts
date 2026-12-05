@@ -29,6 +29,55 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "rank-five-rota-eight-parallel-classes",
+    "title": "Five transversal bases in rank five with at most eight nonloop parallel classes, via universal fifth-row completion",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T15:52:52Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24866984",
+    "summary": "Five disjoint bases in rank five with at most eight nonloop parallel classes can be partitioned into five transversal bases.",
+    "short_description": "Five disjoint bases in rank five with at most eight nonloop parallel classes can be partitioned into five transversal bases.",
+    "theorem": "**Theorem.** Let $M$ be a rank-five matroid with at most eight nonloop parallel classes. For any five pairwise disjoint bases $B_1,\\ldots,B_5$ of $M$, their union partitions into five bases each meeting every $B_i$ once. More strongly, in the simple matroid $N$ obtained by simplifying $M$, any four bases (with occurrences labelled by row) can be arranged into five independent transversal quadruples so that the **same arrangement** extends against every fifth basis of $N$. Only the fifth row is unknown at the time of this arrangement. No field or representability is assumed.\n",
+    "claim_note": "Machine-reviewed only. Two independent exact computations checked the finite certificate. Human expert review, Lean formalization and formal verification of the checkers remain outstanding.",
+    "aiUse": "OpenAI Responses API (gpt-6.2-sol high, as recorded by the campaign) developed the proof and code and ran the initial checks. Separate OpenAI Codex sessions independently reviewed the result and prepared this edition. Tomás Correia takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/1bb5568044e83aa7a955e301e47faaa92ca64bef/research/rank-five-rota-eight-parallel-classes",
+    "source": "literature",
+    "source_url": "https://www.math.uwaterloo.ca/~jfgeelen/Publications/RBC.pdf#page=1",
+    "result_type": "construction",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics",
+    "subject": "Matroid theory",
+    "keywords": "Rota’s basis conjecture, matroid bases, parallel classes, exact computation",
+    "sourceCredit": "Gian-Carlo Rota (1989), stated by Geelen and Humphries (2006), Conjecture 1.2",
+    "remainsOpen": "The offline result uses the class bound on the five-row union. The stronger result permits repeated labelled bases and places the first four rows jointly before the fifth basis is revealed. It works in the specified simple host, including points outside the four rows, without a representability hypothesis. The general conjecture and the all-rank fixed-excess question remain open. Tomás Correia’s separate graphic and binary editions were registered on 5 December 2026 at 12:35:52 and 15:08:02 UTC, respectively (DOIs 10.5281/zenodo.24862039 and 10.5281/zenodo.24865975). The online binary theorem covers the binary portion of the present result.",
+    "certificateSha256": "c3f6bcc6d5f5304a2b7bcd35a608460089c655948333e3b8ff3a622a33247094",
+    "references": [
+      {
+        "label": "Gian-Carlo Rota (1989), stated by Geelen and Humphries (2006), Conjecture 1.2",
+        "url": "https://www.math.uwaterloo.ca/~jfgeelen/Publications/RBC.pdf#page=1"
+      },
+      {
+        "label": "Sean McGuinness, Rota’s Basis Conjecture for Matroids with Density Close to One (2024), §1",
+        "url": "https://arxiv.org/pdf/2107.07024v3#page=3"
+      },
+      {
+        "label": "Kirchweger, Scheucher and Szeider, A SAT Attack on Rota’s Basis Conjecture (2022), §5.1",
+        "url": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SAT.2022.4"
+      },
+      {
+        "label": "Mayhew and Royle, Matroids with Nine Elements (2008), §3 and Table 2",
+        "url": "https://arxiv.org/abs/math/0702316v1"
+      }
+    ],
+    "files": [
+      {
+        "label": "Certificate and replay sources",
+        "url": "https://zenodo.org/records/24866984/files/rank-five-rota-eight-parallel-classes-sources.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. Five disjoint bases of a rank-five matroid with at most eight nonloop parallel classes partition into five transversal bases, and four labelled bases in its fixed simplification can be jointly arranged to accept every fifth basis of that host, strengthening this restriction of Geelen–Humphries Conjecture 1.2 (https://www.math.uwaterloo.ca/~jfgeelen/Publications/RBC.pdf#page=1) and McGuinness §1 (https://arxiv.org/pdf/2107.07024v3#page=3).", "tier_reason": "Special case under §2. The formal statement is narrower than its source. Five disjoint bases of a rank-five matroid with at most eight nonloop parallel classes partition into five transversal bases, and four labelled bases in its fixed simplification can be jointly arranged to accept every fifth basis of that host, strengthening this restriction of Geelen–Humphries Conjecture 1.2 (https://www.math.uwaterloo.ca/~jfgeelen/Publications/RBC.pdf#page=1) and McGuinness §1 (https://arxiv.org/pdf/2107.07024v3#page=3).", "status_before": "conjecture", "scope": "special_case", "classification": {"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. Five disjoint bases of a rank-five matroid with at most eight nonloop parallel classes partition into five transversal bases, and four labelled bases in its fixed simplification can be jointly arranged to accept every fifth basis of that host, strengthening this restriction of Geelen–Humphries Conjecture 1.2 (https://www.math.uwaterloo.ca/~jfgeelen/Publications/RBC.pdf#page=1) and McGuinness §1 (https://arxiv.org/pdf/2107.07024v3#page=3).", "tier_reason": "Special case under §2. The formal statement is narrower than its source. Five disjoint bases of a rank-five matroid with at most eight nonloop parallel classes partition into five transversal bases, and four labelled bases in its fixed simplification can be jointly arranged to accept every fifth basis of that host, strengthening this restriction of Geelen–Humphries Conjecture 1.2 (https://www.math.uwaterloo.ca/~jfgeelen/Publications/RBC.pdf#page=1) and McGuinness §1 (https://arxiv.org/pdf/2107.07024v3#page=3).", "status_before": "conjecture", "scope": "special_case", "claim_note": "The theorem is limited to rank five and at most eight nonloop parallel classes, with the bound on the five-row union sufficient offline; for the stronger assertion the four rows are arranged jointly and the fifth must be a basis of the same specified simple host."}, "precedence": "first_known"}
+  },
+  {
     "slug": "split-join-cover-tree-strict-balance",
     "title": "Balance above 1/3 for cover trees with at least two fed terminal joins or at least two strict split–join pairs all sharing one split, and their duals",
     "date": "2026-12-05",
