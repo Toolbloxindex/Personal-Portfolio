@@ -28,6 +28,63 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "generalized-conway-nonzero-twists",
+    "title": "A computer-assisted proof of smooth non-sliceness for every nonzero twist of the generalized Conway knots C₃,ₙ",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T04:51:56Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24853170",
+    "summary": "Every nonzero twist in the r = 3 generalized Conway family is smoothly non-slice.",
+    "short_description": "Every nonzero twist in the r = 3 generalized Conway family is smoothly non-slice.",
+    "theorem": "For every integer n ≠ 0, the generalized Conway knot C₃,ₙ in Figure 2 left of Golla and Pinzón-Caicedo fails to bound a smooth disk in the standard four-ball. In particular, each of these knots is non-ribbon.",
+    "claim_note": "Computer-assisted and independently AI-reviewed. Exact finite matrix ranks are replayable. The seed regenerations share one backend. Human expert verification and Lean formalization remain pending.",
+    "aiUse": "OpenAI Codex (GPT-6 family) developed the reduction, code and exposition, performed an independent machine review and cross-checks in a separate session, and prepared the publication. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/a438c0a17a24b493c4a05f191f758d9163b2aebd/research/generalized-conway-nonzero-twists",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2609.22378v1",
+    "result_type": "exact_values",
+    "assurance": "written_reviewed",
+    "subject_area": "57 Manifolds and cell complexes",
+    "subject": "Knot theory",
+    "keywords": "generalized Conway knots, smooth sliceness, Khovanov homology, knot concordance",
+    "sourceCredit": "Marco Golla and Juanita Pinzón-Caicedo, Figure 2 (left)",
+    "remainsOpen": "The theorem completes smooth sliceness for the nonzero twists in the r = 3 branch. Sano previously proved the cases n = 1, 2, 3 up to mirror. Smooth concordance orders at r = 3 and the general slice–ribbon question remain open in the sources checked.",
+    "references": [
+      {
+        "label": "Marco Golla and Juanita Pinzón-Caicedo, The Conway knot has infinite order in smooth concordance (2026)",
+        "url": "https://arxiv.org/abs/2609.22378v1"
+      },
+      {
+        "label": "Taketo Sano, y-ified Khovanov homology, Koszul duality, and knot concordance (2026)",
+        "url": "https://arxiv.org/abs/2612.02249v1"
+      },
+      {
+        "label": "Chiara Donatone, Marc Kegel, Lukas Lewark and Paula Truöl, The Conway knot has infinite concordance order (2026)",
+        "url": "https://arxiv.org/abs/2606.30422v2"
+      },
+      {
+        "label": "Dror Bar-Natan, Fast Khovanov Homology Computations (2007)",
+        "url": "https://doi.org/10.1142/S0218216507005294"
+      },
+      {
+        "label": "Andrew Lobb, 2-strand twisting and knots with identical quantum knot homologies (2014)",
+        "url": "https://doi.org/10.2140/gt.2014.18.873"
+      }
+    ],
+    "certificateSha256": "53c542059bbed2917f78b981d17da72c7647538148f48ab4c5c0fb708a155780",
+    "files": [
+      {
+        "label": "Download certificates and replay code",
+        "url": "https://zenodo.org/records/24853170/files/generalized-conway-nonzero-twists-certificates.tar.gz?download=1"
+      },
+      {
+        "label": "Download LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24853170/files/generalized-conway-nonzero-twists-sources.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "B", "importance_reason": "Full result under §2. Every nonzero-twist C₃,ₙ of Golla–Pinzón-Caicedo Figure 2 is smoothly non-slice, completing the r=3 sliceness family beyond the three cases in Sano’s Theorem 3 (arXiv:2609.22378v1 and arXiv:2612.02249v1).", "tier_reason": "Full result under §2. Every nonzero-twist C₃,ₙ of Golla–Pinzón-Caicedo Figure 2 is smoothly non-slice, completing the r=3 sliceness family beyond the three cases in Sano’s Theorem 3 (arXiv:2609.22378v1 and arXiv:2612.02249v1).", "status_before": "open_problem", "scope": "full", "precedence": "first_known"}
+  },
+  {
     "slug": "geodetic-blocks-diameter-three-order-31",
     "title": "No 31-vertex geodetic block of diameter exactly three and minimum degree at least three",
     "date": "2026-12-05",
