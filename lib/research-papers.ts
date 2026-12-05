@@ -29,6 +29,56 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "bridgeless-connected-12-cycle-exterior",
+    "title": "Connected 12-Cycle Exteriors in a Smallest Counterexample to Tutte’s Nowhere-Zero 5-Flow Conjecture Are Bridgeless",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T15:38:34Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24866692",
+    "summary": "In a smallest counterexample to Tutte’s nowhere-zero 5-flow conjecture, deleting the vertices of a 12-cycle leaves a bridgeless graph if it is connected.",
+    "short_description": "In a smallest counterexample to Tutte’s nowhere-zero 5-flow conjecture, deleting the vertices of a 12-cycle leaves a bridgeless graph if it is connected.",
+    "theorem": "If $G$ is a smallest counterexample to William Thomas Tutte’s nowhere-zero 5-flow conjecture, $C$ is a 12-cycle, and $G-V(C)$ is connected, then $G-V(C)$ is bridgeless.",
+    "claim_note": "Machine-reviewed only. An independent AI review checked the written reduction and reproduced the exact finite step. Human expert verification and Lean formalization remain outstanding.",
+    "aiUse": "OpenAI Codex (GPT-6) developed the proof, code and exposition on 5 December 2026 UTC. A separate OpenAI Responses API session (GPT-6.2 Sol, high reasoning) reviewed the proof and implemented an independent check. Codex prepared and checked the publication. Tomás Correia takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/dae7a49e06b836b1058840bdb3b97b63de740762/research/bridgeless-connected-12-cycle-exterior",
+    "source": "literature",
+    "source_url": "https://doi.org/10.4153/CJM-1954-010-9",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "05 Combinatorics",
+    "subject": "Graph theory",
+    "keywords": "nowhere-zero flows, Tutte 5-flow conjecture, cycle reduction, cyclic edge-connectivity",
+    "sourceCredit": "William Thomas Tutte, conjecture and source statement (1954). Tomás Correia, statement author for this result.",
+    "remainsOpen": "This excludes bridges in connected 12-cycle exteriors at the known girth-12 threshold. Excluding 12-cycles with 2-vertex-connected exteriors, proving girth at least 13, and resolving the general conjecture remain open.",
+    "references": [
+      {
+        "label": "William Thomas Tutte, A Contribution to the Theory of Chromatic Polynomials (1954), Conjecture II",
+        "url": "https://doi.org/10.4153/CJM-1954-010-9"
+      },
+      {
+        "label": "Martin Kochol, Reduction of the 5-Flow Conjecture to cyclically 6-edge-connected snarks (2004)",
+        "url": "https://doi.org/10.1016/S0095-8956(03)00080-7"
+      },
+      {
+        "label": "Radek Hušek, Peter Korcsok and Robert Šámal, On Girth of Minimal Counterexample to 5-Flow Conjecture (2016), Theorem 4",
+        "url": "https://bgw.labri.fr/2016/bgw2016-booklet.pdf#page=168"
+      },
+      {
+        "label": "Zhentao Li, Algebraic Methods for Reducibility in Nowhere-Zero Flows (2007), §2.2",
+        "url": "https://www.collectionscanada.gc.ca/obj/thesescanada/vol2/002/MR35279.PDF#page=34"
+      }
+    ],
+    "proofSource": "proof.tex",
+    "certificateSha256": "a1fac921b5cb53474ba4bac0204b70ee887ce8a96202ffb9fce86e414febfe75",
+    "files": [
+      {
+        "label": "Certificate, replay and source archive",
+        "url": "https://zenodo.org/records/24866692/files/bridgeless-connected-12-cycle-exterior-sources.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "C", "importance_reason": "Special case under §2. For a smallest counterexample G to William Thomas Tutte’s 1954 nowhere-zero 5-flow conjecture, the connected vertex-deleted exterior G−V(C) of any 12-cycle C is bridgeless, excluding the bridged connected case at the girth-12 baseline of Hušek, Korcsok and Šámal (2016, Theorem 4, https://bgw.labri.fr/2016/bgw2016-booklet.pdf#page=168).", "tier_reason": "Special case under §2. For a smallest counterexample G to William Thomas Tutte’s 1954 nowhere-zero 5-flow conjecture, the connected vertex-deleted exterior G−V(C) of any 12-cycle C is bridgeless, excluding the bridged connected case at the girth-12 baseline of Hušek, Korcsok and Šámal (2016, Theorem 4, https://bgw.labri.fr/2016/bgw2016-booklet.pdf#page=168).", "status_before": "conjecture", "scope": "special_case"}
+  },
+  {
     "slug": "generalized-conway-infinite-concordance-order",
     "title": "Infinite smooth concordance order for generalized Conway knots with r ≥ 3 and n ≠ 0 (computer-assisted)",
     "date": "2026-12-05",
