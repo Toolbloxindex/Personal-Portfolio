@@ -30,6 +30,7 @@ export type ResearchPaper = Pick<ProofClassification,
 const papers: ResearchPaper[] = [
   {
     "slug": "vol-det-20-crossings-nine-twist-regions",
+    "proofSource": "proof.tex",
     "title": "The Vol–Det inequality for hyperbolic knots with a reduced prime alternating diagram of 20 crossings and nine twist regions",
     "date": "2026-12-05",
     "published_at": "2026-12-05T15:31:37Z",
