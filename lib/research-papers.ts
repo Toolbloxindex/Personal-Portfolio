@@ -140,6 +140,7 @@ const papers: ResearchPaper[] = [
     "claim_note": "Machine-reviewed only. Two exact-arithmetic checkers verify the seed, and an independent AI review checked the written induction. Human expert and Lean verification are pending.",
     "aiUse": "OpenAI models assisted the search, checking code, proof reconstruction and exposition. The research and independent review used gpt-6.2-sol high in separate Responses API sessions. OpenAI Codex prepared this edition. The author takes responsibility for the content as published.",
     "repository": "https://github.com/Toolbloxindex/solved-problems/tree/ec9c69c26a6cb176f655142acbd49ee99c1a2ae8/research/zaremba-seven-exponent-45",
+    "proofSource": "paper/zaremba-seven-exponent-45.tex",
     "source": "literature",
     "source_url": "https://mathdiscoveries.org/results/zaremba-powers-of-7",
     "result_type": "construction",
