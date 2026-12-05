@@ -52,8 +52,7 @@ function ProofDirectoryView({ results, statements, query }: Props & {
   }));
   const subject = subjectOptions.includes(read("subject")) ? read("subject") : "";
   const q = read("q");
-  const defaultSort = formalizations ? "importance" : "date";
-  const sort = Object.hasOwn(sorts, read("sort")) ? read("sort") : defaultSort;
+  const sort = Object.hasOwn(sorts, read("sort")) ? read("sort") : "importance";
   const size = sizes.map(String).includes(read("size")) ? Number(read("size")) : 20;
   const terms = searchable(q).split(/\s+/).filter(Boolean);
   const matches = entries.filter(entry => {
