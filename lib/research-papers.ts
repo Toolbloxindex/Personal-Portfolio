@@ -29,6 +29,120 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "plane-thrackle-edge-bound-1991-1602",
+    "title": "Plane Thrackles on at Least Six Vertices Have at Most (1991n−2058)/1602 Edges (Computer-Assisted)",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T21:59:35Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24876550",
+    "summary": "A plane thrackle on n ≥ 6 vertices has at most (1991n−2058)/1602 edges, with a stronger bound for bipartite graphs.",
+    "short_description": "A plane thrackle on n ≥ 6 vertices has at most (1991n−2058)/1602 edges, with a stronger bound for bipartite graphs.",
+    "theorem": "For a finite simple graph admitting an ordinary plane thrackle drawing with $n$ vertices and $m$ edges,\n$$\nm\\le\\left\\lfloor\\min\\left\\{\\frac{87n-90}{70},\\frac{1991n-2058}{1602}\\right\\}\\right\\rfloor\\quad(n\\ge6).\n$$\nFor bipartite graphs,\n$$\nm\\le\\left\\lfloor\\min\\left\\{\\frac{87n-180}{70},\\frac{1991n-4116}{1602}\\right\\}\\right\\rfloor\\quad(n\\ge11).\n$$\n\nIn the companion structural theorem, let $G$ be a connected finite simple graph of minimum degree at least two, other than a cycle, cellularly embedded in the sphere or projective plane. Suppose all facial boundary walks have even length at least six and every connected subgraph on at most 16 vertices contains at most one cycle. If $\\chi$ is the Euler characteristic and $t(G)$ counts copies of $\\Theta(2,8,8)$ by edge sets, then $1602m\\le1991n-2058\\chi+23t(G)$.",
+    "claim_note": "Machine-reviewed only. An independent AI reviewed the written proof and replayed all seven of Song’s CNF/LRAT pairs with an independent, non-kernel-verified checker. Human expert review and end-to-end formal verification remain pending.",
+    "aiUse": "OpenAI gpt-6.2-sol (high) assisted with the proof, implementation and self-review. An independent session using the same model reviewed the proof and replayed the certificates. OpenAI Codex (GPT-6) prepared the publication. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/713107af76b8733ee4f32e68e6ea024f4604c166/research/plane-thrackle-edge-bound-1991-1602",
+    "source": "literature",
+    "source_url": "https://doi.org/10.1016/j.comgeo.2011.02.001",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "05 Combinatorics",
+    "subject": "Topological graph theory",
+    "proofSource": "paper/plane-thrackle-edge-bound-1991-1602.tex",
+    "keywords": "thrackles, Conway thrackle conjecture, topological graph theory, discharging",
+    "sourceCredit": "John H. Conway posed the conjecture. Xidan Song established the previous edge bound. Ivan Filković proved the through-16 result used here.",
+    "remainsOpen": "This improves the edge bound and leaves Conway’s conjecture and the complete 17-vertex case open. The paper also proves a structural inequality for even-faced embeddings in the sphere and projective plane. The two-edge dumbbell exclusion remains open.",
+    "references": [
+      {
+        "label": "Fulek and Pach (2011), Introduction and Theorem 2",
+        "url": "https://doi.org/10.1016/j.comgeo.2011.02.001"
+      },
+      {
+        "label": "Song (2026), Theorems 1–2, Lemmas 2–4, §6 and Proposition 1",
+        "url": "https://hexagonmath.org/2612.00329v1"
+      },
+      {
+        "label": "Song (2026), certificate archive guide",
+        "url": "https://doi.org/10.5281/zenodo.24785780"
+      },
+      {
+        "label": "Filković (2026), Theorem 1.1, Lemma 4.2 and Proposition 4.4",
+        "url": "https://arxiv.org/abs/2612.01414v1"
+      },
+      {
+        "label": "Lovász, Pach and Szegedy (1997), Theorem 1.1",
+        "url": "https://doi.org/10.1007/PL00009322"
+      },
+      {
+        "label": "Cairns and Nikolayevsky (2000), Theorem 3",
+        "url": "https://doi.org/10.1007/PL00009495"
+      },
+      {
+        "label": "Cairns and Nikolayevsky (2009), Theorem 2",
+        "url": "https://doi.org/10.1007/s00454-008-9095-5"
+      },
+      {
+        "label": "Simon (2026), Theorem 1.2",
+        "url": "https://arxiv.org/abs/2610.31589v2"
+      },
+      {
+        "label": "Tomar (2026), version 3",
+        "url": "https://doi.org/10.5281/zenodo.24644605"
+      },
+      {
+        "label": "Xiang (2026), Theorem 1.3",
+        "url": "https://doi.org/10.5281/zenodo.24792751"
+      },
+      {
+        "label": "Goddyn and Xu (2017)",
+        "url": "https://doi.org/10.1007/s00454-017-9877-8"
+      },
+      {
+        "label": "Fulek and Pach (2019)",
+        "url": "https://doi.org/10.1016/j.dam.2018.12.025"
+      },
+      {
+        "label": "Xu (2021)",
+        "url": "https://doi.org/10.1016/j.amc.2020.125573"
+      },
+      {
+        "label": "Scoppetto (2026)",
+        "url": "https://arxiv.org/abs/2610.17508v1"
+      },
+      {
+        "label": "Pammer (2014), Observation 5.16",
+        "url": "https://doi.org/10.3217/7hsbt-14135"
+      },
+      {
+        "label": "Woodall (1971), early account of Conway’s conjecture",
+        "url": "https://www.maths.nottingham.ac.uk/plp/pmadw/abstracts.html"
+      },
+      {
+        "label": "Fulek and Pach, author manuscript v1",
+        "url": "https://arxiv.org/abs/1002.3904v1"
+      },
+      {
+        "label": "Fulek and Pach, follow-on author manuscript v1",
+        "url": "https://arxiv.org/abs/1708.08037v1"
+      },
+      {
+        "label": "Tomás Correia, statement author",
+        "url": "https://www.tomdco.com/"
+      }
+    ],
+    "files": [
+      {
+        "label": "Supporting calculations and replay",
+        "url": "https://zenodo.org/records/24876550/files/thrackle-curvature-supporting-evidence.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24876550/files/plane-thrackle-edge-bound-1991-1602-sources.tar.gz?download=1"
+      }
+    ],
+    "certificateSha256": "95e13e07376f1e3cb12e7fae5291187cb4aed872a4edafa1c12f6cef394da612",
+    ...{"importance_tier": "B", "importance_reason": "Partial result of a Tier A problem under §2. Fulek and Pach use the established name Conway’s thrackle conjecture for the exact assertion that every ordinary plane thrackle has at most as many edges as vertices (https://arxiv.org/pdf/1002.3904v1#page=1). The ordinary plane-thrackle bound lowers Song’s Theorem 2 leading coefficient from 87/70 to 1991/1602, with additive corrections 2058/1602 for n >= 6 and 4116/1602 for bipartite n >= 11 and the older bound retained wherever stronger (https://hexagonmath.org/pdf/2612.00329v1, Theorem 2).", "tier_reason": "Partial result of a Tier A problem under §2. Fulek and Pach use the established name Conway’s thrackle conjecture for the exact assertion that every ordinary plane thrackle has at most as many edges as vertices (https://arxiv.org/pdf/1002.3904v1#page=1). The ordinary plane-thrackle bound lowers Song’s Theorem 2 leading coefficient from 87/70 to 1991/1602, with additive corrections 2058/1602 for n >= 6 and 4116/1602 for bipartite n >= 11 and the older bound retained wherever stronger (https://hexagonmath.org/pdf/2612.00329v1, Theorem 2).", "status_before": "open_problem", "scope": "partial", "classification": {"importance_tier": "B", "importance_reason": "Partial result of a Tier A problem under §2. Fulek and Pach use the established name Conway’s thrackle conjecture for the exact assertion that every ordinary plane thrackle has at most as many edges as vertices (https://arxiv.org/pdf/1002.3904v1#page=1). The ordinary plane-thrackle bound lowers Song’s Theorem 2 leading coefficient from 87/70 to 1991/1602, with additive corrections 2058/1602 for n >= 6 and 4116/1602 for bipartite n >= 11 and the older bound retained wherever stronger (https://hexagonmath.org/pdf/2612.00329v1, Theorem 2).", "tier_reason": "Partial result of a Tier A problem under §2. Fulek and Pach use the established name Conway’s thrackle conjecture for the exact assertion that every ordinary plane thrackle has at most as many edges as vertices (https://arxiv.org/pdf/1002.3904v1#page=1). The ordinary plane-thrackle bound lowers Song’s Theorem 2 leading coefficient from 87/70 to 1991/1602, with additive corrections 2058/1602 for n >= 6 and 4116/1602 for bipartite n >= 11 and the older bound retained wherever stronger (https://hexagonmath.org/pdf/2612.00329v1, Theorem 2).", "status_before": "open_problem", "scope": "partial"}, "precedence": "first_known", "format": "S199 approved research article (LuaLaTeX)"}
+  },
+  {
     "slug": "odd-conjugacy-class-counts-through-100000001",
     "title": "Every odd conjugacy class count from 5 through 100,000,001 occurs in finite nonabelian groups of odd order: a computer-assisted proof",
     "date": "2026-12-05",
