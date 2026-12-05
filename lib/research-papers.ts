@@ -29,6 +29,71 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "centrally-symmetric-four-polytope-edges",
+    "title": "Centrally symmetric four-polytopes: at most 7n²/16 − n/2 − r(4−r)/4 edges for even n ≥ 12, and a computer-assisted exact maximum of 56 at n = 12",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T15:10:32Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24866038",
+    "summary": "A four-partite graph bound improves the edge upper bound for every even n ≥ 12, and the maximum at twelve vertices is 56.",
+    "short_description": "A four-partite graph bound improves the edge upper bound for every even n ≥ 12, and the maximum at twelve vertices is 56.",
+    "theorem": "Let F(n) be the maximum number of edges of a centrally symmetric convex four-dimensional polytope with exactly n vertices. For every even n ≥ 12, F(n) ≤ 7n²/16 − n/2 − r(4−r)/4, where r = (n/2) mod 4. Moreover, F(12) = 56.",
+    "claim_note": "Machine-reviewed only. The uniform upper bound has an independently AI-reviewed written proof; the twelve-vertex witness has reproducible exact certificates. No Lean formalization or human expert verification.",
+    "aiUse": "OpenAI Responses API (gpt-6.2-sol high) assisted proof discovery, computation and exposition; separate sessions performed the independent red-team review and prepared this edition. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/9339deb8d39f45ad3490f0ebff017ee8767706b1/research/centrally-symmetric-four-polytope-edges",
+    "source": "literature",
+    "source_url": "https://doi.org/10.4171/OWR/2024/3",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "52 Convex and discrete geometry",
+    "subject": "Convex polytopes",
+    "keywords": "centrally symmetric polytopes, edge counts, Gale diagrams, extremal graph theory",
+    "sourceCredit": "Alexander Barvinok, Problem 13, Oberwolfach Report 3/2024, p. 195",
+    "remainsOpen": "The theorems cover all geometrically centrally symmetric convex four-polytopes in the stated domain. The exact maximum for larger n and the sharp asymptotic coefficient remain open here. No earlier proof of either exact claim was located; the literature search was not exhaustive.",
+    "certificateSha256": "08cb0f2fde917c494053582f445cc5b95dd899fac3160252d3bb8db71d2bca3f",
+    "references": [
+      {
+        "label": "Alexander Barvinok, Problem 13, Oberwolfach Report 3/2024, p. 195",
+        "url": "https://doi.org/10.4171/OWR/2024/3"
+      },
+      {
+        "label": "Alexander Barvinok and Isabella Novik, A Centrally Symmetric Version of the Cyclic Polytope, Prop. 2.1 (online 2007, issue 2008)",
+        "url": "https://doi.org/10.1007/s00454-007-9034-x"
+      },
+      {
+        "label": "Isabella Novik, Face numbers: the upper bound side of the story, (10.1) (2023)",
+        "url": "https://doi.org/10.4171/icm2022/43"
+      },
+      {
+        "label": "Isabella Novik, A tale of centrally symmetric polytopes and spheres, §3 and Cor. 4.3 (arXiv v1, 2017)",
+        "url": "https://arxiv.org/abs/1711.09310v1"
+      },
+      {
+        "label": "P. McMullen and G. C. Shephard, Diagrams for centrally symmetric polytopes (1968)",
+        "url": "https://doi.org/10.1112/S0025579300002473"
+      },
+      {
+        "label": "Zeev Smilansky, Convex hulls of generalized moment curves (1985)",
+        "url": "https://doi.org/10.1007/BF02776085"
+      },
+      {
+        "label": "Pál Turán, On the theory of graphs, pp. 20–21 (1954)",
+        "url": "https://doi.org/10.4064/cm-3-1-19-30"
+      }
+    ],
+    "files": [
+      {
+        "label": "Rational certificates and replay",
+        "url": "https://zenodo.org/records/24866038/files/centrally-symmetric-four-polytope-edges-certificates.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24866038/files/centrally-symmetric-four-polytope-edges-sources.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "B", "importance_reason": "Full result under §2. For even n≥12 the uniform bound F(n)≤7n²/16−n/2−r(4−r)/4, r=(n/2) mod 4, improves Barvinok–Novik Prop. 2.1 (doi:10.1007/s00454-007-9034-x) and Novik ICM (10.1) (doi:10.4171/icm2022/43), and the edition also gives F(12)=56.", "tier_reason": "Full result under §2. For even n≥12 the uniform bound F(n)≤7n²/16−n/2−r(4−r)/4, r=(n/2) mod 4, improves Barvinok–Novik Prop. 2.1 (doi:10.1007/s00454-007-9034-x) and Novik ICM (10.1) (doi:10.4171/icm2022/43), and the edition also gives F(12)=56.", "status_before": "open_problem", "scope": "full"}
+  },
+  {
     "slug": "online-binary-rank-five-rota",
     "title": "Five sequential bases of F₂⁵ admit irrevocable row assignments with five basis columns",
     "date": "2026-12-05",
