@@ -1,0 +1,32 @@
+@import "katex/dist/katex.min.css";
+
+.back-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+.proof-text section > p { margin-block: .65rem; }
+.proof-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .4rem 1rem; margin-block: .75rem; }
+.proof-facts dt { font-weight: 600; }
+.proof-facts dd { margin: 0; min-width: 0; }
+.proof-pending { border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--bg-raised); padding: 1rem; }
+.proof-pending p { margin-top: .35rem; }
+.proof-text a { text-decoration: underline; text-underline-offset: .2em; }
+.proof-kind { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: 0 1.25rem; }
+.proof-kind a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: .85rem; border: 1px solid var(--border-strong); border-radius: var(--radius); }
+.proof-kind a[aria-current="page"], .proof-kind a:hover { background: var(--text); color: var(--bg); }
+.research-header { margin-top: 1.25rem; max-width: 76ch; }
+.research-header .page-title { font-size: clamp(1.7rem, 3.2vw, 2.4rem); line-height: 1.2; text-wrap: wrap; overflow-wrap: anywhere; }
+.research-description { max-width: 70ch; margin-block: .9rem; color: var(--text-2); line-height: 1.6; }
+.research-badges { display: flex; flex-wrap: wrap; gap: .4rem; margin: .65rem 0 0; padding: 0; list-style: none; }
+.research-badges li { border: 1px solid var(--border-strong); border-radius: var(--radius); padding: .2rem .55rem; font-size: .82rem; line-height: 1.4; color: var(--text-2); }
+.research-actions { display: flex; flex-wrap: wrap; gap: .25rem .65rem; margin-block: 1.25rem; }
+.research-actions a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: .75rem; border: 1px solid var(--border-strong); border-radius: var(--radius); text-decoration: underline; text-underline-offset: .2em; }
+.research-publication-note { margin: -.5rem 0 1.25rem; font-size: .9rem; color: var(--text-2); }
+.research-entry .proof-text h2 { font-size: 1.32rem; line-height: 1.35; }
+.research-entry .proof-text :is(h3, h4, h5, h6) { margin-block: 1.25rem .5rem; font-size: 1.05rem; line-height: 1.4; }
+.research-entry .proof-text p { font-size: 1rem; }
+.research-entry .katex { font-size: 1em; }
+.research-entry :is(#cite, #full-proof) { scroll-margin-top: calc(var(--header-h) + 1rem); }
+.research-entry #cite summary { cursor: pointer; }
+.research-entry .proof-text img { max-width: 100%; height: auto; }
+.proof-entry h2 { overflow-wrap: anywhere; }

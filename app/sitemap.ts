@@ -13,7 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...proofs.map(proof => ({ url: siteUrl(proofPath(proof)), lastModified: lastModified(proof) })),
     ...formalizations.map(entry => ({ url: siteUrl(formalizationPath(entry.id)), lastModified: lastModified(entry) }))];
   const latest = entries.map(entry => entry.lastModified).sort().at(-1);
-  return [{ url: siteUrl("/") }, { url: siteUrl("/research"), lastModified: latest },
+  return [{ url: siteUrl("/research"), lastModified: latest },
     { url: siteUrl("/research/corrections"), lastModified: corrections.map(entry => entry.date).sort().at(-1) },
     ...entries];
 }

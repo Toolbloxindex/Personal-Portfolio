@@ -3,7 +3,6 @@ import { ProjectList } from "@/components/ProjectList";
 import { majorProjects, sideProjects } from "@/lib/data";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/projects" },
   title: "Projects",
   description:
     "A timeline of what Tomás Correia has built, including Agentic Math Research, BookHero, Veblen, and other projects.",

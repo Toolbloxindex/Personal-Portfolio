@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { JsonLd } from "@/components/JsonLd";
+import { JsonLd } from "@/app/research/JsonLd";
 import proofData from "@/content/proof-data.json";
 import { formalizationMetadata, formalizationStructuredData } from "@/lib/proof-seo";
 import { notFound } from "next/navigation";

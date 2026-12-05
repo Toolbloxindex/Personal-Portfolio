@@ -1,4 +1,4 @@
-import { JsonLd } from "@/components/JsonLd";
+import { JsonLd } from "@/app/research/JsonLd";
 import archivedPublications from "@/content/archived-publication-links.json";
 import proofData from "@/content/proof-data.json";
 import { formalizationPath, graffiti138Formalization, proofPath } from "@/lib/proof-catalogue";

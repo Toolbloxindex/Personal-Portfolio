@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { BackLink } from "@/components/BackLink";
+import { BackLink } from "@/app/research/BackLink";
 import { plainProse } from "@/lib/research-entry";
 import { siteAuthor, siteUrl } from "@/lib/site-metadata";
 import ProofMarkdown from "./ProofMarkdown";

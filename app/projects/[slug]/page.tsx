@@ -1,4 +1,3 @@
-import { BackLink } from "@/components/BackLink";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -20,7 +19,6 @@ export async function generateMetadata({
   const project = projects.find((p) => p.slug === slug);
   if (!project) return {};
   return {
-    alternates: { canonical: `/projects/${project.slug}` },
     title: project.title,
     description: project.summary,
   };
@@ -40,7 +38,9 @@ export default async function ProjectDetail({
 
   return (
     <main id="main" className="main container">
-      <BackLink parent="/projects" />
+      <Link href="/projects" className="crumb">
+        ← All projects
+      </Link>
       <article>
         <header className="page-head project-head">
           <div className="page-head-main">

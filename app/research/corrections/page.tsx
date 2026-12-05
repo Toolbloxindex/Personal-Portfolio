@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BackLink } from "@/components/BackLink";
+import { BackLink } from "@/app/research/BackLink";
 import { categoryLabel, tierLabel } from "@/lib/proof-catalogue";
 import { getCorrections, type PublishedClaim } from "@/lib/proofs";
 import { pageMetadata } from "@/lib/site-metadata";

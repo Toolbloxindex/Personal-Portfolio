@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { profile } from "@/lib/data";
 
 const socialLink = (id: string) => profile.socials.find((s) => s.id === id)?.href;
@@ -9,8 +8,6 @@ export function Footer() {
       <div className="container site-footer-inner">
         <span>&copy; 2026 {profile.name} ⬩ {profile.location} ⬩ {profile.timezone}</span>
         <nav className="footer-links" aria-label="Footer">
-          <a href="/research/feed.xml">RSS</a>
-          <Link href="/research/corrections">Corrections</Link>
           <a
             href={socialLink("github")}
             target="_blank"

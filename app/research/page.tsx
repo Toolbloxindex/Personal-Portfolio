@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BackLink } from "@/components/BackLink";
+import { BackLink } from "@/app/research/BackLink";
 import { projects } from "@/lib/data";
 import { catalogueName, formalizationPath, proofPath } from "@/lib/proof-catalogue";
-import { JsonLd } from "@/components/JsonLd";
+import { JsonLd } from "@/app/research/JsonLd";
 import { directoryDescription, directoryKeywords, directoryStructuredData, directoryTitle, getProofCatalogue } from "@/lib/proof-seo";
 import { researchPapers } from "@/lib/research-papers";
-import { pageMetadata } from "@/lib/site-metadata";
+import { pageMetadata, siteUrl } from "@/lib/site-metadata";
 import ProofDirectory from "./ProofDirectory";
 
 const directoryMetadata = pageMetadata("/research", directoryTitle, directoryDescription);
 export const metadata: Metadata = {
   ...directoryMetadata,
   keywords: directoryKeywords,
-  alternates: { ...directoryMetadata.alternates, types: { "application/rss+xml": "/research/feed.xml" } },
+  alternates: { ...directoryMetadata.alternates, types: { "application/rss+xml": siteUrl("/research/feed.xml") } },
 };
 
 export const dynamic = "force-static";
@@ -39,19 +39,24 @@ export default async function ProofsPage() {
         <p className="sub">{directoryDescription} Published papers include a PDF and DOI.</p>
       </header>
       <ProofDirectory {...props} />
+      {/* Keep the statement links available to readers without JavaScript. */}
+      <noscript>
+        <section aria-label="Formalizations">
+          <h2>Formalizations</h2>
+          <ul>
+            {statements.map(entry => <li key={entry.id}>
+              <a href={formalizationPath(entry.id)}>{entry.title}</a>{" · "}
+              <a href={entry.lean_file}>Lean statement</a>
+              {entry.result_url && <> · <a href={entry.result_url}>Read result</a></>}
+            </li>)}
+          </ul>
+        </section>
+      </noscript>
+      <nav className="more-links" aria-label="Research resources">
+        <a href="/research/feed.xml">RSS</a>
+        <Link href="/research/corrections">Corrections</Link>
+        <Link href="/research/categories">How we categorize</Link>
+      </nav>
     </main>
-    {/* Keep the statement links available to readers without JavaScript. */}
-    <noscript>
-      <section className="container" aria-label="Formalizations">
-        <h2>Formalizations</h2>
-        <ul>
-          {statements.map(entry => <li key={entry.id}>
-            <a href={formalizationPath(entry.id)}>{entry.title}</a>{" · "}
-            <a href={entry.lean_file}>Lean statement</a>
-            {entry.result_url && <> · <a href={entry.result_url}>Read result</a></>}
-          </li>)}
-        </ul>
-      </section>
-    </noscript>
   </>;
 }

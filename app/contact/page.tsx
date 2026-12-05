@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { contact, profile } from "@/lib/data";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/contact" },
   title: "Contact",
   description:
     "Get in touch with Tomás Correia about freelance projects, collaborations, or anything else.",

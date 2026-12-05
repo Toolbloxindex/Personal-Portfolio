@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { JsonLd } from "@/components/JsonLd";
+import { JsonLd } from "@/app/research/JsonLd";
 import { classificationLabels } from "@/lib/proof-catalogue";
 import { researchPaperStructuredData } from "@/lib/proof-seo";
 import { researchPapers, researchPaperPath, researchPaperPdf } from "@/lib/research-papers";
