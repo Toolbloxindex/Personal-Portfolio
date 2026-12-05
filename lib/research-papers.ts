@@ -829,17 +829,17 @@ const papers: ResearchPaper[] = [
   },
   {
     "slug": "complete-mixed-split-join-cover-tree-strict-balance",
-    "title": "Balance above 1/3 for finite cover trees with exactly the mixed three-pair split–join incidence",
+    "title": "Equality at 1/3 in finite non-chain cover forests with at most three strict split–join pairs per component",
     "date": "2026-12-05",
-    "published_at": "2026-12-05T16:30:46Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.24867691",
-    "summary": "Finite cover trees with exactly the three specified split–join pairs and incomparable splits and joins have balance strictly above 1/3 at every order.",
-    "short_description": "Finite cover trees with exactly the three specified split–join pairs and incomparable splits and joins have balance strictly above 1/3 at every order.",
-    "theorem": "Let $P$ be a finite poset whose undirected cover graph is a tree, with covers directed upward. A split has at least two upper covers and a join has at least two lower covers. Suppose the complete set of ordered pairs of a split strictly below a join is\n$$\n\\{(s,t),(s,v),(u,t)\\},\\qquad s\\parallel u,\\qquad t\\parallel v.\n$$\nWrite $p(x,y)=\\Pr(x\\prec y)$ in a uniform random linear extension and $\\delta(P)=\\max_{x\\ne y}\\min(p(x,y),p(y,x))$.\n\n**Theorem.** Every such $P$ satisfies $\\delta(P)>1/3$. The $1/3$ equality locus in this family is empty.",
-    "claim_note": "Written proof independently reviewed by AI. Human expert and Lean verification are pending. Exact counts certify the 22,222 finite residual diagrams.",
-    "aiUse": "OpenAI Codex (GPT-6) assisted proof development, source checking, code and exposition. A separate GPT-6.2 Sol high session independently reviewed the mathematics and reproduced the finite counts. OpenAI Codex prepared this edition.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/2d0d1eb07150d21c9983dadd89335fc2160d867d/research/complete-mixed-split-join-cover-tree-strict-balance",
+    "published_at": "2026-12-05T18:35:35Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.24870053",
+    "summary": "A classification of balance exactly 1/3 in non-chain cover forests with at most three strict split–join pairs per component.",
+    "short_description": "A classification of balance exactly 1/3 in non-chain cover forests with at most three strict split–join pairs per component.",
+    "theorem": "For a finite poset $P$, let $p(x,y)$ be the fraction of its linear extensions in which $x$ precedes $y$, and let $\\delta(P)=\\max_{x\\ne y}\\min\\{p(x,y),p(y,x)\\}$, with value zero on chains. Direct covers upward. A **split** has at least two upper covers and a **join** has at least two lower covers. Define $R(P)$ to consist of all ordered pairs $(s,t)$ with $s$ a split, $t$ a join and $s<t$ strictly. The cover graph is the undirected graph of the covers.\n\n**Theorem 1.** If the cover graph of $P$ is a tree and $|R(P)|=3$, then $\\delta(P)>1/3$.\n\n**Theorem 2.** Suppose $P$ is a finite non-chain with forest cover graph and $|R(Q)|\\le3$ for each cover component $Q$. Then $\\delta(P)\\ge1/3$, and equality holds exactly at\n$$T,\\qquad T\\oplus C_k,\\qquad C_k\\oplus T,\\qquad T\\oplus C_k\\oplus T\\quad(k\\ge1),$$\nwhere $T=C_2\\sqcup C_1$, $C_k$ is the $k$-element chain, $\\oplus$ is ordinal sum and $\\sqcup$ is disjoint union.",
+    "claim_note": "Written proof independently reviewed by AI. Human expert and Lean verification are pending. Exact finite checks support the unbounded proof and verify inherited finite residuals.",
+    "aiUse": "OpenAI Codex (GPT-6) assisted proof development, exact checks, literature screening and exposition. A separate Codex (GPT-6) session independently reviewed the mathematics and replayed the checks. OpenAI Codex prepared this edition.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/57968a109f46d57086f7146cf9864a24867bdb66/research/complete-mixed-split-join-cover-tree-strict-balance/v2",
     "source": "arxiv",
     "source_url": "https://arxiv.org/abs/2607.23926v2",
     "result_type": "bound",
@@ -848,10 +848,10 @@ const papers: ResearchPaper[] = [
     "subject": "Combinatorics (general)",
     "keywords": "posets, cover forests, linear extensions, balance constants",
     "sourceCredit": "Anish Gupta, Question 17",
-    "remainsOpen": "Gupta’s 30 July 2026 result already implies strictness through order 14. Other three-pair incidences, unrestricted cover-forest equality and the question for all finite posets remain open here.",
+    "remainsOpen": "Equality for cover forests outside the three-pair component condition and the unrestricted equality locus remain open here.",
     "references": [
       {
-        "label": "Anish Gupta, Balance Constants, Majority Cycles, and the Gold Partition Conjecture through Fourteen Elements (30 July 2026), Proposition 3, Corollary 6 and Question 17. Statement adapted by the Tomás Correia research project.",
+        "label": "Anish Gupta, Balance Constants, Majority Cycles, and the Gold Partition Conjecture through Fourteen Elements (30 July 2026), Question 17. Statement by the Tomás Correia research project.",
         "url": "https://arxiv.org/abs/2607.23926v2"
       },
       {
@@ -859,21 +859,25 @@ const papers: ResearchPaper[] = [
         "url": "https://arxiv.org/abs/1610.00809v3"
       },
       {
-        "label": "Tomás Correia, fed-terminal and shared-endpoint theorem (5 December 2026), §1",
-        "url": "https://doi.org/10.5281/zenodo.24866951"
+        "label": "Nanjie Ma, A sharp 8/21 balance gap for series-parallel posets (23 November 2026), CP77 §§2–3",
+        "url": "https://doi.org/10.5281/zenodo.24484692"
       },
       {
-        "label": "Tomás Correia, mixed-incidence path reduction (5 December 2026), §§1–3",
-        "url": "https://doi.org/10.5281/zenodo.24867148"
+        "label": "Tomás Correia, Balance above 1/3 for finite cover trees with exactly the mixed three-pair split–join incidence (5 December 2026), version 1",
+        "url": "https://doi.org/10.5281/zenodo.24867691"
       }
     ],
     "files": [
       {
         "label": "Replay source and finite check outputs",
-        "url": "https://zenodo.org/records/24867691/files/complete-mixed-split-join-cover-tree-strict-balance-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24870053/files/cover-forest-equality-three-split-join-pairs-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Version 1",
+        "url": "https://doi.org/10.5281/zenodo.24867691"
       }
     ],
-    ...{"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. Every finite cover tree of the exact mixed three-pair incidence has δ(P)>1/3 at every order, settling this restriction of Anish Gupta’s Question 17 (arXiv:2607.23926v2).", "tier_reason": "Special case under §2. The formal statement is narrower than its source. Every finite cover tree of the exact mixed three-pair incidence has δ(P)>1/3 at every order, settling this restriction of Anish Gupta’s Question 17 (arXiv:2607.23926v2).", "status_before": "open_problem", "scope": "special_case", "classification": {"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. Every finite cover tree of the exact mixed three-pair incidence has δ(P)>1/3 at every order, settling this restriction of Anish Gupta’s Question 17 (arXiv:2607.23926v2).", "tier_reason": "Special case under §2. The formal statement is narrower than its source. Every finite cover tree of the exact mixed three-pair incidence has δ(P)>1/3 at every order, settling this restriction of Anish Gupta’s Question 17 (arXiv:2607.23926v2).", "status_before": "open_problem", "scope": "special_case", "claim_note": "Only finite cover trees whose complete strict split-below-join set is {(s,t),(s,v),(u,t)} with s∥u and t∥v are covered; the source asks about all finite posets."}}
+    ...{"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. Every exactly-three-pair cover tree has δ>1/3, and eligible non-chain cover forests have δ≥1/3 with equality exactly at T, T⊕C_k, C_k⊕T and T⊕C_k⊕T for k≥1 and T=C₂⊔C₁, settling this restriction of Anish Gupta's Question 17 (https://arxiv.org/abs/2607.23926v2).", "tier_reason": "Special case under §2. The formal statement is narrower than its source. Every exactly-three-pair cover tree has δ>1/3, and eligible non-chain cover forests have δ≥1/3 with equality exactly at T, T⊕C_k, C_k⊕T and T⊕C_k⊕T for k≥1 and T=C₂⊔C₁, settling this restriction of Anish Gupta's Question 17 (https://arxiv.org/abs/2607.23926v2).", "status_before": "open_problem", "scope": "special_case", "version_of": "10.5281/zenodo.24867691", "classification": {"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. Every exactly-three-pair cover tree has δ>1/3, and eligible non-chain cover forests have δ≥1/3 with equality exactly at T, T⊕C_k, C_k⊕T and T⊕C_k⊕T for k≥1 and T=C₂⊔C₁, settling this restriction of Anish Gupta's Question 17 (https://arxiv.org/abs/2607.23926v2).", "tier_reason": "Special case under §2. The formal statement is narrower than its source. Every exactly-three-pair cover tree has δ>1/3, and eligible non-chain cover forests have δ≥1/3 with equality exactly at T, T⊕C_k, C_k⊕T and T⊕C_k⊕T for k≥1 and T=C₂⊔C₁, settling this restriction of Anish Gupta's Question 17 (https://arxiv.org/abs/2607.23926v2).", "status_before": "open_problem", "scope": "special_case", "version_of": "10.5281/zenodo.24867691", "claim_note": "The source asks about all finite posets. The new strictness theorem requires a cover tree with exactly three strict split-below-join pairs, and the equality theorem requires a non-chain cover forest with at most three such pairs in each component."}}
   },
   {
     "slug": "online-rota-known-rank-five-eight-parallel-classes",

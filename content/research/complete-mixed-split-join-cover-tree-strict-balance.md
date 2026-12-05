@@ -1,97 +1,47 @@
-### 1. Necessary comparisons on the short paths
+### 1. Incidences and the serial tree
 
-Assume $\delta(P)\le1/3$. Let $k,\ell,r$ be the edge lengths of $s\to t$, $s\to v$, $u\to t$. The campaign's reviewed Stage 6 theorem and its graft restrictions reduce the possible $(k,\ell,r)$, up to duality, to $(1,1,2)$ and $(1,2,2)$. There are neither additional outgoing branches at $s$ nor additional incoming branches at $t$. Write $A,B,L$ for the autonomous inward grafts at $s,u,v$, and $D,E,F$ for the autonomous outward grafts at $t,v,u$. Set
-$$
-a=|A|,\quad b=|B|,\quad l=|L|,\quad d=|D|,\quad e=|E|,\quad f=|F|.
-$$
-For $\ell=1$, $a=0$ and $l=1$. For $\ell=2$, $a\ge1$ and $L$ is a singleton or $T\oplus C_1$, where $T=C_2\sqcup C_1$. Thus $l\in\{1,4\}$. The dual restrictions hold at the other end, where $r=2$, $d\ge1$, and $f\in\{1,4\}$. The four grafts $A,B,D,E$ contribute to every comparison of the other labels only through their sizes. At fixed attachment coordinate, their order volumes are respectively constant multiples of $S^a,J^b,(1-H)^d,(1-V)^e$. The constants from the internal orders cancel. Here $S,H,V,J$ denote the coordinates of $s,t,v,u$ in the uniform order polytope. Ordering the coordinates gives a uniform extension because every extension chamber has the same volume. [Stage 6, §§1–3](https://doi.org/10.5281/zenodo.24867148) · [Independent review](https://github.com/Toolbloxindex/solved-problems/blob/fb569aa0f7f3747f26e09af1816477a2165d8da5/research/mixed-split-join-cover-tree-strict-balance/REDTEAM-6.md)
+Use the strictness criteria in [C5, Theorem, §§2–4](https://doi.org/10.5281/zenodo.24866951). They apply to two terminal joins fed from minima, or to at least two strict pairs having one common split, and to their duals. A terminal join is one with no higher join. It is fed from a minimum if some directed path from a minimum to it has exactly one upper cover at every vertex before the final join. If all splits strictly below an active join lie on one incoming path, the join is fed: take an incoming edge off that path and follow lower covers back to a minimum. An extra upper cover at any step would give a split strictly below the join off the designated path. Here and below a join is active when it occurs in $R(P)$; a join above an active join is active too.
 
-We use the campaign's two-rank slot exchange in the dual. With strict downsets denoted by $D_{<}$ and strict upsets by $U_{>}$, the exchange applies to incomparable $y,c$ with $D_{<}(y)\subseteq D_{<}(c)$ when the private list starting at $c$ and continuing through $U_{>}(c)\setminus U_{>}(y)$ is an ordinary chain, or has at least two ordinary ranks before an autonomous terminal $T$. When $y$ has a private successor relative to $c$, the first swap is strict and $\delta(P)\le1/3$ forces $p(y,c)\ge2/3$. [Stage 5, §1](https://doi.org/10.5281/zenodo.24866951) · [Zaguia, §2](https://arxiv.org/abs/1610.00809v3)
+With three strict pairs, the cases with one common split or join are already covered by [C5](https://doi.org/10.5281/zenodo.24866951). If every active join occurs once and there are at least two active splits, then each active split lies below a maximal active join, and no such join can serve two splits. This yields two fed terminal joins. Dualize if every active split occurs once. The only other incidence has two active splits and two active joins, and can be labeled
+$$R(P)=\{(s,t),(s,v),(u,t)\}.$$
+If $s\parallel u$ and $t\parallel v$, use [C7, Theorem](https://doi.org/10.5281/zenodo.24867691). If $s,u$ are comparable, necessarily $s<u$, since $u<s<v$ would add $(u,v)$. If $t,v$ are comparable, necessarily $v<t$, since $u<t<v$ would add the same pair. If $s<u$ but $v\parallel t$, both joins are terminal and fed. The two splits below $t$ lie on a common directed path to $t$, and $s$ is the only split strictly below $v$. The case $s\parallel u$ and $v<t$ is the dual. This leaves both comparisons. The vertices $v,u$ lie on the unique directed path from $s$ to $t$, with $v\le u$ (including $v=u$).
 
-Put $Q=S/V$ and $q=\mathbb E[Q]$. The following three conditions use original, upward probabilities.
+Write $\ell$ for the number of edges from $s$ to $v$ and $r$ for the number from $u$ to $t$. Denote the off-path inward grafts at $s,v,t$ by $A,L,M$, and the outward grafts at $s,u,t$ by $B,F,D$. Only $A,D$ can be empty. An interior spine vertex other than $v,u$ can have no additional edge, since it would create another split below $t$ or join above $s$. For the same reason there is no outgoing graft at $v$ or incoming graft at $u$ when $v\ne u$. When they coincide, the incoming graft there is $L$ and the outgoing graft is $F$. All the grafts are purely inward or outward rooted forests. For an inward graft, the first reversal on any path traced backward from the spine makes a split off the spine strictly below a listed join. For an outward graft, apply the dual argument. Each graft is autonomous: all paths to outside vertices meet the spine at its attachment vertex, and thus each outside vertex relates uniformly to its members.
 
-- For $\ell=1$, the singleton $w$ in $L$ satisfies $p(w,s)=1/3$ by Stage 6 §2. Given $V$, the coordinate of $w$ is uniform on $(0,V)$ independently of the rest, so $q=1/3$.
-- For $\ell=2$ and $l=1$, let $x$ be the interior path vertex and $w$ the singleton. Stage 6 §3 gives $p(x,w)=1/3$. Given $S,V$, the coordinates of $x,w$ are independent uniforms on $(S,V),(0,V)$, respectively. Then $p(x,w)=(1-q)/2$, yielding $p(w,s)=q=1/3$.
-- For $\ell=2$ and $l=4$, let $x$ be the interior vertex, $z$ the top of $L$, and $z'$ the upper vertex of the two-chain inside $T$. The dual list beginning at $x$ continues through $s$ and $A$ and has at least two ordinary ranks before any terminal $T$. The dual downsets of $x,z$ coincide and $z$ has private dual successors. This forces $p(x,z)\ge2/3$. In the dual, the downset of $x$ is contained in the downset of $z'$. The private dual list from $z'$ consists of $z'$ and the lower label of its original two-chain. The vertex $x$ has the private dual successor $s$. This gives $p(z',x)\ge2/3$.
+Assume $\delta(P)\le1/3$. An autonomous set has a uniform internal extension even conditional on its occupied positions, by replacing its internal order on those positions. Each rooted graft is series-parallel, by recursively removing the roots. The equality result of Nanjie Ma [Ma, §3](https://doi.org/10.5281/zenodo.24484692) restricts the forms to chains or $T\oplus C_k$ inward and chains or $C_k\oplus T$ outward, with $C_0$ empty. An inward graft cannot have a $T$ block after an earlier block, since the preceding block would have a vertex with two upper covers. This also excludes two $T$ blocks. Apply the dual reasoning to outward grafts. In an inward nonempty graft select the first element of a chain or the lower element of the two-chain of $T$. When the graft is nonsingleton its selected vertex has a successor, and the next vertex along that chain has mean rank at most $2(h+1)/3$ in an internal extension of the $h$-vertex graft. In a chain this rank is $2$ with $h\ge2$. In the other form the mean is $8/3$ with $h\ge3$.
 
-There are dual copies of all applicable conditions with $(s,t,v,u)$ replaced by $(t,s,u,v)$ and the order reversed. In particular the left ratio $S/V$ becomes $(1-H)/(1-J)$ on the right.
+### 2. Exact slot counts
 
-### 2. Bounding the grafts on the central edge
+Use $D(x),U(x)$ for strict down- and upsets. For incomparable $x,c$ with $D(x)\subseteq D(c)$, let $K=\{c\}\cup(U(c)\setminus U(x))$. In each extension observe the relative order of the labels in $K$, and set $q_i$ to be the fraction with $i$ such labels before $x$, indexed from $0$. The slot swap of [Z, §2](https://arxiv.org/abs/1610.00809v3) gives $q_{i-1}\ge q_i$ **even conditional on each fixed order of $K$ of positive probability**. In slot $i$ swap $x$ with the $i$-th private label. All predecessors of $x$ are below $c$ and therefore below that private label. Every successor of the private label is either above $x$ or is a later private label. Thus no crossed vertex blocks the swap, and it preserves the private order. The swap is injective because the inverse knows the order and which label moved. If $x$ has a successor $z\notin U(c)$, the unconditional first inequality is strict. An extension with $x\prec z\prec c$ exists because $z\parallel c$, and the inverse swap would violate $x<z$. With a single private rank the implication is $p(x,c)\ge1/2$, and hence $p(x,c)\ge2/3$ under $\delta\le1/3$.
 
-For $l=4$ and $W=X/V$, where $X$ is the coordinate of $x$, the conditional fourth moment of $W$ at fixed $S,V$ is $(1+Q+Q^2+Q^3+Q^4)/5$. Indeed $X$ is uniform on $(S,V)$. The coordinate of $z$ is the maximum of four independent uniforms on $(0,V)$, and is conditionally independent of $X$. This follows by sampling the sorted coordinates independently of their internal extension and using that $z$ is always last. Therefore $p(x,z)=1-\mathbb E[W^4]\ge2/3$ implies
-$$
-q+q^2+q^3+q^4\le\mathbb E[Q+Q^2+Q^3+Q^4]\le 2/3.
-$$
-The polynomial at $5/12$ exceeds $2/3$. This and the singleton cases give $q<5/12$ for both orientations. Because $S<S/V$ and $1-H<(1-H)/(1-J)$ almost surely, $\mathbb E[S]<5/12$ and $\mathbb E[H]>7/12$.
+We use the reviewed two-rank rule [C5, §1](https://doi.org/10.5281/zenodo.24866951) when the list is a chain, or is a chain ending in an autonomous $T$ after at least two ordinary ranks. For a list with at least two ranks, $p(x,c)\le1/3$ forces $q_0=q_1=1/3$ and $p(x,c_2)=2/3$ at the second ordinary rank. In particular a strict first swap forces $p(x,c)\ge2/3$. We give the additional case needed here. Suppose the private list has $j\ge2$ ordinary chain labels below all labels in the tail. The tail is an extra incomparable label alongside either a singleton $d$ or a block $d\oplus T$. The extra label is incomparable to every label of that block. In the four-vertex case $T$ is autonomous in the whole poset. Put $g=p(x,c_j)$. Under $\delta\le1/3$, we claim $g>1/3$.
 
-Conditional on $H,V$, the density of $S$ is proportional to $S^a(V-S)^{\ell-1}$ on $(0,M)$, where $M=\min(H,V)$. This follows by integrating the $\ell-1$ internal arm coordinates and the graft at $s$, with the other factors fixed. Its mean is at least $cM$, where
-$$c=\frac{a+1}{a+\ell+1}.$$
-In fact the mean under the density proportional to $S^a(M-S)^{\ell-1}$ is $cM$, and the density ratio $((V-S)/(M-S))^{\ell-1}$ is nondecreasing. Tilting by a nondecreasing weight raises the mean by the covariance identity with two independent copies. Hence
-$$
-q\ge c\,\mathbb E[\min(H,V)/V]\ge c\,\mathbb E[H].
-$$
-When $\ell=2$ and $a\ge4$, $c\ge5/7$, so the right side is strictly greater than $5/12$. Therefore $a\le3$, and likewise $d\le3$.
+Condition on the extra label's position among the sorted tail positions. In the four-vertex case also fix the internal order of $T$. Conditional slot counts decrease by the swap, since it keeps all these orders. The distribution of the slots and of the extra label's position is unchanged when the internal order of $T$ is replaced. Every fixed private order allows slot 0, since $x$ is incomparable with all private labels and each linear extension of an induced subposet extends to the full poset. Write $G(k)=\sum_{i<k}q_i$ for the conditional cumulative probability at sorted rank $k$. With $m$ private labels, monotonicity gives $G(k)\ge k/(m+1)$ and $G(k+h)\le (1+h/k)G(k)$.
 
-### 3. Bounding the outer grafts
+In either tail, $d$ is at rank $j+1$ or $j+2$, so $p(x,d)\le(1+2/j)g$. If $g\le1/3$, this is strictly less than $2/3$. For $j=2$ use positive probability of $d$ being before the extra label, when its rank is $j+1$ and the conditional $G(j)>0$. Thus $p(x,d)\le1/3$. With the singleton tail the lower bound is $(j+1)/(j+3)>1/3$, a contradiction. For the other tail, conditional on the extra label's position the lower label of $T$ has mean rank at most $7/3$ later than $d$: within $T$ its mean rank is $4/3$, and there may be one extra intervening label. Since $d$ is at rank at least $j+1$, the cumulative bound and averaging give
+$$p(x,T_{\rm lower})\le \left(1+\frac{7}{3(j+1)}\right)p(x,d)\le16/27<2/3.$$
+For the three labels in $T$, in the order lower, isolated, upper, each successive increment in actual probability equals one third of the difference of the cumulative probabilities at the last and first sorted $T$ ranks, averaged over the extra label's position. It is strictly less than $1/3$ because $q_0>0$ conditionally. All three actual probabilities must stay at most $1/3$. Yet the upper label of $T$ has mean rank at least $j+11/3$ and hence probability at least $(j+11/3)/(j+6)>1/3$. This proves the claim about $g$. If $p(x,c)\le1/3$, the crossing of the forbidden interval must occur within the ordinary prefix ending at $c_j$. Each step has size at most $q_0\le1/3$; a crossing requires a step of size exactly $1/3$, and thus $q_0=q_1=1/3$ and $p(x,c_2)=2/3$. This proves the needed additional two-rank rule.
 
-Let $m=l+a+\ell+1$. The density of $H$ given $S,V$ is proportional to $(1-H)^d g(H)$ on $(S,1)$, where
-$$
-g(H)=\int_0^H J^b(1-J)^f(H-J)^{r-1}\,dJ.
-$$
-The factor $(H-J)^{r-1}$ accounts for the interior ranks of the right arm. This integral increases with $H$ because its integrand is nonnegative and increases weakly pointwise on the previous interval. The distribution of $H$ given $S,V$ therefore stochastically dominates the density proportional to $(1-H)^d$ on $(0,1)$, by the increasing likelihood ratio, including zero on the piece removed by truncation. For $0\le y\le1$ it follows that
-$$
-\Pr(H<yV\mid V)\le 1-(1-yV)^{d+1}\le(d+1)yV.
-$$
+For the rank calculations below, sample independent uniform coordinates on $(0,1)$ subject to all cover inequalities. Every extension chamber has equal volume $1/|P|!$, so every probability is an exact fraction of extensions. At a fixed graft root coordinate, its other coordinates are uniform in the appropriate interval subject to the internal order, independent of coordinates outside the graft. Given any internal order, the $h$ sorted positions are those of $h$ independent uniforms, with mean of rank $i$ equal to $i/(h+1)$ in normalized coordinates. The same applies to interior labels on a directed path with both endpoints fixed. Use capitals for coordinates, with $H$ the coordinate of $t$ and $V$ that of $v$.
 
-The marginal density of $V$ is proportional to $V^{m-1}(1-V)^e$ times the function
-$$
-V\longmapsto
-\int_0^1 z^a(1-z)^{\ell-1}
-             \left(\int_{Vz}^1 (1-H)^d g(H)\,dH\right)\,dz.
-$$
-Integrate $S$ after rescaling it to $Vz$ to obtain this expression. The function is nonincreasing. Relative to the beta mean before this tilt,
-$$\mathbb E[V]\le m/(m+e+1).$$
+### 3. Short outside paths
 
-When $l=1$, integrate the conditional bound on $\Pr(H<yV\mid V)$ over $y\in(0,1)$ and use §2 to give
-$$
-\tfrac13=q\ge c\left(1-\tfrac{d+1}{2}\mathbb E[V]\right)
-     \ge c\left(1-\frac{(d+1)m}{2(m+e+1)}\right).
-$$
-Here $c>1/3$. For $l=4$, conditional on $H,V$ with $V\le H$, the density of $(S/V,W)$ is proportional to $(S/V)^a$ for $0<S/V<W<1$. Thus $W$ has density proportional to $W^{a+1}$ and fourth moment $M_4=(a+2)/(a+6)$. On $H<V$, the fourth moment of $W$ is at least $1/5$, because given $S,V,H$, $W$ is uniform on $(Q,1)$ and stochastically dominates a uniform on $(0,1)$. Consequently
-$$
-\tfrac13\ge \mathbb E[W^4]\ge M_4-(M_4-\tfrac15)\Pr(H<V)
- \ge M_4-(M_4-\tfrac15)\frac{(d+1)m}{m+e+1}.
-$$
-Since $(M_4-1/3)/(M_4-1/5)=5a/[6(a+1)]$, the two bounds are
-$$
-0\le e\le
-\begin{cases}
-\left\lfloor\dfrac{(d+1)mc}{2(c-1/3)}-m-1\right\rfloor,& l=1,\\[6pt]
-\left\lfloor\dfrac{6(d+1)m(a+1)}{5a}-m-1\right\rfloor,& l=4 .
-\end{cases}
-$$
-A negative upper bound excludes the parameter choice. The same inequalities with $(\ell,l,a,d,e)$ replaced by $(r,f,d,a,b)$ bound $b$. The cutoffs apply to every feasible orientation of the four size-only grafts.
+If $\ell\ge2$ let $y$ be the last vertex on the path strictly between $s$ and $v$. A maximal label $z$ of $L$ has the same strict upset as $y$, and the dual list of $y$ relative to $z$ goes through $s,A$, with at least two ordinary ranks. If $L$ is nonsingleton, select a maximal $z$ with a predecessor. The strict dual swap on the list beginning at $y$ forces $p(y,z)\ge2/3$. For a nonsingleton chain $L$ choose its last vertex, for $T$ the upper label of its two-chain, and for $T\oplus C_k$ with $k\ge2$ its last vertex. In each of these cases the reverse application of the dual rule to the list beginning at $z$ forces $p(z,y)\ge2/3$, using the private predecessor $s$ of $y$. Thus only $L=T\oplus C_1$ can be nonsingleton.
 
-### 4. Exact residual
+In this last case, conditional on $S,V$, $z$ is the maximum of four independent uniforms on $(0,V)$ and $y$ is the independent maximum of $\ell-1$ uniforms on $(S,V)$. Rescaling the latter uniforms to start at zero strictly decreases their maximum, so $p(y,z)<4/(4+\ell-1)$. For $\ell\ge3$ this contradicts $p(y,z)\ge2/3$. If $L$ is a singleton $a$, the one-rank swap in the dual gives $p(a,y)\ge2/3$, and the two-rank rule in the dual gives $p(y,a)=1/3$. Conditional on $S,V$, the formula for the mean maximum instead gives $p(y,a)=\mathbb E[1-S/V]/\ell<1/\ell$. This too excludes $\ell\ge3$. Therefore $\ell\le2$, with $L$ a singleton or $T\oplus C_1$ if $\ell=2$. Dually $r\le2$, with $F$ a singleton or $C_1\oplus T$ if $r=2$.
 
-Replace $A,B,D,E$ by chains of their respective sizes, which preserves the comparisons used in §1. Cut $s<t$. On the left of the cut, the labels before $v$ form a shuffle of the $a+\ell$-label path through $s$ and the $l$-label inward graft $L$. The local order then ends with $v$ and its outward chain. The right of the cut has the dual description. For every local order record the rank at the edge and the comparisons from §1. For fixed local ranks $i$ for $s$ and $j$ for $t$ in sides of sizes $n_L,n_R$, the number of mergers is
-$$
-\binom{n_L+n_R}{n_L}
--
-\sum_{k=0}^{i-1}\binom{j-1+k}{k}\binom{n_R-j+n_L-k}{n_L-k}.
-$$
-The subtracted mergers have exactly $k<i$ left labels before $t$. The counting formula and multiplicities give the total and comparison counts in integers.
+### 4. Inward grafts at the two joins
 
-Use duality to arrange $\ell\le r=2$, and if $\ell=r=2$ to arrange $l\le f$. The cutoffs and local comparisons then give the following exact certificate. “Left passes” means that all necessary comparisons on the left hold. The size is the number of vertices in the tested diagram.
+Select $a$ in $L$ and $w$ in $M$ by the rule in §1. Both are minimal. The private list starting at $w$ relative to $a$ is an ordinary chain contained in $M$ since their upsets coincide from $t$ upward. The vertex $a$ has the private successor $v$, so the strict first swap forces $p(a,w)\ge2/3$ (the one-rank rule also applies). Hence $p(w,a)\le1/3$.
 
-| $(\ell,l,f)$ | Diagrams | Left passes | Both pass | Maximum size |
-|---|---:|---:|---:|---:|
-| $(1,1,1)$ | 12 | 0 | 0 | 14 |
-| $(1,1,4)$ | 226 | 0 | 0 | 32 |
-| $(2,1,1)$ | 1,913 | 0 | 0 | 54 |
-| $(2,1,4)$ | 5,308 | 0 | 0 | 90 |
-| $(2,4,4)$ | 14,763 | 2 | 0 | 126 |
+In the other direction the ordinary private prefix from $a$ contains its selected chain in $L$ and the path from $v$ through $u$, with at least two ranks. If $r=1$, its tail is $F$, and the reviewed two-rank rule applies. If $r=2$, the interior path vertex between $u,t$ is incomparable with all of $F$, so the additional rule in §2 applies. Both give $q_0=q_1=1/3$ and $p(w,c_2)=2/3$ for the second rank of the prefix. The first swap would be strict if $w$ had a private successor, so $M=\{w\}$. Conditional on $H$, $w$ has an independent uniform coordinate on $(0,H)$, as $w<t$ is its only cover. If $|L|>1$, the second selected label is in $L$ and the mean rank bound gives $p(w,c_2)\le(2/3)\mathbb E[V/H]<2/3$. Therefore $L=\{a\}$ and $p(w,v)=2/3$. By duality, $B,F$ are singletons as well.
 
-The two diagrams passing the left comparisons have $(a,d,e,b)=(1,3,0,0)$ and $(1,3,0,1)$. On their right arms in the dual orientation, the comparison corresponding to $p(x,z)$ is $399225456/744585912$ and $778887576/1506877128$, respectively. Both lie strictly between $1/3$ and $2/3$. Thus there is no $\delta(P)\le1/3$ configuration under the short-path restrictions. The Stage 6 exclusions handle the other path lengths and grafts, proving the theorem. [Audit code](https://github.com/Toolbloxindex/solved-problems/blob/main/research/complete-mixed-split-join-cover-tree-strict-balance/code/stage7_audit.py) · [Exact transcript](https://github.com/Toolbloxindex/solved-problems/blob/main/research/complete-mixed-split-join-cover-tree-strict-balance/data/stage7-audit.txt)
+If $\ell=2$ and $y$ is its one interior label, conditioning on $S,V,H$ gives
+$$p(w,y)=\tfrac12\mathbb E[S/H+V/H]=\tfrac12\mathbb E[S/H]+\tfrac13\in(1/3,2/3),$$
+since $0<S<V$. The case $r=2$ follows by duality. It remains to take $\ell=r=1$. If $A$ is nonempty, select its minimum $m$ by the same rule as before. The one-rank swap on the list starting at $a$ relative to $m$ gives $p(a,m)\le1/3$. The private list starting at $m$ relative to $a$ is an ordinary chain through the selected vertices of $A$, then $s$ and the singleton $B$. The two-rank rule gives $p(a,c_2)=2/3$. If $|A|>1$ the mean rank bound gives $p(a,c_2)\le(2/3)\mathbb E[S/V]<2/3$. If $|A|=1$, then $c_2=s$ and, conditional on $V$, $S$ has density proportional to $S(1-S)$ on $(0,V)$. Compared with the density proportional to $S$, the strictly decreasing weight $1-S$ strictly lowers the mean of $S/V$ below $2/3$. This contradicts $p(a,s)=2/3$. The weight $S$ comes from $A$ and $1-S$ from $B$. Hence $A$ is empty.
 
-Verification uses integer rank-shuffle counts, exact order-polytope integration and an independently written chain-prefix ideal traversal. The project’s linear-forest (commit 5c2ed67), [finite-core](https://doi.org/10.5281/zenodo.24866116), single-corridor and [one-pair](https://doi.org/10.5281/zenodo.24866713) results are also dated 5 December 2026.
+With $A$ empty the density of $S$ conditional on $V$ is proportional to $1-S$ on $(0,V)$. After normalization to $z=S/V$, the density is proportional to $1-Vz$. Its mean is $(1/2-V/3)/(1-V/2)$, strictly between $1/3$ and $1/2$ for $0<V<1$. Since $a$ is uniform on $(0,V)$ independently at fixed $V$, this proves $p(a,s)\in(1/3,1/2)$. The serial tree cannot have $\delta\le1/3$. This completes Theorem 1.
+
+### 5. Forest equality
+
+Restricting a uniform extension to a disjoint cover component gives a uniform extension of that component by shuffling. Theorem 1 and the one- and two-pair theorems [C4](https://doi.org/10.5281/zenodo.24866713), [C5](https://doi.org/10.5281/zenodo.24866951) therefore exclude equality as soon as any component has a strict pair. If there are no pairs the forest is induced-$N$-free, by the divergence and convergence of the directed paths in an induced $N$ [C4, §6](https://doi.org/10.5281/zenodo.24866713), hence series-parallel [Ma, §2](https://doi.org/10.5281/zenodo.24484692). By [Ma, §3](https://doi.org/10.5281/zenodo.24484692), non-chain series-parallel equality cases are the ordinal sums of singletons and copies of $T$. Adjacent $T$ blocks yield a cover four-cycle, and an interior $T$ between singletons yields two different cover paths between those singletons. Only the displayed end placements remain. All are cover forests and attain $1/3$ by the three extensions of $T$ and concatenation. Zaguia's Theorem 6 also gives the closed lower bound on every non-chain cover forest. This proves Theorem 2.
