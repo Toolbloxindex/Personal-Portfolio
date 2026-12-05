@@ -29,6 +29,88 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "equal-volume-dehn-filling-slope-bound",
+    "title": "The longer normalized slope length is below 9.503 for equal-volume closed hyperbolic Dehn fillings of a one-cusped parent when the shorter length is at most 8.5 (computer-assisted)",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T19:37:30Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24872380",
+    "summary": "For equal-volume hyperbolic fillings of one parent, if the shorter normalized slope length is at most 8.5, the longer length is below 9.503.",
+    "short_description": "For equal-volume hyperbolic fillings of one parent, if the shorter normalized slope length is at most 8.5, the longer length is below 9.503.",
+    "theorem": "Let $M$ be a complete orientable finite-volume hyperbolic $3$-manifold with one cusp. For a slope $s$ let $L(s)$ be its normalized length and $Q(s)=L(s)^2$.\n\n**Theorem 1.** Suppose $M(s)$ and $M(t)$ are closed hyperbolic and have equal volumes. Order the slopes so that $L(s)\\le L(t)$. Then\n$$\n\\begin{array}{ll}\nQ(t)<\\max\\{Q(s),7.584^2\\}+18.05 & \\text{if } L(s)\\le 8.5,\\\\\nQ(t)-Q(s)\\le 12.87 & \\text{if } L(s)>8.5.\n\\end{array}\n$$\nIn the first case $L(t)<9.503$. The second row is the published Hodgson–Masai estimate in its verified range.\n\n**Theorem 2.** Among Li’s 20,600 orientable one-cusped hyperbolic parents of minimal ideal size exactly ten with integral first homology $\\mathbb Z\\oplus\\mathbb Z/2$, exactly one admits an orientation-reversing self-homeomorphism. It is o10_134229, with cusp action $(a,b)\\mapsto(b,a)$ on Li’s marked unoriented slopes. All parent-induced reversing pairs in this stratum are the distinct primitive pairs $\\{(a,b),(b,a)\\}$ on this parent with $a\\ne\\pm b$. Both fillings in each such pair are hyperbolic. The only two exceptional slopes of this parent are the fixed slopes $(-1,1)$ and $(1,1)$.\n",
+    "claim_note": "Computer-assisted, machine-reviewed only. Independent replay checked exact scalar bounds and the parent classification. The review reconciled the volume receipts and reran controls. Independent human expert review and Lean formalization remain outstanding.",
+    "aiUse": "OpenAI Codex (GPT-6) assisted with the literature search, geometric proof, implementation, computation, exposition and publication preparation. A separate OpenAI Codex (GPT-6) session independently reviewed the theorem statements, proof and census receipts and ran the recorded replays. Tomás Correia takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/1da21e331cdb28b7b73c0216f0887977f9fff8a2/research/equal-volume-dehn-filling-slope-bound",
+    "source": "literature",
+    "source_url": "https://arxiv.org/html/2403.10448v3#Thmtheorem24",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "57 Manifolds and cell complexes",
+    "subject": "Geometric topology",
+    "keywords": "Dehn filling, cosmetic surgery, hyperbolic volume, normalized slope length, hyperbolic 3-manifolds",
+    "sourceCredit": "David Futer, Jessica S. Purcell and Saul Schleimer, Excluding cosmetic surgeries on hyperbolic 3-manifolds, Theorem 3.24(2)",
+    "remainsOpen": "The shorter-slope result improves the explicit 9.97 disjunct of Futer–Purcell–Schleimer in the stated regime without measuring a filled volume. The census classification covers all parent-induced reversing pairs in the exact-ten stratum with first homology the direct sum of Z and Z/2. The ledger clears 2,649 parents and records the bounded non-induced hyperbolic comparisons pending on 17,951 parents. Goerner, Haraway, Hoffman and Trnková established the oriented census conclusion through eleven tetrahedra on 22 September 2026. Hodgson and Masai gave the long-slope estimate in their 29 March 2012 preprint. The two 5 December 2026 project records, DOIs 10.5281/zenodo.24868314 and 10.5281/zenodo.24869280, provide exceptional census evidence and geometric context.",
+    "certificateSha256": "8312ce8c108084546fd8c14ea9ed080eadb0552abce098827475dda3be4a8ec8",
+    "references": [
+      {
+        "label": "David Futer, Jessica S. Purcell and Saul Schleimer, Excluding cosmetic surgeries on hyperbolic 3-manifolds, Theorem 3.24(2)",
+        "url": "https://arxiv.org/html/2403.10448v3#Thmtheorem24"
+      },
+      {
+        "label": "Cameron McA. Gordon, Dehn surgery on knots, 1990 ICM lecture, Conjecture 6.1 (1991)",
+        "url": "https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM1990.1/ICM1990.1.ocr.pdf"
+      },
+      {
+        "label": "Craig D. Hodgson and Steven P. Kerckhoff, The shape of hyperbolic Dehn surgery space (2008)",
+        "url": "https://doi.org/10.2140/gt.2008.12.1033"
+      },
+      {
+        "label": "Craig Hodgson and Hidetoshi Masai, On the number of hyperbolic 3-manifolds of a given volume (2013)",
+        "url": "https://arxiv.org/html/1203.6551#S2"
+      },
+      {
+        "label": "Peter A. Storm, Minimal volume Alexandrov spaces (2002)",
+        "url": "https://doi.org/10.4310/jdg/1090351384"
+      },
+      {
+        "label": "Gopal Prasad, Strong rigidity of Q-rank 1 lattices (1973)",
+        "url": "https://doi.org/10.1007/BF01418789"
+      },
+      {
+        "label": "Shana Yunsheng Li, The complete 10-tetrahedra census of orientable cusped hyperbolic 3-manifolds (v2, 4 March 2026)",
+        "url": "https://arxiv.org/abs/2512.02142v2"
+      },
+      {
+        "label": "Shana Yunsheng Li, 10-tetrahedra census dataset",
+        "url": "https://doi.org/10.7910/DVN/BFEXZA"
+      },
+      {
+        "label": "Matthias Goerner, Robert C. Haraway III, Neil R. Hoffman and Maria Trnková, Verified Length Spectrum and Margulis number for Hyperbolic 3-Manifolds (v1, 22 September 2026)",
+        "url": "https://arxiv.org/abs/2609.26663v1"
+      },
+      {
+        "label": "Qiuyu Ren, Families of cosmetic surgeries (2026)",
+        "url": "https://doi.org/10.1093/imrn/rnag273"
+      },
+      {
+        "label": "Tomás Correia, Exact-ten exceptional Dehn filling pairs (5 December 2026), project provenance",
+        "url": "https://doi.org/10.5281/zenodo.24868314"
+      },
+      {
+        "label": "Tomás Correia, Sharper Dehn filling core-link cutoff (5 December 2026), project provenance",
+        "url": "https://doi.org/10.5281/zenodo.24869280"
+      }
+    ],
+    "files": [
+      {
+        "label": "Replay sources and certificates",
+        "url": "https://zenodo.org/records/24872380/files/equal-volume-dehn-filling-slope-bound-sources.tar.gz?download=1"
+      }
+    ],
+    "proofSource": "equal-volume-dehn-filling-slope-bound.tex",
+    ...{"importance_tier": "B", "importance_reason": "Full result under §2. For same-parent closed hyperbolic Dehn fillings of equal volume on any orientable finite-volume one-cusped hyperbolic parent with L(s)≤L(t) and L(s)≤8.5, Theorem 1 proves Q(t)<max(Q(s),7.584²)+18.05 and L(t)<9.503, improving the 9.97 disjunct of Futer–Purcell–Schleimer Theorem 3.24(2) without a measured volume (https://arxiv.org/html/2403.10448v3#Thmtheorem24).", "tier_reason": "Full result under §2. For same-parent closed hyperbolic Dehn fillings of equal volume on any orientable finite-volume one-cusped hyperbolic parent with L(s)≤L(t) and L(s)≤8.5, Theorem 1 proves Q(t)<max(Q(s),7.584²)+18.05 and L(t)<9.503, improving the 9.97 disjunct of Futer–Purcell–Schleimer Theorem 3.24(2) without a measured volume (https://arxiv.org/html/2403.10448v3#Thmtheorem24).", "status_before": "open_problem", "scope": "full", "classification": {"importance_tier": "B", "importance_reason": "Full result under §2. For same-parent closed hyperbolic Dehn fillings of equal volume on any orientable finite-volume one-cusped hyperbolic parent with L(s)≤L(t) and L(s)≤8.5, Theorem 1 proves Q(t)<max(Q(s),7.584²)+18.05 and L(t)<9.503, improving the 9.97 disjunct of Futer–Purcell–Schleimer Theorem 3.24(2) without a measured volume (https://arxiv.org/html/2403.10448v3#Thmtheorem24).", "tier_reason": "Full result under §2. For same-parent closed hyperbolic Dehn fillings of equal volume on any orientable finite-volume one-cusped hyperbolic parent with L(s)≤L(t) and L(s)≤8.5, Theorem 1 proves Q(t)<max(Q(s),7.584²)+18.05 and L(t)<9.503, improving the 9.97 disjunct of Futer–Purcell–Schleimer Theorem 3.24(2) without a measured volume (https://arxiv.org/html/2403.10448v3#Thmtheorem24).", "status_before": "open_problem", "scope": "full"}, "precedence": "first_known"}
+  },
+  {
     "slug": "directed-spine-forest-balance",
     "title": "The 1/3 equality cases for directed-spine cover forests and strict balance for pendant stems with an outward leaf before the join and an inward leaf at it",
     "date": "2026-12-05",
