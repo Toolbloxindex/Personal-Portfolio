@@ -29,6 +29,72 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "frankl-union-closed-families-at-most-66",
+    "title": "Every union-closed family of at most 66 distinct finite sets with nonempty union has an element in at least half its members (computer-assisted)",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T18:53:16Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.24870551",
+    "summary": "Every union-closed family of at most 66 distinct finite sets with nonempty union has a point in at least half its members.",
+    "short_description": "Every union-closed family of at most 66 distinct finite sets with nonempty union has a point in at least half its members.",
+    "theorem": "Every union-closed family of at most 66 distinct finite sets with nonempty union has an element occurring in at least half its members.",
+    "claim_note": "Machine-reviewed only. Independent AI review and exact certificate replay support the computer-assisted written proof. Human expert review and end-to-end Lean verification remain outstanding. The proof uses written reductions and imported results. The general conjecture remains open.",
+    "aiUse": "OpenAI Responses API (GPT-6.2 Sol, high reasoning) assisted the mathematical reductions, code, checks, exposition and independent review. OpenAI Codex prepared the release.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/83e96e65e351409a6c3bb6ce9d50c71baaab6ebc/research/frankl-union-closed-families-at-most-66",
+    "source": "literature",
+    "proofSource": "frankl-union-closed-families-at-most-66.tex",
+    "certificateSha256": "3b0eb73a3d03caaa6f15d50265f0f59258edcf510539580068304162c6cb8347",
+    "source_url": "https://doi.org/10.5281/zenodo.24386036",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "Combinatorics",
+    "subject": "Combinatorics (general)",
+    "keywords": "union-closed sets, Frankl conjecture, extremal set theory, SAT certificates",
+    "sourceCredit": "Péter Frankl (original conjecture, 1979). Tomás Correia (exact theorem and article).",
+    "remainsOpen": "The general conjecture remains open beyond 66 members.",
+    "references": [
+      {
+        "label": "Yancheng Jason Peng, Frankl’s union-closed sets conjecture for families of at most 62 sets (2026)",
+        "url": "https://doi.org/10.5281/zenodo.24386036"
+      },
+      {
+        "label": "Jean-Claude Renaud, Is the union-closed sets conjecture the best possible? (1991)",
+        "url": "https://doi.org/10.1017/S1446788700034236"
+      },
+      {
+        "label": "Bojan Vučković and Miodrag Živković, The 12-element case of Frankl’s conjecture (2017)",
+        "url": "https://ipsitransactions.org/journals/papers/tir/2017jan/p9.pdf"
+      },
+      {
+        "label": "Henning Bruhn and Oliver Schaudt, The journey of the union-closed sets conjecture (2013 preprint)",
+        "url": "https://arxiv.org/abs/1309.3297v2"
+      },
+      {
+        "label": "Ian Roberts and Jamie Simpson, A note on the union-closed sets conjecture (2010)",
+        "url": "https://ajc.maths.uq.edu.au/pdf/47/ajc_v47_p265.pdf"
+      },
+      {
+        "label": "Deep Bhattacharjee and Ushashi Bhattacharya, Attaining the entropy limit for union-closed families (2026)",
+        "url": "https://doi.org/10.5281/zenodo.23645724"
+      },
+      {
+        "label": "Tomás Correia, through-64 project edition (2026)",
+        "url": "https://doi.org/10.5281/zenodo.24869125"
+      }
+    ],
+    "files": [
+      {
+        "label": "CNFs and LRAT certificates",
+        "url": "https://zenodo.org/records/24870551/files/frankl-union-closed-families-at-most-66-certificates.tar.gz?download=1"
+      },
+      {
+        "label": "Paper sources and review evidence",
+        "url": "https://zenodo.org/records/24870551/files/frankl-union-closed-families-at-most-66-sources.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "B", "importance_reason": "Full result under §2. Every union-closed family of at most 66 distinct finite sets with nonempty union has a half-frequency element, improving Yancheng Jason Peng's external unrestricted bound of 62 (doi:10.5281/zenodo.24386036, Theorem 1.1 and §9) and extending Correia's own through-64 version.", "tier_reason": "Full result under §2. Every union-closed family of at most 66 distinct finite sets with nonempty union has a half-frequency element, improving Yancheng Jason Peng's external unrestricted bound of 62 (doi:10.5281/zenodo.24386036, Theorem 1.1 and §9) and extending Correia's own through-64 version.", "status_before": "open_problem", "scope": "full", "version_of": "10.5281/zenodo.24869125", "classification": {"importance_tier": "B", "importance_reason": "Full result under §2. Every union-closed family of at most 66 distinct finite sets with nonempty union has a half-frequency element, improving Yancheng Jason Peng's external unrestricted bound of 62 (doi:10.5281/zenodo.24386036, Theorem 1.1 and §9) and extending Correia's own through-64 version.", "tier_reason": "Full result under §2. Every union-closed family of at most 66 distinct finite sets with nonempty union has a half-frequency element, improving Yancheng Jason Peng's external unrestricted bound of 62 (doi:10.5281/zenodo.24386036, Theorem 1.1 and §9) and extending Correia's own through-64 version.", "status_before": "open_problem", "scope": "full", "version_of": "10.5281/zenodo.24869125"}}
+  },
+  {
     "slug": "boolean-12-cube-diameter-eight-projection-fibres",
     "title": "At most 13 parts of diameter at most seven for same-parity diameter-eight subsets of the Boolean 12-cube with a radius-two projection ball, at most one outside fibre and at most one blocked wing per noncentral in-ball point",
     "date": "2026-12-05",
