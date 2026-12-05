@@ -29,6 +29,104 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "frobenius-kernel-order-bounds-for-prime-class-counts",
+    "title": "Superlinear order for abelian-kernel odd-order Frobenius witnesses at almost all prime class counts, with linear-order nonabelian-kernel witnesses on an Eisenstein-norm family",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T23:07:06Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24877853",
+    "summary": "Abelian-kernel Frobenius witnesses require superlinear order at almost all primes, with linear-order nonabelian-kernel witnesses on an explicit prime family.",
+    "short_description": "Abelian-kernel Frobenius witnesses require superlinear order at almost all primes, with linear-order nonabelian-kernel witnesses on an explicit prime family.",
+    "theorem": "Write $k(G)$ for the number of conjugacy classes of $G$. All logarithms are natural. For a target $t$, a witness has $k(G)=t$.\n\nLet $Q(x,y)=x^2-xy+y^2$ and let $\\mathcal T$ be the set of primes $t$ with $3t-8=55Q(x,y)$ and $Q(x,y)\\equiv7\\pmod{54}$ for some integers $x,y$. For each fixed $0<\\varepsilon<1$, put $D_\\varepsilon(X)=\\lfloor(\\log X)^{1-\\varepsilon}\\rfloor$.\n\n**Theorem 1.** There are $\\Theta(X/(\\log X)^{3/2})$ members of $\\mathcal T$ through $X$. Every $t\\in\\mathcal T$ is the class number of an odd-order Frobenius group with nonabelian kernel, complement $C_3$ and order $1029(3t-8)/55$. No $t\\in\\mathcal T$ has an odd-order abelian-kernel Frobenius witness with complement of order 3. For each fixed $\\varepsilon$, the number of $t\\in\\mathcal T$ through $X$ possessing an odd-order abelian-kernel Frobenius witness with nontrivial complement of order at most $D_\\varepsilon(X)$ is $o(X/(\\log X)^{3/2})$.\n\n**Theorem 2.** For each fixed $0<\\varepsilon<1$, the number of primes $3<t\\le X$ admitting an odd-order abelian-kernel Frobenius witness with nontrivial complement of order at most $D_\\varepsilon(X)$ is $o(X/\\log X)$.\n\n**Corollary 3.** For each fixed $0<\\varepsilon<1$, there is a subset of relative density one in $\\mathcal T$ on which any odd-order Frobenius witness with abelian kernel has order $\\gg_\\varepsilon t(\\log t)^{2-2\\varepsilon}$. The same lower bound holds on a relative-density-one subset of all primes. On $\\mathcal T$ the constructed nonabelian-kernel witness has order $1029(3t-8)/55$.",
+    "claim_note": "Machine-reviewed only. An independent AI session reviewed the exact written proof and independently checked the finite calculations. Human expert review and Lean formalization remain pending.",
+    "aiUse": "OpenAI Codex (GPT-6 family) developed the proof, checked sources and wrote the finite tests. A fresh Codex session independently reviewed the mathematics and reproduced the checks. A separate Codex session prepared the preprint on 5 December 2026. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/1f3812a7febce0b7b3f5cadcb98262bd2c4a2b13/research/frobenius-kernel-order-bounds-for-prime-class-counts",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/1401.0300v51#page=165",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "20 Group theory",
+    "subject": "Finite groups",
+    "proofSource": "paper/frobenius-kernel-order-bounds-for-prime-class-counts.tex",
+    "keywords": "conjugacy classes, finite groups of odd order, Frobenius groups, Kourovka Notebook",
+    "sourceCredit": "Desmond MacHale posed Problem 20.51. Buckley and MacHale report the finite prime-pair calculation of Ch. van den Bosch.",
+    "remainsOpen": "This is partial progress on MacHale’s prescribed-class-count problem. The full existence problem and the availability of abelian-kernel witnesses of larger order remain open here. The family has zero relative density among primes, the order bound assumes a witness exists, and the asymptotic statements give no explicit threshold.",
+    "references": [
+      {
+        "label": "Khukhro and Mazurov, eds. (2026), Problem 20.51, p. 165, posed by Desmond MacHale",
+        "url": "https://arxiv.org/pdf/1401.0300v51#page=165"
+      },
+      {
+        "label": "Buckley and MacHale (2013), p. 18, Problem 7 and prescribed-count problem",
+        "url": "https://www.irishmathsoc.org/bull71/Buckley.pdf#page=6"
+      },
+      {
+        "label": "Peter Mayr, Frobenius groups with non-abelian kernel and non-abelian complement, Proposition 2.1",
+        "url": "http://www.algebra.uni-linz.ac.at/~stein/papers/nonabex5.pdf#page=1"
+      },
+      {
+        "label": "Ferudun (27 October 2026), Lemmas 2.3 and 2.6 and §3",
+        "url": "https://eulersolve.org/papers/kou-20-52/paper.pdf?v=9eb72ad6f25c#page=5"
+      },
+      {
+        "label": "Rainbolt (2026), Corollary 2.7",
+        "url": "https://doi.org/10.1007/s10801-026-01608-6"
+      },
+      {
+        "label": "Iwaniec (1974), Theorem 1(ii), p. 435",
+        "url": "https://matwbn.icm.edu.pl/ksiazki/aa/aa24/aa2451.pdf#page=1"
+      },
+      {
+        "label": "Robinson (1996), Theorems 10.1.10 and 10.5.6(ii)",
+        "url": "https://doi.org/10.1007/978-1-4419-8594-1"
+      },
+      {
+        "label": "Torstensson (2023), Theorem 7 and §4",
+        "url": "https://arxiv.org/pdf/2308.08848v1#page=6"
+      },
+      {
+        "label": "Sascha Christian Carl Weigl (2016), Lemma I.2.9 and Proposition I.2.11",
+        "url": "https://epub.uni-bayreuth.de/id/eprint/3082/"
+      },
+      {
+        "label": "Kiran S. Kedlaya, Notes on analytic number theory, §13.2, The Selberg upper bound sieve",
+        "url": "https://kskedlaya.org/ant/chap-selberg.html#sec-selberg-sieve"
+      },
+      {
+        "label": "Williams (1974), Eq. (1.1) and §3 Theorem 1",
+        "url": "https://people.math.carleton.ca/~williams/papers/pdf/057.pdf#page=4"
+      },
+      {
+        "label": "Montgomery and Vaughan (1973), Theorem 2, Eq. (1.10), p. 121",
+        "url": "https://personal.science.psu.edu/rcv4/personal/Publications/large_sieve.pdf#page=3"
+      },
+      {
+        "label": "Correia (5 December 2026), finite-coverage preprint, version 1.0",
+        "url": "https://doi.org/10.5281/zenodo.24876329"
+      },
+      {
+        "label": "Correia (5 December 2026), norm-prime order-bound preprint, version 1.0",
+        "url": "https://doi.org/10.5281/zenodo.24876959"
+      },
+      {
+        "label": "Tomás Correia, statement author",
+        "url": "https://www.tomdco.com/"
+      }
+    ],
+    "files": [
+      {
+        "label": "Supporting calculations and replay",
+        "url": "https://zenodo.org/records/24877853/files/frobenius-kernel-order-bounds-for-prime-class-counts-certificates.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24877853/files/frobenius-kernel-order-bounds-for-prime-class-counts-sources.tar.gz?download=1"
+      }
+    ],
+    "certificateSha256": "a78f4ff9a8ad9247bfb09757e5b6cd021837487aeaf19484ca5903499592db70",
+    ...{"importance_tier": "B", "importance_reason": "Partial result of a Tier A problem under §2. Desmond MacHale's Kourovka Notebook Problem 20.51 asks whether every odd t>3 is exactly the conjugacy class count of a finite nonabelian group of odd order and carries no solution annotation in the verified edition. For the problem posed by Desmond MacHale in the Kourovka Notebook, Problem 20.51, and restated by Buckley and MacHale (2013), p. 18, the reviewed result realizes all primes in the family T defined by 3t−8=55Q(x,y), Q=x²−xy+y²≡7 mod 54, with Θ(X/(log X)^(3/2)) targets through X and odd-order Frobenius witnesses of order 1029(3t−8)/55 with nonabelian kernel and complement C3, excludes abelian-kernel witnesses at complement 3 throughout T, and for each fixed 0<ε<1 excludes abelian-kernel odd-order Frobenius witnesses of nontrivial complement order ≤floor((log X)^(1−ε)) for all but o(X/(log X)^(3/2)) targets in T and o(X/log X) prime targets 3<t≤X, yielding order ≫ε t(log t)^(2−2ε) for such abelian-kernel witnesses on relative-density-one subsets of both domains.", "tier_reason": "Partial result of a Tier A problem under §2. Desmond MacHale's Kourovka Notebook Problem 20.51 asks whether every odd t>3 is exactly the conjugacy class count of a finite nonabelian group of odd order and carries no solution annotation in the verified edition. For the problem posed by Desmond MacHale in the Kourovka Notebook, Problem 20.51, and restated by Buckley and MacHale (2013), p. 18, the reviewed result realizes all primes in the family T defined by 3t−8=55Q(x,y), Q=x²−xy+y²≡7 mod 54, with Θ(X/(log X)^(3/2)) targets through X and odd-order Frobenius witnesses of order 1029(3t−8)/55 with nonabelian kernel and complement C3, excludes abelian-kernel witnesses at complement 3 throughout T, and for each fixed 0<ε<1 excludes abelian-kernel odd-order Frobenius witnesses of nontrivial complement order ≤floor((log X)^(1−ε)) for all but o(X/(log X)^(3/2)) targets in T and o(X/log X) prime targets 3<t≤X, yielding order ≫ε t(log t)^(2−2ε) for such abelian-kernel witnesses on relative-density-one subsets of both domains.", "status_before": "open_problem", "scope": "partial", "classification": {"importance_tier": "B", "importance_reason": "Partial result of a Tier A problem under §2. Desmond MacHale's Kourovka Notebook Problem 20.51 asks whether every odd t>3 is exactly the conjugacy class count of a finite nonabelian group of odd order and carries no solution annotation in the verified edition. For the problem posed by Desmond MacHale in the Kourovka Notebook, Problem 20.51, and restated by Buckley and MacHale (2013), p. 18, the reviewed result realizes all primes in the family T defined by 3t−8=55Q(x,y), Q=x²−xy+y²≡7 mod 54, with Θ(X/(log X)^(3/2)) targets through X and odd-order Frobenius witnesses of order 1029(3t−8)/55 with nonabelian kernel and complement C3, excludes abelian-kernel witnesses at complement 3 throughout T, and for each fixed 0<ε<1 excludes abelian-kernel odd-order Frobenius witnesses of nontrivial complement order ≤floor((log X)^(1−ε)) for all but o(X/(log X)^(3/2)) targets in T and o(X/log X) prime targets 3<t≤X, yielding order ≫ε t(log t)^(2−2ε) for such abelian-kernel witnesses on relative-density-one subsets of both domains.", "tier_reason": "Partial result of a Tier A problem under §2. Desmond MacHale's Kourovka Notebook Problem 20.51 asks whether every odd t>3 is exactly the conjugacy class count of a finite nonabelian group of odd order and carries no solution annotation in the verified edition. For the problem posed by Desmond MacHale in the Kourovka Notebook, Problem 20.51, and restated by Buckley and MacHale (2013), p. 18, the reviewed result realizes all primes in the family T defined by 3t−8=55Q(x,y), Q=x²−xy+y²≡7 mod 54, with Θ(X/(log X)^(3/2)) targets through X and odd-order Frobenius witnesses of order 1029(3t−8)/55 with nonabelian kernel and complement C3, excludes abelian-kernel witnesses at complement 3 throughout T, and for each fixed 0<ε<1 excludes abelian-kernel odd-order Frobenius witnesses of nontrivial complement order ≤floor((log X)^(1−ε)) for all but o(X/(log X)^(3/2)) targets in T and o(X/log X) prime targets 3<t≤X, yielding order ≫ε t(log t)^(2−2ε) for such abelian-kernel witnesses on relative-density-one subsets of both domains.", "status_before": "open_problem", "scope": "partial"}, "precedence": "first_known", "format": "S199 approved research article (LuaLaTeX)"}
+  },
+  {
     "slug": "unique-minimum-triangulation-odd-lens-spaces-l3n1",
     "title": "The unique minimum triangulation of L(3n,1) for odd n ≥ 7",
     "date": "2026-12-05",
