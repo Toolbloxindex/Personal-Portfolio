@@ -678,66 +678,57 @@ const papers: ResearchPaper[] = [
   },
   {
     "slug": "negami-fold14",
-    "title": "A computer-assisted exclusion of 24-fold planar covers of K₁,₂,₂,₂",
+    "title": "Every finite planar cover of K₁,₂,₂,₂ has fold at least 30",
     "date": "2026-12-05",
-    "published_at": "2026-12-05T06:23:58Z",
-    "edition": "6.0",
-    "doi": "10.5281/zenodo.24854580",
-    "previousDoi": "10.5281/zenodo.24852498",
+    "published_at": "2026-12-05T10:54:13Z",
+    "edition": "7.0",
+    "doi": "10.5281/zenodo.24860231",
+    "previousDoi": "10.5281/zenodo.24854580",
+    "summary": "Every finite planar cover of K₁,₂,₂,₂ has fold at least 30.",
+    "short_description": "Every finite planar cover of K₁,₂,₂,₂ has fold at least 30.",
+    "theorem": "Every finite planar cover of $K_{1,2,2,2}$ has positive fold divisible by six and fold at least 30. In particular, folds 26 and 28 are impossible.",
+    "claim_note": "Machine-reviewed only. Independent AI review reproduced all 100 witness relations on 531,441 states and rejected 18 altered controls. Human expert and Lean verification remain outstanding. The review did not rerun the full fold-30 branch traversals.",
+    "aiUse": "OpenAI Codex (GPT-6 family) reconstructed the witness, developed the structural reductions, wrote and ran checkers, prepared the exposition and independently red-teamed the result. Claude directed the campaign. OpenAI Codex prepared this edition. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/7ba1ea5e6c666cfd0a614541b634cd23bbe68be9/research/negami-fold14",
     "source": "literature",
-    "source_url": "https://doi.org/10.1016/0012-365x(88)90090-8",
+    "source_url": "https://doi.org/10.1016/0012-365X(88)90090-8",
     "result_type": "bound",
     "assurance": "exact_computation",
     "subject_area": "05 Combinatorics",
     "subject": "Graph theory",
-    "keywords": "Negami conjecture, planar cover, semi-cover, topological graph theory, computer-assisted proof",
-    "claim_note": "Computer-assisted result. An independent AI red-team reviewed the reduction and replayed the finite computation. Human expert review and Lean verification remain outstanding.",
-    "summary": "The graph K₁,₂,₂,₂ has no 24-fold planar cover, raising the lower bound on positive fold to 26.",
-    "short_description": "The graph K₁,₂,₂,₂ has no 24-fold planar cover, raising the lower bound on positive fold to 26.",
-    "theorem": "There is no $24$-fold planar cover of $K_{1,2,2,2}$. If $K_{1,2,2,2}$ has a finite planar cover, its fold is an even integer at least $26$.",
-    "aiUse": "OpenAI Codex (GPT-6 family) extended the reduction, implemented and ran the exact computation, and drafted the exposition. In a separate session, Codex reviewed the reduction, replayed the computation and ran independently implemented checks. Codex prepared the publication. Claude directed the research stages. The author takes responsibility for the content as published.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/6afbd0a6211185f1bd708d0eafed6dd3e1be8a63/research/negami-fold14",
-    "proofSource": "paper-v6/negami-fold24.tex",
-    "certificateSha256": "c9300caf6cb059d394f5e6555eea4dfa0ed4eb4284c26a1ac21cf5839b82df29",
-    "sourceCredit": "Seiya Negami posed the conjecture. Annor, Nikolayevsky and Payne established the journal bound of 14. Correia Version 5 gave the previous published bound of 24.",
-    "remainsOpen": "Even folds from 26 onward and the full planar cover conjecture remain open.",
-    "files": [
-      {
-        "label": "Download certificates and replay code",
-        "url": "https://zenodo.org/records/24854580/files/negami-fold24-certificates.tar.gz?download=1"
-      },
-      {
-        "label": "Download the LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/24854580/files/negami-fold24-sources.tar.gz?download=1"
-      }
-    ],
+    "keywords": "Negami conjecture, planar cover, graph theory, computer-assisted proof",
+    "sourceCredit": "Seiya Negami posed the planar cover conjecture. Statement for this edition by Tomás Correia. Josse van Dobben de Bruyn announced six-divisibility on 23 June 2025 at GEMS for joint work with David E. Roberson, with credit to related work by Slofstra and Zhang. The archived witness is an independent reconstruction of the announced result. The original proof route was unavailable for comparison. With Version 6, the announcement already implies the bound of 30. Version 7 credits the 2025 announcement, which already excludes folds 14, 16, 20, 22, 26 and 28. Earlier editions retain their version DOIs, including the independent exclusions at folds 18 and 24.",
+    "remainsOpen": "Fold 30 and the existence of a finite planar cover remain open.",
     "references": [
       {
-        "label": "Negami, The spherical genus and virtually planar graphs",
-        "url": "https://doi.org/10.1016/0012-365x(88)90090-8"
+        "label": "Seiya Negami, The spherical genus and virtually planar graphs (1988)",
+        "url": "https://doi.org/10.1016/0012-365X(88)90090-8"
       },
       {
-        "label": "Hliněný and Thomas, equivalence with the single-graph problem",
-        "url": "https://doi.org/10.1002/jgt.10177"
+        "label": "Josse van Dobben de Bruyn and David E. Roberson, six-divisibility announcement at GEMS (23 June 2025)",
+        "url": "https://www.savbb.sk/conf/gems25/abstracts.html"
       },
       {
-        "label": "Archdeacon and Richter, On the parity of planar covers",
+        "label": "William Slofstra and Lu-Ming Zhang, Operator solutions of linear systems and small cancellation, Lemma 3.10 (2024)",
+        "url": "https://arxiv.org/abs/2412.10305v2"
+      },
+      {
+        "label": "Dan Archdeacon and R. Bruce Richter, On the parity of planar covers (1990)",
         "url": "https://doi.org/10.1002/jgt.3190140208"
       },
       {
-        "label": "Annor, Nikolayevsky and Payne, 2025 lower bound and semi-cover reduction",
-        "url": "https://doi.org/10.1007/s00373-025-02983-w"
-      },
-      {
-        "label": "Annor, Nikolayevsky and Payne, 2026 structural restrictions",
-        "url": "https://arxiv.org/abs/2412.19560v3"
-      },
-      {
-        "label": "Correia Version 5, previous lower bound of 24",
-        "url": "https://doi.org/10.5281/zenodo.24852498"
+        "label": "Tomás Correia, Version 6, exclusion below fold 26 (2026)",
+        "url": "https://doi.org/10.5281/zenodo.24854580"
       }
     ],
-    ...{"importance_tier": "B", "importance_reason": "Partial result of a Tier A problem under §2. Excluding all finite planar covers of K_{1,2,2,2} is equivalent to Negami's planar cover conjecture by Hliněný–Thomas, Corollary 1.5 and Theorem 1.6 (https://thomas.math.gatech.edu/PAP/cover.pdf#page=4). Excluding 24-fold planar covers of K_{1,2,2,2} raises its published lower bound on positive planar-cover fold from 24 (Correia Version 5, https://doi.org/10.5281/zenodo.24852498) to 26 by Archdeacon–Richter parity (https://doi.org/10.1002/jgt.3190140208).", "tier_reason": "Partial result of a Tier A problem under §2. Excluding all finite planar covers of K_{1,2,2,2} is equivalent to Negami's planar cover conjecture by Hliněný–Thomas, Corollary 1.5 and Theorem 1.6 (https://thomas.math.gatech.edu/PAP/cover.pdf#page=4). Excluding 24-fold planar covers of K_{1,2,2,2} raises its published lower bound on positive planar-cover fold from 24 (Correia Version 5, https://doi.org/10.5281/zenodo.24852498) to 26 by Archdeacon–Richter parity (https://doi.org/10.1002/jgt.3190140208).", "status_before": "open_problem", "scope": "partial", "precedence": "first_known"}
+    "files": [
+      {
+        "label": "Replay sources and verification evidence",
+        "url": "https://zenodo.org/records/24860231/files/negami-fold30-sources.tar.gz?download=1"
+      }
+    ],
+    "certificateSha256": "2ffc527f714649544ac86a7936d8ee0a5669cb6de4cb395cd40c88ff9f2160d5",
+    ...{"importance_tier": "D", "importance_reason": "Known mathematics (§2). Every finite planar cover of K_{1,2,2,2} has fold at least 30 by the six-divisibility theorem announced at GEMS in 2025 (https://www.savbb.sk/conf/gems25/abstracts.html) and the Version 6 bound of 26 (https://doi.org/10.5281/zenodo.24854580).", "tier_reason": "Known mathematics (§2). Every finite planar cover of K_{1,2,2,2} has fold at least 30 by the six-divisibility theorem announced at GEMS in 2025 (https://www.savbb.sk/conf/gems25/abstracts.html) and the Version 6 bound of 26 (https://doi.org/10.5281/zenodo.24854580).", "status_before": "known_result", "scope": "partial", "precedence": "superseded"}
   },
   {
     slug: "integer-complexity-a52",
