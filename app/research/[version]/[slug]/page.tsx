@@ -107,7 +107,7 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
       {release.source_url && <p><a href={release.source_url}>Original problem or result</a>{release.source_credit && ` · ${release.source_credit}`}</p>}
       {scope && scope !== sourceQuestion && <ProofMarkdown source={primarySource} documentLinks={documentLinks} preserveWording>{scope}</ProofMarkdown>}
       {claim !== (primary?.result || claim) && <ProofMarkdown preserveWording>{claim}</ProofMarkdown>}
-      {release.importance_tier === "A" && <p>{release.importance_reason}</p>}
+      {!release.commitment && release.importance_reason && <p>{release.importance_reason}</p>}
       {!release.source_credit && sourceReference && <ProofMarkdown source={primarySource} documentLinks={documentLinks} preserveWording>{sourceReference}</ProofMarkdown>}
     </>}
     proof={revisedClaim && !requiresInline ? <>

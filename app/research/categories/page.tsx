@@ -19,7 +19,9 @@ export default function CategoriesPage() {
         <p>Fully settles a problem from a recognized curated list, a named conjecture, or a conjecture explicitly numbered in a research paper or arXiv preprint. The numbered-conjecture route requires at least one author with a permanent research or faculty position, past or present, or at least ten prior research publications.</p>
         <p>Problem age, citations and publication venue do not affect Tier A.</p>
         <h2>B · Notable</h2>
-        <p>Settles an open problem posed in a paper or by a named author, improves a published bound, or fully solves a nontrivial family left open by its source. This tier requires independent evidence of mathematical importance.</p>
+        <p>Settles an open question, improves a bound, or fully solves an open family from a journal or conference paper, arXiv preprint, book, or PhD thesis by an author with a permanent faculty or research post, past or present, or at least ten prior research publications.</p>
+        <p>Compare improvements with the best external result. A better asymptotic exponent or leading constant, a numerical improvement of at least 5%, a verified range extension of at least 10%, or a qualitatively new method or certificate can qualify.</p>
+        <p>Any genuine bound or range improvement on an A-level problem or a famous constant qualifies for Tier B. Genuine partial results on A-level problems remain Tier B, subject to the caps below.</p>
         <h2>C · Contributing</h2>
         <p>Covers a narrow result such as a catalogue formula, a special case, a correction, or exact values over a finite range.</p>
         <h2>D · Supporting</h2>
