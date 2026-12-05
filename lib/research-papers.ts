@@ -29,6 +29,76 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "six-vertex-transversals-linear-eight-partite-hypergraphs",
+    "title": "Transversals of Size at Most Six in Finite Intersecting Linear 8-Partite 8-Uniform Hypergraphs with at Most 19 Edges",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T21:30:23Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24876098",
+    "summary": "Every finite intersecting linear 8-partite 8-uniform hypergraph with at most 19 edges has a transversal of size at most six.",
+    "short_description": "Every finite intersecting linear 8-partite 8-uniform hypergraph with at most 19 edges has a transversal of size at most six.",
+    "theorem": "Every finite intersecting linear 8-partite 8-uniform hypergraph with at most 19 edges has a transversal of size at most six.\n\nIf $f_\\ell(8)$ is the least edge count of a finite intersecting linear 8-partite 8-uniform hypergraph with transversal number seven, then $20\\le f_\\ell(8)\\le22$. The upper endpoint is the published construction of Francetić, Herke, McKay and Wanless.",
+    "claim_note": "Machine-reviewed only. An independent AI reviewed the written proof and reproduced the exact checks. Human expert review and Lean formalization remain pending.",
+    "aiUse": "Codex (GPT-6) developed the proof, code and exposition, and separate Codex sessions performed the independent mathematical review and prepared this edition on 5 December 2026. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/08215610f0732fb1f653678d0b0ff54edc256d8d/research/six-vertex-transversals-linear-eight-partite-hypergraphs",
+    "source": "literature",
+    "source_url": "https://doi.org/10.30538/psrp-odam2023.0081",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "05 Combinatorics",
+    "subject": "Hypergraph theory",
+    "proofSource": "paper/six-vertex-transversals-linear-eight-partite-hypergraphs.tex",
+    "keywords": "hypergraph transversals, linear hypergraphs, Ryser systems, intersecting hypergraphs",
+    "sourceCredit": "Adrián Vázquez-Ávila stated the preceding lower bound. Nevena Francetić, Sarada Herke, Brendan D. McKay and Ian M. Wanless supplied the upper constructions.",
+    "remainsOpen": "This proves the full 19-edge exclusion and places the rank-eight linear minimum between 20 and 22 with the published construction. The 20- and 21-edge cases and the exact minimum remain open.",
+    "references": [
+      {
+        "label": "Vázquez-Ávila (2023), Theorem 1 and p. 22",
+        "url": "https://doi.org/10.30538/psrp-odam2023.0081"
+      },
+      {
+        "label": "Francetić, Herke, McKay and Wanless (2017), Corollary 2.5 and Theorem 4.1(3)",
+        "url": "https://doi.org/10.1016/j.ejc.2016.10.004"
+      },
+      {
+        "label": "Francetić et al., §4 and witness displays (arXiv v3)",
+        "url": "https://arxiv.org/abs/1508.00951v3"
+      },
+      {
+        "label": "Aharoni, Barát and Wanless (2016), §2",
+        "url": "https://doi.org/10.1007/s00373-015-1575-9"
+      },
+      {
+        "label": "Aharoni, Barát and Wanless (arXiv v2)",
+        "url": "https://arxiv.org/abs/1409.4833v2"
+      },
+      {
+        "label": "Henderson (1971), Conjecture 4.3, attributed to Ryser",
+        "url": "https://doi.org/10.7907/J1Z1-SK19"
+      },
+      {
+        "label": "Mansour, Song and Yuster (2009), extremal question and bounds",
+        "url": "https://doi.org/10.1007/s00373-008-0821-9"
+      },
+      {
+        "label": "Tomás Correia, statement author",
+        "url": "https://www.tomdco.com/"
+      }
+    ],
+    "files": [
+      {
+        "label": "Supporting calculations and replay",
+        "url": "https://zenodo.org/records/24876098/files/ryser-eight-supporting-calculations.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24876098/files/six-vertex-transversals-linear-eight-partite-hypergraphs-sources.tar.gz?download=1"
+      }
+    ],
+    "certificateSha256": "38c93c3014287159d279bc7b37cb6a6a7cd302ccd09b6be81c72651f1581731f",
+    ...{"importance_tier": "B", "importance_reason": "Full result under §2. Every finite intersecting linear 8-partite 8-uniform hypergraph with at most 19 edges has a transversal of size at most six, raising the rank-eight lower bound on f_l(8) stated after Vázquez-Ávila (2023), Theorem 1, from 19 to 20.", "tier_reason": "Full result under §2. Every finite intersecting linear 8-partite 8-uniform hypergraph with at most 19 edges has a transversal of size at most six, raising the rank-eight lower bound on f_l(8) stated after Vázquez-Ávila (2023), Theorem 1, from 19 to 20.", "status_before": "open_problem", "scope": "full", "classification": {"importance_tier": "B", "importance_reason": "Full result under §2. Every finite intersecting linear 8-partite 8-uniform hypergraph with at most 19 edges has a transversal of size at most six, raising the rank-eight lower bound on f_l(8) stated after Vázquez-Ávila (2023), Theorem 1, from 19 to 20.", "tier_reason": "Full result under §2. Every finite intersecting linear 8-partite 8-uniform hypergraph with at most 19 edges has a transversal of size at most six, raising the rank-eight lower bound on f_l(8) stated after Vázquez-Ávila (2023), Theorem 1, from 19 to 20.", "status_before": "open_problem", "scope": "full"}, "precedence": "first_known", "format": "S199 approved research article (LuaLaTeX)"}
+  },
+  {
     "slug": "moore-57-order-275-rank-four-sectors",
     "title": "Rank-Four Rotating SmallGroup(275,3) Actions on the Degree-57 Moore Graph Force Mixed Rows into im(C−2I) and Restrict Chart Degrees When Quartics Are Absent",
     "date": "2026-12-05",
