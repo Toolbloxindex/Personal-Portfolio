@@ -29,6 +29,104 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "boolean-12-cube-diameter-eight-fifteen",
+    "title": "At most 15 parts of Hamming diameter at most seven for diameter-eight subsets of the Boolean 12-cube (computer-assisted)",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T21:22:44Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24875824",
+    "summary": "Every diameter-eight subset of the Boolean 12-cube splits into at most 15 parts of Hamming diameter at most seven.",
+    "short_description": "Every diameter-eight subset of the Boolean 12-cube splits into at most 15 parts of Hamming diameter at most seven.",
+    "theorem": "Every subset of the Boolean 12-cube of Hamming diameter exactly eight can be partitioned into at most 15 nonempty parts of Hamming diameter at most seven.\n\nEvery single-parity subset of Hamming diameter at most eight is covered by 15 radius-three Hamming balls and partitions into parts of diameter at most six.\n\nEvery positive-diameter subset of the Boolean 12-cube partitions into at most 15 parts of strictly smaller Hamming diameter, using the earlier diameter-four and diameter-six results.",
+    "claim_note": "Computer-assisted, machine-reviewed only. An independent AI session reviewed the written proof and replayed the finite checks. Human expert review and Lean formalization remain pending.",
+    "aiUse": "OpenAI Codex (GPT-6 family, exact model variants and efforts unavailable) assisted the mathematical reduction, code, experiments and exposition. Separate OpenAI Codex sessions independently reviewed the proof and prepared and verified this edition.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/32dcf3540fe73590f1e1320f95884af201aaaba7/research/boolean-12-cube-diameter-eight-fifteen",
+    "source": "literature",
+    "source_url": "https://doi.org/10.1007/3-540-45506-x_12",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "52 Convex and discrete geometry",
+    "subject": "Discrete geometry",
+    "keywords": "Borsuk problem, Boolean cube, Hamming distance, covering codes, perfect matchings",
+    "sourceCredit": "Karol Borsuk posed the partition problem in 1933. Günter M. Ziegler posed the exact-diameter Boolean-cube question in 2001.",
+    "remainsOpen": "The unrestricted 13-part diameter-eight question and optimality of the bound remain open.",
+    "references": [
+      {
+        "label": "Borsuk (1933)",
+        "url": "https://doi.org/10.4064/fm-20-1-177-190"
+      },
+      {
+        "label": "Ziegler (2001), §§2–3",
+        "url": "https://doi.org/10.1007/3-540-45506-x_12"
+      },
+      {
+        "label": "Cohen, Lobstein and Sloane (1986), Table I(a)",
+        "url": "https://doi.org/10.1109/TIT.1986.1057227"
+      },
+      {
+        "label": "Graham and Sloane (1985), Table I",
+        "url": "https://doi.org/10.1109/TIT.1985.1057039"
+      },
+      {
+        "label": "Batmanov and Voronov (2026), Theorem 1 and Propositions 4 and 7",
+        "url": "https://arxiv.org/abs/2504.01233v2"
+      },
+      {
+        "label": "McCammond and Ziegler (2000), Theorems 7.1–7.3",
+        "url": "https://web.math.ucsb.edu/~mccammon/papers/borsuk.pdf"
+      },
+      {
+        "label": "Brešar, Gastineau, Klavžar and Togni (2019), Corollary 3",
+        "url": "https://doi.org/10.1007/s00373-019-02089-0"
+      },
+      {
+        "label": "Ruturaj R. Raval (2026), pinned near-cover data",
+        "url": "https://github.com/ruturajr-raval/binary-covering-code-11-3/blob/3543518d89d35f57753caa25a8ce73b004c4561b/data/search/k2-11-3-near-cover-28.txt"
+      },
+      {
+        "label": "Correia (5 December 2026), diameter four",
+        "url": "https://doi.org/10.5281/zenodo.24866425"
+      },
+      {
+        "label": "Correia (5 December 2026), diameter six",
+        "url": "https://doi.org/10.5281/zenodo.24867751"
+      },
+      {
+        "label": "Correia (5 December 2026), shared-edge wings",
+        "url": "https://doi.org/10.5281/zenodo.24868785"
+      },
+      {
+        "label": "Correia (5 December 2026), two diameter-edge conditions",
+        "url": "https://doi.org/10.5281/zenodo.24869463"
+      },
+      {
+        "label": "Correia (5 December 2026), projection fibres",
+        "url": "https://doi.org/10.5281/zenodo.24870139"
+      },
+      {
+        "label": "Correia (5 December 2026), triangle-free branch",
+        "url": "https://doi.org/10.5281/zenodo.24871422"
+      },
+      {
+        "label": "Correia (5 December 2026), diameter-triangle median condition",
+        "url": "https://doi.org/10.5281/zenodo.24872902"
+      },
+      {
+        "label": "Correia (5 December 2026), side-four triangle criterion",
+        "url": "https://doi.org/10.5281/zenodo.24874652"
+      }
+    ],
+    "proofSource": "boolean-12-cube-diameter-eight-fifteen.tex",
+    "certificateSha256": "f6301fb1e199d12dcc0e08a4940a858b4565802b5901b137c8333ad2d515c04f",
+    "files": [
+      {
+        "label": "Certificates and replay source",
+        "url": "https://zenodo.org/records/24875824/files/boolean-12-cube-diameter-eight-fifteen-sources-and-certificates.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "B", "importance_reason": "Full result under §2. Every exact-diameter-eight subset of the Boolean 12-cube admits at most 15 parts of diameter at most seven, improving the 16-part bound implied by Cohen, Lobstein and Sloane’s Table I(a), https://doi.org/10.1109/TIT.1986.1057227, by 6.25% via the opposite-parity lift.", "tier_reason": "Full result under §2. Every exact-diameter-eight subset of the Boolean 12-cube admits at most 15 parts of diameter at most seven, improving the 16-part bound implied by Cohen, Lobstein and Sloane’s Table I(a), https://doi.org/10.1109/TIT.1986.1057227, by 6.25% via the opposite-parity lift.", "status_before": "open_problem", "scope": "full", "classification": {"importance_tier": "B", "importance_reason": "Full result under §2. Every exact-diameter-eight subset of the Boolean 12-cube admits at most 15 parts of diameter at most seven, improving the 16-part bound implied by Cohen, Lobstein and Sloane’s Table I(a), https://doi.org/10.1109/TIT.1986.1057227, by 6.25% via the opposite-parity lift.", "tier_reason": "Full result under §2. Every exact-diameter-eight subset of the Boolean 12-cube admits at most 15 parts of diameter at most seven, improving the 16-part bound implied by Cohen, Lobstein and Sloane’s Table I(a), https://doi.org/10.1109/TIT.1986.1057227, by 6.25% via the opposite-parity lift.", "status_before": "open_problem", "scope": "full"}, "precedence": "first_known", "format": "S199 approved research article (LuaLaTeX)"}
+  },
+  {
     "slug": "erdos-largest-term-1949",
     "title": "Exactly 130 Pairs Below 10¹⁰⁰⁰ in Erdős’s 1949 Largest-Term Problem",
     "date": "2026-12-05",
