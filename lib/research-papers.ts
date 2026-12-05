@@ -29,6 +29,56 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "connected-12-cycle-exterior",
+    "title": "Every 12-Cycle in a Smallest Counterexample to Tutte’s Nowhere-Zero 5-Flow Conjecture Has Connected Vertex-Deleted Exterior",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T15:15:28Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24866165",
+    "summary": "Deleting the vertices of any 12-cycle leaves a connected graph in a smallest counterexample to Tutte’s nowhere-zero 5-flow conjecture.",
+    "short_description": "Deleting the vertices of any 12-cycle leaves a connected graph in a smallest counterexample to Tutte’s nowhere-zero 5-flow conjecture.",
+    "theorem": "If $G$ is a smallest counterexample to William Thomas Tutte’s nowhere-zero 5-flow conjecture, then $G-V(C)$ is connected for every cycle $C$ of length 12 in $G$.",
+    "claim_note": "Machine-reviewed only. An independent AI review checked the written reduction and reproduced the exact finite step. Human expert verification and Lean formalization remain outstanding.",
+    "aiUse": "OpenAI Codex (GPT-6) developed the proof, code and exposition on 5 December 2026 UTC. A separate Codex session independently reviewed the proof and implemented an independent check. Codex prepared and checked the publication. Tomás Correia takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/8b512d45efadbe115c15c011fe0f550ea855dfbd/research/connected-12-cycle-exterior",
+    "source": "literature",
+    "source_url": "https://doi.org/10.4153/CJM-1954-010-9",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "05 Combinatorics",
+    "subject": "Graph theory",
+    "keywords": "nowhere-zero flows, Tutte 5-flow conjecture, cycle reduction, cyclic edge-connectivity",
+    "sourceCredit": "William Thomas Tutte, conjecture and source statement (1954). Tomás Correia, statement author for this result.",
+    "remainsOpen": "This excludes disconnected 12-cycle exteriors at the known girth-12 threshold. Excluding 12-cycles with connected exteriors, proving girth at least 13, and resolving the general conjecture remain open.",
+    "references": [
+      {
+        "label": "William Thomas Tutte, A Contribution to the Theory of Chromatic Polynomials (1954), Conjecture II",
+        "url": "https://doi.org/10.4153/CJM-1954-010-9"
+      },
+      {
+        "label": "Martin Kochol, Reduction of the 5-Flow Conjecture to cyclically 6-edge-connected snarks (2004)",
+        "url": "https://doi.org/10.1016/S0095-8956(03)00080-7"
+      },
+      {
+        "label": "Peter Korcsok, Minimal Counterexamples to Flow Conjectures (2015), Theorem 2.10",
+        "url": "https://dspace.cuni.cz/bitstream/handle/20.500.11956/62557/DPTX_2013_2_11320_0_392261_0_148932.pdf?isAllowed=y&sequence=1#page=20"
+      },
+      {
+        "label": "Radek Hušek, Peter Korcsok and Robert Šámal, On Girth of Minimal Counterexample to 5-Flow Conjecture (2016), Theorem 4",
+        "url": "https://bgw.labri.fr/2016/bgw2016-booklet.pdf#page=168"
+      }
+    ],
+    "proofSource": "proof.tex",
+    "certificateSha256": "63f1616f531fba6abe94861c31a04abfe27ba8e81efb3a45b985ebef27a0f196",
+    "files": [
+      {
+        "label": "Certificate, replay and source archive",
+        "url": "https://zenodo.org/records/24866165/files/connected-12-cycle-exterior-sources.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "C", "importance_reason": "Special case under §2. Every 12-cycle C in a smallest counterexample to William Thomas Tutte’s 1954 nowhere-zero 5-flow conjecture has connected G−V(C), excluding the disconnected-exterior case at the girth-12 threshold of Korcsok’s Theorem 2.10 and Hušek–Korcsok–Šámal’s Theorem 4 (2016, https://bgw.labri.fr/2016/bgw2016-booklet.pdf#page=168).", "tier_reason": "Special case under §2. Every 12-cycle C in a smallest counterexample to William Thomas Tutte’s 1954 nowhere-zero 5-flow conjecture has connected G−V(C), excluding the disconnected-exterior case at the girth-12 threshold of Korcsok’s Theorem 2.10 and Hušek–Korcsok–Šámal’s Theorem 4 (2016, https://bgw.labri.fr/2016/bgw2016-booklet.pdf#page=168).", "status_before": "conjecture", "scope": "special_case"}
+  },
+  {
     "slug": "cover-forest-posets-balance-fibres-and-eventual-equality",
     "title": "Compact balance spectra, stabilized sub-half fibres and three eventual 1/3 equality types for cover-forest posets",
     "date": "2026-12-05",
