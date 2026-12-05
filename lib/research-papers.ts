@@ -29,6 +29,55 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "online-binary-rank-five-rota",
+    "title": "Five sequential bases of F₂⁵ admit irrevocable row assignments with five basis columns",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T15:08:03Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24865975",
+    "summary": "Five bases of F₂⁵ arriving one at a time can be assigned irrevocably so that all five columns are bases.",
+    "short_description": "Five bases of F₂⁵ arriving one at a time can be assigned irrevocably so that all five columns are bases.",
+    "theorem": "**Theorem 1.** There is a deterministic algorithm for rearranging five bases of $V=\\mathbf F_2^5$ that arrive sequentially. On receiving a basis, the algorithm assigns its five vectors to the five columns irrevocably, using the current and earlier bases only. After all five assignments every column is a basis. Occurrences in different rows have separate labels. Inputs may repeat a basis or a vector used in an earlier row.\n\n**Corollary 2.** Let $B_1,\\ldots,B_5$ be pairwise disjoint bases of a rank-five binary matroid. Their union partitions into five bases, each meeting every $B_i$ exactly once. The partition can be built online if, at each arrival, the algorithm may test independence among elements revealed so far and is promised that the matroid is binary.\n",
+    "claim_note": "Machine-reviewed only. The finite computation was independently reproduced. Human expert review, Lean formalization and formal verification of the checkers remain outstanding.",
+    "aiUse": "OpenAI Codex (GPT-6 family) developed the proof and code, ran the checks and searched the literature. Separate Codex sessions independently reviewed the result and prepared this edition. Tomás Correia takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/a455ac3431b3bfcd852c1d36984616f6a918aff3/research/online-binary-rank-five-rota",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/1312.5953v3#page=2",
+    "result_type": "construction",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics",
+    "subject": "Matroid theory",
+    "keywords": "Rota’s basis conjecture, binary matroids, online algorithms, exact computation",
+    "sourceCredit": "Guus P. Bollen and Jan Draisma, Question 2.1 (2013 preprint, 2015 journal article)",
+    "remainsOpen": "The theorem answers Question 2.1 in dimension five over F₂. The matroid corollary assumes a binary representation exists and uses queries only on the revealed restriction. Other ranks, other fields and the general rank-five matroid problem remain outside this result.",
+    "certificateSha256": "f3e5e0d324ad2ccce2a049ce462ca3a98a5e984fc1cd9fa76c7e1f227f2f4c55",
+    "references": [
+      {
+        "label": "Guus P. Bollen and Jan Draisma, Question 2.1 (2013 preprint, 2015 journal article)",
+        "url": "https://arxiv.org/pdf/1312.5953v3#page=2"
+      },
+      {
+        "label": "Guus P. Bollen, On an online version of Rota’s basis conjecture (2014), Theorem 4.2",
+        "url": "https://pure.tue.nl/ws/portalfiles/portal/47000103/784914-1.pdf#page=24"
+      },
+      {
+        "label": "Kirchweger, Scheucher and Szeider, A SAT Attack on Rota’s Basis Conjecture (2022), §5.1",
+        "url": "https://doi.org/10.4230/LIPIcs.SAT.2022.4"
+      },
+      {
+        "label": "Tomás Correia, online graphic edition and finite-game method (5 December 2026)",
+        "url": "https://doi.org/10.5281/zenodo.24862039"
+      }
+    ],
+    "files": [
+      {
+        "label": "Certificate and replay sources",
+        "url": "https://zenodo.org/records/24865975/files/online-binary-rank-five-rota-sources.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. Five sequential bases of F₂⁵ admit deterministic irrevocable row assignments making all five columns bases, settling the dimension-five binary instance of Bollen and Draisma’s Question 2.1 (https://arxiv.org/pdf/1312.5953v3#page=2).", "tier_reason": "Special case under §2. The formal statement is narrower than its source. Five sequential bases of F₂⁵ admit deterministic irrevocable row assignments making all five columns bases, settling the dimension-five binary instance of Bollen and Draisma’s Question 2.1 (https://arxiv.org/pdf/1312.5953v3#page=2).", "status_before": "open_problem", "scope": "special_case", "classification": {"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. Five sequential bases of F₂⁵ admit deterministic irrevocable row assignments making all five columns bases, settling the dimension-five binary instance of Bollen and Draisma’s Question 2.1 (https://arxiv.org/pdf/1312.5953v3#page=2).", "tier_reason": "Special case under §2. The formal statement is narrower than its source. Five sequential bases of F₂⁵ admit deterministic irrevocable row assignments making all five columns bases, settling the dimension-five binary instance of Bollen and Draisma’s Question 2.1 (https://arxiv.org/pdf/1312.5953v3#page=2).", "status_before": "open_problem", "scope": "special_case", "claim_note": "The online vector theorem is confined to rank five over F₂, permits repeated vectors across labelled rows, and gives the rank-five binary matroid case using independence queries on revealed elements."}, "precedence": "first_known"}
+  },
+  {
     "slug": "six-state-threshold-13-alphabet-bounds",
     "title": "Alphabet bounds for basic six-state DFAs at reset threshold 13: maximum pair reset distance at most three, maximum pair reset distance and minimum rank both four, or no strong connectivity",
     "date": "2026-12-05",
