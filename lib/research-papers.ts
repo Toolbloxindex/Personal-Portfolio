@@ -29,6 +29,59 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "online-rota-known-rank-five-ternary-nine-parallel-classes",
+    "title": "Irrevocable placement of five sequential bases into five labelled basis columns in known rank-five ternary matroids with at most nine nonloop parallel classes",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T17:35:47Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24868943",
+    "summary": "Five arriving bases can fill five basis columns irrevocably in a known rank-five ternary matroid with at most nine nonloop parallel classes.",
+    "short_description": "Five arriving bases can fill five basis columns irrevocably in a known rank-five ternary matroid with at most nine nonloop parallel classes.",
+    "theorem": "**Theorem.** Let $M$ be a known rank-five matroid representable over $\\mathbf F_3$ with at most nine nonloop parallel classes. For five incoming bases of $M$, there is a deterministic strategy that places each row irrevocably into five labelled columns on arrival and finishes with a basis in every column. Each arrival may depend on all previous placements. The strategy knows the simplification in advance and can identify the class of each revealed element. Repeated occurrences are distinguished.\n\n**Corollary.** For five pairwise disjoint bases of a rank-five matroid, if the restriction to their union is ternary and has at most nine nonloop parallel classes, the union partitions into five bases each meeting every input basis once.\n",
+    "claim_note": "Machine-reviewed only. Two exact replays agreed on all winning policies and independent AI review checked the mathematical reductions. Human expert review, Lean formalization and formal verification of the checkers remain outstanding.",
+    "aiUse": "OpenAI Codex (GPT-6) developed and checked the proof and code, independently reviewed and replayed the result in a separate session, and prepared and checked the release archive. Tomás Correia takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/4ae67647cffd1267c3c1c3df7e1af04cc0e7d384/research/online-rota-known-rank-five-ternary-nine-parallel-classes",
+    "source": "literature",
+    "source_url": "https://pure.tue.nl/ws/portalfiles/portal/47000103/784914-1.pdf#page=35",
+    "result_type": "construction",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics",
+    "subject": "Matroid theory",
+    "keywords": "Rota’s basis conjecture, ternary matroids, online algorithms, exact computation",
+    "sourceCredit": "Guus P. Bollen, On an Online Version of Rota’s Basis Conjecture (2014), Chapter 4 §4, p. 28",
+    "remainsOpen": "The online claim uses the known simplification, class identification on arrival and adaptive arrivals. The full ternary game on PG(4,3), the nine-point game for arbitrary fields and the general offline conjecture remain open to further investigation. Tomás Correia’s separate project editions of 5 December 2026 supplied the graphic game method at 12:35:52 UTC (10.5281/zenodo.24862039), covered the binary subfamily in the revealed-restriction model at 15:08:02 UTC (10.5281/zenodo.24865975), established eight-class joint placement at 15:52:52 UTC (10.5281/zenodo.24866984) and supplied the fixed-host method through eight classes (10.5281/zenodo.24867623, live readback at 16:30:57 UTC).",
+    "certificateSha256": "3b87f3b83f6445cd61372127a3d1586d243801993dae6e1f4d9c097518581bb9",
+    "references": [
+      {
+        "label": "Guus P. Bollen, On an Online Version of Rota’s Basis Conjecture (2014), Chapter 4 §4, p. 28",
+        "url": "https://pure.tue.nl/ws/portalfiles/portal/47000103/784914-1.pdf#page=35"
+      },
+      {
+        "label": "Guus P. Bollen and Jan Draisma, An Online Version of Rota’s Basis Conjecture (2015), Theorems 2.2–2.3",
+        "url": "https://arxiv.org/abs/1312.5953v3"
+      },
+      {
+        "label": "Philip Hall, On Representatives of Subsets (1935), Theorem 1",
+        "url": "https://deltadbu.github.io/UCAS_algorithm_course/Lectures/Hall1935.pdf#page=2"
+      },
+      {
+        "label": "Harald Fripertinger, Isometry Classes of Codes (2016 tables), Projective Ternary Codes",
+        "url": "https://www.mathe2.uni-bayreuth.de/frib/codes/tables_17.html"
+      }
+    ],
+    "files": [
+      {
+        "label": "Strategy certificates",
+        "url": "https://zenodo.org/records/24868943/files/online-rota-known-rank-five-ternary-nine-parallel-classes-policies.tar?download=1"
+      },
+      {
+        "label": "Replay sources",
+        "url": "https://zenodo.org/records/24868943/files/online-rota-known-rank-five-ternary-nine-parallel-classes-sources.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. Every known rank-five ternary matroid with at most nine nonloop parallel classes admits a deterministic irrevocable placement of five sequential bases into five labelled basis columns, allowing adaptive arrivals, in Guus P. Bollen’s fixed-matroid model (Chapter 4 §4, p. 28, https://pure.tue.nl/ws/portalfiles/portal/47000103/784914-1.pdf#page=35).", "tier_reason": "Special case under §2. The formal statement is narrower than its source. Every known rank-five ternary matroid with at most nine nonloop parallel classes admits a deterministic irrevocable placement of five sequential bases into five labelled basis columns, allowing adaptive arrivals, in Guus P. Bollen’s fixed-matroid model (Chapter 4 §4, p. 28, https://pure.tue.nl/ws/portalfiles/portal/47000103/784914-1.pdf#page=35).", "status_before": "open_problem", "scope": "special_case", "classification": {"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. Every known rank-five ternary matroid with at most nine nonloop parallel classes admits a deterministic irrevocable placement of five sequential bases into five labelled basis columns, allowing adaptive arrivals, in Guus P. Bollen’s fixed-matroid model (Chapter 4 §4, p. 28, https://pure.tue.nl/ws/portalfiles/portal/47000103/784914-1.pdf#page=35).", "tier_reason": "Special case under §2. The formal statement is narrower than its source. Every known rank-five ternary matroid with at most nine nonloop parallel classes admits a deterministic irrevocable placement of five sequential bases into five labelled basis columns, allowing adaptive arrivals, in Guus P. Bollen’s fixed-matroid model (Chapter 4 §4, p. 28, https://pure.tue.nl/ws/portalfiles/portal/47000103/784914-1.pdf#page=35).", "status_before": "open_problem", "scope": "special_case", "claim_note": "The online result assumes rank five, ternary representability, at most nine nonloop parallel classes, a simplification known in advance and class identification on arrival. The offline corollary imposes the rank, field and class bound on the restriction to the union of the five disjoint input bases."}, "precedence": "first_known"}
+  },
+  {
     "slug": "no-single-suppression-edge-cut-12-cycle-exterior",
     "title": "No Two-Edge Cut Contains Exactly One Suppression Edge in the Suppressed Connected Bridgeless Exterior of a 12-Cycle in a Smallest Counterexample to Tutte’s Nowhere-Zero 5-Flow Conjecture",
     "date": "2026-12-05",
