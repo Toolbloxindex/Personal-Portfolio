@@ -29,6 +29,55 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "moore-57-order-275-rotating-nonaffine-charts",
+    "title": "Faithful SmallGroup(275,3) Actions on an srg(3250,57,0,1) Rotating the C11-Fixed Pentagon Require at Least Four Nonaffine Central Leaf Charts",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T17:20:03Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24868573",
+    "summary": "At least four of the ten regular far orbits have nonaffine central leaf charts when a faithful order-275 action rotates the fixed pentagon.",
+    "short_description": "At least four of the ten regular far orbits have nonaffine central leaf charts when a faithful order-275 action rotates the fixed pentagon.",
+    "theorem": "Let a simple undirected strongly regular graph with parameters $(3250,57,0,1)$ admit a faithful action of $G=Z\\times(K\\rtimes C_5)=\\operatorname{SmallGroup}(275,3)$, with $Z=\\langle z\\rangle=C_5$ and $K=C_{11}$. Suppose $G$ rotates the common $K$-fixed pentagon $F$. In the leaf charts of the [rotating leaf theorem](https://doi.org/10.5281/zenodo.24867715), **at least four of the ten regular far $G$-orbits have a nonaffine central leaf chart**. Affineness means $c_b(s)=a_b s+d_b$ over $\\mathbf F_5$, with $s$ the pentagon phase. The claim is conditional on the rotating action and does not decide the remaining nonaffine actions or the existence of the graph.",
+    "aiUse": "OpenAI Codex (GPT-6) derived the proof, wrote the search code and exposition, and ran exact checks on 5 December 2026 UTC. A separate OpenAI Codex (GPT-6) session independently reviewed the argument and reproduced the finite checks. OpenAI Codex prepared this edition. Tomás Correia takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/e9a06e9d5f371cfb98cbd83c77e844856f33257c/research/moore-57-order-275-rotating-nonaffine-charts",
+    "source": "literature",
+    "source_url": "https://yawara.github.io/moore57/orders/275.html",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "05 Combinatorics",
+    "subject": "Graph theory",
+    "keywords": "degree-57 Moore graph, graph automorphisms, strongly regular graphs, equitable partitions",
+    "sourceCredit": "Yawara Ishida, order-275 tracker and problem context. Tomás Correia, statement author for this result.",
+    "remainsOpen": "Rotating actions with four or more nonaffine charts remain open, as does the existence of the degree-57 Moore graph.",
+    "references": [
+      {
+        "label": "Yawara Ishida, Moore (57, 2) tracker, order 275 (2026)",
+        "url": "https://yawara.github.io/moore57/orders/275.html"
+      },
+      {
+        "label": "Yawara Ishida, No involutions in the missing Moore graph, arXiv:2606.29183v2 (8 July 2026)",
+        "url": "https://arxiv.org/abs/2606.29183v2"
+      },
+      {
+        "label": "Martin Mačaj and Jozef Širáň, Search for properties of the missing Moore graph (2010)",
+        "url": "https://doi.org/10.1016/j.laa.2009.07.018"
+      },
+      {
+        "label": "Tomás Correia, Rotating order-275 leaf constraints (5 December 2026, project provenance)",
+        "url": "https://doi.org/10.5281/zenodo.24867715"
+      }
+    ],
+    "proofSource": "code/stage12_replay.cpp",
+    "certificateSha256": "9dce57119060709e53365555710f0554837345624f7c9df2e7c9ac6084054140",
+    "files": [
+      {
+        "label": "Certificate, replay and source archive",
+        "url": "https://zenodo.org/records/24868573/files/moore-57-order-275-rotating-nonaffine-charts-sources.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. In Ishida's open SmallGroup(275,3) action on srg(3250,57,0,1) (https://yawara.github.io/moore57/orders/275.html), every faithful action rotating the common K-fixed pentagon has nonaffine central leaf charts in at least four of its ten regular far orbits.", "tier_reason": "Special case under §2. The formal statement is narrower than its source. In Ishida's open SmallGroup(275,3) action on srg(3250,57,0,1) (https://yawara.github.io/moore57/orders/275.html), every faithful action rotating the common K-fixed pentagon has nonaffine central leaf charts in at least four of its ten regular far orbits.", "status_before": "open_problem", "scope": "special_case", "claim_note": "The written theorem bounds charts under the rotating hypothesis on the tracker action, whose existence remains open."}
+  },
+  {
     "slug": "exact-ten-exceptional-dehn-filling-pairs",
     "title": "Exactly 38 reversing-only exceptional Dehn filling pairs in the one-cusped minimal ten-tetrahedron census",
     "date": "2026-12-05",
