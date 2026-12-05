@@ -29,6 +29,59 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "online-rota-known-rank-five-eight-parallel-classes",
+    "title": "Five sequential bases admit irrevocable placement into five basis columns in known rank-five matroids with at most eight nonloop parallel classes",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T16:28:10Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24867623",
+    "summary": "Five bases arriving in sequence can be placed irrevocably into five basis columns of a known rank-five matroid with at most eight nonloop parallel classes.",
+    "short_description": "Five bases arriving in sequence can be placed irrevocably into five basis columns of a known rank-five matroid with at most eight nonloop parallel classes.",
+    "theorem": "**Theorem.** Let $M$ be a rank-five matroid with at most eight nonloop parallel classes, known in advance. Five bases of $M$ arrive in sequence. Each time a basis arrives, its five occurrences can be placed bijectively and irrevocably into five labelled columns so that, after the fifth row, all five columns are bases. One deterministic strategy works for every sequence, including sequences chosen adaptively in response to earlier placements. Elements recurring in different rows have distinct occurrence labels. The strategy needs the simplification of $M$ and the parallel class of each revealed element.\n",
+    "claim_note": "Machine-reviewed only. Independent AI review and exact replays checked the finite certificate. Human expert review, Lean formalization and formal verification of the checkers remain outstanding.",
+    "aiUse": "OpenAI Codex (GPT-6, as recorded by the campaign) developed the proof and code and ran the original checks, and a separate OpenAI Codex (GPT-6) session independently reviewed and replayed the result. An OpenAI Codex (GPT-6) session prepared this edition and replayed the certificate. Tomás Correia takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/53091392af061f85c95d2e1c543f16ee6ea470e7/research/online-rota-known-rank-five-eight-parallel-classes",
+    "source": "literature",
+    "source_url": "https://pure.tue.nl/ws/portalfiles/portal/47000103/784914-1.pdf#page=35",
+    "result_type": "construction",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics",
+    "subject": "Matroid theory",
+    "keywords": "Rota’s basis conjecture, online algorithms, matroid bases, exact computation",
+    "sourceCredit": "Guus P. Bollen, On an Online Version of Rota’s Basis Conjecture (2014), Chapter 4 §4, p. 28",
+    "remainsOpen": "The simplification is known before play, and each arriving element identifies its parallel class. The result permits repeated occurrences, adaptive arrivals and nonrepresentable matroids. It leaves open the smallest size of a known rank-five simplification that admits a losing game, and the eight-class result in the model where only successive restrictions are revealed. Tomás Correia’s separate project editions of 5 December 2026 supplied the graphic strategy method at 12:35:52 UTC (10.5281/zenodo.24862039), covered the binary subfamily in a stronger information model at 15:08:02 UTC (10.5281/zenodo.24865975), and supplied the host census and joint four-row placement theorem at 15:52:52 UTC (10.5281/zenodo.24866984).",
+    "certificateSha256": "f2d3b0d3a8f92cfe103828802627836179bdc5e8acf120968a5b7e2c7de9d4cc",
+    "references": [
+      {
+        "label": "Guus P. Bollen, On an Online Version of Rota’s Basis Conjecture (2014), Chapter 4 §4, p. 28",
+        "url": "https://pure.tue.nl/ws/portalfiles/portal/47000103/784914-1.pdf#page=35"
+      },
+      {
+        "label": "Guus P. Bollen and Jan Draisma, An Online Version of Rota’s Basis Conjecture (2015), Theorems 2.2–2.3",
+        "url": "https://arxiv.org/abs/1312.5953v3"
+      },
+      {
+        "label": "Philip Hall, On Representatives of Subsets (1935), Theorem 1",
+        "url": "https://deltadbu.github.io/UCAS_algorithm_course/Lectures/Hall1935.pdf#page=2"
+      },
+      {
+        "label": "Dillon Mayhew and Gordon F. Royle, Matroids with Nine Elements (2008), §3 and Table 2",
+        "url": "https://arxiv.org/abs/math/0702316v1"
+      }
+    ],
+    "files": [
+      {
+        "label": "Strategy certificate",
+        "url": "https://zenodo.org/records/24867623/files/strategy.txt.zst?download=1"
+      },
+      {
+        "label": "Replay sources",
+        "url": "https://zenodo.org/records/24867623/files/online-rota-known-rank-five-eight-parallel-classes-sources.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. Every known rank-five matroid with at most eight nonloop parallel classes admits a deterministic irrevocable placement of five sequential bases into five basis columns, including adaptive arrivals, in the fixed-matroid online model of Guus P. Bollen (Chapter 4 §4, https://pure.tue.nl/ws/portalfiles/portal/47000103/784914-1.pdf#page=35).", "tier_reason": "Special case under §2. The formal statement is narrower than its source. Every known rank-five matroid with at most eight nonloop parallel classes admits a deterministic irrevocable placement of five sequential bases into five basis columns, including adaptive arrivals, in the fixed-matroid online model of Guus P. Bollen (Chapter 4 §4, https://pure.tue.nl/ws/portalfiles/portal/47000103/784914-1.pdf#page=35).", "status_before": "open_problem", "scope": "special_case", "classification": {"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. Every known rank-five matroid with at most eight nonloop parallel classes admits a deterministic irrevocable placement of five sequential bases into five basis columns, including adaptive arrivals, in the fixed-matroid online model of Guus P. Bollen (Chapter 4 §4, https://pure.tue.nl/ws/portalfiles/portal/47000103/784914-1.pdf#page=35).", "tier_reason": "Special case under §2. The formal statement is narrower than its source. Every known rank-five matroid with at most eight nonloop parallel classes admits a deterministic irrevocable placement of five sequential bases into five basis columns, including adaptive arrivals, in the fixed-matroid online model of Guus P. Bollen (Chapter 4 §4, https://pure.tue.nl/ws/portalfiles/portal/47000103/784914-1.pdf#page=35).", "status_before": "open_problem", "scope": "special_case", "claim_note": "The theorem concerns rank five and at most eight nonloop parallel classes, with the simplification known in advance and parallel classes identified on arrival."}, "precedence": "first_known"}
+  },
+  {
     "slug": "five-state-reset-frontier-six-state-cutoffs",
     "title": "The complete five-state reset frontier and sharp six-state alphabet cutoffs at thresholds 3 and 4: a computer-assisted determination",
     "date": "2026-12-05",
