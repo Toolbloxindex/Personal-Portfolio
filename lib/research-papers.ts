@@ -29,6 +29,76 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "odd-conjugacy-class-counts-through-100000001",
+    "title": "Every odd conjugacy class count from 5 through 100,000,001 occurs in finite nonabelian groups of odd order: a computer-assisted proof",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T21:42:31Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24876329",
+    "summary": "Every odd integer from 5 through 100,000,001 is the number of conjugacy classes of a finite nonabelian group of odd order.",
+    "short_description": "Every odd integer from 5 through 100,000,001 is the number of conjugacy classes of a finite nonabelian group of odd order.",
+    "theorem": "For every odd integer $t$ with $5\\le t\\le100{,}000{,}001$, there is a finite nonabelian group $G$ of odd order with exactly $t$ conjugacy classes. For each prime $t$ in this interval there is a prime $p$ with $3\\le p<t$ and $p\\le1049$ such that $q=1+p(t-p)$ is prime.",
+    "claim_note": "Machine-reviewed only. Three exact computations produced identical witnesses. The written proof received independent AI review. Lean formalization and independent human review remain pending.",
+    "aiUse": "OpenAI Codex (GPT-6 family) developed the reductions, search code and exposition and prepared the publication. A separate OpenAI gpt-6.2-sol high session reviewed the mathematics and wrote the third checker on 5 December 2026. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/1c2956352637d8efeff3b14d3681481b64e56daf/research/odd-conjugacy-class-counts-through-100000001",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/1401.0300v51",
+    "result_type": "construction",
+    "assurance": "exact_computation",
+    "subject_area": "20 Group theory",
+    "subject": "Finite groups",
+    "proofSource": "paper/odd-conjugacy-class-counts-through-100000001.tex",
+    "keywords": "conjugacy classes, finite groups of odd order, Frobenius groups, Kourovka Notebook",
+    "sourceCredit": "Desmond MacHale posed the question. Stephen M. Buckley and Desmond MacHale published the earlier prime-pair comparison, crediting Ch. van den Bosch for the computation.",
+    "remainsOpen": "The finite interval is settled. The existence of such a group for every odd t greater than 100,000,001 remains open.",
+    "references": [
+      {
+        "label": "Khukhro and Mazurov, eds. (2026), Problem 20.51, posed by Desmond MacHale",
+        "url": "https://arxiv.org/abs/1401.0300v51"
+      },
+      {
+        "label": "Buckley and MacHale (2013), p. 18, Problem 7 and reported computation",
+        "url": "https://doi.org/10.33232/BIMS.0071.13.19"
+      },
+      {
+        "label": "Dolan, MacHale and MacHale (2016), p. 63, class count of groups of order pq",
+        "url": "https://doi.org/10.33232/BIMS.0077.61.69"
+      },
+      {
+        "label": "Jaeschke (1993), p. 924, six-base primality threshold",
+        "url": "https://doi.org/10.1090/S0025-5718-1993-1192971-8"
+      },
+      {
+        "label": "Dirichlet (1837), translated by Stephan (arXiv v2, 2014)",
+        "url": "https://arxiv.org/abs/0808.1408v2"
+      },
+      {
+        "label": "Beyer de Ryke (2026), Theorems 1.1–1.2 on commuting probability",
+        "url": "https://arxiv.org/abs/2608.03003v1"
+      },
+      {
+        "label": "Keller (2026), Theorem 1 on lower bounds for class numbers",
+        "url": "https://arxiv.org/abs/2610.12962v1"
+      },
+      {
+        "label": "Tomás Correia, statement author",
+        "url": "https://www.tomdco.com/"
+      }
+    ],
+    "files": [
+      {
+        "label": "Supporting calculations and replay",
+        "url": "https://zenodo.org/records/24876329/files/odd-conjugacy-class-counts-through-100000001-certificates.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24876329/files/odd-conjugacy-class-counts-through-100000001-sources.tar.gz?download=1"
+      }
+    ],
+    "certificateSha256": "b031c14a523f58ceeabcb58837dba73797e5cf1e597958654d1e7e077cfa1f9f",
+    ...{"importance_tier": "B", "importance_reason": "Partial result of a Tier A problem under §2. Desmond MacHale asks for a finite nonabelian odd-order group with exactly t conjugacy classes for every odd integer t>3 (Kourovka Notebook, Problem 20.51). Every odd 5≤t≤100000001 is realized by a nonabelian finite odd-order group, with prime/prime Frobenius witnesses at p≤1049 for prime t, extending the reproduced prime-target portion of Buckley–MacHale's reported range (2013, p. 18).", "tier_reason": "Partial result of a Tier A problem under §2. Desmond MacHale asks for a finite nonabelian odd-order group with exactly t conjugacy classes for every odd integer t>3 (Kourovka Notebook, Problem 20.51). Every odd 5≤t≤100000001 is realized by a nonabelian finite odd-order group, with prime/prime Frobenius witnesses at p≤1049 for prime t, extending the reproduced prime-target portion of Buckley–MacHale's reported range (2013, p. 18).", "status_before": "open_problem", "scope": "partial", "classification": {"importance_tier": "B", "importance_reason": "Partial result of a Tier A problem under §2. Desmond MacHale asks for a finite nonabelian odd-order group with exactly t conjugacy classes for every odd integer t>3 (Kourovka Notebook, Problem 20.51). Every odd 5≤t≤100000001 is realized by a nonabelian finite odd-order group, with prime/prime Frobenius witnesses at p≤1049 for prime t, extending the reproduced prime-target portion of Buckley–MacHale's reported range (2013, p. 18).", "tier_reason": "Partial result of a Tier A problem under §2. Desmond MacHale asks for a finite nonabelian odd-order group with exactly t conjugacy classes for every odd integer t>3 (Kourovka Notebook, Problem 20.51). Every odd 5≤t≤100000001 is realized by a nonabelian finite odd-order group, with prime/prime Frobenius witnesses at p≤1049 for prime t, extending the reproduced prime-target portion of Buckley–MacHale's reported range (2013, p. 18).", "status_before": "open_problem", "scope": "partial"}, "precedence": "first_known", "format": "S199 approved research article (LuaLaTeX)"}
+  },
+  {
     "slug": "six-vertex-transversals-linear-eight-partite-hypergraphs",
     "title": "Transversals of Size at Most Six in Finite Intersecting Linear 8-Partite 8-Uniform Hypergraphs with at Most 19 Edges",
     "date": "2026-12-05",
