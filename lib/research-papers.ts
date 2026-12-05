@@ -29,6 +29,56 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "no-adjacent-connectors-80-ordinary-cut-classes",
+    "title": "Neither End Has Adjacent Connectors in 80 of 87 Admissible Ordinary Two-Edge Cut Classes of Suppressed Connected Bridgeless 12-Cycle Exteriors in a Smallest Tutte 5-Flow Counterexample",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T18:13:26Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24869564",
+    "summary": "In a smallest counterexample to Tutte’s 5-flow conjecture, neither end has adjacent connectors in 80 of 87 admissible ordinary two-edge cut classes.",
+    "short_description": "In a smallest counterexample to Tutte’s 5-flow conjecture, neither end has adjacent connectors in 80 of 87 admissible ordinary two-edge cut classes.",
+    "theorem": "Let $G$ minimize $|V|+|E|$ among counterexamples to William Thomas Tutte’s nowhere-zero 5-flow conjecture. Let $C$ be a 12-cycle with connected bridgeless exterior $H=G-V(C)$. Consider a two-edge cut of the suppression of $H$ whose two edges are already present in $H$. Label the spokes by their lifted cut ends, using 0 for an end with no more spokes than the other. Canonicalize the word by rotation, reversal, and exchange of the symbols when the ends both have six spokes. An order is cut-admissible if putting the two ends on opposite sides and distributing the twelve cycle vertices arbitrarily always makes a cut of size at least six. Only cut-admissible orders can occur. For 80 of the 87 cut-admissible classes, neither lifted end of the cut has an internal edge joining its two connector endpoints. The seven unresolved canonical words are 010101011111 and 010101101111 (4+8), 000101101111, 000110011111, 000110101111 and 001010011111 (5+7), and 000010101111 (6+6).",
+    "claim_note": "Machine-reviewed only. An independent AI review checked the written reduction and reproduced the full exact computation. Human expert verification and Lean formalization remain outstanding.",
+    "aiUse": "OpenAI Codex (GPT-6) developed the proof, code and exposition on 5 December 2026 UTC. A separate OpenAI Codex (GPT-6) session reviewed the proof and wrote the independent full checker. Codex prepared and verified this edition. Tomás Correia takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/ab673e33f9535bbc3d54652e7e0b9c8029634851/research/no-adjacent-connectors-80-ordinary-cut-classes",
+    "source": "literature",
+    "source_url": "https://doi.org/10.4153/CJM-1954-010-9",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "05 Combinatorics",
+    "subject": "Graph theory",
+    "keywords": "nowhere-zero flows, Tutte 5-flow conjecture, cycle reduction, cyclic edge-connectivity",
+    "sourceCredit": "William Thomas Tutte, conjecture and source statement (1954). Tomás Correia, statement author for this result.",
+    "remainsOpen": "This is a structural special case at the girth-12 baseline. The seven listed adjacency orders, cuts with nonadjacent connectors at both ends, girth at least 13, and the general conjecture remain open.",
+    "references": [
+      {
+        "label": "William Thomas Tutte, A Contribution to the Theory of Chromatic Polynomials (1954), Conjecture II and pp. 83–84",
+        "url": "https://doi.org/10.4153/CJM-1954-010-9"
+      },
+      {
+        "label": "Paul D. Seymour, Nowhere-Zero 6-Flows (1981), (2.1)",
+        "url": "https://www.math.ru.nl/OpenGraphProblems/Moniek/Nowhere-Zero6-Flows.pdf#page=2"
+      },
+      {
+        "label": "Martin Kochol, Reduction of the 5-Flow Conjecture to cyclically 6-edge-connected snarks (2004), Theorem 1",
+        "url": "https://doi.org/10.1016/S0095-8956(03)00080-7"
+      },
+      {
+        "label": "Radek Hušek, Peter Korcsok and Robert Šámal, On Girth of Minimal Counterexample to 5-Flow Conjecture (2016), Theorem 4",
+        "url": "https://bgw.labri.fr/2016/bgw2016-booklet.pdf#page=168"
+      }
+    ],
+    "proofSource": "proof.tex",
+    "certificateSha256": "8ad18e2b2835f3f0d87c88ef64501c86312eabd1ad54120c0049c5f7ab0c603c",
+    "files": [
+      {
+        "label": "Checkers, replay and source archive",
+        "url": "https://zenodo.org/records/24869564/files/no-adjacent-connectors-80-ordinary-cut-classes-sources.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "C", "importance_reason": "Special case under §2. In a minimum-|V|+|E| counterexample to William Thomas Tutte’s nowhere-zero 5-flow conjecture, neither lifted end of an ordinary two-edge cut of the suppressed connected bridgeless exterior of a 12-cycle has an edge joining the connector endpoints in 80 of 87 cut-admissible spoke-order classes, a structural special case at the girth-12 baseline of Hušek, Korcsok and Šámal (2016, Theorem 4, https://bgw.labri.fr/2016/bgw2016-booklet.pdf#page=168).", "tier_reason": "Special case under §2. In a minimum-|V|+|E| counterexample to William Thomas Tutte’s nowhere-zero 5-flow conjecture, neither lifted end of an ordinary two-edge cut of the suppressed connected bridgeless exterior of a 12-cycle has an edge joining the connector endpoints in 80 of 87 cut-admissible spoke-order classes, a structural special case at the girth-12 baseline of Hušek, Korcsok and Šámal (2016, Theorem 4, https://bgw.labri.fr/2016/bgw2016-booklet.pdf#page=168).", "status_before": "conjecture", "scope": "special_case"}
+  },
+  {
     "slug": "boolean-12-cube-diameter-eight-edge-covers",
     "title": "At most 13 parts of diameter at most seven for same-parity diameter-eight subsets of the Boolean 12-cube under two diameter-edge conditions",
     "date": "2026-12-05",
