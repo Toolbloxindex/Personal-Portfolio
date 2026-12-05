@@ -190,19 +190,19 @@ const papers: ResearchPaper[] = [
   },
   {
     "slug": "generalized-conway-r3-infinite-concordance-order",
-    "title": "A one-seed criterion for generalized Conway knots and infinite smooth concordance order for r = 3–6, every nonzero twist",
+    "title": "Infinite smooth concordance order of generalized Conway knots for r = 3–14 and every nonzero twist",
     "date": "2026-12-05",
-    "published_at": "2026-12-05T11:01:09Z",
-    "edition": "2.0",
-    "doi": "10.5281/zenodo.24860291",
-    "previousDoi": "10.5281/zenodo.24856509",
-    "summary": "Every generalized Conway knot with 3 ≤ r ≤ 6 and nonzero twist has infinite smooth concordance order by a one-seed criterion.",
-    "short_description": "Every generalized Conway knot with 3 ≤ r ≤ 6 and nonzero twist has infinite smooth concordance order by a one-seed criterion.",
-    "theorem": "Let $C_{r,n}$ be the generalized Conway knot in the left panel of Figure 2 of Golla and Pinzón-Caicedo. For integers $r\\ge2$ and $n<0$, let $V_{r,n}=\\widetilde{\\mathrm{Kh}}(C_{r,n};\\mathbb F_3)$ in Sano’s convention, with the reduced unknot in grading $(0,0)$. Write $E=\\mathsf e$, of bidegree $(-2,4)$, and $\\delta=q+2h$.\n\n1. The homology of the horizontal-smoothing column and $V_{r,n}$ vanish on $\\delta=0$ in homological degrees $h<-1$.\n2. At fixed $r$, the target dimensions and ranks of $E\\colon V_{r,n}^{2,-4}\\to V_{r,n}^{0,0}$ and $E^2\\colon V_{r,n}^{3,-6}\\to V_{r,n}^{-1,2}$ are independent of $n<0$. If both maps are surjective at $n=-1$, then every $C_{r,n}$ with $n\\ne0$ has infinite order in smooth knot concordance.\n3. For every integer $3\\le r\\le6$ and every integer $n\\ne0$, $C_{r,n}$ has infinite order in smooth knot concordance. Every positive connected-sum multiple therefore fails to bound a smooth disk in $B^4$.\n4. For integers $r\\ge2$ and $n\\ne0$, the Jones polynomial of $C_{r,n}$ has breadth $4r+2|n|$.",
+    "published_at": "2026-12-05T11:53:55Z",
+    "edition": "3.0",
+    "doi": "10.5281/zenodo.24861299",
+    "previousDoi": "10.5281/zenodo.24860291",
+    "summary": "Every generalized Conway knot with 3 ≤ r ≤ 14 and nonzero twist has infinite smooth concordance order by an odd-prime seed criterion.",
+    "short_description": "Every generalized Conway knot with 3 ≤ r ≤ 14 and nonzero twist has infinite smooth concordance order by an odd-prime seed criterion.",
+    "theorem": "Let $C_{r,n}$ be the generalized Conway knot in the left panel of Golla and Pinzón-Caicedo's Figure 2. Use reduced ordinary Khovanov homology $V_p(K)$ over $\\mathbb F_p$, with Sano's quantum convention, the based quotient by the marked dot, and the reduced unknot in grading $(0,0)$. Write $E=\\mathsf e$ and $\\delta=q+2h$.\n\n**Theorem 1.** Let $r\\ge2$ and let $p$ be any odd prime. On the negative twist ray $n<0$, the dimensions of the targets and ranks of\n\n$$\nE:V_p^{2,-4}\\longrightarrow V_p^{0,0},\\qquad\nE^2:V_p^{3,-6}\\longrightarrow V_p^{-1,2}\n$$\n\nare independent of $n$. If both maps are onto at $n=-1$ for some odd prime $p$, then $C_{r,n}$ has infinite order in smooth knot concordance for every nonzero integer $n$. The choice of prime can depend on $r$.\n\n**Theorem 2.** For every integer $3\\le r\\le14$ and every integer $n\\ne0$, $C_{r,n}$ has infinite order in smooth knot concordance. Every positive connected-sum multiple therefore fails to bound a smooth disk in $B^4$.\n\n**Proposition 3.** For $r=8$ and every $n<0$, the mod-three ranks and target dimensions in Theorem 1 are $(12,12)$ and $(3,4)$. On the same seed over $\\mathbb F_5$ they are $(12,12)$ and $(4,4)$. At $r=14$ the corresponding pairs are $(21,21)$ and $(6,7)$ over $\\mathbb F_3$, and $(21,21)$ and $(7,7)$ over $\\mathbb F_5$. In particular the mod-three surjectivity hypothesis fails at two values of $r$ in the nontrivial range of the conjecture. At $r=8$, on the negative twist ray, a reduced unknot $\\mathbb F_3[E]$-summand occurs in the homology of the $m$-fold connected sum exactly when the positive integer $m$ is even.",
     "claim_note": "Computer-assisted written proof with independent AI review and exact finite checks. Human expert verification and Lean formalization remain pending.",
-    "aiUse": "OpenAI Codex (GPT-6) developed the proof, code and exposition, and reviewed the proof and replayed the certificates in a separate session. Codex prepared this edition. The author takes responsibility for the content as published.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/a9ec4b59b7164260bf910a5f6c40f4e1410b08b1/research/generalized-conway-r3-infinite-concordance-order/v2",
-    "proofSource": "STAGE-7-UNIFORM.md",
+    "aiUse": "OpenAI Codex (GPT-6) developed the proof, code and exposition, and reviewed the proof and replayed the certificates in a separate session. Codex prepared this edition.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/d7af2ac39f322b47fd4eb8368ce65b44d98ea296/research/generalized-conway-r3-infinite-concordance-order/v3",
+    "proofSource": "STAGE-8-CHARACTERISTICS.md",
     "source": "literature",
     "source_url": "https://arxiv.org/abs/2609.22378v1",
     "result_type": "exact_values",
@@ -211,33 +211,33 @@ const papers: ResearchPaper[] = [
     "subject": "Knot theory",
     "keywords": "generalized Conway knots, smooth concordance order, Khovanov homology",
     "sourceCredit": "Marco Golla and Juanita Pinzón-Caicedo posed Conjecture 1.4. The statement here uses their Figure 2 (left) and Sano’s reduced grading.",
-    "remainsOpen": "The two seed surjections for r ≥ 7 remain open here. The parameter symmetry r ↦ −r−1 covers the other nontrivial branches, and mirroring changes the sign of n.",
+    "remainsOpen": "The nontrivial branches with r ≥ 15 and n ≠ 0 remain open here, up to r ↦ −r−1. Mirroring changes the sign of n.",
     "references": [
       {
         "label": "Marco Golla and Juanita Pinzón-Caicedo, The Conway knot has infinite order in smooth concordance (2026), Conjecture 1.4 and Figure 2",
         "url": "https://arxiv.org/abs/2609.22378v1"
       },
       {
-        "label": "Taketo Sano, y-ified Khovanov homology, Koszul duality, and knot concordance (2026)",
+        "label": "Taketo Sano, y-ified Khovanov homology, Koszul duality, and knot concordance (2026), Theorems 3 and 5.42",
         "url": "https://arxiv.org/abs/2612.02249v1"
       },
       {
-        "label": "Dror Bar-Natan, Fast Khovanov Homology Computations (2006 preprint), Lemmas 4.1–4.2",
-        "url": "https://arxiv.org/abs/math/0606318v1"
+        "label": "Chris McDaniel, Shujian Chen, Anthony Iarrobino and Pedro Macias Marques, Free extensions and Lefschetz properties (2018 preprint), Lemma 2.12 and §2.2",
+        "url": "https://arxiv.org/abs/1807.05869v2"
       },
       {
         "label": "Nathan M. Dunfield, Robert Lipshitz and Dirk Schütz, Local equivalence and refinements of Rasmussen’s s-invariant (2025 preprint), Lemma 2.15",
         "url": "https://arxiv.org/abs/2312.09114v3"
       }
     ],
-    "certificateSha256": "b44736fdfbc7a1d4b403215dc7744b5b49980cce6b01405e121f07c812225cfa",
+    "certificateSha256": "977cbd46dbc5538063d354e7107544bc0ed41eedbb00b91e1c2e27c6ad72d31c",
     "files": [
       {
         "label": "Full proof, certificates and replay code",
-        "url": "https://zenodo.org/records/24860291/files/generalized-conway-one-seed-certificates.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24861299/files/generalized-conway-odd-prime-certificates.tar.gz?download=1"
       }
     ],
-    ...{"importance_tier": "C", "importance_reason": "Partial result of a Tier B problem under §2. Golla–Pinzón-Caicedo's Conjecture 1.4 (arXiv:2609.22378v1, Figure 2) asks for infinite smooth concordance order throughout the nontrivial family, with r ≥ 3 and n ≠ 0 beyond their r = 2 theorem up to r ↦ −r−1 and with the r = 3–5 branches covered by prior releases. For each r ≥ 2 the diagonal-zero cutoff and twist-independent reduced mod-three E and E² ranks give a one-seed criterion, with all n ≠ 0 proved to have infinite smooth concordance order for 3 ≤ r ≤ 6 (STAGE-7-UNIFORM.md, Proposition 1, Theorem 2 and Corollary 3).", "tier_reason": "Partial result of a Tier B problem under §2. Golla–Pinzón-Caicedo's Conjecture 1.4 (arXiv:2609.22378v1, Figure 2) asks for infinite smooth concordance order throughout the nontrivial family, with r ≥ 3 and n ≠ 0 beyond their r = 2 theorem up to r ↦ −r−1 and with the r = 3–5 branches covered by prior releases. For each r ≥ 2 the diagonal-zero cutoff and twist-independent reduced mod-three E and E² ranks give a one-seed criterion, with all n ≠ 0 proved to have infinite smooth concordance order for 3 ≤ r ≤ 6 (STAGE-7-UNIFORM.md, Proposition 1, Theorem 2 and Corollary 3).", "status_before": "conjecture", "scope": "partial", "precedence": "first_known"}
+    ...{"importance_tier": "C", "importance_reason": "Partial result of a Tier B problem under §2. Golla–Pinzón-Caicedo’s Conjecture 1.4 (arXiv:2609.22378v1, Figure 2) asks for infinite smooth concordance order throughout the nontrivial range r≥3 and n≠0 beyond Theorem 1.3, up to r↦−r−1 and with the unknot exceptions of arXiv:2009.00522 §3 removed. Stage 8 Theorems 1–2 and Proposition 3 extend the odd-prime one-seed criterion to every r≥2, give infinite smooth concordance order for all 3≤r≤14 and n≠0, and establish the characteristic-three defects, characteristic-five rescues and r=8 parity statement within Golla–Pinzón-Caicedo’s Figure 2 family (arXiv:2609.22378v1).", "tier_reason": "Partial result of a Tier B problem under §2. Golla–Pinzón-Caicedo’s Conjecture 1.4 (arXiv:2609.22378v1, Figure 2) asks for infinite smooth concordance order throughout the nontrivial range r≥3 and n≠0 beyond Theorem 1.3, up to r↦−r−1 and with the unknot exceptions of arXiv:2009.00522 §3 removed. Stage 8 Theorems 1–2 and Proposition 3 extend the odd-prime one-seed criterion to every r≥2, give infinite smooth concordance order for all 3≤r≤14 and n≠0, and establish the characteristic-three defects, characteristic-five rescues and r=8 parity statement within Golla–Pinzón-Caicedo’s Figure 2 family (arXiv:2609.22378v1).", "status_before": "conjecture", "scope": "partial", "precedence": "first_known"}
   },
   {
     "slug": "generalized-conway-r4-nonzero-twists",
