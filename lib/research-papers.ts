@@ -29,6 +29,55 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "moore-57-order-275-quartic-charts",
+    "title": "Zero or at Least Four Quartic Central Leaf Charts in a Faithful SmallGroup(275,3) Action Rotating the Order-11 Fixed Pentagon of an srg(3250,57,0,1)",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T20:28:10Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24874228",
+    "summary": "A faithful rotating order-275 action on the degree-57 Moore graph has zero or at least four quartic central leaf charts.",
+    "short_description": "A faithful rotating order-275 action on the degree-57 Moore graph has zero or at least four quartic central leaf charts.",
+    "theorem": "Let a simple undirected strongly regular graph with parameters $(3250,57,0,1)$ admit a faithful action of $G=\\operatorname{SmallGroup}(275,3)=C_5\\times(C_{11}\\rtimes C_5)$ rotating the pentagon fixed by its order-11 subgroup. Use the fixed-point-free complement $t$ that rotates the pentagon by one edge and the leaf base with internal edge labels $t^{\\pm2}$. Interpolate the central coordinate of the leaf chart of each of the ten regular far orbits by its unique polynomial of degree at most four over $\\mathbf F_5$. Then the number of degree-four charts is **zero or at least four**.\n\nMore precisely, let $q$ be the vector of their fourth-degree coefficients and $B=C-2I$ over $\\mathbf F_5$, where $C$ is the moving-to-moving block of the compressed orbit matrix. Then $q\\in\\operatorname{im}B$. When $\\operatorname{rank} B=4$, one also has $q^\\top u=0$ for every $u$ with $Bu=q$. If there are two edges in the stabilized matching, support five is impossible, and support four requires $\\operatorname{rank}B=3$. In particular, with exactly five nonaffine charts and two stabilized edges, either $q=0$, or exactly four charts have degree four and $\\operatorname{rank}B=3$.",
+    "aiUse": "OpenAI Codex (GPT-6) derived the proof, implemented and ran the exact checks, and wrote the result on 5 December 2026 UTC. OpenAI Responses API (gpt-6.2-sol high) independently reviewed the argument and reproduced the finite checks. OpenAI Codex prepared this edition. Tomás Correia takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/cfb4eb736ea9a58e8500f4a02e5663c5bedee3c7/research/moore-57-order-275-quartic-charts",
+    "source": "literature",
+    "source_url": "https://yawara.github.io/moore57/orders/275.html",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "05 Combinatorics",
+    "subject": "Graph theory",
+    "keywords": "degree-57 Moore graph, graph automorphisms, strongly regular graphs, equitable partitions",
+    "sourceCredit": "Yawara Ishida, order-275 tracker and problem context. Tomás Correia, statement author for this result.",
+    "remainsOpen": "The theorem covers both displacement profiles and any number of nonaffine charts. It leaves Ishida’s unrestricted action and existence of the degree-57 Moore graph open. The earlier lower bound of five on total nonaffine charts is a separate result.",
+    "references": [
+      {
+        "label": "Statement author: Tomás Correia",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/cfb4eb736ea9a58e8500f4a02e5663c5bedee3c7/research/moore-57-order-275-quartic-charts/STATEMENT.md"
+      },
+      {
+        "label": "Yawara Ishida, degree-57 Moore graph tracker, order 275 (2026)",
+        "url": "https://yawara.github.io/moore57/orders/275.html"
+      },
+      {
+        "label": "Yawara Ishida, No involutions in the missing Moore graph, arXiv:2606.29183v2 (8 July 2026)",
+        "url": "https://arxiv.org/abs/2606.29183v2"
+      },
+      {
+        "label": "Martin Mačaj and Jozef Širáň, Search for properties of the missing Moore graph (2010)",
+        "url": "https://doi.org/10.1016/j.laa.2009.07.018"
+      }
+    ],
+    "proofSource": "code/Stage17Quartic.lean",
+    "certificateSha256": "537ddb72eac4748a5ddb57f25b9c3eb5f328208557aaf93c63e8bdd0cf5c2dce",
+    "files": [
+      {
+        "label": "Certificate, replay and source archive",
+        "url": "https://zenodo.org/records/24874228/files/moore-57-order-275-quartic-charts-sources.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. For Ishida's open SmallGroup(275,3) action (https://yawara.github.io/moore57/orders/275.html), a faithful rotating action on an srg(3250,57,0,1) in the specified t^±2 leaf coordinates has q in im(C−2I), with zero inverse norm at rank four, and zero or at least four quartic charts; two stabilized matching edges prohibit support five and require rank three at support four.", "tier_reason": "Special case under §2. The formal statement is narrower than its source. For Ishida's open SmallGroup(275,3) action (https://yawara.github.io/moore57/orders/275.html), a faithful rotating action on an srg(3250,57,0,1) in the specified t^±2 leaf coordinates has q in im(C−2I), with zero inverse norm at rank four, and zero or at least four quartic charts; two stabilized matching edges prohibit support five and require rank three at support four.", "status_before": "open_problem", "scope": "special_case", "claim_note": "The theorem constrains the quartic coefficients of the ten regular far-orbit central charts only in the rotating branch; it does not improve the earlier bound on the number of nonaffine charts or settle the unrestricted group action, and Lean covers only four scalar arithmetic facts."}
+  },
+  {
     "slug": "moore-57-order-275-five-nonaffine-charts",
     "title": "A Faithful SmallGroup(275,3) Action Rotating the Order-11 Fixed Pentagon of an srg(3250,57,0,1) Requires At Least Five Nonaffine Central Leaf Charts",
     "date": "2026-12-05",
