@@ -9,6 +9,12 @@ const feedUrl = "https://raw.githubusercontent.com/Toolbloxindex/solved-problems
 const idPattern = /^PALOMAR-\d{4}-\d{2}-\d{2}-\d{6}$/;
 let feed: Promise<StatusFeed> | undefined;
 
+const statusLabels: Record<string, string> = {
+  "revision queued": "Palomar revision queued",
+  "registration pending": "Palomar registration pending",
+  "submission withdrawn": "Palomar submission withdrawn",
+};
+
 function registryLink(record?: Status) {
   if (record?.status?.toLowerCase() !== "registered" || typeof record.id !== "string" || !idPattern.test(record.id)) return;
   const url = new URL("https://palomar-registry.org/entry.html");
@@ -35,16 +41,18 @@ function statuses() {
 }
 
 export default function PalomarRegistration({ address }: { address: string }) {
-  const [registration, setRegistration] = useState<{ address: string; href: string }>();
+  const [registration, setRegistration] = useState<{ address: string; record?: Status }>();
   useEffect(() => {
     let current = true;
     void statuses().then(records => {
-      const href = registryLink(records[address]);
-      if (current && href) setRegistration({ address, href });
+      if (current) setRegistration({ address, record: records[address] });
     }).catch(() => undefined);
     return () => { current = false; };
   }, [address]);
-  return registration?.address === address
-    ? <a href={registration.href}>Registered in Palomar</a>
-    : null;
+  const record = registration?.address === address ? registration.record : undefined;
+  const href = registryLink(record);
+  if (href) return <a href={href}>Registered in Palomar</a>;
+  const status = record?.status?.toLowerCase();
+  const label = status && Object.hasOwn(statusLabels, status) ? statusLabels[status] : undefined;
+  return label ? <span className="research-palomar-status">{label}</span> : null;
 }

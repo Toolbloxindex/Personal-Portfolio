@@ -21,6 +21,7 @@
 .research-badges li { border: 1px solid var(--border-strong); border-radius: var(--radius); padding: .2rem .55rem; font-size: .82rem; line-height: 1.4; color: var(--text-2); }
 .research-actions { display: flex; flex-wrap: wrap; gap: .25rem .65rem; margin-block: 1.25rem; }
 .research-actions a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: .75rem; border: 1px solid var(--border-strong); border-radius: var(--radius); text-decoration: underline; text-underline-offset: .2em; }
+.research-palomar-status { align-self: center; padding-inline: .35rem; color: var(--text-2); }
 .research-publication-note { margin: -.5rem 0 1.25rem; font-size: .9rem; color: var(--text-2); }
 .research-entry .proof-text h2 { font-size: 1.32rem; line-height: 1.35; }
 .research-entry .proof-text :is(h3, h4, h5, h6) { margin-block: 1.25rem .5rem; font-size: 1.05rem; line-height: 1.4; }
