@@ -29,6 +29,55 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "moore-57-order-275-pointwise-exclusion",
+    "title": "No Faithful SmallGroup(275,3) Action on an srg(3250,57,0,1) Fixes the C11-Fixed Pentagon Pointwise",
+    "date": "2026-12-05",
+    "published_at": "2026-12-05T15:26:52Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24866417",
+    "summary": "A faithful SmallGroup(275,3) action on an srg(3250,57,0,1) must rotate the pentagon fixed by its order-11 subgroup, with cyclic kernel of order 55.",
+    "short_description": "A faithful SmallGroup(275,3) action on an srg(3250,57,0,1) must rotate the pentagon fixed by its order-11 subgroup, with cyclic kernel of order 55.",
+    "theorem": "Let $\\Gamma$ be a simple undirected strongly regular graph with parameters $(3250,57,0,1)$, and let $G=Z\\times(K\\rtimes\\langle t\\rangle)\\cong\\operatorname{SmallGroup}(275,3)$, with $Z=C_5$, $K=C_{11}$ and $t$ of order five acting nontrivially on $K$. There is no faithful action of $G$ on $\\Gamma$ that fixes the $K$-fixed pentagon pointwise. Thus a faithful action of this type would act on that pentagon by rotations with kernel $H=ZK$.",
+    "aiUse": "OpenAI Codex (GPT-6 family) developed the proof, code and exposition on 5 December 2026 UTC. A separate OpenAI Responses API session (gpt-6.2-sol high) reviewed the argument and implemented an independent checker. OpenAI Codex prepared and verified this edition. Tomás Correia takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/25dbd70baaa770aa5100569e80ecb877e0fcf5a6/research/moore-57-order-275-pointwise-exclusion",
+    "source": "literature",
+    "source_url": "https://yawara.github.io/moore57/orders/275.html",
+    "result_type": "bound",
+    "assurance": "lean_partial",
+    "subject_area": "05 Combinatorics",
+    "subject": "Graph theory",
+    "keywords": "degree-57 Moore graph, graph automorphisms, strongly regular graphs, equitable partitions",
+    "sourceCredit": "Yawara Ishida, order-275 tracker and problem context. Tomás Correia, statement author for this result.",
+    "remainsOpen": "The rotating action and the existence of the degree-57 Moore graph remain open. The proof combines a written graph reduction with exact finite enumeration.",
+    "references": [
+      {
+        "label": "Yawara Ishida, Moore (57, 2) tracker, order 275 (2026)",
+        "url": "https://yawara.github.io/moore57/orders/275.html"
+      },
+      {
+        "label": "Yawara Ishida, No involutions in the missing Moore graph, arXiv:2606.29183v2 (8 July 2026), Lemma 2.2",
+        "url": "https://arxiv.org/abs/2606.29183v2"
+      },
+      {
+        "label": "Martin Mačaj and Jozef Širáň, Search for properties of the missing Moore graph (2010), Lemma 5, Proposition 8 and §10",
+        "url": "https://doi.org/10.1016/j.laa.2009.07.018"
+      },
+      {
+        "label": "Cristina Dalfó, A survey on the missing Moore graph (2019), Proposition 5.3",
+        "url": "https://doi.org/10.1016/j.laa.2018.12.035"
+      }
+    ],
+    "proofSource": "code/Stage9FixedCopies.lean",
+    "certificateSha256": "79c7f762a22cf79b3cf347a21695ecac3144d41e88d17cf983d6dd3215b3949d",
+    "files": [
+      {
+        "label": "Certificate, replay and source archive",
+        "url": "https://zenodo.org/records/24866417/files/moore-57-order-275-pointwise-exclusion-sources.tar.gz?download=1"
+      }
+    ],
+    ...{"importance_tier": "C", "importance_reason": "Special case under §2. The formal statement is narrower than its source. The theorem excludes every faithful SmallGroup(275,3) action on an srg(3250,57,0,1) fixing the C11-fixed pentagon pointwise, so any such action must rotate it with kernel ZK=C55, while Ishida's order-275 tracker lists the full action problem open (https://yawara.github.io/moore57/orders/275.html).", "tier_reason": "Special case under §2. The formal statement is narrower than its source. The theorem excludes every faithful SmallGroup(275,3) action on an srg(3250,57,0,1) fixing the C11-fixed pentagon pointwise, so any such action must rotate it with kernel ZK=C55, while Ishida's order-275 tracker lists the full action problem open (https://yawara.github.io/moore57/orders/275.html).", "status_before": "open_problem", "scope": "special_case", "claim_note": "The written theorem excludes only the pointwise branch of the tracker problem; the rotating branch remains open here, and Lean checks only conditional local deductions."}
+  },
+  {
     "slug": "zaremba-seven-exponent-45",
     "title": "Computer-assisted continued fractions for 7^(45·2^j), j ≥ 0, with digits at most five and endpoints from two to four",
     "date": "2026-12-05",
