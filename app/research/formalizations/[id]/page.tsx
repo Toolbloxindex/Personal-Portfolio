@@ -48,6 +48,7 @@ export default async function FormalizationPage({ params }: Props) {
       {record?.source_problem && <ProofMarkdown preserveWording>{record.source_problem}</ProofMarkdown>}
       {(record || entry.reading) && <ProofMarkdown preserveWording>{entry.conventions}</ProofMarkdown>}
       {record?.scope_notes && <ProofMarkdown preserveWording>{record.scope_notes}</ProofMarkdown>}
+      {entry.importance_tier === "A" && <p>{entry.importance_reason}</p>}
     </>}
     proof={<p>{entry.result_url ? <a href={entry.result_url}>{entry.proof_status === "partial" ? "Read the partial result" : "Read the result"}</a>
       : record?.external_proof_url ? <a href={record.external_proof_url}>Read the upstream proof</a> : "This entry publishes a Lean statement."}</p>}
