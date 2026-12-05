@@ -776,7 +776,7 @@ const papers: ResearchPaper[] = [
     "source": "arxiv",
     "source_url": "https://arxiv.org/abs/1411.7915v4",
     "result_type": "proof_of_conjecture",
-    "assurance": "written_reviewed",
+    "assurance": "exact_computation",
     "subject_area": "57 Manifolds and cell complexes",
     "subject": "Knot theory",
     "keywords": "Vol-Det conjecture, hyperbolic knots, alternating diagrams, twist regions, exact computation",
