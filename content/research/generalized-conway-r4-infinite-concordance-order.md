@@ -1,0 +1,13 @@
+### The reduced obstruction in characteristic three
+
+Normalize reduced Khovanov homology over $\mathbb F_3$ so the unknot lies in bidegree $(0,0)$. Sano’s operator $E$ has bidegree $(-2,4)$ and preserves $\delta=q+2h$. A smooth slice disk in the standard four-ball would force a one-dimensional graded $\mathbb F_3[E]$-direct summand in $(0,0)$ by Sano’s Theorem 5.42 with the ordinary Frobenius parameters. In characteristic three, $E^3=0$. On a based connected sum, $E$ acts as $E_K\otimes 1+1\otimes E_J$. The two traversals concatenate, and their mixed ordered saddle sum vanishes because each complete first-saddle sum is zero.
+
+A block of length $l$ with top homological degree $i$ has center $i-l+1$. Tensoring with a length-three block gives only length-three blocks. A length-one factor adds its center, and two length-two blocks give a length-three block and a singleton at the sum of the centers. When support lies on $\delta\le0$, a tensor block on diagonal zero can only come from diagonal zero in every factor. Positive centers for lengths one and two on diagonal zero therefore persist under connected sums and exclude the unknot summand.
+
+### From finite calculations to every twist
+
+For negative $n$, Figure 2 left gives an upper box with $k=2|n|$ positive antiparallel crossings and an exterior degree range of $[-9,9]$. In the reduced local complex, lengthening by two agrees with the old complex on the low columns and with a $(2,-4)$ shift of the old complex on the high columns, including the terminal saddle. To compute homology in degree $s$, the unshifted comparison covers $s\le k-11$ and the shifted comparison covers $s\ge12$. Together they cover every integer degree for $k\ge22$. Both preserve $\delta$. A separate transfer of the ordered saddle products for $k\ge14$ preserves the low-degree ranks used to count short blocks at nonpositive centers.
+
+The YUI calculation and the separate five-box Frobenius calculation agree on every bigraded dimension and both induced ranks for $1\le |n|\le12$ on the negative ray. At the support seed $n=-11$, the dimensions on diagonals $-2,0$ are $1232,1233$. Each of the twelve cases has minimum short-block center 1 on diagonal zero. The two comparisons propagate the required properties to all negative parameters. Reflection gives the conclusion for all positive parameters.
+
+Every nonempty connected sum of these knots with all parameters of the same sign fails to bound a smooth disk in the standard four-ball. The tensor argument applies directly when the parameters are negative and after reflecting the sum when they are positive. The paper gives the local cancellations, rank formula, seam argument and exact replay instructions.
