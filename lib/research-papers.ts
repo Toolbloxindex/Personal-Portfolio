@@ -690,17 +690,17 @@ const papers: ResearchPaper[] = [
   },
   {
     "slug": "principal-dihedral-block-weight-dimensions",
-    "title": "Local weight dimensions and dimension-decreasing bijections for principal 2-blocks with metacyclic Sylow 2-subgroups",
+    "title": "Local weight dimensions and dimension-decreasing bijections for principal 2-blocks with metacyclic or wreathed Sylow 2-subgroups",
     "date": "2026-12-05",
-    "published_at": "2026-12-05T17:59:39Z",
-    "edition": "2.0",
-    "doi": "10.5281/zenodo.24869416",
-    "summary": "For principal 2-blocks with metacyclic Sylow 2-subgroups, the local dimensions are explicit and each weight pairs with a simple of at least its dimension.",
-    "short_description": "For principal 2-blocks with metacyclic Sylow 2-subgroups, the local dimensions are explicit and each weight pairs with a simple of at least its dimension.",
-    "theorem": "Let $k=\\overline{\\mathbb F}_2$, let $G$ be finite, and let $b_0$ be the principal block idempotent of $kG$. For a 2-subgroup $P$, write $\\bar b_{0,P}$ for the image of $\\operatorname{Br}_P(b_0)$ in $k[N_G(P)/P]$. Following Xin Huang and Hanxiao Li [Huang and Li, Conjecture 1.2](https://arxiv.org/abs/2611.05271v2), let $W(b_0)$ be the disjoint union, over $G$-conjugacy classes of $P$, of the isomorphism classes of projective simple modules of $k[N_G(P)/P]\\bar b_{0,P}$.\n\n**Theorem 1 (metacyclic Sylow).** Suppose a Sylow 2-subgroup $S$ has a cyclic normal subgroup with cyclic quotient. Then there is a bijection $f:\\operatorname{IBr}(G,b_0)\\to W(b_0)$ with $\\dim_k f([V])\\leq\\dim_k V$ for every $[V]$. The sorted local dimensions are given by the following table; $2^m$ in the list column means **$m$ entries equal to 2**, not a degree $2^m$.\n\n| Sylow type | Sorted local dimensions | Parameter |\n|---|---|---|\n| Nonabelian dihedral | $1,2^{3-c}$ | $c$ is the number of $G$-classes of involutions |\n| Semidihedral of order at least 16 | $1,2^{4-c_2-c_4}$ | $c_i$ is the number of $G$-classes of elements of order exactly $i$ |\n| Generalized quaternion of order at least 16 | $1,2^{3-d}$ | $d$ is the number of classes of involutions in $(G/O_{2'}(G))/Z(G/O_{2'}(G))$ |\n| $Q_8$ or $C_{2^a}\\times C_{2^a}$, $a\\ge 1$ | $e$ entries equal to $1$ | $e=|N_G(S):S C_G(S)|\\in\\{1,3\\}$ |\n| Other metacyclic $S$ (including cyclic) | $1$ | — |\n\nIn the semidihedral row, $c_2,c_4\\in\\{1,2\\}$. All the 2's come from the respective unique classes of Klein fours ($c_2=1$) and quaternion-eights ($c_4=1$). The Sylow class is the source of the 1.\n\n**Corollary 2 (dihedral PSL₂; carried forward).** For every odd prime power $q\\equiv\\pm1\\pmod8$, the principal block of $\\operatorname{PSL}_2(q)$ has sorted global degrees $(1,(q-1)/2,(q-1)/2)$ and local dimensions $(1,2,2)$. The trivial module matches the Sylow weight; either assignment of the two nontrivial global modules to the two Klein-four weights works.",
+    "published_at": "2026-12-05T18:41:01Z",
+    "edition": "3.0",
+    "doi": "10.5281/zenodo.24870263",
+    "summary": "Local weight dimensions are explicit for principal 2-blocks with metacyclic or wreathed Sylow 2-subgroups, and each pairs with a simple of at least its dimension.",
+    "short_description": "Local weight dimensions are explicit for principal 2-blocks with metacyclic or wreathed Sylow 2-subgroups, and each pairs with a simple of at least its dimension.",
+    "theorem": "Let $k=\\overline{\\mathbb F}_2$, let $G$ be finite, and let $b_0$ be the principal block idempotent of $kG$. For a 2-subgroup $P$, write $\\bar b_{0,P}$ for the image of $\\operatorname{Br}_P(b_0)$ in $k[N_G(P)/P]$. Following Xin Huang and Hanxiao Li [Huang and Li, Conjecture 1.2](https://arxiv.org/abs/2611.05271v2), let $W(b_0)$ be the disjoint union, over $G$-conjugacy classes of $P$, of the isomorphism classes of projective simple modules of $k[N_G(P)/P]\\bar b_{0,P}$.\n\n**Theorem 1 (metacyclic Sylow).** Suppose a Sylow 2-subgroup $S$ has a cyclic normal subgroup with cyclic quotient. Then there is a bijection $f:\\operatorname{IBr}(G,b_0)\\to W(b_0)$ with $\\dim_k f([V])\\leq\\dim_k V$ for every $[V]$. The sorted local dimensions are given by the following table; $2^m$ in the list column means **$m$ entries equal to 2**, not a degree $2^m$.\n\n| Sylow type | Sorted local dimensions | Parameter |\n|---|---|---|\n| Nonabelian dihedral | $1,2^{3-c}$ | $c$ is the number of $G$-classes of involutions |\n| Semidihedral of order at least 16 | $1,2^{4-c_2-c_4}$ | $c_i$ is the number of $G$-classes of elements of order exactly $i$ |\n| Generalized quaternion of order at least 16 | $1,2^{3-d}$ | $d$ is the number of classes of involutions in $(G/O_{2'}(G))/Z(G/O_{2'}(G))$ |\n| $Q_8$ or $C_{2^a}\\times C_{2^a}$, $a\\ge 1$ | $e$ entries equal to $1$ | $e=|N_G(S):S C_G(S)|\\in\\{1,3\\}$ |\n| Other metacyclic $S$ (including cyclic) | $1$ | — |\n\nIn the semidihedral row, $c_2,c_4\\in\\{1,2\\}$. All the 2's come from the respective unique classes of Klein fours ($c_2=1$) and quaternion-eights ($c_4=1$). The Sylow class is the source of the 1.\n\n**Corollary 2 (dihedral PSL₂; carried forward).** For every odd prime power $q\\equiv\\pm1\\pmod8$, the principal block of $\\operatorname{PSL}_2(q)$ has sorted global degrees $(1,(q-1)/2,(q-1)/2)$ and local dimensions $(1,2,2)$. The trivial module matches the Sylow weight; either assignment of the two nontrivial global modules to the two Klein-four weights works.\n\n**Theorem 3 (wreathed Sylow).** Suppose $S\\cong C_{2^n}\\wr C_2$ with $n\\ge2$, where the last factor swaps the two cyclic base factors. With $r=\\dim_{\\mathbb F_2}\\operatorname{Hom}(G,C_2)$, the sorted local dimensions in $W(b_0)$ are **one 1 and $2-r$ copies of 2**. The Sylow class contributes the 1. The only possible additional classes are the base $A\\cong C_{2^n}\\times C_{2^n}$ and the central product $R\\cong C_{2^n}*Q_8$ of the Sylow center with an embedded quaternion eight, identifying their central involutions. Each is a single Sylow-conjugacy type, and each contributes exactly one dimension 2 if $N_G(P)/(P C_G(P))\\cong S_3$, and nothing otherwise. In particular $r\\in\\{0,1,2\\}$ and there is a bijection $f:\\operatorname{IBr}(G,b_0)\\to W(b_0)$ with $\\dim_k f([V])\\le\\dim_k V$ for every $[V]$. The $n=1$ case is the dihedral order-eight row of Theorem 1, not a part of the wreathed formula.",
     "claim_note": "Machine-reviewed only. An independent AI review checked the written proof and replayed the finite calculations. Human expert verification and Lean formalization remain outstanding.",
-    "aiUse": "OpenAI Responses API (gpt-6.2-sol high) was used on 5 December 2026 for proof development, literature checks, sample code, exposition and independent red-team review. OpenAI Codex (GPT-6 family) prepared this edition. The author takes responsibility for the content as published.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/717ce8e431d551d394212a760115739ce8f1bc93/research/principal-dihedral-block-weight-dimensions/v2",
+    "aiUse": "OpenAI Responses API (gpt-6.2-sol high) was used on 5 December 2026 for proof development, literature checks, sample code, and exposition. Independent OpenAI Codex sessions reviewed the written proofs and checked finite cases. OpenAI Codex (GPT-6 family) prepared this edition. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/85c4277c48c8d578ec74010d1c9c6dfa73f11eda/research/principal-dihedral-block-weight-dimensions/v3",
     "source": "arxiv",
     "source_url": "https://arxiv.org/abs/2611.05271v2",
     "result_type": "proof_of_conjecture",
@@ -708,9 +708,9 @@ const papers: ResearchPaper[] = [
     "subject_area": "20 Group theory and generalizations",
     "subject": "Modular representation theory",
     "proofSource": "paper/principal-dihedral-block-weight-dimensions.tex",
-    "keywords": "Alperin weights, metacyclic Sylow subgroups, principal blocks, modular representation theory",
+    "keywords": "Alperin weights, metacyclic Sylow subgroups, wreathed Sylow subgroups, principal blocks, modular representation theory",
     "sourceCredit": "Xin Huang and Hanxiao Li posed the dimension refinement in Conjecture 1.2 (2026). Tomás Correia is the author of this edition.",
-    "remainsOpen": "This proves the dimension comparison for the full principal metacyclic-Sylow family. The general Huang–Li conjecture, nonprincipal blocks and equivariance remain open in this work.",
+    "remainsOpen": "The results cover the full principal metacyclic and stated wreathed Sylow families. The general Huang–Li conjecture, nonprincipal blocks and equivariance remain open in this work.",
     "references": [
       {
         "label": "Xin Huang and Hanxiao Li, Alperin weight bijections and dimensions of simple modules, Conjecture 1.2 and Theorems 1.3–1.5 (2026)",
@@ -757,6 +757,26 @@ const papers: ResearchPaper[] = [
         "url": "https://doi.org/10.5281/zenodo.24868071"
       },
       {
+        "label": "Shigeo Koshitani, Caroline Lassueur and Benjamin Sambale, Principal 2-blocks with wreathed defect groups up to splendid Morita equivalence, Lemma 3.1 and Theorems 3.2–3.3 (2024)",
+        "url": "https://doi.org/10.5802/art.16"
+      },
+      {
+        "label": "Shigeo Koshitani and İpek Tuvay, The Brauer indecomposability of Scott modules with wreathed 2-group vertices, Lemmata 3.2–3.9 (2020 preprint)",
+        "url": "https://arxiv.org/abs/2012.08229v1"
+      },
+      {
+        "label": "Elisabeth Schulte, dissertation, Proposition 7.41 (16 October 2015)",
+        "url": "https://kluedo.ub.rptu.de/frontdoor/deliver/index/docId/4225/file/Dissertation_Schulte.pdf"
+      },
+      {
+        "label": "Modular Atlas, U₃(3) mod 2, Block 1",
+        "url": "https://www.math.rwth-aachen.de/~MOC/decomposition/tex/U3(3)/U3(3)mod2.pdf"
+      },
+      {
+        "label": "Tomás Correia, second edition covering the full metacyclic Sylow family (5 December 2026)",
+        "url": "https://doi.org/10.5281/zenodo.24869416"
+      },
+      {
         "label": "Tomás Correia, statement author",
         "url": "https://www.tomdco.com/"
       }
@@ -764,19 +784,23 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Supporting calculations and replay",
-        "url": "https://zenodo.org/records/24869416/files/principal-dihedral-block-weight-dimensions-v2-supporting-calculations.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24870263/files/principal-dihedral-block-weight-dimensions-v3-supporting-calculations.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/24869416/files/principal-dihedral-block-weight-dimensions-v2-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24870263/files/principal-dihedral-block-weight-dimensions-v3-sources.tar.gz?download=1"
       },
       {
-        "label": "First edition",
+        "label": "Version 2",
+        "url": "https://doi.org/10.5281/zenodo.24869416"
+      },
+      {
+        "label": "Version 1",
         "url": "https://doi.org/10.5281/zenodo.24868071"
       }
     ],
-    "certificateSha256": "37ed3613dbb8215a28ed0e224b359087958a826da6c2c9f2638511cc0e88b981",
-    ...{"importance_tier": "B", "importance_reason": "Full result under §2. Theorem 1 determines all principal local weight dimensions and proves the comparison for every finite group with metacyclic Sylow 2-subgroups, a nontrivial family not covered as a whole by Huang–Li, arXiv:2611.05271v2, Conjecture 1.2 and Theorems 1.3–1.5.", "tier_reason": "Full result under §2. Theorem 1 determines all principal local weight dimensions and proves the comparison for every finite group with metacyclic Sylow 2-subgroups, a nontrivial family not covered as a whole by Huang–Li, arXiv:2611.05271v2, Conjecture 1.2 and Theorems 1.3–1.5.", "status_before": "conjecture", "scope": "full", "version_of": "10.5281/zenodo.24868071", "classification": {"importance_tier": "B", "importance_reason": "Full result under §2. Theorem 1 determines all principal local weight dimensions and proves the comparison for every finite group with metacyclic Sylow 2-subgroups, a nontrivial family not covered as a whole by Huang–Li, arXiv:2611.05271v2, Conjecture 1.2 and Theorems 1.3–1.5.", "tier_reason": "Full result under §2. Theorem 1 determines all principal local weight dimensions and proves the comparison for every finite group with metacyclic Sylow 2-subgroups, a nontrivial family not covered as a whole by Huang–Li, arXiv:2611.05271v2, Conjecture 1.2 and Theorems 1.3–1.5.", "status_before": "conjecture", "scope": "full", "version_of": "10.5281/zenodo.24868071"}, "precedence": {"new_results": "Targeted checks on 5 December 2026 located no earlier external proof of the exact metacyclic family or the carried results.", "external_overlap": "Huang–Li v2 (9 November 2026), Theorems 1.3(i), 1.4 and 1.5(i), prove the inequality on cyclic/Klein-four, inertial and 2-solvable intersections. The 23 September OpenAI preprint states numerical equality.", "project_provenance": "First version, 10.5281/zenodo.24868071, 5 December 2026.", "carried_forward_results": ["Principal nonabelian-dihedral theorem", "PSL₂ two-congruence corollary"]}}
+    "certificateSha256": "046b2492784f823b981de67e00fd4f7e3c079baa0473f4bbaf2fd7a0818cf9d8",
+    ...{"importance_tier": "B", "importance_reason": "Full result under §2. Theorem 3 gives one Sylow weight of dimension 1 and 2−r weights of dimension 2 at the base and central-product candidates, and proves Huang–Li's dimension-decreasing bijection for all principal blocks with Sylow C_(2^n) wr C_2, n≥2, beyond the families in arXiv:2611.05271v2, Theorems 1.3–1.5.", "tier_reason": "Full result under §2. Theorem 3 gives one Sylow weight of dimension 1 and 2−r weights of dimension 2 at the base and central-product candidates, and proves Huang–Li's dimension-decreasing bijection for all principal blocks with Sylow C_(2^n) wr C_2, n≥2, beyond the families in arXiv:2611.05271v2, Theorems 1.3–1.5.", "status_before": "conjecture", "scope": "full", "version_of": "10.5281/zenodo.24869416", "classification": {"importance_tier": "B", "importance_reason": "Full result under §2. Theorem 3 gives one Sylow weight of dimension 1 and 2−r weights of dimension 2 at the base and central-product candidates, and proves Huang–Li's dimension-decreasing bijection for all principal blocks with Sylow C_(2^n) wr C_2, n≥2, beyond the families in arXiv:2611.05271v2, Theorems 1.3–1.5.", "tier_reason": "Full result under §2. Theorem 3 gives one Sylow weight of dimension 1 and 2−r weights of dimension 2 at the base and central-product candidates, and proves Huang–Li's dimension-decreasing bijection for all principal blocks with Sylow C_(2^n) wr C_2, n≥2, beyond the families in arXiv:2611.05271v2, Theorems 1.3–1.5.", "status_before": "conjecture", "scope": "full", "version_of": "10.5281/zenodo.24869416"}, "precedence": {"new_results": "Targeted external searches on 5 December 2026 located no earlier proof of the complete dimension and local-list statements for the reviewed families.", "external_overlap": [{"precedence": "superseded", "scope": "Dimension inequality on the cyclic/Klein-four, inertial and 2-solvable intersections", "date": "2026-11-09", "authors": ["Xin Huang", "Hanxiao Li"], "locator": "Theorems 1.3(i), 1.4 and 1.5(i)", "url": "https://arxiv.org/abs/2611.05271v2"}, {"precedence": "superseded", "scope": "Principal local dimensions (1,2,2) for SL₃(q)=PSL₃(q), q>2, 3∤(q−1) and 4∣(q−1)", "date": "2015-10-16", "authors": ["Elisabeth Schulte"], "locator": "Proposition 7.41(i)–(iii)", "url": "https://kluedo.ub.rptu.de/frontdoor/deliver/index/docId/4225/file/Dissertation_Schulte.pdf#page=102"}], "project_provenance": "Version 1 (10.5281/zenodo.24868071) and version 2 (10.5281/zenodo.24869416), both 5 December 2026.", "carried_forward_results": ["Principal metacyclic Sylow theorem", "Principal nonabelian-dihedral theorem", "PSL₂ two-congruence corollary"]}}
   },
   {
     "slug": "boolean-12-cube-diameter-six",
