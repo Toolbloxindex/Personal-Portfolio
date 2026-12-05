@@ -142,11 +142,11 @@ function nestHeadings() {
   };
 }
 
-export default function ProofMarkdown({ children, inline = false, source, documentLinks, nestedHeadings = true, anchorPrefix, preserveWording }: {
+export default function ProofMarkdown({ children, inline = false, source, documentLinks, nestedHeadings = true, anchorPrefix, preserveWording, keepLeanCode }: {
   children: string; inline?: boolean; source?: string; documentLinks?: Record<string, string>; nestedHeadings?: boolean; anchorPrefix?: string;
-  preserveWording?: boolean;
+  preserveWording?: boolean; keepLeanCode?: boolean;
 }) {
-  return <Markdown remarkPlugins={[remarkGfm, remarkMath, omitLeanCode, [addProofAnchors, anchorPrefix],
+  return <Markdown remarkPlugins={[remarkGfm, remarkMath, ...(keepLeanCode ? [] : [omitLeanCode]), [addProofAnchors, anchorPrefix],
     ...(preserveWording ? [] : [useReaderWording]), ...(nestedHeadings && !inline ? [nestHeadings] : [])]} rehypePlugins={[rehypeKatex]}
     components={{
     ...(inline ? { p: "span", h1: "span", h2: "span", h3: "span", h4: "span", h5: "span", h6: "span" } as const : {}),

@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/app/research/JsonLd";
 import { classificationLabels } from "@/lib/proof-catalogue";
+import { requireInlineProof } from "@/lib/proof-sections";
 import { researchPaperStructuredData } from "@/lib/proof-seo";
 import { researchPapers, researchPaperPath, researchPaperPdf } from "@/lib/research-papers";
 import { pageMetadata, siteAuthor, siteUrl } from "@/lib/site-metadata";
@@ -45,6 +46,12 @@ export default async function ResearchPaperPage({ params }: { params: Promise<Pa
   const paper = await findPaper(params);
   const proof = await readFile(path.join(process.cwd(), "content/research", `${paper.slug}.md`), "utf8");
   const pdf = researchPaperPdf(paper);
+  const requiresInline = paper.importance_tier === "A" || paper.importance_tier === "B";
+  if (requiresInline) {
+    if (!paper.proofSource) throw new Error(`${paper.slug}: Tier A/B paper needs a full proof source`);
+    requireInlineProof([proof], paper.slug);
+  }
+  const proofSource = paper.proofSource && `${paper.repository.replace("/tree/", "/blob/")}/${paper.proofSource}`;
   return <ResearchEntry entry={paper} description={paper.short_description} path={researchPaperPath(paper)} sourceCode={paper.repository}
     pdf={pdf} doi={paper.doi} edition={paper.edition} extra={paper.files}
     result={<ProofMarkdown preserveWording>{paper.theorem}</ProofMarkdown>}
@@ -53,8 +60,10 @@ export default async function ResearchPaperPage({ params }: { params: Promise<Pa
       <p>{paper.short_description} {paper.remainsOpen}</p>
     </>}
     proof={<>
-      <ProofMarkdown preserveWording>{proof}</ProofMarkdown>
-      <p><a href={pdf}>Read the full mathematical argument and computation in the PDF</a>.</p>
+      <div data-inline-proof={requiresInline ? "true" : undefined} data-proof-source={proofSource}>
+        <ProofMarkdown source={proofSource} anchorPrefix={requiresInline ? "paper-proof" : undefined} preserveWording>{proof}</ProofMarkdown>
+      </div>
+      {!requiresInline && <p><a href={pdf}>Read the full mathematical argument and computation in the PDF</a>.</p>}
     </>}
     verification={<>
       <p><a href={`${paper.repository.replace("/tree/", "/blob/")}/REPLAY.md`}>Certificate replay instructions</a></p>

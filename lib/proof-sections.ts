@@ -42,3 +42,21 @@ export function proofSections(markdown: string) {
     statementCredit: statementCredit?.replace(/^\s*[-*] /, "").trim(),
   };
 }
+
+// The factory's formal-only release Markdown carries a claim and checker receipt.
+export function isFormalProofReceipt(markdown: string) {
+  return markdown.includes("The official LeftToSolve checker accepted the [formal statement](") &&
+    markdown.includes("[complete Lean proof](") && !/^##\s+(?:Proof|Methods and proofs)\s*$/im.test(markdown);
+}
+
+// Build-time guard for published proof sections, where a source link alone is insufficient.
+export function requireInlineProof(documents: string[], address: string) {
+  const substantive = documents.some(document => {
+    if (isFormalProofReceipt(document)) return false;
+    const paragraphs = document.split(/\n\s*\n/).map(part => part.trim());
+    return paragraphs.some(part => part && !/^(?:#|<!--)/.test(part) &&
+      !/^(?:[-*] )?\[[^\]]+\]\([^)]*\)[.!]?$/.test(part) &&
+      !/^(?:(?:the )?archived proof accompanies|(?:read|see|consult|download|refer to)\b[^\n]{0,100}\b(?:pdf|github|proof|source files?)\b|the full proof is awaiting publication)(?:[^\n]*)$/i.test(part));
+  });
+  if (!substantive) throw new Error(`${address}: published Tier A/B entry has no inline proof`);
+}

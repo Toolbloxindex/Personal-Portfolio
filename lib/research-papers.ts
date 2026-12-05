@@ -17,6 +17,7 @@ export type ResearchPaper = Pick<ProofClassification,
   theorem: string;
   aiUse: string;
   repository: string;
+  proofSource?: string;
   files: { label: string; url: string }[];
   keywords?: string;
   previousDoi?: string;
@@ -40,6 +41,7 @@ const papers: ResearchPaper[] = [
     "claim_note": "Computer-assisted and independently AI-reviewed. Exact finite matrix ranks are replayable. An independent tangle implementation checks the reduced action. Human expert verification and Lean formalization remain pending.",
     "aiUse": "OpenAI Codex (GPT-6 family) developed the proof, computations, code and exposition. A separate Codex session reviewed the proof and wrote the independent checks. Codex prepared the publication and replayed the release archives. The author takes responsibility for the content as published.",
     "repository": "https://github.com/Toolbloxindex/solved-problems/tree/ac05d41623c10a411b765166694edc4d2ae31113/research/generalized-conway-r3-infinite-concordance-order",
+    "proofSource": "generalized-conway-r3-infinite-concordance-order.tex",
     "source": "literature",
     "source_url": "https://arxiv.org/abs/2609.22378v1",
     "result_type": "exact_values",
@@ -105,6 +107,7 @@ const papers: ResearchPaper[] = [
     "claim_note": "Computer-assisted and independently AI-reviewed. Exact finite matrix ranks are replayable. The complete diagram-to-operator runs share one backend. Human expert verification and Lean formalization remain pending.",
     "aiUse": "OpenAI Codex (GPT-6 family) developed the reduction, code and exposition, performed an independent machine review and cross-checks in a separate session, and prepared the publication. The author takes responsibility for the content as published.",
     "repository": "https://github.com/Toolbloxindex/solved-problems/tree/d208fccbe88a1e24929c2610db926164a7755db2/research/generalized-conway-r4-nonzero-twists",
+    "proofSource": "generalized-conway-r4-nonzero-twists.tex",
     "source": "literature",
     "source_url": "https://arxiv.org/abs/2609.22378v1",
     "result_type": "exact_values",
@@ -175,6 +178,7 @@ const papers: ResearchPaper[] = [
     "claim_note": "Computer-verified and independently replayed. Human expert review and Lean formalization remain pending.",
     "aiUse": "OpenAI Codex (GPT-6 family) developed the mathematical reduction and code, ran the computation and drafted the technical note. A separate Codex session reviewed the mathematics and independently replayed the checks. Codex (GPT-6 family) prepared this edition. The author takes responsibility for the content as published.",
     "repository": "https://github.com/Toolbloxindex/solved-problems/tree/c0805a3f50c5d12347f36194d4ab0834b08afcff/research/dunfield-census-lower-bounds/v1.2",
+    "proofSource": "dunfield-census-lower-bounds.tex",
     "source": "literature",
     "source_url": "https://doi.org/10.2140/gt.2020.24.2075",
     "result_type": "bound",
@@ -264,6 +268,7 @@ const papers: ResearchPaper[] = [
     "claim_note": "Computer-assisted and independently AI-reviewed. Exact finite matrix ranks are replayable. The seed regenerations share one backend. Human expert verification and Lean formalization remain pending.",
     "aiUse": "OpenAI Codex (GPT-6 family) developed the reduction, code and exposition, performed an independent machine review and cross-checks in a separate session, and prepared the publication. The author takes responsibility for the content as published.",
     "repository": "https://github.com/Toolbloxindex/solved-problems/tree/a438c0a17a24b493c4a05f191f758d9163b2aebd/research/generalized-conway-nonzero-twists",
+    "proofSource": "generalized-conway-nonzero-twists.tex",
     "source": "literature",
     "source_url": "https://arxiv.org/abs/2609.22378v1",
     "result_type": "exact_values",
@@ -532,6 +537,7 @@ const papers: ResearchPaper[] = [
     "theorem": "There is no $24$-fold planar cover of $K_{1,2,2,2}$. If $K_{1,2,2,2}$ has a finite planar cover, its fold is an even integer at least $26$.",
     "aiUse": "OpenAI Codex (GPT-6 family) extended the reduction, implemented and ran the exact computation, and drafted the exposition. In a separate session, Codex reviewed the reduction, replayed the computation and ran independently implemented checks. Codex prepared the publication. Claude directed the research stages. The author takes responsibility for the content as published.",
     "repository": "https://github.com/Toolbloxindex/solved-problems/tree/6afbd0a6211185f1bd708d0eafed6dd3e1be8a63/research/negami-fold14",
+    "proofSource": "paper-v6/negami-fold24.tex",
     "certificateSha256": "c9300caf6cb059d394f5e6555eea4dfa0ed4eb4284c26a1ac21cf5839b82df29",
     "sourceCredit": "Seiya Negami posed the conjecture. Annor, Nikolayevsky and Payne established the journal bound of 14. Correia Version 5 gave the previous published bound of 24.",
     "remainsOpen": "Even folds from 26 onward and the full planar cover conjecture remain open.",

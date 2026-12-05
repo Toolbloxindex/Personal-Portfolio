@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import legacyPublicationTimes from "@/content/legacy-publication-times.json";
+import { isFormalProofReceipt } from "./proof-sections";
 import { publicationTime, researchUrl, validateShortDescription } from "./research-entry";
 import proofData from "@/content/proof-data.json";
 import { proofPdfPath, zenodoProofPdfIndex, zenodoRecordId } from "./proof-pdf-path.mjs";
@@ -217,7 +218,7 @@ async function loadProofDocument(release: ProofRelease, name: string, version = 
   return { name, path, text, source: `${proofRepository}/blob/${version}/${path}`, sha256 };
 }
 
-export async function getProofEdition(release: ProofRelease) {
+export async function getProofEdition(release: ProofRelease, { archived = false, inline = false } = {}) {
   if (release.commitment) throw new Error("Proof documents require a published release");
   const directory = `results/${release.result}`;
   const [formatting, verification] = await Promise.all([
@@ -298,5 +299,8 @@ export async function getProofEdition(release: ProofRelease) {
   const pdf = primaryEdition?.pdf && typeset.some(doc => doc.path === primaryEdition.source && doc.reader)
     ? proofPdfPath(release.version, release.result)
     : undefined;
-  return { written: typeset, formal, reproductionLink, pdf };
+  const selected = archived ? written : typeset;
+  const formalProof = inline && selected.some(document => isFormalProofReceipt(document.text))
+    ? await requireDocument("proof.lean") : undefined;
+  return { written: selected, formal, reproductionLink, pdf, formalProof };
 }

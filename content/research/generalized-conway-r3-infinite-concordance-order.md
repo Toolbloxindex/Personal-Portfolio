@@ -1,15 +1,93 @@
-### The reduced obstruction in characteristic three
+# Statement of results
 
-Write $V(K)=\widetilde{\operatorname{Kh}}(K;\mathbb F_3)$, normalized so the reduced unknot lies in bidegree $(0,0)$. Sano's operator $E=\mathsf e$ has bidegree $(-2,4)$ and preserves $\delta=q+2h$. If $K$ bounds a smooth disk in $B^4$, Sano's Theorem 5.42 gives a one-dimensional $\mathbb F_3[E]$-direct summand in $(0,0)$, killed by $E$.
+## Theorem 1
 
-The operator on the based connected sum is $E_K\otimes 1+1\otimes E_J$. Indeed the ordered reverse-saddle products in Sano's traversal formula split into two within-factor sums and a mixed sum. The mixed sum factors into two first-passage sums, each zero because every crossing occurs twice with opposite signs. The even two-saddle products commute and square to zero, so in characteristic three $E^3=0$.
+For every integer $n\ne0$, the generalized Conway knot $C_{3,n}$ in the left panel of Figure 2 of Golla and Pinzón-Caicedo has infinite order in the smooth knot concordance group. In particular every positive connected-sum multiple of each knot in this family fails to bound a smooth disk in the standard four-ball.
 
-For a homogeneous Jordan block of length $l$ generated in homological degree $h_0$, its center is $h_0-l+1$. Tensoring any block with a length-three block gives only length-three blocks. This follows by substituting $a=z-b$ in $\mathbb F_3[a,b]/(a^3,b^l)$, with the operator given by $z=a+b$. The result is free over $\mathbb F_3[z]/(z^3)$. A length-one factor adds its center. The product of two length-two blocks has one length-three block and a length-one complement spanned by $a-b$, centered at the sum of the two centers. Thus if $V(K)$ is supported on $\delta\le0$ and has positive centers on its length-one and length-two blocks on $\delta=0$, every positive tensor power has the same properties. It cannot contain the unknot summand required by Theorem 5.42.
+The upper box in Figure 2 has $2n$ signed half-twists. The theorem settles the $r=3$ branch of Conjecture 1.4.
 
-### From finite calculations to every twist
+# Methods and proofs
 
-For $n<0$, the upper box has $k=2|n|$ positive antiparallel crossings. The exterior has homological degrees in $[-7,7]$. The local reduced columns for $k$ and $k+2$ agree in low degrees. They also agree in high degrees after a shift of $(2,-4)$, including the terminal saddle. The two comparisons preserve $\delta$ and cover every total degree for $k\ge18$. The low-column comparison preserves the ranks of the powers of $E$ needed to count short blocks on $\delta=0$ with nonpositive centers for $k\ge12$.
+## A reduced connected-sum obstruction in characteristic three
 
-Exact computations through $|n|=10$ give support on $\delta=-2,0$ and minimum short-block center 1 on $\delta=0$. Starting at $|n|=9$, the two comparisons propagate the required conditions to every larger twist. The Figure 2 mirror symmetry gives the other sign. The paper PDF gives the local cancellations, rank formula, source hypotheses and complete comparison arguments.
+Use ordinary reduced Khovanov homology $V(K)=\widetilde{\operatorname{Kh}}(K;\mathbb F_3)$ with Sano's quantum convention and shift the reduced unknot to bidegree $(0,0)$. We take the based chain quotient by the basepoint dot $X$. The equivalent image-of-dot convention differs by the ordinary quantum shift. Write $E=\mathsf e$, of bidegree $(-2,4)$, and $\delta=q+2h$ for a bidegree $(h,q)$. The reduced part of Sano's Theorem 5.42 says that if $K$ bounds a smooth disk in $B^4$, then $V(K)$ has an $\mathbb F_3[E]$-direct summand of dimension one in $(0,0)$, with $E=0$ on it. The theorem applies with $h=t=0$ in Sano's Frobenius parameters. (Sano 2026, Proposition 4.98, Remark 4.102 and Theorem 5.42).
 
-The downloadable certificates include both YUI reductions, the separate Frobenius dimension checks, direct reduced-cube checks in two degrees, and the independent closed-tangle calculation of the dimensions and ranks of $E$ and $E^2$ on the ten twists.
+### Lemma 2
+
+On reduced homology, $E^3=0$, and under the based connected-sum Künneth isomorphism the action is $E_{K\#J}=E_K\otimes 1+1\otimes E_J$.
+
+*Proof.* Sano's equations (4.10), (4.13), (4.16) and (4.19) express the chain operator $u_2$ as $\sum_{a<b}\eta_a\eta_b$, where $\eta_a$ is the reverse saddle at the $a$-th crossing passage with its traversal and cube signs. Corollary 4.90 identifies this with $E$ on the ordinary complex. The $\eta_a$ are odd and lie in the graded-commutative subalgebra $\mathcal S$ of Definition 4.16. Thus the even products commute, and each squares to zero. The cube of their sum is the sum of their cubes in characteristic three. This identity passes to the based quotient and to homology. (Sano 2026, sec. 4.2 and 4.7).
+
+For the connected sum, place the basepoint on the joining arc and order the cube by the two summands. In each resolution the two marked circles are joined into one, so before reduction the based complexes tensor over $\mathbb F_3[X]/(X^2)$, with the usual one-circle grading shift. After quotienting by $X$ and normalizing the unknot to $(0,0)$, they tensor over $\mathbb F_3$ without further shift. Sano's traversal is a concatenation of the two full traversals. The cross terms in $u_2$ factor as the product of the corresponding sums of signed reverse saddles. Each such sum is zero, since the two occurrences of any crossing have opposite color signs as in the proof of Sano's Proposition 4.88. Each summand's coloring can change by an overall sign, which has square one in a two-saddle product. Local cube signs give the ordinary graded tensor convention, and the operator is even. This gives the formula at chain level and hence on homology. (Sano 2026, Proposition 4.88 and Corollary 4.90) and (Dunfield, Lipshitz, and Schütz 2026, sec. 2, equation (2.3) and Lemma 2.15). ◻
+
+### Lemma 3
+
+Suppose $V(K)$ is supported on $\delta\le0$ and every length-one or length-two homogeneous Jordan block of $E$ on $\delta=0$ has strictly positive homological center. Then $[K]$ has infinite order.
+
+*Proof.* In each diagonal and parity of $h$ the graded nilpotent action decomposes into homogeneous intervals. One can choose homogeneous generators of the successive Jordan blocks, since the filtration by powers, kernels and images of $E$ is graded. Write $J_l$ for a length-$l$ interval, and call $h_0-l+1$ its center when its generator has degree $h_0$. The terms of this interval are at $h_0,h_0-2,\ldots,h_0-2(l-1)$. The maximum length is three by Lemma [2](#lemma-2).
+
+Use $J_l=\mathbb F_3[a]/(a^l)$ with its generator placed at the specified bidegree. In $J_3\otimes J_l$ the operator is multiplication by $z=a+b$ modulo $a^3,b^l$. The substitution $a=z-b$ identifies this ring with $\mathbb F_3[z,b]/(z^3,b^l)$ for $l\le3$. The latter is free over $\mathbb F_3[z]/(z^3)$ with homogeneous basis $1,b,\ldots,b^{l-1}$, so the whole product consists of length-three blocks. Tensoring with $J_1$ preserves block lengths and adds the centers. For $J_2\otimes J_2$, the successive vectors $1,a+b,2ab$ form a length-three block and $a-b$ spans the length-one complement. The center of that complement is the sum of the two original centers. These formulas account for all tensor products of homogeneous blocks.
+
+Diagonals add under the tensor product. A block on $\delta=0$ in a positive tensor power must come from diagonal zero in each factor. By the product rules, every length-one or length-two block on this diagonal has positive center, by induction. In particular there is no length-one summand in $(0,0)$. Lemma [2](#lemma-2) identifies these products with the reduced homology of the positive connected-sum multiples, so Theorem 5.42 excludes a smooth slice disk for every such multiple. ◻
+
+## Two comparisons for the twist box
+
+In Figure 2 left keep the exterior of the upper box fixed and base the knot on the exterior. Take $n<0$. The four lower boxes $(4,-3,-4,3)$ have seven oriented positive and seven oriented negative crossings. The upper box has $k=2|n|$ positive crossings on antiparallel strands, and its crossingless boundary connections are unchanged by adding a pair. The sign and connectivity checks use a single traversal of the ten exterior wires with the upper passes in opposite directions. The half-turn interchanging the lower boxes $A\leftrightarrow C$, $B\leftrightarrow D$, and turning the upper box by $180^\circ$, preserves those wires. It identifies the figure at $n<0$ with the mirror at $-n$. Reflection transfers the sliceness of any given connected-sum multiple across this symmetry. (Golla and Pinzón-Caicedo 2026, fig. 1 and 2).
+
+Write $U$ for the turnback matching and $I$ for the through matching. The ordinary normalized crossing complex in the upper box is $U\{-1\}\to I\{-2\}$ in degrees 0 and 1. With $j$ the local cohomological degree, the $k$-crossing complex has one reduced turnback $U\{-2j-1\}$ in every $0\le j<k$, then one terminal $I\{-2k\}$ at $j=k$. Here the braces denote quantum shifts and this reduction is by tangle deloopings and cancellations, before the based quotient. For each fixed planar boundary cycle of a $U$-to-$U$ cobordism, let $a$ and $b$ denote one dot on the top and bottom arcs respectively. The internal differential from $j$ to $j+1$ for $j<k-1$ has entry
+
+$$
+b-(-1)^{k-j-2}a.
+$$
+
+The final map is the saddle $U\to I$. (Bar-Natan 2007, Lemmas 4.1 and 4.2) and (Correia 2026, proof of stabilization).
+
+To verify the formula, stack a new crossing above the old complex. On an old $U$ column, the new 0-row has one extra circle. With undotted and dotted circle coordinates $(s,t)$, the vertical saddle is $(s,t)\mapsto s+at$. Cancel the undotted coordinate against its identity image in row 1. The retained inclusion and projection on row 0 are $t\mapsto(-at,t)$ and $(s,t)\mapsto t$. The grading of this coordinate cancels the new quantum shift $-1$. The old top dot acts on the intermediate circle and becomes $-a$ after inclusion and projection. The old bottom dot becomes $b$. By neck-cutting, all fixed-boundary $U$-to-$U$ entries are combinations of $1,a,b,ab$. The contraction therefore makes the substitution $a\mapsto-a$ on all retained entries. The old terminal $I$ column produces the new terminal pair, and its row-0 incoming saddle merges the intermediate circle into the bottom arc. On retained coordinates that saddle is $(s,t)\mapsto s+bt$, evaluated at $(-at,t)$, giving the new penultimate entry $b-a$. The final saddle is the vertical map in the untouched pair. During Gaussian elimination the vertical homotopy $H$ maps row 1 to row 0. The horizontal differential $\partial$ preserves the row, so $H\partial H=0$, and the transferred row-0 entries are computed by the original retained inclusion and projection. This proves the formula by induction. (Correia 2026, local comparison under adding one crossing).
+
+### Lemma 4
+
+For $k\ge18$, if the reduced homology of the $k$-crossing diagram is supported on $\delta\le0$, then so is that of the $(k+2)$-crossing diagram.
+
+*Proof.* In the local complex, columns with both indices $<k$ agree for $k$ and $k+2$. The part of the larger complex from column 2 onward also agrees with the entire smaller complex shifted by $(2,-4)$. This includes the terminal $I$ and its incoming saddle. Each equality uses the displayed differential formula, and the shift by two preserves the tensor signs when gluing to the exterior. These identities apply after the based reduction because the basepoint is in the exterior.
+
+For total homological degree $s$, the chain groups in degrees $s-1,s,s+1$ suffice to compute homology. The exterior has degrees in $[-7,7]$. If $s\le k-9$, all relevant columns have index at most $s+1+7\le k-1$, and the first comparison applies. If $s\ge10$, all relevant indices are at least $s-1-7\ge2$, and the second comparison identifies this homology with that in degree $s-2$ of the smaller diagram and quantum degree increased by four. Both comparisons preserve $\delta$, and since $k-9\ge9$, they cover every integer $s$. ◻
+
+### Lemma 5
+
+For $k\ge12$, extension to $k+2$ preserves the multiplicities of all diagonal-zero blocks of length at most two with center $\le0$.
+
+*Proof.* For a top degree $i$ and length $l$, the multiplicity on the diagonal-zero line is
+
+$$
+R_i^{l-1}-R_{i+2}^{l}-R_i^{l}+R_{i+2}^{l+1},
+\qquad
+R_i^j=\operatorname{rank}\left(E^j:V^{i,-2i}\longrightarrow V^{i-2j,-2i+4j}\right).
+$$
+
+Indeed, the first rank counts every interval containing the specified endpoints, and the other terms apply inclusion-exclusion for extension at either end. The condition $i-l+1\le0$ with $l\in\{1,2\}$ gives $i\le1$. Thus all relevant source and target homology degrees are $\le3$, with adjacent chain degrees $\le4$. Any such chain degree has local column $j\le4+7=11<k$.
+
+On this window use the Stage 2 transfer of the entire ordered signed reverse-saddle products. Take the two inserted crossings first in the cube. Both new bits of the composite low-column inclusion start at zero. A product containing a new reverse saddle vanishes, since that saddle requires its bit to be one. The other products have local degree drop zero, one or two and therefore stay in the shared low columns whenever nonzero. Their fixed-boundary entries transfer under the two top-dot substitutions, which compose to the identity. The two inserted passages on each strand preserve the old passage order and color signs. The maps of dotted cobordisms commute with the exterior basepoint dot, so the comparison descends to the reduced complex. It identifies $E$ on the necessary homogeneous spaces and hence the ranks of its powers in the formula. (Correia 2026, transfer of the operator). ◻
+
+## Finite certificates and conclusion
+
+Over $\mathbb F_3$, for $1\le s\le10$ the diagrams $C_{3,-s}$ have reduced homology supported on $\delta=-2,0$, of respective dimensions $48s,48s+1$. In every case the minimum center over blocks of length one or two on $\delta=0$ equals 1. For example, at $s=9$ the diagonal dimensions are $432,433$. The finite verification includes all cases up to the support seed $k=18$ and one beyond it, $k=20$. Lemma [4](#lemma-4) propagates the support and Lemma [5](#lemma-5) propagates the absence of blocks of length one or two with nonpositive centers, starting at the same seed. Lemma [3](#lemma-3) now proves the theorem for every $n<0$. The Figure 2 mirror identifies the other ray for the asserted concordance orders.
+
+# Computation
+
+The YUI calculation uses the cut tangle, the marked dot quotient and Sano's operator transfer (Sano 2026, Proposition 4.93, Corollary 4.94, Algorithm 6.1 and Remark 6.4(4)). Delooping and unit cancellation leave summands supported on the marked interval. Residual differential entries are multiples of the dot $X$, so reduction by $X$ kills the differential. The JSON Lines certificates store the diagram digest, bigradings and the scalar and dot coefficients of the differential and operator. The independent rank checker verifies the grading, the chain relation, the nilpotence on reduced homology and the homogeneous Jordan block multiplicities. It compares all ten twists across independently transcribed diagrams and different crossing orders. Both runs use YUI's cobordism backend at commit `5fa6f2765db65763297a3497c6e5a03d07cf50fd`. The cut-reducer runs used Rust 1.96.0 and took 62.71 CPU seconds in total.
+
+A separate Python implementation of the five local complexes checks each bigraded dimension using the Frobenius differential. A direct reduced cube at $n=-1$ gives action ranks 4 and 1 from source degrees 2 and 8 on diagonal zero. Earlier attempts timed out with mod-five pivot inverses. The corrected mod-three cube runs took 6.66 CPU seconds in total. The peak successful calculation used 78,784 KiB of resident memory.
+
+The independent AI review also rebuilt the dimensions and ranks of $E$ and $E^2$ by evaluating the five local tangle retracts and their closed Frobenius maps directly, without YUI. Its Python computation matched the two main runs in every bidegree for the ten negative twists and tested the comparison through $n=-12$. The ten runs took 18.72 CPU seconds together, with peak resident memory of 26,612 KiB. Computations used an Intel Core i5-10400 host and CPython 3.14.4.
+
+From the extracted certificate archive, the following commands replay the frozen ranks and compare the independent certificates.
+
+    nice -n 10 sha256sum --check data/stage4-sha256.txt
+    nice -n 10 python3 -I -B code/stage4_verify.py \
+      --support data/stage4-support-f3.jsonl --raw data/stage4-raw-f3.log \
+      data/stage4-f3.jsonl data/stage4-tail-f3.jsonl data/stage4-alt-f3.jsonl \
+      data/stage4-f5.jsonl > replay.json
+    cmp replay.json data/stage4-verification.json
+    nice -n 10 python3 -I -B redteam-4/compare.py
+
+The archive's `REPLAY.md` gives independent regeneration and pinned backend commands. The GitHub release directory is .

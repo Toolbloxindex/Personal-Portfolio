@@ -1,7 +1,62 @@
-Sano's obstruction uses an operator $\mathsf e\colon\operatorname{Kh}^{2,-3}\to\operatorname{Kh}^{0,1}$ in ordinary Khovanov homology over a field. Surjectivity makes his invariant $r_F(K)$ zero. A smooth slice knot has $r_F(K)\ge1$ by Corollary 6.7.
+# Statement of results
 
-Use Figure 2 as drawn for negative $n$ and its mirror for positive $n$. The twist box then consists of $k=2|n|$ positive crossings on antiparallel strands. Nine crossings outside it are negative. The dotted-cobordism reduction of the box has a turnback in each degree $0\le j<k$ and a through matching in degree $k$. Adding one crossing creates a circle on each old turnback term. The undotted merge cancels, preserving the absolute grading and negating the top dot. Adding two crossings restores that dot and preserves the differential in the common degrees.
+## Theorem 1
 
-For $\mathsf e$, transfer each full ordered product of two reverse saddles. A product using an inserted crossing vanishes because its resolution bit starts at zero. The surviving products transfer by the two dot substitutions, with traversal signs and order preserved. The basepoint dot is outside the box. In total degree at most three the box degree is at most twelve, so the four bigraded spaces and their action maps stabilize once $|n|\ge7$.
+For every integer $n\ne0$, the generalized Conway knot $C_{4,n}$ in the left panel of Figure 2 of Golla and Pinzón-Caicedo fails to bound a smooth disk in the standard four-ball. Consequently each of these knots is non-ribbon.
 
-For each $1\le|n|\le7$, exact matrices over $\mathbb F_5$ have rank four onto a four-dimensional target. The rank persists from the two seeds at $n=\pm7$. Reflection of the four-ball transfers the verdict across a mirror. The paper gives the full cancellation maps, an independent review of the finite certificates, and a Jones breadth calculation of $2|n|+16$ that places all $|n|\ge2$ beyond the through-19 census.
+The upper box in Figure 2 has $2n$ signed half-twists. This classifies smooth sliceness for the specified branch including both signs of $n$.
+
+# Methods and proofs
+
+Write $V=\operatorname{Kh}(K;F)$ and use Sano's quantum degree convention. His smooth slice obstruction uses $x\colon V^{0,-1}\to V^{0,1}$, $\mathsf e_1\colon V^{0,-1}\to V^{-2,3}$ and $\mathsf e_2\colon V^{2,-3}\to V^{0,1}$. With $M=\operatorname{im}\mathsf e_2$, Definition 6.5 gives $r_F(K)=\dim_F((x\ker\mathsf e_1+M)/M)$. Corollary 6.7 requires $r_F(K)\ge1$ for a smoothly slice knot. The calculations below use the sufficient condition $\mathsf e_2$ surjective, which makes the quotient zero. Reflection of $B^4$ carries a smooth slice disk to one for the mirror. (Sano 2026, Theorem 5.42, Definition 6.5, Proposition 6.6 and Corollary 6.7).
+
+## Comparison under an antiparallel full twist
+
+Consider two based knot diagrams with the same oriented outside tangle and a two-strand box with $k$ and $k+2$ positive crossings on antiparallel strands. Put the basepoint outside the box and let $m$ count negative crossings outside the box. If $k>m+3$, the diagrams of the four spaces and three maps above are isomorphic.
+
+Here is the local calculation used in Stage 2 and its applicability to this test. Write $U$ for the turnback matching and $I$ for the through matching. The 0-smoothing of a positive antiparallel crossing is the oriented turnback. The crossing complex is $U\{-1\}\to I\{-2\}$ in degrees 0 and 1. Work with the ordinary Frobenius algebra $F[X]/(X^2)$ in the dotted-cobordism category. The two boundary cycles of a cobordism from $U$ to $U$ give its two sheet dots $a,b$, top and bottom respectively. Neck-cutting expresses its evaluation as a linear combination of $1,a,b,ab$. (Bar-Natan 2007, Lemmas 4.1 and 4.2).
+
+When a crossing is stacked on an old $U$ column, the new 0-row is $U$ with a circle and its 1-row is $U$. On circle coordinates $s\otimes 1+t\otimes X$ the vertical merge is $s+at$. Cancel its identity section on the undotted coordinate. The new retained inclusion is $t\mapsto(-at,t)$, and projection on row 0 is $(s,t)\mapsto t$. The degree $+1$ of the retained circle coordinate cancels the new shift $-1$, so the retained column has its old absolute bidegree. The old top dot acts on the intermediate circle by $(s,t)\mapsto(0,s)$, which transfers to $-a$. The old bottom dot transfers to $b$. By neck-cutting, any old local entry between retained $U$ terms therefore transfers by $a\mapsto-a$.
+
+These column cancellations apply to the total complex. The vertical homotopy $H$ maps cancelled row-1 terms to row 0 and is zero on row 0 and on untouched columns. The horizontal differential $\delta$ preserves the row, so $H\delta H=0$. Gaussian elimination gives total inclusion $i-H\delta i$ and projection $p-p\delta H$. On retained low columns the inclusion is $i$, and on row-0 input the projection is $p$. Induction starting with a single crossing leaves one $U$ per degree $0\le j<k$ and a terminal $I$ at degree $k$. At each step the old terminal $I$ column contributes the next terminal $U,I$ pair and is left untouched. Thus adding two crossings preserves the terms and differential entries with both indices $<k$, by applying the dot substitution twice. These are identities with the boundary fixed and apply after gluing the outside cube and evaluating the Frobenius functor.
+
+Sano's chain representative of $\mathsf e$ on a based knot is $u_2$, the sum of ordered products of two signed reverse saddles, with one occurrence at each passage through a crossing in the based traversal. The full products transfer by projection after inclusion. Each product using a new reverse saddle vanishes, since both new bits start at 0 and each reverse saddle requires its bit to be 1 before use. For each old product, the local part lowers local cohomological degree by its number of local reverse saddles, which is 0, 1 or 2. Its surviving entries between old $U$ terms undergo the same dot substitution twice. This argument uses full ordered products and glues the outside factors with their cube signs. Order the new cube crossings first, so that the new bits, both zero, contribute no tensor sign to retained old terms. The two extra crossings on each strand preserve the old passage order and the traversal signs. The outside basepoint dot is unchanged by the local maps. (Sano 2026, Equations (4.10), (4.16), (4.19) and Corollaries 4.90, 4.92, 4.94).
+
+The outside cube has normalized homological degree at least $-m$, so any summand of total degree $d\le3$ has local degree $j\le m+3$. When $k>m+3$, this puts the whole window of degrees $-3$ through 3 in the comparison. The adjacent differentials and relevant maps then identify homology in degrees $-2,0,2$ and its three action maps. This proves the comparison.
+
+## Application to the $r=4$ diagrams
+
+The four lower boxes of Figure 2 left carry $(5,-4,-5,4)$ half-twists. For $n<0$ take the figure as drawn, and for $n>0$ take its mirror. In both choices the upper box has $k=2|n|$ positive crossings on antiparallel strands. Along a ray, two further crossings in the box preserve the endpoint permutation and hence the oriented passages and crossing signs outside the box. Each lower box has constant crossing sign. The orientation counts of the four lower boxes give nine negative crossings in each choice. The direct half-edge transcription and the Spherogram transcription match for each computed diagram, preserving the box boundary. (Golla and Pinzón-Caicedo 2026, fig. 2, left panel).
+
+Thus $m=9$ and $2|n|>m+3=12$ holds from $|n|=7$ onward. Successive comparisons show that the rank test at $n=7$ suffices for the positive ray from 7 onward, and the test at $n=-7$ suffices for the negative ray from $-7$ outward. The finite cases cover both signs up to the seeds. At each required finite case the target has dimension four and a $4\times4$ minor of $\mathsf e_2$ has nonzero determinant over $\mathbb F_5$. In particular both seeds have dimensions $(31,11,4,25)$ in the order $(V^{0,-1},V^{2,-3},V^{0,1},V^{-2,3})$. This gives $r_{\mathbb F_5}=0$ throughout both rays. Sano's Corollary 6.7 and reflection prove Theorem 1. (Sano 2026, Corollary 6.7).
+
+# Jones breadth and census exclusion
+
+## Proposition 2
+
+For every integer $n\ne0$ the Jones breadth of $C_{4,n}$ is $2|n|+16$. Therefore the knots with different absolute parameters have distinct types up to mirror, and every $|n|\ge2$ lies beyond the through-19 census.
+
+Let $B_s$ be the bracket of the selected diagram at $|n|=s$ on either fixed ray, using a factor $\delta=-A^2-A^{-2}$ per closed circle. In the two-strand Temperley--Lieb algebra, $U^2=\delta U$. The projectors $I-U/\delta$ and $U/\delta$ diagonalize the crossing $A^\sigma I+A^{-\sigma}U$ with eigenvalues $A^\sigma$ and $-A^{-3\sigma}$, where $\sigma$ records the bracket convention and handedness. A full twist thus acts with eigenvalues $A^{2\sigma}$ and $A^{-6\sigma}$. Closing against the fixed outside tangle makes $B_s$ satisfy the scalar second-order recurrence with these two roots. The exact brackets at $s=1,2,3$ select the roots $A^{-2}$ and $A^6$ on each ray. Write $P=B_2-A^6 B_1$ and $Q=A^{-2}B_1-B_2$. The recurrence gives
+
+$$
+(A^{-2}-A^6) B_s=A^{-2(s-1)}P+A^{6(s-1)}Q .
+$$
+
+The integer bracket evaluation finds exponent intervals $[-38,38]$ for $P$ and $[-30,46]$ for $Q$, with nonzero endpoint coefficients on each ray. For $s\ge1$, the right-hand side has least exponent $-38-2(s-1)$ and greatest exponent $46+6(s-1)$. Each is attained in only one term. Subtract the breadth 8 of $A^{-2}-A^6$ and the extra circle-factor breadth 4. Writhe normalization is a monomial and the change to the Jones variable divides the remaining breadth by 4, giving $2s+16$. For a connected diagram with $c$ crossings the Jones breadth is at most $c$, by the all-$A$ and all-$B$ state bounds and the inequality $s_A+s_B\le c+2$. The conclusions follow.
+
+The two diagrams at $|n|=1$ are mirrors up to a box-preserving planar diagram isomorphism. These are the known Sano control. The Seifert genus formula $g(C_{r,n})=2r-1$ follows from Ozsváth--Szabó's Theorem 1.2 and their stated parameter symmetries in §1.1. It separates the $r=4$ knots from the earlier $r=2$ and $r=3$ families even up to mirror. (Ozsváth and Szabó 2004, sec. 1.1 and Theorem 1.2). (Sano 2026, Theorem 3).
+
+# Computation
+
+The reducer implements Sano's cut-and-attach Algorithm 6.1 and Proposition 6.2 (Sano 2026) over odd prime fields. Starting from a based planar diagram it constructs crossings and saddles, deloops circles, cancels identity entries, and transfers the assembled operator to homology. We used the campaign's YUI backend pinned to commit `5fa6f2765db65763297a3497c6e5a03d07cf50fd`, Rust 1.96.0 and CPython 3.14.4 on an Intel Core i5-10400. The $\mathbb F_5$ run uses Spherogram 2.4.1 diagrams and reversed ties in the crossing-width heuristic. The $\mathbb F_3$ run uses a separately labeled half-edge transcription and the forward tie rule. The 32 completed runs totalled 828.10 CPU seconds, with peak process RSS 70,084 KiB. A 120-second limit expired on $n=+8$ over $\mathbb F_3$. The isolated retry completed in 117.6 CPU seconds. Both $|n|=8$ cases test beyond the induction seeds.
+
+The independent AI review matched both sets of diagrams using signed Gauss codes that distinguish the upper box, checked the traversal coefficients near the cutoff, and verified all 32 displayed minors by a 24-term determinant expansion. It separately evaluated the bracket by multiplying inside each twist box and summing 32 closure terms. It regenerated all 16 $\mathbb F_5$ matrices in 239.74 CPU seconds, with peak RSS 62,912 KiB per process, and obtained rank four on a renumbered seed $n=-7$ over $\mathbb F_7$. Both full-matrix regenerations used the same YUI cobordism backend. A separate closed-cube C++ implementation recovered the target dimension four at $n=-1$ before its 240-second cap expired during the source and operator calculation.
+
+The JSON Lines records contain the diagram digest, prime, dimensions, sparse action matrices and ranks. The verification JSON contains the chosen minor columns and determinant residues, integer dot identities and bracket coefficients. The seed residues for $(-7,+7)$ are $(2,2)$ over $\mathbb F_3$ and $(2,4)$ over $\mathbb F_5$. In the extracted companion archive, replay with the Python standard library as follows.
+
+    sha256sum --check data/stage3-sha256.txt
+    nice -n 10 python3 -I -B code/stage3_verify.py > replay.json
+    cmp replay.json data/stage3-verification.json
+    nice -n 10 python3 -I -B redteam-3/check_figure_and_minors.py
+
+The GitHub release directory is . The archive's `REPLAY.md` gives backend regeneration commands and explains which checks rely on the same reducer.

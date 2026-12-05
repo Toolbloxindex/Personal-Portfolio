@@ -4,7 +4,7 @@ import proofData from "@/content/proof-data.json";
 import { formalizationPath, graffiti138Formalization, proofPath } from "@/lib/proof-catalogue";
 import { getProofCatalogue, proofAssurance, proofMetadata, proofStructuredData } from "@/lib/proof-seo";
 import { getCorrections, getProofEdition, getProofOverview, getZenodoProofPdf, proofRepository } from "@/lib/proofs";
-import { proofSections } from "@/lib/proof-sections";
+import { proofSections, requireInlineProof } from "@/lib/proof-sections";
 import { siteUrl } from "@/lib/site-metadata";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -27,7 +27,7 @@ export async function generateStaticParams() {
 
 async function findRelease(params: Promise<Params>) {
   const { version, slug } = await params;
-  const { addresses, formalizations } = await getProofCatalogue();
+  const { addresses, formalizations, releases } = await getProofCatalogue();
   const path = proofPath({ version, result: slug });
   const page = addresses.get(path);
   if (!page) notFound();
@@ -36,7 +36,8 @@ async function findRelease(params: Promise<Params>) {
   const formalization = formalizations.find(entry => entry.result_url && resultAddresses.includes(entry.result_url));
   const publishedPath = publishedEditions[path];
   const publishedRelease = addresses.get(publishedPath)?.release;
-  return { ...page, canonicalRelease, formalization, publishedPath, publishedRelease };
+  const successor = releases.find(entry => entry.result === page.release.result && entry.previous_version === page.release.version);
+  return { ...page, canonicalRelease, formalization, publishedPath, publishedRelease, successor };
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
@@ -45,14 +46,19 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 }
 
 export default async function ProofPage({ params }: { params: Promise<Params> }) {
-  const { release, canonicalRelease, canonical, formalization, publishedPath, publishedRelease } = await findRelease(params);
+  const { release, canonicalRelease, canonical, formalization, publishedPath, publishedRelease, successor } = await findRelease(params);
   const source = `${proofRepository}/tree/${release.version}/results/${release.result}`;
-  const [edition, corrections] = await Promise.all([
-    release.commitment ? null : getProofEdition(release), getCorrections(),
-  ]);
-  const history = corrections.filter(entry => entry.address === `${release.version}/${release.result}`);
+  const address = `${release.version}/${release.result}`;
+  const history = (await getCorrections()).filter(entry => entry.address === address);
   const correction = history.at(-1);
-  const revisedClaim = history.some(entry => entry.claim_changed);
+  const claimCorrection = history.findLast(entry => entry.claim_changed);
+  const revisedClaim = Boolean(claimCorrection);
+  const requiresInline = [release, ...history.map(entry => entry.before)].some(
+    entry => entry.importance_tier === "A" || entry.importance_tier === "B",
+  ) && !release.commitment;
+  const correctedClaim = claimCorrection ? `/research/corrections#correction-${claimCorrection.id}`
+    : successor && proofPath(successor);
+  const edition = release.commitment ? null : await getProofEdition(release, { archived: requiresInline && Boolean(correctedClaim), inline: requiresInline });
   const pdf = edition?.pdf ?? await getZenodoProofPdf(release.doi);
   const documents = edition?.written ?? [];
   const leanFiles = edition?.formal ?? [];
@@ -63,6 +69,10 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
   ]);
   const statement = release.statement_url ?? leanFiles.find(({ name }) => /(?:statement|claim)\.lean$/i.test(name))?.source;
   const parsed = documents.map(document => ({ document, sections: proofSections(document.text) }));
+  const proofTexts = parsed.map(({ document, sections }) =>
+    sections.proof || (requiresInline && document.name === "PROOF.md" ? document.text : ""));
+  const formalProof = edition?.formalProof;
+  if (requiresInline) requireInlineProof([...proofTexts, formalProof?.text ?? ""], address);
   const primary = revisedClaim ? undefined : parsed.at(0)?.sections;
   const primarySource = documents.at(0)?.source;
   const claim = release.what_this_settles || release.summary || release.title;
@@ -98,18 +108,26 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
       {claim !== (primary?.result || claim) && <ProofMarkdown preserveWording>{claim}</ProofMarkdown>}
       {!release.source_credit && sourceReference && <ProofMarkdown source={primarySource} documentLinks={documentLinks} preserveWording>{sourceReference}</ProofMarkdown>}
     </>}
-    proof={revisedClaim ? <>
-      <p>The archived proof accompanies the earlier claim. See <a href={`/research/corrections#correction-${correction?.id}`}>the corrected claim</a>.</p>
+    proof={revisedClaim && !requiresInline ? <>
+      <p>The archived proof accompanies the earlier claim. See <a href={correctedClaim}>the corrected claim</a>.</p>
       {documents.map(document => <p key={document.name}><a href={document.reader?.url ?? document.source}>Archived {document.name}</a></p>)}
-    </> : parsed.length ? parsed.map(({ document, sections }) => {
-      const id = documentLinks[document.name].slice(1);
-      return <div className="proof-document" id={id} key={document.name} data-proof-version={release.version}
-        data-proof-path={document.path} data-proof-sha256={document.sha256} data-reader-sha256={document.reader?.sha256}>
-        {sections.proof ? <ProofMarkdown source={document.source} documentLinks={documentLinks} anchorPrefix={id} preserveWording>
-          {sections.proof}
-        </ProofMarkdown> : <p><a href={document.reader?.url ?? document.source}>Read the proof document on GitHub</a></p>}
-      </div>;
-    }) : overview ? <ProofMarkdown source={source.replace("/tree/", "/blob/") + "/"} preserveWording>{overview}</ProofMarkdown>
+    </> : parsed.length ? <>
+      {requiresInline && correctedClaim && <p>This proof accompanies the earlier claim; see <a href={correctedClaim}>the corrected claim</a>.</p>}
+      {parsed.map(({ document }, index) => {
+        const id = documentLinks[document.name].slice(1);
+        return <div className="proof-document" id={id} key={document.name} data-proof-version={release.version}
+          data-proof-path={document.path} data-proof-sha256={document.sha256} data-reader-sha256={document.reader?.sha256}
+          data-inline-proof={requiresInline ? "true" : undefined}>
+          {proofTexts[index] ? <ProofMarkdown source={document.source} documentLinks={documentLinks} anchorPrefix={id} preserveWording keepLeanCode={requiresInline}>
+            {proofTexts[index]}
+          </ProofMarkdown> : <p><a href={document.reader?.url ?? document.source}>Read the proof document on GitHub</a></p>}
+        </div>;
+      })}
+      {formalProof && <div className="proof-document" id="proof-proof.lean" data-inline-proof="true"
+        data-proof-version={release.version} data-proof-path={formalProof.path} data-proof-sha256={formalProof.sha256}>
+        <pre><code className="language-lean">{formalProof.text}</code></pre>
+      </div>}
+    </> : overview ? <ProofMarkdown source={source.replace("/tree/", "/blob/") + "/"} preserveWording>{overview}</ProofMarkdown>
       : <p>{release.commitment ? "The full proof is awaiting publication." : "Read the proof in the source files."}</p>}
     verification={<>
       {verification && verification !== claimStatus && <ProofMarkdown preserveWording>{verification}</ProofMarkdown>}
