@@ -29,6 +29,65 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "tree-odd-cycle-ramsey-threshold",
+    "title": "An explicit bound for tree–odd-cycle Ramsey thresholds and exact values at lengths 5, 7, 9 and 11",
+    "date": "2026-12-06",
+    "edition": "1.0",
+    "published_at": "2026-12-06T18:07:16Z",
+    "doi": "10.5281/zenodo.24900666",
+    "summary": "An explicit upper bound on the tree–cycle Ramsey threshold for every odd cycle length of at least five, with exact thresholds at 5, 7, 9 and 11.",
+    "short_description": "An explicit upper bound on the tree–cycle Ramsey threshold for every odd cycle length of at least five, with exact thresholds at 5, 7, 9 and 11.",
+    "theorem": "For odd $m\\ge5$, let $f(m)$ be the least integer such that $R(T_n,C_m)=2n-1$ for every tree $T_n$ on $n\\ge f(m)$ vertices, with ordinary subgraph copies. Then for every odd $m\\ge5$,\n$$\nf(m)\\le m-1-\\left\\lfloor\\frac{\\sqrt{8m+9}-1}{4}\\right\\rfloor.\n$$\nMoreover, $f(5)=3$, $f(7)=5$, $f(9)=6$, and $f(11)=7$.",
+    "claim_note": "Written proof with independent machine review. The claims have no human expert sign-off or Lean proof. DRAT certificates cover the smallest tested cases. Independent exhaustive checks cover all six tree shapes at cycle length 9. At cycle length 11 two exhaustive runs timed out, and the all-tree claim rests on the written deduction.",
+    "aiUse": "OpenAI Codex (GPT-6, session model variant unspecified) derived the proof, wrote the software and exposition, and independently reviewed the result in a separate session on 6 December 2026. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/de3e705757d589715606d22812d27eed56aad28f/research/tree-odd-cycle-ramsey-threshold",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/html/2607.17831v1#S1",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "05 Combinatorics",
+    "subject": "Graph theory",
+    "keywords": "tree–odd-cycle Ramsey thresholds, Ramsey theory, extremal graph theory",
+    "sourceCredit": "Original question by Burr, Erdős, Faudree, Rousseau and Schelp. Conjecture 1 by Huang, Zhang and Chen.",
+    "remainsOpen": "Lin and You prove the sharp eventual threshold with an unspecified cutoff. Length 13 at tree order nine is the first row left open by the explicit bound and the four exact values.",
+    "references": [
+      {
+        "label": "Burr, Erdős, Faudree, Rousseau and Schelp, original question, p. 511 (1982)",
+        "url": "https://www.renyi.hu/~p_erdos/1982-28.pdf#page=11"
+      },
+      {
+        "label": "Huang, Zhang and Chen, statement of Conjecture 1 (2026)",
+        "url": "https://arxiv.org/html/2607.17831v1#S1"
+      },
+      {
+        "label": "Riordan and Scott, A short proof of the Erdős–Sós Conjecture, Theorem 2 (2026)",
+        "url": "https://arxiv.org/html/2609.15893v3#S4"
+      },
+      {
+        "label": "Füredi and Gunderson, Extremal numbers for odd cycles, Theorem 1 (2015)",
+        "url": "https://arxiv.org/pdf/1310.6766#page=3"
+      },
+      {
+        "label": "Lin and You, The Ramsey threshold for trees versus odd cycles, Proposition 4.2 (2026)",
+        "url": "https://arxiv.org/html/2609.00944v2#S4"
+      }
+    ],
+    "files": [
+      {
+        "label": "Proof and replay archive",
+        "url": "https://zenodo.org/records/24900666/files/tree-odd-cycle-ramsey-threshold-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Public metadata",
+        "url": "https://zenodo.org/records/24900666/files/metadata.json?download=1"
+      }
+    ],
+    "importance_tier": "D",
+    "importance_reason": "Partial result of a Tier C problem under §2. Huang, Zhang and Chen’s Conjecture 1 asserts R(T_n,C_m)=2n−1 for every n-vertex tree, odd m≥5 and n≥ceil((2m−1)/3). For every odd m≥5 the result proves f(m)≤m−1−floor((sqrt(8m+9)−1)/4) and f(5)=3, f(7)=5, f(9)=6, f(11)=7, giving explicit finite-order progress on Huang–Zhang–Chen Conjecture 1 (https://arxiv.org/html/2607.17831v1#S1).",
+    "status_before": "conjecture",
+    "scope": "partial"
+  },
+  {
     "slug": "famed-six-census-exceptions",
     "title": "A computer-verified proof of the Andersen–Kashaev volume conjecture in Wong’s formulation for the six HTLinks census exceptions",
     "date": "2026-12-06",
