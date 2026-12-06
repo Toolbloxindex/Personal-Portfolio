@@ -18,6 +18,8 @@ For each family, a finite subdivision covers every possible arrangement of the s
 
 The fully instrumented replay closed all 3,685 original boxes and matched the eight integer counters for every case. The replay uses the submitted search code with runtime checks and an alternate exact corner evaluator. Independent implementations checked full coverage, selected exact exclusions, contact coefficients and all 165 attaining areas. The full theorem is computer-verified and independently machine-reviewed. Human expert review and a Lean kernel proof of the full theorem remain outstanding.
 
+[Lean code](https://github.com/Toolbloxindex/solved-problems/tree/main/research/heilbronn-eleven-lean) for the partial Lean 4 verification.
+
 ## References
 
 - K. F. Roth, *On a problem of Heilbronn* (1951), p. 198. [Original paper](https://doi.org/10.1112/jlms/s1-26.3.198)
