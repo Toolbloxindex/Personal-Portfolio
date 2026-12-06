@@ -2,9 +2,7 @@
 
 import Link from "next/link";
 import type { ComponentProps } from "react";
-import { categoryFilters, formalizationFilters, formalizationPath, labels, proofPath, searchable, type Formalization } from "@/lib/proof-catalogue";
-import { researchPaperPath, type ResearchPaper } from "@/lib/research-papers";
-import type { ProofRelease } from "@/lib/proofs";
+import { categoryFilters, formalizationFilters, labels, searchable, type Formalization, type ProofClassification } from "@/lib/proof-catalogue";
 import { newestFirst } from "@/lib/research-entry";
 import ResearchBadges from "./ResearchBadges";
 import ProofMarkdown from "./ProofMarkdown";
@@ -15,11 +13,27 @@ const sizes = [10, 15, 20];
 const sorts = { importance: "Importance", date: "Newest first" };
 const subjectValue = (area: string, subject: string) => `${area.slice(0, 2)} ${subject}`;
 
-type DirectoryResult = ProofRelease | ResearchPaper;
+export type DirectoryEntry = {
+  path: string;
+  title: string;
+  description: string;
+  published_at: string;
+  tier?: ProofClassification["importance_tier"];
+  originalStatus?: ProofClassification["status_before"];
+  coverage?: ProofClassification["scope"];
+  source?: ProofClassification["source"];
+  result_type?: ProofClassification["result_type"];
+  assurance?: ProofClassification["assurance"];
+  problem_status?: Formalization["problem_status"];
+  proof_status?: Formalization["proof_status"];
+  subject?: string;
+  subject_area?: string;
+  search: string;
+};
 
 type Props = {
-  results: DirectoryResult[];
-  statements: Formalization[];
+  results: DirectoryEntry[];
+  statements: DirectoryEntry[];
 };
 
 export default function ProofDirectory(props: Props) {
@@ -57,25 +71,21 @@ function ProofDirectoryView({ results, statements, query }: Props & {
   const terms = searchable(q).split(/\s+/).filter(Boolean);
   const matches = entries.filter(entry => {
     if (subject && (!entry.subject_area || !entry.subject || subjectValue(entry.subject_area, entry.subject) !== subject)) return false;
-    const categories: Partial<Record<keyof typeof labels, string>> = entry;
+    const categories = {
+      ...entry, importance_tier: entry.tier, status_before: entry.originalStatus, scope: entry.coverage,
+    };
     for (const [key] of activeFilters) {
       const selected = filters[key];
       if (selected && categories[key] !== selected) return false;
     }
-    if (!terms.length) return true;
-    const common = [entry.title, entry.importance_reason, entry.subject, entry.subject_area];
-    const details = "lean_file" in entry ? [entry.id, entry.conventions] :
-      "slug" in entry ? [entry.slug, entry.summary, entry.claim_note, entry.keywords, entry.doi] :
-        [entry.result, entry.summary, entry.what_this_settles, entry.explainer, entry.claim_note, entry.keywords, entry.doi];
-    const index = searchable([...common, ...details].filter(Boolean).join(" "));
-    return terms.every(term => index.includes(term));
+    return terms.every(term => entry.search.includes(term));
   });
   matches.sort((a, b) => {
     if (sort === "importance") {
-      const tier = (a.importance_tier ?? "Z").localeCompare(b.importance_tier ?? "Z");
+      const tier = (a.tier ?? "Z").localeCompare(b.tier ?? "Z");
       if (tier) return tier;
     }
-    return newestFirst(a, b) || cardPath(a).localeCompare(cardPath(b));
+    return newestFirst(a, b) || a.path.localeCompare(b.path);
   });
 
   const pageCount = Math.max(1, Math.ceil(matches.length / size));
@@ -142,9 +152,8 @@ function ProofDirectoryView({ results, statements, query }: Props & {
         ? "Formal statements appear here once accepted."
         : `No ${itemName}s match the search and filters.`}</p>}
       <ul className="proof-results">
-        {matches.slice(offset, offset + size).map(entry => "lean_file" in entry
-          ? <FormalizationCard key={entry.id} entry={entry} />
-          : <ResultCard key={cardPath(entry)} entry={entry} />)}
+        {matches.slice(offset, offset + size).map(entry =>
+          <DirectoryCard key={entry.path} entry={entry} formalization={formalizations} />)}
       </ul>
       {pageCount > 1 && <nav aria-label="Pagination" className="proof-pagination">
         {page > 1 ? <DirectoryLink rel="prev" href={pageLink(page - 1)}>Previous</DirectoryLink> : <span aria-disabled="true">Previous</span>}
@@ -164,23 +173,14 @@ function DirectoryLink({ href, ...props }: Omit<ComponentProps<typeof Link>, "hr
   }} />;
 }
 
-function cardPath(entry: DirectoryResult | Formalization) {
-  if ("lean_file" in entry) return formalizationPath(entry.id);
-  return "slug" in entry ? researchPaperPath(entry) : proofPath(entry);
-}
 
-function ResultCard({ entry }: { entry: DirectoryResult }) {
+function DirectoryCard({ entry, formalization }: { entry: DirectoryEntry; formalization: boolean }) {
+  const title = formalization ? entry.title : <ProofMarkdown inline preserveWording>{entry.title}</ProofMarkdown>;
   return <li className="proof-entry">
-    <h2><Link href={cardPath(entry)} prefetch={false}><ProofMarkdown inline preserveWording>{entry.title}</ProofMarkdown></Link></h2>
-    <p>{entry.short_description}</p>
-    <ResearchBadges entry={entry} />
-  </li>;
-}
-
-function FormalizationCard({ entry }: { entry: Formalization }) {
-  return <li className="proof-entry">
-    <h2><Link href={formalizationPath(entry.id)} prefetch={false}>{entry.title}</Link></h2>
-    <p>{entry.short_description}</p>
-    <ResearchBadges entry={entry} verification="Lean statement" />
+    <h2><Link href={entry.path} prefetch={false}>{title}</Link></h2>
+    <p>{entry.description}</p>
+    <ResearchBadges entry={{
+      importance_tier: entry.tier, scope: entry.coverage, assurance: entry.assurance, published_at: entry.published_at,
+    }} verification={formalization ? "Lean statement" : undefined} />
   </li>;
 }

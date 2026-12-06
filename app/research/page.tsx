@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BackLink } from "@/app/research/BackLink";
 import { projects } from "@/lib/data";
-import { catalogueName, formalizationPath, proofPath } from "@/lib/proof-catalogue";
+import { catalogueName, formalizationPath, proofPath, searchable } from "@/lib/proof-catalogue";
 import { JsonLd } from "@/app/research/JsonLd";
 import { directoryDescription, directoryKeywords, directoryStructuredData, directoryTitle, getProofCatalogue } from "@/lib/proof-seo";
-import { researchPapers } from "@/lib/research-papers";
+import { researchPaperPath, researchPapers } from "@/lib/research-papers";
 import { pageMetadata, siteUrl } from "@/lib/site-metadata";
-import ProofDirectory from "./ProofDirectory";
+import ProofDirectory, { type DirectoryEntry } from "./ProofDirectory";
 
 const directoryMetadata = pageMetadata("/research", directoryTitle, directoryDescription);
 export const metadata: Metadata = {
@@ -27,7 +27,42 @@ export default async function ProofsPage() {
     ? [proofPath({ version: row.previous_version, result: row.result })]
     : []));
   const results = releases.filter(row => !superseded.has(proofPath(row)));
-  const props = { results: [...researchPapers, ...results], statements };
+  const props = {
+    results: [...researchPapers, ...results].map((row): DirectoryEntry => ({
+      path: "slug" in row ? researchPaperPath(row) : proofPath(row),
+      title: row.title,
+      description: row.short_description,
+      published_at: row.published_at,
+      tier: row.importance_tier,
+      originalStatus: row.status_before,
+      coverage: row.scope,
+      source: row.source,
+      result_type: row.result_type,
+      assurance: row.assurance,
+      subject: row.subject,
+      subject_area: row.subject_area,
+      search: searchable([
+        row.title, row.importance_reason, row.subject, row.subject_area, row.summary,
+        row.claim_note, row.keywords, row.doi,
+        ...("slug" in row ? [row.slug] : [row.result, row.what_this_settles, row.explainer]),
+      ].filter(Boolean).join(" ")),
+    })),
+    statements: statements.map((row): DirectoryEntry => ({
+      path: formalizationPath(row.id),
+      title: row.title,
+      description: row.short_description,
+      published_at: row.published_at,
+      tier: row.importance_tier,
+      source: row.source,
+      problem_status: row.problem_status,
+      proof_status: row.proof_status,
+      subject: row.subject,
+      subject_area: row.subject_area,
+      search: searchable([
+        row.title, row.importance_reason, row.subject, row.subject_area, row.id, row.conventions,
+      ].filter(Boolean).join(" ")),
+    })),
+  };
 
   return <>
     <JsonLd value={directoryStructuredData(proofs, statements)} />
