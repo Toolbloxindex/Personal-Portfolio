@@ -29,6 +29,63 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "odd-pretzel-slice-torus",
+    "title": "A genus-one cobordism to the oriented mirror of odd pretzels with cyclic sign symmetry after one band is removed",
+    "date": "2026-12-06",
+    "published_at": "2026-12-06T17:42:56Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24899991",
+    "summary": "Two saddle moves connect an odd pretzel to its oriented mirror when the remaining twists are cyclically sign-symmetric after one band is removed.",
+    "short_description": "Two saddle moves connect an odd pretzel to its oriented mirror when the remaining twists are cyclically sign-symmetric after one band is removed.",
+    "theorem": "For an oriented knot $K$, write $K^{\\mathrm{rev}}$ for reversal of its orientation and $mK$ for the mirror with its transported orientation. Then $-K=m(K^{\\mathrm{rev}})$ is the inverse in the smooth oriented concordance group. We use the sign convention in Belousov–Stepaniuk. A real-valued slice–torus invariant $\\nu$ is additive, satisfies $|\\nu(K)|\\le g_4(K)$, and takes the value $g_4(T)$ on every positive torus knot $T$. [Belousov–Stepaniuk, Definition 1](https://arxiv.org/html/2610.24083v1#S1)\n\n**Theorem.** Let $r$ be odd and $B=(b_1,\\ldots,b_{2k})$ a nonempty even-length word of odd integers. Assume $-B=(-b_1,\\ldots,-b_{2k})$ is a cyclic rotation of $B$. Put $K=P(r,B)$ and $\\epsilon=\\operatorname{sign}(r)$. There is a connected, oriented genus-one cobordism from $K$ to $mK$. In particular, $g_4(K\\mathbin{\\#}K^{\\mathrm{rev}})\\le1$. Every real-valued slice–torus invariant satisfies\n\n$$\n0\\le -\\epsilon\\,\\frac{\\nu(K)+\\nu(K^{\\mathrm{rev}})}{2}\\le \\frac12.\n$$\n\nIf $\\nu(K)=\\nu(K^{\\mathrm{rev}})$, the same bound holds for $-\\epsilon\\nu(K)$. If in addition either value is an integer, both are zero. Without reversal invariance, if both values are integers then at least one is zero.",
+    "aiUse": "OpenAI Codex (GPT-6, 6 December 2026) developed and drafted the proof, wrote and ran the code, and independently reviewed the argument in a separate session. Tomás Correia takes responsibility for the published content.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/6c16c1604aa443ba2739a78c3774f876c6c21ae9/research/odd-pretzel-slice-torus",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/html/2610.24083v1#Thmconjecture1",
+    "result_type": "construction",
+    "status_before": "conjecture",
+    "scope": "partial",
+    "importance_tier": "D",
+    "importance_reason": "The genus-one cobordism halves the upper bound on the signed orientation-average for this family and gives vanishing under integrality and reversal invariance.",
+    "assurance": "written_reviewed",
+    "claim_note": "Machine-reviewed only. A separate AI review checked the written topology and inequalities. Independent Python checks confirmed finite boundary-incidence data. Human expert verification and Lean formalization remain pending.",
+    "subject_area": "57 Manifolds and cell complexes",
+    "subject": "Knot concordance",
+    "keywords": "odd pretzel knots, slice–torus invariants, knot concordance, oriented cobordisms",
+    "sourceCredit": "Yury Belousov and Vadim Stepaniuk posed Conjecture 1 in arXiv:2610.24083v1.",
+    "remainsOpen": "The theorem bounds the signed orientation-average on this family. The individual value of an arbitrary real-valued slice–torus invariant, even on the five-strand example, and the general formula remain open.",
+    "references": [
+      {
+        "label": "Yury Belousov and Vadim Stepaniuk (2026), Conjecture 1, source of the question",
+        "url": "https://arxiv.org/html/2610.24083v1#Thmconjecture1"
+      },
+      {
+        "label": "Alessio Di Prisa (2022), §3.1 and Figure 5",
+        "url": "https://arxiv.org/pdf/2207.04985v2#page=4"
+      },
+      {
+        "label": "Peter Feller, Lukas Lewark and Andrew Lobb (2024), §2, proof of Proposition 10",
+        "url": "https://arxiv.org/html/2202.13818#S2"
+      },
+      {
+        "label": "Yury Belousov (2025 preprint, v4), Corollary 1",
+        "url": "https://arxiv.org/html/2502.10370v4#S2.SS1"
+      },
+      {
+        "label": "Statement author: Tomás Correia",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/6c16c1604aa443ba2739a78c3774f876c6c21ae9/research/odd-pretzel-slice-torus/STATEMENT.md"
+      }
+    ],
+    "proofSource": "PROOF.md",
+    "certificateSha256": "2da2ece9b222dafd504162a588a48de1107fb05b0bd51eafec6674b7359fb60e",
+    "files": [
+      {
+        "label": "Source, independent review and replay",
+        "url": "https://zenodo.org/records/24899991/files/odd-pretzel-slice-torus-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "ohtsuki-takata-alternating-braids",
     "title": "The essential-corner residual is ±1/(1−x₇) and never squares to 1 at admissible critical points of the fixed downward-oriented 8₁₆ braid",
     "date": "2026-12-06",
