@@ -29,6 +29,75 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "famed-six-census-exceptions",
+    "title": "A computer-verified proof of the Andersen–Kashaev volume conjecture in Wong’s formulation for the six HTLinks census exceptions",
+    "date": "2026-12-06",
+    "published_at": "2026-12-06T18:00:32Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24900319",
+    "summary": "The Andersen–Kashaev volume conjecture holds for the six exceptions in the 14-crossing, 23-tetrahedron HTLinks stratum.",
+    "short_description": "The Andersen–Kashaev volume conjecture holds for the six exceptions in the 14-crossing, 23-tetrahedron HTLinks stratum.",
+    "theorem": "For each of K13a1017, K14a3125, K14a4490, K14n1207, K14n10807 and K14n11640 there is an ordered exterior triangulation $X$ with nonempty angle space $\\mathscr A_X$ and a Jones function $\\mathfrak J_X$ on $\\mathbb R_{>0}\\times\\mathscr U$, where $\\mathscr U$ is an open horizontal band. For every $\\alpha\\in\\mathscr A_X$ and $\\hbar>0$,\n\n$$\n|\\mathscr Z_\\hbar(X,\\alpha)|=\\left|\\int_{\\mathbb R+i\\mu_X(\\alpha)}\\mathfrak J_X(\\hbar,w)\\exp\\!\\left(\\frac{w\\lambda_X(\\alpha)}{4\\pi\\hbar}\\right)\\,dw\\right|,\n\\qquad \\lim_{\\hbar\\to0^+}2\\pi\\hbar\\log|\\mathfrak J_X(\\hbar,0)|=-\\operatorname{Vol}(S^3\\setminus K).\n$$\n\nHere $\\mu_X$ and $\\lambda_X$ are the angular holonomies of the actual meridian and primitive preferred longitude. The same conclusion holds for all 42,123 hyperbolic HTLinks knot entries with at most 14 crossings and at most 23 initial tetrahedra.",
+    "aiUse": "OpenAI Codex (GPT-6 family, 6 December 2026) developed and ran the computations, drafted the exposition, and recomputed key checks in a separate review session. Tomás Correia takes responsibility for the published content.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/f9c1d6b7c27d14003aa21b191b67e9dc5eeeef0b/research/famed-six-census-exceptions",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/html/2512.23198v1#S1.SS2",
+    "result_type": "proof_of_conjecture",
+    "status_before": "conjecture",
+    "scope": "partial",
+    "importance_tier": "B",
+    "importance_reason": "Six previously unresolved cases of the Andersen–Kashaev volume conjecture are established by exact peripheral checks and certified positive geometry.",
+    "assurance": "exact_computation",
+    "claim_note": "Computer-verified with independent machine review. Human expert review and Lean verification remain pending.",
+    "subject_area": "57 Manifolds and cell complexes",
+    "subject": "Geometric topology",
+    "keywords": "Andersen–Kashaev volume conjecture for the six HTLinks exceptions, Teichmüller TQFT, FAMED triangulations, hyperbolic knots, interval verification",
+    "sourceCredit": "Jørgen Ellegaard Andersen and Rinat Kashaev posed the volume conjecture. Ka Ho Wong gave the exact formulation in Conjecture 1.13.",
+    "remainsOpen": "The exact claims concern Wong’s Conjecture 1.13 for the six named knots and the indicated census stratum. The conjecture for all hyperbolic knots and the separate H-triangulation clause of Andersen and Kashaev’s Conjecture 1(2) are outside this result. The interval reruns share SnapPy’s verification kernel.",
+    "references": [
+      {
+        "label": "Andersen and Kashaev (2011 preprint), Conjecture 1 and Theorem 5",
+        "url": "https://arxiv.org/abs/1109.6295v2"
+      },
+      {
+        "label": "Wong (2025), Conjecture 1.13 and Corollary 1.16",
+        "url": "https://arxiv.org/html/2512.23198v1#S1.SS2"
+      },
+      {
+        "label": "Wong (2025), Definitions 1.1 and 1.5",
+        "url": "https://arxiv.org/html/2512.23198v1#S1.SS1"
+      },
+      {
+        "label": "Ben Aribi, Guilloux and Wong (2025), Theorem 3.1 and the six exceptions",
+        "url": "https://arxiv.org/html/2512.17437v1#S3.SS4"
+      },
+      {
+        "label": "Ben Aribi and Wong (2026, v2), Lemma 4.1 and Proposition 4.2",
+        "url": "https://arxiv.org/html/2410.10776v2#S4.SS1"
+      },
+      {
+        "label": "Hoffman et al. (2013), Sections 2–4",
+        "url": "https://arxiv.org/abs/1310.3410v2"
+      },
+      {
+        "label": "Kambampati (2026), Theorem 1.5",
+        "url": "https://arxiv.org/html/2610.04103v1#S1.SS2"
+      },
+      {
+        "label": "Stanggassinger (2026, v4), ak_data.json",
+        "url": "https://doi.org/10.5281/zenodo.24523920"
+      }
+    ],
+    "proofSource": "PROOF.md",
+    "certificateSha256": "8b1f9a1c2f89af0733c3c0ec7e72f1196e85eedb9c66ce90537c13c51cc4f910",
+    "files": [
+      {
+        "label": "Certificates and replay",
+        "url": "https://zenodo.org/records/24900319/files/famed-six-census-exceptions-certificates.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "odd-pretzel-slice-torus",
     "title": "A genus-one cobordism to the oriented mirror of odd pretzels with cyclic sign symmetry after one band is removed",
     "date": "2026-12-06",
