@@ -5,7 +5,21 @@
   "outputDirectory": "out",
   "cleanUrls": true,
   "redirects": [
-    { "source": "/proofs", "destination": "/research", "permanent": true },
-    { "source": "/proofs/:path*", "destination": "/research/:path*", "permanent": true }
-  ]
+    {
+      "source": "/proofs",
+      "destination": "/research",
+      "permanent": true
+    },
+    {
+      "source": "/proofs/:path*",
+      "destination": "/research/:path*",
+      "permanent": true
+    }
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "**": false,
+      "main": true
+    }
+  }
 }
