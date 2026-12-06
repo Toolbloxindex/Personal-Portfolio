@@ -4,7 +4,7 @@ For eleven distinct points anywhere in the closed unit square, the largest possi
 
 ## Source and scope
 
-Hans Heilbronn's question was recorded by K. F. Roth in 1951. Brass, Moser and Pach pose the finite threshold problem for arbitrary $n$ in §11.2, Problem 1, p. 443. This determines the case $n=11$. The general threshold function and classification of maximizing placements remain open. The exact value also implies the author's upper bounds of $18614967833/400000000000$, $221/5000$, $1/24$, $1/25$ and $1/26$. The first two public editions are dated 5 December 2026. [Roth, p. 198](https://doi.org/10.1112/jlms/s1-26.3.198) · [Brass, Moser and Pach, §11.2, Problem 1](https://link.springer.com/chapter/10.1007/0-387-29929-7_12) · [Version 1.0, Theorem 1](https://doi.org/10.5281/zenodo.24876835) · [Version 2.0, §1 and Theorem 1](https://doi.org/10.5281/zenodo.24877923)
+Hans Heilbronn's question was recorded by K. F. Roth in 1951. Brass, Moser and Pach pose the finite threshold problem for arbitrary $n$ in §11.2, Problem 1, p. 443. This determines the case $n=11$. The general threshold function and classification of maximizing placements remain open. The exact value also implies the author's upper bounds of $18614967833/400000000000$, $221/5000$, $1/24$, $1/25$ and $1/26$. The first two public editions are dated 5 December 2026. Version 3.0 proved the exact value on 6 December 2026. [Roth, p. 198](https://doi.org/10.1112/jlms/s1-26.3.198) · [Brass, Moser and Pach, §11.2, Problem 1](https://link.springer.com/chapter/10.1007/0-387-29929-7_12) · [Version 1.0, Theorem 1](https://doi.org/10.5281/zenodo.24876835) · [Version 2.0, §1 and Theorem 1](https://doi.org/10.5281/zenodo.24877923) · [Version 3.0, Theorem 1](https://doi.org/10.5281/zenodo.24886957)
 
 ## Proof
 
@@ -16,7 +16,7 @@ For each family, a finite subdivision covers every possible arrangement of the s
 
 ## Verification
 
-The complete exclusion replay closed all 3,685 original boxes and matched the integer counters. Separate implementations checked coverage, contact coefficients and all 165 attaining areas. The full replay used the submitted search code. Human expert and Lean kernel verification remain outstanding.
+The fully instrumented replay closed all 3,685 original boxes and matched the eight integer counters for every case. The replay uses the submitted search code with runtime checks and an alternate exact corner evaluator. Independent implementations checked full coverage, selected exact exclusions, contact coefficients and all 165 attaining areas. The full theorem is computer-verified and independently machine-reviewed. Human expert review and a Lean kernel proof of the full theorem remain outstanding.
 
 ## References
 

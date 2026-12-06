@@ -508,26 +508,26 @@ const papers: ResearchPaper[] = [
     "slug": "heilbronn-square-eleven-upper-bound",
     "title": "The eleven-point Heilbronn value in the unit square is 1/27 (computer-assisted)",
     "date": "2026-12-06",
-    "published_at": "2026-12-06T06:14:55Z",
-    "edition": "3.0",
-    "doi": "10.5281/zenodo.24886957",
+    "published_at": "2026-12-06T14:00:55Z",
+    "edition": "4.0",
+    "doi": "10.5281/zenodo.24891514",
     "summary": "For eleven points in the unit square, the largest possible minimum triangle area is 1/27.",
     "short_description": "For eleven points in the unit square, the largest possible minimum triangle area is 1/27.",
     "theorem": "For eleven distinct points in the closed unit square, the maximum of the minimum ordinary triangle area is 1/27.",
-    "claim_note": "Computer-verified and independently machine-reviewed. The full exclusion replay used the submitted search code, with separate implementations for coverage, selected exact exclusion tests and attainment. Human expert and Lean kernel verification remain outstanding.",
+    "claim_note": "Computer-verified and independently machine-reviewed. The fully instrumented replay uses the submitted search code, with separate implementations for coverage, selected exclusion tests and attainment. Human expert review and a Lean kernel proof of the full theorem remain outstanding.",
     "aiUse": "OpenAI Codex (GPT-6 family) assisted the mathematical analysis, checker, computations and exposition. Separate Codex sessions performed independent machine review. The author takes responsibility for the content as published.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/heilbronn-square-eleven-upper-bound/v3",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/heilbronn-square-eleven-upper-bound/v4",
     "source": "literature",
     "source_url": "https://link.springer.com/chapter/10.1007/0-387-29929-7_12",
     "result_type": "exact_values",
     "assurance": "exact_computation",
     "subject_area": "52 Convex and discrete geometry",
     "subject": "Discrete geometry",
-    "keywords": "Eleven-point Heilbronn value 1/27, Heilbronn triangle problem, unit square, discrete geometry, exact computation",
+    "keywords": "Eleven-point Heilbronn value 1/27: instrumented verification, Heilbronn triangle problem, unit square, discrete geometry, exact computation",
     "sourceCredit": "Hans Heilbronn, as recorded by Roth (1951), and Brass, Moser and Pach, §11.2, Problem 1, p. 443 (2005)",
     "remainsOpen": "The theorem concerns arbitrary eleven-point sets in the closed square. The classification of maximizing placements and the general threshold function remain open. The seven- and eight-point bounds are imported theorems.",
     "proofSource": "paper/heilbronn-square-eleven-upper-bound.tex",
-    "certificateSha256": "d4cceab843f765e93a4af3172e430baa3592bd37a50bc7b0120fda48c8d5edd4",
+    "certificateSha256": "24a3d8e88b77483eb8c321ecfc96521f01aeff11046bb3e2616804c550cca492",
     "references": [
       {
         "label": "Brass, Moser and Pach, §11.2, Problem 1, p. 443 (2005)",
@@ -554,21 +554,21 @@ const papers: ResearchPaper[] = [
         "url": "https://doi.org/10.5281/zenodo.24471446"
       },
       {
-        "label": "Tomás Correia, version 2.0, §1 and Theorem 1 (5 December 2026)",
-        "url": "https://doi.org/10.5281/zenodo.24877923"
+        "label": "Tomás Correia, version 3.0, Theorem 1 and §7 (6 December 2026)",
+        "url": "https://doi.org/10.5281/zenodo.24886957"
       }
     ],
     "files": [
       {
         "label": "Exact checker, audit and replay",
-        "url": "https://zenodo.org/records/24886957/files/heilbronn-square-eleven-upper-bound-certificates.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24891514/files/heilbronn-square-eleven-upper-bound-certificates.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/24886957/files/heilbronn-square-eleven-upper-bound-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24891514/files/heilbronn-square-eleven-upper-bound-sources.tar.gz?download=1"
       }
     ],
-    ...{"importance_tier": "B", "scope": "partial", "status_before": "open_problem", "precedence": "first_known", "previousDoi": "10.5281/zenodo.24877923", "importance_reason": "Exact result for eleven points in the general problem posed by Brass, Moser and Pach in §11.2, Problem 1, p. 443. The value 1/27 lowers the deletion bound from Panorias’s corrected ten-point theorem by about 20.41450%."}
+    ...{"importance_tier": "B", "scope": "partial", "status_before": "open_problem", "precedence": "first_known", "previousDoi": "10.5281/zenodo.24886957", "importance_reason": "Exact result for eleven points in the general problem posed by Brass, Moser and Pach in §11.2, Problem 1, p. 443. The value 1/27 lowers the deletion bound from Panorias’s corrected ten-point theorem by about 20.41450%."}
   },
   {
     "slug": "tetrahedron-minimum-odd-lens-spaces-l3n2",
