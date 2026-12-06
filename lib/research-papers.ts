@@ -30,89 +30,85 @@ export type ResearchPaper = Pick<ProofClassification,
 const papers: ResearchPaper[] = [
   {
     "slug": "character-table-derived-length-common-order-65536",
-    "title": "Finite soluble groups of derived lengths two and four with identical ordinary character tables have common order at least 65,536",
-    "date": "2026-12-05",
-    "published_at": "2026-12-05T23:34:42Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.24878375",
-    "summary": "Finite soluble groups of derived lengths two and four with identical ordinary character tables have common order at least 65,536.",
-    "short_description": "Finite soluble groups of derived lengths two and four with identical ordinary character tables have common order at least 65,536.",
-    "theorem": "Let G and H be finite soluble groups of derived lengths exactly two and four, respectively, with identical ordinary complex character tables up to independent row and column permutations. Their common order is at least 65,536. If both are p-groups, their common order is at least p¹⁶ for every prime p.",
-    "claim_note": "Machine-reviewed only. Independent AI review checked the written proof and replayed exact GAP and Python controls. Human expert and Lean verification are pending.",
-    "aiUse": "OpenAI Codex (GPT-6) developed the proof, literature comparisons and GAP controls. Separate OpenAI Codex (GPT-6) sessions reviewed the argument, wrote independent Python controls and prepared this edition. The author takes responsibility for the content as published.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/cd967f7f15374f3f45ecca2fd03ab8e5fc416ff0/research/character-table-derived-length-common-order-65536",
+    "title": "Derived-length two and four p-groups with identical ordinary character tables: a second derived factor of order p⁵ forces abelianization order at least p⁶",
+    "date": "2026-12-06",
+    "published_at": "2026-12-06T06:06:33Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.24886799",
+    "summary": "At second derived factor order p⁵, a length-four p-group with a length-two ordinary character-table mate has abelianization order at least p⁶.",
+    "short_description": "At second derived factor order p⁵, a length-four p-group with a length-two ordinary character-table mate has abelianization order at least p⁶.",
+    "theorem": "Let G and H be finite p-groups of derived lengths exactly two and four, respectively, with identical ordinary complex character tables up to independent row and column permutations. If |H″:H‴| = p⁵, then p⁶ divides |H:H′|. For p ≥ 5, every finite p-group H of derived length four with |H″:H‴| = p⁵ satisfies p⁵ dividing |H′:H″|. For any finite soluble pair of these lengths with identical ordinary tables the common order is at least 65,536, and at least p¹⁶ if both are p-groups.",
+    "claim_note": "Machine-reviewed only. Independent AI review checked the written proofs and replayed exact GAP and Python controls. Human expert and Lean verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6) developed the stage proof, literature comparison and GAP controls. Separate OpenAI Codex sessions checked the proofs and sources, implemented the independent Python controls, and prepared the consolidated edition. Earlier arguments and controls were developed with OpenAI Responses API (GPT-6.2 Sol) and OpenAI Codex. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/dc59aa662c52b2d2abf5017b117692955d50bc80/research/character-table-derived-length-common-order-65536/editions/2.0",
     "source": "literature",
     "source_url": "https://arxiv.org/pdf/1401.0300v51#page=165",
     "result_type": "bound",
     "assurance": "written_reviewed",
     "subject_area": "20 Group theory and generalizations",
     "subject": "Character theory",
-    "keywords": "character tables, derived length, finite soluble groups, Clifford theory, finite p-groups",
-    "sourceCredit": "Sandro Mattarei, Kourovka Notebook, 21st edition, problem 20.55, p. 165",
-    "remainsOpen": "Partial result for Kourovka Notebook problem 20.55. The existence of such pairs and sharpness of the lower bounds remain open. The finite controls check specific actions and commutator identities. The universal claim rests on the written proof.",
+    "keywords": "second-derived quotient of order p⁵, character tables, derived length, finite soluble groups, Clifford theory",
+    "sourceCredit": "Sandro Mattarei, Kourovka Notebook, 21st edition, problem 20.55, printed p. 165",
+    "remainsOpen": "The existence of a pair and the sharpness of the lower bounds remain open. The mixed-order bound applies to quotient-minimal pairs. GAP and Python computations verify specified finite controls. The universal claims are proved in the text.",
     "proofSource": "paper/character-table-derived-length-common-order-65536.tex",
-    "certificateSha256": "37e469a022ac84426901ba4fcc48e05abee7dec61265dd357a4146d9e4e294ca",
+    "certificateSha256": "d3b146bc6f854a880b30a8ce20c5c162cef528b51cb124be40486f0483223a3f",
     "references": [
       {
-        "label": "Sandro Mattarei, Kourovka Notebook, 21st edition, problem 20.55, p. 165",
+        "label": "Sandro Mattarei, Kourovka Notebook, 21st edition, problem 20.55, printed p. 165",
         "url": "https://arxiv.org/pdf/1401.0300v51#page=165"
       },
       {
-        "label": "Sandro Mattarei (1992), Question 7.4.3 and Definition 2.7.1",
+        "label": "Mattarei (1992), Question 7.4.3 and Definition 2.7.1",
         "url": "https://wrap.warwick.ac.uk/id/eprint/109415/1/WRAP_Theses_Mattarei_1992.pdf#page=139"
       },
       {
-        "label": "Sandro Mattarei (1992), Lemma 3.2.1(i)–(iii)",
+        "label": "Mattarei (1992), Lemma 3.2.1(i)–(iii)",
         "url": "https://wrap.warwick.ac.uk/id/eprint/109415/1/WRAP_Theses_Mattarei_1992.pdf#page=39"
       },
       {
-        "label": "Sandro Mattarei (1995), §4",
-        "url": "https://doi.org/10.1006/jabr.1995.1180"
-      },
-      {
-        "label": "Alexander Moretó (2003), Question 4.3",
-        "url": "https://www.uv.es/amoquin/11.pdf#page=6"
-      },
-      {
-        "label": "William Cocke, Steve Goldstein and Michael Stemper (2019), Example 1.1 and §4.1, Table 3",
+        "label": "Cocke, Goldstein and Stemper (2019), Example 1.1 and §4.1, Table 3",
         "url": "https://arxiv.org/abs/1907.07633v1"
       },
       {
-        "label": "Michael C. Slattery (1988), Theorem A and Proposition 2.12",
+        "label": "Slattery (1988), Theorem A and Proposition 2.12",
         "url": "https://doi.org/10.1017/S0017089500007266"
       },
       {
-        "label": "Susan Evans-Riley (2001), pp. 171–172",
-        "url": "https://doi.org/10.1017/S0004972700019791"
-      },
-      {
-        "label": "A. H. Clifford (1937), Theorem 1",
-        "url": "https://doi.org/10.2307/1968599"
-      },
-      {
-        "label": "Csaba Schneider (2006), §2, equation (1), Lemma 2.1 and chains (4)–(5)",
+        "label": "Schneider (2006), Lemma 2.1 and Theorem 2.2",
         "url": "https://doi.org/10.5486/PMD.2006.3591"
       },
       {
-        "label": "Csaba Schneider (2007), §§3–4",
-        "url": "https://arxiv.org/pdf/math/0510220v2"
+        "label": "Akhlaghi, Felipe and Jean-Philippe (2024), Corollaries 3.3 and 3.5",
+        "url": "https://arxiv.org/abs/2312.10699v2"
       },
       {
-        "label": "Tomás Correia (5 December 2026), Theorem 1, Lemma 2 and §3",
+        "label": "Lewis (2012), Lemma 2.2",
+        "url": "https://arxiv.org/pdf/1201.3875v1#page=3"
+      },
+      {
+        "label": "Correia (5 December 2026), Theorem 1 and Lemma 2",
         "url": "https://doi.org/10.5281/zenodo.24877472"
+      },
+      {
+        "label": "Correia (5 December 2026), Theorem 1",
+        "url": "https://doi.org/10.5281/zenodo.24878375"
       }
     ],
     "files": [
       {
         "label": "GAP and Python controls",
-        "url": "https://zenodo.org/records/24878375/files/character-table-derived-length-common-order-65536-controls.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24886799/files/character-table-derived-length-common-order-65536-controls.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/24878375/files/character-table-derived-length-common-order-65536-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24886799/files/character-table-derived-length-common-order-65536-sources.tar.gz?download=1"
       }
     ],
-    ...{"importance_tier": "B", "importance_reason": "Partial result of a Tier A problem under §2. Sandro Mattarei asks whether finite soluble groups of derived lengths exactly two and four can have identical character tables in the 21st Kourovka Notebook, problem 20.55, printed p. 165. Theorem 1 excludes finite soluble derived-length 2/4 pairs sharing an ordinary complex character table through order 65535 and below p^16 for p-groups, extending the range through 16383 implied by Slattery Theorem A, Evans-Riley pp. 171–172 and the Mattarei Lemma 3.2.1 reduction.", "tier_reason": "Partial result of a Tier A problem under §2. Sandro Mattarei asks whether finite soluble groups of derived lengths exactly two and four can have identical character tables in the 21st Kourovka Notebook, problem 20.55, printed p. 165. Theorem 1 excludes finite soluble derived-length 2/4 pairs sharing an ordinary complex character table through order 65535 and below p^16 for p-groups, extending the range through 16383 implied by Slattery Theorem A, Evans-Riley pp. 171–172 and the Mattarei Lemma 3.2.1 reduction.", "status_before": "open_problem", "scope": "partial"}
+    "importance_tier": "B",
+    "importance_reason": "Partial progress on Sandro Mattarei’s Kourovka Notebook problem 20.55. For finite p-groups with second derived factor of order p⁵, the paper strengthens the abelianization and first derived-quotient bounds.",
+    "previousDoi": "10.5281/zenodo.24878375",
+    "status_before": "open_problem",
+    "scope": "partial"
   },
   {
     "slug": "unique-minimum-triangulation-odd-lens-spaces-l3n2",
