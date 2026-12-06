@@ -506,73 +506,69 @@ const papers: ResearchPaper[] = [
   },
   {
     "slug": "heilbronn-square-eleven-upper-bound",
-    "title": "Every eleven points in the closed unit square span a triangle of area at most 1/24 (computer-assisted)",
-    "date": "2026-12-05",
-    "published_at": "2026-12-05T23:15:19Z",
-    "edition": "2.0",
-    "doi": "10.5281/zenodo.24877923",
-    "summary": "Every eleven-point subset of the closed unit square contains a triangle of ordinary area at most 1/24.",
-    "short_description": "Every eleven-point subset of the closed unit square contains a triangle of ordinary area at most 1/24.",
-    "theorem": "Every eleven-point subset of the closed unit square contains a triangle of ordinary area at most 1/24.",
-    "claim_note": "Computer-verified by exhaustive exact replay and independently machine-reviewed. The reviewer replayed the same checker and used separate oracles for the partition and selected rules. Human expert and Lean verification remain outstanding.",
-    "aiUse": "OpenAI Codex (GPT-6 family) assisted the mathematical reduction, exact checker, computations and exposition. Separate Codex sessions performed the independent machine review and prepared this edition. The author takes responsibility for the content as published.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/10b18a694b13c6a519ee978d55c0cc73a27d6be0/research/heilbronn-square-eleven-upper-bound/v2",
+    "title": "The eleven-point Heilbronn value in the unit square is 1/27 (computer-assisted)",
+    "date": "2026-12-06",
+    "published_at": "2026-12-06T06:14:55Z",
+    "edition": "3.0",
+    "doi": "10.5281/zenodo.24886957",
+    "summary": "For eleven points in the unit square, the largest possible minimum triangle area is 1/27.",
+    "short_description": "For eleven points in the unit square, the largest possible minimum triangle area is 1/27.",
+    "theorem": "For eleven distinct points in the closed unit square, the maximum of the minimum ordinary triangle area is 1/27.",
+    "claim_note": "Computer-verified and independently machine-reviewed. The full exclusion replay used the submitted search code, with separate implementations for coverage, selected exact exclusion tests and attainment. Human expert and Lean kernel verification remain outstanding.",
+    "aiUse": "OpenAI Codex (GPT-6 family) assisted the mathematical analysis, checker, computations and exposition. Separate Codex sessions performed independent machine review. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/heilbronn-square-eleven-upper-bound/v3",
     "source": "literature",
     "source_url": "https://link.springer.com/chapter/10.1007/0-387-29929-7_12",
-    "result_type": "bound",
+    "result_type": "exact_values",
     "assurance": "exact_computation",
     "subject_area": "52 Convex and discrete geometry",
     "subject": "Discrete geometry",
-    "keywords": "Heilbronn triangle problem, discrete geometry, unit square, exact computation, interval arithmetic",
-    "sourceCredit": "Hans Heilbronn, as recorded by Roth (1951), and Brass, Moser and Pach, §11.2 Problem 1 (2005), p. 443",
-    "remainsOpen": "The exact eleven-point optimum remains open. Goldberg’s construction gives the lower bound 1/27. The seven- and eight-point theorems are imported premises. Panorias’s ten-point optimum is a comparator and its certificate was outside the eleven-point replay.",
+    "keywords": "Eleven-point Heilbronn value 1/27, Heilbronn triangle problem, unit square, discrete geometry, exact computation",
+    "sourceCredit": "Hans Heilbronn, as recorded by Roth (1951), and Brass, Moser and Pach, §11.2, Problem 1, p. 443 (2005)",
+    "remainsOpen": "The theorem concerns arbitrary eleven-point sets in the closed square. The classification of maximizing placements and the general threshold function remain open. The seven- and eight-point bounds are imported theorems.",
     "proofSource": "paper/heilbronn-square-eleven-upper-bound.tex",
-    "certificateSha256": "8ec1dee5df4fb517a926e00b346b8178da6c23bc561c14f923394a07634549e7",
+    "certificateSha256": "d4cceab843f765e93a4af3172e430baa3592bd37a50bc7b0120fda48c8d5edd4",
     "references": [
       {
-        "label": "Hans Heilbronn, as recorded by Roth (1951), and Brass, Moser and Pach, §11.2 Problem 1 (2005), p. 443",
+        "label": "Brass, Moser and Pach, §11.2, Problem 1, p. 443 (2005)",
         "url": "https://link.springer.com/chapter/10.1007/0-387-29929-7_12"
       },
       {
-        "label": "Tomás Correia, version 1.0, Theorem 1 (5 December 2026)",
-        "url": "https://doi.org/10.5281/zenodo.24876835"
-      },
-      {
-        "label": "K. F. Roth, On a Problem of Heilbronn (1951)",
+        "label": "K. F. Roth, On a Problem of Heilbronn, p. 198 (1951)",
         "url": "https://doi.org/10.1112/jlms/s1-26.3.198"
       },
       {
-        "label": "Michael Goldberg, Maximizing the Smallest Triangle made by N Points in a Square (1972)",
+        "label": "Michael Goldberg, Maximizing the Smallest Triangle made by N Points in a Square, pp. 135–144 (1972)",
         "url": "https://doi.org/10.1080/0025570X.1972.11976214"
       },
       {
-        "label": "Christos Panorias, An Exact Computer-Assisted Proof for Ten Points in Heilbronn’s Triangle Problem, v1.1 (2026)",
+        "label": "Nathan Sudermann-Merx, From Global Optimization to Exact Coordinates, Table 14 (2026)",
+        "url": "https://arxiv.org/html/2603.11107v3#A2.T14"
+      },
+      {
+        "label": "Christos Panorias, corrected v1.1, Theorem 1.1 and §§3, 7–8 (2026)",
         "url": "https://doi.org/10.5281/zenodo.24186293"
       },
       {
-        "label": "Nathan Sudermann-Merx, From Global Optimization to Exact Coordinates, Table 14 (2026)",
-        "url": "https://arxiv.org/abs/2603.11107v3"
+        "label": "Zhekai Shen, supplementary proofs, Part C, pp. 8–9 (2026)",
+        "url": "https://doi.org/10.5281/zenodo.24471446"
       },
       {
-        "label": "Lydia Dehbi and Zhenbing Zeng, Heilbronn’s Problem of Eight Points in the Square (2022)",
-        "url": "https://doi.org/10.1007/s11424-022-1220-7"
-      },
-      {
-        "label": "Zhenbing Zeng and Liangyu Chen, On the Heilbronn Optimal Configuration of Seven Points in the Square (2011)",
-        "url": "https://doi.org/10.1007/978-3-642-21046-4_11"
+        "label": "Tomás Correia, version 2.0, §1 and Theorem 1 (5 December 2026)",
+        "url": "https://doi.org/10.5281/zenodo.24877923"
       }
     ],
     "files": [
       {
         "label": "Exact checker, audit and replay",
-        "url": "https://zenodo.org/records/24877923/files/heilbronn-square-eleven-upper-bound-certificates.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24886957/files/heilbronn-square-eleven-upper-bound-certificates.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/24877923/files/heilbronn-square-eleven-upper-bound-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24886957/files/heilbronn-square-eleven-upper-bound-sources.tar.gz?download=1"
       }
     ],
-    ...{"importance_tier": "B", "importance_reason": "Partial result of a Tier A problem under §2. Brass, Moser and Pach ask for the exact least universal minimum-triangle-area bound for n unit-square points in Research Problems in Discrete Geometry, §11.2 Problem 1, p. 443 (https://link.springer.com/chapter/10.1007/0-387-29929-7_12). Every eleven-point subset of the closed unit square spans a triangle of ordinary area at most 1/24, a 10.46631% decrease from the best located external bound obtained by deletion from Panorias v1.1 Theorem 1.1 (https://doi.org/10.5281/zenodo.24186293).", "tier_reason": "Partial result of a Tier A problem under §2. Brass, Moser and Pach ask for the exact least universal minimum-triangle-area bound for n unit-square points in Research Problems in Discrete Geometry, §11.2 Problem 1, p. 443 (https://link.springer.com/chapter/10.1007/0-387-29929-7_12). Every eleven-point subset of the closed unit square spans a triangle of ordinary area at most 1/24, a 10.46631% decrease from the best located external bound obtained by deletion from Panorias v1.1 Theorem 1.1 (https://doi.org/10.5281/zenodo.24186293).", "status_before": "open_problem", "scope": "partial", "version_of": "10.5281/zenodo.24876835", "precedence": "first_known"}
+    ...{"importance_tier": "B", "scope": "partial", "status_before": "open_problem", "precedence": "first_known", "previousDoi": "10.5281/zenodo.24877923", "importance_reason": "Exact result for eleven points in the general problem posed by Brass, Moser and Pach in §11.2, Problem 1, p. 443. The value 1/27 lowers the deletion bound from Panorias’s corrected ten-point theorem by about 20.41450%."}
   },
   {
     "slug": "tetrahedron-minimum-odd-lens-spaces-l3n2",
