@@ -1,6 +1,8 @@
+[Hobkirk](https://arxiv.org/abs/2610.09422v1) developed canonical folded surfaces and the folded Thurston norm. His Theorem 4.21 computes the mod-three norm for $L(3n,1)$, yielding the initial lower bound of $n$ tetrahedra in Corollary 8.1. [Hobkirk and Spreer](https://arxiv.org/abs/2611.41185v1) proved $c(L(3n,1))=3n-3$ for $n\ge2$ (Theorem 1.1), establishing layered minimality. The contribution here for odd $L(3n,1)$ is uniqueness of the minimum triangulation.
+
 ## Equality and the tetrahedron types
 
-Use the canonical folded surface $X$ for either nonzero mod-three class, the four tetrahedron types of [HS26, Definition 2.3](https://arxiv.org/html/2611.41185v1), and $A$ for the set of zero-valued edges incident only to type-1 tetrahedra. Let $a_e,b_e,c_e,d_e$ count the preimages of a zero-valued edge $e$ in the four types, in order. Define
+Use [Hobkirk’s canonical folded surface](https://arxiv.org/abs/2610.09422v1) $X$ for either nonzero mod-three class, the four tetrahedron types of [HS26, Definition 2.3](https://arxiv.org/html/2611.41185v1), and $A$ for the set of zero-valued edges incident only to type-1 tetrahedra. Let $a_e,b_e,c_e,d_e$ count the preimages of a zero-valued edge $e$ in the four types, in order. Define
 
 $$
 s(e)=a_e/2+5b_e/6+2c_e/3+d_e,\qquad \psi(e)=s(e)-3+3\mathbf 1_{e\in A}.
@@ -38,7 +40,7 @@ $$
 
 The sharper intermediate inequality is $|\eta_g|\le 2G+\frac43r+2s-2f+1$. Here $\eta_g$ is the equivariant signature eta invariant for a nonidentity deck element of the three-fold cover.
 
-For $L(3n,1)$ the coset average [C26, §4](https://doi.org/10.5281/zenodo.24876721) has magnitude $4n/3-1$. Indeed the average of $\cot^2(y+j\pi/n)$ over $0\le j<n$, with $y=\pi/(3n)$, is $n\csc^2(ny)-1=4n/3-1$ by the differentiated sine product. Since $-\chi(X)=n-2$, (2) forces $G=s=0$, so $f=1$ and $r=n$. For $L(3n,2)$, $|\eta_g|=(4m-1)/3$ and $-\chi(X)=m-1$ by [C26, Theorem 1 and §4](https://doi.org/10.5281/zenodo.24876721). The difference between the first two terms of the right side of (2) and the left side is $2/3$, so $s=0$, $G\le1$, and $f=1$. The cut surface Euler characteristic gives $r=m+1-2G$. For $G=1$ the intermediate bound is exact. In particular the fixed-point contribution attains its maximum possible magnitude $r/3$, which requires all the twisted-handle fixed point terms to have the same sign.
+For $L(3n,1)$ the coset average [C26, §4](https://doi.org/10.5281/zenodo.24876721) has magnitude $4n/3-1$. Indeed the average of $\cot^2(y+j\pi/n)$ over $0\le j<n$, with $y=\pi/(3n)$, is $n\csc^2(ny)-1=4n/3-1$ by the differentiated sine product. By [Hobkirk’s Theorem 4.21](https://arxiv.org/abs/2610.09422v1), equality gives $-\chi(X)=n-2$. Thus (2) forces $G=s=0$, so $f=1$ and $r=n$. For $L(3n,2)$, $|\eta_g|=(4m-1)/3$ and $-\chi(X)=m-1$ by [C26, Theorem 1 and §4](https://doi.org/10.5281/zenodo.24876721). The difference between the first two terms of the right side of (2) and the left side is $2/3$, so $s=0$, $G\le1$, and $f=1$. The cut surface Euler characteristic gives $r=m+1-2G$. For $G=1$ the intermediate bound is exact. In particular the fixed-point contribution attains its maximum possible magnitude $r/3$, which requires all the twisted-handle fixed point terms to have the same sign.
 
 ## The graph of bindings and the planar case
 

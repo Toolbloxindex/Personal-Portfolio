@@ -119,8 +119,8 @@ const papers: ResearchPaper[] = [
     "title": "The unique minimum triangulation of L(3n,2) for odd n ≥ 5: a computer-assisted proof",
     "date": "2026-12-05",
     "published_at": "2026-12-05T23:34:06Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.24878365",
+    "edition": "1.1",
+    "doi": "10.5281/zenodo.24880461",
     "summary": "For odd n ≥ 5, every minimum triangulation of L(3n,2) is combinatorially isomorphic to its minimal layered triangulation.",
     "short_description": "For odd n ≥ 5, every minimum triangulation of L(3n,2) is combinatorially isomorphic to its minimal layered triangulation.",
     "theorem": "**Theorem 1.** For every odd integer $n\\ge5$, any generalized face-paired triangulation of $L(3n,2)$ with $(3n-3)/2$ tetrahedra is combinatorially isomorphic to its minimal layered triangulation. This is the established minimum.",
@@ -135,7 +135,7 @@ const papers: ResearchPaper[] = [
     "subject_area": "57 Manifolds and cell complexes",
     "subject": "3-manifolds",
     "keywords": "lens spaces, minimal triangulations, layered triangulations, folded surfaces",
-    "sourceCredit": "William Jaco, Hyam Rubinstein and Stephan Tillmann, Conjecture 4.",
+    "sourceCredit": "William Jaco, Hyam Rubinstein and Stephan Tillmann, Conjecture 4. Hobkirk developed the folded-surface method. Hobkirk and Spreer proved layered minimality for L(3n,1). This paper proves uniqueness for odd L(3n,2).",
     "remainsOpen": "The theorem proves the uniqueness clause of Conjecture 4 for odd n at least 5 in this family. The 2011 Burton–Regina census already gives uniqueness at n = 5 and 7. Priority at n = 9 remains unresolved. Priority is claimed only for odd n at least 11. The general lens-space conjecture remains open beyond its established families.",
     "references": [
       {
@@ -151,8 +151,12 @@ const papers: ResearchPaper[] = [
         "url": "https://link.springer.com/article/10.1007/s00208-023-02790-9"
       },
       {
-        "label": "Hobkirk and Spreer, Theorem 1.1 and §4",
-        "url": "https://arxiv.org/html/2611.41185v1#S4"
+        "label": "Hobkirk, folded Thurston norm and lower bound (Theorem 4.21 and Corollary 8.1)",
+        "url": "https://arxiv.org/abs/2610.09422v1"
+      },
+      {
+        "label": "Hobkirk and Spreer, complexity and layered minimality of L(3n,1) (Theorem 1.1)",
+        "url": "https://arxiv.org/abs/2611.41185v1"
       },
       {
         "label": "Burton, Theorem 4.6 and its last proof paragraph",
@@ -190,9 +194,10 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Sources and replay evidence",
-        "url": "https://zenodo.org/records/24878365/files/unique-minimum-triangulation-odd-lens-spaces-l3n2-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24880461/files/unique-minimum-triangulation-odd-lens-spaces-l3n2-sources.tar.gz?download=1"
       }
     ],
+    "previousDoi": "10.5281/zenodo.24878365",
     ...{"importance_tier": "B", "importance_reason": "Partial result of a Tier A problem under §2. Conjecture 4 asserts layered minimality for all lens spaces and uniqueness of the minimum except for S³, RP³ and L(3,1) (https://arxiv.org/pdf/0805.2425v1#page=2). For every odd n≥5, all (3n−3)/2-tetrahedron generalized triangulations of L(3n,2) are combinatorially isomorphic to its minimal layered triangulation, establishing the uniqueness clause of Jaco–Rubinstein–Tillmann Conjecture 4 on this subfamily with priority claimed only for odd n≥11 (https://arxiv.org/pdf/0805.2425v1#page=2).", "tier_reason": "Partial result of a Tier A problem under §2. Conjecture 4 asserts layered minimality for all lens spaces and uniqueness of the minimum except for S³, RP³ and L(3,1) (https://arxiv.org/pdf/0805.2425v1#page=2). For every odd n≥5, all (3n−3)/2-tetrahedron generalized triangulations of L(3n,2) are combinatorially isomorphic to its minimal layered triangulation, establishing the uniqueness clause of Jaco–Rubinstein–Tillmann Conjecture 4 on this subfamily with priority claimed only for odd n≥11 (https://arxiv.org/pdf/0805.2425v1#page=2).", "status_before": "conjecture", "scope": "partial", "precedence": "first_known"}
   },
   {
@@ -298,11 +303,11 @@ const papers: ResearchPaper[] = [
     "title": "The unique minimum triangulation of L(3n,1) for odd n ≥ 7",
     "date": "2026-12-05",
     "published_at": "2026-12-05T22:51:47Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.24877453",
+    "edition": "1.1",
+    "doi": "10.5281/zenodo.24880458",
     "summary": "For odd n ≥ 7, every smallest triangulation of L(3n,1) is combinatorially isomorphic to its minimal layered triangulation.",
     "short_description": "For odd n ≥ 7, every smallest triangulation of L(3n,1) is combinatorially isomorphic to its minimal layered triangulation.",
-    "theorem": "**Theorem 1.** For every odd $n\\ge7$, all generalized face-paired triangulations of $L(3n,1)$ with $3n-3$ tetrahedra are combinatorially isomorphic to its minimal layered triangulation. By [HS26, Theorem 1.1], $3n-3$ is the minimum. The proof below also applies for $n\\ge2$ without the parity restriction.\n\n**Theorem 2.** Let $n\\ge5$ be odd and put $m=(n-1)/2$. From any minimal triangulation of $L(3n,2)$, one can reach a minimal triangulation $T$ by a sequence of $4$–$4$ moves, each strictly reducing the number of mod-three zero edges. For each such normalized $T$ as defined below the canonical fold is norm-maximizing, its cut surface is connected, and all its bindings have one boundary component of degree three. Its capped cut surface has genus $G\\in\\{0,1\\}$. The case $G=0$ forces $T$ and the starting triangulation to be minimal layered. In the case $G=1$ the graph defined in §3 has first Betti number two and $m-1$ vertices, and all the twisted-handle fixed point terms have the same sign. The theorem leaves the existence of this genus-one case open.",
+    "theorem": "**Theorem 1.** For every odd $n\\ge7$, all generalized face-paired triangulations of $L(3n,1)$ with $3n-3$ tetrahedra are combinatorially isomorphic to its minimal layered triangulation. Hobkirk and Spreer (Theorem 1.1) proved that $3n-3$ is the minimum and that the layered triangulation attains it. The proof below also applies for $n\\ge2$ without the parity restriction.\n\n**Theorem 2.** Let $n\\ge5$ be odd and put $m=(n-1)/2$. From any minimal triangulation of $L(3n,2)$, one can reach a minimal triangulation $T$ by a sequence of $4$–$4$ moves, each strictly reducing the number of mod-three zero edges. For each such normalized $T$ as defined below the canonical fold is norm-maximizing, its cut surface is connected, and all its bindings have one boundary component of degree three. Its capped cut surface has genus $G\\in\\{0,1\\}$. The case $G=0$ forces $T$ and the starting triangulation to be minimal layered. In the case $G=1$ the graph defined in §3 has first Betti number two and $m-1$ vertices, and all the twisted-handle fixed point terms have the same sign. The theorem leaves the existence of this genus-one case open.",
     "proofSource": "unique-minimum-triangulation-odd-lens-spaces-l3n1.tex",
     "claim_note": "Machine-reviewed only. An independent AI reviewed the written proof and replayed finite checks. Human specialist verification and Lean formalization remain outstanding.",
     "aiUse": "Codex (OpenAI GPT-6) assisted the derivation, writing and code. A separate Codex session performed the independent mathematical review and finite checks. OpenAI gpt-6.2-sol assisted the cited signature estimate. The author takes responsibility for the content as published.",
@@ -314,7 +319,7 @@ const papers: ResearchPaper[] = [
     "subject_area": "57 Manifolds and cell complexes",
     "subject": "3-manifolds",
     "keywords": "lens spaces, minimal triangulations, folded surfaces, equivariant signature",
-    "sourceCredit": "William Jaco, Hyam Rubinstein and Stephan Tillmann, Conjecture 4. William Hobkirk and Jonathan Spreer, §4 item 1.",
+    "sourceCredit": "William Jaco, Hyam Rubinstein and Stephan Tillmann, Conjecture 4. William Hobkirk and Jonathan Spreer, §4 item 1. Hobkirk and Spreer proved layered minimality for L(3n,1). This paper proves uniqueness for the odd family.",
     "remainsOpen": "This is partial progress on the layered-triangulation conjecture. The existence of the genus-one case for odd L(3n,2) remains open, as does the general lens-space conjecture. The sharp counts are due to Hobkirk and Spreer for L(3n,1) and to the cited 5 December 2026 paper for odd L(3n,2).",
     "references": [
       {
@@ -322,12 +327,12 @@ const papers: ResearchPaper[] = [
         "url": "https://arxiv.org/pdf/0805.2425v1#page=2"
       },
       {
-        "label": "Hobkirk and Spreer (2026), Theorem 1.1 and §4 item 1",
-        "url": "https://arxiv.org/html/2611.41185v1#S4"
+        "label": "Hobkirk and Spreer, complexity and layered minimality of L(3n,1) (Theorem 1.1)",
+        "url": "https://arxiv.org/abs/2611.41185v1"
       },
       {
-        "label": "Hobkirk (2026), Lemma 4.8 and Theorem 4.21",
-        "url": "https://arxiv.org/pdf/2610.09422v1"
+        "label": "Hobkirk, folded Thurston norm and lower bound (Theorem 4.21 and Corollary 8.1)",
+        "url": "https://arxiv.org/abs/2610.09422v1"
       },
       {
         "label": "Burton (2007), Theorems 4.4 and 4.5",
@@ -353,9 +358,10 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Sources and replay evidence",
-        "url": "https://zenodo.org/records/24877453/files/unique-minimum-triangulation-odd-lens-spaces-l3n1-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24880458/files/unique-minimum-triangulation-odd-lens-spaces-l3n1-sources.tar.gz?download=1"
       }
     ],
+    "previousDoi": "10.5281/zenodo.24877453",
     ...{"importance_tier": "B", "importance_reason": "Partial result of a Tier A problem under §2. Jaco–Rubinstein–Tillmann Conjecture 4, arXiv v1 p. 2 and journal p. 158, asserts layered minimality for lens spaces and uniqueness of the minimum except for S³, RP³ and L(3,1) (https://arxiv.org/pdf/0805.2425v1#page=2). For all odd n≥7 the minimal layered triangulation of L(3n,1) is the unique minimum up to combinatorial isomorphism, as predicted by Jaco–Rubinstein–Tillmann Conjecture 4, and for odd n≥5 the L(3n,2) equality analysis leaves only the stated genus-one alternative to layeredness (https://arxiv.org/pdf/0805.2425v1#page=2).", "tier_reason": "Partial result of a Tier A problem under §2. Jaco–Rubinstein–Tillmann Conjecture 4, arXiv v1 p. 2 and journal p. 158, asserts layered minimality for lens spaces and uniqueness of the minimum except for S³, RP³ and L(3,1) (https://arxiv.org/pdf/0805.2425v1#page=2). For all odd n≥7 the minimal layered triangulation of L(3n,1) is the unique minimum up to combinatorial isomorphism, as predicted by Jaco–Rubinstein–Tillmann Conjecture 4, and for odd n≥5 the L(3n,2) equality analysis leaves only the stated genus-one alternative to layeredness (https://arxiv.org/pdf/0805.2425v1#page=2).", "status_before": "conjecture", "scope": "partial", "precedence": "first_known"}
   },
   {

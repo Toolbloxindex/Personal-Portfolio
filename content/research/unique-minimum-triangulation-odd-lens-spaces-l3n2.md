@@ -1,6 +1,8 @@
+[Hobkirk](https://arxiv.org/abs/2610.09422v1) developed canonical folded surfaces and the folded Thurston norm. His Theorem 4.21 computes the mod-three norm for $L(3n,1)$, yielding the initial lower bound of $n$ tetrahedra in Corollary 8.1. [Hobkirk and Spreer](https://arxiv.org/abs/2611.41185v1) proved $c(L(3n,1))=3n-3$ for $n\ge2$ (Theorem 1.1), establishing layered minimality. The contribution here for odd $L(3n,2)$ is uniqueness, following the earlier count and equality reduction for that family.
+
 ## Proof outline
 
-Put $m=(n-1)/2$. The [earlier count theorem](https://doi.org/10.5281/zenodo.24876721) gives a minimum of $3m$ tetrahedra. The [equality theorem, Theorem 2 and §§1–3](https://doi.org/10.5281/zenodo.24877453) normalizes any minimum by size-preserving octahedral moves and gives a connected mod-three cut surface of genus zero or one. Its planar conclusion identifies the starting triangulation with the minimal layered triangulation. We exclude genus one.
+Put $m=(n-1)/2$. The [earlier count theorem](https://doi.org/10.5281/zenodo.24876721) gives a minimum of $3m$ tetrahedra. The [equality theorem, Theorem 2 and §§1–3](https://doi.org/10.5281/zenodo.24877453) normalizes any minimum by size-preserving octahedral moves and gives a connected mod-three cut surface of genus zero or one. That reduction uses [Hobkirk’s canonical folded surfaces](https://arxiv.org/abs/2610.09422v1) and adapts [Hobkirk and Spreer’s tetrahedron types, surplus inequalities, and normalization](https://arxiv.org/abs/2611.41185v1). Its planar conclusion identifies the starting triangulation with the minimal layered triangulation. We exclude genus one.
 
 ### Reduce the binding graph
 
