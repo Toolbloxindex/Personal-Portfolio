@@ -29,6 +29,71 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "hyperbolic-weak-aj",
+    "title": "A computer-assisted proof that the order-eight minimum colored Jones recurrence of 7_7 specializes to the full A-polynomial",
+    "date": "2026-12-06",
+    "published_at": "2026-12-06T21:33:40.180587Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24907364",
+    "summary": "For the knot 7₇, the minimum colored Jones recurrence has order eight and specializes to the full A-polynomial.",
+    "short_description": "For the knot 7₇, the minimum colored Jones recurrence has order eight and specializes to the full A-polynomial.",
+    "theorem": "Let $J(n;t)$ be the zero-framed reduced colored Jones polynomial in dimension $n$ of the $21/8$ rational $4$-plat marking of $7_7$, with braid $\\sigma_2^2\\sigma_1^{-1}\\sigma_2\\sigma_1^{-1}\\sigma_2^2$. Put $M=t^{-2n}$ and let $L$ be the forward shift. Over $\\mathbb C(t,M)[L;\\sigma]$, with $\\sigma(t)=t$ and $\\sigma(M)=t^{-2}M$, the homogeneous eventual annihilator ideal of $J$ has an order-eight generator. Its primitive specialization at $t=-1$ is associated to the full marked classical $A$-polynomial in $\\mathbb C(M)[L^{\\pm1}]$, including the abelian factor $L-1$. In particular the generic-meridian eigenvalue zero sets agree.",
+    "aiUse": "OpenAI Codex (GPT-6 family, 6 December 2026) developed the derivation, implementation and exposition. A fresh Codex session reviewed the mathematics, replayed the certificates and recomputed key checks with separate code. A further Codex session prepared the paper and replayed the checks for publication. Tomás Correia takes responsibility for the published content.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/a35972398fa932364a9c64079d1bfcc9933531c6/research/hyperbolic-weak-aj",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/html/2611.26905v1#S1",
+    "result_type": "proof_of_conjecture",
+    "status_before": "conjecture",
+    "scope": "partial",
+    "importance_tier": "B",
+    "importance_reason": "The order-eight AJ equality for 7₇ settles a previously unresolved instance of the hyperbolic Weak AJ conjecture.",
+    "assurance": "exact_computation",
+    "claim_note": "Machine-reviewed written proof with exact computational certificates and a separate independent machine review. Human expert and Lean verification remain pending.",
+    "subject_area": "57 Manifolds and cell complexes",
+    "subject": "Geometric topology",
+    "keywords": "AJ equality for the marked knot 7_7, colored Jones polynomial, A-polynomial, two-bridge knots, q-holonomic sequences, exact computation",
+    "sourceCredit": "Stavros Garoufalidis posed the AJ conjecture. RJ Acuña formulates Weak AJ and identifies the open hyperbolic scope. Thang T. Q. Lê and Anh T. Tran list this knot as an exception to their criterion.",
+    "remainsOpen": "The theorem concerns the marked hyperbolic knot 7_7. The general hyperbolic Weak AJ conjecture remains open.",
+    "references": [
+      {
+        "label": "Garoufalidis (2004), §2.2, Conjecture 2",
+        "url": "https://arxiv.org/pdf/math/0306230v4#page=7"
+      },
+      {
+        "label": "Acuña (2026), Introduction, Conjecture 2 and Theorem 2",
+        "url": "https://arxiv.org/html/2611.26905v1#S1"
+      },
+      {
+        "label": "Lê and Tran (2015), Conjecture 1 and Remark 0.1",
+        "url": "https://letu.math.gatech.edu/Papers/On_AJ_conjecture.pdf#page=2"
+      },
+      {
+        "label": "Lê and Zhang (2017), Corollaries 1.8–1.9 and printed p. 162",
+        "url": "https://msp.org/agt/2017/17-1/agt-v17-n1-p07-p.pdf#page=6"
+      },
+      {
+        "label": "Detcherry and Garoufalidis (2020), Theorem 1.1 and Question 1.3",
+        "url": "https://arxiv.org/pdf/1903.01732#page=4"
+      },
+      {
+        "label": "Nguyen (2026), Theorem 6.2(4)",
+        "url": "https://hexagonmath.org/pdf/2612.00050v3#page=25"
+      },
+      {
+        "label": "Li, Li and Sun (2026), Theorem 1.1",
+        "url": "https://arxiv.org/html/2611.24826v1#S1"
+      }
+    ],
+    "proofSource": "PROOF.md",
+    "certificateSha256": "9e399c6405f5151fa0963d7eceb68e795e4487366fa6620bf324ed1651133ba0",
+    "files": [
+      {
+        "label": "Certificates and replay",
+        "url": "https://zenodo.org/records/24907364/files/hyperbolic-weak-aj-certificates.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "ribbon-cabling-genus-gap",
     "title": "Ribbon predecessors one genus above a winding-two torus pattern are nonfibered and have Floer-thick companions",
     "date": "2026-12-06",
