@@ -29,6 +29,70 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "planar-graphs-chorded-six-dp4",
+    "title": "Finite simple planar graphs without chorded six-cycles are DP-4-colorable",
+    "date": "2026-12-06",
+    "published_at": "2026-12-06T22:22:13.484761Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24908162",
+    "summary": "Every finite simple planar graph without a chorded six-cycle is DP-4-colorable.",
+    "short_description": "Every finite simple planar graph without a chorded six-cycle is DP-4-colorable.",
+    "theorem": "**Theorem 1 (Fang–Huang–Wang–Wang, Conjecture 1.7).** Every finite simple planar graph without a chorded six-cycle is DP-4-colorable. Here a chorded six-cycle means a six-cycle with an edge between nonconsecutive cycle vertices. [Exact conjecture, arXiv v1, §1, p. 4](https://arxiv.org/pdf/2502.18089v1#page=4)\n\n**Theorem 2 (extension form).** For every finite simple planar graph without a chorded six-cycle, every coloring of a triangle in a four-fold correspondence cover extends to the whole graph. A four-fold cover assigns a four-element fiber to every vertex and a matching of forbidden pairs across each graph edge. A coloring chooses one element per fiber and avoids all forbidden pairs.",
+    "claim_note": "Machine-reviewed written proof. Lean kernel-checks two local fan-coloring lemmas. The global theorems are supported by the independently AI-reviewed written arguments. Human expert review is pending.",
+    "aiUse": "OpenAI Codex (GPT-6, 6 December 2026) searched the literature and developed, wrote and checked the proof. Separate Codex sessions reviewed the mathematics and reran the local checks, including a separate enumeration. Codex prepared this edition for publication. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/18b34b7a8df279a6401ace5a9ca4a6c62761eca5/research/planar-graphs-chorded-six-dp4",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/pdf/2502.18089v1#page=4",
+    "sourceCredit": "Huihui Fang, Danjun Huang, Tao Wang and Weifan Wang, Conjecture 1.7 (2024)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "lean_partial",
+    "subject_area": "05 Combinatorics",
+    "subject": "Graph coloring",
+    "importance_tier": "A",
+    "importance_reason": "The paper proves the full Conjecture 1.7 of Fang, Huang, Wang and Wang.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "The two theorems cover the full stated class. The result concerns correspondence coloring and four-fold triangle extension. The proof leaves the broader variable-degeneracy extension of Fang et al. outside its scope.",
+    "proofSource": "PROOF.md",
+    "keywords": "DP-4-colorability of chorded-six-free planar graphs, correspondence coloring, planar graphs, discharging, triangle extension",
+    "references": [
+      {
+        "label": "Fang, Huang, Wang and Wang (2024), Conjecture 1.7, Theorem 1.4 and Figure 4",
+        "url": "https://arxiv.org/pdf/2502.18089v1#page=4"
+      },
+      {
+        "label": "Dvořák and Postle (2018), §1.3",
+        "url": "https://arxiv.org/pdf/1508.03437v2#page=8"
+      },
+      {
+        "label": "Hu, Huang, Wang and Wu (2018), Theorem 1",
+        "url": "https://doi.org/10.1016/j.dam.2018.03.014"
+      },
+      {
+        "label": "Huang and Qi (2021), Theorem 1.1",
+        "url": "https://ccj.pku.edu.cn/Article/DownLoad?id=315399067&type=ArticleFile#page=3"
+      },
+      {
+        "label": "Bernshteyn, Kostochka and Pron (2016), Definition 6 and Theorem 9",
+        "url": "https://arxiv.org/pdf/1609.00763v1#page=5"
+      },
+      {
+        "label": "Sittitrai and Nakprasit (2022), Theorems 1.1–1.2",
+        "url": "https://doi.org/10.1016/j.disc.2022.112942"
+      }
+    ],
+    "files": [
+      {
+        "label": "Lean and Python replay",
+        "url": "https://zenodo.org/records/24908162/files/planar-graphs-chorded-six-dp4-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24908162/files/planar-graphs-chorded-six-dp4-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "hyperbolic-weak-aj",
     "title": "A computer-assisted proof that the order-eight minimum colored Jones recurrence of 7_7 specializes to the full A-polynomial",
     "date": "2026-12-06",
