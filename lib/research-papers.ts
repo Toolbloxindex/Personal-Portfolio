@@ -29,6 +29,63 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "ohtsuki-takata-alternating-braids",
+    "title": "The essential-corner residual is ±1/(1−x₇) and never squares to 1 at admissible critical points of the fixed downward-oriented 8₁₆ braid",
+    "date": "2026-12-06",
+    "published_at": "2026-12-06T17:40:19Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24899924",
+    "summary": "On the fixed downward-oriented 8₁₆ braid with essential-corner omissions, the residual is ±1/(1−x₇) and never has square 1 at admissible critical points.",
+    "short_description": "On the fixed downward-oriented 8₁₆ braid with essential-corner omissions, the residual is ±1/(1−x₇) and never has square 1 at admissible critical points.",
+    "theorem": "Fix the downward-oriented open $8_{16}$ braid described below, with the essential-corner omissions of Garoufalidis and Yoon, Figures 5–6, and the specified one-hot edge flattening. For every solution $(x_1,\\ldots,x_7)$ of its seven multiplicative Yokota critical equations with all $x_i$ and all $1-z_j$ nonzero, the normalization residual $R$ satisfies\n\n$$R=\\pm\\frac{1}{1-x_7},\\qquad R^2\\ne 1.$$\n\nHere $z_j$ are the sixteen surviving shapes and $R$ is the product of the two diagram normalization factors, the flattening factor, and all sixteen shapes.",
+    "aiUse": "OpenAI Codex (GPT-6 family) assisted the derivation, implementation, exposition and independent machine review in separate sessions. Tomás Correia takes responsibility for the published content.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/843977c9cb718738c2a7ad61fa4fbec5ed5acec5/research/ohtsuki-takata-alternating-braids",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/html/2611.26790v1#S3",
+    "result_type": "exact_values",
+    "status_before": "open_problem",
+    "scope": "supporting",
+    "importance_tier": "D",
+    "importance_reason": "The exact calculation supports the open normalization question for one diagram and one prescription.",
+    "assurance": "exact_computation",
+    "claim_note": "Machine-reviewed only. Two independent Python 3.14.4 checkers verify the edge flattening and the exact root exclusion. Human expert and Lean verification remain outstanding.",
+    "subject_area": "57 Manifolds and cell complexes",
+    "subject": "Knot theory",
+    "keywords": "Yokota critical equations, alternating braids, Ohtsuki–Takata invariant, hyperbolic knots, 1-loop invariant",
+    "sourceCredit": "Alexander R. Pierson isolated the normalization question after Theorem 3.1 on 19 November 2026. The two-bridge comparison is due to Ohtsuki and Takata and to Garoufalidis and Yoon. The 6 December 2026 project probe supplied the initial fixture and numerical discrepancy. The exact residual and root exclusion are the present contribution.",
+    "remainsOpen": "The result concerns this orientation, essential-corner prescription and flattening on one diagram. The original cut normalization, Pierson’s literal Figure 8 normalization, certification of the complete geometric root and the invariant comparison remain unresolved.",
+    "references": [
+      {
+        "label": "Alexander R. Pierson (19 November 2026), Theorem 3.1 and the following note",
+        "url": "https://arxiv.org/html/2611.26790v1#S3"
+      },
+      {
+        "label": "Stavros Garoufalidis and Seokbeom Yoon (2026), Figures 5–6",
+        "url": "https://arxiv.org/pdf/2411.03801v2#page=8"
+      },
+      {
+        "label": "Tomotada Ohtsuki and Toshie Takata (2015), pp. 896–897",
+        "url": "https://msp.org/gt/2015/19-2/gt-v19-n2-p03-p.pdf#page=45"
+      },
+      {
+        "label": "Charles Livingston and Allison H. Moore, KnotInfo, 8₁₆ braid notation",
+        "url": "https://knotinfo.org/results.php?searchmode=singleknot&singleknot=8_16&submittype=singleknot"
+      },
+      {
+        "label": "Tomás Correia, statement and exact calculation (6 December 2026)",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/843977c9cb718738c2a7ad61fa4fbec5ed5acec5/research/ohtsuki-takata-alternating-braids/STATEMENT.md"
+      }
+    ],
+    "proofSource": "PROOF.md",
+    "certificateSha256": "4f40d4dd6e2c3123116b4e518a73580e8e115b715549e42d9b38655e89ac7ae3",
+    "files": [
+      {
+        "label": "Source, certificates and replay",
+        "url": "https://zenodo.org/records/24899924/files/ohtsuki-takata-alternating-braids-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "binary-deletion-intersection",
     "title": "Computer-assisted counterexamples to Wang–Fang–Li–Fu’s binary deletion-intersection conjecture at every radius t ≥ 5",
     "date": "2026-12-06",
