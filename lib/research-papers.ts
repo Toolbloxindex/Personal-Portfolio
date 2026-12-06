@@ -29,6 +29,70 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "ribbon-cabling-genus-gap",
+    "title": "Ribbon predecessors one genus above a winding-two torus pattern are nonfibered and have Floer-thick companions",
+    "date": "2026-12-06",
+    "published_at": "2026-12-06T19:41:41Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24904035",
+    "summary": "One genus above the torus pattern of a winding-two cable, a ribbon predecessor is nonfibered and the companion is Floer-thick.",
+    "short_description": "One genus above the torus pattern of a winding-two cable, a ribbon predecessor is nonfibered and the companion is Floer-thick.",
+    "theorem": "Let $q$ be odd and $n=(|q|-1)/2$. Suppose a smooth ribbon concordance runs from a knot $J$ to a winding-two cable $K_{2,q}$ in $S^3$. If the Seifert genus of $J$ is $n+1$, its ordinary Alexander polynomial has degree $|q|-1$, $J$ is nonfibered, and the companion $K$ is Floer-thick.\n\nFor $|q|=3$, every nontrivial predecessor is the signed trefoil $T_{2,q}$ or has genus at least three if $K$ is Floer-thin or $J$ is fibered. The same conclusion holds when $K$ is fibered. For $|q|=5$, a genus-two predecessor is the signed cinquefoil $T_{2,q}$ if $K$ is Floer-thin or $J$ is fibered.",
+    "claim_note": "Machine-reviewed written proof. An independent AI reviewed the mathematics and replayed finite arithmetic checks with a separate implementation. Human expert and Lean verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6 family, 6 December 2026) derived the proof, wrote the arithmetic replay, performed independent mathematical review and separate arithmetic checks in a fresh session, and prepared the exposition in a further session. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/ec62e6dbee060f59c12436dd47487f26a10b1e9e/research/ribbon-cabling-genus-gap",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/html/2608.06625v1",
+    "sourceCredit": "Jennifer Hom and JungHwan Park, Conjecture 1.8 (6 August 2026)",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "57 Manifolds and cell complexes",
+    "subject": "Knot theory",
+    "importance_tier": "B",
+    "importance_reason": "Partial progress on Hom and Park’s Conjecture 1.8. The result excludes one genus above the winding-two torus pattern for Floer-thin companions or fibered predecessors.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The full conjecture of Hom and Park remains open. At |q|=3 and essential height zero, genus-two predecessors with a Floer-thick nonfibered companion remain to be classified.",
+    "proofSource": "PROOF.md",
+    "keywords": "Winding-two ribbon predecessor genus and companion thickness, ribbon concordance, cable knots, knot Floer homology, Alexander polynomial, immersed curves",
+    "references": [
+      {
+        "label": "Jennifer Hom and JungHwan Park, Conjecture 1.8 and Theorems 1.9–1.10 (2026)",
+        "url": "https://arxiv.org/html/2608.06625v1"
+      },
+      {
+        "label": "Ian Zemke, Theorem 1.7 and §4, equation (14) (2019)",
+        "url": "https://annals.math.princeton.edu/wp-content/uploads/annals-v190-n3-p05-s.pdf#page=14"
+      },
+      {
+        "label": "Jonathan Hanselman, Theorem 13 and §8.1 (2026)",
+        "url": "https://arxiv.org/html/2609.17739v1"
+      },
+      {
+        "label": "Jonathan Hanselman and Liam Watson, Theorem 1 and Propositions 11–12",
+        "url": "https://arxiv.org/html/1908.04397v1"
+      },
+      {
+        "label": "Ina Petkova, Theorem 4 and §5",
+        "url": "https://arxiv.org/html/0911.2679v3#S5"
+      },
+      {
+        "label": "Ethan Farber, Braeden Reinoso and Luya Wang, Theorem A (2024)",
+        "url": "https://msp.org/gt/2024/28-9/gt-v28-n9-p07-p.pdf"
+      }
+    ],
+    "files": [
+      {
+        "label": "Arithmetic replay",
+        "url": "https://zenodo.org/records/24904035/files/ribbon-cabling-genus-gap-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24904035/files/ribbon-cabling-genus-gap-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "tree-odd-cycle-ramsey-threshold",
     "title": "Two explicit tree–odd-cycle Ramsey threshold bounds and the exact value nine at cycle length 13",
     "date": "2026-12-06",
