@@ -144,58 +144,58 @@ const papers: ResearchPaper[] = [
   },
   {
     "slug": "binary-deletion-intersection",
-    "title": "Computer-assisted counterexamples to Wang–Fang–Li–Fu’s binary deletion-intersection conjecture at every radius t ≥ 5",
+    "title": "Computer-assisted exact maxima for five deletions from length 30,022 and counterexamples at every radius of at least five for binary two-deletion-correcting codes",
     "date": "2026-12-06",
-    "published_at": "2026-12-06T17:19:42Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.24899427",
-    "summary": "At every radius of five or more deletions, explicit binary word pairs exceed the conjectured maximum number of common reads.",
-    "short_description": "At every radius of five or more deletions, explicit binary word pairs exceed the conjectured maximum number of common reads.",
-    "theorem": "For a binary word $x$ of length $n$, let $D_t(x)$ be the set of its distinct length-$n-t$ subsequences. Let $N(n,3,t)$ be the maximum size of $D_t(x)\\cap D_t(y)$ over equal-length binary centers with longest common subsequence of length at most $n-3$. Write $D(m,d)=\\sum_{j=0}^d\\binom{m-d}{j}$ for $0\\le d\\le m$, with value zero outside that domain. Binomial coefficients with nonnegative upper index are zero outside the usual index range. Wang, Fang, Li and Fu define\n$$\nM(n,t)=6D(n-6,t-3)+4D(n-8,t-3)+6D(n-9,t-3)+4D(n-11,t-3)+2D(n-13,t-5)+D(n-13,t-6).\n$$\nTheir Conjecture 1 asserts equality $N(n,3,t)=M(n,t)$ for every $t\\ge5$ and $n\\ge t+8$. The formula and the domain are from §II and §V, respectively. [Wang–Fang–Li–Fu, arXiv v2](https://arxiv.org/html/2601.06503v2#S5)\n\nLet $A_j$ be the length-$j$ alternating word starting with 0. For every $n\\ge13$, take\n$$\nx_n=A_{n-4}\\begin{cases}0110& n\\text{ odd},\\\\1001& n\\text{ even},\\end{cases}\n\\qquad y_n=10011\\,A_{n-5}.\n$$\nThe longest common subsequence of $x_n,y_n$ has length $n-3$. For $t\\ge5$, $k=n-t\\ge9$, these same centers satisfy\n$$\n|D_t(x_n)\\cap D_t(y_n)|-M(n,t)\n=2\\binom{k-9}{t-5}+3\\binom{k-9}{t-6}+2\\binom{k-9}{t-7}.\n$$\nThe right side is positive exactly when $n\\ge2t+2$ in this domain. At $(n,t)=(13,5)$ the centers have 155 common reads versus $M(13,5)=154$. At $(n,t)=(14,6)$ they have 221 versus $M(14,6)=219$.\n\nThus Conjecture 1 fails throughout $t\\ge5$, $n-t\\ge9$, $n\\ge2t+2$, and at the two listed cutoff points. In particular it fails for every $n\\ge13$ at $t=5$. For each fixed $t\\ge5$, the displayed construction gives an excess with leading term $2n^{t-5}/(t-5)!$, with excess exactly 2 for $t=5, n\\ge14$. A matching upper bound for the maximum at arbitrary lengths or radii remains open in this note.",
-    "aiUse": "OpenAI Codex (GPT-6) found the witnesses, derived the argument, wrote the checkers and exposition, and independently reviewed the proof in a separate session. Tomás Correia takes responsibility for the published content.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/f9cecd31cb8b96ca6757f02c22e0af2dee327ee5/research/binary-deletion-intersection",
+    "published_at": "2026-12-06T17:56:36.693161+00:00",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.24900305",
+    "summary": "The maximum number of reads shared after five deletions is exactly quadratic from length 30,022 for binary two-deletion-correcting codes.",
+    "short_description": "The maximum number of reads shared after five deletions is exactly quadratic from length 30,022 for binary two-deletion-correcting codes.",
+    "theorem": "For equal-length binary words $x,y$ of length $n$, let $D_t(x)$ be the set of distinct length-$(n-t)$ subsequences and put $I_t=|D_t(x)\\cap D_t(y)|$. A pair is admissible when $I_2=0$. Let $N(n,3,t)$ be the maximum $I_t$ over admissible pairs, and let $M(n,t)$ be the comparison formula in Wang, Fang, Li and Fu's Theorem 6.\n\n$W(n)=10n^2-196n+1014$. For every $n\\ge30{,}022$, $N(n,3,5)=W(n)$. For every $n\\ge13$, the maximum over admissible pairs satisfying $I_3=20$ and $I_4=20n-166$ is $W(n)-\\mathbf 1_{n=13}$.\n\nAt lengths 13 through 18 the unrestricted maxima are 155, 230, 324, 438, 572 and 726.\n\nLet $A_j$ be the length-$j$ alternating word starting with 0. For every $n\\ge13$, take\n$$\nx_n=A_{n-4}\\begin{cases}0110& n\\text{ odd},\\\\1001& n\\text{ even},\\end{cases}\n\\qquad y_n=10011\\,A_{n-5}.\n$$\nThe longest common subsequence of $x_n,y_n$ has length $n-3$. For $t\\ge5$, $k=n-t\\ge9$, these same centers satisfy\n$$\n|D_t(x_n)\\cap D_t(y_n)|-M(n,t)\n=2\\binom{k-9}{t-5}+3\\binom{k-9}{t-6}+2\\binom{k-9}{t-7}.\n$$\nThe right side is positive exactly when $n\\ge2t+2$ in this domain. At $(n,t)=(13,5)$ the centers have 155 common reads versus $M(13,5)=154$. At $(n,t)=(14,6)$ they have 221 versus $M(14,6)=219$.\n\nThus Conjecture 1 fails throughout $t\\ge5$, $n-t\\ge9$, $n\\ge2t+2$, and at the two listed cutoff points. In particular it fails for every $n\\ge13$ at $t=5$. For each fixed $t\\ge5$, the displayed construction gives an excess with leading term $2n^{t-5}/(t-5)!$, with excess exactly 2 for $t=5, n\\ge14$.",
+    "aiUse": "OpenAI Codex (GPT-6) developed the mathematical reductions, implemented the exact computations and prepared the exposition. Separate OpenAI Codex sessions reviewed the arguments and independently cross-checked the finite counts.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/ceeece2a13072946c077df30933ac55f7e02efde/research/binary-deletion-intersection/v2",
     "source": "arxiv",
     "source_url": "https://arxiv.org/html/2601.06503v2#S5",
     "result_type": "disproof_counterexample",
     "status_before": "conjecture",
     "scope": "full",
-    "importance_tier": "C",
-    "importance_reason": "The explicit family gives counterexamples at every conjectured radius and an exact formula for the excess.",
+    "importance_tier": "A",
+    "importance_reason": "An explicit family refutes the numbered conjecture at every radius of at least five.",
     "assurance": "written_reviewed",
-    "claim_note": "Machine-reviewed only. Two independent exact calculations agree on the boundary table and cutoff counts. Human expert and Lean verification are pending.",
+    "claim_note": "Machine-reviewed only. Human expert and Lean verification are pending.",
     "subject_area": "05 Combinatorics",
     "subject": "Combinatorics on words",
-    "keywords": "binary deletion channels, sequence reconstruction, longest common subsequences, binary words",
+    "keywords": "five-deletion reconstruction in binary codes, deletion-ball intersections, sequence reconstruction, longest common subsequences, combinatorics on words",
     "sourceCredit": "Xiang Wang, Weijun Fang, Han Li and Fang-Wei Fu posed Conjecture 1 in §V of arXiv:2601.06503v2.",
-    "remainsOpen": "The examples refute the universal equality. The exact maximum at general lengths and radii of five or more remains open.",
+    "remainsOpen": "The unrestricted radius-five maximum remains unresolved here for lengths 19 through 30,021. At radii above five, the counterexample theorem gives an exact count for the displayed family.",
     "references": [
       {
-        "label": "Wang, Fang, Li and Fu (2026), §V, Conjecture 1",
+        "label": "Wang, Fang, Li and Fu, Conjecture 1",
         "url": "https://arxiv.org/html/2601.06503v2#S5"
       },
       {
-        "label": "Wang, Fang, Li and Fu (2026), §II, Theorem 6",
-        "url": "https://arxiv.org/html/2601.06503v2#S2"
+        "label": "Wang, Fang, Li and Fu, Theorem 6",
+        "url": "https://arxiv.org/html/2601.06503v2#S2.Thmtheorem6"
       },
       {
-        "label": "Sun and Ge (2026), Theorem 1.1",
-        "url": "https://arxiv.org/html/2606.25822v1"
+        "label": "Sun and Ge, Theorem 1.1 and maximal-subsequence bounds",
+        "url": "https://arxiv.org/html/2606.25822v1#Thmtheorem1"
       },
       {
-        "label": "Yiheng Fang (2026), Theorem 1 and Corollary 2",
+        "label": "Yiheng Fang, Theorem 1, Corollary 2 and Appendix A",
         "url": "https://hexagonmath.org/pdf/2612.00024v1#page=2"
       },
       {
-        "label": "Statement author: Tomás Correia",
-        "url": "https://github.com/Toolbloxindex/solved-problems/blob/f9cecd31cb8b96ca6757f02c22e0af2dee327ee5/research/binary-deletion-intersection/STATEMENT.md"
+        "label": "Tomás Correia, version 1 theorem and cutoff counts",
+        "url": "https://doi.org/10.5281/zenodo.24899427"
       }
     ],
     "proofSource": "PROOF.md",
-    "certificateSha256": "523caf3749b7078ab9f557d25382dde632614d2b924691f0da56399b50da3451",
+    "certificateSha256": "476bc19823d641187703338caf53f9b0c838b4c6dc76cac91244b083ac0b8c8b",
     "files": [
       {
-        "label": "Source, certificates and replay",
-        "url": "https://zenodo.org/records/24899427/files/binary-deletion-intersection-sources.tar.gz?download=1"
+        "label": "Article sources, certificates and replay",
+        "url": "https://zenodo.org/records/24900305/files/binary-deletion-intersection-sources.tar.gz?download=1"
       }
     ]
   },
