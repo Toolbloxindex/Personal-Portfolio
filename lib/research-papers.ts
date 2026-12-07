@@ -31,6 +31,74 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "separated-three-list-coloring-planar-treewidth-three",
+    "title": "Separated three-list coloring of planar graphs of treewidth at most three",
+    "date": "2026-12-07",
+    "published_at": "2026-12-07T21:06:24.301886Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24953550",
+    "summary": "Every planar graph of treewidth at most three can be colored from separated three-color lists, even with a properly precolored edge.",
+    "short_description": "Every planar graph of treewidth at most three can be colored from separated three-color lists, even with a properly precolored edge.",
+    "theorem": "**Theorem 1.** Every finite simple planar graph of treewidth at most three is `(3,1)`-choosable. For every separated list assignment with at least three colors per vertex, any prescribed choice on the endpoints of an edge extends to a proper list coloring if the two choices are different.\n\nA *stacked triangular disk* starts from a triangle bounding a disk. Each insertion places a new vertex inside a triangular face and joins it to the three vertices of that face. We allow any subset of the edges to be deleted, while retaining the vertices and the insertion structure. A boundary word is a choice of one list color at each of the three original vertices. It is proper if it respects the boundary edges present in the graph. Call a boundary word *private* if each chosen color belongs to only its own vertex's list among the three boundary lists.\n\n**Theorem 2.** Fix the three boundary lists, each of size at least three, and fix which boundary edges are present, with separation on those edges. For a stacked triangular disk with possibly deleted edges and a separated list assignment with at least three colors at every vertex, its set of proper boundary words that fail to extend has size at most two. Every word in the set is private, and two words in the set differ at all three vertices. Conversely, every set satisfying these conditions occurs for some such disk with the given boundary lists and edges. A disk on at most seven vertices suffices.",
+    "claim_note": "The written proofs received independent AI mathematical review. Finite checks support the boundary theorem. Lean verification and human expert review are pending.",
+    "aiUse": "OpenAI Codex (GPT-6 family) developed the proofs, verification code and exposition on 7 December 2026. Gemini 4 Neon independently reviewed the proofs and checked finite cases. OpenAI Codex prepared the article and release. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/b053e7ee544cfa891f0d3320f8e2192495c11032/research/separated-three-list-coloring-planar-treewidth-three",
+    "source": "literature",
+    "source_url": "https://combinatorialpress.com/article/ars/Volume%20058/volume-58-paper-15.pdf#page=4",
+    "sourceCredit": "Riste Škrekovski, Problem 1, Ars Combinatoria 58 (2001), p. 172",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "05 Combinatorics",
+    "subject": "Graph theory",
+    "importance_tier": "B",
+    "importance_reason": "Partial progress on Škrekovski’s planar coloring conjecture. The proof covers all planar graphs of treewidth at most three, including proper edge precoloring.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "Škrekovski’s conjecture for unrestricted planar graphs remains open.",
+    "proofSource": "PROOF.md",
+    "keywords": "separated three-list coloring, list coloring, planar graphs, treewidth, stacked triangulations, precoloring extension",
+    "references": [
+      {
+        "label": "Škrekovski, Problem 1, p. 172",
+        "url": "https://combinatorialpress.com/article/ars/Volume%20058/volume-58-paper-15.pdf#page=4"
+      },
+      {
+        "label": "Berikkyzy et al., Conjecture 1.1",
+        "url": "https://arxiv.org/pdf/1512.03787v1#page=2"
+      },
+      {
+        "label": "Kratochvíl, Tuza and Voigt, pp. 43–49",
+        "url": "https://doi.org/10.1002/%28SICI%291097-0118%28199801%2927%3A1%3C43%3A%3AAID-JGT7%3E3.0.CO%3B2-G"
+      },
+      {
+        "label": "Choi, Lidický and Stolee, Theorems 2–4",
+        "url": "https://arxiv.org/pdf/1303.2753v1#page=2"
+      },
+      {
+        "label": "Bodlaender, Theorem 35",
+        "url": "https://cgi.di.uoa.gr/~sgk/teaching/GT/Bodlaender98-bt.pdf#page=16"
+      },
+      {
+        "label": "Kratochvíl and Vaner, Theorem 1 and §2",
+        "url": "https://arxiv.org/pdf/1210.8113v1#page=2"
+      },
+      {
+        "label": "Wang, Wu and Sun, Conjecture 1.2",
+        "url": "https://www.sciencedirect.com/science/article/abs/pii/S0166218X26003021"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24953550/files/separated-three-list-coloring-planar-treewidth-three-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24953550/files/separated-three-list-coloring-planar-treewidth-three-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "arbor-ehrhart-real-roots",
     "title": "Ehrhart roots of composition polytopes: two-part grid separation and computer-verified real-rootedness through size 18",
     "date": "2026-12-07",
