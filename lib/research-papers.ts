@@ -360,37 +360,33 @@ const papers: ResearchPaper[] = [
   },
   {
     "slug": "kuperberg-chord-conjecture",
-    "title": "A uniform bound below √2 for enclosing convex polygons by chord quadrilaterals",
+    "title": "A computer-assisted 1.413 upper bound for enclosing convex polygons by chord quadrilaterals",
     "date": "2026-12-07",
-    "published_at": "2026-12-07T16:26:41.270745Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.24944320",
-    "summary": "A single constant below √2 bounds the area ratio for enclosing any convex polygon by a four-sided quadrilateral whose sides follow its chords.",
-    "short_description": "A single constant below √2 bounds the area ratio for enclosing any convex polygon by a four-sided quadrilateral whose sides follow its chords.",
-    "theorem": "There exists a real constant $c<\\sqrt{2}$ such that every convex polygon $P\\subset\\mathbb{R}^2$ of positive area is contained in a convex quadrilateral $Q$ with $|Q|\\le c|P|$. Each of the four sides of $Q$ is parallel to a segment joining two distinct extreme vertices of $P$.",
-    "aiUse": "OpenAI Codex (GPT-6 family, 7 December 2026) assisted with the proof, literature review, code and exposition. A separate Codex session audited the proof and wrote the independent clipping check. Tomás Correia takes responsibility for the published content.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/d9e83bc6be696af118372e726b72c7726157bef8/research/kuperberg-chord-conjecture",
+    "published_at": "2026-12-07T22:40:06.309068Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.24956924",
+    "summary": "Every convex polygon fits in a quadrilateral with chord-parallel sides and area at most 1.413 times the polygon’s area.",
+    "short_description": "Every convex polygon fits in a quadrilateral with chord-parallel sides and area at most 1.413 times the polygon’s area.",
+    "theorem": "Let $P\\subset\\mathbb R^2$ be a convex polygon of positive area. There is a convex quadrilateral $Q$ containing $P$ with four genuine sides and $|Q|\\le (1413/1000)|P|$. Each side is parallel to a segment joining two distinct extreme vertices of $P$.",
+    "aiUse": "OpenAI Codex (GPT-6 family, 7 December 2026) assisted the proof, literature review, code and exposition. Claude Opus independently audited the written proof and implementation, replayed the cover, and tested the geometric primitives with separate code. Tomás Correia takes responsibility for the published content.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/d1d64f82fec51c6caa86b2116b5ff92ca0e827d2/research/kuperberg-chord-conjecture/v2.0",
     "source": "arxiv",
     "source_url": "https://arxiv.org/html/2610.08168v1#S2",
     "result_type": "bound",
     "status_before": "conjecture",
     "scope": "partial",
     "importance_tier": "B",
-    "importance_reason": "A strict uniform improvement on Vígh’s chord-quadrilateral bound over all positive-area convex polygons.",
+    "importance_reason": "Partial progress on Vígh’s numbered chord conjecture. The factor 1.413 improves his general √2 bound in Theorem 4.1.",
     "assurance": "written_reviewed",
-    "claim_note": "Written proof with independent AI review and exact rational spot checks. Human expert review and Lean verification remain outstanding.",
+    "claim_note": "Written proof with independent AI review, exact rational replay and separate tests of the geometric primitives. Human expert review and Lean verification remain outstanding.",
     "subject_area": "52 Convex and discrete geometry",
     "subject": "Convex geometry",
-    "keywords": "Chord quadrilaterals below the square-root-of-two bound, convex polygons, Kuperberg quadrilateral conjecture, mixed area",
+    "keywords": "Chord quadrilaterals with area factor 1.413, convex polygons, Kuperberg quadrilateral conjecture, illumination bodies",
     "sourceCredit": "Włodzimierz Kuperberg posed the unrestricted problem in 1983. Viktor Vígh posed the chord conjecture in 2026.",
-    "remainsOpen": "The constant is existential. The bound 3/√5 and the characterization of equality in Vígh’s Conjecture 2.2 remain open here.",
+    "remainsOpen": "The bound 3/√5 and the characterization of equality in Vígh’s Conjecture 2.2 remain open. The complete cover awaits an independent implementation.",
     "references": [
       {
-        "label": "Chakerian (1973), Theorem 1 and Corollary 2",
-        "url": "https://doi.org/10.5169/seals-29458"
-      },
-      {
-        "label": "Kuperberg (1983), Section 2, Theorem 1 and Problem",
+        "label": "Kuperberg (1983), Section 2, Theorem 1 and Problem on p. 60",
         "url": "https://doi.org/10.5169/seals-37185"
       },
       {
@@ -398,7 +394,7 @@ const papers: ResearchPaper[] = [
         "url": "https://arxiv.org/html/2610.08168v1#S2"
       },
       {
-        "label": "Vígh (2026), Lemma 4.2, Theorem 4.1 and Remark 4.4",
+        "label": "Vígh (2026), Theorem 4.1 and Remark 4.4",
         "url": "https://arxiv.org/html/2610.08168v1#S4"
       },
       {
@@ -406,24 +402,32 @@ const papers: ResearchPaper[] = [
         "url": "https://arxiv.org/abs/2108.00326v1"
       },
       {
-        "label": "Fodor and Grundbacher (2026), Theorem 1.1, Proposition 2.3 and Section 4",
+        "label": "Fodor and Grundbacher (2026), Theorem 1.1",
         "url": "https://doi.org/10.1016/j.disc.2026.115087"
       },
       {
-        "label": "Gardner (2002), Theorems 7.1 and 7.2",
-        "url": "https://doi.org/10.1090/S0273-0979-02-00941-2"
+        "label": "Schubr (2026), edition 1, Theorems 1.1, 1.3–1.6 and Proposition 7.1",
+        "url": "https://research.luminaryoddities.org/strict-local-maximum-kuperberg-quadrilateral-ratio-chord-quadrilaterals-hexagons/v/1"
       },
       {
-        "label": "Schubr (2026), edition 1, Theorems 1.1 and 1.3–1.6",
-        "url": "https://research.luminaryoddities.org/strict-local-maximum-kuperberg-quadrilateral-ratio-chord-quadrilaterals-hexagons/v/1"
+        "label": "Schwarz, Teich, Vainshtein, Welzl and Evans (1995), both optimality conditions, p. 434",
+        "url": "https://doi.org/10.1145/220279.220338"
+      },
+      {
+        "label": "Werner (1994), definition of illumination bodies, p. 258",
+        "url": "https://matwbn.icm.edu.pl/ksiazki/sm/sm110/sm11035.pdf#page=2"
+      },
+      {
+        "label": "Correia (7 December 2026), first edition, Theorem 1",
+        "url": "https://doi.org/10.5281/zenodo.24944320"
       }
     ],
     "proofSource": "PROOF.md",
-    "certificateSha256": "286435ba7d7fa084b69eba8e8947a4617d4536c0b711dc29376e21132c48881c",
+    "certificateSha256": "1b78546f20c4681f8584288321e7e37e26e969d087214034c7250ec3eadc0ec9",
     "files": [
       {
-        "label": "Exact examples and replay",
-        "url": "https://zenodo.org/records/24944320/files/kuperberg-chord-conjecture-replay.tar.gz?download=1"
+        "label": "Exact rational replay",
+        "url": "https://zenodo.org/records/24956924/files/kuperberg-chord-conjecture-replay.tar.gz?download=1"
       }
     ]
   },
