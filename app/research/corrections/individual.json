@@ -14,12 +14,11 @@
     "after": {
       "title": "Faithful first-level-transitive self-similarity for torsion-free nilpotent groups of class three on at most three generators",
       "what_this_settles": "Every torsion-free nilpotent group of class three on at most three generators admits a faithful self-similar action transitive on its first level. The negative answers to Kourovka Notebook 21.42 and Berlatto–Santos Problem 1 follow from the positive-grading theorem of Karel Dekimpe, Paul Igodt and Hannes Pouseele (2003) and Olivier Mathieu’s criterion (2021, Theorem 3). The contribution is an explicit verification with exact computer checks of the grading calculations.",
-      "importance_tier": "B",
-      "importance_reason": "Observed resolution under the 5 December 2026 standard. The negative answers to Kourovka Notebook 21.42 and Berlatto–Santos Problem 1 follow from the positive-grading theorem of Karel Dekimpe, Paul Igodt and Hannes Pouseele (2003) and Olivier Mathieu’s criterion (2021, Theorem 3). The contribution is an explicit verification with exact computer checks of the grading calculations.",
-      "scope": "full",
-      "precedence": "first_known"
+      "importance_tier": "D",
+      "importance_reason": "Known result (Tier D). The negative answers to Kourovka Notebook 21.42 and Berlatto–Santos Problem 1 follow from the positive-grading theorem of Karel Dekimpe, Paul Igodt and Hannes Pouseele (2003) and Olivier Mathieu’s criterion (2021, Theorem 3). The contribution is an explicit verification with exact computer checks of the grading calculations.",
+      "scope": "full"
     },
-    "reason": "Version 1.0 omitted the prior theorem chain and claimed Tier B. The negative answers to Kourovka Notebook 21.42 and Berlatto–Santos Problem 1 follow from the positive-grading theorem of Karel Dekimpe, Paul Igodt and Hannes Pouseele (2003) and Olivier Mathieu’s criterion (2021, Theorem 3). The contribution is an explicit verification with exact computer checks of the grading calculations.",
+    "reason": "Version 1.0 omitted the prior theorem chain and claimed Tier B. Known result (Tier D). The negative answers to Kourovka Notebook 21.42 and Berlatto–Santos Problem 1 follow from the positive-grading theorem of Karel Dekimpe, Paul Igodt and Hannes Pouseele (2003) and Olivier Mathieu’s criterion (2021, Theorem 3). The contribution is an explicit verification with exact computer checks of the grading calculations.",
     "previous_doi": "10.5281/zenodo.24869669",
     "republished_doi": "10.5281/zenodo.24870672",
     "edition": "https://doi.org/10.5281/zenodo.24870672",
