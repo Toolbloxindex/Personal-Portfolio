@@ -31,6 +31,70 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "smooth-gorenstein-gamma",
+    "title": "Gamma-positivity of Ehrhart numerators of smooth Gorenstein lattice polytopes through degree five: a computer-assisted proof",
+    "date": "2026-12-07",
+    "published_at": "2026-12-07T14:08:42.289876Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24939219",
+    "summary": "Smooth Gorenstein lattice polytopes with Ehrhart numerators of degree at most five have nonnegative gamma coefficients.",
+    "short_description": "Smooth Gorenstein lattice polytopes with Ehrhart numerators of degree at most five have nonnegative gamma coefficients.",
+    "theorem": "Every smooth Gorenstein lattice polytope whose Ehrhart numerator $h^*(t)$ has degree at most five has nonnegative gamma coefficients.",
+    "claim_note": "Computer-verified with independent machine review. Lean and a human expert have yet to verify the result.",
+    "aiUse": "OpenAI Codex (GPT-6 family, 7 December 2026) developed the reduction, wrote the arithmetic checks and drafted the proof. A separate Codex session reviewed the proof and wrote the lattice-inequality checker. A further Codex session prepared the paper and release. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/d7c2c20696431f781c84f1418c98e9aa283ac7bf/research/smooth-gorenstein-gamma",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/html/2610.06419v1#Thmconjecture1",
+    "sourceCredit": "Hidefumi Ohsugi and Akiyoshi Tsuchiya, Conjecture 1.1 (5 October 2026)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "52 Convex and discrete geometry",
+    "subject": "Ehrhart theory",
+    "importance_tier": "B",
+    "importance_reason": "Partial progress on Ohsugi and Tsuchiya’s Conjecture 1.1. The proof covers all smooth Gorenstein lattice polytopes through Ehrhart degree five.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The computation relies on the published classification and its coordinate lists. The unrestricted conjecture of Ohsugi and Tsuchiya remains open.",
+    "proofSource": "PROOF.md",
+    "keywords": "gamma-positivity through Ehrhart degree five, Ehrhart theory, smooth Gorenstein lattice polytopes, Ehrhart h*-polynomials, lattice point enumeration",
+    "references": [
+      {
+        "label": "Hidefumi Ohsugi and Akiyoshi Tsuchiya (2026), Conjecture 1.1 and Corollaries 1.3 and 1.5",
+        "url": "https://arxiv.org/html/2610.06419v1#Thmconjecture1"
+      },
+      {
+        "label": "Benjamin Lorenz and Benjamin Nill, Theorem 3.2 and Table 1",
+        "url": "https://arxiv.org/html/1303.2138v1"
+      },
+      {
+        "label": "Mikkel Øbro (2007), §§2 and 5, classification of smooth Fano polytopes",
+        "url": "https://arxiv.org/html/0704.0049v1"
+      },
+      {
+        "label": "Michel Brion (1988), Theorem 2.2, vertex-cone identity",
+        "url": "https://numdam.org/articles/10.24033/asens.1572/"
+      },
+      {
+        "label": "Benjamin Lorenz’s higher-index coordinates",
+        "url": "https://polymake.org/polytopes/blorenz/smoothgorenstein/"
+      },
+      {
+        "label": "Andreas Paffenholz’s simple smooth reflexive coordinates",
+        "url": "https://polymake.org/polytopes/paffenholz/www/fano.html"
+      }
+    ],
+    "files": [
+      {
+        "label": "Arithmetic replay",
+        "url": "https://zenodo.org/records/24939219/files/smooth-gorenstein-gamma-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24939219/files/smooth-gorenstein-gamma-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "planar-graphs-chorded-six-dp4",
     "title": "Finite simple planar graphs without chorded six-cycles are DP-4-colorable",
     "date": "2026-12-07",
