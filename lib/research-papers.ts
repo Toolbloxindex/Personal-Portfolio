@@ -31,6 +31,62 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "binary-upcycle-powers-two",
+    "title": "Binary universal partial cycles of diamondicity one at every power-of-two order from four",
+    "date": "2026-12-07",
+    "published_at": "2026-12-07T21:37:45.177476Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24954677",
+    "summary": "Binary universal partial cycles with one wildcard per window exist at every power-of-two order from four.",
+    "short_description": "Binary universal partial cycles with one wildcard per window exist at every power-of-two order from four.",
+    "theorem": "For every integer $k \\ge 2$, there exists a binary universal partial cycle of order $2^k$ and diamondicity one.",
+    "claim_note": "Written proof with independent machine review. Human expert review and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6 family, 7 December 2026) developed the proof, code and draft and prepared this edition. Gemini 4 Neon independently reviewed the argument and recomputed the finite cases. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/2aa66a920f1f0cc3e9dd745ea58e00a98e52cec7/research/binary-upcycle-powers-two",
+    "source": "literature",
+    "source_url": "https://link.springer.com/article/10.1007/s10623-026-01841-x",
+    "sourceCredit": "Dylan Fillmore, Bennet Goeckner, Rachel Kirsch, Kirin Martin and Daniel McGinnis, Conjecture 9.1 (2026)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "05 Combinatorics",
+    "subject": "Universal cycles",
+    "importance_tier": "A",
+    "importance_reason": "Theorem 1 proves Conjecture 9.1 of Fillmore, Goeckner, Kirsch, Martin and McGinnis for every stated order at diamondicity one.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "The source also asks whether universal partial cycles with larger diamondicity exist.",
+    "proofSource": "PROOF.md",
+    "keywords": "binary universal partial cycles of diamondicity one, universal partial words, combinatorics on words, complemented cycling register, Euler tours, hypercube matchings",
+    "references": [
+      {
+        "label": "Dylan Fillmore, Bennet Goeckner, Rachel Kirsch, Kirin Martin and Daniel McGinnis (2026), Conjecture 9.1, Theorem 3.1 and Example 8.5",
+        "url": "https://link.springer.com/article/10.1007/s10623-026-01841-x"
+      },
+      {
+        "label": "Joe Sawada (2024), Partial universal cycles, Problem 17, p. 31, Questions 1 and 2",
+        "url": "https://web.archive.org/web/20260307121717/https://tmuetze.de/papers/booklet24.pdf#page=31"
+      },
+      {
+        "label": "Daniel Gabric and Joe Sawada (2017), §1, complemented cycling register",
+        "url": "https://doi.org/10.1007/978-3-319-66396-8_6"
+      },
+      {
+        "label": "Bennet Goeckner et al. (2018), Theorem 4.11, necessary power-of-two condition",
+        "url": "https://doi.org/10.1016/j.tcs.2017.12.022"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24954677/files/binary-upcycle-powers-two-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24954677/files/binary-upcycle-powers-two-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "separated-three-list-coloring-planar-treewidth-three",
     "title": "Separated three-list coloring of planar graphs of treewidth at most three",
     "date": "2026-12-07",
