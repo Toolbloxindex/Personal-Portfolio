@@ -333,17 +333,18 @@ const papers: ResearchPaper[] = [
   },
   {
     "slug": "smooth-gorenstein-gamma",
-    "title": "Gamma-positivity of Ehrhart numerators of smooth Gorenstein lattice polytopes through degree five: a computer-assisted proof",
+    "title": "Gamma-positivity and simple negative roots of smooth Gorenstein Ehrhart numerators through degree six and at index at least the degree: a computer-assisted proof",
     "date": "2026-12-07",
-    "published_at": "2026-12-07T14:08:42.289876Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.24939219",
-    "summary": "Smooth Gorenstein lattice polytopes with Ehrhart numerators of degree at most five have nonnegative gamma coefficients.",
-    "short_description": "Smooth Gorenstein lattice polytopes with Ehrhart numerators of degree at most five have nonnegative gamma coefficients.",
-    "theorem": "Every smooth Gorenstein lattice polytope whose Ehrhart numerator $h^*(t)$ has degree at most five has nonnegative gamma coefficients.",
-    "claim_note": "Computer-verified with independent machine review. Lean and a human expert have yet to verify the result.",
-    "aiUse": "OpenAI Codex (GPT-6 family, 7 December 2026) developed the reduction, wrote the arithmetic checks and drafted the proof. A separate Codex session reviewed the proof and wrote the lattice-inequality checker. A further Codex session prepared the paper and release. The author takes responsibility for the content as published.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/d7c2c20696431f781c84f1418c98e9aa283ac7bf/research/smooth-gorenstein-gamma",
+    "published_at": "2026-12-07T20:25:49.028597Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.24951707",
+    "previousDoi": "10.5281/zenodo.24939219",
+    "summary": "Through Ehrhart degree six and at index at least the degree, smooth Gorenstein polytopes have gamma-positive numerators with simple negative roots.",
+    "short_description": "Through Ehrhart degree six and at index at least the degree, smooth Gorenstein polytopes have gamma-positive numerators with simple negative roots.",
+    "theorem": "Let $P$ be a smooth Gorenstein lattice polytope with Ehrhart degree $s$ and Gorenstein index $r$. If $s\\le 6$, its Ehrhart numerator is gamma-positive and has $s$ distinct strictly negative real roots. In degree six the sharp bounds are $\\gamma_1\\ge30$, $\\gamma_2\\ge90$, and $\\gamma_3\\ge20$, all attained by $\\Delta_6\\times\\Delta_6$.\n\nIf $s\\ge3$ and $r\\ge s$, the numerator also has $s$ distinct strictly negative real roots. For $0\\le i\\le\\lfloor s/2\\rfloor$, the gamma coefficients of the three possible types are\n$$\n\\gamma_i(P)=\\binom{s}{2i}\\begin{cases}\n4^i & P\\cong 2\\Delta_{2s-1},\\\\\n\\binom{2i}{i} & P\\cong\\Delta_s\\times\\Delta_s,\\\\\n\\tfrac12\\bigl(4^i+\\binom{2i}{i}\\bigr) & P\\cong W_s.\n\\end{cases}\n$$\nHere $\\Delta_s$ is the standard unimodular simplex and $W_s$ is the Cayley sum of $2\\Delta_s$ and $s-1$ copies of $\\Delta_s$ over the unimodular $(s-1)$-simplex. The product $\\Delta_s\\times\\Delta_s$ gives the lower bound $\\binom{s}{2i}\\binom{2i}{i}$, and it is the unique equality type for every $i\\ge1$.",
+    "claim_note": "Exact computation through degree six and a written proof at index at least the degree, both independently machine-reviewed. Human expert and Lean verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6 family, 7 December 2026) assisted with the reductions, programming, exact computations and draft. A separate Codex session independently reviewed the proofs and replayed the computation. Codex prepared the article and publication artifacts. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/3255dbe469a823a5ebbf72d5b271932c0a468521/research/smooth-gorenstein-gamma/v2.0",
     "source": "arxiv",
     "source_url": "https://arxiv.org/html/2610.06419v1#Thmconjecture1",
     "sourceCredit": "Hidefumi Ohsugi and Akiyoshi Tsuchiya, Conjecture 1.1 (5 October 2026)",
@@ -352,12 +353,12 @@ const papers: ResearchPaper[] = [
     "subject_area": "52 Convex and discrete geometry",
     "subject": "Ehrhart theory",
     "importance_tier": "B",
-    "importance_reason": "Partial progress on Ohsugi and Tsuchiya’s Conjecture 1.1. The proof covers all smooth Gorenstein lattice polytopes through Ehrhart degree five.",
+    "importance_reason": "Partial progress on Ohsugi and Tsuchiya’s Conjecture 1.1. The proof covers Ehrhart degree through six and Gorenstein index at least the Ehrhart degree.",
     "scope": "partial",
     "status_before": "conjecture",
-    "remainsOpen": "The computation relies on the published classification and its coordinate lists. The unrestricted conjecture of Ohsugi and Tsuchiya remains open.",
+    "remainsOpen": "The finite computation relies on the published classification and its coordinate lists. The range of Ehrhart degree at least seven with index smaller than the degree lies outside these results.",
     "proofSource": "PROOF.md",
-    "keywords": "gamma-positivity through Ehrhart degree five, Ehrhart theory, smooth Gorenstein lattice polytopes, Ehrhart h*-polynomials, lattice point enumeration",
+    "keywords": "gamma-positivity through Ehrhart degree six and at large Gorenstein index, Ehrhart theory, smooth Gorenstein lattice polytopes, Ehrhart h*-polynomials, lattice point enumeration",
     "references": [
       {
         "label": "Hidefumi Ohsugi and Akiyoshi Tsuchiya (2026), Conjecture 1.1 and Corollaries 1.3 and 1.5",
@@ -382,16 +383,28 @@ const papers: ResearchPaper[] = [
       {
         "label": "Andreas Paffenholz’s simple smooth reflexive coordinates",
         "url": "https://polymake.org/polytopes/paffenholz/www/fano.html"
+      },
+      {
+        "label": "Jim Pitman and Richard P. Stanley, equation (33)",
+        "url": "https://math.mit.edu/~rstan/papers/parkpoly.pdf"
+      },
+      {
+        "label": "Nicolas Avila, Luis Ferroni and Alejandro H. Morales, Theorems 1.2 and 1.3",
+        "url": "https://www.mat.univie.ac.at/~slc/wpapers/FPSAC2026/28.pdf"
+      },
+      {
+        "label": "First edition, Theorem 1 (7 December 2026)",
+        "url": "https://doi.org/10.5281/zenodo.24939219"
       }
     ],
     "files": [
       {
         "label": "Arithmetic replay",
-        "url": "https://zenodo.org/records/24939219/files/smooth-gorenstein-gamma-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24951707/files/smooth-gorenstein-gamma-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/24939219/files/smooth-gorenstein-gamma-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24951707/files/smooth-gorenstein-gamma-sources.tar.gz?download=1"
       }
     ]
   },
