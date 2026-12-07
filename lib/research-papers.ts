@@ -31,6 +31,75 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "kuperberg-chord-conjecture",
+    "title": "A uniform bound below √2 for enclosing convex polygons by chord quadrilaterals",
+    "date": "2026-12-07",
+    "published_at": "2026-12-07T16:26:41.270745Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24944320",
+    "summary": "A single constant below √2 bounds the area ratio for enclosing any convex polygon by a four-sided quadrilateral whose sides follow its chords.",
+    "short_description": "A single constant below √2 bounds the area ratio for enclosing any convex polygon by a four-sided quadrilateral whose sides follow its chords.",
+    "theorem": "There exists a real constant $c<\\sqrt{2}$ such that every convex polygon $P\\subset\\mathbb{R}^2$ of positive area is contained in a convex quadrilateral $Q$ with $|Q|\\le c|P|$. Each of the four sides of $Q$ is parallel to a segment joining two distinct extreme vertices of $P$.",
+    "aiUse": "OpenAI Codex (GPT-6 family, 7 December 2026) assisted with the proof, literature review, code and exposition. A separate Codex session audited the proof and wrote the independent clipping check. Tomás Correia takes responsibility for the published content.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/d9e83bc6be696af118372e726b72c7726157bef8/research/kuperberg-chord-conjecture",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/html/2610.08168v1#S2",
+    "result_type": "bound",
+    "status_before": "conjecture",
+    "scope": "partial",
+    "importance_tier": "B",
+    "importance_reason": "A strict uniform improvement on Vígh’s chord-quadrilateral bound over all positive-area convex polygons.",
+    "assurance": "written_reviewed",
+    "claim_note": "Written proof with independent AI review and exact rational spot checks. Human expert review and Lean verification remain outstanding.",
+    "subject_area": "52 Convex and discrete geometry",
+    "subject": "Convex geometry",
+    "keywords": "Chord quadrilaterals below the square-root-of-two bound, convex polygons, Kuperberg quadrilateral conjecture, mixed area",
+    "sourceCredit": "Włodzimierz Kuperberg posed the unrestricted problem in 1983. Viktor Vígh posed the chord conjecture in 2026.",
+    "remainsOpen": "The constant is existential. The bound 3/√5 and the characterization of equality in Vígh’s Conjecture 2.2 remain open here.",
+    "references": [
+      {
+        "label": "Chakerian (1973), Theorem 1 and Corollary 2",
+        "url": "https://doi.org/10.5169/seals-29458"
+      },
+      {
+        "label": "Kuperberg (1983), Section 2, Theorem 1 and Problem",
+        "url": "https://doi.org/10.5169/seals-37185"
+      },
+      {
+        "label": "Vígh (2026), Definition 2.1 and Conjecture 2.2",
+        "url": "https://arxiv.org/html/2610.08168v1#S2"
+      },
+      {
+        "label": "Vígh (2026), Lemma 4.2, Theorem 4.1 and Remark 4.4",
+        "url": "https://arxiv.org/html/2610.08168v1#S4"
+      },
+      {
+        "label": "Hong, Ismailescu, Kwak and Park (2021), Theorem 3.1 and Observation 3.2",
+        "url": "https://arxiv.org/abs/2108.00326v1"
+      },
+      {
+        "label": "Fodor and Grundbacher (2026), Theorem 1.1, Proposition 2.3 and Section 4",
+        "url": "https://doi.org/10.1016/j.disc.2026.115087"
+      },
+      {
+        "label": "Gardner (2002), Theorems 7.1 and 7.2",
+        "url": "https://doi.org/10.1090/S0273-0979-02-00941-2"
+      },
+      {
+        "label": "Schubr (2026), edition 1, Theorems 1.1 and 1.3–1.6",
+        "url": "https://research.luminaryoddities.org/strict-local-maximum-kuperberg-quadrilateral-ratio-chord-quadrilaterals-hexagons/v/1"
+      }
+    ],
+    "proofSource": "PROOF.md",
+    "certificateSha256": "286435ba7d7fa084b69eba8e8947a4617d4536c0b711dc29376e21132c48881c",
+    "files": [
+      {
+        "label": "Exact examples and replay",
+        "url": "https://zenodo.org/records/24944320/files/kuperberg-chord-conjecture-replay.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "mixed-list-coloring-distant-matching-edges",
     "title": "Mixed list coloring of triangle-free plane graphs: common-face extension of distant matching precolors and a sparse-set order bound",
     "date": "2026-12-07",
