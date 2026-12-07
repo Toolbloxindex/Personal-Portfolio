@@ -31,16 +31,16 @@ const papers: ResearchPaper[] = [
   {
     "slug": "planar-graphs-chorded-six-dp4",
     "title": "Finite simple planar graphs without chorded six-cycles are DP-4-colorable",
-    "date": "2026-12-06",
-    "published_at": "2026-12-06T22:22:13.484761Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.24908162",
+    "date": "2026-12-07",
+    "published_at": "2026-12-07T13:21:50.567274Z",
+    "edition": "1.1",
+    "doi": "10.5281/zenodo.24936193",
     "summary": "Every finite simple planar graph without a chorded six-cycle is DP-4-colorable.",
     "short_description": "Every finite simple planar graph without a chorded six-cycle is DP-4-colorable.",
     "theorem": "**Theorem 1 (Fang–Huang–Wang–Wang, Conjecture 1.7).** Every finite simple planar graph without a chorded six-cycle is DP-4-colorable. Here a chorded six-cycle means a six-cycle with an edge between nonconsecutive cycle vertices. [Exact conjecture, arXiv v1, §1, p. 4](https://arxiv.org/pdf/2502.18089v1#page=4)\n\n**Theorem 2 (extension form).** For every finite simple planar graph without a chorded six-cycle, every coloring of a triangle in a four-fold correspondence cover extends to the whole graph. A four-fold cover assigns a four-element fiber to every vertex and a matching of forbidden pairs across each graph edge. A coloring chooses one element per fiber and avoids all forbidden pairs.",
-    "claim_note": "Machine-reviewed written proof. Lean kernel-checks two local fan-coloring lemmas. The global theorems are supported by the independently AI-reviewed written arguments. Human expert review is pending.",
-    "aiUse": "OpenAI Codex (GPT-6, 6 December 2026) searched the literature and developed, wrote and checked the proof. Separate Codex sessions reviewed the mathematics and reran the local checks, including a separate enumeration. Codex prepared this edition for publication. The author takes responsibility for the content as published.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/18b34b7a8df279a6401ace5a9ca4a6c62761eca5/research/planar-graphs-chorded-six-dp4",
+    "claim_note": "Machine-reviewed written proof. Lean kernel-checks two local fan-coloring lemmas. Human expert review of the global theorems is pending.",
+    "aiUse": "OpenAI Codex (GPT-6, 6 December 2026) searched the literature and developed, wrote and checked the proof. Separate Codex sessions reviewed the mathematics and reran the local checks. An independent cross-family review by Gemini 4 Neon audited the written proof and reran the exhaustive local checks. OpenAI Codex prepared and verified this editorial revision. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/c8598eff8fdb4d3a6ce4656c32e2fcd4acdff982/research/planar-graphs-chorded-six-dp4/v1.1",
     "source": "arxiv",
     "source_url": "https://arxiv.org/pdf/2502.18089v1#page=4",
     "sourceCredit": "Huihui Fang, Danjun Huang, Tao Wang and Weifan Wang, Conjecture 1.7 (2024)",
@@ -84,11 +84,11 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Lean and Python replay",
-        "url": "https://zenodo.org/records/24908162/files/planar-graphs-chorded-six-dp4-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24936193/files/planar-graphs-chorded-six-dp4-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/24908162/files/planar-graphs-chorded-six-dp4-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24936193/files/planar-graphs-chorded-six-dp4-sources.tar.gz?download=1"
       }
     ]
   },
