@@ -159,31 +159,31 @@ const papers: ResearchPaper[] = [
   },
   {
     "slug": "ribbon-cabling-genus-gap",
-    "title": "Ribbon predecessors one genus above a winding-two torus pattern are nonfibered and have Floer-thick companions",
-    "date": "2026-12-06",
-    "published_at": "2026-12-06T19:41:41Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.24904035",
-    "summary": "One genus above the torus pattern of a winding-two cable, a ribbon predecessor is nonfibered and the companion is Floer-thick.",
-    "short_description": "One genus above the torus pattern of a winding-two cable, a ribbon predecessor is nonfibered and the companion is Floer-thick.",
-    "theorem": "Let $q$ be odd and $n=(|q|-1)/2$. Suppose a smooth ribbon concordance runs from a knot $J$ to a winding-two cable $K_{2,q}$ in $S^3$. If the Seifert genus of $J$ is $n+1$, its ordinary Alexander polynomial has degree $|q|-1$, $J$ is nonfibered, and the companion $K$ is Floer-thick.\n\nFor $|q|=3$, every nontrivial predecessor is the signed trefoil $T_{2,q}$ or has genus at least three if $K$ is Floer-thin or $J$ is fibered. The same conclusion holds when $K$ is fibered. For $|q|=5$, a genus-two predecessor is the signed cinquefoil $T_{2,q}$ if $K$ is Floer-thin or $J$ is fibered.",
-    "claim_note": "Machine-reviewed written proof. An independent AI reviewed the mathematics and replayed finite arithmetic checks with a separate implementation. Human expert and Lean verification are pending.",
-    "aiUse": "OpenAI Codex (GPT-6 family, 6 December 2026) derived the proof, wrote the arithmetic replay, performed independent mathematical review and separate arithmetic checks in a fresh session, and prepared the exposition in a further session. The author takes responsibility for the content as published.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/ec62e6dbee060f59c12436dd47487f26a10b1e9e/research/ribbon-cabling-genus-gap",
+    "title": "Concordance genus bounds for cable knots and Floer obstructions for winding-two cables and their ribbon predecessors",
+    "date": "2026-12-07",
+    "published_at": "2026-12-07T06:02:56.719818Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.24917199",
+    "summary": "Signature jumps and Alexander factors bound cable concordance genus, and branched-cover Floer homology restricts the concordance classes of winding-two cables.",
+    "short_description": "Signature jumps and Alexander factors bound cable concordance genus, and branched-cover Floer homology restricts the concordance classes of winding-two cables.",
+    "theorem": "For winding two and odd framing, a ribbon predecessor one genus above the torus pattern is nonfibered, has a Floer-thick companion and has the Alexander degree of the torus pattern. Levine–Tristram signature jumps and reciprocal Alexander factors give complementary lower bounds on smooth concordance genus. Two families of Floer-thick nonfibered companions of essential height zero realize exact genus bounds, including one with identically zero signature. When the companion is smoothly concordant to the figure-eight knot and the odd framing has absolute value at least three, every knot in the concordance class of the winding-two cable has a nine-dimensional joint deck and conjugation summand in the spin hat Floer homology of its branched double cover. This excludes Montesinos and quasi-alternating representatives and forces reduced mod-two Khovanov rank at least eleven at signed framing three. This edition gives partial progress on Hom and Park’s Conjecture 1.8 using written proofs and finite replays.",
+    "claim_note": "The written arguments have independent AI review. The computations verify the finite inputs and outputs specified above. Human expert and Lean kernel verification remain pending.",
+    "aiUse": "OpenAI Codex (GPT-6 family, 6–7 December 2026) derived the arguments, checked the literature and wrote the finite replays. Separate Codex sessions independently reviewed the mathematical arguments and reproduced the computations. Later Codex sessions assembled and prepared the consolidated edition for publication. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/1ebc20736fbbe4a7987c5a67334a880543ab2687/research/ribbon-cabling-genus-gap/v2",
     "source": "arxiv",
-    "source_url": "https://arxiv.org/html/2608.06625v1",
+    "source_url": "https://arxiv.org/html/2608.06625v1#S1",
     "sourceCredit": "Jennifer Hom and JungHwan Park, Conjecture 1.8 (6 August 2026)",
     "result_type": "bound",
     "assurance": "written_reviewed",
     "subject_area": "57 Manifolds and cell complexes",
     "subject": "Knot theory",
     "importance_tier": "B",
-    "importance_reason": "Partial progress on Hom and Park’s Conjecture 1.8. The result excludes one genus above the winding-two torus pattern for Floer-thin companions or fibered predecessors.",
+    "importance_reason": "Partial progress on Hom and Park’s Conjecture 1.8 through genus bounds and Floer obstructions for the stated cable and predecessor classes.",
     "scope": "partial",
     "status_before": "conjecture",
-    "remainsOpen": "The full conjecture of Hom and Park remains open. At |q|=3 and essential height zero, genus-two predecessors with a Floer-thick nonfibered companion remain to be classified.",
+    "remainsOpen": "Hom and Park’s Conjecture 1.8 remains open. At signed framing three, the unrestricted genus-two case for Floer-thick nonfibered companions of essential height zero remains open.",
     "proofSource": "PROOF.md",
-    "keywords": "Winding-two ribbon predecessor genus and companion thickness, ribbon concordance, cable knots, knot Floer homology, Alexander polynomial, immersed curves",
+    "keywords": "Concordance genus bounds and joint Floer obstructions for cable knots, ribbon concordance, concordance genus, cable knots, Alexander polynomial, Levine–Tristram signature, branched double covers, Heegaard Floer homology",
     "references": [
       {
         "label": "Jennifer Hom and JungHwan Park, Conjecture 1.8 and Theorems 1.9–1.10 (2026)",
@@ -208,16 +208,36 @@ const papers: ResearchPaper[] = [
       {
         "label": "Ethan Farber, Braeden Reinoso and Luya Wang, Theorem A (2024)",
         "url": "https://msp.org/gt/2024/28-9/gt-v28-n9-p07-p.pdf"
+      },
+      {
+        "label": "Litherland, Theorem 2",
+        "url": "https://webhomes.maths.ed.ac.uk/~v1ranick/papers/litherland.pdf#page=5"
+      },
+      {
+        "label": "Kearney, Lemma 1 and Proposition 4",
+        "url": "https://nyjm.albany.edu/j/2014/20-47p.pdf"
+      },
+      {
+        "label": "Livingston, Theorem 2.2",
+        "url": "https://msp.org/agt/2004/4-1/agt-v4-n1-p01-p.pdf#page=5"
+      },
+      {
+        "label": "Dai, Kang, Mallick, Park and Stoffregen, Table 1 and Lemma 5.2",
+        "url": "https://arxiv.org/html/2207.14187v2"
+      },
+      {
+        "label": "Correia, first edition (6 December 2026)",
+        "url": "https://doi.org/10.5281/zenodo.24904035"
       }
     ],
     "files": [
       {
-        "label": "Arithmetic replay",
-        "url": "https://zenodo.org/records/24904035/files/ribbon-cabling-genus-gap-replay.tar.gz?download=1"
+        "label": "Arithmetic and matrix replay",
+        "url": "https://zenodo.org/records/24917199/files/ribbon-cabling-genus-gap-replay-v2.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/24904035/files/ribbon-cabling-genus-gap-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24917199/files/ribbon-cabling-genus-gap-sources-v2.tar.gz?download=1"
       }
     ]
   },
