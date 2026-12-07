@@ -31,6 +31,66 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "finite-metabelian-automorphism-norm-gap",
+    "title": "A uniform automorphism-norm gap for finite metabelian groups",
+    "date": "2026-12-07",
+    "published_at": "2026-12-07T17:13:54.502430Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24946031",
+    "summary": "For a finite metabelian group, a proper automorphism norm of length n takes nonidentity values on at least a 2⁻ⁿ fraction of the group.",
+    "short_description": "For a finite metabelian group, a proper automorphism norm of length n takes nonidentity values on at least a 2⁻ⁿ fraction of the group.",
+    "theorem": "Let $n\\ge2$, let $H$ be a finite metabelian group, and let $\\phi\\in\\operatorname{Aut}(H)$ satisfy $\\phi^n=\\mathrm{id}$. If the ordered norm $N(x)=x\\phi(x)\\cdots\\phi^{n-1}(x)$ takes a nonidentity value, then\n$$\n\\frac{|\\{x\\in H:N(x)=1\\}|}{|H|}\\le 1-2^{-n}.\n$$\nFor finite metabelian $G$, if $H_n(G)=\\langle g\\in G:g^n\\ne1\\rangle$ is nontrivial, then $|G:H_n(G)|\\le2^n$.",
+    "claim_note": "Written proof with independent AI mathematical review. GAP and Python checked finite examples and identities. Lean verification and human expert review are pending.",
+    "aiUse": "OpenAI Codex (GPT-6 family, 7 December 2026) developed the proof, code and exposition. A separate Codex session checked the proof and wrote the independent finite tests. A further Codex session prepared the paper and release. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/534ab1d4c478e3ee1dff8d5c3b9a5b3d62326719/research/finite-metabelian-automorphism-norm-gap",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/pdf/1401.0300v51#page=178",
+    "sourceCredit": "Alireza Abdollahi and Meisam Soleimani Malekan, Kourovka Notebook Problem 21.1 (2026)",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "20 Group theory",
+    "subject": "Probabilistic group theory",
+    "importance_tier": "B",
+    "importance_reason": "Partial progress on Kourovka Notebook Problem 21.1(a). The proof gives a uniform norm gap for every finite metabelian group.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "The theorem applies to finite metabelian groups. The unrestricted norm gaps at five and six and the index-to-gap implication in Problem 21.1(b) remain open.",
+    "proofSource": "PROOF.md",
+    "keywords": "metabelian automorphism norms, finite metabelian groups, power equations, splitting automorphisms, Kourovka Notebook Problem 21.1, Hughes–Thompson subgroups",
+    "references": [
+      {
+        "label": "Kourovka Notebook, 21st edition, Problem 21.1, p. 178",
+        "url": "https://arxiv.org/pdf/1401.0300v51#page=178"
+      },
+      {
+        "label": "Abdollahi and Soleimani Malekan, Questions 1.5–1.6 and Proposition 1.4, p. 73",
+        "url": "https://www.advgrouptheory.com/journal/Volumes/13/AbdollahiMalekan.pdf#page=3"
+      },
+      {
+        "label": "Lévai and Pyber, Conjecture 3",
+        "url": "https://link.springer.com/article/10.1007/s000130050466"
+      },
+      {
+        "label": "Kionke, Otmen, Toti, Vannacci, and Weigel, Theorem A and §1.2",
+        "url": "https://arxiv.org/html/2507.19086v2#S1.SS2"
+      },
+      {
+        "label": "Soleimani Malekan, Theorem 3.3, p. 66",
+        "url": "https://www.advgrouptheory.com/journal/Volumes/23/Malekan.pdf#page=4"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24946031/files/finite-metabelian-automorphism-norm-gap-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24946031/files/finite-metabelian-automorphism-norm-gap-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "kuperberg-chord-conjecture",
     "title": "A uniform bound below √2 for enclosing convex polygons by chord quadrilaterals",
     "date": "2026-12-07",
