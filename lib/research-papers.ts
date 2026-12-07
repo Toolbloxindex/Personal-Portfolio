@@ -243,33 +243,33 @@ const papers: ResearchPaper[] = [
   },
   {
     "slug": "tree-odd-cycle-ramsey-threshold",
-    "title": "Two explicit tree–odd-cycle Ramsey threshold bounds and the exact value nine at cycle length 13",
-    "date": "2026-12-06",
-    "published_at": "2026-12-06T18:56:31.487324+00:00",
-    "edition": "2.0",
-    "doi": "10.5281/zenodo.24902100",
-    "summary": "Two explicit bounds hold for every odd cycle length of at least five, with exact threshold nine at length 13 and threshold 10 or 11 at length 15.",
-    "short_description": "Two explicit bounds hold for every odd cycle length of at least five, with exact threshold nine at length 13 and threshold 10 or 11 at length 15.",
-    "theorem": "For odd $m\\ge5$, let $f(m)$ be the least threshold such that $R(T_n,C_m)=2n-1$ for every tree on $n\\ge f(m)$ vertices. Then\n\n$$f(m)\\le\\min\\!\\left\\{\\left\\lceil \\frac{2+\\sqrt2}{4}m\\right\\rceil,\\ m-1-\\left\\lfloor\\frac{\\sqrt{8m+9}-1}{4}\\right\\rfloor\\right\\}.$$\n\nThe exact values are $f(5)=3$, $f(7)=5$, $f(9)=6$, $f(11)=7$ and $f(13)=9$. Also $10\\le f(15)\\le11$. The block criterion below gives a sufficient condition for other orders in the long-cycle range.",
-    "aiUse": "OpenAI Codex (GPT-6, session model variant unspecified) derived the proofs and wrote the software on 6 December 2026. Separate Codex sessions independently checked the proofs, literature and finite computations. Codex prepared the consolidated exposition and reproduced the arithmetic and embedding checks.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/650705c95b8670f41d6749b5057482558541bc33/research/tree-odd-cycle-ramsey-threshold/v2",
+    "title": "Explicit tree-odd-cycle Ramsey bounds and computer-assisted thresholds through length 21",
+    "date": "2026-12-07",
+    "published_at": "2026-12-07T08:11:43.199461Z",
+    "edition": "3.0",
+    "doi": "10.5281/zenodo.24920487",
+    "summary": "We determine tree–odd-cycle Ramsey thresholds at every odd cycle length from 5 through 21 and give explicit upper bounds for all odd lengths.",
+    "short_description": "We determine tree–odd-cycle Ramsey thresholds at every odd cycle length from 5 through 21 and give explicit upper bounds for all odd lengths.",
+    "theorem": "Let $f(m)$ be the least order from which $R(T_n,C_m)=2n-1$ holds for every $n$-vertex tree and every larger order. For all odd $m\\ge5$, $f(m)\\le\\lceil(2+\\sqrt2)m/4\\rceil$ and $f(m)\\le m-1-\\lfloor(\\sqrt{8m+9}-1)/4\\rfloor$. At odd lengths $5,7,9,11,13,15,17,19,21$, the exact values are $3,5,6,7,9,10,11,13,14$, respectively. For odd $m\\ge1000$, $f(m)\\le\\lceil17071m/20000\\rceil$. Copies are ordinary subgraphs.",
+    "aiUse": "OpenAI Codex (GPT-6, session model variant unspecified) derived and checked the deductions, wrote and ran the computations, checked the literature, and assembled and edited the paper. Separate Codex sessions independently reviewed the component proofs and the consolidation.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/7895717d2ee758660a7391aeb37a698a85b24beb/research/tree-odd-cycle-ramsey-threshold/v3",
     "source": "arxiv",
     "source_url": "https://arxiv.org/html/2607.17831v1#S1",
     "result_type": "bound",
     "status_before": "conjecture",
     "scope": "partial",
     "importance_tier": "B",
-    "importance_reason": "The bound and exact length-13 threshold advance Huang, Zhang and Chen’s Conjecture 1.",
+    "importance_reason": "The exact finite thresholds and explicit upper bounds advance Huang, Zhang and Chen’s Conjecture 1.",
     "assurance": "written_reviewed",
-    "claim_note": "Written proofs with independent machine review. Human expert and Lean verification of the Ramsey theorems are pending.",
+    "claim_note": "Written and computer-assisted proofs of partial results on the tree-odd-cycle threshold conjecture. The consolidated edition has independent machine review. Separate computations audit the finite checks. Human expert review and Lean kernel verification of the Ramsey statements remain outstanding.",
     "subject_area": "05 Combinatorics",
     "subject": "Graph theory",
-    "keywords": "Tree–odd-cycle Ramsey threshold at length 13, Ramsey theory, Extremal graph theory",
-    "sourceCredit": "Original question by Burr, Erdős, Faudree, Rousseau and Schelp. Conjecture 1 by Ting Huang, Yanbo Zhang and Yaojun Chen.",
-    "remainsOpen": "The exact threshold at cycle length 15 and the finite range left open by Lin and You’s eventual theorem remain open in this edition.",
+    "keywords": "Ramsey theory, trees, odd cycles, circumference, graph closure",
+    "sourceCredit": "Burr, Erdős, Faudree, Rousseau and Schelp posed the threshold question in 1982. Huang, Zhang and Chen formulated Conjecture 1.",
+    "remainsOpen": "The full conjecture remains open. Lin and You prove the sharp eventual threshold with an unspecified cutoff.",
     "references": [
       {
-        "label": "Burr, Erdős, Faudree, Rousseau and Schelp, question on p. 511",
+        "label": "Burr, Erdős, Faudree, Rousseau and Schelp, p. 511",
         "url": "https://www.renyi.hu/~p_erdos/1982-28.pdf#page=11"
       },
       {
@@ -277,28 +277,36 @@ const papers: ResearchPaper[] = [
         "url": "https://arxiv.org/html/2607.17831v1#S1"
       },
       {
-        "label": "Lin and You, Theorem 1.3, Corollary 1.4 and concluding remarks",
+        "label": "Lin and You, Theorem 1.3 and concluding remarks",
         "url": "https://arxiv.org/html/2609.00944v2"
-      },
-      {
-        "label": "Füredi, Kostochka, Luo and Verstraëte, Theorem 2.2",
-        "url": "https://arxiv.org/pdf/1704.02866v1#page=3"
       },
       {
         "label": "Füredi and Gunderson, Theorem 1 and equation (1)",
         "url": "https://arxiv.org/pdf/1310.6766#page=3"
       },
       {
-        "label": "Correia, version 1 (6 December 2026)",
+        "label": "Füredi, Kostochka, Luo and Verstraëte, Theorem 2.2",
+        "url": "https://arxiv.org/pdf/1704.02866v1#page=3"
+      },
+      {
+        "label": "Wood, Theorem 1",
+        "url": "https://arxiv.org/html/2609.17877v1#S1"
+      },
+      {
+        "label": "Correia, version 1.0, 6 December 2026",
         "url": "https://doi.org/10.5281/zenodo.24900666"
+      },
+      {
+        "label": "Correia, version 2.0, 6 December 2026",
+        "url": "https://doi.org/10.5281/zenodo.24902100"
       }
     ],
     "proofSource": "PROOF.md",
-    "certificateSha256": "129406fe2f168775fe00bccdc5ccc62abba08c60cf96f4de83263305e1396ea9",
+    "certificateSha256": "f70b80d060e31389c888bf407e025bb71b91c542ae527f32ad39b56426eb6d16",
     "files": [
       {
         "label": "Article sources, certificates and replay",
-        "url": "https://zenodo.org/records/24902100/files/tree-odd-cycle-ramsey-threshold-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24920487/files/tree-odd-cycle-ramsey-threshold-sources.tar.gz?download=1"
       }
     ]
   },
