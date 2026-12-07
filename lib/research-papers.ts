@@ -1257,74 +1257,125 @@ const papers: ResearchPaper[] = [
   },
   {
     "slug": "odd-conjugacy-class-counts-through-100000001",
-    "title": "Every odd conjugacy class count from 5 through 100,000,001 occurs in finite nonabelian groups of odd order: a computer-assisted proof",
-    "date": "2026-12-05",
-    "published_at": "2026-12-05T21:42:31Z",
-    "edition": "1.1",
-    "doi": "10.5281/zenodo.24876979",
-    "previousDoi": "10.5281/zenodo.24876329",
-    "summary": "Every odd integer from 5 through 100,000,001 is the number of conjugacy classes of a finite nonabelian group of odd order.",
-    "short_description": "Every odd integer from 5 through 100,000,001 is the number of conjugacy classes of a finite nonabelian group of odd order.",
-    "theorem": "For every odd integer $t$ with $5\\le t\\le100{,}000{,}001$, there is a finite nonabelian group $G$ of odd order with exactly $t$ conjugacy classes. For each prime $t$ in this interval there is a prime $p$ with $3\\le p<t$ and $p\\le1049$ such that $q=1+p(t-p)$ is prime.",
-    "claim_note": "Machine-reviewed only. Three exact computations produced identical witnesses. The written proof received independent AI review. Lean formalization and independent human review remain pending.",
-    "aiUse": "OpenAI Codex (GPT-6 family) developed the reductions, search code and exposition and prepared the publication. A separate OpenAI gpt-6.2-sol high session reviewed the mathematics and wrote the third checker on 5 December 2026. The author takes responsibility for the content as published.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/d5f11b797424f244eebb201a6710c1a86f7d8c12/research/odd-conjugacy-class-counts-through-100000001",
+    "title": "Almost every odd integer and every odd integer from 5 through 100,000,001 occur as conjugacy class counts of finite nonabelian groups of odd order: a computer-assisted proof for the finite range",
+    "date": "2026-12-07",
+    "published_at": "2026-12-07T08:25:53.184270Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.24920921",
+    "summary": "Finite nonabelian groups of odd order realize almost every odd class count, and every odd count from 5 through 100,000,001.",
+    "short_description": "Finite nonabelian groups of odd order realize almost every odd class count, and every odd count from 5 through 100,000,001.",
+    "theorem": "Let \\(S\\) be the odd integers \\(s\\) for which some odd \\(3\\le d<s\\) makes \\(q=1+d(s-d)\\) prime, and let \\(U\\) be the odd multiples of members of \\(S\\).\n\n**Theorem 1.** The set $U$ has relative natural density one among odd integers. For each $t\\in U$, there is a finite nonabelian group $G=C_m\\times(C_q\\rtimes C_d)$ of odd order with $k(G)=t$, where $q$ is prime and $C_d$ acts faithfully on $C_q$. For each real function $f(t)\\to+\\infty$, the same is true with $|G|\\le t f(t)$ on a set of relative natural density one among odd integers.\n\n**Theorem 3.** Every odd integer $5\\le t\\le100{,}000{,}001$ is the class number of a finite nonabelian group of odd order. For each prime $t$ in this interval there is a prime $p$ with $3\\le p<t$ and $p\\le1049$ such that $q=1+p(t-p)$ is prime.",
+    "claim_note": "Machine-reviewed only. Three exact computations agree on the finite interval. Independent AI review checked the deductive asymptotic proofs and replayed the finite controls. Human expert review and Lean verification remain pending.",
+    "aiUse": "OpenAI Codex (GPT-6 family) developed the mathematical arguments, wrote the code and manuscript, and prepared the publication. Separate Codex sessions independently reviewed the proofs and replayed the computations, including a third independently written finite-range checker. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/56716b89924163d9e84b4382203123b87e4edf4b/research/odd-conjugacy-class-counts-through-100000001/v2",
     "source": "literature",
-    "source_url": "https://arxiv.org/abs/1401.0300v51",
-    "result_type": "construction",
-    "assurance": "exact_computation",
+    "source_url": "https://arxiv.org/pdf/1401.0300v51#page=165",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
     "subject_area": "20 Group theory",
     "subject": "Finite groups",
-    "proofSource": "paper/odd-conjugacy-class-counts-through-100000001.tex",
     "keywords": "conjugacy classes, finite groups of odd order, Frobenius groups, Kourovka Notebook",
-    "sourceCredit": "Desmond MacHale posed the question. Stephen M. Buckley and Desmond MacHale published the earlier prime-pair comparison, crediting Ch. van den Bosch for the computation.",
-    "remainsOpen": "The finite interval is settled. The existence of such a group for every odd t greater than 100,000,001 remains open.",
+    "sourceCredit": "Desmond MacHale, Kourovka Notebook, Problem 20.51, printed p. 165.",
+    "remainsOpen": "The universal question and the relative density of realizable prime targets remain open. The prime-target lower bounds apply to Frobenius witnesses with abelian kernel when such witnesses exist.",
+    "proofSource": "paper/odd-conjugacy-class-counts-through-100000001.tex",
+    "certificateSha256": "5359a3aec6b08da9b68881028578d6cfaf7db9d3f05e18e05cf7cd66468f550c",
     "references": [
       {
-        "label": "Khukhro and Mazurov, eds. (2026), Problem 20.51, posed by Desmond MacHale",
-        "url": "https://arxiv.org/abs/1401.0300v51"
+        "label": "Kourovka Notebook, Problem 20.51, printed p. 165",
+        "url": "https://arxiv.org/pdf/1401.0300v51#page=165"
       },
       {
-        "label": "Buckley and MacHale (2013), p. 18, Problem 7 and reported computation",
-        "url": "https://doi.org/10.33232/BIMS.0071.13.19"
+        "label": "Stephen M. Buckley and Desmond MacHale, printed p. 18",
+        "url": "https://www.irishmathsoc.org/bull71/Buckley.pdf#page=6"
       },
       {
-        "label": "Dolan, MacHale and MacHale (2016), p. 63, class count of groups of order pq",
-        "url": "https://doi.org/10.33232/BIMS.0077.61.69"
+        "label": "Corrected first version",
+        "url": "https://doi.org/10.5281/zenodo.24876979"
       },
       {
-        "label": "Jaeschke (1993), p. 924, six-base primality threshold",
+        "label": "Original first version",
+        "url": "https://doi.org/10.5281/zenodo.24876329"
+      },
+      {
+        "label": "First norm-prime paper",
+        "url": "https://doi.org/10.5281/zenodo.24876959"
+      },
+      {
+        "label": "Second norm-prime paper",
+        "url": "https://doi.org/10.5281/zenodo.24877853"
+      },
+      {
+        "label": "Brian Dolan, Des MacHale and Peter MacHale, printed p. 63",
+        "url": "https://www.maths.tcd.ie/pub/ims/bull77/MacHale.pdf#page=3"
+      },
+      {
+        "label": "Harold Davenport, *Multiplicative Number Theory*, §22, The prime number theorem for arithmetic progressions (II)",
+        "url": "https://doi.org/10.1007/978-1-4757-5927-3"
+      },
+      {
+        "label": "Selberg weight identity, Kiran S. Kedlaya, §13.2",
+        "url": "https://kskedlaya.org/ant/chap-selberg.html#sec-selberg-sieve"
+      },
+      {
+        "label": "Kenneth S. Williams, equation (1.1)",
+        "url": "https://people.math.carleton.ca/~williams/papers/pdf/057.pdf#page=1"
+      },
+      {
+        "label": "Harold Davenport and Paul Erdős, *On sequences of positive integers* (1936), Theorem 1(b), printed p. 149",
+        "url": "https://www.renyi.hu/~p_erdos/1936-04.pdf#page=3"
+      },
+      {
+        "label": "Gerhard Jaeschke, printed p. 924",
         "url": "https://doi.org/10.1090/S0025-5718-1993-1192971-8"
       },
       {
-        "label": "Dirichlet (1837), translated by Stephan (arXiv v2, 2014)",
-        "url": "https://arxiv.org/abs/0808.1408v2"
+        "label": "Peter Gustav Lejeune Dirichlet, original theorem, English translation p. 1",
+        "url": "https://arxiv.org/pdf/0808.1408v2#page=1"
       },
       {
-        "label": "Beyer de Ryke (2026), Theorems 1.1–1.2 on commuting probability",
-        "url": "https://arxiv.org/abs/2608.03003v1"
+        "label": "Alper Ferudun, Lemma 2.5, p. 5",
+        "url": "https://eulersolve.org/papers/kou-20-52/paper.pdf?v=9eb72ad6f25c#page=5"
       },
       {
-        "label": "Keller (2026), Theorem 1 on lower bounds for class numbers",
-        "url": "https://arxiv.org/abs/2610.12962v1"
+        "label": "Iwaniec, Theorem 1(ii), printed p. 435",
+        "url": "https://matwbn.icm.edu.pl/ksiazki/aa/aa24/aa2451.pdf#page=1"
       },
       {
-        "label": "Tomás Correia, statement author",
-        "url": "https://www.tomdco.com/"
+        "label": "Montgomery–Vaughan, p. 121, Eq. (1.10)",
+        "url": "https://personal.science.psu.edu/rcv4/personal/Publications/large_sieve.pdf#page=3"
+      },
+      {
+        "label": "Rainbolt, Corollary 2.7",
+        "url": "https://doi.org/10.1007/s10801-026-01608-6"
+      },
+      {
+        "label": "Mayr, §2 and Proposition 2.1",
+        "url": "http://www.algebra.uni-linz.ac.at/~stein/papers/nonabex5.pdf#page=1"
+      },
+      {
+        "label": "Robinson, Theorems 10.5.6(ii) and 10.1.10",
+        "url": "https://doi.org/10.1007/978-1-4419-8594-1"
+      },
+      {
+        "label": "Torstensson, Theorem 7 and §4",
+        "url": "https://arxiv.org/pdf/2308.08848v1#page=6"
+      },
+      {
+        "label": "Weigl, Lemma I.2.9 and Proposition I.2.11",
+        "url": "https://epub.uni-bayreuth.de/id/eprint/3082/"
       }
     ],
     "files": [
       {
-        "label": "Supporting calculations and replay",
-        "url": "https://zenodo.org/records/24876979/files/odd-conjugacy-class-counts-through-100000001-certificates.tar.gz?download=1"
+        "label": "Supporting computations and replay",
+        "url": "https://zenodo.org/records/24920921/files/odd-conjugacy-class-counts-through-100000001-certificates.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/24876979/files/odd-conjugacy-class-counts-through-100000001-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24920921/files/odd-conjugacy-class-counts-through-100000001-sources.tar.gz?download=1"
       }
     ],
-    "certificateSha256": "373ee279a958f5c08a637c1a5e57f9004d047e9eef56f5f79425157b0547d020",
-    ...{"importance_tier": "B", "importance_reason": "Partial result of a Tier A problem under §2. Desmond MacHale asks for a finite nonabelian odd-order group with exactly t conjugacy classes for every odd integer t>3 (Kourovka Notebook, Problem 20.51). Every odd 5≤t≤100000001 is realized by a nonabelian finite odd-order group, with prime/prime Frobenius witnesses at p≤1049 for prime t, extending the reproduced prime-target portion of Buckley–MacHale's reported range (2013, p. 18).", "tier_reason": "Partial result of a Tier A problem under §2. Desmond MacHale asks for a finite nonabelian odd-order group with exactly t conjugacy classes for every odd integer t>3 (Kourovka Notebook, Problem 20.51). Every odd 5≤t≤100000001 is realized by a nonabelian finite odd-order group, with prime/prime Frobenius witnesses at p≤1049 for prime t, extending the reproduced prime-target portion of Buckley–MacHale's reported range (2013, p. 18).", "status_before": "open_problem", "scope": "partial", "classification": {"importance_tier": "B", "importance_reason": "Partial result of a Tier A problem under §2. Desmond MacHale asks for a finite nonabelian odd-order group with exactly t conjugacy classes for every odd integer t>3 (Kourovka Notebook, Problem 20.51). Every odd 5≤t≤100000001 is realized by a nonabelian finite odd-order group, with prime/prime Frobenius witnesses at p≤1049 for prime t, extending the reproduced prime-target portion of Buckley–MacHale's reported range (2013, p. 18).", "tier_reason": "Partial result of a Tier A problem under §2. Desmond MacHale asks for a finite nonabelian odd-order group with exactly t conjugacy classes for every odd integer t>3 (Kourovka Notebook, Problem 20.51). Every odd 5≤t≤100000001 is realized by a nonabelian finite odd-order group, with prime/prime Frobenius witnesses at p≤1049 for prime t, extending the reproduced prime-target portion of Buckley–MacHale's reported range (2013, p. 18).", "status_before": "open_problem", "scope": "partial"}, "precedence": "first_known", "format": "S199 approved research article (LuaLaTeX)"}
+    ...{"importance_tier": "B", "scope": "partial", "status_before": "open_problem", "previousDoi": "10.5281/zenodo.24876979", "importance_reason": "The paper proves that almost every odd count occurs in MacHale’s Kourovka Notebook Problem 20.51 and gives a witness order bound on a set of relative density one."}
   },
   {
     "slug": "six-vertex-transversals-linear-eight-partite-hypergraphs",
