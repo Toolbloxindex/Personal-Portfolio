@@ -31,6 +31,78 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "degree-truncated-planar-ten",
+    "title": "Degree-truncated nine-choosability of planar graphs with three-neighbor Gallai-tree boundary sums",
+    "date": "2026-12-07",
+    "published_at": "2026-12-07T21:54:13.362791Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24955344",
+    "summary": "Planar graphs are degree-truncated nine-choosable when each low-degree Gallai tree admits zero block sums and exactly three nonzero boundary sums.",
+    "short_description": "Planar graphs are degree-truncated nine-choosable when each low-degree Gallai tree admits zero block sums and exactly three nonzero boundary sums.",
+    "theorem": "A graph is degree-truncated nine-choosable if it admits a proper coloring from every list assignment with $|L(v)|\\geq\\min\\{9,d_G(v)\\}$. A Gallai tree is a connected graph whose blocks are complete graphs or odd cycles. Each bridge and its ends form a block. A singleton has no blocks.\n\n**Theorem 1.** Let $G$ be a finite simple planar graph and $X=\\{v:d_G(v)\\geq10\\}$. For each Gallai-tree component $Q$ of $G-X$, suppose there are rational weights $a_v$ on $V(Q)$ satisfying\n\n$$\\sum_{v\\in V(B)} a_v=0 \\qquad \\text{for every block } B \\text{ of } Q,$$\n\nand such that $b_w=\\sum_{v\\in V(Q)\\cap N_G(w)}a_v$ is nonzero for exactly three neighbors $w\\in X$ of $Q$. Then $G$ is degree-truncated nine-choosable.\n\n**Corollary 2.** The conclusion holds whenever every Gallai-tree component is a singleton of degree three. The core $G[X]$ may be non-4-choosable, with no incidence limit on its vertices.",
+    "claim_note": "Written proof with independent machine review. Human expert review and Lean verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6 family, 7 December 2026) developed the proof, code and exposition and prepared the release. Gemini 4 Neon independently reviewed the proof and ran separate computations. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/0ab1cb617251b685fe10d5757908b959549355d8/research/degree-truncated-planar-ten",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/html/2606.06216v1",
+    "sourceCredit": "Huijuan Xu, Huan Zhou, Jialu Zhu and Xuding Zhu, Conjecture 1 (4 June 2026)",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "05 Combinatorics",
+    "subject": "Graph coloring",
+    "importance_tier": "B",
+    "importance_reason": "Partial progress on Xu, Zhou, Jialu Zhu and Xuding Zhu’s Conjecture 1. The bound is nine on the family with the stated three nonzero boundary sums.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The theorem requires the stated rational weights for every Gallai-tree component below degree ten. The unrestricted conjecture of Xu, Zhou, Jialu Zhu and Xuding Zhu remains open.",
+    "proofSource": "PROOF.md",
+    "keywords": "degree-truncated nine-choosability with three-neighbor Gallai-tree weights, planar graphs, degree-truncated list coloring, Gallai trees, boundary precoloring",
+    "references": [
+      {
+        "label": "Huijuan Xu, Huan Zhou, Jialu Zhu and Xuding Zhu (2026), Conjecture 1, Theorem 1, Lemma 2 and §5",
+        "url": "https://arxiv.org/html/2606.06216v1"
+      },
+      {
+        "label": "Joan P. Hutchinson (2008), Introduction, recording Bruce Richter’s question",
+        "url": "https://doi.org/10.1002/jgt.20326"
+      },
+      {
+        "label": "Huan Zhou, Jialu Zhu and Xuding Zhu (2025), Theorems 2 and 6",
+        "url": "https://arxiv.org/html/2507.10453v1"
+      },
+      {
+        "label": "Yiting Jiang, Huijuan Xu, Xinbo Xu and Xuding Zhu (2026), Theorems 1 and 2",
+        "url": "https://doi.org/10.1016/j.disc.2026.115035"
+      },
+      {
+        "label": "Paul Erdős, Arthur L. Rubin and Herbert Taylor (1980), Digression, pp. 139–144",
+        "url": "https://www.renyi.hu/~p_erdos/1980-07.pdf#page=15"
+      },
+      {
+        "label": "Carsten Thomassen (1994), pp. 180–181",
+        "url": "https://doi.org/10.1006/jctb.1994.1062"
+      },
+      {
+        "label": "Maryam Mirzakhani (1996), p. 17, final construction",
+        "url": "https://rucinski.home.amu.edu.pl/GT/Mirzhakhani.pdf#page=3"
+      },
+      {
+        "label": "Marija Jovanović (2024), Figure 2.2.5",
+        "url": "https://matematika.pmf.uns.ac.rs/wp-content/uploads/2024/10/MarijaJovanovic.pdf#page=49"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite graph replay",
+        "url": "https://zenodo.org/records/24955344/files/degree-truncated-planar-ten-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24955344/files/degree-truncated-planar-ten-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "binary-upcycle-powers-two",
     "title": "Binary universal partial cycles of diamondicity one at every power-of-two order from four",
     "date": "2026-12-07",
