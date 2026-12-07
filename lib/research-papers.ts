@@ -159,17 +159,17 @@ const papers: ResearchPaper[] = [
   },
   {
     "slug": "ribbon-cabling-genus-gap",
-    "title": "Concordance genus bounds for cable knots and Floer obstructions for winding-two cables and their ribbon predecessors",
+    "title": "Genus bounds and partial classifications of ribbon predecessors of cables",
     "date": "2026-12-07",
-    "published_at": "2026-12-07T06:02:56.719818Z",
-    "edition": "2.0",
-    "doi": "10.5281/zenodo.24917199",
-    "summary": "Signature jumps and Alexander factors bound cable concordance genus, and branched-cover Floer homology restricts the concordance classes of winding-two cables.",
-    "short_description": "Signature jumps and Alexander factors bound cable concordance genus, and branched-cover Floer homology restricts the concordance classes of winding-two cables.",
-    "theorem": "For winding two and odd framing, a ribbon predecessor one genus above the torus pattern is nonfibered, has a Floer-thick companion and has the Alexander degree of the torus pattern. Levine–Tristram signature jumps and reciprocal Alexander factors give complementary lower bounds on smooth concordance genus. Two families of Floer-thick nonfibered companions of essential height zero realize exact genus bounds, including one with identically zero signature. When the companion is smoothly concordant to the figure-eight knot and the odd framing has absolute value at least three, every knot in the concordance class of the winding-two cable has a nine-dimensional joint deck and conjugation summand in the spin hat Floer homology of its branched double cover. This excludes Montesinos and quasi-alternating representatives and forces reduced mod-two Khovanov rank at least eleven at signed framing three. This edition gives partial progress on Hom and Park’s Conjecture 1.8 using written proofs and finite replays.",
-    "claim_note": "The written arguments have independent AI review. The computations verify the finite inputs and outputs specified above. Human expert and Lean kernel verification remain pending.",
-    "aiUse": "OpenAI Codex (GPT-6 family, 6–7 December 2026) derived the arguments, checked the literature and wrote the finite replays. Separate Codex sessions independently reviewed the mathematical arguments and reproduced the computations. Later Codex sessions assembled and prepared the consolidated edition for publication. The author takes responsibility for the content as published.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/1ebc20736fbbe4a7987c5a67334a880543ab2687/research/ribbon-cabling-genus-gap/v2",
+    "published_at": "2026-12-07T12:19:23.610681Z",
+    "edition": "3.0",
+    "doi": "10.5281/zenodo.24933256",
+    "summary": "Floer and Alexander restrictions bound cable predecessor genus, with sharp bounds and partial classifications for specified figure-eight cables.",
+    "short_description": "Floer and Alexander restrictions bound cable predecessor genus, with sharp bounds and partial classifications for specified figure-eight cables.",
+    "theorem": "We give partial progress on Hom and Park's genus conjecture for ribbon predecessors of cables. Winding-two Alexander and Floer restrictions, signature jumps and reciprocal Alexander factors constrain predecessor genus, with sharp examples at essential height zero. A joint deck and conjugation summand in branched-cover Floer homology excludes Montesinos and quasi-alternating representatives in specified concordance classes. We determine the sharp nontorus genus floor for cables of a figure-eight stabilized by inverse prime-parameter torus pairs at nonunit framing or prime winding and classify predecessors in the stated cases. For odd winding, we determine the exact cable concordance genus for companions smoothly concordant to the figure-eight. At unit framing, the stabilized family has sharp genus floor equal to the winding among nontrivial predecessors, each of which is in the stated class of iterated cables. The proofs are written arguments with finite computational checks.",
+    "claim_note": "The written arguments have independent AI review. The computations verify the stated finite arithmetic and matrix fixtures. Human expert and Lean kernel verification remain pending.",
+    "aiUse": "OpenAI Codex (GPT-6 family, 6–7 December 2026) developed and wrote the proofs, checked references and prepared the finite replays. Separate Codex sessions independently reviewed the component proofs and reproduced the indicated finite checks. Another Codex session assembled and revised this edition and replayed the combined archive. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/2ce7954142135d52811dac02280884fc6d634e06/research/ribbon-cabling-genus-gap/v3",
     "source": "arxiv",
     "source_url": "https://arxiv.org/html/2608.06625v1#S1",
     "sourceCredit": "Jennifer Hom and JungHwan Park, Conjecture 1.8 (6 August 2026)",
@@ -178,12 +178,12 @@ const papers: ResearchPaper[] = [
     "subject_area": "57 Manifolds and cell complexes",
     "subject": "Knot theory",
     "importance_tier": "B",
-    "importance_reason": "Partial progress on Hom and Park’s Conjecture 1.8 through genus bounds and Floer obstructions for the stated cable and predecessor classes.",
+    "importance_reason": "Partial progress on Hom and Park’s Conjecture 1.8 through genus bounds and Floer obstructions and sharp bounds for the stated figure-eight cable families.",
     "scope": "partial",
     "status_before": "conjecture",
-    "remainsOpen": "Hom and Park’s Conjecture 1.8 remains open. At signed framing three, the unrestricted genus-two case for Floer-thick nonfibered companions of essential height zero remains open.",
+    "remainsOpen": "Hom and Park’s Conjecture 1.8 remains open in general. For the stabilized figure-eight family, a graph-knot alternative remains at even winding above two and nonunit framing. At unit framing and composite winding, realizability of longer iterated-cable chains remains open.",
     "proofSource": "PROOF.md",
-    "keywords": "Concordance genus bounds and joint Floer obstructions for cable knots, ribbon concordance, concordance genus, cable knots, Alexander polynomial, Levine–Tristram signature, branched double covers, Heegaard Floer homology",
+    "keywords": "Genus bounds and partial classifications of ribbon predecessors of cables, ribbon concordance, concordance genus, cable knots, Alexander polynomial, Levine–Tristram signature, branched double covers, Heegaard Floer homology, JSJ decomposition",
     "references": [
       {
         "label": "Jennifer Hom and JungHwan Park, Conjecture 1.8 and Theorems 1.9–1.10 (2026)",
@@ -228,16 +228,20 @@ const papers: ResearchPaper[] = [
       {
         "label": "Correia, first edition (6 December 2026)",
         "url": "https://doi.org/10.5281/zenodo.24904035"
+      },
+      {
+        "label": "Correia, version 2.0 (7 December 2026)",
+        "url": "https://doi.org/10.5281/zenodo.24917199"
       }
     ],
     "files": [
       {
         "label": "Arithmetic and matrix replay",
-        "url": "https://zenodo.org/records/24917199/files/ribbon-cabling-genus-gap-replay-v2.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24933256/files/ribbon-cabling-genus-gap-replay-v3.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/24917199/files/ribbon-cabling-genus-gap-sources-v2.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24933256/files/ribbon-cabling-genus-gap-sources-v3.tar.gz?download=1"
       }
     ]
   },
