@@ -31,6 +31,45 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "hu-zhu-triangle-free-planar-list-stage-1",
+    "title": "A nine-vertex counterexample to Hartke et al.’s boundary list-coloring theorem (arXiv:2609.00280v1, Theorem 8)",
+    "date": "2026-12-07",
+    "published_at": "2026-12-07T15:06:45.309722+00:00",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24942260",
+    "compendiumCitation": "@incollection{hu-zhu-triangle-free-planar-list-stage-1,\n  author = {Correia, Tomás},\n  title = {A nine-vertex counterexample to Hartke et al.’s boundary list-coloring theorem (arXiv:2609.00280v1, Theorem 8)},\n  booktitle = {Computational Mathematics Notes and Partial Results — 2026-12},\n  year = {2026},\n  url = {https://www.tomdco.com/research/hu-zhu-triangle-free-planar-list-stage-1},\n  doi = {10.5281/zenodo.24942260}\n}\n",
+    "markdownOnly": true,
+    "summary": "A nine-vertex triangle-free plane graph refutes Hartke et al.’s boundary list-coloring theorem as stated in version 1.",
+    "short_description": "A nine-vertex triangle-free plane graph refutes Hartke et al.’s boundary list-coloring theorem as stated in version 1.",
+    "theorem": "The plane graph and lists below satisfy the hypotheses of Theorem 8 as stated in arXiv:2609.00280v1, but the graph obtained by deleting the edges of the precolored path has no proper list coloring.",
+    "aiUse": "OpenAI Codex assisted source reading, construction, checking, independent machine review, and exposition.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/3617720b5dfb667364ccb41610a7d031fa984ee2/research/hu-zhu-triangle-free-planar-list-stage-1",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/pdf/2609.00280v1#page=2",
+    "result_type": "disproof_counterexample",
+    "status_before": "exercise",
+    "scope": "auxiliary",
+    "importance_tier": "D",
+    "importance_reason": "The example leaves a pentagon with just two available colors after precoloring the path.",
+    "assurance": "written_reviewed",
+    "claim_note": "Machine-reviewed only. Two Python checks agree with the parity proof. Human and Lean verification are pending.",
+    "subject_area": "05 Combinatorics",
+    "subject": "Graph coloring",
+    "keywords": "list coloring, plane graphs, precoloring",
+    "sourceCredit": "Stephen G. Hartke, Yupei Li, Joseph Pappe, Fares Soufan, Lin Tian and Zimu Xiang stated Theorem 8.",
+    "remainsOpen": "Theorem 4 and Hu–Zhu Conjecture 1 require three- and four-element lists throughout. This example leaves both unresolved.",
+    "references": [
+      {
+        "label": "Hartke et al. (2026), Definitions 3, 5 and 6, Remark 7, and Theorems 4 and 8",
+        "url": "https://arxiv.org/pdf/2609.00280v1#page=2"
+      },
+      {
+        "label": "Hu and Zhu (2024), Conjecture 1",
+        "url": "https://arxiv.org/html/1910.12480v3"
+      }
+    ]
+  },
+  {
     "slug": "smooth-gorenstein-gamma",
     "title": "Gamma-positivity of Ehrhart numerators of smooth Gorenstein lattice polytopes through degree five: a computer-assisted proof",
     "date": "2026-12-07",
