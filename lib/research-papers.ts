@@ -377,58 +377,54 @@ const papers: ResearchPaper[] = [
   },
   {
     "slug": "odd-pretzel-slice-torus",
-    "title": "A genus-one cobordism to the oriented mirror of odd pretzels with cyclic sign symmetry after one band is removed",
-    "date": "2026-12-06",
-    "published_at": "2026-12-06T17:42:56Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.24899991",
-    "summary": "Two saddle moves connect an odd pretzel to its oriented mirror when the remaining twists are cyclically sign-symmetric after one band is removed.",
-    "short_description": "Two saddle moves connect an odd pretzel to its oriented mirror when the remaining twists are cyclically sign-symmetric after one band is removed.",
-    "theorem": "For an oriented knot $K$, write $K^{\\mathrm{rev}}$ for reversal of its orientation and $mK$ for the mirror with its transported orientation. Then $-K=m(K^{\\mathrm{rev}})$ is the inverse in the smooth oriented concordance group. We use the sign convention in Belousov–Stepaniuk. A real-valued slice–torus invariant $\\nu$ is additive, satisfies $|\\nu(K)|\\le g_4(K)$, and takes the value $g_4(T)$ on every positive torus knot $T$. [Belousov–Stepaniuk, Definition 1](https://arxiv.org/html/2610.24083v1#S1)\n\n**Theorem.** Let $r$ be odd and $B=(b_1,\\ldots,b_{2k})$ a nonempty even-length word of odd integers. Assume $-B=(-b_1,\\ldots,-b_{2k})$ is a cyclic rotation of $B$. Put $K=P(r,B)$ and $\\epsilon=\\operatorname{sign}(r)$. There is a connected, oriented genus-one cobordism from $K$ to $mK$. In particular, $g_4(K\\mathbin{\\#}K^{\\mathrm{rev}})\\le1$. Every real-valued slice–torus invariant satisfies\n\n$$\n0\\le -\\epsilon\\,\\frac{\\nu(K)+\\nu(K^{\\mathrm{rev}})}{2}\\le \\frac12.\n$$\n\nIf $\\nu(K)=\\nu(K^{\\mathrm{rev}})$, the same bound holds for $-\\epsilon\\nu(K)$. If in addition either value is an integer, both are zero. Without reversal invariance, if both values are integers then at least one is zero.",
-    "aiUse": "OpenAI Codex (GPT-6, 6 December 2026) developed and drafted the proof, wrote and ran the code, and independently reviewed the argument in a separate session. Tomás Correia takes responsibility for the published content.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/6c16c1604aa443ba2739a78c3774f876c6c21ae9/research/odd-pretzel-slice-torus",
+    "title": "One-half orientation-average bounds and exact slice–torus values for families of odd pretzel knots, with computer-assisted comparison obstructions",
+    "date": "2026-12-07",
+    "published_at": "2026-12-07T09:04:21.612390Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.24921947",
+    "summary": "Cobordisms give one-half orientation-average bounds and exact slice–torus values for specified families of odd pretzel knots.",
+    "short_description": "Cobordisms give one-half orientation-average bounds and exact slice–torus values for specified families of odd pretzel knots.",
+    "theorem": "For an odd pretzel $K=P(r,B)$ with $r$ odd and $B$ a nonempty even word of odd twists, if $-B$ is a cyclic rotation of $B$, two oriented saddles give a genus-one cobordism to its oriented mirror. For each real-valued slice–torus invariant $\\nu$, $-\\operatorname{sign}(r)(\\nu(K)+\\nu(K^{\\mathrm{rev}}))/2$ lies in $[0,1/2]$. For odd five-strand words with sign sum equal to the sign of the least unmatched parameter, the same bound holds with that sign. These bounds imply vanishing for integer-valued reversal-invariant $\\nu$.\n\nIf deleting positive letters and then cancelling adjacent opposite pairs leaves a nonempty word whose least-absolute-value letters are all positive, the original knot is squeezed and $2\\nu(P(w))=1-\\sum_i\\operatorname{sign}(a_i)$ for both orientations. The paper proves the sign-dual statement and gives seven-strand families on which every real-valued slice–torus invariant takes value one on both orientations.",
+    "aiUse": "OpenAI Codex (GPT-6, 6–7 December 2026) derived and drafted arguments, wrote and ran code, consolidated the edition, reviewed the proofs in separate sessions, and checked finite computations.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/d30c16fc75c867b33b99261d4eb1037902c5cc6d/research/odd-pretzel-slice-torus/v2.0",
     "source": "arxiv",
     "source_url": "https://arxiv.org/html/2610.24083v1#Thmconjecture1",
     "result_type": "construction",
     "status_before": "conjecture",
     "scope": "partial",
-    "importance_tier": "D",
-    "importance_reason": "The genus-one cobordism halves the upper bound on the signed orientation-average for this family and gives vanishing under integrality and reversal invariance.",
+    "importance_tier": "B",
+    "importance_reason": "Partial progress on Belousov and Stepaniuk’s Conjecture 1. The mirror cobordism halves the signed orientation-average ceiling on the separated five-strand family. Squeezing gives exact values on the stated domains.",
     "assurance": "written_reviewed",
-    "claim_note": "Machine-reviewed only. A separate AI review checked the written topology and inequalities. Independent Python checks confirmed finite boundary-incidence data. Human expert verification and Lean formalization remain pending.",
+    "claim_note": "Partial result on Belousov and Stepaniuk’s Conjecture 1. Machine-reviewed written proof with finite software checks and an independently checked comparison computation. Human specialist review and Lean verification remain pending.",
     "subject_area": "57 Manifolds and cell complexes",
     "subject": "Knot concordance",
-    "keywords": "odd pretzel knots, slice–torus invariants, knot concordance, oriented cobordisms",
+    "keywords": "odd pretzel knots, slice–torus invariants, knot concordance, oriented cobordisms, squeezed knots",
     "sourceCredit": "Yury Belousov and Vadim Stepaniuk posed Conjecture 1 in arXiv:2610.24083v1.",
-    "remainsOpen": "The theorem bounds the signed orientation-average on this family. The individual value of an arbitrary real-valued slice–torus invariant, even on the five-strand example, and the general formula remain open.",
+    "remainsOpen": "The unrestricted conjecture and the individual real-valued formula on the separated five-strand benchmark remain open. Proposition 12 gives residue and counting bounds and finite exclusions. Infinitely many strong concordance classes are unresolved. Human specialist review and Lean verification remain pending.",
     "references": [
       {
-        "label": "Yury Belousov and Vadim Stepaniuk (2026), Conjecture 1, source of the question",
+        "label": "Belousov and Stepaniuk, Conjecture 1, equation (2)",
         "url": "https://arxiv.org/html/2610.24083v1#Thmconjecture1"
       },
       {
-        "label": "Alessio Di Prisa (2022), §3.1 and Figure 5",
+        "label": "Di Prisa, §3.1 and Figure 5",
         "url": "https://arxiv.org/pdf/2207.04985v2#page=4"
       },
       {
-        "label": "Peter Feller, Lukas Lewark and Andrew Lobb (2024), §2, proof of Proposition 10",
-        "url": "https://arxiv.org/html/2202.13818#S2"
+        "label": "Feller, Lewark and Lobb, Proposition 2.2 and Example 2.13",
+        "url": "https://arxiv.org/html/2202.12289#S2"
       },
       {
-        "label": "Yury Belousov (2025 preprint, v4), Corollary 1",
-        "url": "https://arxiv.org/html/2502.10370v4#S2.SS1"
-      },
-      {
-        "label": "Statement author: Tomás Correia",
-        "url": "https://github.com/Toolbloxindex/solved-problems/blob/6c16c1604aa443ba2739a78c3774f876c6c21ae9/research/odd-pretzel-slice-torus/STATEMENT.md"
+        "label": "Correia, first edition, 6 December 2026",
+        "url": "https://doi.org/10.5281/zenodo.24899991"
       }
     ],
     "proofSource": "PROOF.md",
-    "certificateSha256": "2da2ece9b222dafd504162a588a48de1107fb05b0bd51eafec6674b7359fb60e",
+    "certificateSha256": "dc94a4c65b4fe30af060253452a4a012d801d17915fd107a4cbc63d1f3c2dd09",
     "files": [
       {
-        "label": "Source, independent review and replay",
-        "url": "https://zenodo.org/records/24899991/files/odd-pretzel-slice-torus-sources.tar.gz?download=1"
+        "label": "Source and replay archive",
+        "url": "https://zenodo.org/records/24921947/files/odd-pretzel-v2.0-sources.tar.gz?download=1"
       }
     ]
   },
