@@ -11,6 +11,8 @@ export type ResearchPaper = Pick<ProofClassification,
   published_at: string;
   edition: string;
   doi: string;
+  compendiumCitation?: string;
+  markdownOnly?: boolean;
   claim_note: string;
   summary: string;
   short_description: string;

@@ -71,7 +71,8 @@ export default async function ProofsPage() {
       {proofsProjectPath && <Link className="crumb" href={proofsProjectPath}>About the project</Link>}
       <header className="page-head">
         <h1 className="page-title">{catalogueName}</h1>
-        <p className="sub">{directoryDescription} Published papers include a PDF and DOI.</p>
+        <p className="sub">{directoryDescription}</p>
+        <p><a href="https://zenodo.org/communities/tomas-correia-research">Selected papers on Zenodo</a></p>
       </header>
       <ProofDirectory {...props} />
       {/* Keep the statement links available to readers without JavaScript. */}

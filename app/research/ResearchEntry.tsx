@@ -15,6 +15,7 @@ type Props = {
   sourceLabel?: string;
   pdf?: string;
   doi?: string;
+  compendiumCitation?: string;
   edition?: string;
   publishedEdition?: { path: string; version: string; doi: string; pdf?: string };
   extra?: { label: string; url: string }[];
@@ -35,10 +36,10 @@ function bibValue(text: string) {
   return text.replaceAll("\\", "\\textbackslash{}").replace(/[{}%&#_]/g, "\\$&");
 }
 
-export default function ResearchEntry({ entry, description, path, sourceCode, sourceLabel = "Source code / Lean", pdf, doi,
+export default function ResearchEntry({ entry, description, path, sourceCode, sourceLabel = "Source code / Lean", pdf, doi, compendiumCitation,
   edition, publishedEdition, extra, result, scope, proof, verification, verificationLabel, references, credits, correctionId,
   back = "/research", palomarAddress, children }: Props) {
-  const bibtex = [
+  const bibtex = compendiumCitation ?? [
     `@misc{correia-${path.split("/").at(-1)},`,
     `  author = {${siteAuthor.name}},`,
     `  title = {${bibValue(plainProse(entry.title))}},`,
@@ -51,7 +52,7 @@ export default function ResearchEntry({ entry, description, path, sourceCode, so
   const actionPdf = pdf ?? publishedEdition?.pdf;
   const actionDoi = doi ?? publishedEdition?.doi;
   const zenodoRecord = /^10\.5281\/zenodo\.([1-9]\d*)$/.exec(doi ?? "")?.[1];
-  const registrationAddress = palomarAddress ?? (zenodoRecord ? `zenodo/${zenodoRecord}` : undefined);
+  const registrationAddress = palomarAddress ?? (zenodoRecord && !compendiumCitation ? `zenodo/${zenodoRecord}` : undefined);
   const editionNote = publishedEdition ? "published-edition-note" : undefined;
   return <main id="main" className="main container research-entry">
     {children}

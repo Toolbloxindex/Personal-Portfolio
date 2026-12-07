@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       citation_author: siteAuthor.name,
       citation_publication_date: paper.date.replaceAll("-", "/"),
       citation_doi: paper.doi,
-      citation_pdf_url: siteUrl(researchPaperPdf(paper)),
+      ...(paper.markdownOnly ? {} : { citation_pdf_url: siteUrl(researchPaperPdf(paper)) }),
     },
   };
 }
@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 export default async function ResearchPaperPage({ params }: { params: Promise<Params> }) {
   const paper = await findPaper(params);
   const proof = await readFile(path.join(process.cwd(), "content/research", `${paper.slug}.md`), "utf8");
-  const pdf = researchPaperPdf(paper);
+  const pdf = paper.markdownOnly ? undefined : researchPaperPdf(paper);
   const requiresInline = paper.importance_tier === "A" || paper.importance_tier === "B";
   if (requiresInline) {
     if (!paper.proofSource) throw new Error(`${paper.slug}: Tier A/B paper needs a full proof source`);
@@ -54,8 +54,12 @@ export default async function ResearchPaperPage({ params }: { params: Promise<Pa
   }
   const proofSource = paper.proofSource && `${paper.repository.replace("/tree/", "/blob/")}/${paper.proofSource}`;
   const earlierPaper = archivedResearchPapers.find(entry => entry.doi === paper.previousDoi);
+  const structuredData = researchPaperStructuredData(paper);
+  if (paper.markdownOnly) {
+    Reflect.deleteProperty(structuredData["@graph"][0], "encoding");
+  }
   return <ResearchEntry entry={paper} description={paper.short_description} path={researchPaperPath(paper)} sourceCode={paper.repository}
-    pdf={pdf} doi={paper.doi} edition={paper.edition} extra={paper.files}
+    pdf={pdf} doi={paper.doi} compendiumCitation={paper.compendiumCitation} edition={paper.edition} extra={paper.files}
     result={<ProofMarkdown preserveWording>{paper.theorem}</ProofMarkdown>}
     scope={<>
       <p><a href={paper.source_url}>Original problem or result</a> · {paper.sourceCredit}</p>
@@ -66,7 +70,7 @@ export default async function ResearchPaperPage({ params }: { params: Promise<Pa
       <div data-inline-proof={requiresInline ? "true" : undefined} data-proof-source={proofSource}>
         <ProofMarkdown source={proofSource} anchorPrefix={requiresInline ? "paper-proof" : undefined} preserveWording>{proof}</ProofMarkdown>
       </div>
-      {!requiresInline && <p><a href={pdf}>Read the full mathematical argument and computation in the PDF</a>.</p>}
+      {!requiresInline && pdf && <p><a href={pdf}>Read the full mathematical argument and computation in the PDF</a>.</p>}
     </>}
     verification={<>
       <p><a href={`${paper.repository.replace("/tree/", "/blob/")}/REPLAY.md`}>Certificate replay instructions</a></p>
@@ -78,7 +82,7 @@ export default async function ResearchPaperPage({ params }: { params: Promise<Pa
       {paper.previousDoi && <li><a href={`https://doi.org/${paper.previousDoi}`}>Earlier edition on Zenodo</a></li>}
       {earlierPaper && <li><a href={researchPaperPath(earlierPaper)}>Earlier paper on this site</a></li>}
     </ul>}
-    credits={<><p>Paper and statement by {siteAuthor.name}.</p><p>{paper.aiUse}</p></>}>
-    <JsonLd value={researchPaperStructuredData(paper)} />
+    credits={<><p>{paper.compendiumCitation ? "Note" : "Paper and statement"} by {siteAuthor.name}.</p><p>{paper.aiUse}</p></>}>
+    <JsonLd value={structuredData} />
   </ResearchEntry>;
 }
