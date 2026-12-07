@@ -31,6 +31,78 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "arbor-ehrhart-real-roots",
+    "title": "Ehrhart roots of composition polytopes: two-part grid separation and computer-verified real-rootedness through size 18",
+    "date": "2026-12-07",
+    "published_at": "2026-12-07T19:07:47.276307Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24949357",
+    "summary": "Two-part Ehrhart quotients have one root per grid interval, and exact computation verifies real-rootedness for all compositions through size 18.",
+    "short_description": "Two-part Ehrhart quotients have one root per grid interval, and exact computation verifies real-rootedness for all compositions through size 18.",
+    "theorem": "Let $E_\\sigma(u)$ count lattice points in dilations of the composition polytope $\\mathcal Q_\\sigma$. For every composition, each real root lies in $[-1,0)$ and $-1$ is simple. If the first part is $a$, then $\\binom{a(u+1)}a$ divides $E_\\sigma$. For two parts $(a,b)$ the quotient has degree $b$ and exactly one simple root in each open interval $(-\\ell/b,-(\\ell-1)/b)$ for $1\\le\\ell\\le b$. Every composition of size at most 18 has all its roots real in $[-1,0)$ by exact computation.",
+    "claim_note": "Theorems 1 and 2 have independently machine-reviewed written proofs. Theorem 3 was independently reproduced with exact arithmetic. Lean and human expert verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, 7 December 2026) assisted with the literature search, proofs, arithmetic code and exposition. A separate Codex session reviewed the proofs and replayed the computation. A further Codex session prepared the paper and release. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/8e7b24a684a6eff9a455e1b417f5f5f43fe89dd9/research/arbor-ehrhart-real-roots",
+    "source": "literature",
+    "source_url": "https://link.springer.com/article/10.1007/s00026-026-00812-2",
+    "sourceCredit": "Christos A. Athanasiadis, Conjecture 1.4 (2026)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "52 Convex and discrete geometry",
+    "subject": "Ehrhart theory",
+    "importance_tier": "B",
+    "importance_reason": "Partial progress on Athanasiadis’s Conjecture 1.4. The paper proves two-part grid separation and extends exhaustive checks from size 12 through size 18.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "Athanasiadis’s real-rootedness conjecture remains open for compositions of unrestricted size and length.",
+    "proofSource": "PROOF.md",
+    "keywords": "Ehrhart roots of composition polytopes, Ehrhart polynomials, integer compositions, real-rooted polynomials, lattice point enumeration",
+    "references": [
+      {
+        "label": "Christos A. Athanasiadis (2026), Conjecture 1.4 and equations (8)–(13)",
+        "url": "https://link.springer.com/article/10.1007/s00026-026-00812-2"
+      },
+      {
+        "label": "Frédéric Chapoton (2025), Conjecture 2.2 and following paragraph",
+        "url": "https://arxiv.org/pdf/2503.04247v2#page=12"
+      },
+      {
+        "label": "Richard P. Stanley and Jim Pitman (2002), equations (6) and (33) and Theorem 13",
+        "url": "https://link.springer.com/content/pdf/10.1007/s00454-002-2776-6.pdf"
+      },
+      {
+        "label": "Matthias Beck and Richard Ehrenborg (2005), equation (1.3)",
+        "url": "https://arxiv.org/pdf/math/0504230v1"
+      },
+      {
+        "label": "Nicolas Avila, Luis Ferroni and Alejandro H. Morales (2026), Theorem 2.14",
+        "url": "https://arxiv.org/html/2603.19194v2#Thmtheorem2.14"
+      },
+      {
+        "label": "Yuran Xiu (2026), Theorem 1.1",
+        "url": "https://hexagonmath.org/pdf/2610.00235v2"
+      },
+      {
+        "label": "Anonymous (2026), Corollary 7.2",
+        "url": "https://raw.githubusercontent.com/ipitchford/preorder-polytope-flag-spheres/v0.1.0-candidate/manuscript.tex"
+      },
+      {
+        "label": "Edwin Chan (2026), Corollary 1.2",
+        "url": "https://aixiv.online/pdf/2611.03097#page=3"
+      }
+    ],
+    "files": [
+      {
+        "label": "Arithmetic replay",
+        "url": "https://zenodo.org/records/24949357/files/arbor-ehrhart-real-roots-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24949357/files/arbor-ehrhart-real-roots-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "finite-metabelian-automorphism-norm-gap",
     "title": "A uniform automorphism-norm gap for finite metabelian groups",
     "date": "2026-12-07",
