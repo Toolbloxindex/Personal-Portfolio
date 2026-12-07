@@ -429,17 +429,17 @@ const papers: ResearchPaper[] = [
   },
   {
     "slug": "mixed-list-coloring-distant-matching-edges",
-    "title": "Mixed list coloring of triangle-free plane graphs: common-face extension of distant matching precolors and a sparse-set order bound",
+    "title": "Mixed list coloring near distant matching edges and across square boundaries",
     "date": "2026-12-07",
-    "published_at": "2026-12-07T15:49:53.375909Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.24943524",
-    "summary": "Distant matching precolors extend under a face condition, and k-sparse three-list sets are colorable through order 3k+3 for k ≥ 4.",
-    "short_description": "Distant matching precolors extend under a face condition, and k-sparse three-list sets are colorable through order 3k+3 for k ≥ 4.",
-    "theorem": "Write $d_G(A,B)$ for the minimum distance between a vertex of $A$ and a vertex of $B$, taking the distance as infinite when no such path exists. A face meets an edge if at least one endpoint is on its boundary.\n\n**Theorem 1.** Let $G$ be a finite simple triangle-free plane graph, $X\\subseteq V(G)$, and suppose every component of $G[X]$ consists of a vertex or an edge. Let $L$ have size three on $X$ and size four off $X$. Choose a set $M$ of edge components of $G[X]$ and let $S$ be the set of their endpoints. Assume the distance between two components in $M$ is at least four, and the distance between a component in $M$ and any component outside $M$ is at least three.\n\nLet $H=G-S$ with the inherited embedding. Form an edge set $D$ in $H$ consisting of:\n\n- the edges of $G[X\\setminus S]$;\n- each edge opposite an edge of $M$ on a four-cycle of $G$, when the opposite edge belongs to $H$.\n\nIf $D$ is empty or some face of $H$ meets every edge of $D$, then every proper $L$-coloring of $G[S]$ extends to a proper $L$-coloring of $G$.\n\n**Corollary 2.** Suppose every two edge components of $G[X]$ are at distance at least four and every edge component and singleton component are at distance at least three. Every proper coloring of the edge components extends if no edge component belongs to a four-cycle, or if all edge components that belong to four-cycles are incident to one face of $G$ in the sense that it meets each such edge. In particular the extension conclusion holds if at most one edge component belongs to a four-cycle. With no prescribed colors, this proves Conjecture 1 on these classes for every assignment of the original three- and four-element lists.\n\n**Proposition 3.** Distance three between edge components does not suffice for the assertion that *every prescribed matching coloring extends*, even if all matching edges avoid four-cycles and there are no singleton components.\n\n**Proposition 4.** For every integer $k\\geq4$, a triangle-free planar graph on at most $3k+3$ vertices with a $k$-sparse set $X$ in the sense of Hartke et al., Definition 3, is colorable from every list assignment of size three on $X$ and four elsewhere. In particular, the 15-sparse assertion holds through order 48.",
+    "published_at": "2026-12-07T22:08:48.932046Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.24955854",
+    "summary": "Mixed lists color 15-sparse sets through order 122 or with at most 34 singletons, and two precolored squares extend at sharp distance five in bipartite regions.",
+    "short_description": "Mixed lists color 15-sparse sets through order 122 or with at most 34 singletons, and two precolored squares extend at sharp distance five in bipartite regions.",
+    "theorem": "**Theorem 10 (Sharp two-square extension).** Let $H$ be a bipartite planar graph with two vertex-disjoint four-cycles at distance at least five in $H$. Give the uncolored vertices lists of size at least four, except for an independent set with lists of size at least three. Every proper coloring of the two cycles extends to a coloring from the uncolored lists. The distance five is best possible, even for facial cycles.\n\n**Theorem 11 (Several square boundaries).** With the same list hypotheses, any proper coloring of a family of four-cycles at pairwise distance at least thirteen in $H$ extends. A single four-cycle can be prescribed with lists of size at least three everywhere else.\n\n**Corollary 12 (Gluing across a bipartite region).** Suppose $G$ is the union of a bipartite planar subgraph $H$ and pairwise vertex-disjoint subgraphs $G_1,\\ldots,G_r$. Suppose that $H\\cap G_i$ is exactly a four-cycle $C_i$, and that the $C_i$ have pairwise distance at least thirteen in $H$, or at least five if $r=2$. Let $L$ be a mixed assignment on $G$, with the three-list vertices of $H$ off the $C_i$ independent in $H$. Then every choice of proper list colorings of the $G_i$ extends to a proper list coloring of $G$. In particular, if each $G_i$ satisfies Corollary 2 with its restricted lists, $G$ is colorable. Moreover, such a decomposition with every $G_i$ on a proper vertex subset is impossible in a vertex-minimal uncolorable mixed instance.\n\nFor the triangle-free planar host, let the three-list set be a union of isolated vertices and edges, with distinct components at distance at least fifteen whenever at least one is an edge. Every mixed assignment is colorable if the host has at most 122 vertices or if the three-list set has at most 34 singleton components. Sections 2–6 of the PDF give the matching, order and separator theorems and their proofs.",
     "claim_note": "Written proofs with independent machine review. Human expert review and Lean verification are pending.",
-    "aiUse": "OpenAI Codex (GPT-6 family, 7 December 2026) assisted source reading, proof development, the finite example checker and exposition. A separate Codex session examined the proof and wrote the independent checker. A further Codex session prepared the paper and release. The author takes responsibility for the content as published.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/eee7c99859a7698a7a9ab239d03038d0a91bea47/research/mixed-list-coloring-distant-matching-edges",
+    "aiUse": "OpenAI Codex (GPT-6, 7 December 2026) assisted source reading, proof development, checker implementation and exposition. A separate Codex session reviewed the proofs and implemented the independent checker. Codex prepared the release. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/7a06385c2182ecf9c9dc3c9721c5ec1c1df81f1d/research/mixed-list-coloring-distant-matching-edges/v2",
     "source": "arxiv",
     "source_url": "https://arxiv.org/html/1910.12480v3",
     "sourceCredit": "Jianzhang Hu and Xuding Zhu, Conjecture 1 (2019, corrected 2024)",
@@ -448,42 +448,50 @@ const papers: ResearchPaper[] = [
     "subject_area": "05 Combinatorics",
     "subject": "Graph coloring",
     "importance_tier": "B",
-    "importance_reason": "Partial progress on Hu and Zhu’s Conjecture 1. The paper proves precoloring extension under a residual face condition and colorability for sparse three-list sets through the stated order bound.",
+    "importance_reason": "Partial progress on Hu and Zhu’s Conjecture 1. The paper proves bounds for sparse three-list sets and extends square precolors in bipartite planar regions under mixed lists.",
     "scope": "partial",
     "status_before": "conjecture",
-    "remainsOpen": "Hu and Zhu’s conjecture remains open for general induced bipartite sets. The extension requires the stated distance and face hypotheses. The unrestricted 15-sparse colorability conclusion beyond the proved cases still needs a valid justification.",
+    "remainsOpen": "Hu and Zhu’s conjecture for arbitrary induced bipartite three-list sets remains open. The unrestricted 15-sparse colorability claim still needs a valid justification beyond the cases proved here.",
     "proofSource": "PROOF.md",
-    "keywords": "mixed list coloring near distant matching edges, triangle-free planar graphs, precoloring extension, list coloring, sparse matchings",
+    "keywords": "mixed list coloring across square boundaries, triangle-free planar graphs, precoloring extension, list coloring, sparse matchings",
     "references": [
       {
-        "label": "Jianzhang Hu and Xuding Zhu (2024), Conjecture 1, Definitions 1–2 and Theorems 2–3",
+        "label": "Hu and Zhu, Conjecture 1 and the corrected Theorems 2–3",
         "url": "https://arxiv.org/html/1910.12480v3"
       },
       {
-        "label": "Stephen G. Hartke, Yupei Li, Joseph Pappe, Fares Soufan, Lin Tian and Zimu Xiang (2026), Definition 3, Theorems 4 and 8, and §5",
+        "label": "Hartke et al., Definition 3 and Theorems 4 and 8",
         "url": "https://arxiv.org/pdf/2609.00280v1#page=2"
       },
       {
-        "label": "Noga Alon and Michael Tarsi (1992), Corollary 3.4, p. 131",
-        "url": "https://kostochk.web.illinois.edu/math581/Alon-Tarsi92.pdf#page=7"
+        "label": "Alon and Tarsi, Theorem 1.1 and Corollary 3.4",
+        "url": "https://kostochk.web.illinois.edu/math581/Alon-Tarsi92.pdf#page=2"
       },
       {
-        "label": "Margit Voigt (1995), pp. 326–328",
-        "url": "https://doi.org/10.1016/0012-365X(94)00180-9"
+        "label": "Erdős, Rubin and Taylor, degree-choosability, pp. 140–142",
+        "url": "https://www.renyi.hu/~p_erdos/1980-07.pdf#page=18"
       },
       {
-        "label": "Tomás Correia (7 December 2026), A nine-vertex counterexample to a boundary list-coloring assertion",
-        "url": "https://doi.org/10.5281/zenodo.24942260"
+        "label": "Dvořák and Lidický, Theorem 1.4",
+        "url": "https://arxiv.org/pdf/1505.07296v1#page=4"
+      },
+      {
+        "label": "Postle and Thomas, Definition 3.5 and Theorem 3.18",
+        "url": "https://arxiv.org/pdf/1609.06749v2#page=18"
+      },
+      {
+        "label": "Correia, previous edition, 7 December 2026",
+        "url": "https://doi.org/10.5281/zenodo.24943524"
       }
     ],
     "files": [
       {
         "label": "Finite graph replay",
-        "url": "https://zenodo.org/records/24943524/files/mixed-list-coloring-distant-matching-edges-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24955854/files/mixed-list-coloring-distant-matching-edges-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/24943524/files/mixed-list-coloring-distant-matching-edges-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24955854/files/mixed-list-coloring-distant-matching-edges-sources.tar.gz?download=1"
       }
     ]
   },
