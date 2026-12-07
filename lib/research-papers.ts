@@ -304,30 +304,30 @@ const papers: ResearchPaper[] = [
   },
   {
     "slug": "famed-six-census-exceptions",
-    "title": "A computer-verified proof of the Andersen–Kashaev volume conjecture in Wong’s formulation for the six HTLinks census exceptions",
-    "date": "2026-12-06",
-    "published_at": "2026-12-06T18:00:32Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.24900319",
-    "summary": "The Andersen–Kashaev volume conjecture holds for the six exceptions in the 14-crossing, 23-tetrahedron HTLinks stratum.",
-    "short_description": "The Andersen–Kashaev volume conjecture holds for the six exceptions in the 14-crossing, 23-tetrahedron HTLinks stratum.",
-    "theorem": "For each of K13a1017, K14a3125, K14a4490, K14n1207, K14n10807 and K14n11640 there is an ordered exterior triangulation $X$ with nonempty angle space $\\mathscr A_X$ and a Jones function $\\mathfrak J_X$ on $\\mathbb R_{>0}\\times\\mathscr U$, where $\\mathscr U$ is an open horizontal band. For every $\\alpha\\in\\mathscr A_X$ and $\\hbar>0$,\n\n$$\n|\\mathscr Z_\\hbar(X,\\alpha)|=\\left|\\int_{\\mathbb R+i\\mu_X(\\alpha)}\\mathfrak J_X(\\hbar,w)\\exp\\!\\left(\\frac{w\\lambda_X(\\alpha)}{4\\pi\\hbar}\\right)\\,dw\\right|,\n\\qquad \\lim_{\\hbar\\to0^+}2\\pi\\hbar\\log|\\mathfrak J_X(\\hbar,0)|=-\\operatorname{Vol}(S^3\\setminus K).\n$$\n\nHere $\\mu_X$ and $\\lambda_X$ are the angular holonomies of the actual meridian and primitive preferred longitude. The same conclusion holds for all 42,123 hyperbolic HTLinks knot entries with at most 14 crossings and at most 23 initial tetrahedra.",
-    "aiUse": "OpenAI Codex (GPT-6 family, 6 December 2026) developed and ran the computations, drafted the exposition, and recomputed key checks in a separate review session. Tomás Correia takes responsibility for the published content.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/f9c1d6b7c27d14003aa21b191b67e9dc5eeeef0b/research/famed-six-census-exceptions",
+    "title": "The Andersen–Kashaev volume conjecture in Wong’s formulation for all 59,924 hyperbolic HTLinks knot labels through fourteen crossings: a computer-verified proof",
+    "date": "2026-12-07",
+    "published_at": "2026-12-07T06:32:35.155364Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.24917893",
+    "summary": "Wong’s formulation of the Andersen–Kashaev volume conjecture holds for all 59,924 hyperbolic HTLinks knots through fourteen crossings.",
+    "short_description": "Wong’s formulation of the Andersen–Kashaev volume conjecture holds for all 59,924 hyperbolic HTLinks knots through fourteen crossings.",
+    "theorem": "Wong’s Conjecture 1.13 holds for each hyperbolic knot label $K$ through fourteen crossings in the pinned Hoste–Thistlethwaite census. For each of the 17,801 labels with more than 23 initial tetrahedra, an ordered witness uses that original exterior. The exterior admits an ordered ideal triangulation $X$ with nonempty angle space and a Jones function $\\mathfrak J_X\\colon\\mathbb R_{>0}\\times\\mathscr U\\to\\mathbb C$, where $\\mathscr U$ is an open horizontal band in $\\mathbb C$. For every $\\alpha\\in\\mathscr A_X$ and $\\hbar>0$ the conclusions are\n\n$$\n|\\mathscr Z_\\hbar(X,\\alpha)|=\n\\left|\\int_{\\mathbb R+i\\mu_X(\\alpha)}\\mathfrak J_X(\\hbar,w)\n\\exp\\!\\left(\\frac{w\\lambda_X(\\alpha)}{4\\pi\\hbar}\\right)\\,dw\\right|,\n\\qquad\n\\lim_{\\hbar\\to0^+}2\\pi\\hbar\\log|\\mathfrak J_X(\\hbar,0)|\n=-\\operatorname{Vol}(S^3\\setminus K).\n$$\n\nHere $\\mu_X$ and $\\lambda_X$ are the angular holonomies of the actual meridian and preferred longitude.",
+    "aiUse": "OpenAI Codex (GPT-6 family, 6–7 December 2026) developed and ran the computations, drafted the exposition and recomputed key checks in separate review sessions. Tomás Correia takes responsibility for the published content.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/091caad9df22a4f18b3588b3930c650299521564/research/famed-six-census-exceptions/v2.0",
     "source": "arxiv",
     "source_url": "https://arxiv.org/html/2512.23198v1#S1.SS2",
     "result_type": "proof_of_conjecture",
     "status_before": "conjecture",
     "scope": "partial",
     "importance_tier": "B",
-    "importance_reason": "Six previously unresolved cases of the Andersen–Kashaev volume conjecture are established by exact peripheral checks and certified positive geometry.",
+    "importance_reason": "The census verification is partial progress on the Andersen–Kashaev volume conjecture for all hyperbolic knots.",
     "assurance": "exact_computation",
     "claim_note": "Computer-verified with independent machine review. Human expert review and Lean verification remain pending.",
     "subject_area": "57 Manifolds and cell complexes",
     "subject": "Geometric topology",
-    "keywords": "Andersen–Kashaev volume conjecture for the six HTLinks exceptions, Teichmüller TQFT, FAMED triangulations, hyperbolic knots, interval verification",
+    "keywords": "Andersen–Kashaev volume conjecture for the fourteen-crossing HTLinks census, Teichmüller TQFT, FAMED triangulations, hyperbolic knots, interval verification",
     "sourceCredit": "Jørgen Ellegaard Andersen and Rinat Kashaev posed the volume conjecture. Ka Ho Wong gave the exact formulation in Conjecture 1.13.",
-    "remainsOpen": "The exact claims concern Wong’s Conjecture 1.13 for the six named knots and the indicated census stratum. The conjecture for all hyperbolic knots and the separate H-triangulation clause of Andersen and Kashaev’s Conjecture 1(2) are outside this result. The interval reruns share SnapPy’s verification kernel.",
+    "remainsOpen": "The general conjecture and the separate H-triangulation statement of Andersen and Kashaev’s Conjecture 1(2) remain outside this census result. The interval reruns share the SnapPy verification kernel.",
     "references": [
       {
         "label": "Andersen and Kashaev (2011 preprint), Conjecture 1 and Theorem 5",
@@ -346,28 +346,24 @@ const papers: ResearchPaper[] = [
         "url": "https://arxiv.org/html/2512.17437v1#S3.SS4"
       },
       {
-        "label": "Ben Aribi and Wong (2026, v2), Lemma 4.1 and Proposition 4.2",
-        "url": "https://arxiv.org/html/2410.10776v2#S4.SS1"
+        "label": "Abe, Kegel and Weiss (2026), Table 4",
+        "url": "https://nyjm.albany.edu/j/2026/32-19p.pdf#page=13"
       },
       {
-        "label": "Hoffman et al. (2013), Sections 2–4",
-        "url": "https://arxiv.org/abs/1310.3410v2"
+        "label": "Dimofte and Garoufalidis (2013), Appendix D",
+        "url": "https://arxiv.org/html/1202.6268#A4"
       },
       {
-        "label": "Kambampati (2026), Theorem 1.5",
-        "url": "https://arxiv.org/html/2610.04103v1#S1.SS2"
-      },
-      {
-        "label": "Stanggassinger (2026, v4), ak_data.json",
-        "url": "https://doi.org/10.5281/zenodo.24523920"
+        "label": "Correia (6 December 2026), v1.0, Theorem 1 and Corollary 2",
+        "url": "https://doi.org/10.5281/zenodo.24900319"
       }
     ],
     "proofSource": "PROOF.md",
-    "certificateSha256": "8b1f9a1c2f89af0733c3c0ec7e72f1196e85eedb9c66ce90537c13c51cc4f910",
+    "certificateSha256": "8e60d34fa61bbf521eb773eed98e239bf2001c95c0fd0bd6afbc7cc23c256dfe",
     "files": [
       {
         "label": "Certificates and replay",
-        "url": "https://zenodo.org/records/24900319/files/famed-six-census-exceptions-certificates.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24917893/files/famed-six-census-exceptions-v2-certificates.tar.gz?download=1"
       }
     ]
   },
