@@ -31,6 +31,63 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "nasybullov-quandle-orbit-series-tree",
+    "title": "Orbit series tree recognition through order 15 in the trivializing quandle class: a computer-assisted proof",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T10:20:19.070332Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24970558",
+    "summary": "Through order 15, orbit series trees identify exactly the trivial and two-orbit cyclic quandles in the trivializing class.",
+    "short_description": "Through order 15, orbit series trees identify exactly the trivial and two-orbit cyclic quandles in the trivializing class.",
+    "theorem": "A finite quandle $Q\\in t\\mathcal{OS}$ of order at most 15 is determined up to isomorphism by its orbit series tree within $t\\mathcal{OS}$ if and only if $Q\\cong T_n$ or $Q\\cong T_{m,n}$.\n\nFor $r,m,s\\ge 2$ with $m\\mid r$ and $m\\mid s$, a tree with one root branch consisting of $r$ stars of size $m$, a separate star of size $s$, and any additional list of stars or singleton children has at least two nonisomorphic finite realizations in $t\\mathcal{OS}$.",
+    "claim_note": "Computer-assisted proof with independent machine review. Human expert review and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, serving variant unspecified, 8 December 2026) developed the mathematical reductions, code, checks and exposition. Gemini 4 Neon independently reviewed the proofs and reproduced the finite checks. OpenAI Codex prepared the release and replayed the certificate. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/8b18cacf1d77684f9a3198ec77fd0f4c2298ea2e/research/nasybullov-quandle-orbit-series-tree",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2612.03141v1",
+    "sourceCredit": "Baojun Li, Timur Nasybullov and Xueqi Yan, Conjecture 1 (2026), pp. 2 and 19",
+    "result_type": "proof_of_conjecture",
+    "assurance": "exact_computation",
+    "subject_area": "20 Group theory and generalizations",
+    "subject": "Quandles",
+    "importance_tier": "B",
+    "importance_reason": "Conjecture 1 of Li, Nasybullov and Yan holds through order 15, extending their verified bound of 8. The paper also constructs pairs throughout an infinite height-three family.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The recognition conjecture in unrestricted order remains open.",
+    "proofSource": "PROOF.md",
+    "keywords": "orbit series trees, quandles, recognition, finite algebra, nilpotent groups",
+    "certificateSha256": "2a99a56eca49bb9fafb87038a499888ad00eb50e8528004e4af7c778588097f6",
+    "references": [
+      {
+        "label": "Baojun Li, Timur Nasybullov and Xueqi Yan (2026), Conjecture 1, Proposition 3, Theorems 1 and 4, and Section 6",
+        "url": "https://arxiv.org/abs/2612.03141v1"
+      },
+      {
+        "label": "Marco Bonatto, Alissa S. Crans, Timur Nasybullov and Glen T. Whitney (2021), Section 5",
+        "url": "https://doi.org/10.1016/j.jalgebra.2020.09.026"
+      },
+      {
+        "label": "Petr Vojtěchovský and Seung Yeop Yang (2019), Section 1.4 and Table 2",
+        "url": "https://doi.org/10.1090/mcom/3409"
+      },
+      {
+        "label": "Alexander Stephen Donahue (2026), Proposition 4.2 and Open Problem 4.3",
+        "url": "https://raw.githubusercontent.com/0thernes/0thernes-research-archive/4e9b70b9af13d60c9f281c3d3c33bf11e5984203/papers/0TH-2026-032_quandle-orbit-conduit-frontier/Donahue_2026_Quandle_Orbit_Conduit_Frontier.pdf#page=6"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite certificate and replay",
+        "url": "https://zenodo.org/records/24970558/files/nasybullov-quandle-orbit-series-tree-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24970558/files/nasybullov-quandle-orbit-series-tree-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "hohlweg-pons-coxeter-bipartition",
     "title": "Right-descent additivity for fully commutative elements, rank-three affine types and H4, and rational affine bipartition series (partly computer-assisted)",
     "date": "2026-12-08",
