@@ -31,6 +31,75 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "mozgovoy-refined-b-conjecture",
+    "title": "Two-parameter Jack positivity for singleton-marked marginals and the profile (n−1,1)",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T15:30:51.923831Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24979412",
+    "summary": "Singleton-marked Jack length sums and binary cup products with the profile (n−1,1) have nonnegative coefficients in both parameters.",
+    "short_description": "Singleton-marked Jack length sums and binary cup products with the profile (n−1,1) have nonnegative coefficients in both parameters.",
+    "theorem": "For every $n\\ge1$, $\\lambda,\\mu\\vdash n$ and $1\\le L\\le n$, the sum $\\frac1n\\sum_{\\rho\\vdash n,\\ \\ell(\\rho)=L}m_1(\\rho)h_{\\lambda\\mu\\rho}(b,e)$ belongs to $\\mathbb N[b,e]$, where $m_1(\\rho)$ counts the parts of size one. Thus $h_{\\lambda\\mu,(n-1,1)}/n\\in\\mathbb N[b,e]$ for $n\\ge3$. For $n\\ge2$, $c^\\nu_{\\lambda\\mu}\\in\\mathbb N[b,e]$ if any of the three profiles is $(n-1,1)$.",
+    "claim_note": "Written proof with independent AI review and exact Python cross-checks. Human specialist review and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, session-reported model family, 8 December 2026) derived the proof, implemented the primary check and drafted the mathematical exposition. A separate Codex session reviewed the proof and implemented independent checks. A further Codex session prepared the preprint and website summary. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/1120c00991d3216d52fa64a5c5ed56a9d1c7f7ba/research/mozgovoy-refined-b-conjecture",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/2612.06115v1#page=2",
+    "sourceCredit": "Sergey Mozgovoy, Conjectures 1 and 2, p. 2 (2026)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "05 Combinatorics",
+    "subject": "Jack symmetric functions and equivariant Hilbert schemes",
+    "importance_tier": "B",
+    "importance_reason": "The theorem proves independent two-parameter positivity for all singleton-marked connected length marginals and for the associated fixed-profile cup products.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "Mozgovoy's unrestricted refined b-conjecture and cup-product positivity conjecture remain open.",
+    "proofSource": "PROOF.md",
+    "keywords": "Jack symmetric functions, refined b-conjecture, Hilbert schemes, connected correlators, cup-product positivity, catalytic recursion",
+    "certificateSha256": "6c4a963c212c30cd406937442596327993e16f694823ef337bcf9a881153324d",
+    "references": [
+      {
+        "label": "Sergey Mozgovoy (2026), Conjectures 1 and 2, p. 2",
+        "url": "https://arxiv.org/pdf/2612.06115v1#page=2"
+      },
+      {
+        "label": "Ian P. Goulden and David M. Jackson (1996), Conjecture 6.2",
+        "url": "https://uwaterloo.ca/math/sites/default/files/uploads/documents/gjtams1996.pdf#page=19"
+      },
+      {
+        "label": "Guillaume Chapuy and Maciej Dołęga (2022), equation (53) and Theorem 5.10",
+        "url": "https://arxiv.org/html/2004.07824v4#S5.SS3"
+      },
+      {
+        "label": "Jean-Yves Thibon (2026), §3.1, equation (13)",
+        "url": "https://arxiv.org/html/2611.26439v2#S3.SS1"
+      },
+      {
+        "label": "Houcine Ben Dali (2025), Theorem 1.5 and Lemma 7.1",
+        "url": "https://arxiv.org/html/2402.14668v2"
+      },
+      {
+        "label": "Maxim Nazarov and Evgeny Sklyanin (2013), Theorem 2",
+        "url": "https://arxiv.org/pdf/1309.6464v2#page=8"
+      },
+      {
+        "label": "Grigori Olshanski (2009), Proposition 4.2",
+        "url": "https://arxiv.org/pdf/0902.3395v3#page=21"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24979412/files/mozgovoy-refined-b-conjecture-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24979412/files/mozgovoy-refined-b-conjecture-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "grunbaum-yaakobi-regular-coverage-stage-2",
     "title": "Slowest 2-regular graphs by edge-sampling cover-time tails and a complete-graph mean bound for sparse regular graphs",
     "date": "2026-12-08",
