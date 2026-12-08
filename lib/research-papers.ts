@@ -31,6 +31,86 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "letellier-nam-unipotent-tensor-square",
+    "title": "The first-row criterion for full support and Steinberg vanishing in unipotent tensor squares of finite general linear groups",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T22:27:31.910090Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24988303",
+    "summary": "A unipotent tensor square of GL(n,q) has full unipotent support exactly when its first row has length at most the ceiling of n/2.",
+    "short_description": "A unipotent tensor square of GL(n,q) has full unipotent support exactly when its first row has length at most the ceiling of n/2.",
+    "theorem": "For every $n\\ge 1$ and prime power $q$, let $U^\\mu$ be the unipotent irreducible character of $\\mathrm{GL}_n(\\mathbb F_q)$ indexed by $\\mu\\vdash n$. If $\\mu_1\\le\\lceil n/2\\rceil$, then $U^\\mu\\otimes U^\\mu$ contains every $U^\\tau$ with $\\tau\\vdash n$. If $\\mu_1>\\lceil n/2\\rceil$, its Steinberg multiplicity is zero.",
+    "claim_note": "Written proof with independent machine review and exact finite checks. Human specialist review and Lean kernel verification remain pending.",
+    "aiUse": "OpenAI Codex (GPT-6, 8 December 2026) assisted with the proof, replay code and exposition. Gemini 4 Neon independently reviewed the argument and ran separate computations. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/f1e25e788314e3f1d5af6d5266c9db596564ae5b/research/letellier-nam-unipotent-tensor-square",
+    "source": "literature",
+    "source_url": "https://alco.centre-mersenne.org/item/10.5802/alco.434.pdf#page=16",
+    "sourceCredit": "Emmanuel Letellier and GyeongHyeon Nam (2025), Conjectures 1.2 and 4.1, pp. 1120 and 1133",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "20 Group theory and generalizations",
+    "subject": "Representation theory of finite groups",
+    "importance_tier": "A",
+    "importance_reason": "Proves both clauses of Letellier and Nam’s conjecture for every rank and prime power.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "Both clauses of the conjecture are settled by the theorem.",
+    "proofSource": "PROOF.md",
+    "keywords": "unipotent tensor squares, finite general linear groups, Steinberg character, tensor product multiplicities, symmetric functions, Harish-Chandra restriction",
+    "references": [
+      {
+        "label": "Emmanuel Letellier and GyeongHyeon Nam (2025), Conjecture 1.2, p. 1120",
+        "url": "https://alco.centre-mersenne.org/item/10.5802/alco.434.pdf#page=3"
+      },
+      {
+        "label": "Letellier and Nam (2025), Conjecture 4.1, p. 1133",
+        "url": "https://alco.centre-mersenne.org/item/10.5802/alco.434.pdf#page=16"
+      },
+      {
+        "label": "Letellier and Nam (2025), Theorem 4.3, p. 1134",
+        "url": "https://alco.centre-mersenne.org/item/10.5802/alco.434.pdf#page=17"
+      },
+      {
+        "label": "Letellier and Nam (2025), Proposition 2.6, p. 1125",
+        "url": "https://alco.centre-mersenne.org/item/10.5802/alco.434.pdf#page=8"
+      },
+      {
+        "label": "Letellier and Nam (2025), Theorem 2.10, p. 1127",
+        "url": "https://alco.centre-mersenne.org/item/10.5802/alco.434.pdf#page=10"
+      },
+      {
+        "label": "Emmanuel Letellier (2013), Theorem 4",
+        "url": "https://doi.org/10.1007/s00031-013-9211-3"
+      },
+      {
+        "label": "I. G. Macdonald (1995), Chapter I, §§5–6 and Appendix A",
+        "url": "https://academic.oup.com/book/52932/chapter-abstract/421958234"
+      },
+      {
+        "label": "I. G. Macdonald (1995), Chapter IV, §§2–3 and (6.8)",
+        "url": "https://academic.oup.com/book/52932/chapter-abstract/421958256"
+      },
+      {
+        "label": "François Digne and Jean Michel (1991), Chapter 9, pp. 72–75",
+        "url": "https://www.cambridge.org/core/books/abs/representations-of-finite-groups-of-lie-type/steinberg-character/D6AA6A6A5D0AC93D14E1DE71570D08A9"
+      },
+      {
+        "label": "Garrett Birkhoff (1935), Theorem 8.1",
+        "url": "https://doi.org/10.1112/plms/s2-38.1.385"
+      }
+    ],
+    "files": [
+      {
+        "label": "Exact arithmetic checks",
+        "url": "https://zenodo.org/records/24988303/files/letellier-nam-unipotent-tensor-square-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24988303/files/letellier-nam-unipotent-tensor-square-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "vinzant-valuated-delta-matroids",
     "title": "Principal-minor valuations form a valuated delta-matroid when A + A* has rank at most one",
     "date": "2026-12-08",
