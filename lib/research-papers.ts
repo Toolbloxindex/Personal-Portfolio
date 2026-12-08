@@ -31,6 +31,62 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "sagmeister-hyperbolic-penny-extremal",
+    "title": "Hyperbolic penny graphs have lower contact density than the order-seven tiling at every other diameter at least 0.621: a computer-assisted proof",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T03:07:51.423513Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24962033",
+    "summary": "At every diameter at least 0.621 other than the order-seven diameter, hyperbolic pennies have a strictly lower contact density than the order-seven tiling.",
+    "short_description": "At every diameter at least 0.621 other than the order-seven diameter, hyperbolic pennies have a strictly lower contact density than the order-seven tiling.",
+    "theorem": "Let $e_d(n)$ be the largest number of touching pairs among $n$ equal disks of diameter $d$ in the hyperbolic plane of curvature $-1$. Write $c(d)=\\lim_{n\\to\\infty}e_d(n)/n$. Let $d(7)$ be the side length of the order-seven triangular tiling, and let $\\bar d(6)$ be the diameter at which five equilateral triangles and a square fit around a vertex.\n\n1. For every integer $n\\ge1$, $e_{\\bar d(6)}(n)\\le(119/50)(n-1)$.\n2. For every integer $n\\ge1$ and every $d\\in[0.621,0.662]$, $e_d(n)\\le(23819/10000)(n-1)$.\n\nTogether with earlier work, these give $c(d)<c(d(7))=(7-\\sqrt5)/2$ for every $d\\ge0.621$ with $d\\ne d(7)$.",
+    "claim_note": "Machine-reviewed written proof with independently reproduced interval checks. Human expert review and Lean verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, 8 December 2026) developed and drafted the proof and wrote the integer interval checker. Gemini 4 Neon independently reviewed the argument and reproduced the numerical certificates. A further Codex session prepared the paper and ran the publication replay. Tomás Correia takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/6f0928d7abcb90adf3ae231c52eff4eb1499ce3f/research/sagmeister-hyperbolic-penny-extremal",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/pdf/2512.24832v1#page=4",
+    "sourceCredit": "Ádám Sagmeister and Konrad J. Swanepoel, Conjecture 2.6 (31 December 2025)",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "52 Convex and discrete geometry",
+    "subject": "Discrete geometry",
+    "importance_tier": "B",
+    "importance_reason": "Improves the bound at the triangle–square diameter from 2.39698265738619… to 2.38 and settles the strict comparison in Conjecture 2.6 for diameters at least 0.621 except d(7).",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The bounds settle part of Sagmeister and Swanepoel’s Conjecture 2.6. The interval of diameters 0 < d < 0.621 remains open here.",
+    "proofSource": "PROOF.md",
+    "keywords": "hyperbolic penny graphs, contact numbers, hyperbolic disk packings, discharging, interval arithmetic",
+    "references": [
+      {
+        "label": "Ádám Sagmeister and Konrad J. Swanepoel (2025), Conjecture 2.6 and Theorem 2.7",
+        "url": "https://arxiv.org/pdf/2512.24832v1#page=4"
+      },
+      {
+        "label": "Ádám Sagmeister and Konrad J. Swanepoel (2025), Lemmas 3.1–3.3, Proposition 6.4 and Claim 6.6",
+        "url": "https://arxiv.org/html/2512.24832v1"
+      },
+      {
+        "label": "Lewis Bowen (2000), original article, paper 6, main theorem, pp. 2–3",
+        "url": "https://www.maia.ub.es/mpej/Vol/6/6.pdf#page=2"
+      },
+      {
+        "label": "Károly Böröczky Jr. (2002), hyperbolic Oler inequality, pp. 21–36",
+        "url": "https://doi.org/10.1556/SScMath.39.2002.1-2.2"
+      }
+    ],
+    "files": [
+      {
+        "label": "Exact arithmetic replay",
+        "url": "https://zenodo.org/records/24962033/files/sagmeister-hyperbolic-penny-extremal-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24962033/files/sagmeister-hyperbolic-penny-extremal-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "haglund-macdonald-e-positivity",
     "title": "Elementary positivity for normalized two-row integral Macdonald polynomials when k is at most the larger part",
     "date": "2026-12-08",
