@@ -31,6 +31,55 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "bandlow-schilling-promotion-uniqueness",
+    "title": "No promotion in type-A crystal products of rank at least two when the two-row gap exceeds the total single-row width",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T17:39:15.649462Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24982651",
+    "summary": "A two-row factor rules out promotion in every rank at least two when its row-length gap exceeds the total width of the single-row factors.",
+    "short_description": "A two-row factor rules out promotion in every rank at least two when its row-length gap exceeds the total width of the single-row factors.",
+    "theorem": "For every rank $n\\ge2$, integers $a>b\\ge1$, and $k\\ge0$ single-row factors of positive widths $s_i$ with $\\sum_{i=1}^{k}s_i<a-b$, the type-$A_n$ tensor product $B(a,b)\\otimes B(s_1)\\otimes\\cdots\\otimes B(s_k)$ admits no promotion in any order of the factors.",
+    "claim_note": "Written proofs with finite replay and independent AI review. Lean formalization and human specialist review are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, 8 December 2026) found the proofs, wrote the exposition and implemented the replay. Gemini 4 Neon independently audited the proofs and checked finite examples with a separate implementation. OpenAI Codex prepared and verified this edition.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/aa657fe05840bcf610b78737b52a66902a73e3c5/research/bandlow-schilling-promotion-uniqueness",
+    "source": "literature",
+    "source_url": "https://doi.org/10.1007/s10801-009-0182-3",
+    "sourceCredit": "Jason Bandlow, Anne Schilling and Nicolas M. Thiéry, Conjecture 1.4, final sentence (2010)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "17 Nonassociative rings and algebras",
+    "subject": "Crystal promotion",
+    "importance_tier": "B",
+    "importance_reason": "Proves the nonexistence implication of Bandlow, Schilling and Thiéry’s Conjecture 1.4 for one nonrectangular two-row factor whose row-length gap exceeds the total width of the single-row factors, in every rank at least two.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The general nonexistence and uniqueness assertions in the final sentence of Conjecture 1.4 remain open.",
+    "proofSource": "PROOF.md",
+    "keywords": "crystal promotion, type A crystals, semistandard Young tableaux, tensor products, alphabet reduction",
+    "certificateSha256": "22ed82325e736ae4f80c4f8af2d46251f9ffa6af051eb694c660eb980a139a48",
+    "references": [
+      {
+        "label": "Bandlow, Schilling and Thiéry, Definition 1.1, Conjecture 1.4, §2.1 and Proposition 3.2",
+        "url": "https://arxiv.org/abs/0806.3131v2"
+      },
+      {
+        "label": "Henriques and Kamnitzer, §2.2, Theorem 2",
+        "url": "https://arxiv.org/abs/math/0406478v3"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24982651/files/bandlow-schilling-promotion-uniqueness-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24982651/files/bandlow-schilling-promotion-uniqueness-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "hayes-random-embeddings-lf2",
     "title": "The free-tree spectral interval and single-outlier threshold for signed permutations of Haar generators",
     "date": "2026-12-08",
