@@ -31,6 +31,79 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "dolega-multivariate-qt-kostka",
+    "title": "Schur positivity of two-input Macdonald cumulants",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T20:51:37.744229Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24986683",
+    "summary": "Every two-input Macdonald cumulant has Schur coefficients that are polynomials in both parameters with nonnegative integers as coefficients.",
+    "short_description": "Every two-input Macdonald cumulant has Schur coefficients that are polynomials in both parameters with nonnegative integers as coefficients.",
+    "theorem": "For partitions $\\lambda,\\nu$ with entrywise sum $\\lambda+\\nu$, the normalized cumulant $(\\widetilde H_{\\lambda+\\nu}-\\widetilde H_\\lambda\\widetilde H_\\nu)/(q-1)$ is the Frobenius series of a finite-dimensional nonnegatively bigraded $S_{|\\lambda|+|\\nu|}$-module. Every original coefficient $K_{\\mu;\\lambda,\\nu}^{(q,t)}$ in Dołęga’s Conjecture 1.6 belongs to $\\mathbb Z_{\\ge0}[q,t]$.",
+    "claim_note": "Written proof with independent AI review and supplementary exact arithmetic checks. Human specialist review and Lean kernel verification remain pending.",
+    "aiUse": "OpenAI Codex (8 December 2026) developed the proof, code and draft. A separate Codex session reviewed the argument and literature, derived the fusion proof, and wrote an independent checker. OpenAI Codex (GPT-6, 8 December 2026) prepared the paper and website text.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/10aa7ad1152e7a3ac25f6f9dab2764eae4d35e34/research/dolega-multivariate-qt-kostka",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/1609.09686v2#page=4",
+    "sourceCredit": "Maciej Dołęga, Conjecture 1.6 (2017)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "05 Combinatorics",
+    "subject": "Macdonald polynomials and symmetric functions",
+    "importance_tier": "B",
+    "importance_reason": "Proves Dołęga’s Conjecture 1.6 for every pair of input partitions.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The unrestricted case of Dołęga’s conjecture with three or more inputs remains open.",
+    "proofSource": "PROOF.md",
+    "keywords": "Macdonald cumulants, Schur positivity, Procesi algebra, Hilbert schemes, fusion products",
+    "certificateSha256": "d25861ed3ad58ba8452636f2b6862704a66a81f7daca9eab482431aaf388f890",
+    "references": [
+      {
+        "label": "Maciej Dołęga (2017), Section 1.3, Theorem 1.5 and Conjecture 1.6",
+        "url": "https://arxiv.org/pdf/1609.09686v2#page=4"
+      },
+      {
+        "label": "Mark Haiman (2001), Equation (14), Propositions 3.7.2–3.7.4 and Theorem 3.2",
+        "url": "https://math.berkeley.edu/~mhaiman/ftp/nfact/polygraph-jams.pdf#page=17"
+      },
+      {
+        "label": "Maciej Dołęga (2019), Equation (4) and Theorem 6.1",
+        "url": "https://arxiv.org/pdf/1707.02656v2#page=18"
+      },
+      {
+        "label": "Maciej Dołęga and Maciej Kowalski (2022), Theorems 2.9–2.10",
+        "url": "https://arxiv.org/pdf/2112.12676v2#page=11"
+      },
+      {
+        "label": "Jim Haglund and Vasu Tewari (2026), Corollary 7.4",
+        "url": "https://arxiv.org/pdf/2609.29957v1#page=25"
+      },
+      {
+        "label": "Anton Khoroshkin and Ievgen Makedonskyi (2026), Theorem A(v)",
+        "url": "https://arxiv.org/pdf/2610.07461v1#page=5"
+      },
+      {
+        "label": "Suvrit Sra (2026), Theorem 1.2 and Equations (2.1)–(2.4)",
+        "url": "https://hexagonmath.org/pdf/2610.00722v1#page=4"
+      },
+      {
+        "label": "Jim Haglund, Mark Haiman and Nicholas Loehr (2005), Theorem 2.2 and Equation (60)",
+        "url": "https://arxiv.org/pdf/math/0409538v1#page=17"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24986683/files/dolega-multivariate-qt-kostka-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24986683/files/dolega-multivariate-qt-kostka-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "skein-blocks-for-terminal-top-twists-of-rational-knots",
     "title": "Both knot-side HOMFLYPT skein blocks for terminal top twists of upward rational tangles",
     "date": "2026-12-08",
