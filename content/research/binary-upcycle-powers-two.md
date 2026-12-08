@@ -1,5 +1,6 @@
-## 1. Matching and overlaps
+Encode one-wildcard windows as cube edges. Complemented rotation balances overlaps, and an Euler tour reads a cyclic word from a connected perfect matching. The XOR of two halves lifts the matching from order $m$ to order $2m$. Replacing one context over a tree leaf by its complement preserves connectivity and supplies variation in the middle coordinate. An eight-context matching starts the induction.
 
+### 1. Matching and overlaps
 Write $\bar x$ for bitwise complement, with $\bar *=*$, and write $R_m(x_1\cdots x_m)=x_2\cdots x_m\bar x_1$. This is the complemented cycling register on binary words. It acts on the $m$-cube and on its edges, each written as the one-wildcard pattern for its endpoints. On both words and patterns $R_m^m$ is complement and $R_m^{2m}$ is the identity. [Gabric and Sawada, §1](https://link.springer.com/chapter/10.1007/978-3-319-66396-8_6)
 
 For $m\ge 3$, call $S\subseteq\{0,1\}^{m-1}$ admissible if it meets the following three conditions.
@@ -12,7 +13,7 @@ For $m\ge 3$, call $S\subseteq\{0,1\}^{m-1}$ admissible if it meets the followin
 
 For each pattern in $M(S)$, place a directed edge from its length-$(m-1)$ prefix to its length-$(m-1)$ suffix. For a pattern $w$ the suffix is the prefix of $R_mw$. Every register orbit therefore gives a closed walk, and the graph is balanced. If $b,c\in S$ differ at coordinate $j$, then $R_m^{j-1}(b*)$ and $R_m^{j-1}(c*)$ differ only in their first symbol. Their directed edges share a suffix vertex. The connected Hamming graph on $S$ thus joins the closed walks into a single weak component on the used vertices. Take an Euler tour and read the first symbol of each edge in order. The prefix-suffix overlaps ensure that each edge pattern is the corresponding cyclic window, including through the wraparound. The perfect matching gives exactly one completion occurrence of each binary word.
 
-## 2. Doubling
+### 2. Doubling
 
 **Lemma 3.** An admissible set at order $m$ gives an admissible set at order $2m$.
 
@@ -42,7 +43,7 @@ Take a leaf $b_0$ of $T$, and remove $v=(b_0,0^{m-1})$ from $H$. Its two neighbo
 
 Use all $t=0$ contexts except $v$, and use $\bar v$ in its place. The new vertex $\bar v$ has $t=1$ and is adjacent by a $t$-flip to the surviving context $(b_0,1^{m-1})$. The selected graph is connected, and this last edge adds variation at the middle coordinate. The selection takes exactly one member of each complement pair of $U$. Together with the matching argument this proves Lemma 3.
 
-## 3. Base cases and proof of Theorem 1
+### 3. Base cases and proof of Theorem 1
 
 For order 8 use the following set $S$. The last two columns list the lexicographically least representatives of the $R_8$-orbits of the endpoints $b0,b1$.
 
