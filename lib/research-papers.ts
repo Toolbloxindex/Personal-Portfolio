@@ -31,6 +31,67 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "grunbaum-yaakobi-regular-coverage-stage-2",
+    "title": "Slowest 2-regular graphs by edge-sampling cover-time tails and a complete-graph mean bound for sparse regular graphs",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T15:13:31.903771+00:00",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24979063",
+    "summary": "Triangles with at most one 4- or 5-cycle give the slowest 2-regular cover, and the complete graph bounds the mean for every 2-regular graph.",
+    "short_description": "Triangles with at most one 4- or 5-cycle give the slowest 2-regular cover, and the complete graph bounds the mean for every 2-regular graph.",
+    "theorem": "**Theorem 1.** At each order $n\\ge3$, the unique slowest 2-regular graph up to isomorphism consists of triangles and, if $n\\equiv1$ or $2\\pmod3$, one cycle of length $4$ or $5$, respectively. Call it $J_n$. For every 2-regular $G$ of order $n$ and integer $k\\ge0$,\n\n$$\\Pr(T_G>k)\\le\\Pr(T_{J_n}>k).$$\n\nIf $G\\not\\cong J_n$, the inequality is strict at every $k\\ge n-3$.\n\n**Theorem 2.** For every 2-regular $G$ of order $n\\ge3$, $\\mathbb E T_G\\le\\mathbb E T_{K_n}$, with equality only at $n=3$. More generally, for a $d$-regular $G$ of order $n\\ge3$ and degree $d\\ge1$, the comparison is strict whenever\n\n$$\\left(\\frac{n+1}{2}\\right)^{1/d}\\ge 1+\\frac32 H_n,\\qquad H_n=\\sum_{j=1}^n\\frac1j.$$\n\nThis criterion applies uniformly for all sufficiently large $n$ when $d$ is fixed, and when $1\\le d\\le (1-\\epsilon)\\log n/\\log\\log n$ for any fixed $0<\\epsilon<1$.",
+    "claim_note": "Written proofs and exact finite arithmetic received independent machine review. Human expert and Lean kernel verification remain pending.",
+    "aiUse": "OpenAI Codex (GPT-6 model family) assisted with the literature search, proofs, arithmetic, drafting and independent review in December 2026.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/grunbaum-yaakobi-regular-coverage-stage-2",
+    "source": "literature",
+    "source_url": "https://arxiv.org/html/2510.25305v1",
+    "sourceCredit": "Yitzchak Grunbaum and Eitan Yaakobi, §VII-B, Conjecture 2 (2025)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "05 Combinatorics",
+    "subject": "Probabilistic combinatorics",
+    "importance_tier": "C",
+    "importance_reason": "Tauraso studied this process, obtained the leading mean asymptotic and computed the mean on a single cycle. Grunbaum and Yaakobi conjectured that the full package family is slowest in mean among uniform regular families. Barak-Pelleg and Berend refuted that general assertion with three-element packages. For two-element packages, we prove the mean comparison on every 2-regular graph and on all sufficiently large graphs of each fixed degree. The mean comparison for arbitrary simple regular graphs remains open beyond the domains proved here. The 25 November 2026 Evidence Press candidate already reports exact graph comparisons through order 8 in Proposition 6.1.",
+    "scope": "special_case",
+    "status_before": "conjecture",
+    "markdownOnly": true,
+    "remainsOpen": "The unrestricted mean comparison for simple regular graphs remains open.",
+    "proofSource": "NOTE.md",
+    "compendiumCitation": "@incollection{grunbaum-yaakobi-regular-coverage-stage-2,\n  author = {Correia, Tomás},\n  title = {Slowest 2-regular graphs by edge-sampling cover-time tails and a complete-graph mean bound for sparse regular graphs},\n  booktitle = {Computational Mathematics Notes and Partial Results — 2026-12},\n  year = {2026},\n  url = {https://www.tomdco.com/research/grunbaum-yaakobi-regular-coverage-stage-2},\n  doi = {10.5281/zenodo.24979063}\n}\n",
+    "files": [
+      {
+        "label": "Exact gap table",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/grunbaum-yaakobi-regular-coverage-stage-2/data/stage2-batch-gaps.tsv"
+      },
+      {
+        "label": "Replay",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/grunbaum-yaakobi-regular-coverage-stage-2/REPLAY.md"
+      }
+    ],
+    "references": [
+      {
+        "label": "Grunbaum and Yaakobi (2025), §VII-B, Conjecture 2",
+        "url": "https://arxiv.org/html/2510.25305v1"
+      },
+      {
+        "label": "Barak-Pelleg and Berend (2026), Theorem 2.1 and Table 1",
+        "url": "https://arxiv.org/html/2606.28216v1"
+      },
+      {
+        "label": "Tauraso (2008), proof of Theorem 2.2 and §4",
+        "url": "https://cs.uwaterloo.ca/journals/JIS/VOL11/Tauraso/tauraso18.pdf"
+      },
+      {
+        "label": "Cutler and Radcliffe (2011), Lemma 4.11, Table 1 and Theorem 4.14",
+        "url": "https://doi.org/10.37236/656"
+      },
+      {
+        "label": "Evidence Press (2026), Proposition 6.1",
+        "url": "https://github.com/ipitchford/coupon-collection-extremal-laws/blob/v0.1.0-candidate/manuscript.tex"
+      }
+    ]
+  },
+  {
     "slug": "eisenbud-codimension-two-golod",
     "title": "Golodness is determined by the closed fiber between the square and cube of a height-two coordinate prime",
     "date": "2026-12-08",
