@@ -3269,17 +3269,17 @@ const papers: ResearchPaper[] = [
   },
   {
     "slug": "arbor-ehrhart-real-roots",
-    "title": "A computer-assisted proof of simple Ehrhart roots in [-1,0) for all compositions (1,b,1,d)",
+    "title": "Computer-assisted real-rootedness in [-1,0) for Ehrhart counting polynomials of all compositions (a,b,1,d)",
     "date": "2026-12-08",
-    "published_at": "2026-12-08T16:32:03.018981Z",
-    "edition": "3.0",
-    "doi": "10.5281/zenodo.24981018",
-    "summary": "Every (1,b,1,d) composition polytope with positive b and d has simple Ehrhart roots, one at −1 and the rest in (−1,0).",
-    "short_description": "Every (1,b,1,d) composition polytope with positive b and d has simple Ehrhart roots, one at −1 and the rest in (−1,0).",
-    "theorem": "Let $E_\\sigma(u)$ be the Ehrhart counting polynomial of the composition polytope $Q_\\sigma$. For every pair of positive integers $b,d$, the polynomial $E_{(1,b,1,d)}$ has $b+d+2$ simple roots. One is $-1$ and the other $b+d+1$ belong to $(-1,0)$.\n\nFor any composition $\\tau$ of weight $m$, the suffix kernel $f_\\tau(t;x)$ satisfies $f_\\tau(1-t;1-x)=(-1)^m f_\\tau(t;x)$. For every $b,c\\ge1$ and $0<t<1$, the polynomial $x\\mapsto f_{(b,c)}(t;x)$ has $b+c$ simple roots in $(0,1)$.\n\nFor every composition of at most three parts, all Ehrhart counting roots lie in $[-1,0)$. For fixed positive first two parts and any suffix of weight $m\\le7$, the quotient by the first-part binomial has $b+m$ simple roots in $(0,1)$ in the shifted variable $x=u+1$, where $b$ is the second part. At each positive suffix weight through seven, the quotients and their nonzero nonnegative linear combinations have a common strict interlacer. An exact computation covers every composition through size 18.\n\nThe edition also proves real-rootedness for arbors of height at most two with singleton internal vertices and arbitrary positive leaf weights. Adding a singleton leaf to a singleton root gives weak interlacing. The minimum size with a nonreal pair is 76 within the specified family of singleton arbors built from stars under two successive singleton vertices.",
-    "claim_note": "The four-part theorem has an independently machine-reviewed proof with exact rational sign certificates. The finite censuses use exact Python computation. Human expert verification is pending. This edition has no Lean formalization.",
-    "aiUse": "Gemini 4 Neon proposed the four-part proof and kernel reductions. OpenAI Codex (GPT-6, December 2026) rederived the retained mathematics, checked the literature, regenerated the certificates and drafted the consolidation. A separate Codex session independently reviewed the proofs and replayed the calculations. Codex assisted with publication preparation. The author takes responsibility for the content as published.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/5dc2b1054961d0bc316a59acadec572cb4ec6324/research/arbor-ehrhart-real-roots/v3.0",
+    "published_at": "2026-12-08T22:42:34.405802Z",
+    "edition": "4.0",
+    "doi": "10.5281/zenodo.24988500",
+    "summary": "The Ehrhart counting polynomial of every composition (a,b,1,d) has all roots in [−1,0), with a simple root at −1.",
+    "short_description": "The Ehrhart counting polynomial of every composition (a,b,1,d) has all roots in [−1,0), with a simple root at −1.",
+    "theorem": "Let \\(E_\\sigma(u)\\) be the Ehrhart counting polynomial of the composition polytope \\(Q_\\sigma\\). For all positive integers \\(a,b,d\\), \\(E_{(a,b,1,d)}\\) has all its roots in \\([-1,0)\\), and \\(-1\\) is simple. Dividing by \\(\\binom{a(u+1)}a\\) gives a quotient with \\(b+1+d\\) simple roots in \\((-1,0)\\). The limiting quotient as \\(a\\to\\infty\\) also has \\(b+1+d\\) simple roots in \\((-1,0)\\).\n\nThe two-part quotient and the quotient after appending a singleton strictly interlace. The same interlacing holds for their diagonal limits. At arbitrary length a finite Hilbert transform gives a recurrence for appending a singleton.\n\nThe earlier results on all three-part compositions, common strict interlacing through suffix weight seven, and the census through size 18 are included. So are the height-two arbor theorem with singleton internal vertices and arbitrary positive leaf weights, and the minimum of 76 in the specified three-parameter singleton arbor family with a nonreal pair.",
+    "claim_note": "The four-part theorem combines independently machine-reviewed written proofs with exact Bernstein certificates. The finite censuses use exact Python computation. Human expert verification is pending. This edition has no Lean formalization.",
+    "aiUse": "Gemini 4 Neon proposed the four-part beta bounds, the operator identities and the Pitman–Stanley example. OpenAI Codex (GPT-6, December 2026) rederived the proofs, supplied the limiting phase argument, regenerated the exact certificates and helped write the paper. A separate Codex session independently reviewed the proofs and replayed the calculations. Codex assisted with publication preparation. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/76a104a5fdc77e5b2432df0f98b3ca1b8a753874/research/arbor-ehrhart-real-roots/v4.0",
     "source": "literature",
     "source_url": "https://link.springer.com/article/10.1007/s00026-026-00812-2",
     "sourceCredit": "Christos A. Athanasiadis, Conjecture 1.4 (2026) and Frédéric Chapoton, Conjecture 2.2 (2025)",
@@ -3288,12 +3288,12 @@ const papers: ResearchPaper[] = [
     "subject_area": "52 Convex and discrete geometry",
     "subject": "Ehrhart theory",
     "importance_tier": "B",
-    "importance_reason": "Partial progress on Athanasiadis’s Conjecture 1.4. Theorem 8 proves the simple root claim for every composition (1,b,1,d) with positive b and d.",
+    "importance_reason": "Theorem 11 proves the counting-root assertion of Athanasiadis’s Conjecture 1.4 for every composition (a,b,1,d) with positive a, b and d.",
     "scope": "partial",
     "status_before": "conjecture",
-    "remainsOpen": "Athanasiadis’s conjecture remains open for unrestricted compositions and for the family (a,b,1,d) with arbitrary positive leading part. The size-76 minimum is for the stated singleton-arbor family.",
+    "remainsOpen": "Athanasiadis’s conjecture remains open for unrestricted compositions, including the general family (a,b,2,d). The size-76 minimum is for the stated singleton-arbor family.",
     "proofSource": "PROOF.md",
-    "keywords": "Simple Ehrhart roots for four-part compositions (1,b,1,d), Ehrhart polynomials, integer compositions, arbor polytopes, polynomial interlacing, Bernstein certificates, lattice point enumeration",
+    "keywords": "Real Ehrhart counting roots for four-part compositions (a,b,1,d), Ehrhart polynomials, integer compositions, arbor polytopes, polynomial interlacing, Bernstein certificates, lattice point enumeration",
     "references": [
       {
         "label": "Christos A. Athanasiadis, equation (1) and Conjecture 1.4",
@@ -3322,16 +3322,20 @@ const papers: ResearchPaper[] = [
       {
         "label": "Tomás Correia, second edition, Theorems 1–7 and Proposition 8 (8 December 2026)",
         "url": "https://doi.org/10.5281/zenodo.24960790"
+      },
+      {
+        "label": "Tomás Correia, third edition, Theorems 1–10 and Proposition 11 (8 December 2026)",
+        "url": "https://doi.org/10.5281/zenodo.24981018"
       }
     ],
     "files": [
       {
         "label": "Arithmetic replay",
-        "url": "https://zenodo.org/records/24981018/files/arbor-ehrhart-real-roots-v3-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24988500/files/arbor-ehrhart-real-roots-v4-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/24981018/files/arbor-ehrhart-real-roots-v3-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24988500/files/arbor-ehrhart-real-roots-v4-sources.tar.gz?download=1"
       }
     ]
   },
