@@ -31,6 +31,70 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "chen-cheraghchi-folded-rs-list-recovery",
+    "title": "The sharp list-recovery radius for folded Reed–Solomon codes with input three and output eight",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T19:44:14.039842Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24985379",
+    "summary": "For 0 < R < 1/2, folded Reed–Solomon codes have sharp asymptotic radius 2/3 − 4R/3 with input lists of size at most three and output cap eight.",
+    "short_description": "For 0 < R < 1/2, folded Reed–Solomon codes have sharp asymptotic radius 2/3 − 4R/3 with input lists of size at most three and output cap eight.",
+    "theorem": "The Chen–Zhang conjecture asks when folded Reed–Solomon codes attain the radius predicted by the generalized Singleton bound. For input lists of size at most three and output cap eight, the sharp asymptotic radius is $2/3-4R/3$ at every rate $0<R<1/2$.\n\nFor every appropriate evaluation tuple and folding parameter $s\\ge8$, the mean relative error of nine distinct degree-$<k$ messages against any such table is at least $2/3-4(k-1)/(3n(s-7))$. Here appropriate means that the $sn$ unfolded evaluation points are distinct and the folding multiplier generates the multiplicative group. The average-radius guarantee holds at $2/3-4R/3-\\varepsilon$ for $\\varepsilon>0$ when this radius is nonnegative and $s\\ge\\max(8,7+\\lceil14/(3\\varepsilon)\\rceil)$. A grid of nine messages shows asymptotic sharpness even for ordinary list recovery. The proof also gives nonnegative weights of total dimension cost at most twelve for every nine-point configuration over any field, bounding the population of any three fibers by three plus the weighted kernel intersection dimensions. The grid attains the uniform cost twelve.",
+    "claim_note": "Written proof with independent AI review and exact finite cross-checks. Human expert review and Lean verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, session variant unreported, December 2026) searched the literature, developed the proof, drafted the exposition and implemented the finite replays. A separate Codex session reviewed the exact proof and wrote an independent checker. A further Codex session prepared the paper and release. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/8c476825f2e78c92e3679ad5acedb5d75f3c7b65/research/chen-cheraghchi-folded-rs-list-recovery",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/2611.30030v1#page=2",
+    "sourceCredit": "Yeyuan Chen and Zihan Zhang, Conjecture 3.6 (2025). Yeyuan Chen, Mahdi Cheraghchi, King-Siong Si and Zihan Zhang, Conjecture 1.1 (2026).",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "94 Information and communication, circuits",
+    "subject": "Coding theory",
+    "importance_tier": "B",
+    "importance_reason": "The paper proves the sharp positive-radius input-three, output-eight family of the Chen–Zhang list-recovery conjecture.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The sharp asymptotic radius is for input lists of size at most three, output cap eight, and 0 < R < 1/2. The average-radius guarantee uses positive slack. Other input and output sizes and recovery at the exact limiting radius for fixed finite folding are outside this result.",
+    "proofSource": "PROOF.md",
+    "keywords": "folded Reed–Solomon codes, list recovery, average-radius list recovery, folded Wronskian, subspace designs",
+    "references": [
+      {
+        "label": "Yeyuan Chen and Zihan Zhang (2025), Theorem 3.1 and Conjecture 3.6",
+        "url": "https://arxiv.org/pdf/2408.15925v3#page=19"
+      },
+      {
+        "label": "Yeyuan Chen, Mahdi Cheraghchi, King-Siong Si and Zihan Zhang (2026), Conjecture 1.1 and Corollary 2.5",
+        "url": "https://arxiv.org/pdf/2611.30030v1#page=2"
+      },
+      {
+        "label": "Joshua Brakensiek, Yeyuan Chen, Manik Dhar and Zihan Zhang (2026), Theorems 1.6 and 4.1 and Remark 4.8",
+        "url": "https://arxiv.org/pdf/2510.13775v2#page=12"
+      },
+      {
+        "label": "Scott Schubr (20 November 2026), Theorems 1.3 and 1.5 and Lemma 2.9",
+        "url": "https://doi.org/10.5281/zenodo.24406130"
+      },
+      {
+        "label": "Scott Schubr (3 December 2026), Definition 1.3 and Theorem 1.4",
+        "url": "https://doi.org/10.5281/zenodo.24785092"
+      },
+      {
+        "label": "Lynn Harold Loomis and Hassler Whitney (1949), Theorem 2, p. 961",
+        "url": "https://doi.org/10.1090/S0002-9904-1949-09320-5"
+      }
+    ],
+    "files": [
+      {
+        "label": "Exact finite replay",
+        "url": "https://zenodo.org/records/24985379/files/chen-cheraghchi-folded-rs-list-recovery-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24985379/files/chen-cheraghchi-folded-rs-list-recovery-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "liu-prasad-unipotent-restriction",
     "title": "The Liu–Prasad criterion for finite U(3) and SU(3) at q > 2 and for Sp(4) and GSp(4) at odd q > 3",
     "date": "2026-12-08",
