@@ -31,6 +31,59 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "vinzant-valuated-delta-matroids",
+    "title": "Principal-minor valuations form a valuated delta-matroid when A + A* has rank at most one",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T22:24:10.758397Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24988265",
+    "summary": "Principal-minor valuations form a valuated delta-matroid whenever the matrix plus its conjugate transpose has rank at most one.",
+    "short_description": "Principal-minor valuations form a valuated delta-matroid whenever the matrix plus its conjugate transpose has rank at most one.",
+    "theorem": "Let $K$ have a real-valued nonarchimedean valuation $\\nu$ and a valuation-preserving automorphic involution. If $A\\in K^{n\\times n}$ satisfies $\\operatorname{rank}(A+A^*)\\leq 1$, then $S\\mapsto\\nu(\\det A[S,S])$ is a valuated $\\Delta$-matroid. Here $A^*$ is the conjugate transpose. The theorem covers both rank-one matrix perturbations and yields the transversal-minor result for maximal isotropic subspaces in odd-dimensional nondegenerate Hermitian spaces of maximal Witt index with a nontrivial involution.",
+    "claim_note": "Machine-reviewed only. The complete algebraic proof received independent AI review. The accompanying Lean formalization checks the theorem and corollaries in the minimizing-family formulation.",
+    "aiUse": "OpenAI Codex (GPT-6, December 2026) developed and drafted the proof, ran the exact-arithmetic checks and prepared the release. Gemini independently reviewed the proof and replayed the arithmetic checks. Gemini also wrote and audited the Lean formalization.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/4a146ae15a3930aac506c3dd284516eeb41f9001/research/vinzant-valuated-delta-matroids",
+    "source": "literature",
+    "source_url": "https://doi.org/10.5802/alco.512",
+    "sourceCredit": "Nathan Cheung, Tracy Chin, Gaku Liu and Cynthia Vinzant, Conjectures 6.14, 6.17 and 7.3 (2026)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "05 Combinatorics",
+    "subject": "Valuated delta-matroids",
+    "importance_tier": "A",
+    "importance_reason": "Settles Conjectures 6.14, 6.17 and 7.3 of Cheung, Chin, Liu and Vinzant by principal pivot and reduction.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "The odd-dimensional Hermitian corollary assumes maximal Witt index and a nontrivial involution. Human specialist review is pending.",
+    "proofSource": "PROOF.md",
+    "keywords": "valuated delta-matroids, principal minors, Hermitian matrices, principal pivot, nonarchimedean valuation",
+    "certificateSha256": "f924d4d930fbfb80bfac1aa4d67c0688e84d44515a6fd64d52cb236da897f0d6",
+    "references": [
+      {
+        "label": "Cheung, Chin, Liu and Vinzant, Conjectures 6.14, 6.17 and 7.3",
+        "url": "https://doi.org/10.5802/alco.512"
+      },
+      {
+        "label": "Rincón, Sections 4 and 5, isotropical linear spaces and valuated delta-matroids",
+        "url": "https://doi.org/10.1016/j.jcta.2011.08.001"
+      },
+      {
+        "label": "Chin, Theorem 4.1, coefficient valuations over complex Puiseux series",
+        "url": "https://arxiv.org/abs/2609.13501v1"
+      }
+    ],
+    "files": [
+      {
+        "label": "Lean and arithmetic verification",
+        "url": "https://zenodo.org/records/24988265/files/vinzant-valuated-delta-matroids-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24988265/files/vinzant-valuated-delta-matroids-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "galuppi-tensor-eigenvalue-multiplicity",
     "title": "Tensor eigenvalue multiplicity is at least the scheme-theoretic span dimension",
     "date": "2026-12-08",
