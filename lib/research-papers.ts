@@ -853,17 +853,17 @@ const papers: ResearchPaper[] = [
   },
   {
     "slug": "kohn-polynomial-composition-independence",
-    "title": "Six is the sharp generic outer-degree threshold for triples of polynomial inputs of total degree at most two (computer-assisted)",
+    "title": "Outer degree eight suffices for linear independence of three polynomial compositions at every fixed input-degree cap (computer-assisted)",
     "date": "2026-12-08",
-    "published_at": "2026-12-08T11:12:09.805510Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.24971872",
-    "summary": "Six is the sharp generic outer degree for linearly independent compositions of three distinct nonconstant inputs of total degree at most two.",
-    "short_description": "Six is the sharp generic outer degree for linearly independent compositions of three distinct nonconstant inputs of total degree at most two.",
-    "theorem": "For each integer $r\\ge 6$ there is a nonempty Zariski open $U_r$ defined over $\\mathbb Q$ in the space of degree-$r$ outer polynomials. For every extension $L/K$ of characteristic-zero fields, every $\\sigma\\in U_r(K)$, every $n\\ge1$, and every triple of pairwise distinct nonconstant polynomials in $L[t_1,\\ldots,t_n]$ of total degree at most two, the three compositions are linearly independent over $L$. The open meets $\\sigma(0)=0$. In each of outer degrees four and five over algebraically closed characteristic-zero fields, a nonempty open admits dependent triples with distinct nonconstant affine inputs and three nonzero weights. Substitution of any common nonconstant polynomial into the affine inputs gives the same upper and lower conclusions for triples $a_i h+b_i$ with $a_i\\ne0$ and distinct $(a_i,b_i)$.",
-    "claim_note": "Written proof with exact rational certificate checks and independent AI review. Human expert review and Lean kernel verification are pending.",
-    "aiUse": "OpenAI Codex (GPT-6, serving variant unspecified) developed the proofs, searched the literature, implemented the exact checks and prepared the paper and website summary. Gemini 4 Neon independently reviewed the proofs and recomputed key checks. The author takes responsibility for the content as published.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/aa53eaaf2ce02372e4635966eb9c2ae07eb6c80e/research/kohn-polynomial-composition-independence",
+    "published_at": "2026-12-08T17:27:56.986539Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.24982371",
+    "summary": "Outer degree eight suffices at every fixed input-degree cap to make three compositions with distinct nonconstant polynomial inputs linearly independent.",
+    "short_description": "Outer degree eight suffices at every fixed input-degree cap to make three compositions with distinct nonconstant polynomial inputs linearly independent.",
+    "theorem": "For each $r\\ge8$ and every fixed integer $M\\ge1$, there is a nonempty Zariski open defined over $\\mathbb Q$ of degree-$r$ outer polynomials $\\sigma$. Over every extension $L/K$ of characteristic-zero fields, each $\\sigma$ in its $K$-points makes $\\sigma(p_1),\\sigma(p_2),\\sigma(p_3)$ linearly independent over $L$ for every triple of pairwise distinct nonconstant multivariate polynomial inputs over $L$ of total degree at most $M$. The open meets $\\sigma(0)=0$ and may depend on $M$. Over $\\mathbb C$, very general outers work at all input degrees, also within $\\sigma(0)=0$.\n\nSix is the sharp eventual generic threshold for triples of inputs of total degree at most three and, without a cap, for triples with $1,p_1,p_2,p_3$ linearly dependent. The upper opens also meet $\\sigma(0)=0$. The affine lower examples in degrees four and five are over algebraically closed characteristic-zero fields. For origin-passing affine inputs and outers, the sharp threshold is three.\n\nFor every $r\\ge24$, the rational Morse polynomial $(z-1)^r-r^{-r}(z-r)^r$ vanishes at zero and separates all distinct nonconstant polynomial triples in characteristic zero at arbitrary input degrees. For $r\\ge25$, its projective separated surface is Kobayashi hyperbolic exactly when the three weights, their pair sums and their total sum are all nonzero.",
+    "claim_note": "The written proofs and exact arithmetic checks received independent AI review. Human expert review and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, serving variant unspecified) developed the first edition and planar proof, proved the degree-eight extension, tightened the proofs, and prepared the replay and edition. Google Gemini (reported as Gemini 4 Neon) independently reviewed the first edition and developed the cubic, degree-nine and explicit-witness arguments underlying the new proofs. A separate AI review checked the consolidated proofs and independently recomputed key exact certificates. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/83fef5d1ed443e271b688fe66d5a61966b7bb7bb/research/kohn-polynomial-composition-independence/v2",
     "source": "arxiv",
     "source_url": "https://arxiv.org/html/2608.27113v1#S1",
     "sourceCredit": "Kathlén Kohn, Giovanni Luca Marchetti, Alex Massarenti and Massimiliano Mella, Conjecture 1.2 (27 August 2026)",
@@ -872,12 +872,12 @@ const papers: ResearchPaper[] = [
     "subject_area": "14 Algebraic geometry",
     "subject": "Polynomial composition",
     "importance_tier": "B",
-    "importance_reason": "For triples of inputs of total degree at most two, this improves Chang and Hendi’s sufficient outer degree of 13 to the sharp threshold of six.",
+    "importance_reason": "For each fixed input-degree cap, this lowers the sufficient outer degree for triples from 13 to eight on the polynomial domain of Chang and Hendi, Theorem 1.1.",
     "scope": "partial",
     "status_before": "conjecture",
-    "remainsOpen": "Conjecture 1.2 for triples with unbounded input degrees remains open.",
+    "remainsOpen": "A single Zariski open that separates all triples at arbitrary input degrees remains open in Conjecture 1.2.",
     "proofSource": "PROOF.md",
-    "keywords": "polynomial composition, linear independence, quadratic polynomials, Zariski open, critical values, polynomial neural networks",
+    "keywords": "polynomial composition, linear independence, Zariski open, critical values, Morse polynomials, Kobayashi hyperbolicity",
     "references": [
       {
         "label": "Kathlén Kohn, Giovanni Luca Marchetti, Alex Massarenti and Massimiliano Mella (2026), Conjecture 1.2, §2.1, Proposition 2.1 and Theorem 2.5",
@@ -890,16 +890,32 @@ const papers: ResearchPaper[] = [
       {
         "label": "The Stacks Project, Morphisms of Schemes, Theorem 29.23.3 (Chevalley's theorem)",
         "url": "https://stacks.math.columbia.edu/tag/054K"
+      },
+      {
+        "label": "The Stacks Project, Riemann–Hurwitz, Section 53.12",
+        "url": "https://stacks.math.columbia.edu/tag/0C1B"
+      },
+      {
+        "label": "Newman and Slater, Section 3",
+        "url": "https://doi.org/10.1016/0022-314X(79)90027-1"
+      },
+      {
+        "label": "Shiffman and Zaidenberg, proof of Theorem 1",
+        "url": "https://arxiv.org/pdf/math/0101126v1#page=3"
+      },
+      {
+        "label": "Correia, first edition, Theorems 1 and 2 (8 December 2026)",
+        "url": "https://doi.org/10.5281/zenodo.24971872"
       }
     ],
     "files": [
       {
         "label": "Exact certificate replay",
-        "url": "https://zenodo.org/records/24971872/files/kohn-polynomial-composition-independence-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24982371/files/kohn-polynomial-composition-independence-v2-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/24971872/files/kohn-polynomial-composition-independence-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24982371/files/kohn-polynomial-composition-independence-v2-sources.tar.gz?download=1"
       }
     ]
   },
