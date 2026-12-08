@@ -31,6 +31,74 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "dvorakova-rich-repetition-threshold",
+    "title": "A computer-assisted construction of a five-letter rich word with critical exponent 35/17",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T08:10:23.263836Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24967752",
+    "summary": "An explicit infinite rich word on five letters lowers the repetition-threshold upper bound to 35/17.",
+    "short_description": "An explicit infinite rich word on five letters lowers the repetition-threshold upper bound to 35/17.",
+    "theorem": "The explicit infinite word $z=\\pi(u_{10})$ is rich, uses all five letters and has critical exponent $35/17$. Thus $\\operatorname{RT}(\\mathcal C_5)\\le 35/17<E^*(u_9)$.",
+    "claim_note": "Proof by exact computation with independent machine review. Human expert and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6 family, 8 December 2026) conducted the projection search, wrote the two replay implementations and drafted and prepared the paper. Gemini 4 Neon independently reviewed the argument and recomputed the decisive finite checks. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/00e844d20e7043fc3dafd5362aac528a488b8947/research/dvorakova-rich-repetition-threshold",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2611.13676v1",
+    "sourceCredit": "Ľubomíra Dvořáková, Lucas Mol and Edita Pelantová, Conjecture 1.1 (2026), restating Dvořáková and Pelantová, Conjecture 3 (2026)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics",
+    "subject": "Combinatorics on words",
+    "importance_tier": "B",
+    "importance_reason": "An explicit five-letter rich word has critical exponent 35/17. It improves Wu’s upper bound and lies strictly below the value predicted by Dvořáková, Mol and Pelantová in Conjecture 1.1.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The exact repetition threshold for infinite five-letter rich words remains open.",
+    "proofSource": "PROOF.md",
+    "keywords": "five-letter rich words, combinatorics on words, repetition threshold, critical exponent, bispecial factors, return words",
+    "references": [
+      {
+        "label": "Ľubomíra Dvořáková and Edita Pelantová (2026), Theorem 4(3) and Conjecture 3",
+        "url": "https://doi.org/10.37236/14600"
+      },
+      {
+        "label": "Ľubomíra Dvořáková, Lucas Mol and Edita Pelantová (2026), Conjecture 1.1 and Corollary 1.6",
+        "url": "https://arxiv.org/abs/2611.13676v1"
+      },
+      {
+        "label": "James D. Currie, Lucas Mol and Narad Rampersad (2020), Theorem 1",
+        "url": "https://arxiv.org/abs/1908.03169v4"
+      },
+      {
+        "label": "James D. Currie, Lucas Mol and Jarkko Peltomäki (2025), Theorems 1.1 and 1.2",
+        "url": "https://arxiv.org/abs/2409.12068v2"
+      },
+      {
+        "label": "Qianghao Wu (2026), Theorem 2, Table 1 and Sections 2–4",
+        "url": "https://doi.org/10.5281/zenodo.24580785"
+      },
+      {
+        "label": "Ľubomíra Dvořáková, Karel Klouda and Edita Pelantová (2025), equation (7) and Theorem 24",
+        "url": "https://arxiv.org/abs/2409.06849v1"
+      },
+      {
+        "label": "Francesco Dolce, Ľubomíra Dvořáková and Edita Pelantová (2023), Theorem 3",
+        "url": "https://arxiv.org/abs/2108.07503v2"
+      }
+    ],
+    "files": [
+      {
+        "label": "Exact verification replay",
+        "url": "https://zenodo.org/records/24967752/files/dvorakova-rich-repetition-threshold-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24967752/files/dvorakova-rich-repetition-threshold-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "branden-upper-uniform-tn-poset",
     "title": "Total nonnegativity for duals of upper combinatorially uniform generalized paving lattices over perfect matroid designs",
     "date": "2026-12-08",
