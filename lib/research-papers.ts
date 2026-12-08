@@ -31,6 +31,66 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "bianchi-hilbert-scheme-cohomology-relations",
+    "title": "The largest minimal relation norm for the Hilbert scheme of d plane points is d",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T18:02:37.763417Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24983197",
+    "summary": "For d ≥ 2 plane points, the largest minimal relation norm in rational Hilbert scheme cohomology is d, attained twice for even d ≥ 4 and once otherwise.",
+    "short_description": "For d ≥ 2 plane points, the largest minimal relation norm in rational Hilbert scheme cohomology is d, attained twice for even d ≥ 4 and once otherwise.",
+    "theorem": "Let $r_{d,n}$ count the norm-$n$ minimal generating relations for the generators $\\gamma_2,\\ldots,\\gamma_{\\lfloor d/2\\rfloor+1}$ of $H^*(\\operatorname{Hilb}^d(\\mathbb C^2);\\mathbb Q)$. Norm is half the cohomological degree. For every $d\\ge2$, $r_{d,n}=0$ when $n>d$. In norm $d$, $r_{d,d}=2$ for even $d\\ge4$ and $r_{d,d}=1$ for odd $d\\ge3$ or $d=2$.",
+    "claim_note": "Written proof with independent machine review and exact finite cross-checks. Human expert review and Lean verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, 8 December 2026) retrieved the literature, developed the proof, wrote the arithmetic checks and drafted the manuscript. A separate Codex session reviewed the proof and wrote the independent checker. A further Codex session prepared the paper and release. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/d56e774f31c17e1d792cdd73c91b2aa8c311425a/research/bianchi-hilbert-scheme-cohomology-relations",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/2201.13353v2#page=22",
+    "sourceCredit": "Andrea Bianchi, Alexander Mangulad Christgau and Jonathan Sejr Pedersen, Conjecture 6.2 (2023)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "14 Algebraic geometry",
+    "subject": "Algebraic combinatorics",
+    "importance_tier": "B",
+    "importance_reason": "Partial progress on Bianchi, Christgau and Pedersen’s Conjecture 6.2. The paper proves the sharp norm bound, gives the exact count at that norm and settles the slope-two offsets at or above that edge.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The paper settles the norm bound and slope-two stabilization for offsets at or above the top edge. The slope-two offsets below that edge are outside its scope. The slope-one and total-count assertions are outside this paper.",
+    "proofSource": "PROOF.md",
+    "keywords": "minimal relations in plane Hilbert scheme cohomology, Hilbert schemes, Farahat–Higman algebra, symmetric groups, Lagrange inversion",
+    "references": [
+      {
+        "label": "Andrea Bianchi, Alexander Mangulad Christgau and Jonathan Sejr Pedersen (2023), §6.1, Conjecture 6.2",
+        "url": "https://arxiv.org/pdf/2201.13353v2#page=22"
+      },
+      {
+        "label": "Manfred Lehn and Christoph Sorger (2001), Theorem 1.1 and §2",
+        "url": "https://arxiv.org/pdf/math/0009131v2"
+      },
+      {
+        "label": "Ian P. Goulden and David M. Jackson (1992), Theorem 2.2",
+        "url": "https://www-users.cse.umn.edu/~reiner/Classes/Math8680Fall2014Papers/GouldenJacksonOnCacti.pdf#page=3"
+      },
+      {
+        "label": "Jean-Christophe Novelli and Jean-Yves Thibon (2022), §1 and Theorem 1.2",
+        "url": "https://arxiv.org/pdf/2106.08257v2"
+      },
+      {
+        "label": "Jean-Yves Thibon (2026), §§3.2 and 3.4",
+        "url": "https://arxiv.org/pdf/2612.09716v1"
+      }
+    ],
+    "files": [
+      {
+        "label": "Exact arithmetic replay",
+        "url": "https://zenodo.org/records/24983197/files/bianchi-hilbert-scheme-cohomology-relations-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24983197/files/bianchi-hilbert-scheme-cohomology-relations-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "cameron-tournament-idempotent-length",
     "title": "A computer-assisted proof of the exact idempotent word diameter of the tournament πₙ",
     "date": "2026-12-08",
