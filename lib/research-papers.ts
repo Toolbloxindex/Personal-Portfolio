@@ -300,17 +300,17 @@ const papers: ResearchPaper[] = [
   },
   {
     "slug": "finite-metabelian-automorphism-norm-gap",
-    "title": "A uniform automorphism-norm gap for finite metabelian groups",
-    "date": "2026-12-07",
-    "published_at": "2026-12-07T17:13:54.502430Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.24946031",
-    "summary": "For a finite metabelian group, a proper automorphism norm of length n takes nonidentity values on at least a 2⁻ⁿ fraction of the group.",
-    "short_description": "For a finite metabelian group, a proper automorphism norm of length n takes nonidentity values on at least a 2⁻ⁿ fraction of the group.",
-    "theorem": "Let $n\\ge2$, let $H$ be a finite metabelian group, and let $\\phi\\in\\operatorname{Aut}(H)$ satisfy $\\phi^n=\\mathrm{id}$. If the ordered norm $N(x)=x\\phi(x)\\cdots\\phi^{n-1}(x)$ takes a nonidentity value, then\n$$\n\\frac{|\\{x\\in H:N(x)=1\\}|}{|H|}\\le 1-2^{-n}.\n$$\nFor finite metabelian $G$, if $H_n(G)=\\langle g\\in G:g^n\\ne1\\rangle$ is nontrivial, then $|G:H_n(G)|\\le2^n$.",
-    "claim_note": "Written proof with independent AI mathematical review. GAP and Python checked finite examples and identities. Lean verification and human expert review are pending.",
-    "aiUse": "OpenAI Codex (GPT-6 family, 7 December 2026) developed the proof, code and exposition. A separate Codex session checked the proof and wrote the independent finite tests. A further Codex session prepared the paper and release. The author takes responsibility for the content as published.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/534ab1d4c478e3ee1dff8d5c3b9a5b3d62326719/research/finite-metabelian-automorphism-norm-gap",
+    "title": "Uniform automorphism-norm gaps for finite metabelian and nilpotent groups, with normal Sylow cases at six",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T00:27:36.622745Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.24958752",
+    "summary": "The paper bounds the proportion of automorphism-norm roots in finite metabelian and nilpotent groups and in several classes with a normal Sylow subgroup.",
+    "short_description": "The paper bounds the proportion of automorphism-norm roots in finite metabelian and nilpotent groups and in several classes with a normal Sylow subgroup.",
+    "theorem": "For an automorphism $\\phi$ of a finite group $H$ with $\\phi^n=1$, the length-$n$ norm sends $x$ to $x\\phi(x)\\cdots\\phi^{n-1}(x)$. A norm is proper if it takes a nonidentity value.\n\n- On a finite metabelian group a proper norm has root proportion at most $1-2^{-n}$. The index of a nontrivial generalized Hughes–Thompson subgroup is at most $2^n$ in that class.\n- On every finite nilpotent group the norm-root proportion is the product of the prime-power norm-root proportions on specified fixed subgroups of its Sylow factors. At six it is at most $7/8$ for a proper norm. In any profinite group with an open pronilpotent subgroup, a positive-measure set of sixth roots contains an open normal subgroup coset.\n- At six the proper root proportion is at most $255/256$ with a normal Sylow 3-subgroup. With a normal Sylow 2-subgroup $P$, it is at most $107/108$ if the Sylow 3-subgroups of $C_{H/P}(\\bar\\phi^3)$ are abelian.\n- With a normal Sylow 2-subgroup $P$, the bound is $11/12$ if all elements of 3-power order in the external extension $H\\rtimes C_6$ centralize $P'$. Cyclic $P'$ suffices, and the bound improves to $7/8$ if $P$ is abelian. A solvable group of order $2^{18}\\cdot 27$ has a proper ordinary sixth-root proportion of $989/1024$, so the bound $11/12$ can fail without the centralizer condition.",
+    "claim_note": "The written proofs have independent AI mathematical review. GAP and Python verify finite examples and identities. Human expert and Lean verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6) developed the proofs, searched the literature and prepared the exposition and finite checks. Google Gemini independently reviewed the proofs and supplied the example after Theorem 5. Codex checked its sixth-power count with a separate program. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/1ea34cc26643a401bd029864b49f122906722bf3/research/finite-metabelian-automorphism-norm-gap/editions/2.0",
     "source": "arxiv",
     "source_url": "https://arxiv.org/pdf/1401.0300v51#page=178",
     "sourceCredit": "Alireza Abdollahi and Meisam Soleimani Malekan, Kourovka Notebook Problem 21.1 (2026)",
@@ -319,42 +319,46 @@ const papers: ResearchPaper[] = [
     "subject_area": "20 Group theory",
     "subject": "Probabilistic group theory",
     "importance_tier": "B",
-    "importance_reason": "Partial progress on Kourovka Notebook Problem 21.1(a). The proof gives a uniform norm gap for every finite metabelian group.",
+    "importance_reason": "Partial progress on Kourovka Notebook Problem 21.1(a), with uniform norm gaps for several finite group classes.",
     "scope": "partial",
     "status_before": "open_problem",
-    "remainsOpen": "The theorem applies to finite metabelian groups. The unrestricted norm gaps at five and six and the index-to-gap implication in Problem 21.1(b) remain open.",
+    "remainsOpen": "The unrestricted automorphism-norm gap at six, including the case of all finite solvable groups, and the index-to-gap implication remain open.",
     "proofSource": "PROOF.md",
-    "keywords": "metabelian automorphism norms, finite metabelian groups, power equations, splitting automorphisms, Kourovka Notebook Problem 21.1, Hughes–Thompson subgroups",
+    "keywords": "sixth norm roots in finite groups, automorphism norms, finite metabelian groups, finite nilpotent groups, Sylow subgroups, profinite groups",
     "references": [
       {
-        "label": "Kourovka Notebook, 21st edition, Problem 21.1, p. 178",
+        "label": "Kourovka Notebook, Problem 21.1(a), p. 178",
         "url": "https://arxiv.org/pdf/1401.0300v51#page=178"
       },
       {
-        "label": "Abdollahi and Soleimani Malekan, Questions 1.5–1.6 and Proposition 1.4, p. 73",
+        "label": "Kourovka Notebook, Problem 14.53, p. 80",
+        "url": "https://arxiv.org/pdf/1401.0300v51#page=80"
+      },
+      {
+        "label": "Abdollahi and Soleimani Malekan, Question 1.6, p. 73",
         "url": "https://www.advgrouptheory.com/journal/Volumes/13/AbdollahiMalekan.pdf#page=3"
       },
       {
-        "label": "Lévai and Pyber, Conjecture 3",
-        "url": "https://link.springer.com/article/10.1007/s000130050466"
-      },
-      {
-        "label": "Kionke, Otmen, Toti, Vannacci, and Weigel, Theorem A and §1.2",
-        "url": "https://arxiv.org/html/2507.19086v2#S1.SS2"
-      },
-      {
-        "label": "Soleimani Malekan, Theorem 3.3, p. 66",
+        "label": "Soleimani Malekan, Theorem 3.3 and Remark 3.4, p. 66",
         "url": "https://www.advgrouptheory.com/journal/Volumes/23/Malekan.pdf#page=4"
+      },
+      {
+        "label": "Lévai and Pyber, Conjecture 3",
+        "url": "https://doi.org/10.1007/s000130050466"
+      },
+      {
+        "label": "Correia, first edition, Theorem 1 and Corollary 2",
+        "url": "https://doi.org/10.5281/zenodo.24946031"
       }
     ],
     "files": [
       {
         "label": "Finite verification replay",
-        "url": "https://zenodo.org/records/24946031/files/finite-metabelian-automorphism-norm-gap-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24958752/files/finite-metabelian-automorphism-norm-gap-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/24946031/files/finite-metabelian-automorphism-norm-gap-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24958752/files/finite-metabelian-automorphism-norm-gap-sources.tar.gz?download=1"
       }
     ]
   },
