@@ -31,6 +31,78 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "liu-prasad-unipotent-restriction",
+    "title": "The Liu–Prasad criterion for finite U(3) and SU(3) at q > 2 and for Sp(4) and GSp(4) at odd q > 3",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T19:28:26.138628Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24985025",
+    "summary": "The Liu–Prasad criterion holds for all p-subgroups in U(3) and SU(3) at q > 2 and in Sp(4) and GSp(4) at odd q > 3.",
+    "short_description": "The Liu–Prasad criterion holds for all p-subgroups in U(3) and SU(3) at q > 2 and in Sp(4) and GSp(4) at odd q > 3.",
+    "theorem": "For every irreducible generic complex representation $\\pi$, every $p$-subgroup $N$ and every linear character $\\psi$, some rational adjoint twist gives $(\\pi^a)_{N,\\psi}\\ne 0$ unless a proper rational parabolic has radical with rational points $R\\le N$, $\\psi|_R=1$ and $\\pi_R=0$. This holds in $\\mathrm U_3(q)$ and $\\mathrm{SU}_3(q)$ for $q>2$, and in $\\mathrm{Sp}_4(q)$ and $\\mathrm{GSp}_4(q)$ for odd $q>3$. It fails at $q=2$ and $q=3$, respectively. Both restriction identities hold in the unitary groups for every finite-dimensional complex representation at every $q$.",
+    "claim_note": "Written proofs with independent machine review and exact computational cross-checks. Human expert review and Lean kernel verification remain pending.",
+    "aiUse": "OpenAI Codex (GPT-6 family, 8 December 2026) assisted with the mathematical analysis, implementation and exposition. A separate OpenAI Codex session independently reviewed the proofs and wrote the independent checks. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/9b76dacdfe12369afb9dcae050d335816881bd0f/research/liu-prasad-unipotent-restriction",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/2611.39867v1#page=2",
+    "sourceCredit": "Dongwen Liu and Dipendra Prasad (2026), Conjecture 1.1, p. 2, and Conjectures 10.2–10.3, p. 22",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "20 Group theory and generalizations",
+    "subject": "Representation theory of finite groups",
+    "importance_tier": "B",
+    "importance_reason": "Proves the proper-parabolic criterion for all p-subgroups in two finite group families and both restriction identities for the dimension-three unitary groups.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The results cover the stated finite groups. The symplectic case in characteristic two, the local-field cases and the remaining reductive families are outside the scope of this paper.",
+    "proofSource": "PROOF.md",
+    "keywords": "twisted Jacquet modules, finite unitary groups, finite symplectic groups, Whittaker characters, Siegel radical, character restriction",
+    "references": [
+      {
+        "label": "Dongwen Liu and Dipendra Prasad (2026), Conjecture 1.1 and Theorem 1.4, p. 2",
+        "url": "https://arxiv.org/pdf/2611.39867v1#page=2"
+      },
+      {
+        "label": "Liu and Prasad, equations (10.1) and (10.2), p. 22",
+        "url": "https://arxiv.org/pdf/2611.39867v1#page=22"
+      },
+      {
+        "label": "Jonathan Cohen (2026), Proposition 3.1 and Table 1, pp. 3–4",
+        "url": "https://ems.press/content/serial-article-files/52071#page=4"
+      },
+      {
+        "label": "S. Yu. Orevkov (2013), §4.1, pp. 242–243",
+        "url": "https://www.numdam.org/item/10.5802/afst.1371.pdf#page=24"
+      },
+      {
+        "label": "François Digne, Gustav I. Lehrer and Jean Michel (1992), Theorem 2.9, p. 162",
+        "url": "https://doi.org/10.1515/crll.1992.425.155"
+      },
+      {
+        "label": "Serge Lang (1956), Theorem 1 and corollary, p. 557",
+        "url": "https://doi.org/10.2307/2372673"
+      },
+      {
+        "label": "Ken-ichi Shinoda (1982), Table 5",
+        "url": "https://doi.org/10.1080/00927878208822782"
+      },
+      {
+        "label": "Mirko Andreas Rösner (2016), Tables A.2–A.3, pp. 112–113",
+        "url": "https://d-nb.info/1180615417/34#page=120"
+      }
+    ],
+    "files": [
+      {
+        "label": "Exact arithmetic checks",
+        "url": "https://zenodo.org/records/24985025/files/liu-prasad-unipotent-restriction-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24985025/files/liu-prasad-unipotent-restriction-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "buczynski-hyperplane-apolar-hilbert",
     "title": "Compressed apolar algebras of general arrangements of six or more lines",
     "date": "2026-12-08",
