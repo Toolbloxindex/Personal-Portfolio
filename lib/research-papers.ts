@@ -622,17 +622,17 @@ const papers: ResearchPaper[] = [
   },
   {
     "slug": "berestycki-romik-percolation-dyadic",
-    "title": "A computer-assisted proof of dyadic integrality at offsets four and five of the half-plane percolation kernel",
+    "title": "Dyadic integrality of every entry of the half-plane percolation kernel",
     "date": "2026-12-08",
-    "published_at": "2026-12-08T17:55:20.620257Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.24983068",
-    "summary": "The conjectured dyadic denominator bound holds when twice the second kernel index minus the first is four or five.",
-    "short_description": "The conjectured dyadic denominator bound holds when twice the second kernel index minus the first is four or five.",
-    "theorem": "Let $H_\\infty(c_1,c_2)$ be the limit of the kernel defined in Equation (4.7). For every integer pair $1\\le c_2<c_1$ with $2c_2-c_1\\in\\{4,5\\}$, $2^{2c_1+2c_2-2}H_\\infty(c_1,c_2)$ is an integer. It is odd at $(c_1,c_2)=(20,12)$.",
+    "published_at": "2026-12-08T22:11:08.052508Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.24988005",
+    "summary": "The conjectured dyadic denominator bound holds for every entry of the half-plane percolation kernel and is sharp.",
+    "short_description": "The conjectured dyadic denominator bound holds for every entry of the half-plane percolation kernel and is sharp.",
+    "theorem": "Let $H_\\infty(a,b)$ be the limit of the kernel in Equation (4.7). For all integers $1\\le b<a$, $2^{2a+2b-2}H_\\infty(a,b)$ is an integer and is odd at $(a,b)=(20,12)$. For every integer $k\\ge1$, the probability of $k$ nested arches in the half-plane lies in $2^{-4k^2-2k}\\mathbb Z$.",
     "claim_note": "Written proof with independent AI review and exact integer and rational cross-checks. Human specialist review and Lean kernel verification are pending.",
-    "aiUse": "OpenAI Codex (GPT-6, serving variant unspecified, 8 December 2026) derived the proof, searched for prior work, and wrote and ran the primary replay. A separate Codex session reviewed the proof and ran independently implemented checks. A further Codex session prepared the preprint and website summary.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/702aa3262d504a3c8d469490a21985ad1fa148db/research/berestycki-romik-percolation-dyadic",
+    "aiUse": "OpenAI Codex (GPT-6, serving variant unspecified, 8 December 2026) derived the proof, searched for prior work, and wrote and ran the primary replay. A separate Codex session reviewed the proof and ran independently implemented checks. Google Gemini performed a further mathematical audit. A further Codex session prepared the preprint and website summary.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/b6356de00b38bd5189e53cf592d06e729d05a2b7/research/berestycki-romik-percolation-dyadic",
     "source": "literature",
     "source_url": "https://arxiv.org/html/2611.26570v1#S6.Thmtheorem1",
     "sourceCredit": "Melda Akyazi-Zavadski, Nathanaël Berestycki and Sunil Chhita, Conjecture 6.1, 19 November 2026",
@@ -640,14 +640,14 @@ const papers: ResearchPaper[] = [
     "assurance": "written_reviewed",
     "subject_area": "05 Combinatorics",
     "subject": "Enumerative combinatorics",
-    "importance_tier": "B",
-    "importance_reason": "Conjecture 6.1 of Akyazi-Zavadski, Berestycki and Chhita holds on the two infinite bands with offsets four and five, with sharpness at (20, 12).",
-    "scope": "partial",
+    "importance_tier": "A",
+    "importance_reason": "Conjecture 6.1 of Akyazi-Zavadski, Berestycki and Chhita holds for every admissible integer pair, with sharpness at (20, 12).",
+    "scope": "full",
     "status_before": "conjecture",
-    "remainsOpen": "The theorem covers offsets four and five. The general entrywise bound of Conjecture 6.1 and the odd-numerator assertion of Conjecture 1.4 remain outside its scope.",
+    "remainsOpen": "The theorem covers every admissible kernel index pair. The exact reduced denominator in Conjecture 1.4 and probabilities of general submatchings remain open in this work.",
     "proofSource": "PROOF.md",
     "keywords": "critical percolation, inverse Kasteleyn matrix, Catalan numbers, dyadic rationality",
-    "certificateSha256": "a30311631d3c5b735c049f6daec0292b7262feb5dc63ca47c5cb7b6e54e1d33c",
+    "certificateSha256": "4a3f195150dcb318289c9ce3c2a1151e8e74aa3a02aec6f947f26af58e0925a1",
     "references": [
       {
         "label": "Melda Akyazi-Zavadski, Nathanaël Berestycki and Sunil Chhita (2026), Conjecture 6.1, p. 39",
@@ -660,16 +660,20 @@ const papers: ResearchPaper[] = [
       {
         "label": "Dan Romik (2014), Conjecture 1.3",
         "url": "https://arxiv.org/pdf/1303.6341v2#page=9"
+      },
+      {
+        "label": "Tomás Correia, first edition (8 December 2026), Theorem 1",
+        "url": "https://doi.org/10.5281/zenodo.24983068"
       }
     ],
     "files": [
       {
         "label": "Finite verification replay",
-        "url": "https://zenodo.org/records/24983068/files/berestycki-romik-percolation-dyadic-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24988005/files/berestycki-romik-percolation-dyadic-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/24983068/files/berestycki-romik-percolation-dyadic-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24988005/files/berestycki-romik-percolation-dyadic-sources.tar.gz?download=1"
       }
     ]
   },
