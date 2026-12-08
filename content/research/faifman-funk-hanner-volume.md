@@ -1,0 +1,7 @@
+For independent uniform $X\in K$ and $Y\in K^\circ$, the second pairing moment is the trace of the product of their covariance matrices. Polarity reduces the eight-facet case to the eight-vertex case. Choose three antipodal vertex pairs of maximal determinant and map them to $\pm e_1,\pm e_2,\pm e_3$. The fourth pair has the form $\pm(a,b,c)$, where $1\ge a\ge b\ge c\ge0$. For $a+b+c>1$, the added point sees one facet of the octahedron if $a+b-c\le1$ and two if $a+b-c>1$.
+
+In each region, integrate the moments of the tetrahedra added to the octahedron and the pieces removed from its polar cube. Clearing the positive volume denominators gives a polynomial inequality. The two Bernstein coefficient arrays are nonnegative by exact rational computation. A positive basis term gives strictness except at the cube and octahedron.
+
+With $s=(1-e^{-R})^2$, the derivative of the positive volume quotient has the sign of a power-series derivative numerator. Its lower bound is $10(\mu(K)-1/10)-93s$ on $0\le s\le1/100$. The three-dimensional Mahler bound controls the quotient at zero. The positivity of the numerator gives both strict comparisons through the stated endpoint. The ratio multiplies over products and is invariant under polarity and invertible linear maps. For a centered ellipsoid it increases at every radius in dimension at least two by the ellipsoid integral.
+
+The linked paper contains the moment matrices, the coefficient calculation, and the proof of the radius estimate.

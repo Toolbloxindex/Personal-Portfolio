@@ -31,6 +31,71 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "faifman-funk-hanner-volume",
+    "title": "A sharp computer-assisted pairing-moment bound and small-radius Funk comparisons for symmetric 3-polytopes with at most eight vertices or facets",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T22:50:29.220619Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24988660",
+    "summary": "At small radii, symmetric 3-polytopes with at most eight vertices or facets have Funk ball volumes and volume ratios bounded below by Hanner values.",
+    "short_description": "At small radii, symmetric 3-polytopes with at most eight vertices or facets have Funk ball volumes and volume ratios bounded below by Hanner values.",
+    "theorem": "For a full-dimensional origin-symmetric 3-polytope $K$ with at most eight vertices or at most eight facets, let $X,Y$ be independent and uniform in $K,K^\\circ$. Then $\\mu(K)=\\mathbb E\\langle X,Y\\rangle^2\\ge1/10$, with equality exactly for linear cubes or octahedra. Let $V_K(R)$ be the centered forward Funk Holmes–Thompson volume and $H$ a 3-dimensional Hanner polytope. The two volumes agree for every $R>0$ in the equality cases. Otherwise put $R_K=-\\log(1-\\sqrt{\\min\\{1/100,(\\mu(K)-1/10)/10\\}})$. Then $V_K(R)>V_H(R)$ for $0<R\\le R_K$, and $V_K(R)/V_K(r)>V_H(R)/V_H(r)$ for $0<r<R\\le R_K$. Both comparisons extend to bodies formed from these polytopes and centered ellipsoids by finite products, polars and invertible linear maps on the common radius interval. With centered ellipsoid and Hanner factors the interval is all positive radii. A non-Hanner polytopal factor or an ellipsoid factor of dimension at least two gives strict comparisons on the applicable interval.",
+    "claim_note": "Written proof with independent AI review and independently reproduced exact rational certificates for the two polynomial sign claims. Human specialist review is pending. No part is formalized in Lean.",
+    "aiUse": "OpenAI Codex (GPT-6, serving variant unspecified, 8 December 2026) developed the proof, code and draft. A separate Codex session reviewed the exact statements and proof and reconstructed both coefficient arrays with independent code. A further Codex session prepared the preprint and website summary.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/daf37322e38c0c0bafafd33ee5a5c1a3b27b0f0a/research/faifman-funk-hanner-volume",
+    "source": "literature",
+    "source_url": "https://msp.org/gt/2025/29-7/gt-v29-n7-p06-p.pdf#page=38",
+    "sourceCredit": "Dmitry Faifman, Constantin Vernicos and Cormac Walsh, Conjecture 10.2, p. 3808, and symmetric clause of Conjecture 1.1, p. 3774 (2025)",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "52 Convex and discrete geometry",
+    "subject": "Funk geometry",
+    "importance_tier": "B",
+    "importance_reason": "An explicit small-radius interval verifies both conjectured centered Funk comparisons for origin-symmetric 3-polytopes with at most eight vertices or facets and for generated bodies.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The all-radius comparisons for arbitrary origin-symmetric convex bodies remain open. The bound for the stated polytopes depends on the body. The all-radius application here uses centered ellipsoids and Hanner factors.",
+    "proofSource": "PROOF.md",
+    "keywords": "Funk geometry, Hanner polytopes, Holmes–Thompson volume, convex polytopes, Bernstein coefficients",
+    "certificateSha256": "2e7995e18fec80b0b9377f166e76ab0781ebd368d3078d735fc887decf7c57f0",
+    "references": [
+      {
+        "label": "Dmitry Faifman, Constantin Vernicos and Cormac Walsh (2025), Conjecture 10.2, p. 3808",
+        "url": "https://msp.org/gt/2025/29-7/gt-v29-n7-p06-p.pdf#page=38"
+      },
+      {
+        "label": "Dmitry Faifman, Constantin Vernicos and Cormac Walsh (2025), Conjecture 1.1, p. 3774, and Theorem 1.3, p. 3775",
+        "url": "https://msp.org/gt/2025/29-7/gt-v29-n7-p06-p.pdf#page=4"
+      },
+      {
+        "label": "Bo’az Klartag (2018), Equation (8) and Proposition 1.5",
+        "url": "https://doi.org/10.1016/j.aim.2018.03.009"
+      },
+      {
+        "label": "Hiroshi Iriyeh and Masataka Shibata (2020), Theorem 1.1",
+        "url": "https://doi.org/10.1215/00127094-2019-0072"
+      },
+      {
+        "label": "Dmitry Faifman (2024), Lemmas 7.1, 7.4 and 8.1",
+        "url": "https://doi.org/10.4310/jdg/1717356157"
+      },
+      {
+        "label": "Martin Winter (2026), Corollary 2",
+        "url": "https://arxiv.org/abs/2610.09990v1"
+      }
+    ],
+    "files": [
+      {
+        "label": "Exact verification replay",
+        "url": "https://zenodo.org/records/24988660/files/faifman-funk-hanner-volume-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24988660/files/faifman-funk-hanner-volume-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "reading-cluster-scattering-mutation-fan",
     "title": "Equality of the cluster scattering and mutation fans of the Markov quiver",
     "date": "2026-12-08",
