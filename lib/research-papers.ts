@@ -31,6 +31,66 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "fang-rs-repair-subpacketization",
+    "title": "Minimum subpacketization 1,021,020 for cut-set-optimal linear repair of [7,3] Reed–Solomon codes from four helpers",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T02:44:52.683500Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24961577",
+    "summary": "The minimum subpacketization is 1,021,020 for cut-set-optimal linear repair of [7,3] Reed–Solomon codes from any four helpers over every finite base field.",
+    "short_description": "The minimum subpacketization is 1,021,020 for cut-set-optimal linear repair of [7,3] Reed–Solomon codes from any four helpers over every finite base field.",
+    "theorem": "For every prime power $q$, the minimum subpacketization among length-seven, dimension-three scalar Reed–Solomon codes with exact $\\mathbb F_q$-linear single-erasure repair at the cut-set bound for every target and every four-helper set is $\\ell_{\\min}(7,3,4;q)=2\\Delta_2(7,4)=1{,}021{,}020$.",
+    "claim_note": "Written proof with independent machine review. Human expert review and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6 family, 8 December 2026) developed the proof, code and draft and prepared this edition. Gemini 4 Neon independently reviewed the argument and recomputed key finite checks. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/8a10ce449df8f2b33cf0a2f6d466244963b8b0b5/research/fang-rs-repair-subpacketization",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/2610.37522v1#page=30",
+    "sourceCredit": "Weijun Fang, Jing Qiu, Shu-Tao Xia and Fang-Wei Fu, Conjecture 1, p. 30 (2026)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "94 Information and communication, circuits",
+    "subject": "Coding theory",
+    "importance_tier": "B",
+    "importance_reason": "Proves the seven-point, dimension-three, four-helper case of Fang, Qiu, Xia and Fu’s Conjecture 1 over every finite base field. It raises the lower bound from 60,060 obtained by puncturing to Li’s six-point case to the matching upper bound of 1,021,020.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The full formula for arbitrary admissible lengths, dimensions and helper counts remains open.",
+    "proofSource": "PROOF.md",
+    "keywords": "Reed–Solomon repair with seven evaluation points, subpacketization, Reed–Solomon codes, exact linear repair, cut-set bound, cross-ratio fields",
+    "references": [
+      {
+        "label": "Fang, Qiu, Xia and Fu (27 October 2026), Conjecture 1, p. 30, and Theorem 6, p. 21",
+        "url": "https://arxiv.org/pdf/2610.37522v1#page=30"
+      },
+      {
+        "label": "Yuhan Li (14 November 2026), Theorem 15, p. 16, and Lemma 32, pp. 31–32",
+        "url": "https://arxiv.org/pdf/2610.34377v2#page=16"
+      },
+      {
+        "label": "Yuhan Li (25 October 2026), Theorem 17, six-point result",
+        "url": "https://arxiv.org/abs/2610.34377v1"
+      },
+      {
+        "label": "Qiu, Fang, Xia and Fu (2026), Theorems 3 and 4, pp. 5 and 13, splitting subspaces and construction",
+        "url": "https://arxiv.org/pdf/2601.10685v4#page=13"
+      },
+      {
+        "label": "Ramkumar et al. (2022), Open Problem 20, full-helper repair",
+        "url": "https://doi.org/10.1561/0100000115"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24961577/files/fang-rs-repair-subpacketization-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24961577/files/fang-rs-repair-subpacketization-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "order-two-khovanov-torsion-in-rational-fillings-of-cap-trivial-tangles",
     "title": "Order-two Khovanov torsion in odd-numerator fillings for strong inversions of nontrivial knots, with at most two integral exceptions",
     "date": "2026-12-08",
