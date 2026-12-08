@@ -31,6 +31,75 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "belonogov-semiproportional-characters",
+    "title": "Brauer decomposition congruences and block obstructions for semiproportional irreducible characters",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T16:17:07.313576Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24980711",
+    "summary": "Semiproportional irreducible characters have equal degrees when each prime p ≡ 1 mod 4 in the group order has cyclic Sylow p-subgroups or a normal p-complement.",
+    "short_description": "Semiproportional irreducible characters have equal degrees when each prime p ≡ 1 mod 4 in the group order has cyclic Sylow p-subgroups or a normal p-complement.",
+    "theorem": "For semiproportional characters $\\varphi,\\psi\\in\\operatorname{Irr}(G)$, write their degrees as $tr,ts$ with $\\gcd(r,s)=1$, and put $\\Delta=r^2+s^2$. If $p^a\\mid\\Delta$ with $a\\ge1$, they share a $p$-block and $s d_{\\varphi\\tau}\\equiv r d_{\\psi\\tau}\\pmod{p^a}$ for every $\\tau\\in\\operatorname{IBr}_p(G)$. For every odd $p\\mid\\Delta$ the block has noncyclic defect groups. If $r\\ne s$, the block is nonnilpotent and $G$ has no normal $p$-complement at every $p\\mid\\Delta$. Thus all semiproportional irreducible characters of $G$ have equal degrees if, for every prime $p\\equiv1\\pmod4$ dividing $|G|$, a Sylow $p$-subgroup is cyclic or $G$ has a normal $p$-complement.",
+    "claim_note": "Written proof with independent AI review. Human specialist review and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, serving variant unspecified, 8 December 2026) developed the written proof and the GAP and Python checks. Gemini 4 Neon independently reviewed the argument and ran separate exact checks. OpenAI Codex prepared the preprint and website summary.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/596c38ff3cc17f121fe343f05a27f0eb34863000/research/belonogov-semiproportional-characters",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/1401.0300v51#page=127",
+    "sourceCredit": "V. A. Belonogov, The Kourovka Notebook, Problem 18.20 (2014)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "20 Group theory",
+    "subject": "Ordinary and modular character theory",
+    "importance_tier": "B",
+    "importance_reason": "The decomposition-row congruence proves local block obstructions and gives a cyclic Sylow or normal complement family for Belonogov’s conjecture.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The equal-degree conjecture for arbitrary finite groups remains open.",
+    "proofSource": "PROOF.md",
+    "keywords": "semiproportional characters, Brauer characters, decomposition numbers, defect groups, finite groups",
+    "certificateSha256": "00c88d7877b88763686ae067c57745c92131c6913f294b9e3d5cdbd41b6706dd",
+    "references": [
+      {
+        "label": "V. A. Belonogov, Kourovka Notebook, Problem 18.20 (2014), 21st issue, p. 127",
+        "url": "https://arxiv.org/pdf/1401.0300v51#page=127"
+      },
+      {
+        "label": "V. A. Belonogov (2005), Proposition 1.1, Lemma 2.1, Theorems 2.1 and 5.1",
+        "url": "https://doi.org/10.1007/s11202-005-0023-0"
+      },
+      {
+        "label": "V. A. Belonogov (2004), Theorem 1",
+        "url": "https://doi.org/10.1023/B:SIMJ.0000042471.30865.d2"
+      },
+      {
+        "label": "V. A. Belonogov (2013), introduction and main theorem",
+        "url": "https://doi.org/10.1134/S0081543813090022"
+      },
+      {
+        "label": "Everett C. Dade (1966), Theorem 1, Part 2, p. 22",
+        "url": "https://doi.org/10.2307/1970529"
+      },
+      {
+        "label": "Michel Broué and Lluis Puig (1980), Theorem 1.2(2), example (1.ex.2), and proof on p. 125",
+        "url": "https://doi.org/10.1007/BF01392547"
+      },
+      {
+        "label": "I. Martin Isaacs, Definition 15.17 and Theorems 15.18 and 15.29",
+        "url": "https://doi.org/10.1090/chel/359"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24980711/files/belonogov-semiproportional-characters-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24980711/files/belonogov-semiproportional-characters-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "huneke-polini-ulrich-licci-betti",
     "title": "Six-generator bounds for families of Artinian licci ideals of regularity three in three variables",
     "date": "2026-12-08",
