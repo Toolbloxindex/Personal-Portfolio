@@ -31,6 +31,79 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "skein-blocks-for-terminal-top-twists-of-rational-knots",
+    "title": "Both knot-side HOMFLYPT skein blocks for terminal top twists of upward rational tangles",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T20:24:09.625734Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24986263",
+    "summary": "Both terminal-twist resolutions of the stated rational knots occur as HOMFLYPT quiver blocks in every symmetric colour and genus.",
+    "short_description": "Both terminal-twist resolutions of the stated rational knots occur as HOMFLYPT quiver blocks in every symmetric colour and genus.",
+    "theorem": "Let $\\tau$ be an upward rational tangle obtained by positive top and right twists, of reduced slope $r/s$ with $r$ even and $s$ odd. The trivial tangle is included. For the north-south closures $K_3,L_2,K_1$ after three, two and one top twists, the two knot-side decompositions in Conjecture 4.1 hold in every symmetric colour and genus. The crossing-change and smoothing shifts are $(-2,a^{-2})$ and $(-1,a^{-1})$ for $K_3$ and $(2,a^2)$ and $(0,a)$ for $K_1$ in the marked changed diagram. The mirror diagrams exchange the sign cases, and the smoothing genus equals the ambient genus.",
+    "claim_note": "Written proof with independent AI mathematical review and finite exact arithmetic checks. Human expert review and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex derived the proof, searched the literature and implemented the arithmetic replay on 8 December 2026. A separate Codex session reviewed the proof and wrote an independent replay. Codex prepared the publication. The proof and review sessions did not report exact model identifiers. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/306d3d2d3d9773ed9371789edf0426c6b1baef03/research/skein-blocks-for-terminal-top-twists-of-rational-knots",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/2611.07455v2#page=15",
+    "sourceCredit": "Sachin Chauhan, Piotr Kucharski, Lukas Nakamura, Dmitry Noshchenko, Ramadevi Pichai, Vivek Kumar Singh and Marko Stošić, Conjecture 4.1 (2026), equations (42)–(45)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "57 Manifolds and cell complexes",
+    "subject": "Knot theory",
+    "importance_tier": "B",
+    "importance_reason": "Both knot-side decompositions of Chauhan et al., Conjecture 4.1, hold for terminal top twists of upward rational tangles of even numerator and odd denominator, including mirrors, in every symmetric colour and genus.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The general conjecture remains open for other local orientations, crossings between distinct components and arbitrary links.",
+    "proofSource": "PROOF.md",
+    "keywords": "terminal top twists, HOMFLYPT polynomials, rational tangles, skein relations, symmetric quivers",
+    "certificateSha256": "ba7d5dafd310a9a1a1f66f3f9ca9cba541d7b3423779bc19ad57b57da1aa5de4",
+    "references": [
+      {
+        "label": "Chauhan et al. (2026), Conjecture 4.1 and equations (42)–(45)",
+        "url": "https://arxiv.org/pdf/2611.07455v2#page=15"
+      },
+      {
+        "label": "Chauhan et al. (2026), §6.1, equations (90)–(93)",
+        "url": "https://arxiv.org/pdf/2611.07455v2#page=25"
+      },
+      {
+        "label": "Stošić and Wedrich (2021), Theorems 4.1–4.2 and Proposition 4.4",
+        "url": "https://arxiv.org/pdf/1711.03333v2#page=15"
+      },
+      {
+        "label": "Chauhan et al. (2025), §4.1, Conjecture 4.1",
+        "url": "https://arxiv.org/pdf/2508.18417v1#page=18"
+      },
+      {
+        "label": "Higgins (2026), Theorems 4.6 and 5.4 and Lemmas 5.10–5.13",
+        "url": "https://arxiv.org/pdf/2603.01312v1#page=56"
+      },
+      {
+        "label": "Berry et al. (2026), Lemmas 5.3–5.4",
+        "url": "https://arxiv.org/pdf/2611.11685v1#page=24"
+      },
+      {
+        "label": "Berry et al. (2026), Example 6.17",
+        "url": "https://arxiv.org/pdf/2611.11685v1#page=36"
+      },
+      {
+        "label": "Tubbenhauer, Vaz and Wedrich (2017), §4.1",
+        "url": "https://arxiv.org/abs/1504.05069v3"
+      }
+    ],
+    "files": [
+      {
+        "label": "Exact arithmetic replay",
+        "url": "https://zenodo.org/records/24986263/files/skein-blocks-for-terminal-top-twists-of-rational-knots-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24986263/files/skein-blocks-for-terminal-top-twists-of-rational-knots-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "sylow-generation-even-psl2-extensions",
     "title": "Sylow generation by multilinear commutator values over products of even-characteristic PSL2 terminal derived factors with abelian or odd nilpotent kernels, and Sylow 2-generation with odd kernels",
     "date": "2026-12-08",
