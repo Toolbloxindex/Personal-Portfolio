@@ -31,6 +31,66 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "hohlweg-pons-coxeter-bipartition",
+    "title": "Right-descent additivity for fully commutative elements, rank-three affine types and H4, and rational affine bipartition series (partly computer-assisted)",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T09:22:40.453982Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24969422",
+    "summary": "Right-descent counts add for fully commutative elements, rank-three affine types and H4, and both affine partition series are rational.",
+    "short_description": "Right-descent counts add for fully commutative elements, rank-three affine types and H4, and both affine partition series are rational.",
+    "theorem": "For every inversion partition of a fully commutative element $w$, $D_R(w)$ is the disjoint union of the right descent sets of its parts. These parts group the irreducible standard parabolic factors on the support, with an optional identity. This covers all right-angled systems. Right-descent cardinalities add across every bipartition in $\\widetilde A_2$, $\\widetilde B_2$, $\\widetilde G_2$ and $H_4$. The length series $\\mathrm{Bip}(q)$ and $\\mathrm{PIrr}(q)$ are rational in every affine Weyl system. In $\\widetilde A_2$, $\\mathrm{Bip}(q)=3q^3+6q^5/(1-q^2)$.",
+    "claim_note": "Written proofs and exact computer verification with independent AI review. Human expert review and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, December 2026) produced the arguments, code, tests and original exposition and prepared the preprint and website summary. Gemini 4 Neon independently reviewed the proofs and reproduced the finite checks. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/d1ce413c7c9884e3d87d363f8d6066f3a4e87d54/research/hohlweg-pons-coxeter-bipartition",
+    "source": "literature",
+    "source_url": "https://alco.centre-mersenne.org/item/10.5802/alco.501.pdf#page=3",
+    "sourceCredit": "Christophe Hohlweg and Viviane Pons, Conjecture 1.2 (2026), p. 1038",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "05 Combinatorics",
+    "subject": "Algebraic combinatorics",
+    "importance_tier": "B",
+    "importance_reason": "This proves Hohlweg and Pons’s Conjecture 1.2 for fully commutative elements, the three rank-three affine types and H4. It also proves rationality of both length series in every affine Weyl system.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "Conjecture 1.2 remains open for arbitrary Coxeter systems.",
+    "proofSource": "PROOF.md",
+    "keywords": "Coxeter bipartitions, Coxeter groups, weak order, fully commutative elements, affine Weyl groups, right descents, rational generating functions, Presburger arithmetic",
+    "references": [
+      {
+        "label": "Christophe Hohlweg and Viviane Pons (2026), Conjecture 1.2, Propositions 2.1 and 2.4, Lemma 2.8, Table 1 and Remark 5.1(2)",
+        "url": "https://alco.centre-mersenne.org/item/10.5802/alco.501.pdf#page=3"
+      },
+      {
+        "label": "Nicolas Ressayre and Luca Francone (2025), Theorem 1 and Corollary 4 in version 3",
+        "url": "https://arxiv.org/abs/2312.02574v3"
+      },
+      {
+        "label": "John R. Stembridge (1996), Proposition 2.2 and Theorem 3.2",
+        "url": "https://doi.org/10.1023/A:1022452717148"
+      },
+      {
+        "label": "Nathan Chapelier-Laget (2025), §2",
+        "url": "https://doi.org/10.1112/blms.70007"
+      },
+      {
+        "label": "Kevin Woods (2015), Theorem 1.10",
+        "url": "https://doi.org/10.1017/jsl.2015.4"
+      }
+    ],
+    "files": [
+      {
+        "label": "Exact computation and replay",
+        "url": "https://zenodo.org/records/24969422/files/hohlweg-pons-coxeter-bipartition-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24969422/files/hohlweg-pons-coxeter-bipartition-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "kuehnel-spreer-hopf-cyclic-polytope",
     "title": "A computer-assisted Hopf triangulation of the 9-sphere on the boundary of 5C(1,2,4,8,16;63)",
     "date": "2026-12-08",
