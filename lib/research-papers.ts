@@ -31,6 +31,83 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "chen-larson-strata-tautological-relations",
+    "title": "A degree-one tautological vanishing criterion for genus-two strata with simple zeros and prescribed poles",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T13:38:37.263838Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24975915",
+    "summary": "An exact pole-order criterion gives two infinite families of genus-two counterexamples to Chen and Larson’s tautological vanishing conjecture.",
+    "short_description": "An exact pole-order criterion gives two infinite families of genus-two counterexamples to Chen and Larson’s tautological vanishing conjecture.",
+    "theorem": "Let $\\ell\\ge2$, and let $r_1,\\ldots,r_k$ be positive pole orders with $k\\ge1$ and $r_i\\ne\\ell$. The genus-two stratum with these poles and $2\\ell+\\sum_i r_i$ simple zeros is nonempty. Its rational Chow tautological class $\\eta$ survives exactly when $\\sum_i r_i(r_i+1)/(\\ell-r_i)=2(2\\ell+1)$. At equality its rational cohomology class also survives. The simple-pole family and a second family at order two refute Conjecture 1.4.",
+    "claim_note": "Written proof with independent AI review and exact rational arithmetic cross-checks. Human specialist review and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, serving variant unspecified, 8 December 2026) found the candidate signatures, developed the proof and replay, and drafted the text. A separate Codex session reviewed the proof, derived the discriminant row independently and implemented rational checks. A further Codex session prepared the preprint and website summary.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/606cd9fd2c257b015ad5258efc2921c6dd94ea43/research/chen-larson-strata-tautological-relations",
+    "source": "literature",
+    "source_url": "https://arxiv.org/html/2603.23850v1#S1",
+    "sourceCredit": "Dawei Chen and Hannah Larson, Conjecture 1.4 and Equation (1.3), 25 March 2026",
+    "result_type": "disproof_counterexample",
+    "assurance": "written_reviewed",
+    "subject_area": "14 Algebraic geometry",
+    "subject": "Strata of differentials",
+    "importance_tier": "B",
+    "importance_reason": "The exact genus-two pole-order criterion gives two infinite families that refute Chen and Larson’s Conjecture 1.4. The first example follows from a published divisor formula.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "The criterion covers the stated genus-two simple-zero meromorphic strata. Other signatures and higher-genus relations require separate analysis.",
+    "proofSource": "PROOF.md",
+    "keywords": "strata of differentials, genus two, tautological rings, Chow groups, discriminants",
+    "certificateSha256": "818eabfb39a79bb36384c5a682d97e2f04711532c58e439d698f3c6bb0e9bd93",
+    "references": [
+      {
+        "label": "Dawei Chen and Hannah Larson (2026), Equation (1.3) and Conjecture 1.4",
+        "url": "https://arxiv.org/html/2603.23850v1#S1"
+      },
+      {
+        "label": "Dawei Chen and Hannah Larson (2026), Equations (3.3)–(3.5)",
+        "url": "https://arxiv.org/html/2603.23850v1#S3"
+      },
+      {
+        "label": "Dawei Chen and Hannah Larson (2026), Equation (5.2) and Remark 5.3",
+        "url": "https://arxiv.org/html/2603.23850v1#S5"
+      },
+      {
+        "label": "Dmitry Korotkin and Peter Zograf (2022), Theorem 1.2 and Corollary 1.4",
+        "url": "https://arxiv.org/pdf/2108.01419v3#page=2"
+      },
+      {
+        "label": "Eleny-Nicoleta Ionel (2005), Proposition 1.7, Equation (1.12)",
+        "url": "https://arxiv.org/abs/math/0312100v1"
+      },
+      {
+        "label": "Dawei Chen (2019), Theorem 1.1 and Proposition 2.1(i)",
+        "url": "https://arxiv.org/abs/1708.00519v1"
+      },
+      {
+        "label": "Dawei Chen (2024), Proposition 2.1 and Section 4.3",
+        "url": "https://doi.org/10.1017/S0305004123000567"
+      },
+      {
+        "label": "Johannes Schmitt (2026), Corollary 1.4 and Section 9.1",
+        "url": "https://hexagonmath.org/pdf/2609.00001v1"
+      },
+      {
+        "label": "The Stacks Project Authors, Lemma 42.44.1",
+        "url": "https://stacks.math.columbia.edu/tag/0FA9"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24975915/files/chen-larson-strata-tautological-relations-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24975915/files/chen-larson-strata-tautological-relations-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "cassaigne-smooth-words-bispecial",
     "title": "An upper factor-complexity exponent within 0.00000002 of log(3)/log(3/2) for smooth binary words",
     "date": "2026-12-08",
