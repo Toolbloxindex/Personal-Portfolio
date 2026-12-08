@@ -31,6 +31,74 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "galuppi-tensor-eigenvalue-multiplicity",
+    "title": "Tensor eigenvalue multiplicity is at least the scheme-theoretic span dimension",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T22:19:15.333516Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24988184",
+    "summary": "For complex tensors, each eigenvalue’s algebraic multiplicity is at least the dimension of the scheme-theoretic span of its eigenscheme.",
+    "short_description": "For complex tensors, each eigenvalue’s algebraic multiplicity is at least the dimension of the scheme-theoretic span of its eigenscheme.",
+    "theorem": "Let $T,t\\in\\mathbb C^n\\otimes((\\mathbb C^n)^*)^{\\otimes d}$ with $n,d\\ge1$ and $\\operatorname{Res}(t)\\ne0$. At every $\\lambda_0\\in\\mathbb C$, the order of $\\operatorname{Res}(T-\\lambda t)$ is at least $h_Z(1)$, the affine dimension of the scheme-theoretic linear span of the eigenscheme. Here $Z$ is its projectivization, and $h_Z(k)$ is the dimension of the image of the degree-$k$ forms in $H^0(Z,\\mathcal O_Z(k))$. For $d\\ge2$ the stronger bound is $h_Z(d-1)$, which also bounds the multiplicity of the universal resultant at the corresponding tuple.",
+    "claim_note": "Machine-reviewed written proof with independently reproduced exact examples. Human specialist review and Lean formalization remain pending.",
+    "aiUse": "OpenAI Codex (GPT-6 family, 8 December 2026) derived and drafted the proof, and wrote and ran the exact arithmetic checks. Gemini 4 Neon independently reviewed the argument and tested its key steps with separate implementations. A Codex session prepared the preprint and repeated the replays. Tomás Correia takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/d0d1240f413a83858ffa1961c573638bb7d9df56/research/galuppi-tensor-eigenvalue-multiplicity",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/pdf/2607.21422v2#page=2",
+    "sourceCredit": "Stefano Canino, Cosimo Flavi, Francesco Galuppi and Yuze Luan posed Conjecture 1.4 in July 2026. Corollary 2 proves it for the full eigenscheme, using Definition 2.8. Doğan, Tsigaridas and Zafeirakopoulos previously proved the component bound and the reduced-span bound in Theorem 1.7 and Corollary 1.8.",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "14 Algebraic geometry",
+    "subject": "Algebraic geometry",
+    "importance_tier": "A",
+    "importance_reason": "Corollary 2 proves Conjecture 1.4 of Canino, Flavi, Galuppi and Luan in full. Theorem 1 gives the stronger Hilbert-function bound for degrees at least two.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "The paper covers complex tensors and nonsingular pencil directions, including embedded components of the eigenscheme. The computations verify selected rational examples.",
+    "proofSource": "PROOF.md",
+    "keywords": "eigenscheme span, tensor eigenvalues, resultant multiplicity, Ulrich bundles, Hilbert function",
+    "references": [
+      {
+        "label": "Canino, Flavi, Galuppi and Luan (2026), Conjecture 1.4 and Theorem 1.6",
+        "url": "https://arxiv.org/pdf/2607.21422v2#page=2"
+      },
+      {
+        "label": "Canino, Flavi, Galuppi and Luan (2026), Definition 2.8",
+        "url": "https://arxiv.org/pdf/2607.21422v2#page=5"
+      },
+      {
+        "label": "Doğan, Tsigaridas and Zafeirakopoulos (2026), Theorem 1.7 and Corollary 1.8",
+        "url": "https://arxiv.org/pdf/2609.01268v1#page=19"
+      },
+      {
+        "label": "Eisenbud and Schreyer, with Weyman (2003), Theorem 0.3 and Section 5",
+        "url": "https://arxiv.org/pdf/math/0111040v1#page=24"
+      },
+      {
+        "label": "Ghidelli (2019), Theorem 0.1",
+        "url": "https://arxiv.org/pdf/1912.04047v1#page=1"
+      },
+      {
+        "label": "Qi (2005), Conjecture 1",
+        "url": "https://doi.org/10.1016/j.jsc.2005.05.007"
+      },
+      {
+        "label": "Hu and Ye (2016), Conjecture 1.1",
+        "url": "https://arxiv.org/abs/1412.2831v1"
+      }
+    ],
+    "files": [
+      {
+        "label": "Exact arithmetic replay",
+        "url": "https://zenodo.org/records/24988184/files/galuppi-tensor-eigenvalue-multiplicity-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24988184/files/galuppi-tensor-eigenvalue-multiplicity-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "moreto-picky-elements-mckay",
     "title": "An infinite family of solvable counterexamples to Moretó’s global picky conjectures",
     "date": "2026-12-08",
