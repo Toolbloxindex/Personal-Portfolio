@@ -31,6 +31,79 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "eisenbud-codimension-two-golod",
+    "title": "Golodness is determined by the closed fiber between the square and cube of a height-two coordinate prime",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T14:38:16.456838Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24977475",
+    "summary": "Golodness is determined by the closed fiber for ideals between the square and cube of a coordinate prime in two variables.",
+    "short_description": "Golodness is determined by the closed fiber for ideals between the square and cube of a coordinate prime in two variables.",
+    "theorem": "Let $A$ be regular local, let $S=A[x,y]_{(\\mathfrak m_A,x,y)}$ or $A[[x,y]]$, and write $\\mathfrak p=(x,y)S$. If $\\mathfrak p^3\\subseteq I\\subseteq\\mathfrak p^2$, then $S/I$ is Golod exactly when its closed fiber over $A$ is Golod. For $\\mathfrak p$-primary $I$, the quotient is Golod exactly when $I$ is not a complete intersection. The homogeneous consequence covers coordinate-primary ideals with generic Hilbert function $(1,2)$ or $(1,2,1)$.\n\nIn a standard graded polynomial ring over a field, set $\\ell=ax+by$. The quotient by $\\mathfrak p^j+\\mathfrak p\\ell+(a\\ell+yq,b\\ell-xq)$ is Golod at the homogeneous maximal ideal for the following two families. In each, $\\operatorname{ht}(x,y,a,b)=4$.\n\n1. $j=3$, $q=cx+dy$ with $a,b,c,d$ linear, and $\\operatorname{ht}(x,y,a,b,c,d)\\ge5$.\n2. $j=4$, $q=cx^2+dxy+ey^2$ with $a,b$ homogeneous of common positive degree $t$ and $c,d,e$ homogeneous of degree $2t-2$, and $\\operatorname{ht}(x,y,a,b,c,d,e)\\ge5$. Zero coefficients are allowed subject to the height conditions.",
+    "claim_note": "Written proof with independent AI mathematical review and exact finite computations. Human specialist review and Lean formalization remain pending.",
+    "aiUse": "OpenAI Codex (GPT-6 family, 8 December 2026) developed the proof and replay, and drafted the paper. A separate Codex session independently reviewed the proofs and implemented a separate finite check. A further Codex session prepared the preprint and website summary. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/2e405de0cc7293f26b725566d83c85f3b4935a7d/research/eisenbud-codimension-two-golod",
+    "source": "literature",
+    "source_url": "https://arxiv.org/html/2611.20186v1",
+    "sourceCredit": "David Eisenbud, Conjecture 0.3, November 2026",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "13 Commutative algebra",
+    "subject": "Golod rings",
+    "importance_tier": "B",
+    "importance_reason": "Partial progress on Eisenbud’s codimension-two conjecture. The closed-fiber criterion proves the coordinate-primary dichotomy in every projective dimension.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The unrestricted codimension-two conjecture, including general projective dimension four, remains open in the literature checked.",
+    "proofSource": "PROOF.md",
+    "keywords": "Golod rings, primary ideals, Koszul homology, Massey operations, closed fibers",
+    "certificateSha256": "9c0de2abc8b640c41d00be269f0d9ad55101ec5139dadb346f454329960e23e0",
+    "references": [
+      {
+        "label": "David Eisenbud (2026), Theorem 0.1 and Conjecture 0.3",
+        "url": "https://arxiv.org/html/2611.20186v1"
+      },
+      {
+        "label": "Paolo Mantero and Jason McCullough (2018), Lemma 4.5",
+        "url": "https://faculty.sites.iastate.edu/jmccullo/files/inline-files/primaryIdeals.pdf#page=16"
+      },
+      {
+        "label": "Paolo Mantero and Jason McCullough (2018), Lemma 4.14",
+        "url": "https://faculty.sites.iastate.edu/jmccullo/files/inline-files/primaryIdeals.pdf#page=21"
+      },
+      {
+        "label": "Craig Huneke, Paolo Mantero, Jason McCullough and Alexandra Seceleanu (2016), Proposition 2.7, Section 3.4 and Proposition 4.1",
+        "url": "https://arxiv.org/html/1301.4147v2"
+      },
+      {
+        "label": "Luchezar L. Avramov (1998), Theorem 5.2.2 and Proposition 5.2.4",
+        "url": "https://doi.org/10.1007/978-3-0346-0329-4_1"
+      },
+      {
+        "label": "Keller VandeBogert (2022), Theorem 2.9 and Propositions 2.10 and 2.11",
+        "url": "https://arxiv.org/html/2202.04260v1#S2"
+      },
+      {
+        "label": "Benjamin Briggs, Trung Chau and Alessandro De Stefani (2026), Theorem B and Corollary 3.8",
+        "url": "https://arxiv.org/html/2605.19973v1"
+      },
+      {
+        "label": "Jürgen Herzog, Vic Reiner and Volkmar Welker (1999), Theorem 4, linear-resolution case",
+        "url": "https://doi.org/10.1307/mmj/1030132406"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24977475/files/eisenbud-codimension-two-golod-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24977475/files/eisenbud-codimension-two-golod-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "chen-larson-strata-tautological-relations",
     "title": "A degree-one tautological vanishing criterion for genus-two strata with simple zeros and prescribed poles",
     "date": "2026-12-08",
