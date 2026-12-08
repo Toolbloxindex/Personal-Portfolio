@@ -31,6 +31,67 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "garoufalidis-quantum-modular-cocycles",
+    "title": "Strict opposite-place spectral bounds for one-dimensional state-integral cocycles with positive exponent",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T17:43:15.326106Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24982785",
+    "summary": "An explicit opposite-place spectral bound gives unit moduli for the figure-eight arithmetic spectra when the hyperbolic matrix has trace at most seven.",
+    "short_description": "An explicit opposite-place spectral bound gives unit moduli for the figure-eight arithmetic spectra when the hyperbolic matrix has trace at most seven.",
+    "theorem": "Let $\\gamma\\in\\mathrm{SL}_2(\\mathbb Z)$ have trace greater than $2$ and expanding eigenvalue $\\varepsilon$. For integers $A,B$ with $B>0$ and $A(A-B)\\ne0$, let $r$ be the rank of the one-dimensional state integral. For each arithmetic eigenvalue $\\lambda$ at the attracting fixed point and each $\\sigma$ sending $\\varepsilon$ to $\\varepsilon^{-1}$, $|\\sigma(\\lambda)|\\le\\sqrt\\varepsilon(1-\\varepsilon^{-L})^{1/L}<\\sqrt\\varepsilon$, where $L=4^{r-1}$. For $(A,B)=(1,2)$ the conjugated characteristic polynomial is $X^2-uX+1$ with $u\\in\\mathbb R$ and $|u|\\le(N-1+\\varepsilon^{-1})/\\sqrt N$, where $N=\\operatorname{tr}\\gamma-2$. Both moduli are strictly between $\\varepsilon^{-1/2}$ and $\\varepsilon^{1/2}$, and equal one for $N\\le5$. In this family the half-integral-power law holds exactly when $|u|\\le2$.",
+    "claim_note": "The written proof has received independent machine review. Human expert review and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, 8 December 2026) developed the proof, checked sources, wrote the replays and prepared this edition. A separate Codex session independently reviewed the proof and recomputed the finite checks. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/cbf13f5777cf7a44c69da337732b2e3bb31e323a/research/garoufalidis-quantum-modular-cocycles",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/2611.12257v1#page=2",
+    "sourceCredit": "Stavros Garoufalidis, Danylo Radchenko and Campbell Wheeler, Conjecture 1.1, p. 2 (2026)",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "11 Number theory",
+    "subject": "Quantum modularity and real quadratic fields",
+    "importance_tier": "B",
+    "importance_reason": "Partial progress on Conjecture 1.1. The positive-exponent radius is strictly below the upper bound in equation (8), and the figure-eight trace gives unit moduli up to matrix trace seven.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The general unit-modulus question and the figure-eight trace inequality beyond the proved cutoff remain open.",
+    "proofSource": "PROOF.md",
+    "keywords": "state-integral arithmetic spectra, quantum modular cocycles, finite quantum dilogarithms, Stark reciprocity, figure-eight knot",
+    "certificateSha256": "7482a7686f27df6f935540a9a1eb7c660c0a8a501e38d85bc3cefa3e54bebc60",
+    "references": [
+      {
+        "label": "Stavros Garoufalidis, Danylo Radchenko and Campbell Wheeler, Real quadratic fields and finite quantum dilogarithms II (2026), Conjecture 1.1, Theorem 1.2, equations (7)–(8) and Example 1.3",
+        "url": "https://arxiv.org/pdf/2611.12257v1#page=3"
+      },
+      {
+        "label": "Danylo Radchenko and Campbell Wheeler, Real quadratic fields and finite quantum dilogarithms I (2026), §2.2, Propositions 1–2 and Theorem 2",
+        "url": "https://arxiv.org/pdf/2609.21892v2#page=3"
+      },
+      {
+        "label": "Danylo Radchenko and Campbell Wheeler, Stark units for real quadratic fields and reciprocity laws (2026), Definition 1 and Proposition 7",
+        "url": "https://www.danrad.net/papers/stark-reciprocity.pdf#page=17"
+      },
+      {
+        "label": "Stavros Garoufalidis and Don Zagier, Knots and Their Related q-Series (2023), §4.1 and equations (4.2), (4.4) and (5.2)",
+        "url": "https://doi.org/10.3842/SIGMA.2023.082"
+      },
+      {
+        "label": "Stavros Garoufalidis and Campbell Wheeler, Modular q-holonomic modules (2022), Lemma 5.4 and §5.5",
+        "url": "https://arxiv.org/pdf/2203.17029v1"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24982785/files/garoufalidis-quantum-modular-cocycles-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24982785/files/garoufalidis-quantum-modular-cocycles-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "bandlow-schilling-promotion-uniqueness",
     "title": "No promotion in type-A crystal products of rank at least two when the two-row gap exceeds the total single-row width",
     "date": "2026-12-08",
