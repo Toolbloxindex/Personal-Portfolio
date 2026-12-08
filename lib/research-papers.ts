@@ -31,6 +31,70 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "odorney-incidence-even-carry-prim",
+    "title": "Short Jordan blocks determine the primitive cohomology character of the incidence correspondence",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T12:16:09.848657Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24973410",
+    "summary": "Short Jordan blocks give the primitive character in every bidegree and show exactly which degree differences can occur.",
+    "short_description": "Short Jordan blocks give the primitive character in every bidegree and show exactly which degree differences can occur.",
+    "theorem": "For $n\\ge3$, $d\\ge0$ and $e\\ge1$ in characteristic $p$, the coefficient of weight $u$ with $|u|=d+e-1$ in the primitive character is the number of blocks of length $e-d$ of multiplication by $T_1+\\cdots+T_n$ on $k[T_1,\\ldots,T_n]/(T_i^{u_i+1})$ when $1\\le e-d<p$, and zero otherwise. Every difference in the strip occurs. The diagonal gives the dual even-carry character in rank three and the Frobenius-substituted Nim character on the odd diagonal in characteristic two, with zero on the even diagonal.",
+    "claim_note": "Written proofs with independent AI review and exact Python cross-checks. Human specialist review and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, serving variant unspecified, 8 December 2026) developed the proof, code and draft. A separate Codex session reviewed the proofs and implemented independent finite checks. A further Codex session prepared the preprint and website summary. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/d6b628374dc7df5f84c4169aa2a8983ab0504017/research/odorney-incidence-even-carry-prim",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/2404.04166v3#page=10",
+    "sourceCredit": "Evan M. O’Dorney, Conjectures 4.1–4.2, p. 10 (online 2025, journal issue 2026)",
+    "result_type": "disproof_counterexample",
+    "assurance": "written_reviewed",
+    "subject_area": "14 Algebraic geometry",
+    "subject": "Positive-characteristic cohomology",
+    "importance_tier": "B",
+    "importance_reason": "The sharp support formula resolves O’Dorney’s Conjecture 4.1. It proves the diagonal vanishing in characteristic two and supplies counterexamples in every odd characteristic.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "The general minimal-Schur tile decomposition in Conjecture 4.6 remains open.",
+    "proofSource": "PROOF.md",
+    "keywords": "incidence correspondence, primitive cohomology, Jordan blocks, positive characteristic, even-carry polynomials, Nim polynomials",
+    "references": [
+      {
+        "label": "Evan M. O’Dorney (2026), Conjectures 4.1 and 4.2",
+        "url": "https://arxiv.org/pdf/2404.04166v3#page=10"
+      },
+      {
+        "label": "Evan M. O’Dorney (2026), Conjecture 4.6",
+        "url": "https://arxiv.org/pdf/2404.04166v3#page=11"
+      },
+      {
+        "label": "Kyomuhangi, Marangone, Raicu, and Reed (2026), Proposition 3.3",
+        "url": "https://arxiv.org/pdf/2609.01371v1#page=12"
+      },
+      {
+        "label": "Kyomuhangi, Marangone, Raicu, and Reed (2026), Corollary 3.5",
+        "url": "https://arxiv.org/pdf/2609.01371v1#page=13"
+      },
+      {
+        "label": "Kyomuhangi, Marangone, Raicu, and Reed (2026), Theorem 4.2",
+        "url": "https://arxiv.org/pdf/2609.01371v1#page=14"
+      },
+      {
+        "label": "Kyomuhangi, Marangone, Raicu, and Reed (2026), Theorem 5.8",
+        "url": "https://arxiv.org/pdf/2609.01371v1#page=22"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24973410/files/odorney-incidence-even-carry-prim-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24973410/files/odorney-incidence-even-carry-prim-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "friz-marcinkiewicz-expected-signatures",
     "title": "Expected-signature cumulants of tensor degree at most five have PBW degree at most two",
     "date": "2026-12-08",
