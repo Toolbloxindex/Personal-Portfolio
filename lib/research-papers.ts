@@ -31,6 +31,67 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "debruijn-minimum-decycling-connectivity",
+    "title": "Computer-certified connectivity of minimum decycling set F-components by I-moves in the binary de Bruijn digraph of order eight",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T01:23:22.477171Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24960111",
+    "summary": "At binary order eight, all 194,133 classes of minimum decycling sets are connected by I-moves.",
+    "short_description": "At binary order eight, all 194,133 classes of minimum decycling sets are connected by I-moves.",
+    "theorem": "In the full binary de Bruijn digraph of order eight, the quotient of all minimum vertex decycling sets by F-moves has exactly 194,133 vertices and is connected by I-moves. Every vertex can reach the F-component containing the specified Mykkeltveit set in at most 15 I-moves.",
+    "claim_note": "Computer-certified finite proof with independent machine review. Human expert review and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, 8 December 2026) developed the reduction, code and draft and carried out the computations. OpenAI Codex in a fresh session independently reviewed the proof and wrote separate checkers. OpenAI Codex prepared this edition and replayed the certificates. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/0a25128cc610d5a4a717cd41bbb79f0e819ff29a/research/debruijn-minimum-decycling-connectivity",
+    "source": "literature",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11304339/#sec4-3",
+    "sourceCredit": "Guillaume Marçais, Dan DeBlasio and Carl Kingsford, Conjecture 1 and Table 1 (2024)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics",
+    "subject": "Graph theory",
+    "importance_tier": "B",
+    "importance_reason": "The spanning tree and unsatisfiability proof settle the binary order-eight case of Marçais, DeBlasio and Kingsford’s Conjecture 1, extending their verified range through order seven.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The general connectivity conjecture remains open for binary orders nine and above and for other alphabet sizes.",
+    "proofSource": "PROOF.md",
+    "certificateSha256": "b10e99df3e632f6ce28a7e6c5c834c414fd9f05a7d7635faee488e68e908e31d",
+    "keywords": "binary de Bruijn minimum decycling connectivity, directed graphs, minimum decycling sets, reconfiguration, de Bruijn digraphs, satisfiability certificates",
+    "references": [
+      {
+        "label": "Guillaume Marçais, Dan DeBlasio and Carl Kingsford (2024), Conjecture 1 and Table 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11304339/#sec4-3"
+      },
+      {
+        "label": "Johannes Mykkeltveit (1972), pp. 40–45, binary minimum decycling set construction",
+        "url": "https://doi.org/10.1016/0095-8956(72)90006-8"
+      },
+      {
+        "label": "Hongyu Zheng, Carl Kingsford and Guillaume Marçais (2021), §3.3, Definitions 3–4",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8066347/#sec3-3"
+      },
+      {
+        "label": "Oleksiy Babanskyy (2026), Lemma 3.1, integer-gradient characterization",
+        "url": "https://hexagonmath.org/pdf/2611.00554v1#page=7"
+      },
+      {
+        "label": "Nathan Wetzler, Marijn J. H. Heule and Warren A. Hunt Jr. (2014), DRAT-trim",
+        "url": "https://doi.org/10.1007/978-3-319-09284-3_31"
+      }
+    ],
+    "files": [
+      {
+        "label": "Certificates and replay code",
+        "url": "https://zenodo.org/records/24960111/files/debruijn-minimum-decycling-connectivity-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24960111/files/debruijn-minimum-decycling-connectivity-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "list-avoiding-orientations-conj2",
     "title": "Sharp list-avoiding orientations with at most five saturated odd vertices per component and for specified cuts, with a computer-assisted small-shore case",
     "date": "2026-12-08",
