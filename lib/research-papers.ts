@@ -31,6 +31,75 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "conder-sylow-coset-p-elements",
+    "title": "Computer-assisted exclusions of all-p-element Sylow cosets at Sylow orders 19, 31, 37 and 49 on irreducible tori in PSL₃(q) and PSU₃(q)",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T06:16:07.707428Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24965169",
+    "summary": "In PSL₃(q) and PSU₃(q), Sylow subgroups on irreducible tori of Sylow orders 19, 31, 37 and 49 have no nontrivial cosets made entirely of p-elements.",
+    "short_description": "In PSL₃(q) and PSU₃(q), Sylow subgroups on irreducible tori of Sylow orders 19, 31, 37 and 49 have no nontrivial cosets made entirely of p-elements.",
+    "theorem": "**Theorem 1.** Let $S=\\mathrm{PSL}_3(q)$ or $\\mathrm{PSU}_3(q)$ be simple, with $q$ a power of the prime $\\ell$. Let $P\\in\\mathrm{Syl}_p(S)$ with $p>3$ and $n=|P|$. Suppose $p$ divides $q^2+q+1$ in the linear case or $q^2-q+1$ in the unitary case. Put $G_n=(\\mathbb Z/n)^\\times$ and let $L$ be its subgroup of order 6. Every $Pg$ with $g\\notin P$ contains an element whose order is not a power of $p$ if either of the following holds.\n\n1. $\\ell>7^{7\\varphi(n)/2}$.\n2. $\\langle L,\\ell\\bmod n\\rangle=G_n$, and $\\ell>6$ if $n=p$, or $\\ell>n$ if $n>p$.\n\n**Theorem 2.** Under the group and irreducible-torus hypotheses of Theorem 1, every $Pg$ with $g\\notin P$ contains an element whose order is not a power of $p$ when $n\\in\\{19,31,37,49\\}$. This holds in every defining characteristic and for either possible center of the natural covering group.\n\n**Theorem 3.** Let $S=\\mathrm{PSL}_3(q)$ with $3\\mid q+1$, or $S=\\mathrm{PSU}_3(q)$ with $3\\mid q-1$, and assume $S$ is simple. If $P\\in\\mathrm{Syl}_3(S)$, every $Pg$ with $g\\notin P$ contains an element whose order is not a power of 3.",
+    "claim_note": "Machine-reviewed written proofs, with exact computation for the four specified irreducible orders. Human expert review and Lean verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, 8 December 2026) developed the reductions, proofs, arithmetic code and manuscript. Gemini 4 Neon independently reviewed the proofs, reran the integer sieve and checked the finite-field exhaustion with separate code. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/5545cb3b616fa32fafd8778c7a4481c6d6df98aa/research/conder-sylow-coset-p-elements",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/pdf/2603.09369v1#page=2",
+    "sourceCredit": "Ru Zhang and Rulin Shen, Conjecture 1.2, p. 2 (2026), attributed to Marston Conder",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "20 Group theory",
+    "subject": "Finite groups",
+    "importance_tier": "B",
+    "importance_reason": "Partial progress on Conder’s conjecture. The four named irreducible Sylow orders are excluded in every defining characteristic, and the proof gives two general characteristic criteria and the indicated cyclic Sylow 3 cases.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "Conder’s general conjecture remains open. Other irreducible Sylow orders outside the characteristic criteria, and other torus types, remain outside these results.",
+    "proofSource": "PROOF.md",
+    "certificateSha256": "c6693c83cac9d14ae9fa614e8abcfe5c72dfd98437851b69ac0e392a72047d0f",
+    "keywords": "Sylow cosets on cyclic tori in dimension three, finite simple groups, Sylow subgroups, projective linear groups, projective unitary groups, cyclotomic periods",
+    "references": [
+      {
+        "label": "Guido Zappa (1962), pp. 169–173",
+        "url": "https://doi.org/10.1007/BF01650062"
+      },
+      {
+        "label": "Marston D. E. Conder (2017), Theorem 2 and pp. 171–175",
+        "url": "https://doi.org/10.1016/j.aim.2017.04.011"
+      },
+      {
+        "label": "Marston D. E. Conder (2017), Groups St Andrews talk, slide 17",
+        "url": "https://mathshistory.st-andrews.ac.uk/Groups/2017/slides/conder-mde.pdf#page=17"
+      },
+      {
+        "label": "Rijubrata Kundu and Sumit Chandra Mishra (online 2022), §3.2, Proposition 3.7",
+        "url": "https://arxiv.org/pdf/2203.02705v3#page=7"
+      },
+      {
+        "label": "Ru Zhang and Rulin Shen (2026), p. 2, Theorem 1.1 and Conjecture 1.2",
+        "url": "https://arxiv.org/pdf/2603.09369v1#page=2"
+      },
+      {
+        "label": "R. J. Evans and I. M. Isaacs (1976), Theorems 5–6",
+        "url": "https://mathweb.ucsd.edu/~revans/Vandermonde.pdf#page=3"
+      },
+      {
+        "label": "Brad Osgood, Aditya Siripuram and William Wu (2012), Lemma 2 and Theorem 4",
+        "url": "https://arxiv.org/pdf/1204.0992v1#page=7"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24965169/files/conder-sylow-coset-p-elements-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24965169/files/conder-sylow-coset-p-elements-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "sriwongsa-lattes-exceptional-isogeny",
     "title": "Level 10 is the first failure of the isogeny-class criterion for arithmetic exceptionality of Lattès maps",
     "date": "2026-12-08",
