@@ -1032,36 +1032,40 @@ const papers: ResearchPaper[] = [
   },
   {
     "slug": "kanakubo-crystal-monomial-polyhedral",
-    "title": "A computer-assisted proof of Kanakubo’s crystal cone equality for all adapted sequences in finite simple type",
+    "title": "Langlands-dual monomial inequalities define Kashiwara embedding images in symmetrizable type for every adapted sequence",
     "date": "2026-12-08",
-    "published_at": "2026-12-08T16:33:59.586226Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.24981059",
-    "summary": "Langlands-dual monomial inequalities define the Kashiwara embedding image for every adapted sequence in finite simple type.",
-    "short_description": "Langlands-dual monomial inequalities define the Kashiwara embedding image for every adapted sequence in finite simple type.",
-    "theorem": "For every finite-dimensional simple Lie algebra $\\mathfrak g$ and every adapted sequence $\\iota$, the image of the Kashiwara embedding $\\Psi_\\iota$ of $B(\\infty)$ is the set of all finitely supported integer vectors $a$ satisfying $\\varphi(a)\\ge 0$ for every $\\varphi$ in $\\bigcup_{s\\ge1,\\,k\\in I}\\operatorname{Trop}(\\mathcal M_{s,k,\\iota})$, where $\\mathcal M_{s,k,\\iota}$ is the fundamental monomial component of $\\mathfrak g^L$ with highest monomial $Y_{s,k}$.",
-    "claim_note": "Computer-assisted proof with exact integer computations and independent AI review. Human specialist review and Lean kernel verification remain outstanding.",
-    "aiUse": "OpenAI Codex (GPT-6, serving variant unspecified, 8 December 2026) assisted with the reductions, proof, code and exposition. A separate Codex session reviewed the proof, reran the full finite checks and tested the reductions with a separately written implementation. Codex prepared the preprint and website summary.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/f7a0124c6e54825b3336ac2129756d446b5b48ce/research/kanakubo-crystal-monomial-polyhedral",
+    "published_at": "2026-12-08T22:19:35.709451Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.24988160",
+    "summary": "Langlands-dual fundamental monomial inequalities describe the Kashiwara embedding image in every symmetrizable type for every adapted sequence.",
+    "short_description": "Langlands-dual fundamental monomial inequalities describe the Kashiwara embedding image in every symmetrizable type for every adapted sequence.",
+    "theorem": "For every symmetrizable Kac–Moody algebra $\\mathfrak g$ and every adapted sequence $\\iota$, the image of the Kashiwara embedding $\\Psi_\\iota$ of $B(\\infty)$ is the set of all finitely supported integer vectors $a$ satisfying $\\varphi(a)\\ge 0$ for every $\\varphi$ in $\\bigcup_{s\\ge1,\\,k\\in I}\\operatorname{Trop}(\\mathcal M_{s,k,\\iota})$, where $\\mathcal M_{s,k,\\iota}$ is the fundamental monomial component of $\\mathfrak g^L$ with highest monomial $Y_{s,k}$.",
+    "claim_note": "Written proof with independent AI review and bounded exact checks. Human specialist review and Lean kernel verification remain outstanding.",
+    "aiUse": "OpenAI Codex (GPT-6, serving variant unspecified, 8 December 2026) developed the proof, searched the literature, wrote the bounded checks and prepared the paper. A separate Codex session and a Gemini session independently reviewed the argument and ran separately written stress tests.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/abe64c3de9aeeca4412500d9e6c1cb43a55f17d6/research/kanakubo-crystal-monomial-polyhedral/v2",
     "source": "literature",
     "source_url": "https://doi.org/10.5802/alco.518",
     "sourceCredit": "Yuki Kanakubo, Conjecture 4.1, p. 1217 (2026)",
     "result_type": "proof_of_conjecture",
-    "assurance": "exact_computation",
+    "assurance": "written_reviewed",
     "subject_area": "17 Nonassociative rings and algebras",
     "subject": "Crystal bases",
-    "importance_tier": "B",
-    "importance_reason": "Completes the finite simple cases of Kanakubo’s Conjecture 4.1 by establishing the equality in F₄, E₆, E₇ and E₈.",
-    "scope": "partial",
+    "importance_tier": "A",
+    "importance_reason": "Proves the full equality in Kanakubo’s Conjecture 4.1.",
+    "scope": "full",
     "status_before": "conjecture",
-    "remainsOpen": "The general conjecture for symmetrizable Kac–Moody algebras remains open.",
+    "remainsOpen": "",
     "proofSource": "PROOF.md",
     "keywords": "Kashiwara embedding, crystal bases, monomial crystals, polyhedral realization, Langlands duality",
-    "certificateSha256": "2d2bd68984c6fd156d67d9cfb964294b320b5f91979c46e3490b50ad178b15c9",
+    "certificateSha256": "e8f16d4b62b77724bbf7429ac47dff2738421763d87e2b83da62e32ea9da8b0f",
     "references": [
       {
         "label": "Yuki Kanakubo (2026), Conjecture 4.1, p. 1217, and Theorems 4.2–4.3",
         "url": "https://doi.org/10.5802/alco.518"
+      },
+      {
+        "label": "Yuki Kanakubo (2020), RIMS talk, slides 50–51",
+        "url": "https://www.kurims.kyoto-u.ac.jp/~tshun/combrep2020/2020.10.RIMS-1.pdf#page=72"
       },
       {
         "label": "Toshiki Nakashima and Andrei Zelevinsky (1997), Theorem 3.1",
@@ -1072,38 +1076,34 @@ const papers: ResearchPaper[] = [
         "url": "https://doi.org/10.1080/00927872.2020.1770274"
       },
       {
-        "label": "Ayumu Hoshino (2005), §§3.4–3.7",
-        "url": "https://doi.org/10.1063/1.2121308"
+        "label": "Bernhard Keller and Sarah Scherotzke (2014), §2.1",
+        "url": "https://doi.org/10.1515/crelle-2013-0124"
       },
       {
-        "label": "Arkady Berenstein and Andrei Zelevinsky (2001), Theorem 3.10",
-        "url": "https://doi.org/10.1007/s002220000102"
+        "label": "Joel Kamnitzer, Peter Tingley, Ben Webster, Alex Weekes and Oded Yacobi (2019), Lemma 7.9",
+        "url": "https://doi.org/10.4171/JCA/32"
       },
       {
-        "label": "Masaki Kashiwara (2002 preprint), §4 and Proposition 4.2",
-        "url": "https://arxiv.org/abs/math/0202268v1"
+        "label": "Joel Gibson (2020), doctoral thesis, Theorem 8.5.15",
+        "url": "https://www.maths.usyd.edu.au/u/joelg/joel-gibson-thesis.pdf#page=83"
       },
       {
-        "label": "Hiraku Nakajima (2006 preprint), §2, pp. 6–7",
-        "url": "https://arxiv.org/abs/math/0606637v1"
+        "label": "Ben Salisbury and Travis Scrimshaw (2018), Lemma 4.1 and Theorem 4.3",
+        "url": "https://doi.org/10.3842/SIGMA.2018.103"
       },
       {
-        "label": "Victor G. Kac (1990), Proposition 10.9",
-        "url": "https://doi.org/10.1017/CBO9780511626234"
-      },
-      {
-        "label": "Yuki Kanakubo and Toshiki Nakashima (2022 online), Theorems 6.13 and 7.9",
-        "url": "https://doi.org/10.1007/s00031-022-09788-8"
+        "label": "Tomás Correia (2026), first edition, Theorem 1 and Corollary 2",
+        "url": "https://doi.org/10.5281/zenodo.24981059"
       }
     ],
     "files": [
       {
-        "label": "Finite verification replay",
-        "url": "https://zenodo.org/records/24981059/files/kanakubo-crystal-monomial-polyhedral-replay.tar.gz?download=1"
+        "label": "Verification replay",
+        "url": "https://zenodo.org/records/24988160/files/kanakubo-crystal-monomial-polyhedral-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/24981059/files/kanakubo-crystal-monomial-polyhedral-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24988160/files/kanakubo-crystal-monomial-polyhedral-sources.tar.gz?download=1"
       }
     ]
   },
