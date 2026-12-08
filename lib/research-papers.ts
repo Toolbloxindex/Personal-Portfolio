@@ -31,6 +31,74 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "milojevic-sudakov-weighted-bernoulli",
+    "title": "Weighted Bernoulli sums exceed their mean with probability at least the bias at and just above one quarter",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T23:37:04.583887Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24989193",
+    "summary": "Weighted Bernoulli sums exceed their mean with probability at least the common bias on a fixed interval starting at one quarter.",
+    "short_description": "Weighted Bernoulli sums exceed their mean with probability at least the common bias on a fixed interval starting at one quarter.",
+    "theorem": "There is an absolute $0<\\varepsilon\\le1/40$ such that for every $p\\in[1/4,1/4+\\varepsilon]$, every finite positive probability vector $(w_i)$ and independent Bernoulli($p$) variables $B_i$ satisfy $\\Pr(\\sum_i w_iB_i>p)\\ge p$, with equality exactly when $\\max_i w_i\\ge1-p$. Also, there is an absolute $c\\in(3,4)$ such that for each fixed integer $C\\ge1$, for all sufficiently large $n$ and all integers $k\\ge1$ with $n\\ge ck$, every real zero-sum length-$n$ sequence with at most $C$ nonnegative entries and identical negative entries has at least $\\binom{n-1}{k-1}$ nonnegative $k$-sums.",
+    "claim_note": "Written proofs with independent AI review and exact Python cross-checks of finite cases. Human specialist review and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, serving variant unspecified, 8 December 2026) developed the proof, code and draft. A separate Codex session reviewed the proofs and wrote the independent finite checks. A further Codex session prepared the preprint and website summary. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/225dfcf28a2f2e3d68f03a4c4b2821ce0ef79958/research/milojevic-sudakov-weighted-bernoulli",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/2606.30287v1#page=1",
+    "sourceCredit": "Aleksa Milojević and Benny Sudakov, Conjectures 1 and 3, pp. 1–2 (2026)",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "60 Probability theory and stochastic processes",
+    "subject": "Weighted Bernoulli sums",
+    "importance_tier": "B",
+    "importance_reason": "A sharp mean-tail bound and its equality cases extend to a whole interval above one quarter. The same estimate gives the full restricted subset-sum count below ratio four.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The proof gives no explicit interval width, ratio improvement or sequence-length threshold. Conjectures 1 and 3 of Milojević and Sudakov remain open at their full scopes.",
+    "proofSource": "PROOF.md",
+    "keywords": "weighted Bernoulli sums, mean-tail probability, exponential tilting, Manickam–Miklós–Singhi conjecture, sampling without replacement",
+    "references": [
+      {
+        "label": "Milojević and Sudakov (2026), Conjecture 1",
+        "url": "https://arxiv.org/pdf/2606.30287v1#page=1"
+      },
+      {
+        "label": "Milojević and Sudakov (2026), Conjecture 3",
+        "url": "https://arxiv.org/pdf/2606.30287v1#page=2"
+      },
+      {
+        "label": "Fokkink, Meester and Pelekis (2023), Proposition 4.5",
+        "url": "https://alea.impa.br/articles/v20/20-07.pdf#page=8"
+      },
+      {
+        "label": "Fan and Chen (2026), Corollary 5.2",
+        "url": "https://arxiv.org/pdf/2611.41040v1#page=22"
+      },
+      {
+        "label": "Fan and Chen (2026), Theorem 1.1",
+        "url": "https://arxiv.org/pdf/2611.41040v1#page=2"
+      },
+      {
+        "label": "Iarovikova, Kupavskii and Tian (2026), Theorems 4–5",
+        "url": "https://arxiv.org/pdf/2612.08455v1#page=2"
+      },
+      {
+        "label": "Barritz (2026), Theorem 1 and Corollary 7",
+        "url": "https://doi.org/10.5281/zenodo.23779015"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24989193/files/milojevic-sudakov-weighted-bernoulli-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24989193/files/milojevic-sudakov-weighted-bernoulli-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "bachmann-yu-schur-eisenstein-nonvanishing",
     "title": "Schur Eisenstein transition coefficients are nonzero for skew differences of at most four boxes",
     "date": "2026-12-08",
