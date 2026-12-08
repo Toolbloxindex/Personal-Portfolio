@@ -31,6 +31,71 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "cummings-graph-toric-gvd",
+    "title": "Square-free lexicographic initial ideals and geometric vertex decomposability for odd cycles attached at an edge or a triangle in an augmented bipartite core",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T15:48:02.851556Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24979871",
+    "summary": "Odd cycles attached at adjacent vertices or at a triangle formed by adding one edge to a bipartite core give geometrically vertex decomposable toric ideals.",
+    "short_description": "Odd cycles attached at adjacent vertices or at a triangle formed by adding one edge to a bipartite core give geometrically vertex decomposable toric ideals.",
+    "theorem": "Over an algebraically closed field of characteristic zero, let $H$ be a connected finite simple bipartite graph with distinct vertices $u,v$. Let $B$ be $H$ or $H$ with the edge $uv$ added if absent. Attach a nonempty family of odd cycles at each of $u$ and $v$, meeting $B$ only at the root and otherwise vertex-disjoint. The toric ideal has a square-free lexicographic initial ideal exactly when $uv$ is an edge of $B$. In the adjacent case it is geometrically vertex decomposable and glicci. If $u,v$ lie in the same part of $H$ with a common neighbor $w$, then starting from $H+uv$ gives the same positive conclusions with any number of odd cycles attached at each of $u,v,w$.",
+    "claim_note": "Written proof with independent AI review and targeted exact Python checks. Human specialist review and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, 8 December 2026) derived the proof, wrote the primary checker and drafted the mathematical exposition. Gemini 4 Neon via Antigravity independently reviewed the proof, replayed the checks and implemented separate exact checks. A separate Codex session prepared the paper and accompanying website summary. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/2cc8e6ec514b0806564f45c029c9b8f242fba4a5/research/cummings-graph-toric-gvd",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/2207.06391v4#page=29",
+    "sourceCredit": "Mike Cummings, Sergio Da Silva, Jenna Rajchgot and Adam Van Tuyl, Conjecture 6.1 (1.4), Algebraic Combinatorics (2023)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "05 Combinatorics",
+    "subject": "Graph theory and combinatorial commutative algebra",
+    "importance_tier": "B",
+    "importance_reason": "The two theorems prove cases of Conjecture 6.1 for arbitrary connected bipartite cores with adjacent attachments and for a three-root triangle extension.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "Conjecture 6.1 remains open for general finite simple graphs.",
+    "proofSource": "PROOF.md",
+    "keywords": "graph toric ideals, geometric vertex decomposition, Gröbner bases, bipartite graphs, odd cycles, Gorenstein liaison",
+    "certificateSha256": "02cd79acc07d35cf1b9db2ae897004e50b9cc18d11bc2f0cebb3bff8af80efd6",
+    "references": [
+      {
+        "label": "Cummings, Da Silva, Rajchgot and Van Tuyl (2023), Conjecture 6.1",
+        "url": "https://arxiv.org/pdf/2207.06391v4#page=29"
+      },
+      {
+        "label": "Cummings, Da Silva, Rajchgot and Van Tuyl (2023), Theorem 5.8",
+        "url": "https://arxiv.org/pdf/2207.06391v4#page=25"
+      },
+      {
+        "label": "Bhaskara, Van Tuyl and Zotine (2026), Theorem 1.1",
+        "url": "https://arxiv.org/pdf/2504.13087v1#page=2"
+      },
+      {
+        "label": "Wang and Lu (2025), §§3.2–3.3 in arXiv v1",
+        "url": "https://arxiv.org/pdf/2309.07587v1#page=10"
+      },
+      {
+        "label": "Ohsugi and Hibi (1998), Corollary 2.3",
+        "url": "https://doi.org/10.1006/jabr.1998.7476"
+      },
+      {
+        "label": "Klein and Rajchgot (2021), Lemma 2.8 and Proposition 2.10",
+        "url": "https://doi.org/10.1017/fms.2021.53"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24979871/files/cummings-graph-toric-gvd-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24979871/files/cummings-graph-toric-gvd-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "mozgovoy-refined-b-conjecture",
     "title": "Two-parameter Jack positivity for singleton-marked marginals and the profile (n−1,1)",
     "date": "2026-12-08",
