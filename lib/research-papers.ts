@@ -31,6 +31,63 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "moreto-picky-elements-mckay",
+    "title": "An infinite family of solvable counterexamples to Moretó’s global picky conjectures",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T22:16:49.045392Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24988132",
+    "summary": "In infinitely many solvable groups, three picky elements give 1,100 irreducible characters globally and 1,148 in the Sylow normalizer.",
+    "short_description": "In infinitely many solvable groups, three picky elements give 1,100 irreducible characters globally and 1,148 in the Sylow normalizer.",
+    "theorem": "For each positive odd integer $m$, let $E_m$ be the extraspecial Heisenberg group of order $3^{2m+1}$, with the diagonal quaternion action on its symplectic quotient. Let $G_m=(E_m\\rtimes Q_8)^3\\rtimes C_3$, where $C_3$ cycles the factors. The elements $(z,z,i)$, $(z,z,j)$ and $(z,z,k)$, with $z=-1$ and $k=ij$ in $Q_8$, each belong to the unique Sylow $2$-subgroup $P=Q_8^3$. For their set $X$, the numbers of irreducible characters nonzero at some element of $X$ are $1100$ in $G_m$ and $1148$ in $N_{G_m}(P)$. The counts for singletons and pairs are $932$ and $1040$ on both sides. The groups are solvable and pairwise nonisomorphic.",
+    "claim_note": "Machine-reviewed only. The written proof has independent machine review and a separate Lean formalization. Human expert review is pending.",
+    "aiUse": "OpenAI Codex (GPT-6, 8 December 2026) assisted with discovery, proof, computation and exposition. A separate Codex session independently reviewed the argument and recomputed the finite checks. Google Gemini independently formalized the result in Lean. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/b15bef13185ec06a56f4ec858ce5ada4a59e0d81/research/moreto-picky-elements-mckay",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/2605.11988v3#page=7",
+    "sourceCredit": "Alexander Moretó, Alperin’s Main Problem of Block Theory, Conjectures 2.4 and 2.5, p. 7 (2026)",
+    "result_type": "disproof_counterexample",
+    "assurance": "lean_full",
+    "subject_area": "20 Group theory and generalizations",
+    "subject": "Characters of finite groups",
+    "importance_tier": "A",
+    "importance_reason": "An infinite family of solvable groups has three-element character counts 1100 and 1148 at the prime 2. This disproves Moretó’s Conjectures 2.4 and 2.5.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "The separate single-element conjecture is outside the scope of the family.",
+    "proofSource": "PROOF.md",
+    "keywords": "global picky conjecture, irreducible characters, Sylow normalizers, extraspecial groups, wreath products",
+    "certificateSha256": "9fa31863f481d3cef1c9bb2f6e614b2dfe2ec20e5264e3182e5bc02da10fadfb",
+    "references": [
+      {
+        "label": "Alexander Moretó, Alperin’s Main Problem of Block Theory (2026), Conjectures 2.4 and 2.5, p. 7",
+        "url": "https://arxiv.org/pdf/2605.11988v3#page=7"
+      },
+      {
+        "label": "Alexander Moretó, Gabriel Navarro and Noelia Rizo, Character values of p-solvable groups on picky elements (2026), Theorem 4.5 and p. 13",
+        "url": "https://doi.org/10.1007/s00209-026-04011-w"
+      },
+      {
+        "label": "Juan Martínez Madrid, The Picky and Subnormalizer Conjectures for symmetric groups (2026), Theorem A, p. 2",
+        "url": "https://arxiv.org/pdf/2508.05180v2#page=2"
+      },
+      {
+        "label": "P. X. Gallagher, Group Characters and Normal Hall Subgroups (1962), Theorems 1–3",
+        "url": "https://doi.org/10.1017/S0027763000023849"
+      }
+    ],
+    "files": [
+      {
+        "label": "Lean and finite verification replay",
+        "url": "https://zenodo.org/records/24988132/files/moreto-picky-elements-mckay-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24988132/files/moreto-picky-elements-mckay-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "csirmaz-ingleton-region-erasure",
     "title": "Stabilization strictly enlarges the Ingleton region of a fair bit",
     "date": "2026-12-08",
