@@ -1,0 +1,11 @@
+## Proof
+
+Cameron, Castillo-Ramirez, Gadouleau and Mitchell computed the tournament extrema through order seven and bounded the general case. Their Conjecture 4.1 specifies the diameter and its witness for the tournament $\pi_n$. To obtain the exact value, count the moves needed to reverse the tokens and give a matching bound for arbitrary target maps.
+
+The first letter of any word for $\alpha$ is $n\to1$. Its sole nonsingleton fibre is $\{1,n\}$, and a word cannot split a fibre once it has merged. Each subsequent effective letter sends a token into the only vacancy. The target reverses the order of the $n-1$ tokens and sends the vacancy from $n$ to $1$. Write $F$ for the number of right steps, $B$ for the number of left jumps and $S$ for the sum of their distances. Then $F-S=n-1$. Right steps preserve order, and a left jump of distance $a$ crosses $a-1$ tokens, so $S-B\ge\binom{n-1}{2}$. Any two tokens that never jump left keep their order, forcing $B\ge n-2$. Including the first merge gives at least $(n^2+3n-6)/2$ letters.
+
+For the upper bound, first route distinct tokens with one vacancy. Exhaustive breadth-first search gives the diameters at orders three through five and the distances needed to sort the first six vertices with vacancy at six. Build a prefix in target order from there. If the next token belongs inside the sorted prefix, slide the vacancy to its insertion point and jump the token into it. If the token belongs at the end, five moves on the three vertices around the vacancy perform the insertion. With the final vacancy slid into place, the number of moves is at most $(n^2+3n-8)/2$.
+
+For a map of rank $r$, collapse each fibre using the construction of Cameron and coauthors in Lemma 3.9(1). The $n-r$ merges leave one real token per fibre. Add $n-r-1$ temporary tokens and assign each a destination outside the required image that differs from its start. Run the one-vacancy procedure and discard the temporary-token moves. The discarded moves pay for all but one of the initial merges. This gives the upper bound for every singular map and proves the three equal lengths.
+
+The PDF gives the full routing construction, the finite calculation, and the proof that deleting temporary moves preserves the required word.

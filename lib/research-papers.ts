@@ -31,6 +31,55 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "cameron-tournament-idempotent-length",
+    "title": "A computer-assisted proof of the exact idempotent word diameter of the tournament πₙ",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T17:58:52.694420Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24983158",
+    "summary": "For every n ≥ 3, the tournament πₙ has idempotent word diameter (n² + 3n − 6)/2, attained by the rank n − 1 reversal.",
+    "short_description": "For every n ≥ 3, the tournament πₙ has idempotent word diameter (n² + 3n − 6)/2, attained by the rank n − 1 reversal.",
+    "theorem": "For every $n\\ge3$, let $\\pi_n$ have the arcs $i\\to i+1$ and $j\\to i$ for $j\\ge i+2$ on $[n]$. Write $\\ell(\\pi_n,\\beta)$ for the shortest word of arc idempotents for $\\beta$, $\\ell(\\pi_n,r)$ for the maximum at rank $r$, and $\\ell(\\pi_n)$ for the maximum over singular maps. For $\\alpha=(n,n-1,\\ldots,2,n)$ in one-line notation, $$\\ell(\\pi_n,\\alpha)=\\ell(\\pi_n,n-1)=\\ell(\\pi_n)=\\frac{n^2+3n-6}{2}.$$",
+    "claim_note": "Computer-assisted written proof with independent AI review. Human specialist review and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, serving variant unspecified, 8 December 2026) developed the written proof, Python and C++ checks, and exposition. Gemini 4 Neon independently reviewed the argument and recomputed the finite base. OpenAI Codex prepared the preprint and website summary.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/f0a73390c71810fbbd303d47ed73e5c4c6123401/research/cameron-tournament-idempotent-length",
+    "source": "literature",
+    "source_url": "https://d-nb.info/1112979549/34#page=20",
+    "sourceCredit": "Cameron, Castillo-Ramirez, Gadouleau and Mitchell, Conjecture 4.1 (2017)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "20 Group theory and generalizations",
+    "subject": "Transformation semigroups",
+    "importance_tier": "B",
+    "importance_reason": "Proves the exact diameter and the proposed rank n − 1 witness for the fixed tournament in Cameron and coauthors’ Conjecture 4.1.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The comparison across strong tournaments at ranks two and above remains open.",
+    "proofSource": "PROOF.md",
+    "keywords": "transformation semigroups, idempotent generators, strong tournaments, word diameter, pebble routing",
+    "certificateSha256": "c57746da119ec1f1600f0b16aa4193fd4f227bd37d1ec358b82bd8486b3bb9da",
+    "references": [
+      {
+        "label": "Cameron, Castillo-Ramirez, Gadouleau and Mitchell (2017), Conjecture 4.1, pp. 168–169",
+        "url": "https://d-nb.info/1112979549/34#page=20"
+      },
+      {
+        "label": "Cameron, Castillo-Ramirez, Gadouleau and Mitchell (2017), Lemma 3.9(1), Theorem 3.11 and Table 2",
+        "url": "https://doi.org/10.1007/s10801-016-0703-9"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24983158/files/cameron-tournament-idempotent-length-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24983158/files/cameron-tournament-idempotent-length-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "berestycki-romik-percolation-dyadic",
     "title": "A computer-assisted proof of dyadic integrality at offsets four and five of the half-plane percolation kernel",
     "date": "2026-12-08",
