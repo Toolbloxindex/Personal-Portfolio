@@ -31,6 +31,59 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "csirmaz-ingleton-region-erasure",
+    "title": "Stabilization strictly enlarges the Ingleton region of a fair bit",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T22:14:02.136434Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24988103",
+    "summary": "Two independent copies of a fair bit attain an Ingleton-region point excluded by an explicit positive gap for a single copy.",
+    "short_description": "Two independent copies of a fair bit attain an Ingleton-region point excluded by an explicit positive gap for a single copy.",
+    "theorem": "For a fair bit $A$ and $B=1-A$, let $W_{1/2}$ be the closed Ingleton region, with coordinates $(x,y,z)=(H(A\\mid C),H(A\\mid D),I(C;D))$ for finite auxiliaries. Every point in $W_{1/2}$ satisfies $(1-x)^2(1-y)^2\\le4\\ln(2)(x+y+2z-1)$. At $x=y=1/2$ this gives $z\\ge 1/(128\\ln 2)$ bits. The stabilized region $W^*_{1/2}$ contains $(1/2,1/2,0)$ using two independent copies, so the inclusion is strict.",
+    "claim_note": "Machine-reviewed only. Independent AI review checked the written proof. Human specialist review is pending. Lean verification is outside the scope of this edition.",
+    "aiUse": "OpenAI Codex (GPT-6, serving variant unspecified, 8 December 2026) developed the proof, wrote the replay code and drafted the text. Gemini 4 Neon via Antigravity independently reviewed the proof and ran separate checks. OpenAI Codex prepared the preprint and website summary.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/34c4f715b512d86aeff7ed0232c952679549ed45/research/csirmaz-ingleton-region-erasure",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/2612.04559v2#page=25",
+    "sourceCredit": "László Csirmaz and Előd P. Csirmaz, Conjecture 3, p. 25 (2026)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "94 Information and communication",
+    "subject": "Information theory",
+    "importance_tier": "A",
+    "importance_reason": "Proves Conjecture 3 of László Csirmaz and Előd P. Csirmaz by a uniform single-copy bound and a two-copy witness.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "The exact single-copy lower envelope in Conjecture 2 remains open in this edition.",
+    "proofSource": "PROOF.md",
+    "keywords": "Ingleton region, information theory, symmetric binary erasure, total variation, Pinsker inequality",
+    "certificateSha256": "009ed083836ae3df12e3f750a8f7bd4ff5d6ef9b1dbaf57c17d8157a65f90655",
+    "references": [
+      {
+        "label": "László Csirmaz and Előd P. Csirmaz (2026), Conjecture 3, p. 25",
+        "url": "https://arxiv.org/pdf/2612.04559v2#page=25"
+      },
+      {
+        "label": "László Csirmaz and Előd P. Csirmaz (2026), Claim 8 and Conjecture 2, p. 24",
+        "url": "https://arxiv.org/pdf/2612.04559v2#page=24"
+      },
+      {
+        "label": "Edward H. Simpson (1951), The Interpretation of Interaction in Contingency Tables, §11",
+        "url": "https://doi.org/10.1111/j.2517-6161.1951.tb00088.x"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24988103/files/csirmaz-ingleton-region-erasure-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24988103/files/csirmaz-ingleton-region-erasure-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "passman-pgroup-max-degree-kernel",
     "title": "Simultaneous separation by maximal-degree characters of finite p-groups with class and degree exponent less than p",
     "date": "2026-12-08",
