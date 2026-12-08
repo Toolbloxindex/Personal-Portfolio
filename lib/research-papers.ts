@@ -31,6 +31,71 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "hayes-random-embeddings-lf2",
+    "title": "The free-tree spectral interval and single-outlier threshold for signed permutations of Haar generators",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T17:34:40.266524Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24982548",
+    "summary": "Pairing Haar generators with a signed permutation of the same tuple gives the free-tree spectral interval, with one outlier above an explicit threshold.",
+    "short_description": "Pairing Haar generators with a signed permutation of the same tuple gives the free-tree spectral interval, with one outlier above an explicit threshold.",
+    "theorem": "At every finite free rank $r \\ge 2$, let $\\sigma$ be a nonidentity signed permutation of the $2r$ generator letters and let $A_N$ sum $X \\mapsto U(s)XU(\\sigma(s))^*$ over them, using the same Haar tuple on both sides. Write $q = 2r-1$ and let $f$ count fixed letters including inverses. Almost surely the spectrum converges to $I = [-2\\sqrt q,2\\sqrt q]$ if $f-1 \\le \\sqrt q$. If $f-1 > \\sqrt q$, the largest eigenvalue tends to $f-1+q/(f-1)$ and the spectrum after deleting that eigenvalue tends to $I$. The full limit equals the standard-representation spectrum. The finite-word exclusion bound holds for every scalar polynomial in $A_N$, and the associated two-unitary quadratic tests have limiting trace supremum zero.",
+    "claim_note": "Written analytic proof with independent machine review. Human expert review and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, serving variant unspecified, 8 December 2026) developed and wrote the proof, checked the literature and coded the finite checks. An independent Codex session reviewed the proof and recomputed the rooted-graph checks with separate code. Codex prepared this edition and replayed the checks. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/ac3482f1e2f0c80f410e9a21e06d7aa9b705599e/research/hayes-random-embeddings-lf2",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/2606.02985v1#page=2",
+    "sourceCredit": "Ben Hayes, David Jekel and Srivatsav Kunnawalkam Elayavalli, Conjectures 1.1 and 1.2 (2026)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "46 Functional analysis",
+    "subject": "Operator algebras and random matrices",
+    "importance_tier": "B",
+    "importance_reason": "The finite-word exclusion bound establishes the signed-permutation adjacency polynomial case of Hayes, Jekel and Kunnawalkam Elayavalli’s Conjecture 1.1.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The estimates cover scalar polynomials in signed-permutation adjacency sums and the specified two-unitary trace tests. Both full conjectures and the unpenalized one-unitary swap optimum remain open.",
+    "proofSource": "PROOF.md",
+    "certificateSha256": "bd432838492ee6fa4af7260cadfd79e11f759fcd50b1c90101efc18c332b3a26",
+    "keywords": "signed permutations of Haar generators, Haar random unitaries, spectral outliers, random Akemann–Ostrand estimate, free group factors, Schreier graphs",
+    "references": [
+      {
+        "label": "Ben Hayes, David Jekel and Srivatsav Kunnawalkam Elayavalli (2026), Conjectures 1.1 and 1.2 and Theorem 2.2(i)",
+        "url": "https://arxiv.org/pdf/2606.02985v1#page=2"
+      },
+      {
+        "label": "Charles Bordenave and Benoît Collins (2024), §9.3, Theorem 9.2",
+        "url": "https://arxiv.org/pdf/2304.05714v2#page=63"
+      },
+      {
+        "label": "Charles Bordenave and Benoît Collins (2024), Corollary 3",
+        "url": "https://arxiv.org/pdf/2012.08759v2"
+      },
+      {
+        "label": "Chi-Fang Chen, Jorge Garza-Vargas, Joel A. Tropp and Ramon van Handel (2026), Lemmas 4.1–4.3",
+        "url": "https://arxiv.org/pdf/2405.16026v3#page=15"
+      },
+      {
+        "label": "Michael Magee and Doron Puder (2019), Corollary 1.13 and §2.1",
+        "url": "https://arxiv.org/pdf/1802.04862v2#page=11"
+      },
+      {
+        "label": "Harry Kesten (1959), Theorem 3 and the preceding spectral calculation",
+        "url": "https://doi.org/10.1090/S0002-9947-1959-0109367-6"
+      }
+    ],
+    "files": [
+      {
+        "label": "Exact-arithmetic replay code",
+        "url": "https://zenodo.org/records/24982548/files/hayes-random-embeddings-lf2-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24982548/files/hayes-random-embeddings-lf2-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "kanakubo-crystal-monomial-polyhedral",
     "title": "A computer-assisted proof of Kanakubo’s crystal cone equality for all adapted sequences in finite simple type",
     "date": "2026-12-08",
