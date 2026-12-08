@@ -31,6 +31,63 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "buczynski-hyperplane-apolar-hilbert",
+    "title": "Compressed apolar algebras of general arrangements of six or more lines",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T18:12:03.280606Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24983429",
+    "summary": "For every degree from six onward, the apolar algebra of a general line arrangement has the largest possible Hilbert function.",
+    "short_description": "For every degree from six onward, the apolar algebra of a general line arrangement has the largest possible Hilbert function.",
+    "theorem": "Let $F$ be the product of $d\\ge6$ general linear forms in three variables over an infinite or sufficiently large field of characteristic zero or greater than $d$. Then its apolar algebra $A_F$ satisfies $\\dim_k(A_F)_i=\\min\\{\\binom{i+2}{2},\\binom{d-i+2}{2}\\}$ for $0\\le i\\le d$. The apolar ideal first has a nonzero piece in degree $\\lfloor d/2\\rfloor+1$.",
+    "claim_note": "Written algebraic proof with independent AI review and supplementary exact finite-field checks. Human specialist review and Lean kernel verification remain outstanding.",
+    "aiUse": "OpenAI Codex (GPT-6, serving variant unspecified, 8 December 2026) developed and checked the argument, wrote the replay code and drafted the text. Gemini 4 Neon via Antigravity independently reviewed the proof and ran separate computations. OpenAI Codex prepared the preprint and website summary.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/64bdb7c1dbbfaf0a0d09a72f3b06feae97fea935/research/buczynski-hyperplane-apolar-hilbert",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/2610.34517v1#page=20",
+    "sourceCredit": "Jarosław Buczyński, Zach Teitler and Alexander Woo, Conjecture 6.1, p. 20 (2026)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "13 Commutative algebra",
+    "subject": "Apolarity and line arrangements",
+    "importance_tier": "B",
+    "importance_reason": "Proves the ternary case of Buczyński, Teitler and Woo’s Conjecture 6.1 in every degree from six onward and over the fields specified there.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "Conjecture 6.1 in more than three variables and the separate Strong Lefschetz Conjecture 6.4 remain open in this work.",
+    "proofSource": "PROOF.md",
+    "keywords": "apolar algebra, line arrangements, compressed Gorenstein algebras, catalecticants, Hankel matrices",
+    "certificateSha256": "cf67c87e7f063b388496552ce2c97f6f08513648d2864ba3230faa28b026a50a",
+    "references": [
+      {
+        "label": "Buczyński, Teitler and Woo (2026), Conjecture 6.1, p. 20",
+        "url": "https://arxiv.org/pdf/2610.34517v1#page=20"
+      },
+      {
+        "label": "Buczyński, Teitler and Woo (2026), Theorem 1.1, pp. 2–3",
+        "url": "https://arxiv.org/pdf/2610.34517v1#page=2"
+      },
+      {
+        "label": "DiPasquale, Flores and Peterson (2020), Proposition 4.10, p. 7",
+        "url": "https://arxiv.org/pdf/2002.04818v1#page=7"
+      },
+      {
+        "label": "DiPasquale, Flores and Peterson (2020), Theorem 5.1(*), p. 9",
+        "url": "https://arxiv.org/pdf/2002.04818v1#page=9"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24983429/files/buczynski-hyperplane-apolar-hilbert-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24983429/files/buczynski-hyperplane-apolar-hilbert-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "bianchi-hilbert-scheme-cohomology-relations",
     "title": "The largest minimal relation norm for the Hilbert scheme of d plane points is d",
     "date": "2026-12-08",
