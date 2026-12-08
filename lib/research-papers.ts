@@ -31,6 +31,67 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "list-avoiding-orientations-conj2",
+    "title": "Sharp list-avoiding orientations with at most five saturated odd vertices per component and for specified cuts, with a computer-assisted small-shore case",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T01:23:16.619863Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24960094",
+    "certificateSha256": "9eb4a2ccf6300d10d33994f58cbadcd341cd85a91543adbd812dfb7ccda39c0d",
+    "summary": "The sharp bound on forbidden out-degrees holds with at most five saturated odd vertices per component and for specified cuts.",
+    "short_description": "The sharp bound on forbidden out-degrees holds with at most five saturated odd vertices per component and for specified cuts.",
+    "theorem": "Let $G$ be a finite simple graph and suppose $|F(v)|\\le p(v)=\\lfloor(d_G(v)-1)/2\\rfloor$ at every vertex. If each component has at most five odd vertices with $|F(v)|=p(v)$, then $G$ has an $F$-avoiding orientation. A connected graph with a cut vertex also has one if at most six odd vertices attain the bound. In a connected graph with a five-edge matching cut with connected shores and three host-odd vertices on each shore, there is an exact-score Alon–Tarsi orientation of a spanning subgraph at $p$ when the shores are isomorphic with matched ports or one shore has at most eight vertices. The paper gives the exact hypotheses for further cut families.",
+    "claim_note": "Written proofs and computer-assisted verification of the small-shore case, with independent AI review. Human expert review and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6 family, 7–8 December 2026) assisted with the mathematical analysis, code, literature checks and exposition. Gemini 4 Neon independently reviewed the proofs and recomputed the finite census. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/0a32adb7726bff40b1ccdbef9fe083ece8493536/research/list-avoiding-orientations-conj2",
+    "source": "literature",
+    "source_url": "https://tgt.ynu.ac.jp/ozeki/2016ADEOS.pdf#page=10",
+    "sourceCredit": "Saieed Akbari, Mina Dalirrooyfard, Kiana Ehsani, Kenta Ozeki and Rezvan Sherkati, §5 Conjecture 1",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics",
+    "subject": "Graph theory",
+    "importance_tier": "B",
+    "importance_reason": "The paper proves the sharp bound in several cases of Conjecture 1 in §5 of Akbari, Dalirrooyfard, Ehsani, Ozeki and Sherkati’s paper.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The general sharp vertex-dependent bound for finite simple graphs remains open in the literature surveyed.",
+    "proofSource": "PROOF-BODY.md",
+    "keywords": "sharp list-avoiding orientations, forbidden out-degrees, Alon–Tarsi orientations, graph polynomials, matching cuts, cut vertices",
+    "references": [
+      {
+        "label": "Saieed Akbari, Mina Dalirrooyfard, Kiana Ehsani, Kenta Ozeki and Rezvan Sherkati (2019 online, 2020 issue), §5 Conjecture 1",
+        "url": "https://tgt.ynu.ac.jp/ozeki/2016ADEOS.pdf#page=10"
+      },
+      {
+        "label": "Chenglong Deng and Xuding Zhu (2026), Theorems 1–2 and Corollaries 4–6",
+        "url": "https://arxiv.org/pdf/2611.40501v1#page=2"
+      },
+      {
+        "label": "Peter Bradshaw, Yaobin Chen, Hao Ma, Bojan Mohar and Hehui Wu (2024), Theorem 1.4",
+        "url": "https://arxiv.org/pdf/2209.09107v2#page=3"
+      },
+      {
+        "label": "Witold Sikora (2026), Eq. (5.2) and the proof of Theorem 5.2",
+        "url": "https://arxiv.org/pdf/2611.37757v3#page=13"
+      },
+      {
+        "label": "Brendan McKay, Combinatorial Data, connected simple graphs on seven and eight vertices",
+        "url": "https://users.cecs.anu.edu.au/~bdm/data/graphs.html"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24960094/files/list-avoiding-orientations-conj2-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24960094/files/list-avoiding-orientations-conj2-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "degree-truncated-planar-ten",
     "title": "Degree-truncated nine-choosability of planar graphs with three-neighbor Gallai-tree boundary sums",
     "date": "2026-12-07",
