@@ -427,73 +427,65 @@ const papers: ResearchPaper[] = [
   },
   {
     "slug": "arbor-ehrhart-real-roots",
-    "title": "Ehrhart roots of composition polytopes: two-part grid separation and computer-verified real-rootedness through size 18",
-    "date": "2026-12-07",
-    "published_at": "2026-12-07T19:07:47.276307Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.24949357",
-    "summary": "Two-part Ehrhart quotients have one root per grid interval, and exact computation verifies real-rootedness for all compositions through size 18.",
-    "short_description": "Two-part Ehrhart quotients have one root per grid interval, and exact computation verifies real-rootedness for all compositions through size 18.",
-    "theorem": "Let $E_\\sigma(u)$ count lattice points in dilations of the composition polytope $\\mathcal Q_\\sigma$. For every composition, each real root lies in $[-1,0)$ and $-1$ is simple. If the first part is $a$, then $\\binom{a(u+1)}a$ divides $E_\\sigma$. For two parts $(a,b)$ the quotient has degree $b$ and exactly one simple root in each open interval $(-\\ell/b,-(\\ell-1)/b)$ for $1\\le\\ell\\le b$. Every composition of size at most 18 has all its roots real in $[-1,0)$ by exact computation.",
-    "claim_note": "Theorems 1 and 2 have independently machine-reviewed written proofs. Theorem 3 was independently reproduced with exact arithmetic. Lean and human expert verification are pending.",
-    "aiUse": "OpenAI Codex (GPT-6, 7 December 2026) assisted with the literature search, proofs, arithmetic code and exposition. A separate Codex session reviewed the proofs and replayed the computation. A further Codex session prepared the paper and release. The author takes responsibility for the content as published.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/8e7b24a684a6eff9a455e1b417f5f5f43fe89dd9/research/arbor-ehrhart-real-roots",
+    "title": "Ehrhart real-rootedness for three-part compositions and arbors of height at most two with singleton internal vertices",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T01:51:21.112445Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.24960790",
+    "summary": "Every three-part composition polytope has Ehrhart roots in [−1,0), and short suffixes admit a common interlacer.",
+    "short_description": "Every three-part composition polytope has Ehrhart roots in [−1,0), and short suffixes admit a common interlacer.",
+    "theorem": "Let $E_\\sigma(u)$ count lattice points of the $u$th dilate of the composition polytope $Q_\\sigma$. If $\\sigma=(a,b,c)$ with positive integers $a,b,c$, then\n\n$$\nE_{(a,b,c)}(u)=\\binom{a(u+1)}a P(u+1),\n$$\n\nwhere $P$ has degree $b+c$ and $b+c$ distinct roots in $(0,1)$. The binomial factor supplies a simple root at $-1$ and any remaining roots of the counting polynomial.\n\nFor arbitrary positive first two parts $a,b$, the same factorization has a degree-$b+m$ quotient with $b+m$ distinct roots in $(0,1)$ whenever the remaining composition has weight $m\\le7$. At each fixed $a,b,m$ with $1\\le m\\le7$, a common strict interlacer also works for every nonzero nonnegative linear combination of these quotients. The interlacing suffixes for $m=1,\\ldots,7$ are $\\varnothing$, $(1)$, $(1,1)$, $(1,1,1)$, $(1,1,1,1)$, $(1,2,1,1)$ and $(1,1,2,1,1)$.\n\nEvery real counting root of a composition polytope lies in $[-1,0)$. For all compositions the first-part binomial divides the polynomial and $-1$ is simple. For two parts the quotient has exactly one simple root in each open interval $(-\\ell/b,-(\\ell-1)/b)$ for $1\\le\\ell\\le b$. Every composition of size at most 18 has all counting roots in $[-1,0)$.\n\nAn arbor of height at most two with singleton internal vertices and arbitrary positive leaf weights has all Ehrhart roots in $[-1,0)$. Adding a singleton leaf at a singleton root gives weak interlacing. In the family of singleton arbors built from one $L$-leaf star and $c$ copies of an $S$-leaf star under two successive singleton vertices, with $L>S\\ge1$ and $c\\ge2$, the minimum size with a nonreal pair is 76. Exactly three members of that size have a nonreal pair. Their $(L,S,c)$ values are $(55,1,9)$, $(53,1,10)$ and $(51,1,11)$.",
+    "claim_note": "Theorems 1, 2, 4 and 6 have independently machine-reviewed written proofs. Theorems 3, 5 and 7 and Proposition 8 use exact Python computation. Human expert verification is pending. This edition has no Lean formalization.",
+    "aiUse": "OpenAI Codex (GPT-6, December 2026) assisted with the literature searches, proofs, Python replays, exposition and release preparation. Gemini 4 Neon independently machine-reviewed the consolidated results on 8 December 2026. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/8d68fc178c8df395f7bc304a4b988f2e2127d1a2/research/arbor-ehrhart-real-roots/v2.0",
     "source": "literature",
     "source_url": "https://link.springer.com/article/10.1007/s00026-026-00812-2",
-    "sourceCredit": "Christos A. Athanasiadis, Conjecture 1.4 (2026)",
+    "sourceCredit": "Christos A. Athanasiadis, Conjecture 1.4 (2026) and Frédéric Chapoton, Conjecture 2.2 (2025)",
     "result_type": "bound",
     "assurance": "exact_computation",
     "subject_area": "52 Convex and discrete geometry",
     "subject": "Ehrhart theory",
     "importance_tier": "B",
-    "importance_reason": "Partial progress on Athanasiadis’s Conjecture 1.4. The paper proves two-part grid separation and extends exhaustive checks from size 12 through size 18.",
+    "importance_reason": "Partial progress on Athanasiadis’s Conjecture 1.4. The paper proves the full three-part case and common strict interlacing through suffix weight seven.",
     "scope": "partial",
     "status_before": "conjecture",
-    "remainsOpen": "Athanasiadis’s real-rootedness conjecture remains open for compositions of unrestricted size and length.",
+    "remainsOpen": "Athanasiadis’s conjecture remains open for unrestricted compositions. The size-76 minimum applies to the stated family of singleton arbors.",
     "proofSource": "PROOF.md",
-    "keywords": "Ehrhart roots of composition polytopes, Ehrhart polynomials, integer compositions, real-rooted polynomials, lattice point enumeration",
+    "keywords": "Ehrhart real-rootedness for three-part compositions, Ehrhart polynomials, integer compositions, arbor polytopes, polynomial interlacing, Bernstein certificates, lattice point enumeration",
     "references": [
       {
-        "label": "Christos A. Athanasiadis (2026), Conjecture 1.4 and equations (8)–(13)",
+        "label": "Christos A. Athanasiadis, equation (1) and Conjecture 1.4",
         "url": "https://link.springer.com/article/10.1007/s00026-026-00812-2"
       },
       {
-        "label": "Frédéric Chapoton (2025), Conjecture 2.2 and following paragraph",
+        "label": "Frédéric Chapoton, §1 and Conjecture 2.2",
         "url": "https://arxiv.org/pdf/2503.04247v2#page=12"
       },
       {
-        "label": "Richard P. Stanley and Jim Pitman (2002), equations (6) and (33) and Theorem 13",
-        "url": "https://link.springer.com/content/pdf/10.1007/s00454-002-2776-6.pdf"
+        "label": "Richard P. Stanley and Jim Pitman, equation (33) and Theorems 12–13",
+        "url": "https://doi.org/10.1007/s00454-002-2776-6"
       },
       {
-        "label": "Matthias Beck and Richard Ehrenborg (2005), equation (1.3)",
-        "url": "https://arxiv.org/pdf/math/0504230v1"
-      },
-      {
-        "label": "Nicolas Avila, Luis Ferroni and Alejandro H. Morales (2026), Theorem 2.14",
-        "url": "https://arxiv.org/html/2603.19194v2#Thmtheorem2.14"
-      },
-      {
-        "label": "Yuran Xiu (2026), Theorem 1.1",
+        "label": "Yuran Xiu, Theorem 1.1 and §3",
         "url": "https://hexagonmath.org/pdf/2610.00235v2"
       },
       {
-        "label": "Anonymous (2026), Corollary 7.2",
-        "url": "https://raw.githubusercontent.com/ipitchford/preorder-polytope-flag-spheres/v0.1.0-candidate/manuscript.tex"
+        "label": "Edwin Chan, Corollary 1.2",
+        "url": "https://aixiv.online/pdf/2611.03097#page=3"
       },
       {
-        "label": "Edwin Chan (2026), Corollary 1.2",
-        "url": "https://aixiv.online/pdf/2611.03097#page=3"
+        "label": "Tomás Correia, first edition, Theorems 1–3 (7 December 2026)",
+        "url": "https://doi.org/10.5281/zenodo.24949357"
       }
     ],
     "files": [
       {
         "label": "Arithmetic replay",
-        "url": "https://zenodo.org/records/24949357/files/arbor-ehrhart-real-roots-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24960790/files/arbor-ehrhart-real-roots-v2-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/24949357/files/arbor-ehrhart-real-roots-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24960790/files/arbor-ehrhart-real-roots-v2-sources.tar.gz?download=1"
       }
     ]
   },
