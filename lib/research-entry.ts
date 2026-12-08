@@ -45,7 +45,7 @@ export function verificationBadge(assurance?: ProofClassification["assurance"]) 
     case "lean_full": return "Lean-verified";
     case "lean_partial": return "Partly Lean-verified";
     case "exact_computation": return "Computer-verified";
-    case "written_reviewed": return "Written, reviewed";
+    case "written_reviewed": return "AI cross-reviewed";
     case "written_only": return "Written proof";
   }
 }

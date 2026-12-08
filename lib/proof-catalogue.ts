@@ -18,6 +18,7 @@ export function formalizationPath(id: string) {
 }
 
 export const labels = {
+  impact_tier: { flagship: "Flagship", standard: "Standard", note: "Note" },
   importance_tier: { A: "A · Major", B: "B · Notable", C: "C · Contributing", D: "D · Supporting" },
   status_before: { open_problem: "Open problem", conjecture: "Conjecture", known_result: "Known result", exercise: "Exercise" },
   problem_status: { open_problem: "Open problem", conjecture: "Conjecture", known_result: "Known result" },
@@ -27,11 +28,12 @@ export const labels = {
   result_type: { proof_of_conjecture: "Proof of conjecture", disproof_counterexample: "Counterexample", construction: "Construction", bound: "Bound", exact_values: "Exact values", correction: "Correction", new_proof_of_known: "New proof of known result", formalization_of_known: "Formalization of known result" },
   scope: { full: "Full", partial: "Partial", supporting: "Auxiliary", special_case: "Special case", degenerate: "Degenerate case" },
   precedence: { first_known: "First known", independent: "Independent", superseded: "Superseded" },
-  assurance: { lean_full: "Lean (full)", lean_partial: "Lean (partial)", exact_computation: "Exact computation", written_reviewed: "Written (independently reviewed)", written_only: "Written" },
+  assurance: { lean_full: "Lean (full)", lean_partial: "Lean (partial)", exact_computation: "Exact computation", written_reviewed: "AI cross-reviewed", written_only: "Written" },
 } as const;
 
 type Categories = { [K in keyof typeof labels]: keyof (typeof labels)[K] };
-export type ProofClassification = Omit<Categories, "problem_status" | "proof_status" | "acceptance"> & {
+export type ProofClassification = Omit<Categories, "problem_status" | "proof_status" | "acceptance" | "impact_tier"> & {
+  impact_tier?: Categories["impact_tier"];
   importance_reason: string;
   source_url: string;
   subject_area: string;
@@ -40,9 +42,9 @@ export type ProofClassification = Omit<Categories, "problem_status" | "proof_sta
 };
 
 export const categoryFilters = [
-  ["importance_tier", "Importance"], ["status_before", "Status before"], ["source", "Source"],
+  ["impact_tier", "Impact"], ["importance_tier", "Legacy tier"], ["status_before", "Status before"], ["source", "Source"],
   ["result_type", "Result type"],
-  ["scope", "Scope"], ["assurance", "Assurance"],
+  ["scope", "Scope"], ["assurance", "Verification"],
 ] as const;
 
 export const formalizationFilters = [

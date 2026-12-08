@@ -4,7 +4,7 @@ import { BackLink } from "../BackLink";
 export const metadata = pageMetadata(
   "/research/categories",
   "How we categorize",
-  "How mathematical results are assigned importance tiers and what their badges mean.",
+  "How mathematical results are organized by impact tier, scope, and verification level.",
 );
 
 export default function CategoriesPage() {
@@ -15,21 +15,29 @@ export default function CategoriesPage() {
         <h1 className="page-title">How we categorize</h1>
       </header>
       <div className="prose proof-text">
-        <h2>A · Major</h2>
-        <p>Fully settles a problem from a recognized curated list, a named conjecture, or a conjecture explicitly numbered in a research paper or arXiv preprint. The numbered-conjecture route requires at least one author with a permanent research or faculty position, past or present, or at least ten prior research publications.</p>
-        <p>Problem age, citations and publication venue do not affect Tier A.</p>
-        <h2>B · Notable</h2>
-        <p>Settles an open question, improves a bound, or fully solves an open family from a journal or conference paper, arXiv preprint, book, or PhD thesis by an author with a permanent faculty or research post, past or present, or at least ten prior research publications.</p>
-        <p>Compare improvements with the best external result. A better asymptotic exponent or leading constant, a numerical improvement of at least 5%, a verified range extension of at least 10%, or a qualitatively new method or certificate can qualify.</p>
-        <p>Any genuine bound or range improvement on an A-level problem or a famous constant qualifies for Tier B. Genuine partial results on A-level problems remain Tier B, subject to the caps below.</p>
-        <h2>C · Contributing</h2>
-        <p>Covers a narrow result such as a catalogue formula, a special case, a correction, or exact values over a finite range.</p>
-        <h2>D · Supporting</h2>
-        <p>Covers results already explicitly known or recorded as solved, new proofs and formalizations of known results, degenerate cases, and single-instance refutations of general claims.</p>
-        <p>An observed resolution gives the first explicit, fully attributed verification that a problem posed as open follows from published results. It sits one tier below an original full solution. An A-level problem becomes B and a B-level problem becomes C.</p>
-        <h2>Partial results and badges</h2>
-        <p>A partial result is placed one tier below what the full result would earn, with B as the highest possible tier. A formal statement narrower than the source claim is capped at C.</p>
-        <p>Badges show the tier, how much of the original claim the result covers, and how the work was verified. Entries also show their publication date.</p>
+        <p>Every research entry is labeled along three independent axes: <strong>Impact</strong>, <strong>Scope</strong>, and <strong>Verification</strong>. Separating impact from scope avoids burying major partial breakthroughs on famous problems below narrower full resolutions, while keeping every claim strictly transparent about what is and is not settled.</p>
+
+        <h2>1. Impact Tier</h2>
+        <h3>Flagship</h3>
+        <p>Reserved for high-impact original results: either full resolutions of recognized named or published conjectures, or landmark partial breakthroughs on famous multi-year open problems (such as major infinite-family proofs, sharp asymptotic or structural thresholds, or record bounds).</p>
+        <h3>Standard</h3>
+        <p>Substantive standalone research papers: genuine structural theorems, sharp special-case resolutions, or narrower full resolutions that merit an independent Zenodo preprint and reproducible archive.</p>
+        <h3>Note</h3>
+        <p>Compendium technical notes, finite range extensions, observed deductions from existing theorems, superseded earlier standalone editions, and smaller formalization records. Kept searchable and archived for transparency without crowding flagship work.</p>
+
+        <h2>2. Scope</h2>
+        <p><strong>Full resolution</strong> means the stated conjecture or open problem is completely settled. <strong>Partial</strong>, <strong>Special case</strong>, and <strong>Auxiliary</strong> indicate genuine progress where the full general conjecture remains open.</p>
+
+        <h2>3. Verification</h2>
+        <ul>
+          <li><strong>Lean-verified:</strong> Machine-checked in Lean 4 with zero <code>sorry</code> and standard axioms only. Human review focuses on formal-statement faithfulness and exposition.</li>
+          <li><strong>Partly Lean-verified:</strong> Key lemmas or finite reductions are kernel-checked in Lean 4, while remaining steps rely on written proof or exact computation.</li>
+          <li><strong>Computer-verified:</strong> Exact integer, rational, SAT, or symbolic computational proof with reproducible replay scripts and checksums.</li>
+          <li><strong>AI cross-reviewed:</strong> Written proof audited independently across distinct AI model families plus exact computational spot checks. Human specialist refereeing remains pending unless explicitly noted otherwise.</li>
+        </ul>
+
+        <h2>Internal Scope Labels (Legacy Tiers A to D)</h2>
+        <p>For backwards compatibility with archival metadata and automated checks, entries retain an internal scope tier (<code>A</code> full conjecture resolution, <code>B</code> substantial partial result or bound improvement, <code>C</code> narrow contribution, <code>D</code> known or superseded record), accessible inside <em>More filters</em> on the research directory.</p>
       </div>
     </main>
   );
