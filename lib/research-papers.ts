@@ -31,6 +31,83 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "order-two-khovanov-torsion-in-rational-fillings-of-cap-trivial-tangles",
+    "title": "Order-two Khovanov torsion in odd-numerator fillings for strong inversions of nontrivial knots, with at most two integral exceptions",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T01:51:00.509925Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24960816",
+    "summary": "Knot branch sets of nonintegral surgery on strongly invertible nontrivial knots have order-two Khovanov torsion.",
+    "short_description": "Knot branch sets of nonintegral surgery on strongly invertible nontrivial knots have order-two Khovanov torsion.",
+    "theorem": "For a fixed strong inversion of a nontrivial knot in the three-sphere, let $k$ be the even slope of the unique rational component of its mod-two Khovanov multicurve and $L>0$ the sum of the special lengths. For coprime $p,q$ with $p$ odd and $q\\ge 1$, the filling $T(p/q)$ is a knot and the number of cyclic $2$-primary factors in ordinary unreduced integral Khovanov homology satisfies\n$$t_2(T(p/q))\\;\\ge\\;\\frac{|p-kq|-1+L(q-(q\\bmod 2))}{2}.$$\nOnly the two slopes $k-1$ and $k+1$ can lack an element of order two. The determinant-one knots $T(1/q)$ for integers $q\\ge2$ are pairwise distinct and their torsion multiplicities are unbounded. For either strong inversion of the figure-eight knot, every finite odd-numerator filling has order-two torsion. For every nontrivial companion, its $(2,p)$ cable has order-two torsion for all odd $p$ except possibly the two consecutive odd parameters specified by the zero-framed double tangle.",
+    "claim_note": "Machine-reviewed written proof with exact integral computations for the two figure-eight cases and independent machine checks of torsion existence. Lean formalization and human expert review are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, 8 December 2026) assisted with the proof, literature search, code, calculations and exposition. A fresh Codex session independently reviewed the argument and checked both figure-eight cases with separate code. Codex also prepared this edition and replayed the computations. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/0198c94c678e02dc5ca4483c35725b4ad8bac981/research/order-two-khovanov-torsion-in-rational-fillings-of-cap-trivial-tangles",
+    "source": "literature",
+    "source_url": "https://bpb-us-e2.wpmucdn.com/websites.umass.edu/dist/b/22144/files/2026/04/K3-problem-list-watermarked.pdf#page=35",
+    "sourceCredit": "Alexander N. Shumakovitch, K3 Problem 1.30, pp. 35–36 (2026) and Conjecture 1 (2014)",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "57 Manifolds and cell complexes",
+    "subject": "Low-dimensional topology",
+    "importance_tier": "B",
+    "importance_reason": "Gives a quantitative bound for order-two Khovanov torsion in branch knots of strong-inversion quotients, advancing Alexander N. Shumakovitch’s conjecture in K3 Problem 1.30.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "The two specified integral slopes can remain open for a general quotient. The universal knot conjecture remains open.",
+    "proofSource": "WEBSITE-PROOF.md",
+    "certificateSha256": "a08ef4504e10ee35aac8e6d64382e02f5c3658e1bed2185884b060a0aff016e2",
+    "keywords": "Khovanov homology, order-two torsion, strong inversions, rational tangle replacement, Dehn surgery, cable knots",
+    "references": [
+      {
+        "label": "Baykur, Kirby and Ruberman (eds.), K3, Problem 1.30, pp. 35–36 (2026)",
+        "url": "https://bpb-us-e2.wpmucdn.com/websites.umass.edu/dist/b/22144/files/2026/04/K3-problem-list-watermarked.pdf#page=35"
+      },
+      {
+        "label": "Alexander N. Shumakovitch, Torsion of Khovanov homology, Conjecture 1 (2014)",
+        "url": "https://doi.org/10.4064/fm225-1-16"
+      },
+      {
+        "label": "Onkar Singh Gujral and Joshua Wang, A minimality property for knots without Khovanov 2-torsion, Theorem 1 and Corollary 2 (2025)",
+        "url": "https://msp.org/agt/2025/25-7/agt-v25-n7-p10-p.pdf#page=3"
+      },
+      {
+        "label": "Artem Kotelskiy, Tye Lidman, Allison H. Moore, Liam Watson and Claudius Zibrowius, Cosmetic operations and Khovanov multicurves, Lemma 2.10 and §4 (2024)",
+        "url": "https://doi.org/10.1007/s00208-023-02697-5"
+      },
+      {
+        "label": "Artem Kotelskiy, Liam Watson and Claudius Zibrowius, Khovanov homology and strong inversions, §1 and Table 1 (2022)",
+        "url": "https://doi.org/10.2140/obs.2022.5.223"
+      },
+      {
+        "label": "Artem Kotelskiy, Liam Watson and Claudius Zibrowius, Thin links and Conway spheres, §7.6 and Table 1 (2024)",
+        "url": "https://doi.org/10.1112/S0010437X24007152"
+      },
+      {
+        "label": "Lukas Lewark and Claudius Zibrowius, Rasmussen invariants of Whitehead doubles and other satellites, Definition 3.9 and Lemma 3.14 (2024)",
+        "url": "https://doi.org/10.1515/crelle-2024-0061"
+      },
+      {
+        "label": "Trureturing, Quantitative refinement and arbitrary fixed-tangle families (4 December 2026)",
+        "url": "https://the-omega-institute.github.io/trureturing-mdbook/Library/Topology/gujralwang2025khovanovtorsion.html#quantitative-refinement-and-arbitrary-fixed-tangle-families"
+      },
+      {
+        "label": "Zhechi Cheng, Khovanov and knot Floer homology of fibered positive links, Theorems 1.7–1.8, v2 (10 November 2026)",
+        "url": "https://arxiv.org/html/2610.16539v2#S1.SS3"
+      }
+    ],
+    "files": [
+      {
+        "label": "Certificates and replay code",
+        "url": "https://zenodo.org/records/24960816/files/order-two-khovanov-torsion-in-rational-fillings-of-cap-trivial-tangles-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24960816/files/order-two-khovanov-torsion-in-rational-fillings-of-cap-trivial-tangles-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "debruijn-minimum-decycling-connectivity",
     "title": "Computer-certified connectivity of minimum decycling set F-components by I-moves in the binary de Bruijn digraph of order eight",
     "date": "2026-12-08",
