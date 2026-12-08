@@ -31,6 +31,74 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "riley-taylor-raccoon-hyperbolic",
+    "title": "Hyperbolicity for raccoon diagrams through seventeen crossings: a computer-assisted proof",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T08:24:53.238088Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24968040",
+    "summary": "Every knot or link admitting a spherical raccoon diagram with at most seventeen crossings has a hyperbolic complement.",
+    "short_description": "Every knot or link admitting a spherical raccoon diagram with at most seventeen crossings has a hyperbolic complement.",
+    "theorem": "If a knot or link in $S^3$ admits a raccoon diagram on a Heegaard sphere with at most seventeen crossings, then its complement is hyperbolic.",
+    "claim_note": "Computer-assisted proof with independent machine review. Human expert review and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6 family, 8 December 2026) assisted with the mathematical analysis, implementation and exposition. Gemini 4 Neon independently reviewed the argument and reproduced the finite checks. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/433ae31255c0ef03341196a2bfa7788e3309db19/research/riley-taylor-raccoon-hyperbolic",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2612.02181v1",
+    "sourceCredit": "Henry Riley and Scott Taylor, Conjecture 1.3 (2026), p. 3",
+    "result_type": "proof_of_conjecture",
+    "assurance": "exact_computation",
+    "subject_area": "57 Manifolds and cell complexes",
+    "subject": "Knot theory",
+    "importance_tier": "B",
+    "importance_reason": "This proves the seventeen-crossing range of Riley and Taylor’s Conjecture 1.3, including the first crossing count with patch-only diagrams.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "Hyperbolicity for patch-only raccoon diagrams beyond seventeen crossings remains open.",
+    "proofSource": "PROOF.md",
+    "keywords": "raccoon diagrams, hyperbolic links, almost alternating diagrams, spherical quadrangulations, Seifert links, Kauffman bracket",
+    "references": [
+      {
+        "label": "Henry Riley and Scott Taylor (2026), Conjecture 1.3, Theorem 1.2, Definition 2.7 and Proposition 6.1",
+        "url": "https://arxiv.org/abs/2612.02181v1"
+      },
+      {
+        "label": "William Jaco and Peter B. Shalen (1979), p. 157",
+        "url": "https://doi.org/10.1090/memo/0220"
+      },
+      {
+        "label": "William P. Thurston (1982), Theorem 2.3",
+        "url": "https://doi.org/10.1090/S0273-0979-1982-15003-0"
+      },
+      {
+        "label": "Gunnar Brinkmann, Sam Greenberg, Catherine Greenhill, Brendan D. McKay, Robin Thomas and Paul Wollan (2005), Theorem 1",
+        "url": "https://doi.org/10.1016/j.disc.2005.10.005"
+      },
+      {
+        "label": "Steven Boyer, Cameron McA. Gordon and Ying Hu (2025), §3 and Propositions 5.9 and 5.11",
+        "url": "https://arxiv.org/abs/2402.15914v1"
+      },
+      {
+        "label": "Louis H. Kauffman (1987), Theorems 2.8 and 2.10",
+        "url": "https://doi.org/10.1016/0040-9383(87)90009-7"
+      },
+      {
+        "label": "Kunio Murasugi (1991), Proposition 7.5",
+        "url": "https://doi.org/10.1090/S0002-9947-1991-1000333-3"
+      }
+    ],
+    "files": [
+      {
+        "label": "Enumeration and invariant replay",
+        "url": "https://zenodo.org/records/24968040/files/riley-taylor-raccoon-hyperbolic-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24968040/files/riley-taylor-raccoon-hyperbolic-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "dvorakova-rich-repetition-threshold",
     "title": "A computer-assisted construction of a five-letter rich word with critical exponent 35/17",
     "date": "2026-12-08",
