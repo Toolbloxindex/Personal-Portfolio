@@ -415,17 +415,18 @@ const papers: ResearchPaper[] = [
   },
   {
     "slug": "degree-truncated-planar-ten",
-    "title": "Degree-truncated nine-choosability of planar graphs with three-neighbor Gallai-tree boundary sums",
-    "date": "2026-12-07",
-    "published_at": "2026-12-07T21:54:13.362791Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.24955344",
-    "summary": "Planar graphs are degree-truncated nine-choosable when each low-degree Gallai tree admits zero block sums and exactly three nonzero boundary sums.",
-    "short_description": "Planar graphs are degree-truncated nine-choosable when each low-degree Gallai tree admits zero block sums and exactly three nonzero boundary sums.",
-    "theorem": "A graph is degree-truncated nine-choosable if it admits a proper coloring from every list assignment with $|L(v)|\\geq\\min\\{9,d_G(v)\\}$. A Gallai tree is a connected graph whose blocks are complete graphs or odd cycles. Each bridge and its ends form a block. A singleton has no blocks.\n\n**Theorem 1.** Let $G$ be a finite simple planar graph and $X=\\{v:d_G(v)\\geq10\\}$. For each Gallai-tree component $Q$ of $G-X$, suppose there are rational weights $a_v$ on $V(Q)$ satisfying\n\n$$\\sum_{v\\in V(B)} a_v=0 \\qquad \\text{for every block } B \\text{ of } Q,$$\n\nand such that $b_w=\\sum_{v\\in V(Q)\\cap N_G(w)}a_v$ is nonzero for exactly three neighbors $w\\in X$ of $Q$. Then $G$ is degree-truncated nine-choosable.\n\n**Corollary 2.** The conclusion holds whenever every Gallai-tree component is a singleton of degree three. The core $G[X]$ may be non-4-choosable, with no incidence limit on its vertices.",
-    "claim_note": "Written proof with independent machine review. Human expert review and Lean verification are pending.",
-    "aiUse": "OpenAI Codex (GPT-6 family, 7 December 2026) developed the proof, code and exposition and prepared the release. Gemini 4 Neon independently reviewed the proof and ran separate computations. The author takes responsibility for the content as published.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/0ab1cb617251b685fe10d5757908b959549355d8/research/degree-truncated-planar-ten",
+    "title": "Degree-truncated ten-choosability of planar graphs from three-neighbor Gallai certificates and degree-four singletons",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T04:11:54.438780Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.24963225",
+    "previousDoi": "10.5281/zenodo.24955344",
+    "summary": "Planar graphs are degree-truncated 10-choosable when each low-degree Gallai tree has a three-neighbor weight certificate or is a degree-four singleton.",
+    "short_description": "Planar graphs are degree-truncated 10-choosable when each low-degree Gallai tree has a three-neighbor weight certificate or is a degree-four singleton.",
+    "theorem": "Let $G$ be a finite simple planar graph, let $k\\in\\{9,10\\}$, and choose $X$ with $\\{v:d_G(v)>k\\}\\subseteq X\\subseteq\\{v:d_G(v)\\ge k\\}$. Suppose each Gallai-tree component $Q$ of $G-X$ admits rational vertex weights summing to zero on every block, with nonzero sums $\\sum_{v\\in V(Q)\\cap N_G(w)}a_v$ at exactly three vertices $w\\in X$. When $k=10$, a component consisting of a degree-four vertex is also allowed. Then every list assignment on $G$ with $|L(v)|\\geq\\min\\{k,d_G(v)\\}$ admits a proper coloring.\n\nIn particular, at threshold ten, degree-three and degree-four singleton components can occur together. Their high-degree neighbors can coincide and the high-degree core can fail to be 4-choosable.",
+    "claim_note": "Written proof with independent AI mathematical review and finite replay. Human expert and Lean verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6 agent, 7 December 2026 UTC) developed the proof, code and exposition. An independent OpenAI Codex session (GPT-6 agent, 7 December 2026 UTC) reviewed the proof and recomputed finite checks with separate code. OpenAI Codex prepared version 2.0 on 8 December 2026 UTC. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/580a531c8297405590ec6f51eb99eba0c9348b39/research/degree-truncated-planar-ten",
     "source": "arxiv",
     "source_url": "https://arxiv.org/html/2606.06216v1",
     "sourceCredit": "Huijuan Xu, Huan Zhou, Jialu Zhu and Xuding Zhu, Conjecture 1 (4 June 2026)",
@@ -434,54 +435,43 @@ const papers: ResearchPaper[] = [
     "subject_area": "05 Combinatorics",
     "subject": "Graph coloring",
     "importance_tier": "B",
-    "importance_reason": "Partial progress on Xu, Zhou, Jialu Zhu and Xuding Zhu’s Conjecture 1. The bound is nine on the family with the stated three nonzero boundary sums.",
+    "importance_reason": "Partial progress on Xu, Zhou, Jialu Zhu and Xuding Zhu’s Conjecture 1. Ten colors suffice under the stated low-degree component condition.",
     "scope": "partial",
     "status_before": "conjecture",
-    "remainsOpen": "The theorem requires the stated rational weights for every Gallai-tree component below degree ten. The unrestricted conjecture of Xu, Zhou, Jialu Zhu and Xuding Zhu remains open.",
+    "remainsOpen": "The theorem applies under the stated component hypotheses. Degree-truncated 10-choosability of all finite simple 3-connected non-complete planar graphs remains open.",
     "proofSource": "PROOF.md",
-    "keywords": "degree-truncated nine-choosability with three-neighbor Gallai-tree weights, planar graphs, degree-truncated list coloring, Gallai trees, boundary precoloring",
+    "certificateSha256": "dbec2a6d93607d18d2513dccba6e6c90c998101b0c5ec5155ec2c39e3bdca8e6",
+    "keywords": "degree-truncated ten-choosability with three-neighbor Gallai weights and degree-four singletons, planar graphs, list coloring, Gallai trees, facial palettes",
     "references": [
       {
-        "label": "Huijuan Xu, Huan Zhou, Jialu Zhu and Xuding Zhu (2026), Conjecture 1, Theorem 1, Lemma 2 and §5",
+        "label": "Xu, Zhou, Jialu Zhu and Xuding Zhu (2026), Conjecture 1, Theorem 1 and §5",
         "url": "https://arxiv.org/html/2606.06216v1"
       },
       {
-        "label": "Joan P. Hutchinson (2008), Introduction, recording Bruce Richter’s question",
-        "url": "https://doi.org/10.1002/jgt.20326"
+        "label": "Cranston, Pruchnewski, Tuza and Voigt (2012), Theorem 5",
+        "url": "https://arxiv.org/html/1105.2532v1"
       },
       {
-        "label": "Huan Zhou, Jialu Zhu and Xuding Zhu (2025), Theorems 2 and 6",
-        "url": "https://arxiv.org/html/2507.10453v1"
+        "label": "Erdős, Rubin and Taylor (1980), degree-choosability theorem, p. 142",
+        "url": "https://www.renyi.hu/~p_erdos/1980-07.pdf#page=19"
       },
       {
-        "label": "Yiting Jiang, Huijuan Xu, Xinbo Xu and Xuding Zhu (2026), Theorems 1 and 2",
-        "url": "https://doi.org/10.1016/j.disc.2026.115035"
-      },
-      {
-        "label": "Paul Erdős, Arthur L. Rubin and Herbert Taylor (1980), Digression, pp. 139–144",
-        "url": "https://www.renyi.hu/~p_erdos/1980-07.pdf#page=15"
-      },
-      {
-        "label": "Carsten Thomassen (1994), pp. 180–181",
+        "label": "Thomassen (1994), Every Planar Graph Is 5-Choosable, pp. 180–181",
         "url": "https://doi.org/10.1006/jctb.1994.1062"
       },
       {
-        "label": "Maryam Mirzakhani (1996), p. 17, final construction",
-        "url": "https://rucinski.home.amu.edu.pl/GT/Mirzhakhani.pdf#page=3"
-      },
-      {
-        "label": "Marija Jovanović (2024), Figure 2.2.5",
-        "url": "https://matematika.pmf.uns.ac.rs/wp-content/uploads/2024/10/MarijaJovanovic.pdf#page=49"
+        "label": "Correia (7 December 2026), version 1.0, Theorem 1 and Corollary 2",
+        "url": "https://doi.org/10.5281/zenodo.24955344"
       }
     ],
     "files": [
       {
         "label": "Finite graph replay",
-        "url": "https://zenodo.org/records/24955344/files/degree-truncated-planar-ten-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24963225/files/degree-truncated-planar-ten-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/24955344/files/degree-truncated-planar-ten-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24963225/files/degree-truncated-planar-ten-sources.tar.gz?download=1"
       }
     ]
   },
