@@ -31,6 +31,66 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "sriwongsa-lattes-exceptional-isogeny",
+    "title": "Level 10 is the first failure of the isogeny-class criterion for arithmetic exceptionality of Lattès maps",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T06:13:36.561044Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24965121",
+    "summary": "The rational isogeny-class criterion for Lattès maps holds at every prime power and first fails at level 10.",
+    "short_description": "The rational isogeny-class criterion for Lattès maps holds at every prime power and first fails at level 10.",
+    "theorem": "For every odd integer $u\\equiv1\\pmod{57}$, set $t=-(u^2+11)/2$ and $D=1+t^2$. The non-CM curves $y^2=x^3+Dx^2-D(1+2t)x+D^2$ have infinitely many distinct $j$-invariants. For each $k=2^a5^b$ with $a,b\\ge1$, their $k$-th Lattès maps are arithmetically nonexceptional and their rational isogeny classes contain no nonidentity $k$-torsion with rational $x$-coordinate. The isogeny-class criterion holds at every prime power. Thus $10$ is the smallest positive $k$ with $6\\nmid k$ at which Conjecture 21 fails.",
+    "claim_note": "Written proofs with independent machine review and exact Python cross-checks. Human expert review and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6 family, 8 December 2026) derived the proofs and prepared the replay, draft and publication edition. Gemini 4 Neon independently reviewed the proofs and recomputed key checks. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/a4cd3315d65a40d18bd0ea866da3d677dfe0d376/research/sriwongsa-lattes-exceptional-isogeny",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/2603.25014v3#page=19",
+    "sourceCredit": "Songpon Sriwongsa, Detchat Samart and Chatchawan Panraksa, Conjecture 21, p. 19 (2026)",
+    "result_type": "disproof_counterexample",
+    "assurance": "written_reviewed",
+    "subject_area": "11 Number theory",
+    "subject": "Arithmetic dynamics",
+    "importance_tier": "B",
+    "importance_reason": "Refutes Conjecture 21 at level 10 using the mod-10 image published by Daniels and Morrow. An explicit family and a proof at every prime power establish that 10 is the first admissible failure.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "The distribution of failures across other admissible composite radicals remains open.",
+    "proofSource": "PROOF.md",
+    "keywords": "Lattès isogeny-class criterion at level 10, arithmetic exceptionality, Lattès maps, elliptic curves, division-field entanglement, Galois representations",
+    "references": [
+      {
+        "label": "Songpon Sriwongsa, Detchat Samart and Chatchawan Panraksa (2026), Conjecture 21 and equation (6.3), p. 19",
+        "url": "https://arxiv.org/pdf/2603.25014v3#page=19"
+      },
+      {
+        "label": "Oğuzhan Odabaş (2023), M.S. thesis, Chapter 5, p. 67",
+        "url": "https://open.metu.edu.tr/bitstream/handle/11511/104466/10553821.pdf#page=79"
+      },
+      {
+        "label": "Harris B. Daniels and Jackson S. Morrow (2022), §8.1, p. 23 and Remark 8.2, p. 24",
+        "url": "https://arxiv.org/pdf/2008.09886v3#page=23"
+      },
+      {
+        "label": "Zoë Bell et al. (2021), Corollary 2.6, p. 8",
+        "url": "https://arxiv.org/pdf/2103.00074v1#page=8"
+      },
+      {
+        "label": "Jeffrey D. Achter (2006), §2.2, proof of Proposition 2.2",
+        "url": "https://arxiv.org/pdf/math/0602115v1#page=7"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24965121/files/sriwongsa-lattes-exceptional-isogeny-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24965121/files/sriwongsa-lattes-exceptional-isogeny-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "rizzoli-thomas-saxl-common-neighbour",
     "title": "Base size two and Saxl common neighbours in primitive simple diagonal actions for n/3 < k ≤ n − 4n^(3/4) − 3⌈√(10n log n)⌉ and n ≥ 10⁷",
     "date": "2026-12-08",
