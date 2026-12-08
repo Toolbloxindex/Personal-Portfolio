@@ -31,6 +31,79 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "andrews-omega-mock-theta-periodicity",
+    "title": "No eventual periodicity modulo any odd prime for the coefficients of Ramanujan’s qω(q)",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T10:33:49.645843Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24970912",
+    "summary": "The coefficients of Ramanujan’s mock theta series qω(q) never become periodic modulo any odd prime.",
+    "short_description": "The coefficients of Ramanujan’s mock theta series qω(q) never become periodic modulo any odd prime.",
+    "theorem": "Let $W(q)=q\\omega(q)=\\sum_{n\\ge0}q^{2n(n+1)+1}/(q;q^2)_{n+1}^{\\,2}$. For every odd prime $p$, the coefficients of $W(q)$ are not eventually periodic modulo $p$. Equivalently, the image of $W(q)$ in $\\mathbb F_p[[q]]$ is not in $\\mathbb F_p(q)$.",
+    "claim_note": "Written proof with independent machine review. Human expert review and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6 family, 8 December 2026) developed the proof, code and draft and prepared this edition. A separate Codex session in the same model family independently reviewed the argument and recomputed the finite checks. The exact serving variants were unavailable. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/dd66888eb33d2db4a2273ae1e47a59d96c424cfc/research/andrews-omega-mock-theta-periodicity",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/2612.08279v1#page=12",
+    "sourceCredit": "George E. Andrews and Mohamed El Bachraoui, Conjecture 1, §6, p. 12 (2026)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "11 Number theory",
+    "subject": "Partitions and q-series",
+    "importance_tier": "B",
+    "importance_reason": "Conjecture 1 of Andrews and El Bachraoui follows by reducing to an odd-index divisor sum covered by Yazdani’s criterion.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "Andrews and El Bachraoui proved the modulo-2 case in Corollary 3.",
+    "proofSource": "PROOF.md",
+    "keywords": "Ramanujan mock theta omega, mock theta functions, eventual periodicity, Euler products, divisor sums",
+    "certificateSha256": "cc0e16cf19301b567fdda88f7b3a1c387124bc9ddc8a681286172af70340a64a",
+    "references": [
+      {
+        "label": "George E. Andrews and Mohamed El Bachraoui, Periodicity of two-color partitions and their limits (2026), Conjecture 1, §6, p. 12",
+        "url": "https://arxiv.org/pdf/2612.08279v1#page=12"
+      },
+      {
+        "label": "G. N. Watson, The Final Problem: An Account of the Mock Theta Functions (1936), pp. 65–66 and 75",
+        "url": "https://doi.org/10.1112/jlms/s1-11.1.55"
+      },
+      {
+        "label": "Junjie Sun and Olivia X. M. Yao, Proof of a conjecture of Banerjee, Bringmann and Bachraoui on infinite families of congruences (2026), equations (2.4) and (2.7), p. 3",
+        "url": "https://arxiv.org/pdf/2604.05403v1#page=3"
+      },
+      {
+        "label": "Soroosh Yazdani, Multiplicative functions and k-automatic sequences (2001), Theorem 2, pp. 652–653",
+        "url": "https://www.numdam.org/item/JTNB_2001__13_2_651_0.pdf#page=3"
+      },
+      {
+        "label": "NIST Digital Library of Mathematical Functions, bilateral Jacobi triple product, equation 17.8.1",
+        "url": "https://dlmf.nist.gov/17.8#E1"
+      },
+      {
+        "label": "NIST Digital Library of Mathematical Functions, theta product, equation 20.5.4",
+        "url": "https://dlmf.nist.gov/20.5#E4"
+      },
+      {
+        "label": "Dandan Chen and Liuquan Wang, Representations of mock theta functions (2020), Theorem 5.1, equation (5.12), p. 34 of preprint",
+        "url": "https://arxiv.org/pdf/1811.07686v3#page=34"
+      },
+      {
+        "label": "NIST Digital Library of Mathematical Functions, Euler’s pentagonal number theorem, equation 27.14.4",
+        "url": "https://dlmf.nist.gov/27.14#E4"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24970912/files/andrews-omega-mock-theta-periodicity-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24970912/files/andrews-omega-mock-theta-periodicity-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "nasybullov-quandle-orbit-series-tree",
     "title": "Orbit series tree recognition through order 15 in the trivializing quandle class: a computer-assisted proof",
     "date": "2026-12-08",
