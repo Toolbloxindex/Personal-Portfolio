@@ -473,17 +473,17 @@ const papers: ResearchPaper[] = [
   },
   {
     "slug": "dolega-multivariate-qt-kostka",
-    "title": "Schur positivity of two-input Macdonald cumulants",
+    "title": "Nonnegative coefficients of all multivariate q,t-Kostka polynomials",
     "date": "2026-12-08",
-    "published_at": "2026-12-08T20:51:37.744229Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.24986683",
-    "summary": "Every two-input Macdonald cumulant has Schur coefficients that are polynomials in both parameters with nonnegative integers as coefficients.",
-    "short_description": "Every two-input Macdonald cumulant has Schur coefficients that are polynomials in both parameters with nonnegative integers as coefficients.",
-    "theorem": "For partitions $\\lambda,\\nu$ with entrywise sum $\\lambda+\\nu$, the normalized cumulant $(\\widetilde H_{\\lambda+\\nu}-\\widetilde H_\\lambda\\widetilde H_\\nu)/(q-1)$ is the Frobenius series of a finite-dimensional nonnegatively bigraded $S_{|\\lambda|+|\\nu|}$-module. Every original coefficient $K_{\\mu;\\lambda,\\nu}^{(q,t)}$ in Dołęga’s Conjecture 1.6 belongs to $\\mathbb Z_{\\ge0}[q,t]$.",
+    "published_at": "2026-12-08T22:48:44.266201Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.24988624",
+    "summary": "Every multivariate q,t-Kostka polynomial has nonnegative integer coefficients, for any number of input partitions.",
+    "short_description": "Every multivariate q,t-Kostka polynomial has nonnegative integer coefficients, for any number of input partitions.",
+    "theorem": "For any $r\\ge1$ and any partitions $\\lambda_1,\\ldots,\\lambda_r$, the normalized modified Macdonald cumulant is the bigraded Frobenius series of a finite-dimensional representation of $S_{\\sum_i|\\lambda_i|}$. Every coefficient $K^{(q,t)}_{\\nu;\\lambda_1,\\ldots,\\lambda_r}$ in Dołęga’s original integral-form normalization belongs to $\\mathbb Z_{\\ge0}[q,t]$.",
     "claim_note": "Written proof with independent AI review and supplementary exact arithmetic checks. Human specialist review and Lean kernel verification remain pending.",
-    "aiUse": "OpenAI Codex (8 December 2026) developed the proof, code and draft. A separate Codex session reviewed the argument and literature, derived the fusion proof, and wrote an independent checker. OpenAI Codex (GPT-6, 8 December 2026) prepared the paper and website text.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/10aa7ad1152e7a3ac25f6f9dab2764eae4d35e34/research/dolega-multivariate-qt-kostka",
+    "aiUse": "OpenAI Codex (GPT-6, 8 December 2026) developed and audited the proof and wrote the finite replays. A separate Codex session reviewed the proof and literature and wrote an independent exact checker. OpenAI Codex prepared the paper and website text.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/c1bbda10eb2661f6f50873181f7b85da81600f77/research/dolega-multivariate-qt-kostka/v2",
     "source": "literature",
     "source_url": "https://arxiv.org/pdf/1609.09686v2#page=4",
     "sourceCredit": "Maciej Dołęga, Conjecture 1.6 (2017)",
@@ -491,14 +491,14 @@ const papers: ResearchPaper[] = [
     "assurance": "written_reviewed",
     "subject_area": "05 Combinatorics",
     "subject": "Macdonald polynomials and symmetric functions",
-    "importance_tier": "B",
-    "importance_reason": "Proves Dołęga’s Conjecture 1.6 for every pair of input partitions.",
-    "scope": "partial",
+    "importance_tier": "A",
+    "importance_reason": "Proves Dołęga’s Conjecture 1.6 for every finite tuple of partitions and every Schur output.",
+    "scope": "full",
     "status_before": "conjecture",
-    "remainsOpen": "The unrestricted case of Dołęga’s conjecture with three or more inputs remains open.",
+    "remainsOpen": "The general cospin LLT cumulant positivity question remains open.",
     "proofSource": "PROOF.md",
     "keywords": "Macdonald cumulants, Schur positivity, Procesi algebra, Hilbert schemes, fusion products",
-    "certificateSha256": "d25861ed3ad58ba8452636f2b6862704a66a81f7daca9eab482431aaf388f890",
+    "certificateSha256": "2edf7a86f38512010b133c606cb8dccbffb993dc079aa0c054a0a0642b3cd10a",
     "references": [
       {
         "label": "Maciej Dołęga (2017), Section 1.3, Theorem 1.5 and Conjecture 1.6",
@@ -529,6 +529,14 @@ const papers: ResearchPaper[] = [
         "url": "https://hexagonmath.org/pdf/2610.00722v1#page=4"
       },
       {
+        "label": "Maciej Kowalski (2020), text following Theorem 1",
+        "url": "https://arxiv.org/pdf/2011.15080v2#page=3"
+      },
+      {
+        "label": "Tomás Correia (8 December 2026), first edition, Theorem 1",
+        "url": "https://doi.org/10.5281/zenodo.24986683"
+      },
+      {
         "label": "Jim Haglund, Mark Haiman and Nicholas Loehr (2005), Theorem 2.2 and Equation (60)",
         "url": "https://arxiv.org/pdf/math/0409538v1#page=17"
       }
@@ -536,11 +544,11 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Finite verification replay",
-        "url": "https://zenodo.org/records/24986683/files/dolega-multivariate-qt-kostka-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24988624/files/dolega-multivariate-qt-kostka-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/24986683/files/dolega-multivariate-qt-kostka-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24988624/files/dolega-multivariate-qt-kostka-sources.tar.gz?download=1"
       }
     ]
   },
