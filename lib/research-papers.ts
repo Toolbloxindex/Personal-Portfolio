@@ -31,6 +31,75 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "reading-cluster-scattering-mutation-fan",
+    "title": "Equality of the cluster scattering and mutation fans of the Markov quiver",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T22:44:10.427648Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24988576",
+    "summary": "The complete cluster scattering and mutation fans coincide for both labelled exchange matrices of the once-punctured torus.",
+    "short_description": "The complete cluster scattering and mutation fans coincide for both labelled exchange matrices of the once-punctured torus.",
+    "theorem": "Let $B=\\left(\\begin{smallmatrix}0&2&-2\\\\-2&0&2\\\\2&-2&0\\end{smallmatrix}\\right)$. For each $M\\in\\{B,-B\\}$, in Reading’s conventions $\\operatorname{ScatFan}(M)=\\mathcal F_M$ as fans in $\\mathbb R^3$, including every real cone.",
+    "claim_note": "Written proof with independent AI review and targeted exact Python checks. Human specialist review and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, 8 December 2026) developed and revised the proof and drafted the mathematical exposition. Separate Codex sessions checked the coordinate calculations, identified a gap in an earlier draft, and independently reviewed the revised proof and implemented additional exact checks. A separate Codex session prepared the paper and accompanying website summary. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/38e06fe36ac3d6d307b9dff795cbe450d89e02d8/research/reading-cluster-scattering-mutation-fan",
+    "source": "literature",
+    "source_url": "https://doi.org/10.1093/imrn/rny260",
+    "sourceCredit": "Nathan Reading, Scattering Fans, Conjecture 4.11 (IMRN 2020)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "13 Commutative algebra",
+    "subject": "Cluster algebras and scattering diagrams",
+    "importance_tier": "B",
+    "importance_reason": "The equality of the complete fans proves the once-punctured torus case of Reading’s Conjecture 4.11.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The general classification for connected exchange matrices remains open.",
+    "proofSource": "PROOF.md",
+    "keywords": "cluster algebras, cluster scattering fans, mutation fans, Markov quiver, once-punctured torus",
+    "certificateSha256": "13a5f7d37bb91da18988e716835a78f3a021160861f7e1bbc3f39931784876d6",
+    "references": [
+      {
+        "label": "Reading, Scattering Fans, Conjecture 4.11 and Theorem 4.10",
+        "url": "https://doi.org/10.1093/imrn/rny260"
+      },
+      {
+        "label": "Reading, once-punctured torus, Theorem 7.1 and Corollary 7.3",
+        "url": "https://arxiv.org/html/1212.1351v4#S7"
+      },
+      {
+        "label": "Reading, A Combinatorial Approach to Scattering Diagrams, Corollary 2.6",
+        "url": "https://doi.org/10.5802/alco.107"
+      },
+      {
+        "label": "Zhou, §§3.3–4.1",
+        "url": "https://doi.org/10.3842/SIGMA.2020.013"
+      },
+      {
+        "label": "Reading and Stella, Theorem 2.10",
+        "url": "https://arxiv.org/html/2205.05125v5#Thmtheorem2.10"
+      },
+      {
+        "label": "Gross, Hacking, Keel and Kontsevich, Theorem 0.8",
+        "url": "https://doi.org/10.1090/jams/890"
+      },
+      {
+        "label": "Akagi and Chen, Theorem 1.4 and §8",
+        "url": "https://arxiv.org/html/2605.10072v1"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24988576/files/reading-cluster-scattering-mutation-fan-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24988576/files/reading-cluster-scattering-mutation-fan-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "letellier-nam-unipotent-tensor-square",
     "title": "The first-row criterion for full support and Steinberg vanishing in unipotent tensor squares of finite general linear groups",
     "date": "2026-12-08",
