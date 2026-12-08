@@ -31,6 +31,74 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "rizzoli-thomas-saxl-common-neighbour",
+    "title": "Base size two and Saxl common neighbours in primitive simple diagonal actions for n/3 < k ≤ n − 4n^(3/4) − 3⌈√(10n log n)⌉ and n ≥ 10⁷",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T04:28:45.844719Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24963422",
+    "summary": "In a specified growing range of factors, primitive simple diagonal actions have base size two and any two Saxl vertices share a neighbour.",
+    "short_description": "In a specified growing range of factors, primitive simple diagonal actions have base size two and any two Saxl vertices share a neighbour.",
+    "theorem": "Let $T$ be a nonabelian finite simple group of order $n\\ge10^7$. Set $r=\\lceil\\sqrt{10n\\log n}\\rceil$, where $\\log$ denotes the natural logarithm. If the integer $k$ satisfies $n/3<k\\le n-4n^{3/4}-3r$, then every primitive simple diagonal action with socle $T^k$ has base size two, and every two vertices of its Saxl graph have a common neighbour.",
+    "claim_note": "Written proof with independent machine review and finite spot checks. Human expert review and Lean verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6 family, 8 December 2026) assisted the literature search, mathematical derivation, numerical threshold checks and drafting. A separate Codex session reviewed the mathematical proof and wrote the independent threshold and coset checks. A further Codex session prepared the paper and release. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/caa6fef3dcb5787480ac383363ca37b9ec5f0d68/research/rizzoli-thomas-saxl-common-neighbour",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/pdf/2609.01367v1#page=2",
+    "sourceCredit": "Aluna Rizzoli and Adam R. Thomas, Conjecture 1.3 (1 September 2026)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "20 Group theory",
+    "subject": "Primitive permutation groups",
+    "importance_tier": "B",
+    "importance_reason": "Partial progress on Rizzoli and Thomas’s Conjecture 1.3, p. 2. The theorem covers simple diagonal actions in the stated growing factor range, including symmetric and alternating top groups.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The theorem concerns only the stated diagonal range. The almost simple part and factor counts outside the ranges established in the literature remain open in general.",
+    "proofSource": "PROOF.md",
+    "keywords": "Saxl common neighbours in primitive simple diagonal groups, Saxl graphs, primitive permutation groups, diagonal type, rainbow matchings, holomorphs",
+    "references": [
+      {
+        "label": "Aluna Rizzoli and Adam R. Thomas (2026), Conjecture 1.3, p. 2",
+        "url": "https://arxiv.org/pdf/2609.01367v1#page=2"
+      },
+      {
+        "label": "Rizzoli and Thomas (2026), Table 1 and §7.3",
+        "url": "https://arxiv.org/pdf/2609.01367v1#page=12"
+      },
+      {
+        "label": "Timothy C. Burness and Michael Giudici (2020), preprint Conjecture 4.5 and paragraph after Proposition 4.6",
+        "url": "https://arxiv.org/pdf/1712.03688v2#page=14"
+      },
+      {
+        "label": "Hong Yi Huang (2024), Theorem 1(ii), Lemmas 2.9, 2.15 and 3.3, and Corollary 2.14",
+        "url": "https://arxiv.org/pdf/2303.14290v2"
+      },
+      {
+        "label": "Hong Yi Huang (2025), doctoral thesis, Theorem 5.6, p. 93",
+        "url": "https://hongyihuang328.github.io/Thesis_final.pdf#page=107"
+      },
+      {
+        "label": "János Barát, András Gyárfás and Gábor N. Sárközy (2017), Theorem 2",
+        "url": "https://arxiv.org/pdf/1505.01779v3#page=2"
+      },
+      {
+        "label": "David Munhá Correia, Alexey Pokrovskiy and Benny Sudakov (2023), Proposition 2.5 and §2.2",
+        "url": "https://people.math.ethz.ch/~sudakovb/rainbow-matchings-short-proofs.pdf#page=13"
+      }
+    ],
+    "files": [
+      {
+        "label": "Independent spot checks",
+        "url": "https://zenodo.org/records/24963422/files/rizzoli-thomas-saxl-common-neighbour-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24963422/files/rizzoli-thomas-saxl-common-neighbour-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "sagmeister-hyperbolic-penny-extremal",
     "title": "Hyperbolic penny graphs have lower contact density than the order-seven tiling at every other diameter at least 0.621: a computer-assisted proof",
     "date": "2026-12-08",
