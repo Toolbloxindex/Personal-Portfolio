@@ -31,6 +31,74 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "haglund-macdonald-e-positivity",
+    "title": "Elementary positivity for normalized two-row integral Macdonald polynomials when k is at most the larger part",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T02:56:22.249405Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24961783",
+    "summary": "Normalized two-row integral Macdonald polynomials have nonnegative elementary coefficients in q when the positive integer k is at most the larger part.",
+    "short_description": "Normalized two-row integral Macdonald polynomials have nonnegative elementary coefficients in q when the positive integer k is at most the larger part.",
+    "theorem": "For integers $r\\ge s\\ge1$ and $1\\le k\\le r$, every elementary coefficient of\n\n$$F_{r,s,k}(X;q)=\\frac{q^{k(r+2s)}}{(q-1)^{r+s}}J_{(r,s)}(X;q,q^{-k})$$\n\nbelongs to $\\mathbb Z_{\\ge0}[q]$.",
+    "claim_note": "Written proof with independent machine review and exact finite cross-checks. Human expert review and Lean verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, session model variant undisclosed, 8 December 2026) retrieved the literature, developed the deduction, wrote the computation and drafted the proof. A separate Codex session reviewed the proof and wrote the signed-filling check. A further Codex session prepared the paper and release. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/eba506fb5b96dcff9eda86babfe9240d461e1964/research/haglund-macdonald-e-positivity",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/pdf/2610.34772v1#page=2",
+    "sourceCredit": "Jim Haglund, Jang Soo Kim, Jaeseong Oh and Meesue Yoo, Conjecture 1.1 (26 October 2026)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "05 Combinatorics",
+    "subject": "Algebraic combinatorics",
+    "importance_tier": "B",
+    "importance_reason": "Partial progress on Haglund, Kim, Oh and Yoo’s Conjecture 1.1. The proof covers normalized two-row integral Macdonald polynomials for 1 ≤ k ≤ the larger part.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The theorem covers two rows and k at most the larger part. The two-row cases with k above that part outside the hook and two-column families remain open.",
+    "proofSource": "PROOF.md",
+    "keywords": "two-row integral Macdonald elementary positivity, Macdonald polynomials, elementary symmetric functions, chromatic quasisymmetric functions, unicellular LLT polynomials",
+    "references": [
+      {
+        "label": "Jim Haglund, Jang Soo Kim, Jaeseong Oh and Meesue Yoo (2026), Conjecture 1.1 and equations (1.3)–(1.5)",
+        "url": "https://arxiv.org/pdf/2610.34772v1#page=2"
+      },
+      {
+        "label": "Seung Jin Lee, Jaeseong Oh and Brendon Rhoades (2023), Theorem 1.1",
+        "url": "https://arxiv.org/pdf/2203.04590v3#page=1"
+      },
+      {
+        "label": "Erik Carlsson and Anton Mellit (2018), Proposition 3.5",
+        "url": "https://arxiv.org/pdf/1508.06239v3#page=11"
+      },
+      {
+        "label": "Alex Abreu and Antonio Nigro (2021), Theorem 4.3",
+        "url": "https://arxiv.org/pdf/2006.00657v2#page=19"
+      },
+      {
+        "label": "Jim Haglund, Jaeseong Oh and Meesue Yoo (2025), Proposition 2.2 and Definition 2.3",
+        "url": "https://arxiv.org/pdf/2407.06965v2#page=7"
+      },
+      {
+        "label": "Jim Haglund, Mark Haiman and Nicholas Loehr (2005), Theorem 2.2",
+        "url": "https://arxiv.org/pdf/math/0409538v1#page=5"
+      },
+      {
+        "label": "James Haglund and Andrew Timothy Wilson (2020), Theorem 3.1.1",
+        "url": "https://arxiv.org/pdf/1701.05622v2#page=5"
+      }
+    ],
+    "files": [
+      {
+        "label": "Exact arithmetic replay",
+        "url": "https://zenodo.org/records/24961783/files/haglund-macdonald-e-positivity-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24961783/files/haglund-macdonald-e-positivity-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "fang-rs-repair-subpacketization",
     "title": "Minimum subpacketization 1,021,020 for cut-set-optimal linear repair of [7,3] Reed–Solomon codes from four helpers",
     "date": "2026-12-08",
