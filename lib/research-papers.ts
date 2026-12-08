@@ -31,6 +31,78 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "lewis-hughes-fpf-p-group",
+    "title": "Exponent p for finite algebra groups with proper Hughes subgroup under fixed-point-free prime-order actions when q does not divide p−1 or the action is algebra-induced",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T16:11:49.460764Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24980617",
+    "summary": "With proper Hughes subgroup, a finite algebra group has exponent p under a fixed-point-free action of prime order q if q does not divide p−1 or is algebra-induced.",
+    "short_description": "With proper Hughes subgroup, a finite algebra group has exponent p under a fixed-point-free action of prime order q if q does not divide p−1 or is algebra-induced.",
+    "theorem": "Let $A$ be a finite-dimensional nilpotent associative algebra over $\\mathbb F_p$ and $G=1+A$. For odd $p$, $H_p(G)$ is trivial, has index $p$, or equals $G$, and the nontrivial index-$p$ case occurs for every odd $p$. Over a larger finite field of characteristic $p$, a proper Hughes subgroup is trivial. If $H_p(G)<G$ and $G$ admits a fixed-point-free automorphism of exact prime order $q$, then $G$ has exponent $p$ when $q\\nmid(p-1)$ or the automorphism is induced by $A$. For $p=2$ this holds for all $q$.",
+    "claim_note": "Written proof with independent machine review. Human expert review and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, 8 December 2026) developed the proofs, searched the literature and wrote the example checker. OpenAI Codex independently reviewed the proofs in a fresh session and wrote a separate checker. OpenAI Codex prepared this edition and replayed the finite checks. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/1a05fdf38c083d635f43a70c2cbdc449de41e500/research/lewis-hughes-fpf-p-group",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/1401.0300v51#page=164",
+    "sourceCredit": "Mark L. Lewis, Kourovka Notebook, Problem 20.48 (2022), p. 164 of the 21st issue",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "20 Group theory",
+    "subject": "Finite groups",
+    "importance_tier": "B",
+    "importance_reason": "A sharp Hughes index bound yields the exponent conclusion in Lewis’s Problem 20.48 for finite algebra groups in the stated action range.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "The exponent theorem covers arbitrary group automorphisms when q does not divide p−1 and algebra-induced actions for the other prime orders. It includes the known characteristic-two case. The general group question, including general groups at p=5 and q=11, remains open in this work.",
+    "proofSource": "PROOF.md",
+    "keywords": "Hughes subgroups of finite algebra groups, finite p-groups, fixed-point-free automorphisms, finite-field polynomial support, group exponent",
+    "references": [
+      {
+        "label": "Mark L. Lewis, Kourovka Notebook, Problem 20.48, printed p. 164",
+        "url": "https://arxiv.org/pdf/1401.0300v51#page=164"
+      },
+      {
+        "label": "Mark L. Lewis and Mario Sracic (2019), §4, Question and prior cases",
+        "url": "https://arxiv.org/pdf/1809.07564v2#page=4"
+      },
+      {
+        "label": "Daniel R. Hughes (1956), Lemma 4",
+        "url": "https://doi.org/10.2307/2372676"
+      },
+      {
+        "label": "I. Martin Isaacs (1995), §1",
+        "url": "https://doi.org/10.1006/jabr.1995.1325"
+      },
+      {
+        "label": "Noga Alon and Zoltán Füredi (1993), Theorem 5",
+        "url": "https://kam.mff.cuni.cz/~ksemweb/clanky/AlonFuredi-covering_the_cube.pdf#page=4"
+      },
+      {
+        "label": "George M. Bergman and I. Martin Isaacs (1973), Lemma 1.1",
+        "url": "https://doi.org/10.1112/plms/s3-27.1.69"
+      },
+      {
+        "label": "George Havas and Michael Vaughan-Lee (2009), §§1–6",
+        "url": "https://doi.org/10.1016/j.jalgebra.2009.04.011"
+      },
+      {
+        "label": "Evgenii I. Khukhro (2012), Theorem 2 and §4",
+        "url": "https://doi.org/10.1007/s10469-012-9189-2"
+      }
+    ],
+    "files": [
+      {
+        "label": "Example verification and replay code",
+        "url": "https://zenodo.org/records/24980617/files/lewis-hughes-fpf-p-group-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24980617/files/lewis-hughes-fpf-p-group-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "cummings-graph-toric-gvd",
     "title": "Square-free lexicographic initial ideals and geometric vertex decomposability for odd cycles attached at an edge or a triangle in an augmented bipartite core",
     "date": "2026-12-08",
