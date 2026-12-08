@@ -31,6 +31,67 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "khoroshkin-bishuffle-noetherian",
+    "title": "Noetherian quotients by ideals with nonzero augmentation in the mixed bishuffle algebra A(1,1)",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T23:07:58.969422Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24988851",
+    "summary": "In Khoroshkin’s mixed bishuffle algebra, ideals with nonzero trivial or signed augmentation are finitely generated and have Noetherian quotients.",
+    "short_description": "In Khoroshkin’s mixed bishuffle algebra, ideals with nonzero trivial or signed augmentation are finitely generated and have Noetherian quotients.",
+    "theorem": "Over a characteristic-zero field, a bishuffle ideal $K\\subseteq A_{1,1}$ containing a positive-arity homogeneous element with nonzero trivial or signed augmentation is finitely generated. The quotient is Noetherian, with bounded positive-arity annihilator. If $K(m)$ contains an element with both augmentations nonzero, the quotient vanishes in arities $n\\ge m^2+2m-1$. A permutation image of arity $m$ gives the cutoff $n\\ge3m-1$. The images of $a_2,\\ldots,a_8$ generate the antichain ideal of Example 3.1.",
+    "claim_note": "Written proof with independent AI review and exact arithmetic spot checks. Human specialist review and Lean formalization remain pending.",
+    "aiUse": "OpenAI Codex (GPT-6 family, 8 December 2026) derived the proof, developed the exact checks and drafted the exposition. A separate Codex session reviewed the proof and wrote independent tensor-matrix checks. A further Codex session prepared the preprint and website summary.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/674c2fc43f06dc4bfa503feb6bcd1ad808b32b1d/research/khoroshkin-bishuffle-noetherian",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/2611.29782v1#page=18",
+    "sourceCredit": "Anton Khoroshkin, Conjecture 3.10 and Example 3.1, 22 November 2026",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "16 Associative rings and algebras",
+    "subject": "Commutative bishuffle algebras",
+    "importance_tier": "B",
+    "importance_reason": "For the first mixed case of Khoroshkin’s Conjecture 3.10, the augmentation criterion gives finitely generated ideals and Noetherian quotients, with explicit arity cutoffs including a seven-term prefix for the antichain in Example 3.1.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "Noetherianity of the mixed algebra remains open. Any non-finitely-generated ideal must lie in the common kernel of the trivial and signed augmentations. The prefix bound is sufficient.",
+    "proofSource": "PROOF.md",
+    "keywords": "bishuffle algebras, equivariant Noetherianity, permutation patterns, super Schur–Weyl duality",
+    "certificateSha256": "a563749c4e9368b36fa1d10c6ef39908c7fcb54a00543c205eeb77a53ae4d197",
+    "references": [
+      {
+        "label": "Anton Khoroshkin (2026), Example 3.1 and Theorem 2.8, p. 15",
+        "url": "https://arxiv.org/pdf/2611.29782v1#page=15"
+      },
+      {
+        "label": "Anton Khoroshkin (2026), Theorem 3.4 and Remark 3.6(1), pp. 16–17",
+        "url": "https://arxiv.org/pdf/2611.29782v1#page=16"
+      },
+      {
+        "label": "Anton Khoroshkin (2026), Conjecture 3.10, p. 18",
+        "url": "https://arxiv.org/pdf/2611.29782v1#page=18"
+      },
+      {
+        "label": "Anton Khoroshkin (2026), discussion following Proposition 4.22, p. 24",
+        "url": "https://arxiv.org/pdf/2611.29782v1#page=24"
+      },
+      {
+        "label": "A. N. Sergeev (1985), §2.1, Theorem 1 and Proposition 6, pp. 424–425",
+        "url": "https://doi.org/10.1070/SM1985v051n02ABEH002867"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24988851/files/khoroshkin-bishuffle-noetherian-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24988851/files/khoroshkin-bishuffle-noetherian-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "faifman-funk-hanner-volume",
     "title": "A sharp computer-assisted pairing-moment bound and small-radius Funk comparisons for symmetric 3-polytopes with at most eight vertices or facets",
     "date": "2026-12-08",
