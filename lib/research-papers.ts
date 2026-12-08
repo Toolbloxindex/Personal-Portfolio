@@ -31,6 +31,62 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "friz-marcinkiewicz-expected-signatures",
+    "title": "Expected-signature cumulants of tensor degree at most five have PBW degree at most two",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T11:37:32.640248Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24972507",
+    "summary": "A full expected-signature cumulant of tensor degree at most five is a sum of Lie polynomials and products of two Lie polynomials.",
+    "short_description": "A full expected-signature cumulant of tensor degree at most five is a sum of Lie polynomials and products of two Lie polynomials.",
+    "theorem": "Let $V$ be a finite-dimensional real vector space and let $X$ be a coefficientwise integrable random grouplike element of $T((V))$. If the full cumulant $A=\\log_\\otimes\\mathbb E[X]$ has tensor degree at most five, then $A\\in L(V)+L(V)L(V)$, where $L(V)$ is the free Lie algebra on $V$.",
+    "claim_note": "Written proof with independent AI review. Exact finite computations check supporting identities and controls. Human expert review and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, session model designation, 8 December 2026) developed the proof, code and drafts. A separate Codex session independently reviewed the argument and ran exact rational checks. A further Codex session prepared the preprint and website summary. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/2db99f8f960e22803d7f58791db161dde6f572f0/research/friz-marcinkiewicz-expected-signatures",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/2612.06570v1#page=2",
+    "sourceCredit": "Ilya Chevyrev, Peter K. Friz and Matteo Ravot Licheri, Conjecture 1 (2026), p. 2",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "60 Probability",
+    "subject": "Rough paths and stochastic analysis",
+    "importance_tier": "B",
+    "importance_reason": "This proves the conclusion of Conjecture 1 of Chevyrev, Friz and Ravot Licheri for every finite-dimensional real generator space when the full cumulant terminates through tensor degree five.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The full conjecture remains open in general from tensor degree six onward.",
+    "proofSource": "PROOF.md",
+    "keywords": "expected signatures, signature cumulants, rough paths, Marcinkiewicz theorem, free Lie algebras, Poincaré–Birkhoff–Witt theorem, grouplike tensor series",
+    "references": [
+      {
+        "label": "Chevyrev, Friz and Ravot Licheri (2026), Conjecture 1, p. 2",
+        "url": "https://arxiv.org/pdf/2612.06570v1#page=2"
+      },
+      {
+        "label": "Chevyrev, Friz and Ravot Licheri (2026), Lemma 4.2, (4.4)",
+        "url": "https://arxiv.org/pdf/2612.06570v1#page=26"
+      },
+      {
+        "label": "Marcinkiewicz (1939), Théorème 2",
+        "url": "https://doi.org/10.1007/BF01210677"
+      },
+      {
+        "label": "Ni and Xu (2015), Proposition 2.1",
+        "url": "https://discovery.ucl.ac.uk/id/eprint/1516164/7/Ni_concentration_and_exact_convergence_rates.pdf#page=4"
+      }
+    ],
+    "files": [
+      {
+        "label": "Exact computation and replay",
+        "url": "https://zenodo.org/records/24972507/files/friz-marcinkiewicz-expected-signatures-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24972507/files/friz-marcinkiewicz-expected-signatures-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "kohn-polynomial-composition-independence",
     "title": "Six is the sharp generic outer-degree threshold for triples of polynomial inputs of total degree at most two (computer-assisted)",
     "date": "2026-12-08",
