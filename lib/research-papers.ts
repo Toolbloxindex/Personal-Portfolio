@@ -31,6 +31,55 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "branden-upper-uniform-tn-poset",
+    "title": "Total nonnegativity for duals of upper combinatorially uniform generalized paving lattices over perfect matroid designs",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T07:06:22.280574Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24966192",
+    "summary": "Duals of upper-uniform generalized paving lattices over perfect matroid designs have totally nonnegative rank-transition matrices.",
+    "short_description": "Duals of upper-uniform generalized paving lattices over perfect matroid designs have totally nonnegative rank-transition matrices.",
+    "theorem": "Let $A$ be a finite perfect matroid design of rank $D$, and let $\\mathcal H$ be a generalized $(r-1)$-partition of $A$, where $2\\le r\\le D$. If $Q=A(\\mathcal H,\\hat 1,r-1)$ is upper combinatorially uniform, then $Q^{\\mathrm{op}}$ is a TN-poset. In particular, the dual of every upper combinatorially uniform paving lattice is a TN-poset.",
+    "claim_note": "Written proof with independent machine review. Human expert review and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6 family, 8 December 2026) developed the proof, code and draft and prepared this edition. Gemini 4 Neon independently reviewed the argument and recomputed the affine example and finite controls. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/deb9ae273fe5a783ce1f8f01d6556fd0f7af6b42/research/branden-upper-uniform-tn-poset",
+    "source": "literature",
+    "source_url": "https://doi.org/10.5802/alco.513",
+    "sourceCredit": "Petter Brändén and Leonardo Saud Maia Leite, Conjecture 4.3, p. 1414 (2026)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "05 Combinatorics",
+    "subject": "Matroid theory",
+    "importance_tier": "B",
+    "importance_reason": "Theorem 1 and Corollary 2 establish the generalized paving case of Conjecture 4.3 of Brändén and Saud Maia Leite.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The conjecture for arbitrary upper combinatorially uniform geometric lattices remains open in the literature checked.",
+    "proofSource": "PROOF.md",
+    "keywords": "upper combinatorially uniform generalized paving lattices, total nonnegativity, perfect matroid designs, rank-transition matrices, geometric lattices",
+    "certificateSha256": "abb76f1ac671ced4b941687bdee8418d7c3f11713bdd57848fb18cf03e221ac8",
+    "references": [
+      {
+        "label": "Petter Brändén and Leonardo Saud Maia Leite, On chain polynomials of geometric lattices (2026), Conjecture 4.3, p. 1414",
+        "url": "https://doi.org/10.5802/alco.513"
+      },
+      {
+        "label": "Petter Brändén and Leonardo Saud Maia Leite, Totally nonnegative matrices, chain enumeration and zeros of polynomials (2026), Sections 5 and 6",
+        "url": "https://doi.org/10.1016/j.aim.2025.110760"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24966192/files/branden-upper-uniform-tn-poset-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24966192/files/branden-upper-uniform-tn-poset-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "conder-sylow-coset-p-elements",
     "title": "Computer-assisted exclusions of all-p-element Sylow cosets at Sylow orders 19, 31, 37 and 49 on irreducible tori in PSL₃(q) and PSU₃(q)",
     "date": "2026-12-08",
