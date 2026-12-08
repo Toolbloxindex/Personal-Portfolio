@@ -31,6 +31,71 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "cassaigne-smooth-words-bispecial",
+    "title": "An upper factor-complexity exponent within 0.00000002 of log(3)/log(3/2) for smooth binary words",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T12:48:04.835816Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24974212",
+    "summary": "The number of smooth binary words of length n is O(n^(ρ + 0.00000002)), where ρ = log(3)/log(3/2).",
+    "short_description": "The number of smooth binary words of length n is O(n^(ρ + 0.00000002)), where ρ = log(3)/log(3/2).",
+    "theorem": "Let $p(n)$ count all finite smooth words of length $n$ over $\\{1,2\\}$. Put $\\rho=\\log 3/\\log(3/2)$, $\\alpha=1/18750$ and $\\lambda=(3/2)(1-\\alpha^2)/\\sqrt{1+\\alpha^2}$. Then $p(n)=O(n^\\beta)$ with $\\beta=1+\\log 2/\\log\\lambda$ and $0<\\beta-\\rho<2\\cdot10^{-8}$. If the frequency of $2$ in sufficiently long smooth words $u$ differs from $1/2$ by $O((\\log |u|)^{-1/2-\\eta})$ uniformly for some $\\eta>0$, then $p(n)=\\Theta(n^\\rho)$.",
+    "claim_note": "Written proof with independent machine review. Human expert review and Lean verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, 8 December 2026) developed and drafted the argument and wrote the finite controls. A separate Codex session audited the proof and wrote the independent checks. A further Codex session prepared the paper and release and replayed both checks. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/6d175d999e477baaf21c114d67a3ae1e243ac710/research/cassaigne-smooth-words-bispecial",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/2603.10733v6#page=6",
+    "sourceCredit": "F. Michel Dekking (1981), as stated for binary alphabets by Julien Cassaigne and Raphaël Henry, Conjecture 1.19 (2026)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "05 Combinatorics",
+    "subject": "Combinatorics on words",
+    "importance_tier": "B",
+    "importance_reason": "The unconditional upper exponent for the full smooth language over {1,2} improves Corollary 1.38 of Cassaigne and Henry. A weaker uniform letter-frequency hypothesis suffices for the conjectured order.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The unconditional exact order for the full finite smooth language, the all-height separation of strong bispecial lengths and equality with the language of the single Kolakoski fixed point remain open.",
+    "proofSource": "PROOF.md",
+    "keywords": "factor complexity of finite smooth binary words, Kolakoski sequence, bispecial words, combinatorics on words, letter frequencies",
+    "certificateSha256": "225f12452e23c2eda7243630014c6b784808601c0e7d070b75d05ec9a674c988",
+    "references": [
+      {
+        "label": "F. Michel Dekking (1981), On the structure of self-generating sequences, exposé 31, pp. 1–6",
+        "url": "https://www.jstor.org/stable/44166389"
+      },
+      {
+        "label": "Julien Cassaigne and Raphaël Henry (2026), Conjecture 1.19, Theorems 1.31 and 1.35, Corollary 1.38, Proposition 3.12 and §5.1",
+        "url": "https://arxiv.org/pdf/2603.10733v6#page=6"
+      },
+      {
+        "label": "William D. Weakley (1989), On the number of C∞-words of each length, Corollary 9",
+        "url": "https://doi.org/10.1016/0097-3165(89)90076-9"
+      },
+      {
+        "label": "Yun Bao Huang and William D. Weakley (2010), A note on the complexity of C∞-words, Theorem 3",
+        "url": "https://doi.org/10.1016/j.tcs.2010.06.024"
+      },
+      {
+        "label": "Johan Nilsson (2014), Letter Frequencies in the Kolakoski Sequence, §§3.2–3.3 and Table II",
+        "url": "https://doi.org/10.12693/APhysPolA.126.549"
+      },
+      {
+        "label": "Michael Rao (2012), Trucs et bidules sur la séquence de Kolakoski, §1.1, depth-33 row",
+        "url": "https://www.arthy.org/kola/kola.php#x1-30001.1"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24974212/files/cassaigne-smooth-words-bispecial-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24974212/files/cassaigne-smooth-words-bispecial-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "odorney-incidence-even-carry-prim",
     "title": "Short Jordan blocks determine the primitive cohomology character of the incidence correspondence",
     "date": "2026-12-08",
