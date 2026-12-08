@@ -1845,17 +1845,17 @@ const papers: ResearchPaper[] = [
   },
   {
     "slug": "odd-conjugacy-class-counts-through-100000001",
-    "title": "Almost every odd integer and every odd integer from 5 through 100,000,001 occur as conjugacy class counts of finite nonabelian groups of odd order: a computer-assisted proof for the finite range",
-    "date": "2026-12-07",
-    "published_at": "2026-12-07T08:25:53.184270Z",
-    "edition": "2.0",
-    "doi": "10.5281/zenodo.24920921",
-    "summary": "Finite nonabelian groups of odd order realize almost every odd class count, and every odd count from 5 through 100,000,001.",
-    "short_description": "Finite nonabelian groups of odd order realize almost every odd class count, and every odd count from 5 through 100,000,001.",
-    "theorem": "Let \\(S\\) be the odd integers \\(s\\) for which some odd \\(3\\le d<s\\) makes \\(q=1+d(s-d)\\) prime, and let \\(U\\) be the odd multiples of members of \\(S\\).\n\n**Theorem 1.** The set $U$ has relative natural density one among odd integers. For each $t\\in U$, there is a finite nonabelian group $G=C_m\\times(C_q\\rtimes C_d)$ of odd order with $k(G)=t$, where $q$ is prime and $C_d$ acts faithfully on $C_q$. For each real function $f(t)\\to+\\infty$, the same is true with $|G|\\le t f(t)$ on a set of relative natural density one among odd integers.\n\n**Theorem 3.** Every odd integer $5\\le t\\le100{,}000{,}001$ is the class number of a finite nonabelian group of odd order. For each prime $t$ in this interval there is a prime $p$ with $3\\le p<t$ and $p\\le1049$ such that $q=1+p(t-p)$ is prime.",
-    "claim_note": "Machine-reviewed only. Three exact computations agree on the finite interval. Independent AI review checked the deductive asymptotic proofs and replayed the finite controls. Human expert review and Lean verification remain pending.",
-    "aiUse": "OpenAI Codex (GPT-6 family) developed the mathematical arguments, wrote the code and manuscript, and prepared the publication. Separate Codex sessions independently reviewed the proofs and replayed the computations, including a third independently written finite-range checker. The author takes responsibility for the content as published.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/56716b89924163d9e84b4382203123b87e4edf4b/research/odd-conjugacy-class-counts-through-100000001/v2",
+    "title": "A positive lower proportion of primes are conjugacy class counts of nonabelian, non-Frobenius groups of odd order less than 81 times the class count",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T00:22:17.558337Z",
+    "edition": "3.0",
+    "doi": "10.5281/zenodo.24958659",
+    "summary": "A positive proportion of primes t occur as class counts of nonabelian, non-Frobenius odd-order groups of order less than 81t.",
+    "short_description": "A positive proportion of primes t occur as class counts of nonabelian, non-Frobenius odd-order groups of order less than 81t.",
+    "theorem": "**Theorem 11.** There is an absolute constant $c_*>0$ such that, for every sufficiently large real $X$, at least $c_*X/\\log X$ primes $t\\in(X/2,X]$ occur as the number of conjugacy classes of a finite nonabelian, non-Frobenius group $G$ of odd order. One can take $G=(A_1\\times A_2\\times A_3)\\rtimes(C_3\\times C_3)$, with the three actions specified below and with $|G|<81t$. In particular the set of such primes has positive lower relative natural density among the primes. The theorem leaves the universal existence question open.",
+    "claim_note": "Machine-reviewed only. Three exact computations agree on the finite interval. Independent AI reviews re-derived the asymptotic arguments and replayed the finite controls. Human expert review and Lean verification remain pending.",
+    "aiUse": "OpenAI Codex (GPT-6 family) developed the mathematical arguments, wrote the computational checks, and prepared the manuscript and publication. Independent AI reviewers re-derived the asymptotic arguments and checked computations with separate code. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/b6c267c5936d572ba5668a16f12a2dae1817bf37/research/odd-conjugacy-class-counts-through-100000001/v3",
     "source": "literature",
     "source_url": "https://arxiv.org/pdf/1401.0300v51#page=165",
     "result_type": "bound",
@@ -1864,9 +1864,9 @@ const papers: ResearchPaper[] = [
     "subject": "Finite groups",
     "keywords": "conjugacy classes, finite groups of odd order, Frobenius groups, Kourovka Notebook",
     "sourceCredit": "Desmond MacHale, Kourovka Notebook, Problem 20.51, printed p. 165.",
-    "remainsOpen": "The universal question and the relative density of realizable prime targets remain open. The prime-target lower bounds apply to Frobenius witnesses with abelian kernel when such witnesses exist.",
+    "remainsOpen": "The universal question and density one among primes remain open. The prime lower-bound constants are existential. The order lower bounds in Sections 4 and 5 apply to Frobenius witnesses with abelian kernel when such witnesses exist.",
     "proofSource": "paper/odd-conjugacy-class-counts-through-100000001.tex",
-    "certificateSha256": "5359a3aec6b08da9b68881028578d6cfaf7db9d3f05e18e05cf7cd66468f550c",
+    "certificateSha256": "a238b7aab8f2032400b10ca13846e5ed35d70ab2995e5d8ba9554e1a8f85ac05",
     "references": [
       {
         "label": "Kourovka Notebook, Problem 20.51, printed p. 165",
@@ -1951,19 +1951,35 @@ const papers: ResearchPaper[] = [
       {
         "label": "Weigl, Lemma I.2.9 and Proposition I.2.11",
         "url": "https://epub.uni-bayreuth.de/id/eprint/3082/"
+      },
+      {
+        "label": "Tomás Correia, version 2.0, Theorem 1 and §§3–5",
+        "url": "https://doi.org/10.5281/zenodo.24920921"
+      },
+      {
+        "label": "Fuchs, Hsu, Rickards, Schindler and Stange, Theorem 1.3, pp. 3–4",
+        "url": "https://www.math.ucdavis.edu/~efuchs/PrimitiveShiftedPrimes.pdf#page=3"
+      },
+      {
+        "label": "Henryk Iwaniec, Theorem 1, pp. 70–71",
+        "url": "https://doi.org/10.4064/aa-29-1-69-95"
+      },
+      {
+        "label": "Étienne Fouvry and Henryk Iwaniec, Bombieri–Vinogradov theorem, pp. 197–198",
+        "url": "https://doi.org/10.4064/aa-42-2-197-218"
       }
     ],
     "files": [
       {
         "label": "Supporting computations and replay",
-        "url": "https://zenodo.org/records/24920921/files/odd-conjugacy-class-counts-through-100000001-certificates.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24958659/files/odd-conjugacy-class-counts-through-100000001-certificates.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/24920921/files/odd-conjugacy-class-counts-through-100000001-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24958659/files/odd-conjugacy-class-counts-through-100000001-sources.tar.gz?download=1"
       }
     ],
-    ...{"importance_tier": "B", "scope": "partial", "status_before": "open_problem", "previousDoi": "10.5281/zenodo.24876979", "importance_reason": "The paper proves that almost every odd count occurs in MacHale’s Kourovka Notebook Problem 20.51 and gives a witness order bound on a set of relative density one."}
+    ...{"importance_tier": "B", "scope": "partial", "status_before": "open_problem", "previousDoi": "10.5281/zenodo.24920921", "importance_reason": "Theorem 11 gives a positive lower proportion of prime class counts with odd-order, nonabelian, non-Frobenius witnesses of order less than 81 times the class count, giving partial progress on MacHale’s Kourovka Notebook Problem 20.51."}
   },
   {
     "slug": "six-vertex-transversals-linear-eight-partite-hypergraphs",

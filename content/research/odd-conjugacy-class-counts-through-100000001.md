@@ -1,16 +1,12 @@
-## Carried forward
+## 1. Introduction
 
-| Source | Theorem | Location |
-| --- | --- | --- |
-| 10.5281/zenodo.24876979 | Theorem 3, realization through 100,000,001 | Section 3, exhaustive arithmetic check and first-edition finite replay in REPLAY.md |
-| 10.5281/zenodo.24876979 | Proposition 4, obstruction at any fixed complement cap | Section 3, proof under “Obstruction at any fixed complement cap” |
-| 10.5281/zenodo.24876959 | Theorem 5, norm-prime supply and linear-order witnesses | Section 4, construction and prime supply, with the finite check in REPLAY.md |
-| 10.5281/zenodo.24876959 | Corollary 6, density-one Frobenius order lower bound | Section 4, overlapping-witness congruences and uniform sieve, with the finite check in REPLAY.md |
-| 10.5281/zenodo.24877853 | Theorem 7, nonabelian-kernel witnesses and exclusion up to the growing cutoff | Section 5, construction, complement counts and sieve, with the finite check in REPLAY.md |
-| 10.5281/zenodo.24877853 | Theorem 8, prime-wide growing-cutoff exclusion | Section 5, complement counts and sieve, with the finite check in REPLAY.md |
-| 10.5281/zenodo.24877853 | Corollary 9, density-one order lower bounds | Section 5, deduction following the sieve, with the finite check in REPLAY.md |
+Desmond MacHale asks whether every odd integer $t>3$ equals $k(G)$, the number of conjugacy classes of a finite nonabelian odd-order group. Buckley and MacHale discuss realizing $t$ by a Frobenius group of prime kernel and prime complement orders and report a finite computation credited to Ch. van den Bosch. Their stated prime-pair claim over all odd inputs fails already at $t=21$. The prime portion of their computation provides the finite baseline. The result below allows composite cyclic complement orders in the prime-kernel construction and uses the multiplicative closure of group class counts. [Kourovka Notebook, Problem 20.51, printed p. 165](https://arxiv.org/pdf/1401.0300v51#page=165) · [Stephen M. Buckley and Desmond MacHale, printed p. 18](https://www.irishmathsoc.org/bull71/Buckley.pdf#page=6)
 
-## Density one among the odd targets
+The previous edition continued the first paper from its corrected version of 5 December 2026 at 22:29:50 UTC, following the original edition at 21:42:31 UTC. It includes the results and proofs of the companion papers of the same date at 22:29:38 and 23:07:06 UTC. Section 2 proves the density theorem on the whole odd target domain. Sections 3–5 carry forward the finite result and the two norm-prime analyses. [Corrected first version](https://doi.org/10.5281/zenodo.24876979) · [Original first version](https://doi.org/10.5281/zenodo.24876329) · [First norm-prime paper](https://doi.org/10.5281/zenodo.24876959) · [Second norm-prime paper](https://doi.org/10.5281/zenodo.24877853)
+
+This manuscript combines the density-one theorem and all inherited results of version 2.0, released on 7 December 2026, with the positive lower proportion of prime targets in §6. [Version 2.0](https://doi.org/10.5281/zenodo.24920921)
+
+## 2. Density one among the odd targets
 
 Let $S$ be the odd integers $s$ for which some odd $d$ with $3\le d<s$ makes $q_d(s)=1+d(s-d)$ prime. Write $U$ for the odd multiples of members of $S$.
 
@@ -24,7 +20,7 @@ The group assertion follows from the construction $q=q_d(s)$, $m=t/s$. An elemen
 $$
 \sum_t Z(t)\ \ge\ c_1 N A R/L.
 $$
-We use the standard prime-number theorem for progressions of polylogarithmic modulus (the Siegel–Walfisz theorem, by partial summation from its von Mangoldt form). [Harold Davenport, *Multiplicative Number Theory*, the density argument2, The prime number theorem for arithmetic progressions (II)](https://doi.org/10.1007/978-1-4757-5927-3)
+We use the standard prime-number theorem for progressions of polylogarithmic modulus (the Siegel–Walfisz theorem, by partial summation from its von Mangoldt form). [Harold Davenport, *Multiplicative Number Theory*, §22, The prime number theorem for arithmetic progressions (II)](https://doi.org/10.1007/978-1-4757-5927-3)
 
 *Pair count.* For distinct $d,e$, the determinant of their constant and linear coefficients is
 $$
@@ -65,11 +61,11 @@ Every constant in this estimate is absolute. Thresholds for $X$ can depend on $M
 
 The density proof uses arbitrary odd targets in the first moment. A corresponding first moment restricted to prime $t$ would require a lower bound for simultaneous primality of $t$ and $q_d(t)$ as $d$ varies. The direct-product argument adds no new prime targets. The theorem does not resolve that simultaneous-prime estimate or rule out an exceptional odd target.
 
-## Exact verification through $100{,}000{,}001$
+## 3. Exact verification through $100{,}000{,}001$
 
 **Theorem 3.** Every odd integer $5\le t\le100{,}000{,}001$ is the class number of a finite nonabelian group of odd order. For each prime $t$ in this interval there is a prime $p$ with $3\le p<t$ and $p\le1049$ such that $q=1+p(t-p)$ is prime.
 
-The three exact computations below certify the assertion for prime $t$, and the construction of the density argument gives the corresponding groups. Every odd composite $t$ with a prime divisor $s\ge5$ is realized by taking the direct product of a witness for $s$ with $C_{t/s}$. The remaining odd composites are powers of 3 divisible by 9. The example $C_{19}\rtimes C_3$ has nine classes and its product with $C_{t/9}$ realizes each such $t$.
+The three exact computations below certify the assertion for prime $t$, and the construction of §2 gives the corresponding groups. Every odd composite $t$ with a prime divisor $s\ge5$ is realized by taking the direct product of a witness for $s$ with $C_{t/s}$. The remaining odd composites are powers of 3 divisible by 9. The example $C_{19}\rtimes C_3$ has nine classes and its product with $C_{t/9}$ realizes each such $t$.
 
 The finite comparison with Buckley–MacHale is on prime targets. If $t\equiv21\bmod30$ and $p\ne3$ is an eligible odd prime, then $q\equiv1-p^2\equiv0\bmod3$ and $q\ge2p+1>3$. At $p=3$, $q=3t-8\ge55$ is divisible by 5. This disproves the prime-pair proposal as printed, including at $t=21$. The group-existence conclusion at $21$ follows from $(C_{13}\rtimes C_3)\times C_3$. The computation reproduces all 664,577 prime targets in the reported range $3<t<10{,}000{,}001$. [Buckley–MacHale, printed p. 18, Problem 7 and the next paragraph](https://www.irishmathsoc.org/bull71/Buckley.pdf#page=6)
 
@@ -85,9 +81,9 @@ The least-complement stream stores one little-endian 16-bit integer per prime ta
 
 **Proposition 4.** For every bound $D$, infinitely many prime targets $t>3$ are missed by every odd-order Frobenius group with abelian kernel and nontrivial complement of order at most $D$.
 
-For a putative witness write $d=|H|$, $b=k(H)$, where $H$ is the complement. The kernel order has to be $1+d(t-b)$, by the Frobenius class formula proved in the section on nonabelian kernels. For each odd $3\le d\le D$ and each $1\le b\le d$, choose a distinct prime $r>db$ with $r\equiv-1\bmod d$ by Dirichlet's theorem. Prescribe $t\equiv b-d^{-1}+r\bmod r^2$, with the inverse taken modulo $r^2$. This forces exact $r$-adic valuation one in $1+d(t-b)$. The prescribed residue is nonzero modulo $r$, since $0<db-1<r$. Combine all prescriptions with odd parity. The resulting reduced residue class contains infinitely many prime targets. Each putative kernel has a characteristic subgroup of order $r$ on which the complement has free orbits on the $r-1$ nonidentity elements. This contradicts $r-1\equiv-2\bmod d$. [Peter Gustav Lejeune Dirichlet, original theorem, English translation p. 1](https://arxiv.org/pdf/0808.1408v2#page=1)
+For a putative witness write $d=|H|$, $b=k(H)$, where $H$ is the complement. The kernel order has to be $1+d(t-b)$, by the Frobenius class formula proved in §5. For each odd $3\le d\le D$ and each $1\le b\le d$, choose a distinct prime $r>db$ with $r\equiv-1\bmod d$ by Dirichlet's theorem. Prescribe $t\equiv b-d^{-1}+r\bmod r^2$, with the inverse taken modulo $r^2$. This forces exact $r$-adic valuation one in $1+d(t-b)$. The prescribed residue is nonzero modulo $r$, since $0<db-1<r$. Combine all prescriptions with odd parity. The resulting reduced residue class contains infinitely many prime targets. Each putative kernel has a characteristic subgroup of order $r$ on which the complement has free orbits on the $r-1$ nonidentity elements. This contradicts $r-1\equiv-2\bmod d$. [Peter Gustav Lejeune Dirichlet, original theorem, English translation p. 1](https://arxiv.org/pdf/0808.1408v2#page=1)
 
-## A non-Frobenius family of prime class counts
+## 4. A non-Frobenius family of prime class counts
 
 Let $Q=x^2-xy+y^2$ and let $\mathcal P$ be the distinct primes $t=8+3Q>11$ with $Q\equiv1\pmod6$. All logarithms are natural.
 
@@ -207,7 +203,7 @@ For Corollary 6, $D(t)$ is eventually nondecreasing. Thus among the norm primes 
 
 The proof is deductive. The Python 3.14.4 standard-library scripts reproduce 7,628 local residue cases and five exact weight truncations, and enumerate sample groups and a cap-9 instance. The independent script counts conjugacy classes as connected components under generator conjugation on six explicit groups, factors 35,081 candidate kernels across seven complement orders at 322 norm primes up to 30,000, and checks 36 rational Selberg systems and interval counts with exact arithmetic. The archived replay commands verify checksums and compare the output to the archived text logs. These are finite checks of formulas and examples. The asymptotic bounds follow from the written proof.
 
-## Nonabelian Frobenius kernels and lower bounds
+## 5. Nonabelian Frobenius kernels and lower bounds
 
 Write $k(G)$ for the number of conjugacy classes of $G$. All logarithms are natural. For a target $t$, a witness has $k(G)=t$.
 
@@ -226,7 +222,7 @@ $$
  k(K\rtimes H)=k(H)+\frac{k(K)-1}{d}. \tag{1}
 $$
 
-Let $U$ consist of triples in $\mathbb F_7^3$ with product $(a,b,c)(a',b',c')=(a+a',b+b',c+c'+ab')$. This is the upper unitriangular matrix group of degree 3 over $\mathbb F_7$. Its center comprises the seven triples with $a=b=0$. For $(a,b)\ne(0,0)$, conjugation runs through all seven shifts of the third coordinate, because $(s,u)\mapsto sb-au$ is surjective. Thus $k(U)=7+(343-7)/7=55$. The map $(a,b,c)\mapsto(2a,2b,4c)$ is an automorphism of order 3, and both it and its square fix only the identity. This is the cyclic scalar action in Mayr's Proposition 2.1. [Mayr, the density argument and Proposition 2.1](http://www.algebra.uni-linz.ac.at/~stein/papers/nonabex5.pdf#page=1)
+Let $U$ consist of triples in $\mathbb F_7^3$ with product $(a,b,c)(a',b',c')=(a+a',b+b',c+c'+ab')$. This is the upper unitriangular matrix group of degree 3 over $\mathbb F_7$. Its center comprises the seven triples with $a=b=0$. For $(a,b)\ne(0,0)$, conjugation runs through all seven shifts of the third coordinate, because $(s,u)\mapsto sb-au$ is surjective. Thus $k(U)=7+(343-7)/7=55$. The map $(a,b,c)\mapsto(2a,2b,4c)$ is an automorphism of order 3, and both it and its square fix only the identity. This is the cyclic scalar action in Mayr's Proposition 2.1. [Mayr, §2 and Proposition 2.1](http://www.algebra.uni-linz.ac.at/~stein/papers/nonabex5.pdf#page=1)
 
 If $a_0=Q(x,y)\equiv7\pmod{54}$, then $a_0>0$ is coprime to 6. Every prime $r\equiv2\pmod3$ has even valuation in $a_0$. Indeed, $Q$ is the norm of $x+y\omega$, where $\omega^2+\omega+1=0$. Over $\mathbb F_r$ the quadratic extension has zero norm only at zero, so if $r\mid a_0$ one may divide $x,y$ by $r$ and remove a factor $r^2$. Each exact prime power $r^e\parallel a_0$ is thus $1\bmod3$. Take the product $A$ of the additive groups of the fields $\mathbb F_{r^e}$ for all these prime powers, and let one generator of $C_3$ multiply each field by a scalar of order 3. This action and that on $U$ give a fixed-point-free action on $U\times A$. Hence $G=(U\times A)\rtimes C_3$ is odd-order Frobenius with nonabelian kernel. By (1),
 $$
@@ -318,7 +314,312 @@ This proves the exclusions in Theorems 7 and 8 by setting $a=1$ and $a=0$ respec
 
 The replay checks conjugacy in concrete groups, 148 coprime metacyclic presentations, 3,769 prime-square cases, and the explicit prime target $108{,}479{,}381$. Independent code verifies three commuting-pair counts, 1,496 metacyclic presentations, 24 exact rational sieve systems and all 162 polynomial residue choices. The two Python scripts and their exact output logs are in the supporting archive. The asymptotic estimates follow from the written proof.
 
+## 6. A positive lower proportion of prime class counts
 
-## Density theorem controls
+### 6.1. Statement
 
-The density theorem is deductive. The Python 3.14.4 standard-library control enumerates conjugacy orbits in five prime-kernel groups, including complement orders 9, 15, 21 and 25. It checks 45,024 linear-form masks, including 28,292 with two distinct roots, verifies the exceptional polynomial bound at 12 primes and computes exact first and second moments in five progressions. These are finite checks of the proof inputs and examples. The uniform estimates and density conclusion follow from the written proof. The independent replay also checked 120 pair-sieve systems using exact rational arithmetic, 16 finite unions of multiples, 4,464 order ratios and four commuting-pair class counts. The supporting archive supplies commands and expected output for those checks and the inherited computations.
+**Theorem 11.** There is an absolute constant $c_*>0$ such that, for every sufficiently large real $X$, at least $c_*X/\log X$ primes $t\in(X/2,X]$ occur as the number of conjugacy classes of a finite nonabelian, non-Frobenius group $G$ of odd order. One can take $G=(A_1\times A_2\times A_3)\rtimes(C_3\times C_3)$, with the three actions specified below and with $|G|<81t$. In particular the set of such primes has positive lower relative natural density among the primes. The theorem leaves the universal existence question open. [Desmond MacHale, *The Kourovka Notebook*, 21st ed., Problem 20.51, printed p. 165](https://arxiv.org/pdf/1401.0300v51#page=165) · [Stephen M. Buckley and Desmond MacHale, *Conjugate deficiency in finite groups*, printed p. 18](https://www.irishmathsoc.org/bull71/Buckley.pdf#page=6)
+
+Buckley and MacHale propose a prime-pair construction and report a finite computation at Problem 7 and the following paragraph. The earlier finite and norm-prime results of this project and the density-one result among odd integers appeared in December 2026. A set of density one among odd integers can omit all primes, so that density theorem alone gives no prime-target lower bound. A fixed shifted quadratic form gives a useful analytic comparison. Fuchs, Hsu, Rickards, Schindler and Stange obtain lower bounds of order $X/(\log X)^{3/2}$ in their Theorem 1.3, with the modulus fixed in the progression statement. Here averaging over two growing orders recovers the scale $X/\log X$ for distinct targets. [Buckley–MacHale, printed p. 18](https://www.irishmathsoc.org/bull71/Buckley.pdf#page=6) · [Correia, consolidated edition, Theorem 1 and §§3–5](https://doi.org/10.5281/zenodo.24920921) · [Fuchs et al., Theorem 1.3, pp. 3–4](https://www.math.ucdavis.edu/~efuchs/PrimitiveShiftedPrimes.pdf#page=3)
+
+### 6.2. The group
+
+Set $\mathcal N=\{n>1:n\equiv1\pmod6,\ v_p(n)\text{ even for every }p\equiv2\pmod3\}$. For $a_i\in\mathcal N$ take $A_i=\prod_{p^e\parallel a_i}(\mathbb F_{p^e},+)$. Each field has an order-three scalar since $3\mid p^e-1$. The group $H=\mathbb F_3^2$ acts on $A_1,A_2,A_3$ by using the powers $x,y,x+y$ of the scalars, respectively, for $(x,y)\in H$. Write $L_i$ for the three distinct kernel lines. The action is faithful and nontrivial. The product group has odd order $9a_1a_2a_3$.
+
+For $h,l\in H$, commuting pairs over $(h,l)$ satisfy $(1-l)u_i=(1-h)v_i$ in coordinate $i$. There are $a_i^2$ choices in that coordinate if $h,l\in L_i$, and $a_i$ otherwise, since at least one of the two operators is invertible. Among the 81 ordered pairs in $H^2$, the zero pair belongs to all three $L_i^2$, exactly eight nonzero pairs belong to each $L_i^2$, and the other 56 belong to none. Dividing the commuting-pair count by the group order gives
+
+$$
+k(G)=\frac{a_1a_2a_3+8(a_1+a_2+a_3)+56}{9},\qquad |G|<81k(G).
+$$
+
+The group formula follows also from Ferudun’s general split-extension formula. The prime-target count is the contribution here. [Alper Ferudun, *Groups of Odd Order with Conjugate Deficiency $16m$*, Theorem 1.4, p. 2 and its proof, p. 4](https://eulersolve.org/papers/kou-20-52/paper.pdf?v=9eb72ad6f25c#page=2)
+
+To see that $G$ admits no Frobenius decomposition, suppose it had a nontrivial kernel $K$ and complement $J$. Every $g\notin K$ is $K$-conjugate to an element $j\in J\setminus\{1\}$, because the $|K|$ distinct $K$-conjugates of $j$ fill $Kj$. Thus the $K$-conjugates of $g$ fill $Kg$ as well, so every normal subgroup containing $g$ contains $K$. If any $A_i$ lay outside $K$ in the sense that $A_i\not\subseteq K$, normality would give $K\subseteq A_i$. A disjoint $A_j$ would then have trivial intersection with $K$. Since $A_j$ is nontrivial and normal, it too would contain $K$, a contradiction. Hence all three $A_i$ lie in $K$ and $|J|$ is 3 or 9. A Sylow 3-subgroup $P$ containing $J$ is conjugate to $H$ and thus abelian of order 9. If $|J|=3$, the map $P\to G/K$ is surjective because $J$ maps onto $G/K$, so $|P\cap K|=3$ and $J$ centralizes $P\cap K$. If $|J|=9$, conjugate $J$ to $H$. Every nonidentity element of $L_i$ fixes the nontrivial subgroup $A_i$ of $K$. Both cases contradict fixed-point-freeness.
+
+### 6.3. Sieve estimates used below
+
+All logarithms are natural. Put $W(n)=\prod_{p\mid n,\ p\ge5}(1+20/p)$ for $n\ne0$. Let $T$ grow, and let an integer interval of length $N$ be sifted at primes $5\le p\le T^\eta$ by forbidding residue sets modulo $p^2$ of densities $0\le g(p)\le3/p$. The fixed $\eta>0$ may be taken sufficiently small absolutely. The Selberg upper bound gives
+
+$$
+\#\text{survivors}\le 2N\prod_{5\le p\le T^\eta}(1-g(p))+O(T^{.06}). \tag{1}
+$$
+
+Take weight support $d\le V=T^{1/100}$ on squarefree products of the sieving primes with $g(p)>0$. Let $h(p)=g(p)/(1-g(p))$ and extend $g,h$ multiplicatively on squarefree integers, with $g(1)=h(1)=1$. For an integer $n$ in the interval, let $P_n$ be the product of those sieving primes at which $n$ lies in the forbidden set. Then $(\sum_{d\mid P_n}\lambda_d)^2$ is a pointwise upper bound for the survivor indicator when $\lambda_1=1$. The Chinese remainder theorem (CRT) gives $Ng(d)+O(d^2)$ for simultaneous forbidden residues, because membership is periodic modulo $d^2$ and there are at most $d^2$ residues. Writing $y_j=\sum_{j\mid d}\lambda_d g(d)$ diagonalizes the main quadratic form as $\sum_j y_j^2/h(j)$ by $1/g((d,e))=\sum_{j\mid(d,e)}1/h(j)$. Möbius inversion gives $\lambda_1=\sum_j\mu(j)y_j$. Cauchy–Schwarz gives the minimum $1/G(V)$ where $G(V)=\sum_{d\le V}h(d)$ over the allowed products. Equality is attained at $y_j=\mu(j)h(j)/G(V)$, which by inversion yields
+
+$$
+|\lambda_d|=\frac{G_d(V/d)}{G(V)}\prod_{p\mid d}(1-g(p))^{-1}\le1,
+$$
+
+where $G_d$ excludes primes dividing $d$. The inequality follows because multiplying each summand of $G_d(V/d)$ by each $h(k)$ with $k\mid d$ yields distinct summands of $G(V)$. The total remainder is $O(V^6)$, from at most $V^2$ pairs $d,e$ and $[d,e]^2\le V^4$. On all squarefree products, the probability proportional to $h$ includes each prime independently with probability $g(p)$. For an integer $J\ge2$,
+$\sum_{p\le J}(\log p)/p\le 2\log(J!)/J\le2\log J$, since $\lfloor J/p\rfloor\ge J/(2p)$. Accordingly the expected logarithm of the product is at most $6\eta\log T$. Fix $\eta=1/10^4$, so this is at most $\tfrac12\log V$. Markov's inequality then gives $G(V)\ge\tfrac12\prod(1-g(p))^{-1}$ and proves (1). The argument is uniform in the residue sets, even if a single forbidden set is the union of several conditions. [Kiran Kedlaya, *Notes on analytic number theory*, §13.2](https://kskedlaya.org/ant/chap-selberg.html#sec-selberg-sieve)
+
+For either reduced class $j\bmod3$, partial summation from $\sum_{p\le u,\ p\equiv j\ (3)}\log p=u/2+O(u/(\log u)^2)$ gives $\sum_{p\le u,\ p\equiv j\ (3)}(\log p)/p=\tfrac12\log u+O(1)$ and $\sum_{p\le u,\ p\equiv j\ (3)}1/p=\tfrac12\log\log u+C_j+o(1)$ with constants $C_j$. The quantitative estimate for the log-weighted prime count follows, for example, by partial summation from the prime-counting Bombieri–Vinogradov theorem in §6.5 at the fixed modulus 3. Throughout, removing a local condition of density at most $3/p$ enlarges a product by at most $(1-3/p)^{-1}\le1+20/p$ for $p\ge5$. [Kenneth S. Williams, *Mertens' theorem for arithmetic progressions*, Eq. (1.1)](https://people.math.carleton.ca/~williams/papers/pdf/057.pdf#page=1)
+
+For explicit bounds on the singular products, set $P_j(U)=\prod_{p\le U,\ p\equiv j\ (3)}(1-1/p)$ for $j=1,2$ and $b_j=\lim_{U\to\infty}\sqrt{\log U}\,P_j(U)$. The reciprocal-prime formula just given and the convergent sum of $p^{-2}$ give existence and positivity of $b_j$. The classical Mertens product, with the factor at 3 removed, gives $b_1b_2=\tfrac32 e^{-\gamma_E}$. Let $\chi$ be the nonprincipal character modulo 3. The Euler product for $L(1,\chi)$ gives
+
+$$
+\frac{b_2}{b_1}=L(1,\chi)\prod_{p\equiv2\ (3)}(1-1/p^2).
+$$
+
+Indeed the finite product of $(1-\chi(p)/p)^{-1}$ is $(P_2/P_1)\prod_{p\le U,\ p\equiv2\ (3)}(1-1/p^2)^{-1}$. Its limit equals $L(1,\chi)$ by the Euler product for real $\sigma>1$ and passage to $\sigma=1$, using convergence of $\sum_p\chi(p)/p$ from the reciprocal-prime formula and absolute convergence of the quadratic and higher terms. The series $L(1,\chi)=\sum_{k\ge0}((3k+1)^{-1}-(3k+2)^{-1})$ lies in $[1/2,1]$ by bounding the remaining terms by $1/(9k^2)$ for $k\ge1$. The product of $1-1/p^2$ is at least $\prod_{n\ge2}(1-1/n^2)=1/2$. Hence $b_2/b_1\ge1/4$ and $b_2/b_1\le1$. With $0<\gamma_E<1$ and $e<3$, this gives $b_2^2>1/8$ and $b_1^2>1/2$. In particular, eventually $P_2(U)\ge1/(4\sqrt{\log U})$ and $P_1(U)\ge1/(2\sqrt{\log U})$. The same bounds hold with a strict cutoff $p<U$, which only enlarges the products.
+
+In particular, uniformly for **any** residue class modulo $q\le T^{.9}$,
+
+$$
+\#\{n\in[T,2T):n\in\mathcal N,\ n\equiv r\pmod q\}
+\ll \frac{T W(q)}{q\sqrt{\log T}}. \tag{2}
+$$
+
+Apply (1) with $p\equiv2\pmod3$, $p\nmid q$, excluding the $p-1$ residues of exact valuation one modulo $p^2$ in the progression variable. Such residues are forbidden for $n\in\mathcal N$. Omitting $p\mid q$ costs at most $W(q)$, and $T^{.06}=o(T/(q\sqrt{\log T}))$. Likewise, for two integral affine forms in an interval, the number of simultaneous prime values greater than $T^\eta$ is $\ll N W(F)/(\log T)^2+T^{.06}$ whenever two distinct roots occur modulo each $p\ge5$ outside the nonzero integer $F$. This uses (1) with density $2/p$ outside $F$.
+
+We also need two elementary facts about integers composed only of primes $p\equiv1\pmod3$, including 1. Their harmonic sum through $Y$ is $\ll\sqrt{\log(2Y)}$, even when weighted by $W(n)$, by the Euler product up to $Y$ and the convergence of $\prod_p(1+20/p^2)$. For a fixed integer $M$ divisible by 18, the unweighted harmonic sum over these integers coprime to $M$ is, for sufficiently large $Y$ depending on $M$,
+
+$$
+\gg \sqrt{\log Y}\prod_{p\mid M,\ p\equiv1\ (3)}(1-1/p).
+$$
+
+To prove it, take the Euler product over the allowed primes through $Y^\eta$, excluding those dividing $M$. The corresponding independent geometric exponents have expected log product $\ll\eta\log Y$, so at least half the mass has product at most $Y$ for fixed sufficiently small $\eta$. The Euler product and Mertens' estimate now give the bound with an absolute constant. Consequently each fixed reduced class $r\pmod M$ with $r\equiv1\pmod3$ contains, in $[T,2T)$, at least
+
+$$
+c\frac{T}{\varphi(M)\sqrt{\log T}}\prod_{p\mid M,\ p\equiv1\ (3)}(1-1/p) \tag{3}
+$$
+
+such integers for large enough $T$ depending on $M$, for an absolute $c>0$. Count $n=up$, where $u\le T^{1/4}$ is from the preceding harmonic sum and $p\in[T/u,2T/u)$ is prime in the class $r/u\pmod M$. The prime number theorem for this fixed modulus supplies the bound uniformly over these endpoints. Since $p>T^{3/4}$, it is the unique such large prime factor of $n$. These integers are in $\mathcal N$ when $r\equiv 1\pmod6$.
+
+### 6.4. A large set of admissible pairs
+
+Let $L=\log X$. The absolute parameter $\epsilon>0$ will be fixed sufficiently small. Take disjoint dyadic intervals $[A,2A)$ wholly within $[X^\epsilon,X^{2\epsilon}]$ and $[B,2B)$ wholly within $[X^{8\epsilon},X^{10\epsilon}]$. For $a,b\in\mathcal N$ in these intervals with $a,b\equiv7\pmod{18}$, define
+
+$$
+m=\frac{ab+8}{3},\qquad v=\frac{8(a+b+7)}3,\qquad r=\frac{(a+8)(b+8)}9.
+$$
+
+The class-count condition is $3t=mc+v$ for the third order $c$. On $(X/2,X]$ we have $c\gg X/m>1$ for large $X$, since $v=O(X^{10\epsilon})$. Here $m$ is odd, $m\equiv1\pmod3$, and $r$ is odd. The condition $c\equiv1\pmod6$ is equivalent, for integral $t,c$ with $3t=mc+v$, to $t\equiv r\pmod{2m}$, since $c=1+6j$ gives $t=r+2mj$. For $p\ge5$ dividing $m$, the class $r$ is nonreduced at $p$ exactly when
+
+$$
+(a,b)\equiv(-8,1)\ \,\text{or}\ \,(1,-8)\pmod p. \tag{4}
+$$
+
+In fact $ab\equiv-8$ and $9r=(a+8)(b+8)$. On the progression $3t\equiv v\pmod m$, so the reduced condition also gives $(m,v)=1$.
+
+For some absolute $K_0$ and $c_0>0$, each dyadic box has at least $c_0 AB/\sqrt{\log A\log B}$ pairs as above satisfying $(r,2m)=1$ and
+
+$$
+\sum_{p\mid mv,\ p\ge5}\frac{\log p}{p}\le K_0. \tag{5}
+$$
+
+For a proof, first exclude $a\equiv0,1,-8\pmod p$ for all $5\le p\le P$ with $P$ a fixed large cutoff. With $M=18\prod_{5\le p\le P}p$, sum (3) over the reduced classes with these exclusions and $a\equiv7\pmod{18}$, and use (3) with $M=18$ for $b$. The resulting number of pairs is at least $c_1 AB/(\sqrt{\log A\log B}(\log(2P))^{C})$ for absolute $c_1,C>0$. Indeed the allowed fraction among reduced residues at $p$ is at least $1-2/(p-1)$, and the extra Euler factors in (3) are bounded below by an inverse fixed power of $\log(2P)$. For $P<p\le\sqrt A$, (2) in each of the two variables bounds the number lost to (4) by $O(AB/(p^2\sqrt{\log A\log B}))$ per prime. For $p>\sqrt A$ dividing $a+8$ or $a-1$, there are $O(1)$ candidates per $a$, all $p\le 3A\le B^{.9}$. Formula (2) for $b$ bounds the loss by $O(AB/(\sqrt A\sqrt{\log A\log B}))$. Fix $P$ so the first loss, with $\sum_{n>P}n^{-2}\le1/(P-1)$, is less than one quarter of the preceding lower bound. The other loss is negligible.
+
+Finally the sum of the left side of (5) over all norm pairs is $O(AB/\sqrt{\log A\log B})$. For fixed $a$, each prime $5\le p\le\sqrt B$ has at most two roots in $b$ for $p\mid mv$, because $ab+8$ is linear or a nonzero constant modulo $p$ and $a+b+7$ is monic in $b$. Apply (2) to $b$, and sum using $\sum_p(\log p)/p^2<\infty$. The remaining primes contribute at most $\log |mv|/\sqrt B=o(1)$ per pair. If the bound for the sum has constant $C$ and the preceding reduced-class lower bound after exclusions has constant $c$, take $K_0\ge2C/c$. At least half the lower bound then survives. All these box estimates have absolute constants, so $K_0$ can be chosen before $\epsilon$. In particular $W(mv)\le M_0:=\exp(20K_0/\log 5)$ by $\log(1+20/p)\le20/p$.
+
+### 6.5. First moment over prime targets
+
+#### 6.5.1. Uniform lower sieve
+
+Let $R(t)$ count the pairs selected in §6.4 for which $c=(3t-v)/m\in\mathcal N$. Write $I=(X/2,X]$ and $H_X=\operatorname{Li}(X)-\operatorname{Li}(X/2)\asymp X/L$. For each selected pair, sift the sequence of $c$ attached to primes $t\in I$ in the reduced class $r\pmod{2m}$ by the primes $p\ge5$ with $p\equiv2\pmod3$. Take
+
+$$
+z=X^{1/2-24\epsilon},\qquad Q=X^{1/2}/L^{C_1},\qquad D=Q/(2m),\qquad s=\log D/\log z.
+$$
+
+Here $C_1$ is chosen for Bombieri–Vinogradov. The expected unsifted size is $H_X/\varphi(2m)$. For a squarefree divisor $d$ of the sifting product, imposing $d\mid c$ refines the progression to a single residue modulo $2md$ (put $c=1+6j$). The ratio of main terms is multiplicative, with local factors
+
+$$
+g(p)=\begin{cases}
+0 & p\mid v,\\
+1/p & p\mid m,\\
+1/(p-1) & p\nmid mv.
+\end{cases}
+$$
+
+Indeed, all such $d$ are prime to 6, so $d\mid 1+6j$ fixes $j$ modulo $d$ and hence $t=r+2mj$ modulo $2md$. For each $p\mid d$, the relation $3t=mc+v$ reduces to $3t\equiv v\pmod p$. If $p\mid v$ the refined class contains no prime in $I$ because $p<z<X/2$, and the product main term is also zero. Otherwise the class is reduced at all these primes and remains reduced at the primes of $2m$. In this case $\varphi(2md)/\varphi(2m)$ multiplies by $p$ for each $p\mid(d,m)$ and by $p-1$ for each other $p\mid d$. For reduced refined classes the remainder is bounded by
+
+$$
+E(2md)=\max_{(h,2md)=1}\left|\#\{t\in I:t\text{ prime},\ t\equiv h\pmod{2md}\}-\frac{H_X}{\varphi(2md)}\right|.
+$$
+
+In Iwaniec's half-dimensional sieve, define $\omega(p)=p g(p)$ on all inert primes $p\ge5$ and zero elsewhere, extending multiplicatively and taking $\omega(1)=1$. This defines $\omega$ on primes independently of the cutoff $z$. The set of $c$ is finite, consists of positive integers, and has no repetitions because $t\mapsto c$ is injective. The condition $(\Omega_1)$ follows from $0\le g(p)\le1/(p-1)$. To verify the two sides of $(\Omega_2)$, for an inert $p\nmid mv$ both $g(p)$ and $g(p)/(1-g(p))$ differ from $1/p$ by $O(p^{-2})$. At the other inert primes the corresponding differences are $O(1/p)$, with total log-weighted error $O(K_0)$ by (5). Including or omitting $p=2$ changes the log-weighted sum by an absolute constant. Thus for every $Z\ge w>1$, the sums of $g(p)\log p$ and $g(p)\log p/(1-g(p))$ on $[w,Z)$ both differ from $\tfrac12\log(Z/w)$ by at most a single absolute constant depending on $K_0$. The first sum is at most the second term by term. This gives fixed constants $K_I,L_I>1$ in the two sides of Iwaniec's $(\Omega_2)$, uniformly in $a,b,X,\epsilon$.
+
+Put $V(z)=\prod_{p<z}(1-g(p))$. For fixed $m,v$ the exact constant in $V(z)\sqrt{\log z}$ is
+
+$$
+2b_2\prod_{\substack{p\equiv2\ (3)\\p\ge5}}
+\left(1-\frac1{(p-1)^2}\right)
+\prod_{\substack{p\mid mv\\p\equiv2\ (3),\ p\ge5}}
+\frac{1-g(p)}{1-1/(p-1)} .
+$$
+
+We use the finite product uniformly as $m,v$ vary. Since $g(p)\le1/(p-1)$ and $(1-1/(p-1))/(1-1/p)=1-(p-1)^{-2}$, we have
+$V(z)\ge 2P_2(z)\prod_{n\ge4}(1-n^{-2})=3P_2(z)/2$ for $z>2$. Thus §6.3 gives $V(z)\ge c_V/\sqrt L$ with the downward bound $c_V=1/4$. Also $H_X\ge X/(2L)$. For fixed $0<\epsilon<1/1000$ and all sufficiently large $X$, we have $0\le\log(2m)\le12\epsilon L+\log 2$ and $\log(2m)+C_1\log L\le13\epsilon L$. Thus
+
+$$
+s-1=\frac{24\epsilon L-\log(2m)-C_1\log L}{(1/2-24\epsilon)L},
+\qquad 22\epsilon\le s-1< 51\epsilon<1.
+$$
+
+In this interval Iwaniec's Theorem 1 gives the lower coefficient
+
+$$
+F_-(s)=1-\frac{f(s)}{\sqrt s}=\sqrt{\frac{e^{\gamma_E}}{\pi s}}\int_1^s\frac{du}{\sqrt{u(u-1)}}\ge \sqrt{\frac{e^{\gamma_E}}{\pi}}\sqrt{s-1},
+$$
+
+where $\gamma_E$ is Euler's constant. The inequality uses $u,s\le2$. The error in the coefficient in the printed theorem is $O(e^{2K_I-s}(\log z)^{-\gamma})$, where $\gamma=\tfrac12-\{(2-\log 2)e\}^{-1}>0$. Once $K_0$ and $\epsilon$ are fixed, this is eventually at most $\tfrac12\sqrt{22e^{\gamma_E}/\pi}\sqrt\epsilon$ for every selected pair. If $S_{a,b}$ denotes the sifted count, the theorem with level $z^s=D$ therefore gives
+
+$$
+S_{a,b}\ \ge\ c_{\mathrm{low}}\frac{\sqrt\epsilon\,X}{\varphi(2m)L^{3/2}}
+ - \sum_{\substack{d<D\\d\mid P(z)}}E(2md),
+\qquad c_{\mathrm{low}}=\frac{c_V}{4}\sqrt{\frac{22e^{\gamma_E}}{\pi}}, \tag{6}
+$$
+
+where $P(z)$ is the product of inert primes $5\le p<z$. The constant $c_{\mathrm{low}}>1/8$ because $e^{\gamma_E}\ge1$ and $\pi<4$. It is independent of $K_0$ and $\epsilon$. The threshold for $X$ may depend on both. [Henryk Iwaniec, *The half dimensional sieve*, Acta Arithmetica 29 (1976), 69–95, Theorem 1 and conditions $(\Omega_1)$–$(\Omega_2)$, printed p. 71](https://matwbn.icm.edu.pl/ksiazki/aa/aa29/aa2914.pdf#page=2)
+
+#### 6.5.2. Weighted Bombieri–Vinogradov remainder
+
+The sum in (6) is unweighted for each pair. The weights on prime-counting errors occur when summing over the pairs. For fixed $q=2md$, the multiplicity is at most $w(q)=\sum_{m\mid q,\,m\ge3}\tau(3m-8)$ because fixing $m$ fixes $ab=3m-8$ and determines $d$ for each $q$. This includes every possible common factor of $m$ and $d$. For $q\le Q<X$, even counting all integers in each progression gives $E(q)\ll X/\varphi(q)\le X\tau(q)/q$. Hence by Cauchy–Schwarz the total remainder is bounded by
+
+$$
+\left(\sum_{q\le Q}E(q)\right)^{1/2}
+\left(O(X)\sum_{q\le Q}\frac{w(q)^2\tau(q)}q\right)^{1/2}.
+$$
+
+To bound the second sum, first use $w(q)^2\le\tau(q)\sum_{m\mid q,m\ge3}\tau(3m-8)^2$. Write $q=mk$ and apply $\tau(mk)\le\tau(m)\tau(k)$ to get
+
+$$
+\sum_{q\le Q}\frac{w(q)^2\tau(q)}q
+\le
+\left(\sum_{k\le Q}\frac{\tau(k)^2}{k}\right)
+\left(\sum_{3\le m\le Q}\frac{\tau(m)^2\tau(3m-8)^2}{m}\right)
+\ll L^{20}.
+$$
+
+For the last bound, $\sum_{n\le Y}\tau(n)^j/n\le(1+\log Y)^{2^j}$. Indeed $\tau(n)^j\le\tau_{2^j}(n)$, where $\tau_k$ counts ordered factorizations into $k$ factors. At a prime power of exponent $e$, encode $j$ divisor exponents $e_1,\ldots,e_j$ by counting, for $1\le i\le e$, the subsets $\{k:e_k\ge i\}$ of $\{1,\ldots,j\}$. The $2^j$ counts sum to $e$ and recover all $e_k$. Expanding the factorization sum now proves the harmonic bound. The $k$-sum is $O(L^4)$ and the $m$-sum is $O(L^{16})$ by Cauchy–Schwarz and the injective change $n=3m-8\asymp m$. The prime-counting Bombieri–Vinogradov theorem with $\operatorname{Li}(y)/\varphi(q)$ as the main term controls both endpoints $y=X/2,X$ at $Q=X^{1/2}/L^{C_1}$ for $C_1$ sufficiently large. Taking saving exponent 42 yields $\sum_{q\le Q}E(q)\ll X L^{-42}$. Thus the total error in (6) is $O(X/L^{11})$. The level for $t$ is at most $1/2$ since every refined modulus $2md$ is below $Q$. [Étienne Fouvry and Henryk Iwaniec, *Primes in arithmetic progressions*, Acta Arithmetica 42 (1983), 197–218, classical mean-value theorem stated on printed pp. 197–198](https://matwbn.icm.edu.pl/ksiazki/aa/aa42/aa4226.pdf#page=1)
+
+#### 6.5.3. Switching and the constant comparison
+
+Every sifted $c$ is odd, $1$ modulo 3 and at most $Y=3X/m$. An inert prime means a prime $2\bmod3$. The number of inert factors of $c$ counted with multiplicity is even, since their product times the split factors is $1\bmod3$. Each inert factor of a sifted $c$ is at least $z$. In the whole range $m^{1/4}\le X^{3\epsilon}<z$ and $z^4=X^{2-96\epsilon}>3X/m$ for sufficiently large $X$. Hence products of four or more inert factors exceed $Y$, even with repetitions. In fact $z^3=X^{3/2-72\epsilon}>Y$. A sifted value with any inert factor thus has exactly two and has the form $up\ell$, where $p,\ell\ge z$ are inert primes and every prime dividing $u$ is $1\bmod3$. This includes $p=\ell$. The lower bound keeps only the sifted values with no inert factor, so subtracting the equal-prime cases is permitted even though those cases already have even valuations and satisfy the condition on $c$.
+
+For the switching bound on distinct primes, orient a contributing factorization as an ordered $(u,p,\ell)$. We may count every such orientation. The bounds $u\le Y/z^2\le3X^{48\epsilon}$ and $z\le p\le Y/z\le3X^{1/2+24\epsilon}$ are uniform over the selected pairs. For fixed $u,p$ write $\ell=3j+2$. Both $\ell$ and $t=(mup\ell+v)/3$ are integral affine forms in $j$, the latter because $m\equiv1$, $v\equiv2$, $u\equiv1$ and $p\equiv2\pmod3$. The coefficients are $3$ and $mup$. At each prime $q\ge5$ outside the factors of $mupv$ they are invertible, and at the root of $\ell$ the second form is $v/3\not\equiv0\pmod q$. The condition $t\in I$ restricts $j$ to an interval of length $X/(2mup)$. Both prime forms exceed $X^\eta$ at a solution.
+
+Put $U=X^\eta$ and $F_{\mathrm{sw}}=mupv$. The exact product for the upper sieve with exceptional primes omitted is
+
+$$
+V_{\mathrm{sw}}(U;F_{\mathrm{sw}})=\prod_{\substack{5\le q\le U\\q\nmid F_{\mathrm{sw}}}}\left(1-\frac2q\right).
+$$
+
+For fixed $F_{\mathrm{sw}}$ the limit of $(\log U)^2 V_{\mathrm{sw}}(U;F_{\mathrm{sw}})$ is
+$9e^{-2\gamma_E}\prod_{q\ge5}(1-(q-1)^{-2})\prod_{q\mid F_{\mathrm{sw}},\ q\ge5}(1-2/q)^{-1}$, with products over primes. For a uniform bound use $1-2/q\le(1-1/q)^2$ and $\prod_{q\le U}(1-1/q)^{-1}\ge\sum_{n\le U}1/n\ge\log U$. Removing 2 and 3 from that product costs a factor of 3 before squaring, and removing the primes dividing $F_{\mathrm{sw}}$ costs at most $W(F_{\mathrm{sw}})$. Therefore $V_{\mathrm{sw}}(U;F_{\mathrm{sw}})\le9W(F_{\mathrm{sw}})/(\log U)^2$. Applying (1), the bound summed over the distinct-prime switch is
+
+$$
+\frac{9X W(mv)}{\eta^2 mL^2}
+\sum_{u\le 3X^{48\epsilon}}^{p\mid u\Rightarrow p\equiv1\ (3)}\frac{W(u)}u
+\sum_{z\le p\le3X^{1/2+24\epsilon}}\frac{W(p)}p
++O(X^{.56+72\epsilon}).
+$$
+
+The remainder uses at most $O(X^{1/2+72\epsilon})$ choices of $(u,p)$, each with sieve error $O(X^{.06})$. For $Y_0=3X^{48\epsilon}$ the weighted harmonic sum in $u$ is at most $P_1(Y_0)^{-1}\prod_{q\equiv1\ (3)}(1+20/q^2)$. This follows by expanding the local weighted geometric series. Since $\sum_{n\ge2}n^{-2}\le1$ and $\log Y_0\le49\epsilon L$ eventually, §6.3 bounds this by $14\cdot3^{20}\sqrt{\epsilon L}$. For the sum over $p$, $W(p)\le5$ and Mertens' reciprocal-prime formula gives the unweighted sum over all primes in that interval as
+
+$$
+\log\!\left(\frac{(1/2+24\epsilon)L+\log 3}{(1/2-24\epsilon)L}\right)+o(1)
+\le 120\epsilon
+$$
+
+for all sufficiently large $X$ at fixed $\epsilon<1/1000$. In the equal-prime case $p=\ell$, use the bound $u\le3X^{48\epsilon}$ and $p\le \sqrt{3X}$, giving $O(X^{.5+48\epsilon})$ per pair by counting integers. Each $u,p$ gives at most one $t$. This includes all inert squares that can occur after the lower sift, since a higher inert multiplicity would have product at least $z^3>Y$.
+
+Consequently the distinct-prime main term is at most $10^{23}M_0\epsilon^{3/2}X/(mL^{3/2})$, rounding up from the explicit bound $(9/\eta^2)(14\cdot3^{20})(5\cdot120)<10^{23}$. Fix $K_0$ as in §6.4 and thereby fix $K_I,L_I,M_0$. Then fix $\epsilon=10^{-26}/M_0$, which lies in $(0,1/1000)$. Relative to the main term in (6), the distinct-prime subtraction is then at most
+
+$$
+\frac{2\cdot10^{23}M_0\epsilon}{1/8}=\frac2{125}.
+$$
+
+Here $\varphi(2m)\le2m$ accounts for the numerator factor 2. These bounds use outward rational inequalities on the exact products and the exact lower sieve function, without a numerical approximation to the limiting prime products. The switching errors summed over at most $X^{12\epsilon}$ ordered pairs are $O(X^{.56+84\epsilon}+X^{.5+60\epsilon})=o(X/\sqrt L)$, including the equal-prime subtraction.
+
+Each dyadic box contributes $\gg 1/\sqrt{\log A\log B}$ to $\sum1/m$ over selected pairs by §6.4, since $m\asymp AB$. Each variable has $\asymp_\epsilon L$ boxes and $\log A,\log B\asymp_\epsilon L$, so $\sum1/m\gg_\epsilon L$. Conversely, (2) at modulus 1 bounds the contribution from each box by $O(1/\sqrt{\log A\log B})$, giving $\sum1/m\ll_\epsilon L$. Thus the total lower main term in (6) is $\gg_\epsilon X/\sqrt L$. For sufficiently large $X$ the summed remainders from switching, equal-prime subtraction and §6.5.2 jointly fall below one quarter of that total. The total subtraction relative to (6), after its coefficient error was already absorbed, is therefore bounded above by $2/125+1/4=133/500<1$. This gives
+
+$$
+\sum_{\substack{t\in I\\t\ \mathrm{prime}}}R(t)\gg_\epsilon X/\sqrt L. \tag{7}
+$$
+
+### 6.6. Second moment over prime targets
+
+#### 6.6.1. Common progressions and the square-modulus sieve
+
+Expand $R(t)^2$ over ordered pairs of representations. Use primes to mark the quantities for $(a',b')$, and let $g_0=(m,m')$. The CRT says that $t\equiv r\pmod{2m}$ and $t\equiv r'\pmod{2m'}$ are compatible exactly when $r\equiv r'\pmod{2g_0}$. In that case write the entire intersection as $t=t_0+2mm'j/g_0$. The associated forms are
+
+$$
+c=c_0+6(m'/g_0)j,\qquad c'=c'_0+6(m/g_0)j,
+$$
+
+with integers $c_0,c'_0\equiv1\pmod6$. The parameter interval for $t\in I$ has length $Xg_0/(4mm')$. Any shared target has $g_0\mid v-v'$, and consequently $g_0\mid a+b-a'-b'$, since $g_0$ is prime to 6. Also $g_0\mid ab+8,a'b'+8$, so $a,a'$ are units modulo $g_0$. Substituting $b\equiv-8/a$ and $b'\equiv-8/a'$ and multiplying the sum-difference congruence by $aa'$ gives
+
+$$
+g_0\mid F_0(a,a')=(a-a')(aa'+8). \tag{8}
+$$
+
+For $a\ne a'$ and $a+b\ne a'+b'$, the integer
+
+$$
+F=(ab+8)(a'b'+8)(a+b+7)(a'+b'+7)(a+b-a'-b')
+$$
+
+is nonzero. Along the common progression, genuine representations avoid exact valuation one at every inert prime. At each sieving prime $p\ge5$ outside $F$, the affine forms for $t,c,c'$ have invertible slopes modulo $p$ and modulo $p^2$. In the target $t$ coordinate their roots modulo $p$ are $0,v/3,v'/3$, all distinct because $p\nmid vv'(v-v')$. The $t$-root forbids its $p$ lifts modulo $p^2$, since prime targets exceed $X^\eta$. For an inert prime, each of the $c,c'$ roots forbids $p-1$ of its $p$ lifts, preserving its unique zero modulo $p^2$. The three families of lifts are disjoint at this prime. Thus for $p\equiv1\pmod3$ the forbidden density is $1/p$, and for $p\equiv2\pmod3$ it is $1/p+2(p-1)/p^2$. At every prime $p\mid F$ use the empty forbidden set. The remaining sets have densities at most $3/p$. Mertens' estimates and (1) give
+
+$$
+\ll \frac{Xg_0}{mm'L^2} W(F)+X^{.06} \tag{9}
+$$
+
+for the contribution of the pair. The generic product is of order $L^{-2}$, since the total exponent is $1+2/2=2$. Omitting an exceptional prime increases it by a factor at most $1+20/p$.
+
+Let $s_1,s_2$ be any positive integers supported on inert primes at least 5, and consider imposing $s_1^2\mid c$ and $s_2^2\mid c'$. Writing $t=r+2mj_1$ and $c=1+6j_1$ for the first pair, the first added condition gives one class $6j_1\equiv-1\pmod{s_1^2}$ and hence one class modulo $2ms_1^2$. The corresponding class for the other pair is modulo $2m's_2^2$. The two classes meet exactly when their residues agree modulo $2(ms_1^2,m's_2^2)$, and the intersection then has modulus $2[ms_1^2,m's_2^2]$. In (9) we sieve directly on the interval of the original $j$, using one forbidden set per prime. If a prime $p$ divides both square roots for a shared target, then either $p$ is above the sieve cutoff or $p\mid F$, since outside $F$ the $c,c'$ roots are disjoint even modulo $p$. At primes dividing $mm'$ the slopes can be nonunits, so these primes are among the omitted factors paid for through $W(F)$. The CRT in (1) combines different primes only, on the variable $j$. Every representation survives its mask regardless of which square divisors it has. The upper bound therefore covers the non-coprime square-refined moduli without estimating the refined classes individually.
+
+#### 6.6.2. Averaging the common-modulus factor
+
+In a fixed quadruple of dyadic boxes of the stated sizes we prove
+
+$$
+\sum_{\mathrm{compatible},\ a\ne a',\ F\ne0}g_0 W(F)
+\ll_\epsilon AA'BB'/L^2 . \tag{10}
+$$
+
+Hold $a,a'$ fixed. Since $g_0\le\sum_{d\mid g_0}d$, bound the sum over $b,b'$ by summing $d\mid F_0$, $(d,6)=1$, weighted by $d$, requiring $ab\equiv a'b'\equiv-8\pmod d$. If $a$ or $a'$ is not invertible mod $d$, there is no such term; otherwise this fixes one residue for each of $b,b'$. For every such term $d\ll X^{6\epsilon}$. Choose $y=c_2\epsilon L$ with $c_2>0$ small enough that the product of primes through $y$ is at most $X^{\epsilon/8}$ by Chebyshev's bound. The factors of $W(F)$ at $p>y$ are bounded absolutely for sufficiently large $X$: their reciprocal sum is at most $\log|F|/(y\log y)$, with $\log|F|=O(\epsilon L)$. Extract the factors at $p\mid d$ as $W(d)$ and expand the remaining small-prime product over squarefree $e$ supported on $5\le p\le y$, with $(e,d)=1$. Its coefficient is $20^{\omega(e)}/e$ and the associated condition is $e\mid F$.
+
+For fixed $a,a'$ and $p\mid e$, at most $5p$ residue pairs $(b,b')\pmod p$ have $p\mid F$. Each factor in $F$ is linear in one or both variables, and a slope $a$ or $a'$ becoming zero leaves constant 8 in the corresponding factor. The CRT thus gives at most $5^{\omega(e)}e$ residue pairs modulo $e$. Combining with the prescribed residues modulo $d$ and applying (2) independently in the two variables (since $de\le \min(B,B')^{.9}$ for large $X$), the sum of $W(F)$ in this $d$ term is
+
+$$
+\ll \frac{BB'}{d^2\sqrt{\log B\log B'}}W(d)^3
+\sum_{e\text{ squarefree}} \frac{100^{\omega(e)}W(e)^2}{e^2}
+\ll_\epsilon \frac{BB'}{d^2 L}W(d)^3 .
+$$
+
+This also bounds the restriction $F\ne0$, since after expansion each nonnegative term can be counted on a superset. Multiplying by $d$ leaves the factor $W(d)^3/d$ to sum over $d\mid F_0$. To average in $a,a'$, divisors $d>X^{\epsilon/2}$ contribute $O(X^{-\epsilon/2+o(1)})$ per pair by the divisor bound and $W(d)=d^{o(1)}$. For smaller $d$, at $p^j\parallel d$ the condition $p^j\mid F_0$ implies $p^{\lceil j/2\rceil}\mid a-a'$ or $p^{\lceil j/2\rceil}\mid aa'+8$. For any $a$, either condition has at most $p^{\lfloor j/2\rfloor}$ choices of $a'$ mod $p^j$. The second condition has no solutions if $p\mid a$, since $p\ge5$. Thus the fraction of residue pairs modulo $d$ passing the conditions is at most $\rho(d)=\prod_{p^j\parallel d}2p^{-\lceil j/2\rceil}$. Apply (2) in $a,a'$ modulo $d$, counting at most $d^2\rho(d)$ pairs of classes. This gives a bound $O_\epsilon(AA'W(d)^2\rho(d)/L)$ for the number of norm pairs. Now $\sum_{(d,6)=1}W(d)^5\rho(d)/d<\infty$ by its Euler product. The sum over $a,a'$ of $\sum_{d\mid F_0}W(d)^3/d$ is therefore $O_\epsilon(AA'/L)$, which establishes (10).
+
+#### 6.6.3. Exceptional pairs and the large-square contribution
+
+Diagonal terms (identical $(a,b)$) contribute $O_\epsilon(X)$ in total. Sifting $t=r+2mj$ for primality alone gives $O(XW(m)/(mL)+X^{.06})$ per pair by (1), using one root modulo $p$ for each $p\nmid 2m$. Here $W(m)\le M_0$ and $\sum 1/m\ll_\epsilon L$ by §6.5.3. If $a=a'$ but $b\ne b'$, interchange the two pairs if needed to take $B\le B'$. Here $g_0\mid b-b'$ because $3m=ab+8$ and $(a,m)=1$. For fixed $b$, a divisor $d\mid g_0$ is at most $|b-b'|\le2B'$ and forces one residue class for $b'$ modulo $d$. Thus $\sum_{b'\ne b}g_0\ll B'\tau(m)$ by $g_0\le\sum_{d\mid g_0}d$ and $O(B'/d)$ choices per divisor. Without sifting, the common progression contributes at most $O(Xg_0/(mm')+1)$. Summing this bound in a quadruple box with equal $a$ gives $O(X^{1-\epsilon+o(1)}+X^{24\epsilon})$, since $m\asymp aB$, $m'\asymp aB'$ and $\sum_{a\ge X^\epsilon}a^{-2}\ll X^{-\epsilon}$. If $a\ne a'$ but $a+b=a'+b'$, equation (8) bounds $g_0\ll X^{6\epsilon}$, and $a,a',b$ determine $b'$. There are at most $O(AA'B)$ such triples and the denominators are $mm'\asymp AA'BB'$, giving $O(X^{1+6\epsilon}/B'+X^{24\epsilon})=O(X^{1-2\epsilon}+X^{24\epsilon})$ in the box.
+
+The upper bound (9) includes all large inert squares. A separate estimate quantifies their contribution at the cutoff $X^\delta$ with $\delta=1/50>12\epsilon$. For a fixed selected pair, each $c$ determines at most one $t$. The number of positive $c\le3X/m$ with any integer square divisor $u^2$ with $u>X^\delta$ is bounded by
+
+$$
+\sum_{u>X^\delta}\left\lfloor\frac{3X}{mu^2}\right\rfloor
+\ll \frac{X^{1-\delta}}{m}.
+$$
+
+This includes composite roots and primes shared with either progression modulus. Let $R_{\mathrm{large}}(t)$ count representations whose third order has such a divisor. The ordered pair contribution with a large square on at least one side is at most $2\sum_{t\in I,\ t\ \mathrm{prime}} R(t)R_{\mathrm{large}}(t)$. By $R(t)\le X^{12\epsilon}$ and the bound on $\sum1/m$ in §6.5.3 this is $O_\epsilon(X^{1-\delta+12\epsilon}L)=o(X)$. The estimate uses the single-order count and applies without any condition on the common divisor of the two square-refined moduli.
+
+In the generic cases, divide (10) by $mm'\asymp ABA'B'$ in (9). The contribution is $O_\epsilon(X/L^4)$ per quadruple box plus the accumulated $O(X^{.06+24\epsilon})$ sieve remainders over all pairs. There are $O(L^4)$ quadruple boxes. The off-diagonal exceptions are $o(X)$ after summing the boxes, and the diagonal is $O(X)$. Hence
+
+$$
+\sum_{\substack{t\in I\\t\ \mathrm{prime}}}R(t)^2\ll_\epsilon X. \tag{11}
+$$
+
+### 6.7. Deduction and verification status
+
+If $\mathcal P_X=\{t\in I:t\text{ prime and }R(t)>0\}$, Cauchy–Schwarz gives
+
+$$
+|\mathcal P_X|\ \ge\ \frac{(\sum_{t\in\mathcal P_X}R(t))^2}{\sum_{t\in\mathcal P_X}R(t)^2}
+\ \gg_\epsilon\ \frac{X}{L}
+$$
+
+by (7) and (11). The chosen $\epsilon$ is an absolute constant, so the implied lower constant may serve as $c_*$. For each such target the three factors give the group and strict bound in §6.2. As $\pi(X)\sim X/\log X$, dividing the half-interval lower bound by $\pi(X)$ gives positive lower relative natural density. The contribution comes from averaging over two independent norm orders and controlling repeated targets. The separated scales make the common-divisor estimate (10) compatible with both progression sieves.
+
+OpenAI Codex (GPT-6 family) developed the source proof and finite controls on 6 December 2026 and expanded the proof and verification packet on 7 December 2026. The group family came from the preceding independent AI review. The analytic conclusion is a written proof independently checked by two AI reviewers. The GAP and Python computations verify finite proof inputs. Human expert review and Lean verification remain pending. The theorem supplies existential constants $c_*$ and $X_0$ for the half-interval lower bound. [Replay instructions](REPLAY.md)
