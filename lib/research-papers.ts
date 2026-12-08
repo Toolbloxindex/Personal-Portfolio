@@ -31,6 +31,59 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "bachmann-yu-schur-eisenstein-nonvanishing",
+    "title": "Schur Eisenstein transition coefficients are nonzero for skew differences of at most four boxes",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T23:28:06.284649Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24989095",
+    "summary": "Schur Eisenstein transition coefficients are nonzero whenever the difference between the two partitions has at most four boxes.",
+    "short_description": "Schur Eisenstein transition coefficients are nonzero whenever the difference between the two partitions has at most four boxes.",
+    "theorem": "For partitions $\\nu\\subseteq\\lambda$, let $D_j$ be the edge-connected components of $\\lambda/\\nu$. Write $r=|\\lambda|-|\\nu|$ and $w=\\sum_j s_2(|D_j|)$, where $s_2$ counts ones in binary. The rational number $2^{-w}16^r d_\\lambda(\\nu)$ has odd denominator in lowest terms, and its residue modulo two is the product of the standard Young tableau counts of the $D_j$. When all counts are odd, $v_2(d_\\lambda(\\nu))=w-4r$. If the even-count components consist of $b$ two-by-two squares and $a\\le1$ three-box corners, then $v_2(d_\\lambda(\\nu))=w+a+b-4r$. Thus $d_\\lambda(\\nu)\\ne0$ whenever $r\\le4$, for partitions of arbitrary size.",
+    "claim_note": "Written symbolic proof with independent AI review and supplementary exact rational checks. Human specialist review and Lean kernel verification remain outstanding.",
+    "aiUse": "OpenAI Codex (GPT-6, 8 December 2026) developed and wrote the proofs and replay code. A separate OpenAI Codex (GPT-6) session reviewed the proof and wrote and ran an independent exact check. OpenAI Codex prepared the preprint and website summary.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/66a832b180d5c849caece330797ddc2475ede040/research/bachmann-yu-schur-eisenstein-nonvanishing",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/2607.27702v1#page=24",
+    "sourceCredit": "Henrik Bachmann and Jinbo Yu, Conjecture 2.19, p. 24 (2026)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "05 Combinatorics",
+    "subject": "Algebraic combinatorics",
+    "importance_tier": "B",
+    "importance_reason": "Proves the four-box case of Bachmann and Yu’s Conjecture 2.19 with no bound on either partition, and gives exact valuations for two infinite families.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "Bachmann and Yu’s Conjecture 2.19 remains open for inclusions outside the proved families.",
+    "proofSource": "PROOF.md",
+    "keywords": "Schur Eisenstein series, symmetric functions, skew Schur functions, standard Young tableaux, 2-adic valuation",
+    "certificateSha256": "6ad556933dde57fee4ba19de55d77ddb6530adf260f4d125f0685be516f704f1",
+    "references": [
+      {
+        "label": "Bachmann and Yu (2026), §2.6 and Conjecture 2.19, p. 24",
+        "url": "https://arxiv.org/pdf/2607.27702v1#page=24"
+      },
+      {
+        "label": "Bachmann and Yu (2026), equation (2.32) and Lemma 2.14, pp. 20–21",
+        "url": "https://arxiv.org/pdf/2607.27702v1#page=20"
+      },
+      {
+        "label": "Macdonald (1995), Symmetric Functions and Hall Polynomials, 2nd ed., ch. I",
+        "url": "https://doi.org/10.1093/oso/9780198534891.001.0001"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24989095/files/bachmann-yu-schur-eisenstein-nonvanishing-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24989095/files/bachmann-yu-schur-eisenstein-nonvanishing-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "khoroshkin-bishuffle-noetherian",
     "title": "Noetherian quotients by ideals with nonzero augmentation in the mixed bishuffle algebra A(1,1)",
     "date": "2026-12-08",

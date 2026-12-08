@@ -1,0 +1,9 @@
+## Proof
+
+Bachmann and Yu express the Schur Eisenstein transition in the ring of symmetric functions over the rationals. Scaling the coefficient for a difference of $r$ boxes by $16^r$ gives a sum over intermediate partitions. Each term is a skew Schur specialization times a substitution coefficient. If the intermediate partition adds $h$ boxes, the substitution coefficient is divisible by $2^{2h}$ in the rationals with odd denominator.
+
+In the specialization, a complete symmetric function $h_n$ has valuation $s_2(n)$, the number of ones in the binary expansion of $n$. Expanding the skew Jacobi–Trudi determinant leaves only carry-free sums in its leading residue. These count the coefficient of the product of power sums at the distinct binary powers in $n$, weighted by the Hall inner product. Modulo two that product is congruent to $p_1^n$. The one-box Pieri rule therefore identifies the residue with the parity of the number of standard Young tableaux.
+
+Removing $h_j$ boxes from an edge-connected component of size $r_j$ reduces its lower bound for valuation by at most $h_j$. Since the substitution supplies $2h_j$ powers of two per component, each term with $h>0$ has valuation at least $w+1$. The unchanged term gives the product of the component residues.
+
+For a square the specialized valuation is two, and for a three-box corner it is three. The only possible ties with the unchanged term come from adding one box in the corner. In one orientation the remaining cells are disconnected and the bound is strict. In the other orientation the two possible contents differ by two, so the two contributions cancel at the relevant binary digit. This gives the extra power of two for each square or corner. Every connected four-box diagram other than the square is a ribbon and has odd tableau count by the rim-hook rule. The paper gives the full argument and exact replay.
