@@ -31,6 +31,70 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "kuehnel-spreer-hopf-cyclic-polytope",
+    "title": "A computer-assisted Hopf triangulation of the 9-sphere on the boundary of 5C(1,2,4,8,16;63)",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T09:13:50.722408Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24969119",
+    "summary": "The boundary of the 63-vertex five-cyclic polytope realizes all 31 strata of the standard Hopf decomposition of the 9-sphere.",
+    "short_description": "The boundary of the 63-vertex five-cyclic polytope realizes all 31 strata of the standard Hopf decomposition of the 9-sphere.",
+    "theorem": "Let $\\zeta=e^{2\\pi i/63}$ and let $P$ be the convex hull of $(\\zeta^t,\\zeta^{2t},\\zeta^{4t},\\zeta^{8t},\\zeta^{16t})$ for $0\\leq t<63$. There are five subcomplexes $K_i$ of $\\partial P$ and one PL homeomorphism from $S^9$ to $\\partial P$ taking every standard labeled Hopf intersection $A_J$ onto $\\bigcap_{i\\in J}K_i$. The common intersection is the canonical 63-vertex torus with difference cycle $1,2,4,8,16,32$.",
+    "claim_note": "The finite certificates pass exact computation. The written proof has independent machine review. Human expert review and Lean verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, 8 December 2026) developed the mathematical reductions, code, certificate searches and exposition. Gemini 4 Neon independently reviewed the argument, replayed the full certificate and spot-checked finite claims with separate code. A further Codex session prepared the paper and ran the publication replay. Tomás Correia takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/662e84346395310af6534800014ae583d46c0455/research/kuehnel-spreer-hopf-cyclic-polytope",
+    "source": "literature",
+    "source_url": "https://link.springer.com/article/10.1007/s00454-026-00854-6#Sec2",
+    "sourceCredit": "Wolfgang Kühnel and Jonathan Spreer, Conjecture 2.8 (2026)",
+    "result_type": "construction",
+    "assurance": "written_reviewed",
+    "subject_area": "57 Manifolds and cell complexes",
+    "subject": "Piecewise-linear topology",
+    "importance_tier": "B",
+    "importance_reason": "Extends Kühnel and Spreer’s verified range from k≤4 to k≤5 by realizing all 31 Hopf intersections on the fixed 63-vertex polytope.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The theorem gives the k=5 case of Kühnel and Spreer’s Conjecture 2.8. The conjecture remains open for k at least six in the literature surveyed.",
+    "proofSource": "PROOF.md",
+    "keywords": "five-cyclic polytope, Hopf triangulations, PL topology, cyclic polytopes, certificate replay",
+    "references": [
+      {
+        "label": "Wolfgang Kühnel and Jonathan Spreer, Definition 2.1, Conjecture 2.8 and Proposition 2.9",
+        "url": "https://link.springer.com/article/10.1007/s00454-026-00854-6#Sec2"
+      },
+      {
+        "label": "W. Kühnel and G. Lassmann, Combinatorial d-Tori with a Large Symmetry Group, §§3–4",
+        "url": "https://link.springer.com/content/pdf/10.1007/BF02187905.pdf#page=5"
+      },
+      {
+        "label": "Colin P. Rourke and Brian J. Sanderson, Introduction to Piecewise-Linear Topology, Chapters 2–3",
+        "url": "https://doi.org/10.1007/978-3-642-81735-9"
+      },
+      {
+        "label": "J. P. May and K. Ponto, More Concise Algebraic Topology, Lemma 2.1.3",
+        "url": "https://www.math.uchicago.edu/~may/PAPERS/116.pdf#page=54"
+      },
+      {
+        "label": "Robion C. Kirby and Laurence C. Siebenmann, Foundational Essays, Essay I, Theorem 4.1 and Essay V, Theorem C.2",
+        "url": "https://doi.org/10.1515/9781400881505"
+      },
+      {
+        "label": "Hyman Bass, Alex Heller and Richard G. Swan, The Whitehead group of a polynomial extension, corollary to Theorem 2",
+        "url": "https://www.numdam.org/item/10.1007/BF02684690.pdf#page=4"
+      }
+    ],
+    "files": [
+      {
+        "label": "Exact certificate replay",
+        "url": "https://zenodo.org/records/24969119/files/kuehnel-spreer-hopf-cyclic-polytope-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24969119/files/kuehnel-spreer-hopf-cyclic-polytope-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "riley-taylor-raccoon-hyperbolic",
     "title": "Hyperbolicity for raccoon diagrams through seventeen crossings: a computer-assisted proof",
     "date": "2026-12-08",
