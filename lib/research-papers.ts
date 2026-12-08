@@ -31,6 +31,67 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "passman-pgroup-max-degree-kernel",
+    "title": "Simultaneous separation by maximal-degree characters of finite p-groups with class and degree exponent less than p",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T21:03:44.767057Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24987003",
+    "summary": "In a finite p-group of class below p and largest character degree p^e with e < p, one top-degree character detects any p − e prescribed nonidentity elements.",
+    "short_description": "In a finite p-group of class below p and largest character degree p^e with e < p, one top-degree character detects any p − e prescribed nonidentity elements.",
+    "theorem": "Let $G$ be a finite $p$-group of class less than $p$ with largest irreducible complex character degree $p^e$, where $e<p$. Given at most $p-e$ nonidentity elements, one character of degree $p^e$ has all of them outside its kernel. Thus the common kernel in largest degree is trivial. If one largest-degree character is trivial on $C\\le Z(G)$, every linear character of $C$ occurs as the scalar restriction of a largest-degree character. Every nontrivial linear character of each central subgroup of order $p$ occurs in largest degree.",
+    "claim_note": "Written proofs with independent AI review and supplementary exact finite checks. Human specialist review and Lean kernel verification remain outstanding.",
+    "aiUse": "OpenAI Codex (GPT-6, December 2026) developed the proofs, wrote the computational checks and ran the experiments. A separate Codex session independently reviewed the proofs and implemented separate exact checks. Codex prepared the preprint and website summary.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/76bb922d589373c7883d437780a92399b579aa0b/research/passman-pgroup-max-degree-kernel",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/1401.0300v51#page=134",
+    "sourceCredit": "Donald S. Passman, Kourovka Notebook Problem 18.77 (2014), 21st issue",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "20 Group theory and generalizations",
+    "subject": "Character theory of finite p-groups",
+    "importance_tier": "B",
+    "importance_reason": "Extends simultaneous kernel separation from class at most two to every class below p, settling that range of Passman’s common-kernel question.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "The common-kernel question remains open here for class at least p and degree exponent at least 3 and less than p.",
+    "proofSource": "PROOF.md",
+    "keywords": "finite p-groups, character degrees, character kernels, Lazard correspondence, Pfaffians",
+    "certificateSha256": "55a4fbf72f96c7396c07cfbfcf80c0229d32fa8b4810940123f71c284881f593",
+    "references": [
+      {
+        "label": "Donald S. Passman, Kourovka Notebook, Problem 18.77, 21st issue",
+        "url": "https://arxiv.org/pdf/1401.0300v51#page=134"
+      },
+      {
+        "label": "Passman (1966), Proposition 2.2, p. 477",
+        "url": "https://msp.org/pjm/1966/17-3/pjm-v17-n3-p07-p.pdf#page=4"
+      },
+      {
+        "label": "Isaacs and Passman (1968), §1, Proposition 1.4 and Theorem 1.5, pp. 470–473",
+        "url": "https://msp.org/pjm/1968/24-3/pjm-v24-n3-p08-p.pdf#page=5"
+      },
+      {
+        "label": "Passman (2010), Definition 1.1, Lemma 1.3 and Problem 1.4",
+        "url": "https://people.math.wisc.edu/~passman/charprob.pdf#page=2"
+      },
+      {
+        "label": "O'Brien and Voll (2015), §3.1 and Theorem 3.1(1)–(3)",
+        "url": "https://arxiv.org/pdf/1203.3050v2#page=7"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24987003/files/passman-pgroup-max-degree-kernel-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24987003/files/passman-pgroup-max-degree-kernel-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "dolega-multivariate-qt-kostka",
     "title": "Schur positivity of two-input Macdonald cumulants",
     "date": "2026-12-08",
