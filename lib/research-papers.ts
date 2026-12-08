@@ -543,17 +543,17 @@ const papers: ResearchPaper[] = [
   },
   {
     "slug": "separated-three-list-coloring-planar-treewidth-three",
-    "title": "Separated three-list coloring of planar graphs of treewidth at most three",
-    "date": "2026-12-07",
-    "published_at": "2026-12-07T21:06:24.301886Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.24953550",
-    "summary": "Every planar graph of treewidth at most three can be colored from separated three-color lists, even with a properly precolored edge.",
-    "short_description": "Every planar graph of treewidth at most three can be colored from separated three-color lists, even with a properly precolored edge.",
-    "theorem": "**Theorem 1.** Every finite simple planar graph of treewidth at most three is `(3,1)`-choosable. For every separated list assignment with at least three colors per vertex, any prescribed choice on the endpoints of an edge extends to a proper list coloring if the two choices are different.\n\nA *stacked triangular disk* starts from a triangle bounding a disk. Each insertion places a new vertex inside a triangular face and joins it to the three vertices of that face. We allow any subset of the edges to be deleted, while retaining the vertices and the insertion structure. A boundary word is a choice of one list color at each of the three original vertices. It is proper if it respects the boundary edges present in the graph. Call a boundary word *private* if each chosen color belongs to only its own vertex's list among the three boundary lists.\n\n**Theorem 2.** Fix the three boundary lists, each of size at least three, and fix which boundary edges are present, with separation on those edges. For a stacked triangular disk with possibly deleted edges and a separated list assignment with at least three colors at every vertex, its set of proper boundary words that fail to extend has size at most two. Every word in the set is private, and two words in the set differ at all three vertices. Conversely, every set satisfying these conditions occurs for some such disk with the given boundary lists and edges. A disk on at most seven vertices suffices.",
-    "claim_note": "The written proofs received independent AI mathematical review. Finite checks support the boundary theorem. Lean verification and human expert review are pending.",
-    "aiUse": "OpenAI Codex (GPT-6 family) developed the proofs, verification code and exposition on 7 December 2026. Gemini 4 Neon independently reviewed the proofs and checked finite cases. OpenAI Codex prepared the article and release. The author takes responsibility for the content as published.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/b053e7ee544cfa891f0d3320f8e2192495c11032/research/separated-three-list-coloring-planar-treewidth-three",
+    "title": "Separated three-list coloring across triangles and four-cycles with a computer-assisted octahedral step",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T04:10:00.313416Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.24963170",
+    "summary": "Planar graphs of treewidth at most three and certain gluings along four-cycles admit proper colorings from separated three-element lists.",
+    "short_description": "Planar graphs of treewidth at most three and certain gluings along four-cycles admit proper colorings from separated three-element lists.",
+    "theorem": "Every finite simple planar graph of treewidth at most three has a proper coloring from lists of size at least three when adjacent lists share at most one color. Every proper precoloring of an edge extends. The same holds for all subgraphs of tetrahedral and octahedral face sums.\n\nIn a cycle suspension filled by those pieces, every choice at the two apices extends. If two path suspensions are filled and glued along a four-cycle, their apex pairs may differ. With separated lists of size exactly three and triangular fillings obeying the rule below, at least eight proper words on the common boundary extend, and any prescribed colors at either opposite pair extend. For recursive tetrahedral and octahedral fillings, the opposite-pair conclusion holds from separated lists of size at least three, with arbitrary edge deletions. If two such disks meet along the two spokes of a split four-cycle, every choice at the outer ends of the spokes extends under the same three-list hypotheses.",
+    "claim_note": "The consolidated proofs received independent AI mathematical review. Two exhaustive implementations agree on the octahedral step. Lean formalization and independent human expert review are pending.",
+    "aiUse": "OpenAI Codex (GPT-6 family) developed the mathematical arguments, programs and exposition on 7–8 December 2026 and prepared this consolidation. Gemini 4 Neon independently reviewed the consolidated proofs, replayed the finite checks and tested the four-cycle arguments with separate code. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/a49778b6eef5065ded7abda08dfbee8b9e15be3f/research/separated-three-list-coloring-planar-treewidth-three/v2",
     "source": "literature",
     "source_url": "https://combinatorialpress.com/article/ars/Volume%20058/volume-58-paper-15.pdf#page=4",
     "sourceCredit": "Riste Škrekovski, Problem 1, Ars Combinatoria 58 (2001), p. 172",
@@ -562,50 +562,46 @@ const papers: ResearchPaper[] = [
     "subject_area": "05 Combinatorics",
     "subject": "Graph theory",
     "importance_tier": "B",
-    "importance_reason": "Partial progress on Škrekovski’s planar coloring conjecture. The proof covers all planar graphs of treewidth at most three, including proper edge precoloring.",
+    "importance_reason": "Partial progress on Škrekovski’s conjecture through proper edge precoloring on planar graphs of treewidth at most three and precoloring extension for specified filled suspensions.",
     "scope": "partial",
     "status_before": "conjecture",
-    "remainsOpen": "Škrekovski’s conjecture for unrestricted planar graphs remains open.",
+    "remainsOpen": "The general planar treewidth-four case and the unrestricted conjecture remain open.",
     "proofSource": "PROOF.md",
-    "keywords": "separated three-list coloring, list coloring, planar graphs, treewidth, stacked triangulations, precoloring extension",
+    "keywords": "separated three-list coloring across triangles and four-cycles, choosability with separation, planar graphs, treewidth, precoloring extension",
     "references": [
       {
-        "label": "Škrekovski, Problem 1, p. 172",
+        "label": "Riste Škrekovski, *A note on choosability with separation for planar graphs*, Problem 1, p. 172",
         "url": "https://combinatorialpress.com/article/ars/Volume%20058/volume-58-paper-15.pdf#page=4"
       },
       {
-        "label": "Berikkyzy et al., Conjecture 1.1",
+        "label": "Zhanar Berikkyzy et al., *(4,2)-Choosability of Planar Graphs with Forbidden Structures*, Conjecture 1.1",
         "url": "https://arxiv.org/pdf/1512.03787v1#page=2"
       },
       {
-        "label": "Kratochvíl, Tuza and Voigt, pp. 43–49",
+        "label": "Jan Kratochvíl, Zsolt Tuza and Margit Voigt, *Brooks-type theorems for choosability with separation*, pp. 43–49",
         "url": "https://doi.org/10.1002/%28SICI%291097-0118%28199801%2927%3A1%3C43%3A%3AAID-JGT7%3E3.0.CO%3B2-G"
       },
       {
-        "label": "Choi, Lidický and Stolee, Theorems 2–4",
+        "label": "Ilkyoo Choi, Bernard Lidický and Derrick Stolee, *On Choosability with Separation of Planar Graphs with Forbidden Cycles*, Theorems 2–3",
         "url": "https://arxiv.org/pdf/1303.2753v1#page=2"
       },
       {
-        "label": "Bodlaender, Theorem 35",
-        "url": "https://cgi.di.uoa.gr/~sgk/teaching/GT/Bodlaender98-bt.pdf#page=16"
-      },
-      {
-        "label": "Kratochvíl and Vaner, Theorem 1 and §2",
+        "label": "Jan Kratochvíl and Michal Vaner, *A note on planar partial 3-trees*, Theorem 1 and §2",
         "url": "https://arxiv.org/pdf/1210.8113v1#page=2"
       },
       {
-        "label": "Wang, Wu and Sun, Conjecture 1.2",
-        "url": "https://www.sciencedirect.com/science/article/abs/pii/S0166218X26003021"
+        "label": "Tomás Correia, *Separated three-list coloring of planar graphs of treewidth at most three*, Theorems 1–2",
+        "url": "https://doi.org/10.5281/zenodo.24953550"
       }
     ],
     "files": [
       {
         "label": "Finite verification replay",
-        "url": "https://zenodo.org/records/24953550/files/separated-three-list-coloring-planar-treewidth-three-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24963170/files/separated-three-list-coloring-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/24953550/files/separated-three-list-coloring-planar-treewidth-three-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24963170/files/separated-three-list-coloring-sources.tar.gz?download=1"
       }
     ]
   },
