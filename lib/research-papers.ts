@@ -2039,17 +2039,17 @@ const papers: ResearchPaper[] = [
   },
   {
     "slug": "arbor-ehrhart-real-roots",
-    "title": "Ehrhart real-rootedness for three-part compositions and arbors of height at most two with singleton internal vertices",
+    "title": "A computer-assisted proof of simple Ehrhart roots in [-1,0) for all compositions (1,b,1,d)",
     "date": "2026-12-08",
-    "published_at": "2026-12-08T01:51:21.112445Z",
-    "edition": "2.0",
-    "doi": "10.5281/zenodo.24960790",
-    "summary": "Every three-part composition polytope has Ehrhart roots in [−1,0), and short suffixes admit a common interlacer.",
-    "short_description": "Every three-part composition polytope has Ehrhart roots in [−1,0), and short suffixes admit a common interlacer.",
-    "theorem": "Let $E_\\sigma(u)$ count lattice points of the $u$th dilate of the composition polytope $Q_\\sigma$. If $\\sigma=(a,b,c)$ with positive integers $a,b,c$, then\n\n$$\nE_{(a,b,c)}(u)=\\binom{a(u+1)}a P(u+1),\n$$\n\nwhere $P$ has degree $b+c$ and $b+c$ distinct roots in $(0,1)$. The binomial factor supplies a simple root at $-1$ and any remaining roots of the counting polynomial.\n\nFor arbitrary positive first two parts $a,b$, the same factorization has a degree-$b+m$ quotient with $b+m$ distinct roots in $(0,1)$ whenever the remaining composition has weight $m\\le7$. At each fixed $a,b,m$ with $1\\le m\\le7$, a common strict interlacer also works for every nonzero nonnegative linear combination of these quotients. The interlacing suffixes for $m=1,\\ldots,7$ are $\\varnothing$, $(1)$, $(1,1)$, $(1,1,1)$, $(1,1,1,1)$, $(1,2,1,1)$ and $(1,1,2,1,1)$.\n\nEvery real counting root of a composition polytope lies in $[-1,0)$. For all compositions the first-part binomial divides the polynomial and $-1$ is simple. For two parts the quotient has exactly one simple root in each open interval $(-\\ell/b,-(\\ell-1)/b)$ for $1\\le\\ell\\le b$. Every composition of size at most 18 has all counting roots in $[-1,0)$.\n\nAn arbor of height at most two with singleton internal vertices and arbitrary positive leaf weights has all Ehrhart roots in $[-1,0)$. Adding a singleton leaf at a singleton root gives weak interlacing. In the family of singleton arbors built from one $L$-leaf star and $c$ copies of an $S$-leaf star under two successive singleton vertices, with $L>S\\ge1$ and $c\\ge2$, the minimum size with a nonreal pair is 76. Exactly three members of that size have a nonreal pair. Their $(L,S,c)$ values are $(55,1,9)$, $(53,1,10)$ and $(51,1,11)$.",
-    "claim_note": "Theorems 1, 2, 4 and 6 have independently machine-reviewed written proofs. Theorems 3, 5 and 7 and Proposition 8 use exact Python computation. Human expert verification is pending. This edition has no Lean formalization.",
-    "aiUse": "OpenAI Codex (GPT-6, December 2026) assisted with the literature searches, proofs, Python replays, exposition and release preparation. Gemini 4 Neon independently machine-reviewed the consolidated results on 8 December 2026. The author takes responsibility for the content as published.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/8d68fc178c8df395f7bc304a4b988f2e2127d1a2/research/arbor-ehrhart-real-roots/v2.0",
+    "published_at": "2026-12-08T16:32:03.018981Z",
+    "edition": "3.0",
+    "doi": "10.5281/zenodo.24981018",
+    "summary": "Every (1,b,1,d) composition polytope with positive b and d has simple Ehrhart roots, one at −1 and the rest in (−1,0).",
+    "short_description": "Every (1,b,1,d) composition polytope with positive b and d has simple Ehrhart roots, one at −1 and the rest in (−1,0).",
+    "theorem": "Let $E_\\sigma(u)$ be the Ehrhart counting polynomial of the composition polytope $Q_\\sigma$. For every pair of positive integers $b,d$, the polynomial $E_{(1,b,1,d)}$ has $b+d+2$ simple roots. One is $-1$ and the other $b+d+1$ belong to $(-1,0)$.\n\nFor any composition $\\tau$ of weight $m$, the suffix kernel $f_\\tau(t;x)$ satisfies $f_\\tau(1-t;1-x)=(-1)^m f_\\tau(t;x)$. For every $b,c\\ge1$ and $0<t<1$, the polynomial $x\\mapsto f_{(b,c)}(t;x)$ has $b+c$ simple roots in $(0,1)$.\n\nFor every composition of at most three parts, all Ehrhart counting roots lie in $[-1,0)$. For fixed positive first two parts and any suffix of weight $m\\le7$, the quotient by the first-part binomial has $b+m$ simple roots in $(0,1)$ in the shifted variable $x=u+1$, where $b$ is the second part. At each positive suffix weight through seven, the quotients and their nonzero nonnegative linear combinations have a common strict interlacer. An exact computation covers every composition through size 18.\n\nThe edition also proves real-rootedness for arbors of height at most two with singleton internal vertices and arbitrary positive leaf weights. Adding a singleton leaf to a singleton root gives weak interlacing. The minimum size with a nonreal pair is 76 within the specified family of singleton arbors built from stars under two successive singleton vertices.",
+    "claim_note": "The four-part theorem has an independently machine-reviewed proof with exact rational sign certificates. The finite censuses use exact Python computation. Human expert verification is pending. This edition has no Lean formalization.",
+    "aiUse": "Gemini 4 Neon proposed the four-part proof and kernel reductions. OpenAI Codex (GPT-6, December 2026) rederived the retained mathematics, checked the literature, regenerated the certificates and drafted the consolidation. A separate Codex session independently reviewed the proofs and replayed the calculations. Codex assisted with publication preparation. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/5dc2b1054961d0bc316a59acadec572cb4ec6324/research/arbor-ehrhart-real-roots/v3.0",
     "source": "literature",
     "source_url": "https://link.springer.com/article/10.1007/s00026-026-00812-2",
     "sourceCredit": "Christos A. Athanasiadis, Conjecture 1.4 (2026) and Frédéric Chapoton, Conjecture 2.2 (2025)",
@@ -2058,12 +2058,12 @@ const papers: ResearchPaper[] = [
     "subject_area": "52 Convex and discrete geometry",
     "subject": "Ehrhart theory",
     "importance_tier": "B",
-    "importance_reason": "Partial progress on Athanasiadis’s Conjecture 1.4. The paper proves the full three-part case and common strict interlacing through suffix weight seven.",
+    "importance_reason": "Partial progress on Athanasiadis’s Conjecture 1.4. Theorem 8 proves the simple root claim for every composition (1,b,1,d) with positive b and d.",
     "scope": "partial",
     "status_before": "conjecture",
-    "remainsOpen": "Athanasiadis’s conjecture remains open for unrestricted compositions. The size-76 minimum applies to the stated family of singleton arbors.",
+    "remainsOpen": "Athanasiadis’s conjecture remains open for unrestricted compositions and for the family (a,b,1,d) with arbitrary positive leading part. The size-76 minimum is for the stated singleton-arbor family.",
     "proofSource": "PROOF.md",
-    "keywords": "Ehrhart real-rootedness for three-part compositions, Ehrhart polynomials, integer compositions, arbor polytopes, polynomial interlacing, Bernstein certificates, lattice point enumeration",
+    "keywords": "Simple Ehrhart roots for four-part compositions (1,b,1,d), Ehrhart polynomials, integer compositions, arbor polytopes, polynomial interlacing, Bernstein certificates, lattice point enumeration",
     "references": [
       {
         "label": "Christos A. Athanasiadis, equation (1) and Conjecture 1.4",
@@ -2088,16 +2088,20 @@ const papers: ResearchPaper[] = [
       {
         "label": "Tomás Correia, first edition, Theorems 1–3 (7 December 2026)",
         "url": "https://doi.org/10.5281/zenodo.24949357"
+      },
+      {
+        "label": "Tomás Correia, second edition, Theorems 1–7 and Proposition 8 (8 December 2026)",
+        "url": "https://doi.org/10.5281/zenodo.24960790"
       }
     ],
     "files": [
       {
         "label": "Arithmetic replay",
-        "url": "https://zenodo.org/records/24960790/files/arbor-ehrhart-real-roots-v2-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24981018/files/arbor-ehrhart-real-roots-v3-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/24960790/files/arbor-ehrhart-real-roots-v2-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24981018/files/arbor-ehrhart-real-roots-v3-sources.tar.gz?download=1"
       }
     ]
   },
