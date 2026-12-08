@@ -1,0 +1,7 @@
+Write $A=S/I$ and $\lambda=\dim_k A$. Buchweitz's linkage equality gives $\dim_k\operatorname{Hom}_S(I,A)=3\lambda$ when the ideal is licci. Graded duality and the Euler characteristic of the resolution compute the differences $t_d-t_{-3-d}$ from the Hilbert series, where $t_d=\dim_k\operatorname{Hom}_S(I,A)_d$. Summing the absolute differences over one index in each pair gives a lower bound for the total tangent dimension.
+
+A length-$r$ subscheme of the cubic base locus, with $r\le4$, imposes $r$ independent conditions on cubics. Moving it into an affine plane gives a flat family with a disjoint plane scheme of length $r$ and an origin summand whose degree-three dimension has dropped by $r$. The plane scheme contributes $3r$ to the tangent dimension. If the origin summand contributes more than three times its length, semicontinuity contradicts Buchweitz's equality for the original ideal.
+
+A regular pair of quadrics gives the bound directly through a rank-four module over a polynomial ring in one variable. For two quadrics with a common factor, a putative seventh generator forces a sufficiently large cubic base locus. On a smooth conic, the corresponding length estimate comes from the growth of a subspace of binary sextics under multiplication by linear forms. When the base locus is empty, the complete-intersection link of degrees $2,3,3$ has a residual of Loewy colength at most three. Its socle bounds the number of generators of $I$.
+
+See the paper for the full case analysis and proofs.

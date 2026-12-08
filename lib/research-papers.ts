@@ -31,6 +31,79 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "huneke-polini-ulrich-licci-betti",
+    "title": "Six-generator bounds for families of Artinian licci ideals of regularity three in three variables",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T16:16:40.096173Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24980653",
+    "summary": "Several families of Artinian licci ideals in three variables with quotient regularity three have at most six minimal generators.",
+    "short_description": "Several families of Artinian licci ideals in three variables with quotient regularity three have at most six minimal generators.",
+    "theorem": "Let $S=k[x,y,z]$ over any field, and let $I$ be a homogeneous $(x,y,z)$-primary ideal that is licci in $S_{(x,y,z)}$. Suppose $\\operatorname{reg}(S/I)=3$. Then $\\mu(I)\\le T_3(S/I)=6$ in each of the following cases.\n\n1. $I$ contains a linear form or $\\dim_k I_2\\ge2$.\n2. $I_2$ is spanned by a quadric defining a geometrically smooth plane conic.\n3. $\\dim_k I_2=1$ and $\\dim_k(S/I)_3\\in\\{1,2,5,6,7\\}$.\n4. $\\dim_k I_2=1$ and over an algebraic closure the projective base locus of $I_3$ is empty or contains a finite subscheme of length $\\dim_k(S/I)_3-1$, with $2\\le\\dim_k(S/I)_3\\le4$.",
+    "claim_note": "Written proof with independent AI mathematical review and exact finite arithmetic replay. Human specialist review and Lean formalization remain pending.",
+    "aiUse": "OpenAI Codex (GPT-6 family, 8 December 2026) developed the written proof and arithmetic replay. A separate Codex session independently reviewed the proof and wrote the independent checks. A further Codex session prepared the paper and website. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/a059c7971c4e881afbfd64da2ee1b30eeb68f884/research/huneke-polini-ulrich-licci-betti",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/2608.06019v1#page=2",
+    "sourceCredit": "Craig Huneke, Claudia Polini and Bernd Ulrich, Conjecture 1.2, p. 2, August 2026",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "13 Commutative algebra",
+    "subject": "Complete-intersection linkage",
+    "importance_tier": "B",
+    "importance_reason": "Partial progress on Conjecture 1.2 of Huneke, Polini and Ulrich. The six-generator bound covers the stated regularity-three families in three variables.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The full generator conjecture remains open. For a unique geometrically singular quadric, the theorem leaves the cases b equal to 3 or 4 with a nonempty cubic base locus of length at most b minus 2.",
+    "proofSource": "PROOF.md",
+    "keywords": "licci ideals, complete-intersection linkage, Artinian ideals, Castelnuovo-Mumford regularity, Hilbert schemes",
+    "certificateSha256": "7328987c89dd468e5f53a7718344091a3f9fd323c038cf33148b31dabeb23a0e",
+    "references": [
+      {
+        "label": "Craig Huneke, Claudia Polini and Bernd Ulrich (2026), Conjecture 1.2, p. 2",
+        "url": "https://arxiv.org/pdf/2608.06019v1#page=2"
+      },
+      {
+        "label": "Craig Huneke, Claudia Polini and Bernd Ulrich (2026), Theorems 2.3 and 3.1 and the discussion preceding (2)",
+        "url": "https://arxiv.org/pdf/2606.11467v1#page=4"
+      },
+      {
+        "label": "Ragnar-Olaf Buchweitz (1981), (6.2.7) and (6.2.11)(2), printed pp. 201 and 207–208",
+        "url": "https://utoronto.scholaris.ca/server/api/core/bitstreams/4d9da545-0d37-419f-81a2-06d7078482cd/content#page=205"
+      },
+      {
+        "label": "Craig Huneke, Srikanth B. Iyengar and Roger Wiegand (2018), Remark 6.2 and Proposition 6.6",
+        "url": "https://arxiv.org/pdf/1804.00939v1#page=13"
+      },
+      {
+        "label": "Ritvik Ramkumar and Alessio Sammartano (2022), Lemma 2.2, pp. 6–7",
+        "url": "https://arxiv.org/pdf/1910.07662v3#page=6"
+      },
+      {
+        "label": "Gerd Gotzmann (1978), persistence theorem, p. 61",
+        "url": "https://doi.org/10.1007/BF01214566"
+      },
+      {
+        "label": "Craig Huneke and Bernd Ulrich (2007), Theorem 2.6",
+        "url": "https://doi.org/10.1112/blms/bdl008"
+      },
+      {
+        "label": "Paolo Mantero, Matthew Mastroeni and Jason McCullough (2026), Theorem C and Proposition 7.8",
+        "url": "https://arxiv.org/pdf/2611.01224v1#page=34"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24980653/files/huneke-polini-ulrich-licci-betti-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24980653/files/huneke-polini-ulrich-licci-betti-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "lewis-hughes-fpf-p-group",
     "title": "Exponent p for finite algebra groups with proper Hughes subgroup under fixed-point-free prime-order actions when q does not divide p−1 or the action is algebra-induced",
     "date": "2026-12-08",
