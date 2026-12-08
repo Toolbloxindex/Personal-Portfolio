@@ -31,6 +31,58 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "kohn-polynomial-composition-independence",
+    "title": "Six is the sharp generic outer-degree threshold for triples of polynomial inputs of total degree at most two (computer-assisted)",
+    "date": "2026-12-08",
+    "published_at": "2026-12-08T11:12:09.805510Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24971872",
+    "summary": "Six is the sharp generic outer degree for linearly independent compositions of three distinct nonconstant inputs of total degree at most two.",
+    "short_description": "Six is the sharp generic outer degree for linearly independent compositions of three distinct nonconstant inputs of total degree at most two.",
+    "theorem": "For each integer $r\\ge 6$ there is a nonempty Zariski open $U_r$ defined over $\\mathbb Q$ in the space of degree-$r$ outer polynomials. For every extension $L/K$ of characteristic-zero fields, every $\\sigma\\in U_r(K)$, every $n\\ge1$, and every triple of pairwise distinct nonconstant polynomials in $L[t_1,\\ldots,t_n]$ of total degree at most two, the three compositions are linearly independent over $L$. The open meets $\\sigma(0)=0$. In each of outer degrees four and five over algebraically closed characteristic-zero fields, a nonempty open admits dependent triples with distinct nonconstant affine inputs and three nonzero weights. Substitution of any common nonconstant polynomial into the affine inputs gives the same upper and lower conclusions for triples $a_i h+b_i$ with $a_i\\ne0$ and distinct $(a_i,b_i)$.",
+    "claim_note": "Written proof with exact rational certificate checks and independent AI review. Human expert review and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, serving variant unspecified) developed the proofs, searched the literature, implemented the exact checks and prepared the paper and website summary. Gemini 4 Neon independently reviewed the proofs and recomputed key checks. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/aa53eaaf2ce02372e4635966eb9c2ae07eb6c80e/research/kohn-polynomial-composition-independence",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/html/2608.27113v1#S1",
+    "sourceCredit": "Kathlén Kohn, Giovanni Luca Marchetti, Alex Massarenti and Massimiliano Mella, Conjecture 1.2 (27 August 2026)",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "14 Algebraic geometry",
+    "subject": "Polynomial composition",
+    "importance_tier": "B",
+    "importance_reason": "For triples of inputs of total degree at most two, this improves Chang and Hendi’s sufficient outer degree of 13 to the sharp threshold of six.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "Conjecture 1.2 for triples with unbounded input degrees remains open.",
+    "proofSource": "PROOF.md",
+    "keywords": "polynomial composition, linear independence, quadratic polynomials, Zariski open, critical values, polynomial neural networks",
+    "references": [
+      {
+        "label": "Kathlén Kohn, Giovanni Luca Marchetti, Alex Massarenti and Massimiliano Mella (2026), Conjecture 1.2, §2.1, Proposition 2.1 and Theorem 2.5",
+        "url": "https://arxiv.org/abs/2608.27113v1"
+      },
+      {
+        "label": "Xiaotian Chang and Yacoub Hendi (2026), Theorem 1.1",
+        "url": "https://arxiv.org/html/2610.20825v1#S1"
+      },
+      {
+        "label": "The Stacks Project, Morphisms of Schemes, Theorem 29.23.3 (Chevalley's theorem)",
+        "url": "https://stacks.math.columbia.edu/tag/054K"
+      }
+    ],
+    "files": [
+      {
+        "label": "Exact certificate replay",
+        "url": "https://zenodo.org/records/24971872/files/kohn-polynomial-composition-independence-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24971872/files/kohn-polynomial-composition-independence-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "andrews-omega-mock-theta-periodicity",
     "title": "No eventual periodicity modulo any odd prime for the coefficients of Ramanujan’s qω(q)",
     "date": "2026-12-08",
