@@ -31,6 +31,107 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "joshi-shiu-crnt-nondegeneracy",
+    "title": "Equality of finite positive and nondegenerate steady-state capacities in mass-action networks with at least two species, one conservation law, and at most one more distinct reactant than species",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T02:33:28.532332Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24991191",
+    "summary": "With one conservation law and at most one more distinct reactant than species, finite positive steady-state capacity equals nondegenerate capacity.",
+    "short_description": "With one conservation law and at most one more distinct reactant than species, finite positive steady-state capacity equals nondegenerate capacity.",
+    "theorem": "For a mass-action network on $n\\ge2$ species of stoichiometric rank $n-1$ with at most $n+1$ distinct reactant complexes, finite positive steady-state capacity equals nondegenerate positive steady-state capacity. Both capacities maximize distinct positive steady states over all positive rates and one stoichiometric class, restricting the second count to invertible linearizations along the class. With exactly $n$ directed reactions and rank $n-1$, a sign-variation classifier gives the finite capacities and also detects infinite positive capacity. For each $n\\ge2$ there is an $n$-species, $n$-reaction network of rank $n-1$ with both capacities equal to $n$ and reactant molecularities at most $2n$.",
+    "claim_note": "Written analytic proofs with independent AI mathematical review and exact rational example checks. Human specialist review and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, serving variant unspecified, 9 December 2026) developed the derivations, replay and draft. A separate Codex session reviewed the proofs and implemented independent exact checks. A further Codex session prepared the preprint and website summary.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/c51795b31c7a03f3c37ea0ceb50b28652a9cdb70/research/joshi-shiu-crnt-nondegeneracy",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/1603.06441v2#page=5",
+    "sourceCredit": "Badal Joshi and Anne Shiu, Conjecture 2.3 (2017)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "37 Dynamical systems and ergodic theory",
+    "subject": "Chemical reaction network theory",
+    "importance_tier": "B",
+    "importance_reason": "Equal finite capacities are proved for one-conservation networks with at most one more distinct reactant than species. An explicit family also attains the sparse bound asked about by Banaji and Feliu in Remark 4.23.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The full conjecture for arbitrary networks and the minimum reactant molecularity for attainment in the sharpness construction remain open.",
+    "proofSource": "PROOF.md",
+    "keywords": "chemical reaction network theory, mass-action kinetics, multistationarity, positive steady states, nondegeneracy, Descartes rule of signs",
+    "certificateSha256": "7157c3e0cd3cad4e66e41344d8392b6905411674595c612c4cf7f475c28ddc63",
+    "references": [
+      {
+        "label": "Badal Joshi and Anne Shiu (2017), Conjecture 2.3 and Example 2.4",
+        "url": "https://arxiv.org/pdf/1603.06441v2#page=5"
+      },
+      {
+        "label": "Anne Shiu and Timo de Wolff (2019), Conjecture 2.4",
+        "url": "https://arxiv.org/pdf/1802.00306v2#page=5"
+      },
+      {
+        "label": "Anne Shiu and Timo de Wolff (2019), Theorems 3.5–3.6",
+        "url": "https://arxiv.org/pdf/1802.00306v2#page=8"
+      },
+      {
+        "label": "Xiaoxian Tang and Zhishuo Zhang (2022), Theorem 6.1",
+        "url": "https://arxiv.org/pdf/2012.15437v3#page=15"
+      },
+      {
+        "label": "Xiaoxian Tang and Zhishuo Zhang (2022), Lemma 6.3",
+        "url": "https://arxiv.org/pdf/2012.15437v3#page=16"
+      },
+      {
+        "label": "Xiaoxian Tang and Zhishuo Zhang (2022), Lemma 6.4",
+        "url": "https://arxiv.org/pdf/2012.15437v3#page=17"
+      },
+      {
+        "label": "Elisenda Feliu, Oskar Henriksson and Beatriz Pascual-Escudero (2026), Theorem 5.2",
+        "url": "https://arxiv.org/pdf/2412.17798v3#page=21"
+      },
+      {
+        "label": "Elisenda Feliu, Oskar Henriksson and Beatriz Pascual-Escudero (2026), Corollary 5.3",
+        "url": "https://arxiv.org/pdf/2412.17798v3#page=23"
+      },
+      {
+        "label": "Murad Banaji, Balázs Boros and Josef Hofbauer (2024), Equations (2)–(3)",
+        "url": "https://arxiv.org/pdf/2406.13451v1#page=5"
+      },
+      {
+        "label": "Murad Banaji and Elisenda Feliu (2026), Theorem 3.14",
+        "url": "https://link.springer.com/content/pdf/10.1007/s00285-026-02429-8.pdf#page=17"
+      },
+      {
+        "label": "Murad Banaji and Elisenda Feliu (2026), Theorem 3.21",
+        "url": "https://link.springer.com/content/pdf/10.1007/s00285-026-02429-8.pdf#page=22"
+      },
+      {
+        "label": "Murad Banaji and Elisenda Feliu (2026), Corollary 4.21(i)",
+        "url": "https://link.springer.com/content/pdf/10.1007/s00285-026-02429-8.pdf#page=38"
+      },
+      {
+        "label": "Murad Banaji and Elisenda Feliu (2026), the existence question in Remark 4.23",
+        "url": "https://link.springer.com/content/pdf/10.1007/s00285-026-02429-8.pdf#page=39"
+      },
+      {
+        "label": "Murad Banaji and Casian Pantea (2018), Section 3, network R0",
+        "url": "https://arxiv.org/pdf/1608.08400v3#page=4"
+      },
+      {
+        "label": "Frédéric Bihan, Francisco Santos and Pierre-Jean Spaenlehauer (2018), Theorem 3.4",
+        "url": "https://arxiv.org/pdf/1804.05683v1#page=9"
+      }
+    ],
+    "files": [
+      {
+        "label": "Exact verification replay",
+        "url": "https://zenodo.org/records/24991191/files/joshi-shiu-crnt-nondegeneracy-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24991191/files/joshi-shiu-crnt-nondegeneracy-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "mulcahy-sinclair-malnormal-matrices",
     "title": "Uniform malnormality of contractions from two independent Haar unitaries",
     "date": "2026-12-09",
