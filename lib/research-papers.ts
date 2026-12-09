@@ -101,17 +101,18 @@ const papers: ResearchPaper[] = [
   },
   {
     "slug": "behrend-fischer-gangl-gog-magog-pentagons",
-    "title": "Gog and Magog pentagons are equinumerous for a left cutoff of two and a right cutoff of two or three",
+    "title": "Gog and Magog pentagon counts agree for every parameter triple in Gangl's Conjecture 6.6",
     "date": "2026-12-09",
-    "published_at": "2026-12-09T13:32:08.610735Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25013006",
-    "summary": "Gog and Magog pentagons have equal counts in every admissible order when the left cutoff is two and the right cutoff is two or three.",
-    "short_description": "Gog and Magog pentagons have equal counts in every admissible order when the left cutoff is two and the right cutoff is two or three.",
-    "theorem": "For integers $n\\ge5$ and $k\\ge2$ with $k=n-3$ or $k=n-4$, the $(n,k,3)$-Gog pentagons and the $(n,k,n+k-4)$-Magog pentagons have the same cardinality. These are the cases $l=2$, $r=2n-5$ or $r=2n-6$ of Gangl’s Conjecture 6.6. For $k=n-3$ the common cardinality is $A_n-2nA_{n-1}+(2n-1)A_{n-2}$, where $A_j$ counts alternating sign matrices of order $j$.",
-    "claim_note": "Written proofs with independent machine review and exact finite computational checks. Human expert review and Lean kernel verification remain pending.",
-    "aiUse": "OpenAI Codex (GPT-6 family, 9 December 2026) derived the proof, searched the literature, wrote the text and implemented the replay. A separate Gemini 4 Neon session via Antigravity reviewed the arguments and implemented independent finite checks. OpenAI Codex (GPT-6) prepared and checked the publication edition. The author takes responsibility for the content as published.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/cb8bbf29dc442ab1e7ac948e25ccc1f5556abf84/research/behrend-fischer-gangl-gog-magog-pentagons",
+    "published_at": "2026-12-09T14:45:41.154399Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25015301",
+    "previousDoi": "10.5281/zenodo.25013006",
+    "summary": "Gog and Magog pentagons have equal counts for every order, width and cutoff in Gangl's formulation of Behrend's conjecture.",
+    "short_description": "Gog and Magog pentagons have equal counts for every order, width and cutoff in Gangl's formulation of Behrend's conjecture.",
+    "theorem": "Let $n\\in\\mathbb N$ and let $l,r$ be integers satisfying $1\\le l\\le n-2<r\\le 2n-3$, $l+r<2n-2$ and $r-l>n-3$. The number of $(n,r+2-n,r-l)$-Magog pentagons equals the number of $(n,r+2-n,l+1)$-Gog pentagons, with pentagons as in Gangl's Definitions 2.6 and 6.5.",
+    "claim_note": "Written proofs independently reviewed by Gemini 4 Neon and supported by exact finite checks. Human expert review and Lean 4 verification remain pending.",
+    "aiUse": "OpenAI Codex (GPT-6, 9 December 2026) assisted with the mathematical derivation, source checks, exposition and arithmetic replay. Gemini 4 Neon via Antigravity independently reviewed the proof and implemented separate exact checks. OpenAI Codex (GPT-6) prepared and checked the publication edition. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/75cc9ece8f1535694cd93a07d111a2030692279e/research/behrend-fischer-gangl-gog-magog-pentagons",
     "source": "literature",
     "source_url": "https://arxiv.org/pdf/2309.15043v2#page=24",
     "sourceCredit": "Roger E. Behrend, posed in Ilse Fischer (2019), §8, and stated by Moritz Gangl (2025), Conjecture 6.6, p. 24 of the preprint",
@@ -119,16 +120,16 @@ const papers: ResearchPaper[] = [
     "assurance": "written_reviewed",
     "subject_area": "05 Combinatorics",
     "subject": "Enumerative combinatorics",
-    "importance_tier": "B",
-    "importance_reason": "Proves two infinite families of Behrend’s Gog–Magog pentagon conjecture and gives a closed count for equal cutoffs.",
-    "scope": "partial",
+    "importance_tier": "A",
+    "importance_reason": "Proves the unweighted equality of Gog and Magog pentagon counts for every parameter triple in Gangl's Conjecture 6.6.",
+    "scope": "full",
     "status_before": "conjecture",
-    "remainsOpen": "The two families are unweighted counts. The first-moment reduction leaves other widths with left cutoff two unresolved here. The paper does not settle the remaining cases of the conjecture.",
+    "remainsOpen": "Theorem 1 proves the unweighted equality in Gangl's Conjecture 6.6 over its entire stated domain. The stronger joint-statistic conjecture recorded by Fischer remains open here.",
     "proofSource": "PROOF.md",
-    "keywords": "Gog pentagons, Magog pentagons, alternating sign matrices, alternating sign triangles, boundary deletion, enumerative combinatorics",
+    "keywords": "Gog pentagons, Magog pentagons, alternating sign matrices, alternating sign triangles, constant terms, enumerative combinatorics",
     "references": [
       {
-        "label": "Moritz Gangl (2025), Conjecture 6.6, p. 24, and Theorems 2.8 and 2.10",
+        "label": "Moritz Gangl (2025), Definitions 2.6 and 6.5 and Conjecture 6.6, p. 24",
         "url": "https://arxiv.org/pdf/2309.15043v2#page=24"
       },
       {
@@ -136,38 +137,22 @@ const papers: ResearchPaper[] = [
         "url": "https://arxiv.org/pdf/1804.03630v1#page=21"
       },
       {
-        "label": "Doron Zeilberger (1996), Alternating Sign Matrix Theorem and Lemma 1",
-        "url": "https://doi.org/10.37236/1271"
+        "label": "Doron Zeilberger (1996), Lemma 1 and Sublemmas 1.2–1.5",
+        "url": "https://arxiv.org/pdf/math/9407211"
       },
       {
-        "label": "Arvind Ayyer, Roger E. Behrend and Ilse Fischer (2020), Theorem 1.2 and §5.5",
-        "url": "https://arxiv.org/pdf/1611.03823v2#page=29"
-      },
-      {
-        "label": "Roger E. Behrend (2013), §2.1 and equation (44)",
-        "url": "https://arxiv.org/pdf/1203.3187v3#page=17"
-      },
-      {
-        "label": "Yu. G. Stroganov (2004 preprint revision), §5, equation (34)",
-        "url": "https://arxiv.org/pdf/math-ph/0204042v3#page=14"
-      },
-      {
-        "label": "Doron Zeilberger (1996), refined alternating sign matrix Main Theorem",
-        "url": "https://arxiv.org/pdf/math/9606224v1#page=1"
-      },
-      {
-        "label": "Jérémie Bettinelli (2016), §§3–4",
-        "url": "https://arxiv.org/pdf/1512.03305v2"
+        "label": "Tomás Correia (9 December 2026), version 1, Theorem 1 and Proposition 2",
+        "url": "https://doi.org/10.5281/zenodo.25013006"
       }
     ],
     "files": [
       {
         "label": "Exact arithmetic checks",
-        "url": "https://zenodo.org/records/25013006/files/behrend-fischer-gangl-gog-magog-pentagons-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25015301/files/behrend-fischer-gangl-gog-magog-pentagons-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/25013006/files/behrend-fischer-gangl-gog-magog-pentagons-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25015301/files/behrend-fischer-gangl-gog-magog-pentagons-sources.tar.gz?download=1"
       }
     ]
   },
