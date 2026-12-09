@@ -97,7 +97,7 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
     pdf: (await getProofEdition(publishedRelease)).pdf ?? await getZenodoProofPdf(publishedRelease.doi),
   } : undefined;
 
-  return <ResearchEntry entry={release} description={release.short_description} path={canonical} sourceCode={sourceCode}
+  return <ResearchEntry entry={{ ...release, isLegacyRelease: true }} description={release.short_description} path={canonical} sourceCode={sourceCode}
     pdf={pdf} doi={doi} publishedEdition={publishedEdition} edition={release.version} correctionId={correction?.id} palomarAddress={address}
     result={<ProofMarkdown source={primarySource} documentLinks={documentLinks} preserveWording>
       {[...statementSetup, primary?.result || claim].join("\n\n")}

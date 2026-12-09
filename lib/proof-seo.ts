@@ -7,8 +7,9 @@ import { pageMetadata, siteAuthor, siteUrl, socialImage } from "./site-metadata"
 export const directoryTitle = catalogueName;
 export const directoryDescription = "Research papers, Lean 4 proofs and computer-verified results from our AI-assisted mathematics lab. See each claim, its status and how it was checked.";
 export const directoryKeywords = [
-  ...Object.values(labels.importance_tier).map(label => `Tier ${label}`),
-  ...Object.values(labels.scope).map(label => `${label} scope`),
+  ...Object.values(labels.impact_tier),
+  ...Object.values(labels.outcome),
+  ...Object.values(labels.verification_tier),
 ];
 
 export function proofAddresses(releases: ProofRelease[]) {

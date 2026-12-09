@@ -1,51 +1,103 @@
 import type { ProofClassification } from "./proof-catalogue";
 
-export type ImpactTier = "flagship" | "standard" | "note";
+export type ImpactTier = "major" | "flagship" | "standard" | "note";
+export type OutcomeKind = "full_resolution" | "disproof" | "partial_progress";
+export type VerificationTier = "lean4" | "tri_family" | "cross_family";
 
 export const impactLabels: Record<ImpactTier, string> = {
+  major: "Major Breakthrough",
   flagship: "Flagship",
   standard: "Standard",
   note: "Note",
 };
 
+export const outcomeLabels: Record<OutcomeKind, string> = {
+  full_resolution: "Full Resolution",
+  disproof: "Disproof",
+  partial_progress: "Partial Progress",
+};
+
+export const verificationLabels: Record<VerificationTier, string> = {
+  lean4: "Lean 4 Verified",
+  tri_family: "Tri-Family Audited",
+  cross_family: "Cross-Family Checked",
+};
+
 const impactOrder: Record<ImpactTier, number> = {
-  flagship: 0,
-  standard: 1,
-  note: 2,
+  major: 0,
+  flagship: 1,
+  standard: 2,
+  note: 3,
 };
 
 /**
- * Curated Flagship works: full resolutions of prestigious named conjectures
- * plus landmark partial breakthroughs on famous multi-year open problems.
+ * Major Breakthroughs: landmark multi-year or cross-science full conjecture resolutions
+ * with deep structural proofs, major disproofs, or formal Lean 4 / Tri-Family verification.
  */
-export const FLAGSHIP_SLUGS = new Set<string>([
-  // Flagship full resolutions
+export const MAJOR_SLUGS = new Set<string>([
+  "blachere-hollander-steif-scenery",
+  "garoufalidis-norin-vuong-stable-jones",
+  "hagendorf-fendley-eight-vertex-susy",
+  "herr-rehn-schurmann-core-points",
   "berestycki-romik-percolation-dyadic",
   "dolega-multivariate-qt-kostka",
-  "vinzant-valuated-delta-matroids",
+  "koornwinder-cauchy-two-boundaries",
+  "feliu-helmer-fewnomial-crnt-three",
+  "conradi-obatake-shiu-tang-erk-three-steady-states",
+  "crampe-vinet-zaimi-askey-wilson-centralizer",
+]);
+
+/**
+ * Conditional Major Breakthroughs that promote automatically once their full-scope
+ * consolidated edition (scope === "full") is live on the website.
+ */
+export const MAJOR_WHEN_FULL_SLUGS = new Set<string>([
+  "tang-wang-sequestration-three-steady-states",
+]);
+
+/**
+ * Curated Flagship works: full resolutions of recognized named conjectures
+ * plus landmark partial breakthroughs and sharp infinite-family disproofs.
+ */
+export const FLAGSHIP_SLUGS = new Set<string>([
+  // Full conjecture resolutions & disproofs
+  "kieburg-polya-hard-edge-kernel",
+  "mulcahy-sinclair-malnormal-matrices",
+  "galuppi-tensor-eigenvalue-multiplicity",
+  "ivanov-viola-symmetric-mod-correlation",
+  "letellier-nam-unipotent-tensor-square",
   "moreto-picky-elements-mckay",
   "kanakubo-crystal-monomial-polyhedral",
-  "friz-marcinkiewicz-expected-signatures",
+  "vinzant-valuated-delta-matroids",
   "csirmaz-ingleton-region-erasure",
-  "letellier-nam-unipotent-tensor-square",
-  "galuppi-tensor-eigenvalue-multiplicity",
+  "friz-marcinkiewicz-expected-signatures",
+  "four-punctured-sphere-mutation-fan",
+  "shigechi-two-boundary-tl-ground-state",
+  "kaufman-soule-crnt-multistationarity",
+  "rauh-jost-unique-info-keyrate",
   "binary-upcycle-powers-two",
   "generalized-conway-infinite-concordance-order",
   "planar-graphs-chorded-six-dp4",
-  // Flagship partial breakthroughs & named-conjecture resolutions
+  "ayyer-banerjee-rs-shape-inversions",
+  "tang-wang-sequestration-three-steady-states",
+  "odorney-incidence-even-carry-prim",
+  "sriwongsa-lattes-exceptional-isogeny",
+  "zaremba-seven-exponent-45",
+  // Landmark partial breakthroughs & infinite-family disproofs
+  "warnaar-zudilin-qrious-positivity-unimodality",
+  "willems-malle-brauer-character-squares",
+  "nadimpalli-yuen-qac0-pauli",
+  "fradelizi-marsiglietti-eventual-concavity",
+  "andruskiewitsch-post-nichols-noetherian",
+  "kazarin-sangroniz-coprime-classes",
+  "chapuy-brownian-voronoi-dirichlet",
+  "milojevic-sudakov-weighted-bernoulli",
   "heilbronn-square-eleven-upper-bound",
-  "arbor-ehrhart-real-roots",
-  "sylow-generation-even-psl2-extensions",
-  "passman-pgroup-max-degree-kernel",
   "reading-cluster-scattering-mutation-fan",
-  "faifman-funk-hanner-volume",
   "kuehnel-spreer-hopf-cyclic-polytope",
-  "belonogov-semiproportional-characters",
-  "kohn-polynomial-composition-independence",
   "andrews-omega-mock-theta-periodicity",
   "chen-larson-strata-tautological-relations",
   "cassaigne-smooth-words-bispecial",
-  "odd-pretzel-slice-torus",
   "odd-conjugacy-class-counts-through-100000001",
   "centrally-symmetric-four-polytope-edges",
   "plane-thrackle-edge-bound-1991-1602",
@@ -58,16 +110,18 @@ export const STANDARD_A_SLUGS = new Set<string>([
 ]);
 
 /**
- * Superseded earlier standalone siblings or narrow finite-range-only B records
+ * Superseded earlier standalone siblings or narrow finite-range records
  * that belong in Note rather than cluttering Standard/Flagship views.
  */
 export const NOTE_B_SLUGS = new Set<string>([
   "generalized-conway-nonzero-twists",
   "generalized-conway-r3-infinite-concordance-order",
+  "generalized-conway-r3-infinite-concordance-order-v2",
   "generalized-conway-r4-infinite-concordance-order",
   "generalized-conway-r4-nonzero-twists",
   "generalized-conway-r5-infinite-concordance-order",
   "frankl-union-closed-families-at-most-64",
+  "frankl-union-closed-families-at-most-66",
   "frobenius-kernel-order-bounds-for-prime-class-counts",
   "frobenius-order-lower-bound-for-norm-prime-class-counts",
   "character-table-derived-length-common-order-65536",
@@ -80,6 +134,32 @@ export const NOTE_B_SLUGS = new Set<string>([
   "jones-positive-length-17-four-braids-negative-full-twist",
   "five-state-reset-frontier-six-state-cutoffs",
   "boolean-12-cube-diameter-eight-fifteen",
+  "hyperbolic-weak-aj",
+  "negami-fold14",
+  "debruijn-minimum-decycling-connectivity",
+  "six-vertex-transversals-linear-eight-partite-hypergraphs",
+]);
+
+/** Zero-sorry Lean 4 formalizations bundled in solved-problems/research/<slug>/verify/lean4/. */
+export const LEAN4_VERIFIED_SLUGS = new Set<string>([
+  "berestycki-romik-percolation-dyadic",
+  "csirmaz-ingleton-region-erasure",
+  "moreto-picky-elements-mckay",
+  "kanakubo-crystal-monomial-polyhedral",
+  "galuppi-tensor-eigenvalue-multiplicity",
+  "vinzant-valuated-delta-matroids",
+  "letellier-nam-unipotent-tensor-square",
+  "blachere-hollander-steif-scenery",
+  "ivanov-viola-symmetric-mod-correlation",
+  "herr-rehn-schurmann-core-points",
+  "binary-upcycle-powers-two",
+  "zaremba-seven-exponent-45",
+]);
+
+/** Results independently audited across all three model families (OpenAI + Google + Anthropic). */
+export const TRI_FAMILY_AUDITED_SLUGS = new Set<string>([
+  "hagendorf-fendley-eight-vertex-susy",
+  "mulcahy-sinclair-malnormal-matrices",
 ]);
 
 export type ImpactClassifiable = {
@@ -88,6 +168,8 @@ export type ImpactClassifiable = {
   impact_tier?: ImpactTier;
   importance_tier?: ProofClassification["importance_tier"];
   scope?: ProofClassification["scope"];
+  result_type?: ProofClassification["result_type"];
+  assurance?: ProofClassification["assurance"];
   compendiumCitation?: string;
   isLegacyRelease?: boolean;
 };
@@ -95,6 +177,8 @@ export type ImpactClassifiable = {
 export function classifyImpact(entry: ImpactClassifiable): ImpactTier {
   if (entry.impact_tier) return entry.impact_tier;
   const key = entry.slug ?? entry.result ?? "";
+  if (key && MAJOR_SLUGS.has(key)) return "major";
+  if (key && MAJOR_WHEN_FULL_SLUGS.has(key) && entry.scope === "full") return "major";
   if (key && FLAGSHIP_SLUGS.has(key)) return "flagship";
   if (entry.compendiumCitation) return "note";
   if (entry.scope === "degenerate" || entry.scope === "supporting") return "note";
@@ -106,6 +190,19 @@ export function classifyImpact(entry: ImpactClassifiable): ImpactTier {
   if (entry.isLegacyRelease) return "note";
   if (entry.importance_tier === "B") return "standard";
   return "note";
+}
+
+export function classifyOutcome(entry: Pick<ImpactClassifiable, "scope" | "result_type">): OutcomeKind {
+  if (entry.result_type === "disproof_counterexample") return "disproof";
+  if (entry.scope === "full") return "full_resolution";
+  return "partial_progress";
+}
+
+export function classifyVerification(entry: Pick<ImpactClassifiable, "slug" | "result" | "assurance">): VerificationTier {
+  const key = entry.slug ?? entry.result ?? "";
+  if (entry.assurance === "lean_full" || (key && LEAN4_VERIFIED_SLUGS.has(key))) return "lean4";
+  if (key && TRI_FAMILY_AUDITED_SLUGS.has(key)) return "tri_family";
+  return "cross_family";
 }
 
 export function impactRank(tier: ImpactTier): number {

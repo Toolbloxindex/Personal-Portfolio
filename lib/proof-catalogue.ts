@@ -18,7 +18,9 @@ export function formalizationPath(id: string) {
 }
 
 export const labels = {
-  impact_tier: { flagship: "Flagship", standard: "Standard", note: "Note" },
+  impact_tier: { major: "Major Breakthrough", flagship: "Flagship", standard: "Standard", note: "Note" },
+  outcome: { full_resolution: "Full Resolution", disproof: "Disproof", partial_progress: "Partial Progress" },
+  verification_tier: { lean4: "Lean 4 Verified", tri_family: "Tri-Family Audited", cross_family: "Cross-Family Checked" },
   importance_tier: { A: "A · Major", B: "B · Notable", C: "C · Contributing", D: "D · Supporting" },
   status_before: { open_problem: "Open problem", conjecture: "Conjecture", known_result: "Known result", exercise: "Exercise" },
   problem_status: { open_problem: "Open problem", conjecture: "Conjecture", known_result: "Known result" },
@@ -32,7 +34,7 @@ export const labels = {
 } as const;
 
 type Categories = { [K in keyof typeof labels]: keyof (typeof labels)[K] };
-export type ProofClassification = Omit<Categories, "problem_status" | "proof_status" | "acceptance" | "impact_tier"> & {
+export type ProofClassification = Omit<Categories, "problem_status" | "proof_status" | "acceptance" | "impact_tier" | "outcome" | "verification_tier"> & {
   impact_tier?: Categories["impact_tier"];
   importance_reason: string;
   source_url: string;
@@ -42,13 +44,14 @@ export type ProofClassification = Omit<Categories, "problem_status" | "proof_sta
 };
 
 export const categoryFilters = [
-  ["impact_tier", "Impact"], ["importance_tier", "Legacy tier"], ["status_before", "Status before"], ["source", "Source"],
-  ["result_type", "Result type"],
-  ["scope", "Scope"], ["assurance", "Verification"],
+  ["impact_tier", "Impact"],
+  ["outcome", "Outcome"],
+  ["verification_tier", "Verification"],
+  ["source", "Source"],
 ] as const;
 
 export const formalizationFilters = [
-  ["importance_tier", "Importance"], ["problem_status", "Problem status"], ["source", "Source"],
+  ["impact_tier", "Impact"], ["problem_status", "Problem status"], ["source", "Source"],
   ["proof_status", "Proof status"],
 ] as const;
 

@@ -4,24 +4,38 @@ import Link from "next/link";
 import type { ComponentProps } from "react";
 import { categoryFilters, formalizationFilters, labels, searchable, type Formalization, type ProofClassification } from "@/lib/proof-catalogue";
 import { newestFirst } from "@/lib/research-entry";
-import { impactRank, type ImpactTier } from "@/lib/research-impact";
+import {
+  impactLabels,
+  impactRank,
+  outcomeLabels,
+  verificationLabels,
+  type ImpactTier,
+  type OutcomeKind,
+  type VerificationTier,
+} from "@/lib/research-impact";
 import ResearchBadges from "./ResearchBadges";
 import ProofMarkdown from "./ProofMarkdown";
 import ProofSearch from "./ProofSearch";
 import { replaceDirectoryQuery, useDirectoryQuery } from "./directory-query";
 
 const sizes = [10, 15, 20];
-const sorts = { impact: "Impact (Flagships first)", date: "Newest first" };
+const sorts = { impact: "Impact (Major first)", date: "Newest first" };
 const subjectValue = (area: string, subject: string) => `${area.slice(0, 2)} ${subject}`;
 
-const secondaryResultKeys = ["impact_tier", "scope", "result_type", "source", "status_before", "importance_tier"] as const;
+const impactOrderList: ImpactTier[] = ["major", "flagship", "standard", "note"];
+const outcomeOrderList: OutcomeKind[] = ["full_resolution", "disproof", "partial_progress"];
+const verificationOrderList: VerificationTier[] = ["lean4", "tri_family", "cross_family"];
 
 export type DirectoryEntry = {
   path: string;
+  slug?: string;
+  result?: string;
   title: string;
   description: string;
   published_at: string;
   impact: ImpactTier;
+  outcome: OutcomeKind;
+  verificationTier: VerificationTier;
   tier?: ProofClassification["importance_tier"];
   originalStatus?: ProofClassification["status_before"];
   coverage?: ProofClassification["scope"];
@@ -77,7 +91,13 @@ function ProofDirectoryView({ results, statements, query }: Props & {
   const matches = entries.filter(entry => {
     if (subject && (!entry.subject_area || !entry.subject || subjectValue(entry.subject_area, entry.subject) !== subject)) return false;
     const categories: Record<string, string | undefined> = {
-      ...entry, impact_tier: entry.impact, importance_tier: entry.tier, status_before: entry.originalStatus, scope: entry.coverage,
+      ...entry,
+      impact_tier: entry.impact,
+      outcome: entry.outcome,
+      verification_tier: entry.verificationTier,
+      importance_tier: entry.tier,
+      status_before: entry.originalStatus,
+      scope: entry.coverage,
     };
     for (const [key] of activeFilters) {
       const selected = filters[key];
@@ -101,12 +121,10 @@ function ProofDirectoryView({ results, statements, query }: Props & {
   const offset = (page - 1) * size;
   const itemName = formalizations ? "formalization" : "result";
   const resultCount = matches.length > 1
-    ? `${offset + 1}–${Math.min(offset + size, matches.length)} of ${matches.length} ${itemName}s`
+    ? `${offset + 1}-${Math.min(offset + size, matches.length)} of ${matches.length} ${itemName}s`
     : matches.length === 1 ? `1 ${itemName}` : `0 ${itemName}s`;
   const hasFilters = [q, subject, ...Object.values(filters)].some(Boolean);
-  const hasSecondary = !formalizations && (
-    secondaryResultKeys.some(key => Boolean(filters[key])) || size !== 20
-  );
+  const hasSecondary = !formalizations && (Boolean(filters.source) || size !== 20);
   const kind = formalizations ? "formalizations" : "";
   const state = { kind, q, ...filters, subject, sort, size: String(size) };
   const display = new URLSearchParams({ sort, size: String(size) });
@@ -114,13 +132,33 @@ function ProofDirectoryView({ results, statements, query }: Props & {
   display.set("kind", "formalizations");
   const formalizationLink = `/research?${display}`;
 
-  function chipHref(overrides: Record<string, string>) {
+  function toggleHref(axis: "impact_tier" | "outcome" | "verification_tier", value: string) {
+    const next: Record<string, string> = {
+      impact_tier: filters.impact_tier,
+      outcome: filters.outcome,
+      verification_tier: filters.verification_tier,
+      source: filters.source,
+      subject,
+      q,
+    };
+    next[axis] = next[axis] === value ? "" : value;
     const params = new URLSearchParams();
     if (sort !== "impact") params.set("sort", sort);
     if (size !== 20) params.set("size", String(size));
-    for (const [key, val] of Object.entries(overrides)) {
-      if (val) params.set(key, val);
+    for (const [k, v] of Object.entries(next)) {
+      if (v) params.set(k, v);
     }
+    const qs = params.toString();
+    return qs ? `/research?${qs}` : "/research";
+  }
+
+  function clearTopHref() {
+    const params = new URLSearchParams();
+    if (sort !== "impact") params.set("sort", sort);
+    if (size !== 20) params.set("size", String(size));
+    if (subject) params.set("subject", subject);
+    if (q) params.set("q", q);
+    if (filters.source) params.set("source", filters.source);
     const qs = params.toString();
     return qs ? `/research?${qs}` : "/research";
   }
@@ -131,18 +169,21 @@ function ProofDirectoryView({ results, statements, query }: Props & {
     return `/research?${params}`;
   }
 
-  const flagshipCount = results.filter(r => r.impact === "flagship").length;
-  const fullCount = results.filter(r => r.coverage === "full").length;
-  const leanCount = results.filter(r => r.assurance === "lean_full").length;
+  const matchesWithout = (omit: "impact_tier" | "outcome" | "verification_tier") =>
+    results.filter(entry => {
+      if (omit !== "impact_tier" && filters.impact_tier && entry.impact !== filters.impact_tier) return false;
+      if (omit !== "outcome" && filters.outcome && entry.outcome !== filters.outcome) return false;
+      if (omit !== "verification_tier" && filters.verification_tier && entry.verificationTier !== filters.verification_tier) return false;
+      return true;
+    });
+  const impactSlice = matchesWithout("impact_tier");
+  const outcomeSlice = matchesWithout("outcome");
+  const verificationSlice = matchesWithout("verification_tier");
+  const impactCounts = Object.fromEntries(impactOrderList.map(k => [k, impactSlice.filter(r => r.impact === k).length])) as Record<ImpactTier, number>;
+  const outcomeCounts = Object.fromEntries(outcomeOrderList.map(k => [k, outcomeSlice.filter(r => r.outcome === k).length])) as Record<OutcomeKind, number>;
+  const verificationCounts = Object.fromEntries(verificationOrderList.map(k => [k, verificationSlice.filter(r => r.verificationTier === k).length])) as Record<VerificationTier, number>;
 
-  const isAllChip = !formalizations && !filters.impact_tier && !filters.scope && !filters.assurance;
-  const isFlagshipChip = !formalizations && filters.impact_tier === "flagship" && !filters.scope && !filters.assurance;
-  const isFullChip = !formalizations && filters.scope === "full" && !filters.impact_tier && !filters.assurance;
-  const isLeanChip = !formalizations && filters.assurance === "lean_full" && !filters.impact_tier && !filters.scope;
-
-  const secondaryFilterMeta = secondaryResultKeys
-    .map(key => activeFilters.find(([k]) => k === key))
-    .filter((item): item is (typeof activeFilters)[number] => Boolean(item));
+  const isAllTop = !formalizations && !filters.impact_tier && !filters.outcome && !filters.verification_tier;
 
   return (
     <>
@@ -151,23 +192,59 @@ function ProofDirectoryView({ results, statements, query }: Props & {
         <DirectoryLink href={formalizationLink} aria-current={formalizations ? "page" : undefined}>Formalizations</DirectoryLink>
       </nav>
       {!formalizations && (
-        <nav className="proof-chips" aria-label="Quick views">
-          <DirectoryLink href={chipHref({})} aria-current={isAllChip ? "true" : undefined}>
-            All results ({results.length})
-          </DirectoryLink>
-          <DirectoryLink href={chipHref({ impact_tier: "flagship" })} aria-current={isFlagshipChip ? "true" : undefined}>
-            Flagships ({flagshipCount})
-          </DirectoryLink>
-          <DirectoryLink href={chipHref({ scope: "full" })} aria-current={isFullChip ? "true" : undefined}>
-            Full resolutions ({fullCount})
-          </DirectoryLink>
-          <DirectoryLink href={chipHref({ assurance: "lean_full" })} aria-current={isLeanChip ? "true" : undefined}>
-            Lean-verified ({leanCount})
-          </DirectoryLink>
-        </nav>
+        <div className="proof-filter-bars" role="region" aria-label="Research filters">
+          <div className="proof-filter-row">
+            <span className="proof-filter-label">Impact</span>
+            <nav className="proof-chips" aria-label="Filter by impact">
+              <DirectoryLink href={clearTopHref()} aria-current={isAllTop ? "true" : undefined}>
+                All ({results.length})
+              </DirectoryLink>
+              {impactOrderList.map(tier => (
+                <DirectoryLink
+                  key={tier}
+                  href={toggleHref("impact_tier", tier)}
+                  aria-current={filters.impact_tier === tier ? "true" : undefined}
+                >
+                  {impactLabels[tier]} ({impactCounts[tier]})
+                </DirectoryLink>
+              ))}
+            </nav>
+          </div>
+          <div className="proof-filter-row">
+            <span className="proof-filter-label">Outcome</span>
+            <nav className="proof-chips" aria-label="Filter by outcome">
+              {outcomeOrderList.map(kindKey => (
+                <DirectoryLink
+                  key={kindKey}
+                  href={toggleHref("outcome", kindKey)}
+                  aria-current={filters.outcome === kindKey ? "true" : undefined}
+                >
+                  {outcomeLabels[kindKey]} ({outcomeCounts[kindKey]})
+                </DirectoryLink>
+              ))}
+            </nav>
+          </div>
+          <div className="proof-filter-row">
+            <span className="proof-filter-label">Verification</span>
+            <nav className="proof-chips" aria-label="Filter by verification">
+              {verificationOrderList.map(vKey => (
+                <DirectoryLink
+                  key={vKey}
+                  href={toggleHref("verification_tier", vKey)}
+                  aria-current={filters.verification_tier === vKey ? "true" : undefined}
+                >
+                  {verificationLabels[vKey]} ({verificationCounts[vKey]})
+                </DirectoryLink>
+              ))}
+            </nav>
+          </div>
+        </div>
       )}
       <ProofSearch key={JSON.stringify(state)}>
         {kind && <input type="hidden" name="kind" value={kind} />}
+        {!formalizations && filters.impact_tier && <input type="hidden" name="impact_tier" value={filters.impact_tier} />}
+        {!formalizations && filters.outcome && <input type="hidden" name="outcome" value={filters.outcome} />}
+        {!formalizations && filters.verification_tier && <input type="hidden" name="verification_tier" value={filters.verification_tier} />}
         <label className="proof-search-field">Search<input name="q" type="search" defaultValue={q} placeholder="Title, author, keyword" /></label>
         <button type="submit">Search</button>
         <div className="proof-filter-grid">
@@ -177,10 +254,6 @@ function ProofDirectoryView({ results, statements, query }: Props & {
               {[...fields].sort().map(field => <option key={field} value={subjectValue(area, field)}>{field}</option>)}
             </optgroup>)}
           </select></label>
-          {!formalizations && <label>Verification<select name="assurance" defaultValue={filters.assurance}>
-            <option value="">All</option>
-            {Object.entries(labels.assurance).map(([value, name]) => <option value={value} key={value}>{name}</option>)}
-          </select></label>}
           {formalizations && activeFilters.map(([key, label]) => (
             <label key={key}>{label}<select name={key} defaultValue={filters[key]}>
               <option value="">All</option>
@@ -198,12 +271,10 @@ function ProofDirectoryView({ results, statements, query }: Props & {
           <details className="proof-more-filters" open={hasSecondary}>
             <summary>More filters{hasSecondary ? " (active)" : ""}</summary>
             <div className="proof-filter-grid">
-              {secondaryFilterMeta.map(([key, label]) => (
-                <label key={key}>{label}<select name={key} defaultValue={filters[key]}>
-                  <option value="">All</option>
-                  {Object.entries(labels[key]).map(([value, name]) => <option value={value} key={value}>{name}</option>)}
-                </select></label>
-              ))}
+              <label>Source<select name="source" defaultValue={filters.source}>
+                <option value="">All</option>
+                {Object.entries(labels.source).map(([value, name]) => <option value={value} key={value}>{name}</option>)}
+              </select></label>
               <label>Results per page<select name="size" defaultValue={size}>
                 {sizes.map(value => <option key={value}>{value}</option>)}
               </select></label>
@@ -246,8 +317,21 @@ function DirectoryCard({ entry, formalization }: { entry: DirectoryEntry; formal
   return <li className="proof-entry">
     <h2><Link href={entry.path} prefetch={false}>{title}</Link></h2>
     <p>{entry.description}</p>
-    <ResearchBadges entry={{
-      impact_tier: entry.impact, importance_tier: entry.tier, scope: entry.coverage, assurance: entry.assurance, published_at: entry.published_at,
-    }} verification={formalization ? "Lean statement" : undefined} />
+    <ResearchBadges
+      entry={{
+        slug: entry.slug,
+        result: entry.result,
+        impact_tier: entry.impact,
+        importance_tier: entry.tier,
+        scope: entry.coverage,
+        result_type: entry.result_type,
+        assurance: entry.assurance,
+        published_at: entry.published_at,
+      }}
+      impact={entry.impact}
+      outcome={formalization ? undefined : entry.outcome}
+      verificationTier={formalization ? undefined : entry.verificationTier}
+      verification={formalization ? "Lean statement" : undefined}
+    />
   </li>;
 }

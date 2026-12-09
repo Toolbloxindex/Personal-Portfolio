@@ -42,7 +42,7 @@ export default async function FormalizationPage({ params }: Props) {
   const record = entry.publication;
   const externalProof = record?.external_proof_url;
   const publicProof = externalProof && !/(?:lefttosolve|open-math-agents)/i.test(externalProof);
-  return <ResearchEntry entry={entry} description={entry.short_description} path={formalizationPath(entry.id)}
+  return <ResearchEntry entry={{ ...entry, result: entry.id, isLegacyRelease: true }} description={entry.short_description} path={formalizationPath(entry.id)}
     sourceCode={entry.lean_file} sourceLabel="Source code / Lean" verificationLabel="Lean statement" back="/research?kind=formalizations"
     result={<ProofMarkdown preserveWording>{record?.formal_statement || entry.reading || entry.conventions}</ProofMarkdown>}
     scope={<>

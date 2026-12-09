@@ -14,9 +14,15 @@
 .proof-kind { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: 0 1rem; }
 .proof-kind a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: .85rem; border: 1px solid var(--border-strong); border-radius: var(--radius); }
 .proof-kind a[aria-current="page"], .proof-kind a:hover { background: var(--text); color: var(--bg); }
-.proof-chips { display: flex; flex-wrap: wrap; gap: .45rem; margin-block: 0 1rem; }
-.proof-chips a { display: inline-flex; align-items: center; min-height: 2.25rem; padding-inline: .75rem; border: 1px solid var(--border-strong); border-radius: var(--radius); font-size: .88rem; color: var(--text-2); background: var(--bg-raised); }
+.proof-filter-bars { display: flex; flex-direction: column; gap: .5rem; margin-block: 0 1.15rem; padding: .8rem .9rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-raised); }
+.proof-filter-row { display: grid; grid-template-columns: 6.25rem minmax(0, 1fr); gap: .4rem .75rem; align-items: center; }
+.proof-filter-label { font-size: .74rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); }
+.proof-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; }
+.proof-chips a { display: inline-flex; align-items: center; min-height: 2.05rem; padding-inline: .7rem; border: 1px solid var(--border-strong); border-radius: var(--radius); font-size: .85rem; color: var(--text-2); background: var(--bg); }
 .proof-chips a[aria-current="true"], .proof-chips a:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
+@media (max-width: 640px) {
+  .proof-filter-row { grid-template-columns: 1fr; gap: .3rem; }
+}
 .proof-more-filters { grid-column: 1 / -1; border-top: 1px solid var(--border); padding-top: .75rem; }
 .proof-more-filters > summary { cursor: pointer; font-size: .88rem; color: var(--text-2); list-style-position: inside; user-select: none; }
 .proof-more-filters > summary:hover { color: var(--text); }
@@ -26,7 +32,9 @@
 .research-description { max-width: 70ch; margin-block: .9rem; color: var(--text-2); line-height: 1.6; }
 .research-badges { display: flex; flex-wrap: wrap; gap: .4rem; margin: .65rem 0 0; padding: 0; list-style: none; }
 .research-badges li { border: 1px solid var(--border-strong); border-radius: var(--radius); padding: .2rem .55rem; font-size: .82rem; line-height: 1.4; color: var(--text-2); }
+.research-badges li.research-badge-major { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 700; outline: 1px solid var(--text); outline-offset: 1px; }
 .research-badges li.research-badge-flagship { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
+.research-badges li.research-badge-lean { border-color: var(--text); color: var(--text); font-weight: 500; }
 .research-actions { display: flex; flex-wrap: wrap; gap: .25rem .65rem; margin-block: 1.25rem; }
 .research-actions a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: .75rem; border: 1px solid var(--border-strong); border-radius: var(--radius); text-decoration: underline; text-underline-offset: .2em; }
 .research-palomar-status { align-self: center; padding-inline: .35rem; color: var(--text-2); }

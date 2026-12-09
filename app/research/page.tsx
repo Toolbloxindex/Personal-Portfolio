@@ -5,7 +5,7 @@ import { projects } from "@/lib/data";
 import { catalogueName, formalizationPath, proofPath, searchable } from "@/lib/proof-catalogue";
 import { JsonLd } from "@/app/research/JsonLd";
 import { directoryDescription, directoryKeywords, directoryStructuredData, directoryTitle, getProofCatalogue } from "@/lib/proof-seo";
-import { classifyImpact } from "@/lib/research-impact";
+import { classifyImpact, classifyOutcome, classifyVerification, impactLabels, outcomeLabels, verificationLabels } from "@/lib/research-impact";
 import { researchPaperPath, researchPapers } from "@/lib/research-papers";
 import { pageMetadata, siteUrl } from "@/lib/site-metadata";
 import ProofDirectory, { type DirectoryEntry } from "./ProofDirectory";
@@ -31,21 +31,31 @@ export default async function ProofsPage() {
   const props = {
     results: [...researchPapers, ...results].map((row): DirectoryEntry => {
       const isPaper = "slug" in row;
+      const slug = isPaper ? row.slug : undefined;
+      const result = isPaper ? undefined : row.result;
       const impact = classifyImpact({
-        slug: isPaper ? row.slug : undefined,
-        result: isPaper ? undefined : row.result,
+        slug,
+        result,
         impact_tier: "impact_tier" in row ? row.impact_tier : undefined,
         importance_tier: row.importance_tier,
         scope: row.scope,
+        result_type: row.result_type,
+        assurance: row.assurance,
         compendiumCitation: isPaper ? row.compendiumCitation : undefined,
         isLegacyRelease: !isPaper,
       });
+      const outcome = classifyOutcome({ scope: row.scope, result_type: row.result_type });
+      const verificationTier = classifyVerification({ slug, result, assurance: row.assurance });
       return {
         path: isPaper ? researchPaperPath(row) : proofPath(row),
+        slug,
+        result,
         title: row.title,
         description: row.short_description,
         published_at: row.published_at,
         impact,
+        outcome,
+        verificationTier,
         tier: row.importance_tier,
         originalStatus: row.status_before,
         coverage: row.scope,
@@ -56,13 +66,15 @@ export default async function ProofsPage() {
         subject_area: row.subject_area,
         search: searchable([
           row.title, row.importance_reason, row.subject, row.subject_area, row.summary,
-          row.claim_note, row.keywords, row.doi, impact,
+          row.claim_note, row.keywords, row.doi,
+          impact, impactLabels[impact], outcome, outcomeLabels[outcome], verificationTier, verificationLabels[verificationTier],
           ...(isPaper ? [row.slug] : [row.result, row.what_this_settles, row.explainer]),
         ].filter(Boolean).join(" ")),
       };
     }),
     statements: statements.map((row): DirectoryEntry => ({
       path: formalizationPath(row.id),
+      result: row.id,
       title: row.title,
       description: row.short_description,
       published_at: row.published_at,
@@ -71,6 +83,8 @@ export default async function ProofsPage() {
         importance_tier: row.importance_tier,
         isLegacyRelease: true,
       }),
+      outcome: "partial_progress",
+      verificationTier: "lean4",
       tier: row.importance_tier,
       source: row.source,
       problem_status: row.problem_status,
