@@ -31,6 +31,63 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "warnaar-zudilin-qrious-positivity-unimodality",
+    "title": "Negative coefficients in Landau-admissible q-factorial ratios and their products with 1 + q at every sufficiently large dilation (computer-assisted proof)",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T07:01:53.555880Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24997906",
+    "summary": "Infinitely many Landau-admissible pairs have negative coefficients in their q-factorial ratios and in their products with 1 + q at every large dilation.",
+    "short_description": "Infinitely many Landau-admissible pairs have negative coefficients in their q-factorial ratios and in their products with 1 + q at every large dilation.",
+    "theorem": "There are infinitely many distinct balanced, coprime Landau-admissible pairs of positive-integer tuples such that, for each fixed pair, both its scaled q-factorial ratio and the product of that ratio with one plus the variable have a negative coefficient at every sufficiently large integral scale. Both polynomials fail unimodality at all those scales.",
+    "claim_note": "Written proof with independent machine review and a reproduced exact arithmetic certificate. Human expert review and Lean kernel verification remain pending.",
+    "aiUse": "OpenAI Codex (GPT-6, 9 December 2026) developed the scaling argument, implemented the arithmetic checks and drafted the exposition. A separate Codex session reviewed the proof and wrote an independent checker. Codex prepared the publication edition. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/916fbd54ee06da9199748f29c993e4dcf067182e/research/warnaar-zudilin-qrious-positivity-unimodality",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/pdf/2502.03993v2#page=6",
+    "sourceCredit": "S. Ole Warnaar and Wadim Zudilin, q-rious unimodality, p. 6 Problem, items 1–2",
+    "result_type": "disproof_counterexample",
+    "assurance": "written_reviewed",
+    "subject_area": "11 Number theory",
+    "subject": "q-series and factorial ratios",
+    "importance_tier": "B",
+    "importance_reason": "The theorem rules out eventual positivity and unimodality for infinitely many fixed pairs in the problem of Warnaar and Zudilin.",
+    "scope": "full",
+    "status_before": "open_problem",
+    "remainsOpen": "Which other pairs have eventual positivity or unimodality remains open. The counterexample thresholds are existential.",
+    "proofSource": "PROOF.md",
+    "certificateSha256": "6b1d8760d0e0916d9afe46cdd98625d2a0aa4227da1fb16f7237ac814c11459c",
+    "keywords": "eventual negativity of q-factorial ratios, Landau criterion, q-factorial ratio, unimodality, Gaussian binomial coefficients, Davenport estimate",
+    "references": [
+      {
+        "label": "S. Ole Warnaar and Wadim Zudilin, q-rious unimodality, p. 6 Problem, items 1–2",
+        "url": "https://arxiv.org/pdf/2502.03993v2#page=6"
+      },
+      {
+        "label": "S. Ole Warnaar and Wadim Zudilin, A q-rious positivity, Conjecture 1",
+        "url": "https://arxiv.org/pdf/1003.1999#page=3"
+      },
+      {
+        "label": "Fabián Levicán-Santibáñez, Atsuro Yoshida, GPT-6 Astra and GPT-6.1 Sol, A q-rious counterexample, Eq. (2), Theorem 1.1 and Corollary 6.1",
+        "url": "https://projectdiderot.com/papers/ae0f59f5-0adf-4644-8fc3-9962ffac8876"
+      },
+      {
+        "label": "Régis de la Bretèche and Gérald Tenenbaum, Séries trigonométriques à coefficients arithmétiques, Eq. (1.7)",
+        "url": "https://tenenb.perso.math.cnrs.fr/PPP/Davenport.pdf#page=4"
+      }
+    ],
+    "files": [
+      {
+        "label": "Exact verification replay",
+        "url": "https://zenodo.org/records/24997906/files/warnaar-zudilin-qrious-positivity-unimodality-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24997906/files/warnaar-zudilin-qrious-positivity-unimodality-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "pyber-kourovka-14-74-sylow-classes",
     "title": "A Sylow and prime-to-p conjugacy class bound from an abelian normal p-subgroup of small Sylow index and p-group centralizer",
     "date": "2026-12-09",
