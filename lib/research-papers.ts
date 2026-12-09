@@ -31,6 +31,87 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "fradelizi-marsiglietti-eventual-concavity",
+    "title": "Eventual concavity of outer parallel volume roots for polytopal summands and globally subanalytic pairs",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T05:37:14.608227Z",
+    "edition": "0.1",
+    "doi": "10.5281/zenodo.24994332",
+    "summary": "At large radii, parallel volume roots are concave for polytopal summands and globally subanalytic pairs, with polynomial volume for polytopal summands.",
+    "short_description": "At large radii, parallel volume roots are concave for polytopal summands and globally subanalytic pairs, with polynomial volume for polytopal summands.",
+    "theorem": "Let $n\\geq 1$, let $A\\subset\\mathbb R^n$ be nonempty and compact, and let $B\\subset\\mathbb R^n$ be a convex body. The $n$-th root of the Lebesgue volume of $A+tB$ is concave for all sufficiently large $t$ if $B$ is a polytope or if both $A$ and $B$ are globally subanalytic. When $B$ is a polytope, the volume is a polynomial in $t$ of degree $n$ for all sufficiently large $t$.",
+    "claim_note": "Partial result with written proofs reviewed independently by AI and ancillary exact finite checks. Human specialist review and Lean formalization are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, session model variant undisclosed) developed the proofs, code, literature search and draft. Gemini 4 Neon independently reviewed the proofs and replayed the finite checks. OpenAI Codex prepared this edition.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/be210e4683ddc31967352448ffe6b2466e2a4be6/research/fradelizi-marsiglietti-eventual-concavity",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/1302.6093v1#page=11",
+    "sourceCredit": "Matthieu Fradelizi and Arnaud Marsiglietti, Conjecture 3.5 (2014)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "52 Convex and discrete geometry",
+    "subject": "Outer parallel volume",
+    "importance_tier": "B",
+    "importance_reason": "Proves eventual concavity for every polytopal summand and every globally subanalytic compact-convex pair, in every dimension.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The unrestricted conjecture remains open in the literature surveyed. In particular, the case of an arbitrary compact source and the three-dimensional Euclidean ball remains open there.",
+    "proofSource": "PROOF.md",
+    "keywords": "outer parallel volume, Brunn-Minkowski inequality, Minkowski sum, convex polytope, globally subanalytic set",
+    "certificateSha256": "fd766f6f13806090f4db24f6f523b495f8c6f2894a57be5c760aac0da2c5db4b",
+    "references": [
+      {
+        "label": "Max H. M. Costa and Thomas M. Cover, §V, p. 839",
+        "url": "https://isl.stanford.edu/~cover/papers/transIT/0837cost.pdf#page=3"
+      },
+      {
+        "label": "Matthieu Fradelizi and Arnaud Marsiglietti, Conjecture 3.5, preprint p. 11",
+        "url": "https://arxiv.org/pdf/1302.6093v1#page=11"
+      },
+      {
+        "label": "Igors Gorbovickis, Theorem 4.1",
+        "url": "https://arxiv.org/pdf/1006.0531v2#page=11"
+      },
+      {
+        "label": "Jürgen Kampf and Markus Kiderlen, Proposition 1, Theorems 2 and 5",
+        "url": "https://doi.org/10.4171/dm/397"
+      },
+      {
+        "label": "Matthias Heveling, Daniel Hug and Günter Last, Theorem 1 and §4",
+        "url": "https://doi.org/10.1007/s00208-003-0497-7"
+      },
+      {
+        "label": "Rolf Schneider, §5.1",
+        "url": "https://doi.org/10.1017/CBO9781139003858"
+      },
+      {
+        "label": "Jürgen Kampf, Theorem 1.1(i)",
+        "url": "https://journalofconvexanalysis.com/articles/jca21050/jca21050.pdf#page=3"
+      },
+      {
+        "label": "G. Comte, J.-M. Lion and J.-P. Rolin, Théorème 1",
+        "url": "https://doi.org/10.1215/ijm/1255984698"
+      },
+      {
+        "label": "Raf Cluckers and Daniel J. Miller, Theorem 1.3 and §1.2",
+        "url": "https://arxiv.org/pdf/0911.4373v1#page=3"
+      },
+      {
+        "label": "Lou van den Dries and Chris Miller, §2.5(6) and Theorem 4.1",
+        "url": "https://people.math.osu.edu/miller.1987/newg.pdf"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24994332/files/fradelizi-marsiglietti-eventual-concavity-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24994332/files/fradelizi-marsiglietti-eventual-concavity-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "nicol-filaseta-cyclotomic-sum-irreducibility",
     "title": "Non-cyclotomic irreducibility for prime-multiple shifted cyclotomic products on almost all ternary supports and large-prime extensions",
     "date": "2026-12-09",
