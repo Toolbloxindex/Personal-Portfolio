@@ -31,6 +31,55 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "ivanov-viola-symmetric-mod-correlation",
+    "title": "All maximizers of complex mod-five correlation on n bits at degree at most n−1 when n is a positive multiple of thirty",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T02:46:46.580353Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24991505",
+    "summary": "For positive multiples of thirty variables, every mod-five correlation maximizer at degree at most one less than the dimension is asymmetric.",
+    "short_description": "For positive multiples of thirty variables, every mod-five correlation maximizer at degree at most one less than the dimension is asymmetric.",
+    "theorem": "Let $n$ be a positive multiple of $30$. Among multilinear polynomials over $\\mathbb F_2$ of degree at most $n-1$, consider the maximum of $|\\mathbb E_x[(-1)^{p(x)}e^{2\\pi i|x|/5}]|$, where $x$ is uniform on $\\{0,1\\}^n$ and $|x|$ counts its ones. For each input $a$ of weight $2\\bmod 5$, the indicator of weights $0$ or $1\\bmod 5$, with its value toggled at $a$, is a maximizer. Output complementation and complementation of all input bits give all other maximizers. Every maximizer has exact degree $n-1$ and strictly beats every symmetric polynomial of degree at most $n-1$.",
+    "claim_note": "Written proof with independent AI mathematical review and exact computational checks. Human specialist review and Lean formalization remain pending.",
+    "aiUse": "OpenAI Codex (GPT-6, 9 December 2026) developed the proof, code and draft and ran the checks. Gemini 4 Neon independently reviewed the proof and repeated exact computations with separate code. OpenAI Codex prepared the publication edition.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/32128fd4314ba8228afaa80c52d1211f29d89927/research/ivanov-viola-symmetric-mod-correlation",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/2311.09370v1#page=4",
+    "sourceCredit": "Peter Ivanov, Liam Pavlovic and Emanuele Viola, Conjecture 2, p. 3:4 (CCC 2023)",
+    "result_type": "disproof_counterexample",
+    "assurance": "written_reviewed",
+    "subject_area": "68 Computer science",
+    "subject": "Computational complexity",
+    "importance_tier": "A",
+    "importance_reason": "The classification gives an infinite family with no symmetric maximizer, disproving Conjecture 2 of Ivanov, Pavlovic and Viola.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "The degree in the counterexamples grows with the number of variables. Symmetric attainment for arbitrary cubics at fixed phase and sufficiently large dimension remains open in the literature surveyed.",
+    "proofSource": "PROOF.md",
+    "keywords": "complex mod-five correlation, Boolean polynomials, symmetric polynomials, correlation bounds",
+    "certificateSha256": "41c2ba4e32a762d6cf32f7d7eac5ed8a0bdc9b6c5e4fee3aeb53f89e81aa7ce9",
+    "references": [
+      {
+        "label": "Peter Ivanov, Liam Pavlovic and Emanuele Viola (2023), Definition 1 and Conjecture 2, p. 3:4, and Theorems 5 and 44",
+        "url": "https://arxiv.org/pdf/2311.09370v1#page=4"
+      },
+      {
+        "label": "Frederic Green, Daniel Kreymer and Emanuele Viola (2011), §2.1, p. 3",
+        "url": "https://eccc.weizmann.ac.il/report/2011/039/download/#page=3"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24991505/files/ivanov-viola-symmetric-mod-correlation-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24991505/files/ivanov-viola-symmetric-mod-correlation-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "hagendorf-fendley-eight-vertex-susy",
     "title": "Reflection-odd spectra lie in reflection-even spectra at zero momentum in odd periodic XYZ chains",
     "date": "2026-12-09",
