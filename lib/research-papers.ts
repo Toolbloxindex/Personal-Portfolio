@@ -31,6 +31,62 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "drumond-terra-cunha-finite-time-disentanglement",
+    "title": "Finite-time disentanglement occurs exactly when a continuous bipartite quantum evolution leaves local unitary conjugations",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T22:27:49.061170Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25025785",
+    "summary": "A continuous bipartite quantum evolution from the identity avoids finite-time disentanglement exactly when every map is local unitary conjugation.",
+    "short_description": "A continuous bipartite quantum evolution from the identity avoids finite-time disentanglement exactly when every map is local unitary conjugation.",
+    "theorem": "Let $H_A$ and $H_B$ be finite-dimensional complex Hilbert spaces, each of dimension at least two. Let $\\Lambda_t$ be a continuous family of completely positive trace-preserving maps on $H_A\\otimes H_B$ starting at the identity. An initially entangled state has separable output throughout a nonempty open interval of positive times if and only if some $\\Lambda_t$ is outside the local unitary conjugations. Equivalently, some entangled state has an interior separable output at a positive time.",
+    "claim_note": "The written proof received independent OpenAI Codex and Gemini 4 Neon reviews. Lean checks eleven component lemmas. Exact Python replay certifies 23 finite examples. Human specialist review and a full Lean formalization remain pending.",
+    "aiUse": "OpenAI Codex developed the argument and prepared the Lean lemmas and numerical certificates. A separate Codex session audited the proof and replayed the certificates with separate exact code. Gemini 4 Neon independently audited the proof and recomputed selected identities and examples in Python on 9 December 2026. A separate Codex session prepared this edition. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/d4ad9cde37583f05a66e7894fcd7d8cbeb80a417/research/drumond-terra-cunha-finite-time-disentanglement",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/1510.06466v2#page=2",
+    "sourceCredit": "Drumond, Duarte, Terra Cunha and Nemes (2016), §II, Conjecture 2",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "81 Quantum theory",
+    "subject": "Quantum information",
+    "importance_tier": "A",
+    "importance_reason": "Proves the full conjecture of Drumond, Duarte, Terra Cunha and Nemes for continuous bipartite channel paths.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "This proves the full path conjecture for two finite factors of dimensions at least two. With a one-dimensional factor, the absence of initially entangled states makes the avoidance condition vacuous.",
+    "proofSource": "PROOF.md",
+    "keywords": "quantum channels, finite-time disentanglement, separability, local unitary dynamics, open quantum systems",
+    "references": [
+      {
+        "label": "Drumond, Duarte, Terra Cunha and Nemes (2016), §II, Conjecture 2 and Theorems 3 and 4",
+        "url": "https://arxiv.org/pdf/1510.06466v2#page=2"
+      },
+      {
+        "label": "Vidal and Tarrach (1999), Eq. (41) and Appendices B and C",
+        "url": "https://arxiv.org/pdf/quant-ph/9806094v1#page=15"
+      },
+      {
+        "label": "Song and Chen (2026), Theorems 10(iv) and 11(iv)",
+        "url": "https://arxiv.org/html/2508.11308v2#S3"
+      },
+      {
+        "label": "Gurvits and Barnum (2002), Theorem 1",
+        "url": "https://arxiv.org/pdf/quant-ph/0204159v2#page=3"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/25025785/files/drumond-terra-cunha-finite-time-disentanglement-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/25025785/files/drumond-terra-cunha-finite-time-disentanglement-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "constantinescu-elkind-scg-laminar-tilings",
     "title": "Canonical Chamberlin–Courant tilings of rectangular single-crossing grids are laminar",
     "date": "2026-12-09",
