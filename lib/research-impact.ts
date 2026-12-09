@@ -164,6 +164,7 @@ export const LEAN4_VERIFIED_SLUGS = new Set<string>([
   "blachere-hollander-steif-scenery",
   "feliu-helmer-fewnomial-crnt-three",
   "tang-wang-sequestration-three-steady-states",
+  "conradi-obatake-shiu-tang-erk-three-steady-states",
   "three-qubit-two-body-sector-lengths",
   "ivanov-viola-symmetric-mod-correlation",
   "herr-rehn-schurmann-core-points",
