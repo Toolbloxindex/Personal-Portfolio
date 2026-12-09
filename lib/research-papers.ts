@@ -31,6 +31,63 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "blachere-hollander-steif-scenery",
+    "title": "No bad configurations above four-fifths bias in one-dimensional random walk in random scenery",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T01:29:44.017846Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24990469",
+    "summary": "Every future color record is a point of continuity above four-fifths rightward bias, for any holding probability below one.",
+    "short_description": "Every future color record is a point of continuity above four-fifths rightward bias, for any holding probability below one.",
+    "theorem": "Let a walk start at zero and, independently at each step, hold with probability $\\varepsilon\\in[0,1)$ or move one site, choosing right with probability $p$ conditional on moving. Give each integer an independent fair binary color, independently of the walk, and write $Y_i$ for the color seen at time $i$. For $4/5<p\\leq 1$, there is $c>0$ depending only on the bias and holding probability such that\n$$\n\\left|\\mathbb P(Y_0=1\\mid Y_{1:n}=w)-\n\\mathbb P(Y_0=1\\mid Y_{1:n}=w')\\right|\\le e^{-cm}\n$$\nfor every $n\\ge m\\ge 1$ and every two length-$n$ records $w,w'$ with the same first $m$ colors.",
+    "claim_note": "Written analytic proof with independent AI review and supplementary exact finite checks. Human expert review and Lean formalization remain pending.",
+    "aiUse": "OpenAI Codex (GPT-6, December 2026) derived the proof, implemented the finite diagnostics and prepared the exposition. Gemini 4 Neon independently reviewed the argument and ran separate diagnostics.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/8f9ca199a9231ca2b48cc0bcf98f0a464ed9f5b5/research/blachere-hollander-steif-scenery",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/1103.1780v3#page=6",
+    "sourceCredit": "Sébastien Blachère, Frank den Hollander and Jeffrey E. Steif, Conjecture 1.4 and (EG2) (2011)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "60 Probability theory and stochastic processes",
+    "subject": "Random walk in random scenery",
+    "importance_tier": "A",
+    "importance_reason": "Proves the full high-bias conjecture of Blachère, den Hollander and Steif for every holding probability below one.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "The endpoint p = 4/5 and the low-bias regime with positive holding probability remain open here.",
+    "proofSource": "PROOF.md",
+    "keywords": "random walk in random scenery, conditional probabilities, quasilocality, cut times, path unfolding",
+    "certificateSha256": "b01fd9a6efd1238a917ad08de5562d4de1bced3084b1de8aa5cd6555231209a0",
+    "references": [
+      {
+        "label": "Blachère, den Hollander and Steif (2011), Theorem 1.3, Conjecture 1.4 and (EG2)",
+        "url": "https://arxiv.org/pdf/1103.1780v3#page=6"
+      },
+      {
+        "label": "Steif (2020), §2, Question B, p. 632",
+        "url": "https://ems.press/content/serial-article-files/46847#page=32"
+      },
+      {
+        "label": "Hammersley and Welsh (1962), pp. 108–110",
+        "url": "https://doi.org/10.1093/qmath/13.1.108"
+      },
+      {
+        "label": "Duminil-Copin, Ganguly, Hammond and Manolescu (2020), §2.1",
+        "url": "https://doi.org/10.1214/19-AOP1400"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24990469/files/blachere-hollander-steif-scenery-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24990469/files/blachere-hollander-steif-scenery-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "krause-zahlten-cross-number",
     "title": "Exact cross numbers under an elementary Sylow 2-rank bound and low-rank transfer",
     "date": "2026-12-09",
