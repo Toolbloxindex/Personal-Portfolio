@@ -219,17 +219,17 @@ const papers: ResearchPaper[] = [
   },
   {
     "slug": "ayyer-banerjee-rs-shape-inversions",
-    "title": "Permutations one inversion above the minimum for Robinson–Schensted shapes with column heights at least two",
+    "title": "Counting permutations of fixed Robinson–Schensted shape with inversion excess below the shortest column height",
     "date": "2026-12-09",
-    "published_at": "2026-12-09T08:27:13.827772Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25002063",
-    "summary": "An exact formula counts permutations one inversion above the minimum for any fixed Robinson–Schensted shape with column heights at least two.",
-    "short_description": "An exact formula counts permutations one inversion above the minimum for any fixed Robinson–Schensted shape with column heights at least two.",
-    "theorem": "Let $\\lambda$ be a Robinson–Schensted shape with $M$ columns, all of height at least two, and let $m_1,\\ldots,m_k$ be the multiplicities of its distinct column heights. The number of permutations of shape $\\lambda$ with exactly one more inversion than its minimum is $2(M-1)\\binom{M}{m_1,\\ldots,m_k}$.",
-    "claim_note": "Machine-reviewed only. The written proof has received independent machine review. Human expert and Lean verification are pending. The supplemental census checked all 1,059 admissible pairs at width at least three through size 16. An independent program checked permutations through size ten.",
-    "aiUse": "OpenAI Codex (GPT-6 family, 9 December 2026) assisted with the proof, code, exposition and publication preparation. A separate Codex session independently reviewed the argument and ran a separately implemented finite check. The exact model variants were unavailable. The author takes responsibility for the content as published.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/3439b7278cacb83be1b2f615731b34fcac8e5649/research/ayyer-banerjee-rs-shape-inversions",
+    "published_at": "2026-12-09T09:35:54.781624Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25005215",
+    "summary": "A colored-partition formula counts permutations at each fixed Robinson–Schensted shape for inversion excess below its shortest column height.",
+    "short_description": "A colored-partition formula counts permutations at each fixed Robinson–Schensted shape for inversion excess below its shortest column height.",
+    "theorem": "For a nonempty Robinson–Schensted shape $\\lambda$ with column heights $h_1,\\ldots,h_M$, let $m_1,\\ldots,m_k$ be the multiplicities of its distinct column heights. For every integer $0\\le d<\\min_i h_i$, the number of permutations of shape $\\lambda$ with $\\sum_i\\binom{h_i}{2}+d$ inversions is $\\binom{M}{m_1,\\ldots,m_k}p_{2(M-1)}(d)$, where $p_c(d)$ counts partitions of $d$ whose parts come in $c$ colors. With zero colors, only the empty partition is counted.",
+    "claim_note": "Machine-reviewed only. Human expert and Lean verification are pending. The paper gives the deductive proofs and documents the independent inverse-tableau census and replay.",
+    "aiUse": "OpenAI Codex (GPT-6 family, 9 December 2026) assisted with the proofs, code, exposition, independent review and publication preparation. Gemini 4 Neon independently audited the consolidated proof and replayed the two-word check. Exact Codex model variants were unavailable. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/9f6a1807f95fd90d3ea73a56af3e38d3ce36d3a1/research/ayyer-banerjee-rs-shape-inversions/v2",
     "source": "literature",
     "source_url": "https://ecajournal.haifa.ac.il/Volume2022/ECA2022_S4PP1.pdf#page=4",
     "sourceCredit": "Arvind Ayyer and Naya Banerjee, The Number of Inversions of Permutations With Fixed Shape (2022), Conjecture 2.1, p. 4",
@@ -237,14 +237,14 @@ const papers: ResearchPaper[] = [
     "assurance": "written_reviewed",
     "subject_area": "05 Combinatorics",
     "subject": "Enumerative combinatorics",
-    "importance_tier": "B",
-    "importance_reason": "The formula in Ayyer and Banerjee’s Conjecture 2.1 holds at excess one for every width with all column heights at least two.",
-    "scope": "partial",
+    "importance_tier": "A",
+    "importance_reason": "The formula proves Ayyer and Banerjee’s Conjecture 2.1 at every shape and every inversion excess in the conjectured range.",
+    "scope": "full",
     "status_before": "conjecture",
-    "remainsOpen": "The general formula at larger admissible excess remains open.",
+    "remainsOpen": "The formula covers all nonnegative inversion excesses below the shortest column height. The count at or above that height lies outside the conjecture.",
     "proofSource": "PROOF.md",
-    "keywords": "fixed-shape inversion excess, Robinson–Schensted correspondence, permutation inversions, direct-sum decomposition, colored partitions",
-    "certificateSha256": "3f840b661b54a4b4268c8e9367412378123e78246510a4ba8a09fc3093385875",
+    "keywords": "fixed-shape inversion excess, Robinson–Schensted correspondence, permutation inversions, patience sorting, colored partitions",
+    "certificateSha256": "c6771bd83b49e6e8cb7de7acf567574376d14528f7ade55b864a1a9c01b9a9b7",
     "references": [
       {
         "label": "Arvind Ayyer and Naya Banerjee, The Number of Inversions of Permutations With Fixed Shape (2022), Theorem 2.2, p. 3",
@@ -259,22 +259,30 @@ const papers: ResearchPaper[] = [
         "url": "https://arxiv.org/pdf/math/0304059v4#page=2"
       },
       {
-        "label": "C. Schensted, Longest Increasing and Decreasing Subsequences (1961), pp. 180–181",
-        "url": "https://doi.org/10.4153/CJM-1961-015-3"
+        "label": "C. Schensted, Longest Increasing and Decreasing Subsequences (1961), p. 183, Lemmas 4–5",
+        "url": "https://sites.math.washington.edu/~billey/classes/561.fall.2019/articles/schensted.1961.pdf#page=5"
       },
       {
-        "label": "Sergey Fomin, Schensted Algorithms for Dual Graded Graphs (1995), Algorithm 4.2.3 and Definition 4.2.4",
-        "url": "https://www.kurims.kyoto-u.ac.jp/EMIS/journals/JACO/Volume4_1/j3330612tm0w1m47.fulltext.pdf#page=29"
+        "label": "Alexander Burstein and Isaiah Lankham, Combinatorics of patience sorting piles (2006), Algorithm 3.1 and Theorem 3.9",
+        "url": "https://www.mat.univie.ac.at/~slc/s/s54Aburlank.pdf#page=11"
+      },
+      {
+        "label": "Michael Albert, Young classes of permutations (2012), Proposition 5, p. 54",
+        "url": "https://ajc.maths.uq.edu.au/pdf/54/ajc_v54_p049.pdf#page=6"
+      },
+      {
+        "label": "Tomás Correia, Permutations one inversion above the minimum for Robinson–Schensted shapes with column heights at least two (9 December 2026), Theorems 1–2 and Corollary 3",
+        "url": "https://doi.org/10.5281/zenodo.25002063"
       }
     ],
     "files": [
       {
-        "label": "Enumeration code and verification data",
-        "url": "https://zenodo.org/records/25002063/files/ayyer-banerjee-rs-shape-inversions-replay.tar.gz?download=1"
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/25005215/files/ayyer-banerjee-rs-shape-inversions-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/25002063/files/ayyer-banerjee-rs-shape-inversions-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25005215/files/ayyer-banerjee-rs-shape-inversions-sources.tar.gz?download=1"
       }
     ]
   },
