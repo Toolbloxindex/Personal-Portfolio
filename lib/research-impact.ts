@@ -58,6 +58,9 @@ export const MAJOR_SLUGS = new Set<string>([
   "baseilhac-gainutdinov-lemarthe-q-onsager-universal-k",
   "behrend-fischer-gangl-gog-magog-pentagons",
   "banaji-fully-open-crn-no-imaginary-eigenvalues",
+  "constantinescu-wattenhofer-k-crossing-recognition",
+  "bona-lackner-sagan-skew-merged-lis",
+  "wooltorton-brown-colbeck-mabk-randomness",
 ]);
 
 /**
@@ -205,6 +208,8 @@ export const BIOLOGY_SLUGS = new Set<string>([
 ]);
 
 export const CS_SLUGS = new Set<string>([
+  "constantinescu-wattenhofer-k-crossing-recognition",
+  "wooltorton-brown-colbeck-mabk-randomness",
   "ivanov-viola-symmetric-mod-correlation",
   "csirmaz-ingleton-region-erasure",
   "rauh-jost-unique-info-keyrate",
