@@ -31,6 +31,63 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "domokos-langi-equilibrium-robustness",
+    "title": "Exact downward robustness and strict local maximality of regular polygons with at least four sides, and the square comparison for four-stable parallelograms",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T03:50:44.296639Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24992395",
+    "summary": "Exact values and local maximality hold for regular polygons from four sides onward, and the square beats all four-stable nonsquare parallelograms.",
+    "short_description": "Exact values and local maximality hold for regular polygons from four sides onward, and the square beats all four-stable nonsquare parallelograms.",
+    "theorem": "For a homogeneous regular $n$-gon $P_n$ with $n\\ge4$, put $x=\\pi/n$. Let $r_n\\in(1,21/20)$ be the unique root there of $r_n-1=(1-\\cos(2x))r_n^3/(6n)$. Its full downward robustness is $(\\tan x-x)r_n^2/(n\\tan x)$, with the infimum over admissible convex retained bodies having fewer stable equilibria at their own centroids. Admissibility requires a piecewise smooth boundary and nondegenerate equilibria. In a Hausdorff neighborhood of $P_n$, every convex $n$-gon has $n$ stable equilibria and every nonsimilar one has strictly smaller robustness. The square has strictly greater robustness than every nonsquare homogeneous parallelogram with four nondegenerate stable equilibria.",
+    "claim_note": "Written proofs with independent AI mathematical review and exact rational checks of scalar inequalities. Human expert review and Lean formalization remain pending.",
+    "aiUse": "OpenAI Codex (GPT-6, serving variant unreported) developed the proofs, code and draft under human research direction on 9 December 2026. A separate Codex session reviewed the proofs and wrote an independent checker. Codex prepared the publication edition.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/4e5d312b6295d43ed721fa758bc7f17b5a81f06d/research/domokos-langi-equilibrium-robustness",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/1301.4031v1#page=17",
+    "sourceCredit": "Gábor Domokos and Zsolt Lángi, Definition 1 and §7.2, Conjecture 1 (2014)",
+    "result_type": "exact_values",
+    "assurance": "written_reviewed",
+    "subject_area": "52 Convex and discrete geometry",
+    "subject": "Equilibria of planar convex bodies",
+    "importance_tier": "B",
+    "importance_reason": "Gives exact regular-polygon values and proves two strict comparisons toward Domokos and Lángi’s Conjecture 1.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "Conjecture 1 remains open here for general convex bodies, including arbitrary four-stable quadrilaterals. The exact equilateral-triangle value and the three-dimensional Conjectures 3 and 4 also remain open in this work.",
+    "proofSource": "PROOF.md",
+    "keywords": "Full downward robustness, Convex geometry, Stable equilibria, Regular polygons, Centroids, Parallelograms",
+    "certificateSha256": "aaa39910dc31f9b0dfb6fa8ea88e240ccbc3bde2a26594f5b6dbc7545e6de90d",
+    "references": [
+      {
+        "label": "Domokos and Lángi, The robustness of equilibria on convex solids, Definition 1",
+        "url": "https://arxiv.org/pdf/1301.4031v1#page=4"
+      },
+      {
+        "label": "Domokos and Lángi, The robustness of equilibria on convex solids, proof of Theorem 1",
+        "url": "https://arxiv.org/pdf/1301.4031v1#page=6"
+      },
+      {
+        "label": "Domokos and Lángi, The robustness of equilibria on convex solids, §7.2, Conjecture 1",
+        "url": "https://arxiv.org/pdf/1301.4031v1#page=17"
+      },
+      {
+        "label": "Lángi and Várkonyi, Centroids and equilibrium points of convex bodies, §3.3",
+        "url": "https://arxiv.org/html/2407.19177v2#S3.SS3"
+      }
+    ],
+    "files": [
+      {
+        "label": "Numerical replay and data",
+        "url": "https://zenodo.org/records/24992395/files/domokos-langi-equilibrium-robustness-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24992395/files/domokos-langi-equilibrium-robustness-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "mann-praeger-fpf-p-group-exponent",
     "title": "Exponent five for nontrivial finite transitive 5-groups of class at most nine with all derangements of order five",
     "date": "2026-12-09",
