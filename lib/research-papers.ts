@@ -31,6 +31,63 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "chapuy-brownian-voronoi-dirichlet",
+    "title": "A computer-assisted proof of the Dirichlet(1,1,1) law for three-site Voronoi masses on the Brownian map",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T03:58:16.342439Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24992504",
+    "summary": "The three Voronoi cell masses of independent volume-sampled sites on the unit-area Brownian map are jointly uniform on the simplex.",
+    "short_description": "The three Voronoi cell masses of independent volume-sampled sites on the unit-area Brownian map are jointly uniform on the simplex.",
+    "theorem": "Let $(M,d,\\mu)$ be the unit-area Brownian map. Conditional on it, sample $X_0,X_1,X_2$ independently with law $\\mu$. Let $Y_i$ be the mass of the points strictly closer to $X_i$ than to either other site. The annealed joint law of $(Y_0,Y_1,Y_2)$ is $\\operatorname{Dirichlet}(1,1,1)$, the uniform law on the simplex. In particular, $\\mathbb E[Y_0^2]=1/6$ and $\\mathbb E[Y_0Y_1]=1/12$.",
+    "claim_note": "Written proof with independent AI review and exact computer verification of the algebra. Human expert review and Lean formalization remain outstanding.",
+    "aiUse": "OpenAI Codex (9 December 2026) derived the proof, wrote and ran the exact-arithmetic programs, and prepared the exposition. A separate Codex session independently reviewed the argument, replayed the exact arithmetic, and produced independent scheme enumeration and quadrature checks. A further Codex session prepared the preprint and website summary.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/137c4f6d572babffbf9396118f121a8c660be6c4/research/chapuy-brownian-voronoi-dirichlet",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/1603.07714v2#page=4",
+    "sourceCredit": "Guillaume Chapuy, Conjecture 4, arXiv p. 4",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "60 Probability theory and stochastic processes",
+    "subject": "Random geometry and planar maps",
+    "importance_tier": "B",
+    "importance_reason": "Proves the full three-site joint mass law on the Brownian map, the genus-zero, three-site case of Guillaume Chapuy’s Conjecture 4.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The theorem settles the planar three-site case. Chapuy’s conjecture for four or more planar sites and for positive genus remains open in the literature searched.",
+    "proofSource": "PROOF.md",
+    "keywords": "Brownian map, Voronoi cell volumes, Dirichlet distribution, Green functions, planar maps",
+    "certificateSha256": "6d16a008d538f2bb9a3315b908212fa50c6c68d49a968fd86f491cdf3cdb9ca3",
+    "references": [
+      {
+        "label": "Guillaume Chapuy (2019), Theorem 3 and Conjecture 4",
+        "url": "https://arxiv.org/pdf/1603.07714v2#page=4"
+      },
+      {
+        "label": "Emmanuel Guitter (2017), Eq. (17), §4.3, and Appendices A and C",
+        "url": "https://arxiv.org/abs/1703.02781v1"
+      },
+      {
+        "label": "Zhenyao Sun (2026), critical limit, Theorem 1.1 and Proposition 2.2",
+        "url": "https://arxiv.org/abs/2610.25322v1"
+      },
+      {
+        "label": "Zhenyao Sun (2026), volume-transform representation, Theorem 1.1 and Lemma 2.2",
+        "url": "https://arxiv.org/abs/2610.34255v1"
+      }
+    ],
+    "files": [
+      {
+        "label": "Verification replay",
+        "url": "https://zenodo.org/records/24992504/files/chapuy-brownian-voronoi-dirichlet-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24992504/files/chapuy-brownian-voronoi-dirichlet-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "speyer-sutton-bihook-specht",
     "title": "Degree-two dual numbers for equal-charge row and column Specht modules of two hooks of shape (e+1, 1^e)",
     "date": "2026-12-09",
