@@ -31,6 +31,63 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "banuelos-kim-discrete-riesz-norms",
+    "title": "Exact ℓ² norms and maximizing frequencies of sampled diagonal Riesz-transform differences",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T00:48:20.488402Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24989970",
+    "summary": "The exact square-summable norm of the sampled diagonal Riesz-transform difference occurs at two half-period frequencies and grows with dimension.",
+    "short_description": "The exact square-summable norm of the sampled diagonal Riesz-transform difference occurs at two half-period frequencies and grows with dimension.",
+    "theorem": "For every integer $d\\ge 2$, let $T_d$ be convolution on $\\mathbb Z^d$ with $\\Gamma(d/2+1)(n_1^2-n_2^2)/(\\pi^{d/2}|n|^{d+2})$ for $n\\ne 0$, and zero coefficient at the origin. Put $A(t,x)=\\sum_{n\\in\\mathbb Z} e^{-tn^2}e^{inx}$, $q(t)=A(t,0)$ and $h(t)=\\sqrt{t/\\pi}\\,q(t)$ for $t>0$. Then\n$$\n\\|T_d\\|_{\\ell^2\\to\\ell^2}\n=1+\\int_0^\\infty (h(t)^d)'\\left(1-\\frac{A(t,\\pi)}{q(t)}\\right)dt>1.\n$$\nThis norm strictly increases with $d$. Off the origin, the continuous representative of the absolute Fourier multiplier reaches its maximum exactly at $(0,\\pi,0,\\ldots,0)$ and $(\\pi,0,0,\\ldots,0)$ modulo $2\\pi$. Permuting the two selected coordinates gives the corresponding result for any diagonal difference.",
+    "claim_note": "Written analytic proof with independent AI mathematical review.",
+    "aiUse": "OpenAI Codex developed the proof, code and exposition. Gemini 4 Neon independently reviewed the analytic argument and cross-checked the multiplier with separate numerical code.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/f1ef073b447d07ced1935accd830835efa385216/research/banuelos-kim-discrete-riesz-norms",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/2504.18739v2#page=6",
+    "sourceCredit": "Rodrigo Bañuelos and Daesung Kim, Conjecture 1.4, equation (1.23) (2026)",
+    "result_type": "exact_values",
+    "assurance": "written_reviewed",
+    "subject_area": "42 Harmonic analysis",
+    "subject": "Discrete Fourier multipliers",
+    "importance_tier": "B",
+    "importance_reason": "Determines the exact norm and maximizing frequencies in every dimension, sharpening the bounds of Tang and Xu.",
+    "scope": "full",
+    "status_before": "open_problem",
+    "remainsOpen": "Human specialist review and Lean formalization remain pending. The theorem covers the directly sampled diagonal difference on square-summable sequences. Exact norms for other exponents and for the sampled off-diagonal transform lie outside its scope.",
+    "proofSource": "PROOF.md",
+    "keywords": "Discrete Riesz transforms, Fourier multipliers, Jacobi theta functions, Harmonic analysis",
+    "certificateSha256": "b662ecf5a2fbae212d48fa75d58f049912a981dc5885484b64f45595ae1e2d6e",
+    "references": [
+      {
+        "label": "Bañuelos and Kim (2026), Theorem 1.1 and Conjecture 1.4, equation (1.23)",
+        "url": "https://arxiv.org/pdf/2504.18739v2#page=6"
+      },
+      {
+        "label": "Tang and Xu (2026), Theorem 1.4",
+        "url": "https://arxiv.org/pdf/2609.09770v1#page=6"
+      },
+      {
+        "label": "Tang and Xu (2026), §5.2, half-period lower bound",
+        "url": "https://arxiv.org/pdf/2609.09770v1#page=21"
+      },
+      {
+        "label": "Walker (2012), equation (4), Jacobi product",
+        "url": "https://doi.org/10.6028/jres.117.017"
+      }
+    ],
+    "files": [
+      {
+        "label": "Numerical replay and data",
+        "url": "https://zenodo.org/records/24989970/files/banuelos-kim-discrete-riesz-norms-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24989970/files/banuelos-kim-discrete-riesz-norms-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "andruskiewitsch-post-nichols-noetherian",
     "title": "Exponential growth of both order-two Cartan A2 pre-Nichols covers",
     "date": "2026-12-09",
