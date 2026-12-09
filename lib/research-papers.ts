@@ -31,6 +31,67 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "rauh-jost-unique-info-keyrate",
+    "title": "Positive unique information at zero two-way secret-key rate: a computer-assisted ternary counterexample family",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T02:40:46.347445Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24991411",
+    "summary": "An interval of full-support ternary sources has zero two-way secret-key rate and unique information above 0.0000008 bits per sample.",
+    "short_description": "An interval of full-support ternary sources has zero two-way secret-key rate and unique information above 0.0000008 bits per sample.",
+    "theorem": "There is an explicit strictly positive rational law of $S,Y,Z$ on $\\{0,1,2\\}^3$. For every $0\\le t\\le1/1000$, replace $Z$ by an independent uniform trit with probability $t$ to produce $Z_t$. Then $S_\\leftrightarrow(S;Y\\Vert Z_t)=0$, while the minimum of $I_Q(S;Y\\mid Z_t)$ over laws $Q$ with the original $SY$ and $SZ_t$ marginals exceeds $80/10^8$ bits per sample. Distinct rational $t$ give distinct full-support rational laws. A second full-support ternary source has zero rate and positive unique information and factors both the actual and auxiliary channels through a common ternary latent variable. A six-symbol rational source has zero rate and unique information above $40/10^8$ bits per sample in both directions.",
+    "claim_note": "Written proof with independent AI mathematical review and independent exact-arithmetic replay. Human specialist review and Lean formalization remain pending.",
+    "aiUse": "OpenAI Codex (GPT-6, serving variant unspecified, 9 December 2026) assisted with discovery, proof, certification and drafting. A separate Codex session reviewed the proof and novelty and independently verified the finite inequalities. Google Gemini supplied an additional independent exact check. A further Codex session prepared the preprint and website summary.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/b5921edc6fc38ba9b802bcb818d6baa92c6219f6/research/rauh-jost-unique-info-keyrate",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/1901.08007#page=5",
+    "sourceCredit": "Johannes Rauh, Pradeep Kr. Banerjee, Eckehard Olbrich and Jürgen Jost, Conjecture 8, p. 5 (2019)",
+    "result_type": "disproof_counterexample",
+    "assurance": "written_reviewed",
+    "subject_area": "94 Information and communication",
+    "subject": "Information theory",
+    "importance_tier": "A",
+    "importance_reason": "A full-support ternary interval with zero two-way secret-key rate and fixed-marginal unique information above 80/100000000 bits per sample refutes Rauh, Banerjee, Olbrich and Jost’s Conjecture 8.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "The counterexamples resolve the universal conjecture in the passive, independent-sample source model with authenticated public discussion. They do not characterize all laws with zero key rate.",
+    "proofSource": "PROOF.md",
+    "keywords": "unique information, secret-key agreement, less-noisy order, partial information decomposition, information theory",
+    "certificateSha256": "5ad55dc4105c4ece41de8866d4a7977e7dff804595f2334a0fbdcec19131d36b",
+    "references": [
+      {
+        "label": "Johannes Rauh, Pradeep Kr. Banerjee, Eckehard Olbrich and Jürgen Jost (2019), Conjecture 8, p. 5",
+        "url": "https://arxiv.org/pdf/1901.08007#page=5"
+      },
+      {
+        "label": "Nils Bertschinger, Johannes Rauh, Eckehard Olbrich, Jürgen Jost and Nihat Ay (2014), §2 and Lemma 6",
+        "url": "https://www.mdpi.com/1099-4300/16/4/2161"
+      },
+      {
+        "label": "Amin Gohari, Onur Günlü and Gerhard Kramer (2020), Appendix A, Proposition 1",
+        "url": "https://arxiv.org/pdf/1709.05174v7#page=33"
+      },
+      {
+        "label": "Pradeep Kr. Banerjee (2025), §5.5, Conjecture 1",
+        "url": "https://www.mdpi.com/1099-4300/27/1/29"
+      },
+      {
+        "label": "Jef Pauwels, Nicolas Gisin and Renato Renner (2026), Theorem 1, Table 1 and Appendix C",
+        "url": "https://arxiv.org/html/2607.25838v2"
+      }
+    ],
+    "files": [
+      {
+        "label": "Exact verification replay",
+        "url": "https://zenodo.org/records/24991411/files/rauh-jost-unique-info-keyrate-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24991411/files/rauh-jost-unique-info-keyrate-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "joshi-shiu-crnt-nondegeneracy",
     "title": "Equality of finite positive and nondegenerate steady-state capacities in mass-action networks with at least two species, one conservation law, and at most one more distinct reactant than species",
     "date": "2026-12-09",
