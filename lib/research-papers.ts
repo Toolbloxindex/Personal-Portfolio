@@ -31,6 +31,79 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "wyderka-guhne-sector-length-binomial",
+    "title": "Linear bounds for Pauli sector thresholds and the exact fourth-order threshold of eight qubits",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T13:20:55.597215Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25012788",
+    "summary": "The universal Pauli sector threshold grows linearly with the order, equals eight at order four and is at most thirteen at order six.",
+    "short_description": "The universal Pauli sector threshold grows linearly with the order, equals eight at order four and is at most thirteen at order six.",
+    "theorem": "For an (n)-qubit density matrix (\nho), let (A_k(\nho)) be the sum of squared expectations of all Pauli strings with exactly (k) nonidentity factors. Let (n_0(k)) be the least size from which (A_k(\nho)le\binom{n}{k}) holds for every state at every (nge n_0(k)). For every integer (kge2),\n$$\n2k-1le n_0(k)le4k-5.\n$$\nThe fourth-sector threshold is exactly (n_0(4)=8), and the sixth-sector threshold satisfies (n_0(6)le13).",
+    "claim_note": "Written proof with independent AI mathematical review and exact rational certificate checks. Human expert review and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6) developed the proof, searched the literature and wrote the exposition and checks on 9 December 2026. A separate Codex (GPT-6) session independently reviewed the proofs, checked the literature and wrote and ran a separate exact replay. Another Codex session prepared the paper and release. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/8c59afc54e1eb2e6688dcbb9806b1c7e9f4edf2d/research/wyderka-guhne-sector-length-binomial",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/html/2507.12680v2#S5.SS3",
+    "sourceCredit": "Eduardo Serrano-Ensástiga, Olivier Giraud and John Martin, §V.3 after Theorem 2 (2026).",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "81 Quantum theory",
+    "subject": "Quantum information and correlations",
+    "importance_tier": "B",
+    "importance_reason": "The paper determines the exact fourth-sector threshold, proves linear estimates in every order and gives a sufficient threshold of thirteen at order six.",
+    "scope": "full",
+    "status_before": "open_problem",
+    "remainsOpen": "The bounds apply to every density matrix. The exact threshold at order six and the general exact threshold function remain open.",
+    "proofSource": "PROOF.md",
+    "keywords": "Pauli sector thresholds, quantum correlations, Lovasz theta function, nonbinary Johnson scheme",
+    "certificateSha256": "c7522a543348057a2ef7fe15d47c4c0c8445bb0eaff18df66255e4de81c26f2e",
+    "references": [
+      {
+        "label": "Wyderka and Gühne, Conjecture 6, PDF p. 7",
+        "url": "https://arxiv.org/pdf/1905.06928v3#page=7"
+      },
+      {
+        "label": "Wyderka and Gühne, Lemma 1 and Proposition 2",
+        "url": "https://arxiv.org/pdf/1905.06928v3#page=4"
+      },
+      {
+        "label": "Anschuetz, Chen, Kiani and King, Theorem B.1 in the August 2024 preprint",
+        "url": "https://arxiv.org/html/2408.15699v1"
+      },
+      {
+        "label": "Anschuetz, Chen, Kiani and King, published supplement, Proposition II.1 and §§II.B–II.C",
+        "url": "https://journals.aps.org/prl/supplemental/10.1103/cbqf-d24r/supp.pdf#page=3"
+      },
+      {
+        "label": "Serrano-Ensástiga, Giraud and Martin, §V.3 after Theorem 2 and Table 3",
+        "url": "https://arxiv.org/html/2507.12680v2#S5.SS3"
+      },
+      {
+        "label": "Serrano-Ensástiga, Giraud and Martin, Eq. (135)",
+        "url": "https://arxiv.org/html/2507.12680v2#A5"
+      },
+      {
+        "label": "Tarnanen, Aaltonen and Goethals, pp. 279–285",
+        "url": "https://doi.org/10.1016/S0195-6698(85)80039-1"
+      },
+      {
+        "label": "Bannai, Kurihara, Zhao and Zhu, §3.2, Eq. (3.8)",
+        "url": "https://arxiv.org/html/2403.05169v1#S3.SS2"
+      }
+    ],
+    "files": [
+      {
+        "label": "Computational replay",
+        "url": "https://zenodo.org/records/25012788/files/wyderka-guhne-sector-length-binomial-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/25012788/files/wyderka-guhne-sector-length-binomial-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "baseilhac-gainutdinov-lemarthe-q-onsager-universal-k",
     "title": "Determinant-normalized spin-one-half evaluation of an existing universal K-matrix for the centrally extended q-Onsager algebra",
     "date": "2026-12-09",
