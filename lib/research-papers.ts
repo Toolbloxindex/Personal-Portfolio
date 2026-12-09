@@ -31,6 +31,87 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "stanley-zanello-gorenstein-interval",
+    "title": "Middle-entry intervals with a prescribed deficit in Gorenstein Hilbert functions",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T01:57:16.456516Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24990826",
+    "summary": "A prescribed-deficit theorem fills middle-entry intervals of Gorenstein Hilbert functions, including nonunimodal lower endpoints.",
+    "short_description": "A prescribed-deficit theorem fills middle-entry intervals of Gorenstein Hilbert functions, including nonunimodal lower endpoints.",
+    "theorem": "Let $e\\ge6$ be the socle degree, $d=\\lfloor e/2\\rfloor$, and $r\\ge1$ the codimension of a standard graded Artinian Gorenstein algebra. Write $N_i(s)=\\binom{s+i-1}{i}$. Prescribe $h_i=N_i(r)$ for $0\\le i<d-1$ and $h_{d-1}=a=N_{d-1}(r)-c$, with $0\\le c\\le r-1$, and fix the upper half by symmetry. Set $U=N_d(r)-cr+\\binom{c}{2}$. Over an algebraically closed characteristic-zero field, if $N_d(r-c)\\ge a$, every attainable middle entry $b=h_d$ extends to the full integer interval $[b,U]$. In odd socle degree the two middle entries vary together. Over every characteristic-zero field all entries in $[a,U]$ occur. If a standard graded Artinian Gorenstein algebra of the same socle degree and codimension $s$ has middle drop $\\delta=h_{d-1}-h_d>0$, then for $r\\ge s+1$ the attainable entries contain $[a-\\delta\\lfloor(r-1)/s\\rfloor,U]$ for every allowed $c$. One can take $s=3+\\binom{e+1}{2}$ and $\\delta=e-2d+1$.",
+    "claim_note": "Written proofs with independent AI mathematical review and exact rational rank checks of examples. Human specialist review and Lean formalization are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, December 2026) developed the written proofs, replay code and exposition. A separate Codex session reviewed the proofs and implemented independent rank checks. Codex prepared the preprint and website summary.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/419e70b23b4d41bb4c68d8503452dad6369135e9/research/stanley-zanello-gorenstein-interval",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/1804.08745v2#page=2",
+    "sourceCredit": "Sung Gi Park, Richard P. Stanley and Fabrizio Zanello, Conjecture 1.1 (2019), first posed by Zanello in Conjecture 1.1(ii) (2007 preprint)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "13 Commutative algebra",
+    "subject": "Artinian Gorenstein algebras",
+    "importance_tier": "B",
+    "importance_reason": "The middle-direction interval assertion holds for the stated near-maximal profiles, including nonunimodal lower endpoints.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The Gorenstein Interval Conjecture remains open in general. Closure from every attainable middle value is proved under a binomial condition over algebraically closed characteristic-zero fields. The existence bands hold over every characteristic-zero field.",
+    "proofSource": "PROOF.md",
+    "keywords": "Gorenstein Interval Conjecture, Hilbert functions, apolarity, Artinian Gorenstein algebras, catalecticants",
+    "certificateSha256": "7d07a838ae5fdb21b1771cc1b5389d8f823a53fef860c2214fc6abdaeeba819b",
+    "references": [
+      {
+        "label": "Fabrizio Zanello, Conjecture 1.1(ii) (2007 preprint)",
+        "url": "https://arxiv.org/pdf/0705.0806v2#page=3"
+      },
+      {
+        "label": "Fabrizio Zanello, Theorem 2.3(i)–(ii) (2009)",
+        "url": "https://arxiv.org/pdf/0705.0806v2#page=6"
+      },
+      {
+        "label": "Sung Gi Park, Richard P. Stanley and Fabrizio Zanello, Conjecture 1.1 (2019)",
+        "url": "https://arxiv.org/pdf/1804.08745v2#page=2"
+      },
+      {
+        "label": "Park, Stanley and Zanello, Corollary 3.5 (2019)",
+        "url": "https://arxiv.org/pdf/1804.08745v2#page=6"
+      },
+      {
+        "label": "Tadahito Harima, Theorem 1.2 (1995)",
+        "url": "https://doi.org/10.1090/S0002-9939-1995-1307527-7"
+      },
+      {
+        "label": "Juan C. Migliore and Uwe Nagel, Theorem 1.1 (2001 preprint)",
+        "url": "https://arxiv.org/pdf/math/0103197v1#page=3"
+      },
+      {
+        "label": "Anthony Iarrobino, Lemma 2.1 and Theorem 2.2 (2004 preprint)",
+        "url": "https://arxiv.org/pdf/math/0412361v1#page=6"
+      },
+      {
+        "label": "Lenin Bezerra, Rodrigo Gondim, Giovanna Ilardi and Giuseppe Zappalà, Definition 2.2 and Proposition 2.3 (2024 issue)",
+        "url": "https://doi.org/10.1007/s13398-023-01523-6"
+      },
+      {
+        "label": "The Stacks Project, Lemma 10.60.13",
+        "url": "https://stacks.math.columbia.edu/tag/00KW"
+      },
+      {
+        "label": "The Stacks Project, Theorem 10.34.1",
+        "url": "https://stacks.math.columbia.edu/tag/00FV"
+      }
+    ],
+    "files": [
+      {
+        "label": "Exact rank replay",
+        "url": "https://zenodo.org/records/24990826/files/stanley-zanello-gorenstein-interval-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24990826/files/stanley-zanello-gorenstein-interval-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "insko-yong-peterson-tangent-cone",
     "title": "Completed local rings on two-block cells of complex Peterson varieties",
     "date": "2026-12-09",
