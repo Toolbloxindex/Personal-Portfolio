@@ -31,6 +31,75 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "kalfagianni-tran-strong-slope",
+    "title": "The unique nonintegral boundary slope and its Euler spectrum in a family of mixed-parity pretzel knots",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T04:12:26.146255Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24992791",
+    "summary": "For a family of mixed-parity pretzel knots, every essential surface at the unique nonintegral slope has the same Euler characteristic per sheet.",
+    "short_description": "For a family of mixed-parity pretzel knots, every essential surface at the unique nonintegral slope has the same Euler characteristic per sheet.",
+    "theorem": "Let $r,c\\ge3$ be odd and $b\\ge2$ even. Put $B=b-1$, $C=c-1$ and $H=BC/(B+C)$. If $r-1>H$, $r>\\min(B,C)$ and $B+C\\nmid2C^2$, then $P(-r,b,c)$ has unique nonintegral finite boundary slope $R=2C^2/(B+C)$, and every essential surface at $R$ has Euler characteristic per sheet $2-r$. The maximum degree of the zero-framed unreduced colored Jones polynomial has sole Jones slope $R$. Twice its linear coefficient equals $2-r$ except on colors divisible by $(B+C)/\\gcd(B,C)$, where it equals $2-r-2\\min(B,C)/(B+C)$. This proves the maximum-degree assertion of Kalfagianni and Tran on this family. The exceptional colors fail Lee and van der Veen’s residue-by-residue condition.",
+    "claim_note": "Symbolic proof with independent AI review and supplementary exact finite checks. Human specialist review and Lean kernel verification remain outstanding.",
+    "aiUse": "OpenAI Codex (GPT-6, December 2026) developed the proof, wrote and ran the finite checks, and prepared the manuscript and website summary. Gemini 4 Neon independently reviewed the proof, attribution and scope and ran separate computations.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/182e7ca9f4b30d62ffe4bbb459f1e3580ed59dfc/research/kalfagianni-tran-strong-slope",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/2006.01303v1#page=4",
+    "sourceCredit": "Christine Ruey Shan Lee and Roland van der Veen, Theorem 1.3 and Example 1.1 (2021)",
+    "result_type": "exact_values",
+    "assurance": "written_reviewed",
+    "subject_area": "57 Manifolds and cell complexes",
+    "subject": "Knot theory and quantum topology",
+    "importance_tier": "B",
+    "importance_reason": "Classifies the complete Euler characteristic spectrum at the unique nonintegral boundary slope across an infinite three-parameter pretzel family, explaining the periodic mismatch identified by Lee and van der Veen.",
+    "scope": "full",
+    "status_before": "open_problem",
+    "remainsOpen": "Kalfagianni and Tran’s Strong Slope Conjecture remains open for general knots.",
+    "proofSource": "PROOF.md",
+    "keywords": "pretzel knots, boundary slopes, essential surfaces, colored Jones polynomial, Strong Slope Conjecture",
+    "certificateSha256": "588d7438715d67f3759d947e7a84f216df93c740ddc774802ff20c9682212537",
+    "references": [
+      {
+        "label": "Lee and van der Veen, Theorem 1.3, Example 1.1 and following paragraph",
+        "url": "https://arxiv.org/pdf/2006.01303v1#page=4"
+      },
+      {
+        "label": "Kalfagianni and Tran, Conjecture 1.6",
+        "url": "https://nyjm.albany.edu/j/2015/21-41v.pdf#page=4"
+      },
+      {
+        "label": "Lee and van der Veen, Conjecture 1.4(b)",
+        "url": "https://nyjm.albany.edu/j/2016/22-59v.pdf#page=4"
+      },
+      {
+        "label": "Baker, Motegi and Takata, credit to Christine Lee, p. 679",
+        "url": "https://nyjm.albany.edu/j/2021/27-26v.pdf#page=4"
+      },
+      {
+        "label": "Hatcher and Oertel, §1, Proposition 1.1",
+        "url": "https://pi.math.cornell.edu/~hatcher/Papers/MontesinosKnots.pdf#page=7"
+      },
+      {
+        "label": "Ichihara and Mizushima, §3, Equations (3.1), (3.2) and (3.5)",
+        "url": "https://arxiv.org/pdf/math/0503190v3#page=10"
+      },
+      {
+        "label": "Garoufalidis, §4.7, Equation (25)",
+        "url": "https://guests.mpim-bonn.mpg.de/stavros/publications/printed/the_jones_slopes_of_a_knot.pdf#page=22"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24992791/files/kalfagianni-tran-strong-slope-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24992791/files/kalfagianni-tran-strong-slope-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "chapuy-brownian-voronoi-dirichlet",
     "title": "A computer-assisted proof of the Dirichlet(1,1,1) law for three-site Voronoi masses on the Brownian map",
     "date": "2026-12-09",
