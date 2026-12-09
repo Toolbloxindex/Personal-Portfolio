@@ -31,6 +31,71 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "bona-lackner-sagan-skew-merged-lis",
+    "title": "Strict log-concavity of the longest increasing subsequence distribution of skew-merged permutations",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T16:59:36.566845Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25018800",
+    "summary": "For every size, the counts of skew-merged permutations by longest increasing subsequence length are strictly log-concave.",
+    "short_description": "For every size, the counts of skew-merged permutations by longest increasing subsequence length are strictly log-concave.",
+    "theorem": "Let $s_{n,k}$ count permutations of $[n]$ that can be partitioned into one increasing and one decreasing subsequence and whose longest increasing subsequence has length $k$. For every $n\\ge1$ and $2\\le k\\le n-1$, we prove $s_{n,k}^2>s_{n,k-1}s_{n,k+1}$.",
+    "claim_note": "The written proof was independently reviewed by Gemini 4 Neon. Human expert review and full Lean formalization are pending. Lean checks the auxiliary correction bound and the final elementary comparison under explicit hypotheses. The all-length enumeration and coefficient derivation are written proofs. Exact Python replay checks the formula against direct enumeration through length 10 and all 19,701 interior inequalities through length 200.",
+    "aiUse": "OpenAI Codex (GPT-6, 9 December 2026) developed the proof, replay code and exposition and prepared the publication. Gemini 4 Neon independently reviewed the mathematics and ran separately implemented exact checks. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/5748aab6cc422ad2e3e6353ddf5b06ed1722dda2/research/bona-lackner-sagan-skew-merged-lis",
+    "source": "literature",
+    "source_url": "https://users.math.msu.edu/users/bsagan/Papers/Old/lis%20jour.pdf#page=9",
+    "sourceCredit": "Miklós Bóna, Marie-Louise Lackner and Bruce E. Sagan, Longest Increasing Subsequences and Log Concavity, Conjecture 3.3, p. 541 (2017)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "05 Combinatorics",
+    "subject": "Enumerative combinatorics",
+    "importance_tier": "A",
+    "importance_reason": "The strict inequalities establish Bóna, Lackner and Sagan’s Conjecture 3.3 for every length and every interior index.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "The theorem covers every positive length and every interior index in Conjecture 3.3.",
+    "proofSource": "PROOF.md",
+    "keywords": "skew-merged permutations, longest increasing subsequence, strict log-concavity, pattern avoidance, hypergeometric distribution",
+    "certificateSha256": "7f7f9f8a255f15d236669b7631ce12f3f73f2c1eccc06789e3dc02aac36dd7b4",
+    "references": [
+      {
+        "label": "Miklós Bóna, Marie-Louise Lackner and Bruce E. Sagan, Conjecture 3.3, p. 541 (2017)",
+        "url": "https://users.math.msu.edu/users/bsagan/Papers/Old/lis%20jour.pdf#page=9"
+      },
+      {
+        "label": "Bóna, Lackner and Sagan, Conjecture 3.3, p. 7 (2015 preprint)",
+        "url": "https://arxiv.org/pdf/1511.08653v1#page=7"
+      },
+      {
+        "label": "Zvezdelina E. Stankova, Forbidden subsequences (1994), skew-merged characterization",
+        "url": "https://doi.org/10.1016/0012-365X(94)90242-9"
+      },
+      {
+        "label": "M. D. Atkinson, Theorem 2 and Lemmas 8–9 (1998)",
+        "url": "https://doi.org/10.37236/1344"
+      },
+      {
+        "label": "Volker Strehl, comment to Atkinson, equations (1)–(2) (1998)",
+        "url": "https://www.combinatorics.org/ojs/index.php/eljc/article/download/v5i1r6/comment/#page=1"
+      },
+      {
+        "label": "C. Schensted, Longest Increasing and Decreasing Subsequences (1961), pp. 180–181",
+        "url": "https://doi.org/10.4153/CJM-1961-015-3"
+      }
+    ],
+    "files": [
+      {
+        "label": "Verification code and exact data",
+        "url": "https://zenodo.org/records/25018800/files/bona-lackner-sagan-skew-merged-lis-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/25018800/files/bona-lackner-sagan-skew-merged-lis-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "banaji-fully-open-crn-no-imaginary-eigenvalues",
     "title": "Positive hyperbolic periodic orbits in fully open reaction paths with everywhere Hurwitz Jacobians",
     "date": "2026-12-09",
