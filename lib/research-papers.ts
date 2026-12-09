@@ -31,6 +31,63 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "himelfarb-schwartz-dual-melas-poisson",
+    "title": "Exact maxima for cyclic zero windows of length at least the field degree in nonzero binary dual Melas codewords",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T04:28:50.037666Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24993011",
+    "summary": "An exact formula gives the largest cyclic zero-window count in a nonzero binary dual Melas codeword, with a sharp two-term asymptotic.",
+    "short_description": "An exact formula gives the largest cyclic zero-window count in a nonzero binary dual Melas codeword, with a sharp two-term asymptotic.",
+    "theorem": "Let $k\\ge3$ be the field extension degree and $k+s$ the cyclic window length, where $0\\le s<k$. Put $m=k-s$. Over nonzero binary dual Melas codewords the maximum multiplicity of the zero window is $H(m)=\\max (m-\\sum_R d_R e_R)\\prod_R(1+e_R)$, where the maximum runs over nonnegative integer exponents $e_R$ with $\\sum_R d_R e_R<m$. Each $R$ is an unordered pair of distinct monic reciprocal irreducibles with nonzero constant coefficient, of common degree $d_R$. As $N=m-1$ tends to infinity, write $J=\\log_2 N$ and $\\theta=\\lceil J\\rceil-J$. Then $\\log_2 H(m)=N/J+(2^\\theta-\\theta)N/J^2+O(N/J^3)$ uniformly in the choice of primitive element. A length-$k$ pattern satisfying a nontrivial binary recurrence of order at most $s$ occurs at most $2^s H(k+s)$ times in any nonzero word.",
+    "claim_note": "Written proof with independent AI review and exact finite checks of 52 maxima. Human specialist review and Lean kernel verification remain outstanding.",
+    "aiUse": "OpenAI Codex (December 2026) developed the reductions and proof, wrote and ran the finite checks, and prepared the manuscript and website summary. A separate OpenAI Codex session independently reviewed the proof and ran separate computations.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/1170921f46641441ccf53ea896df312624005110/research/himelfarb-schwartz-dual-melas-poisson",
+    "source": "literature",
+    "source_url": "https://arxiv.org/html/2610.38017v1#S3.SS1",
+    "sourceCredit": "Gabriel Sac Himelfarb and Moshe Schwartz, Theorem 19 and Conjecture 22 (2026)",
+    "result_type": "exact_values",
+    "assurance": "written_reviewed",
+    "subject_area": "94 Information and communication, circuits",
+    "subject": "Coding theory and finite fields",
+    "importance_tier": "B",
+    "importance_reason": "Determines the exact maximum and its periodic second-order term for cyclic zero windows. It gives the sharp constant in this case of the pattern-count conjecture.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The upper bound in Conjecture 22 of Sac Himelfarb and Schwartz remains open for arbitrary patterns.",
+    "proofSource": "PROOF.md",
+    "keywords": "dual Melas codes, cyclic zero windows, reciprocal polynomials, finite fields, pattern multiplicity",
+    "certificateSha256": "29087959521faaeb5ed5f00231fda01b310680d993ddd78d01493eea30e3ae9a",
+    "references": [
+      {
+        "label": "Sac Himelfarb and Schwartz, Theorem 12, Lemma 18, Theorems 19 and 23, Conjecture 22 and Corollary 24",
+        "url": "https://arxiv.org/html/2610.38017v1#S3.SS1"
+      },
+      {
+        "label": "Niedbala Giraudin, Lemma 2 and Proposition 5",
+        "url": "https://hexagonmath.org/pdf/2611.00246v1"
+      },
+      {
+        "label": "Berman and Roth, Theorem 4",
+        "url": "https://arxiv.org/abs/2004.03058v2"
+      },
+      {
+        "label": "Afshar, Theorems 2–3",
+        "url": "https://doi.org/10.1007/s11139-020-00299-2"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24993011/files/himelfarb-schwartz-dual-melas-poisson-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24993011/files/himelfarb-schwartz-dual-melas-poisson-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "shigechi-two-boundary-tl-ground-state",
     "title": "Ground-state sum rules at bulk parameter one for Shigechi’s two-boundary Temperley–Lieb Hamiltonian",
     "date": "2026-12-09",
