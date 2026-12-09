@@ -31,6 +31,67 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "amarilli-paperman-constrained-shuffle-finite-star",
+    "title": "NP-completeness of constrained shuffle for finite stars with an occurring letter and no positive pure power of that letter",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T18:27:42.816872Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25021105",
+    "summary": "Constrained shuffle is NP-complete for a fixed finite star if a letter occurs in a generator and no generator is a positive power of that letter.",
+    "short_description": "Constrained shuffle is NP-complete for a fixed finite star if a letter occurs in a generator and no generator is a positive power of that letter.",
+    "theorem": "Let $A$ be a finite alphabet and $F\\subseteq A^*$ a finite language. Suppose some letter $a\\in A$ occurs in a word of $F$ and $F\\cap a^+=\\varnothing$. For this fixed $F$, deciding whether a tuple of words over $A$ has a shuffle in $F^*$ is NP-complete under polynomial-time many-one reductions.",
+    "claim_note": "Machine-reviewed only. Lean 4.33.1 kernel-checks the indexed reduction equivalence and emitted length. The complexity-theoretic wrapper and constant-scale refinement were checked in prose. Human specialist review and full formalization of the complexity claim remain pending.",
+    "aiUse": "OpenAI Codex (GPT-6, December 2026) audited the reduction, developed the Lean and Python artifacts, and prepared the exposition. A separate Codex session produced an independent mathematical audit, independent exact checks, and a Lean replay. Gemini 4 Neon performed an independent cross-family mathematical audit and ran Lean 4.33.1 directly on the reduction source. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/17c40e9a59a60f87610f631e2acf3ef235edb7d8/research/amarilli-paperman-constrained-shuffle-finite-star",
+    "source": "literature",
+    "source_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol107-icalp2018/LIPIcs.ICALP.2018.115/LIPIcs.ICALP.2018.115.pdf#page=6",
+    "sourceCredit": "Antoine Amarilli and Charles Paperman, Conjecture 3.10 (2018), p. 115:6",
+    "result_type": "proof_of_conjecture",
+    "assurance": "lean_partial",
+    "subject_area": "68 Computer science",
+    "subject": "Computational complexity",
+    "importance_tier": "A",
+    "importance_reason": "Proves Amarilli and Paperman’s Conjecture 3.10 for every fixed finite generator set satisfying the letter condition.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "The broader dichotomy for arbitrary fixed regular languages in Conjecture 2.3 remains outside the theorem.",
+    "proofSource": "PROOF.md",
+    "keywords": "constrained shuffle, regular languages, NP-completeness, Kleene star, constrained topological sorting",
+    "certificateSha256": "5d3cfaf7919f00aab4acc95134aac85ab0322f5b017adb1f3f114371c0698210",
+    "references": [
+      {
+        "label": "Amarilli and Paperman (2018), Conjecture 3.10, p. 115:6",
+        "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol107-icalp2018/LIPIcs.ICALP.2018.115/LIPIcs.ICALP.2018.115.pdf#page=6"
+      },
+      {
+        "label": "Amarilli and Paperman, problem list, Hardness results",
+        "url": "https://paperman.name/prob/dag_page/main.html#hardness-results"
+      },
+      {
+        "label": "Warmuth and Haussler (1984), Lemmas 3.1(ii) and 3.2 and Theorem 3.1",
+        "url": "https://doi.org/10.1016/0022-0000(84)90018-7"
+      },
+      {
+        "label": "Garey and Johnson (1975), source hardness",
+        "url": "https://doi.org/10.1137/0204035"
+      },
+      {
+        "label": "Garey and Johnson (1979), Section 4.2, Theorem 4.4",
+        "url": "https://perso.limos.fr/~palafour/PAPERS/PDF/Garey-Johnson79.pdf#page=55"
+      }
+    ],
+    "files": [
+      {
+        "label": "Lean and finite verification replay",
+        "url": "https://zenodo.org/records/25021105/files/finite-star-shuffle-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/25021105/files/finite-star-shuffle-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "reiner-saliola-welker-symmetrized-shuffling-commutativity",
     "title": "Commutativity classification for symmetrized shuffling operators with a hook operand",
     "date": "2026-12-09",
