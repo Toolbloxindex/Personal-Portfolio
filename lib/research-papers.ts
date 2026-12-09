@@ -35,8 +35,8 @@ const papers: ResearchPaper[] = [
     "title": "Integral roots of extended primitive narrow-sense binary BCH weight enumerators",
     "date": "2026-12-09",
     "published_at": "2026-12-09T20:18:32.643126Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25023464",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25023925",
     "summary": "Extended primitive narrow-sense binary BCH weight enumerators have the integral formal roots predicted by Heninger, Rains, and Sloane.",
     "short_description": "Extended primitive narrow-sense binary BCH weight enumerators have the integral formal roots predicted by Heninger, Rains, and Sloane.",
     "theorem": "Let $m,t$ be positive integers with $2t\\le 2^m$. Let $C$ be the overall parity extension of the primitive narrow-sense binary BCH code of length $2^m-1$ with designed distance $2t-1$. Let $d'=2^k$ be the least power of two at least $2t$. Then the Hamming weight enumerator has the coefficientwise congruence $W_C(x)\\equiv (1+x^{d'})^{2^m/d'}\\pmod{2^{m-k+1}}$. Its formal $(2^m/d')$-th root with constant term one has integer coefficients.",
@@ -91,11 +91,11 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Lean and finite verification replay",
-        "url": "https://zenodo.org/records/25023464/files/bch-weight-enumerator-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25023925/files/bch-weight-enumerator-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/25023464/files/bch-weight-enumerator-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25023925/files/bch-weight-enumerator-sources.tar.gz?download=1"
       }
     ]
   },
@@ -161,8 +161,8 @@ const papers: ResearchPaper[] = [
     "title": "Expected internal-equilibrium density strictly increases with player count in two-strategy games with independent standard Gaussian payoff differences",
     "date": "2026-12-09",
     "published_at": "2026-12-09T20:14:19.173851Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25023328",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25023946",
     "summary": "At every positive odds ratio, adding a player strictly raises the expected internal-equilibrium density in the two-strategy Gaussian model.",
     "short_description": "At every positive odds ratio, adding a player strictly raises the expected internal-equilibrium density in the two-strategy Gaussian model.",
     "theorem": "Let $f_d(t)$ be the continuous expected positive-root density of $\\sum_{j=0}^{d-1}\\xi_j\\binom{d-1}{j}t^j$, with independent standard Gaussian $\\xi_j$. Then $f_{d+1}(t)>f_d(t)$ for every integer $d\\ge2$ and every $t>0$.",
@@ -201,11 +201,11 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Finite verification replay",
-        "url": "https://zenodo.org/records/25023328/files/duong-han-random-evolutionary-equilibria-density-monotonicity-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25023946/files/duong-han-random-evolutionary-equilibria-density-monotonicity-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/25023328/files/duong-han-random-evolutionary-equilibria-density-monotonicity-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25023946/files/duong-han-random-evolutionary-equilibria-density-monotonicity-sources.tar.gz?download=1"
       }
     ]
   },
