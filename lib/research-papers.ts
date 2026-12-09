@@ -31,6 +31,63 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "nadimpalli-yuen-qac0-pauli",
+    "title": "Stretched-exponential Choi-Pauli tail bounds at entangling depth two with arbitrary auxiliary states",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T05:47:24.724771Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24994701",
+    "summary": "At entangling depth two, a single-output quantum channel has square-root exponential Choi-Pauli tail decay with arbitrarily many auxiliary qubits.",
+    "short_description": "At entangling depth two, a single-output quantum channel has square-root exponential Choi-Pauli tail decay with arbitrarily many auxiliary qubits.",
+    "theorem": "Let $U$ act on $n\\ge1$ input qubits and any finite number of auxiliary qubits in a fixed joint state independent of the input. Use at most two layers of disjoint generalized controlled-phase gates, arbitrary one-qubit gates before, between and after, and retain one output qubit. Let $s$ count the generalized controlled-phase gates. Write $\\Phi$ for the unnormalized Choi matrix of the resulting channel and $\\widehat\\Phi(P)=2^{-(n+1)}\\operatorname{Tr}(P\\Phi)$ for its coefficient on a Pauli string $P$, whose weight $|P|$ counts nonidentity factors. For every integer $1\\le k\\le n+1$, the sum of $|\\widehat\\Phi(P)|^2$ over $|P|>k$ is at most $(48s+27)2^{-\\sqrt{k}}$.",
+    "claim_note": "Written proof with independent machine review. Human specialist review and Lean formalization are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, 9 December 2026 UTC) developed the proof, code and draft and prepared this edition. Gemini 4 Neon via Antigravity independently reviewed the argument and ran separate finite checks. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/067e60322b35a9cefbb84f863fcb0cc7af9623e4/research/nadimpalli-yuen-qac0-pauli",
+    "source": "literature",
+    "source_url": "https://arxiv.org/html/2311.09631v4#S1.SS5",
+    "sourceCredit": "Shivam Nadimpalli, Natalie Parham, Francisca Vasconcelos and Henry Yuen, §1.5, Conjecture 1 (STOC 2024)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "68 Computer science",
+    "subject": "Quantum circuit complexity",
+    "importance_tier": "B",
+    "importance_reason": "Establishes the depth-two case of the Choi-Pauli concentration conjecture uniformly over arbitrary finite auxiliary states.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The all-cutoff bound in Conjecture 1 remains open at higher entangling depths.",
+    "proofSource": "PROOF.md",
+    "keywords": "Choi-Pauli tails, QAC0, quantum circuit complexity, Pauli spectrum, quantum advice",
+    "certificateSha256": "59680ed7889acc820baaee03dae5a45da7585fd53b86104097af3f2be421bd98",
+    "references": [
+      {
+        "label": "Nathan Linial, Yishay Mansour and Noam Nisan, Constant Depth Circuits, Fourier Transform, and Learnability (1993), main theorem",
+        "url": "https://doi.org/10.1145/174130.174138"
+      },
+      {
+        "label": "Shivam Nadimpalli, Natalie Parham, Francisca Vasconcelos and Henry Yuen, On the Pauli Spectrum of QAC0 (STOC 2024), §1.5, Conjecture 1 and Theorem 18",
+        "url": "https://arxiv.org/html/2311.09631v4#S1.SS5"
+      },
+      {
+        "label": "Malvika Raj Joshi, Avishay Tal, Francisca Vasconcelos and John Wright, Improved Lower Bounds for QAC0 (STOC 2026), Theorem 5.1 and Corollary 5.7",
+        "url": "https://arxiv.org/html/2512.14643v4#S5.Thmtheorem1"
+      },
+      {
+        "label": "Xiaoming Sun and Jingheng Wang, AC0 Not Contained in BQAC0/qpoly via Sublinear-Degree Pauli Approximation (2026), Theorem 1.2",
+        "url": "https://arxiv.org/html/2611.34803v1"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24994701/files/nadimpalli-yuen-qac0-pauli-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24994701/files/nadimpalli-yuen-qac0-pauli-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "garoufalidis-norin-vuong-stable-jones",
     "title": "Trivial induced colored Jones tail factors for disconnected graphs and graphs with clique separators, and sharp degree for complete bipartite graphs with parts two and at least two",
     "date": "2026-12-09",
