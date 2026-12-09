@@ -140,11 +140,6 @@ export default async function ProofsPage() {
           </ul>
         </section>
       </noscript>
-      <nav className="more-links" aria-label="Research resources">
-        <a href="/research/feed.xml">RSS</a>
-        <Link href="/research/corrections">Corrections</Link>
-        <Link href="/research/categories">How we categorize</Link>
-      </nav>
     </main>
   </>;
 }

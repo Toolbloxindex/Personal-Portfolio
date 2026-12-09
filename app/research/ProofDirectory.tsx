@@ -21,7 +21,7 @@ import ProofSearch from "./ProofSearch";
 import { replaceDirectoryQuery, useDirectoryQuery } from "./directory-query";
 
 const sizes = [10, 15, 20];
-const sorts = { impact: "Impact (Major first)", date: "Newest first" };
+const sorts = { impact: "By impact", date: "Newest" };
 const subjectValue = (area: string, subject: string) => `${area.slice(0, 2)} ${subject}`;
 
 const domainOrderList: ResearchDomain[] = ["math", "physics", "biology", "cs"];
@@ -137,7 +137,6 @@ function ProofDirectoryView({ results, statements, query }: Props & {
   const kind = formalizations ? "formalizations" : "";
   const state = { kind, q, ...filters, subject, sort, size: String(size) };
   const display = new URLSearchParams({ sort, size: String(size) });
-  const resultLink = `/research?${display}`;
   display.set("kind", "formalizations");
   const formalizationLink = `/research?${display}`;
 
@@ -170,10 +169,6 @@ function ProofDirectoryView({ results, statements, query }: Props & {
     return buildHref({ [axis]: filters[axis] === value ? "" : value });
   }
 
-  function clearFacetsHref() {
-    return buildHref({ impact_tier: "", outcome: "", verification_tier: "" });
-  }
-
   function pageLink(number: number) {
     const params = new URLSearchParams(Object.entries(state).filter(([, value]) => value));
     params.set("page", String(number));
@@ -198,13 +193,15 @@ function ProofDirectoryView({ results, statements, query }: Props & {
   const outcomeCounts = Object.fromEntries(outcomeOrderList.map(k => [k, outcomeSlice.filter(r => r.outcome === k).length])) as Record<OutcomeKind, number>;
   const verificationCounts = Object.fromEntries(verificationOrderList.map(k => [k, verificationSlice.filter(r => r.verificationTier === k).length])) as Record<VerificationTier, number>;
 
-  const domainTotal = filters.domain ? results.filter(r => r.domain === filters.domain).length : results.length;
-  const isAllImpact = !formalizations && !filters.impact_tier && !filters.outcome && !filters.verification_tier;
-
   return (
     <>
-      <div className="proof-top-bar">
-        {!formalizations ? (
+      {formalizations ? (
+        <div className="proof-mode-bar">
+          <span><strong>Standalone Lean statements</strong> ({statements.length})</span>
+          <DirectoryLink href="/research">Back to all research</DirectoryLink>
+        </div>
+      ) : (
+        <>
           <nav className="proof-domains" aria-label="Domain">
             <DirectoryLink href={domainHref("")} aria-current={!filters.domain ? "true" : undefined}>
               All <span className="proof-tab-count">{domainSlice.length}</span>
@@ -219,60 +216,54 @@ function ProofDirectoryView({ results, statements, query }: Props & {
               </DirectoryLink>
             ))}
           </nav>
-        ) : <div />}
-        <nav className="proof-kind" aria-label="Kind">
-          <DirectoryLink href={resultLink} aria-current={formalizations ? undefined : "page"}>Results</DirectoryLink>
-          <DirectoryLink href={formalizationLink} aria-current={formalizations ? "page" : undefined}>Formalizations</DirectoryLink>
-        </nav>
-      </div>
-      {!formalizations && (
-        <div className="proof-filter-bars" role="region" aria-label="Research filters">
-          <div className="proof-filter-row">
-            <span className="proof-filter-label">Impact</span>
-            <nav className="proof-chips" aria-label="Filter by impact">
-              <DirectoryLink href={clearFacetsHref()} aria-current={isAllImpact ? "true" : undefined}>
-                All ({domainTotal})
-              </DirectoryLink>
-              {impactOrderList.map(tier => (
-                <DirectoryLink
-                  key={tier}
-                  href={toggleHref("impact_tier", tier)}
-                  aria-current={filters.impact_tier === tier ? "true" : undefined}
-                >
-                  {impactLabels[tier]} ({impactCounts[tier]})
-                </DirectoryLink>
-              ))}
-            </nav>
+          <div className="proof-filter-bars" role="region" aria-label="Research filters">
+            <div className="proof-filter-row">
+              <span className="proof-filter-label">Impact</span>
+              <nav className="proof-chips" aria-label="Filter by impact">
+                {impactOrderList.map(tier => (
+                  <DirectoryLink
+                    key={tier}
+                    href={toggleHref("impact_tier", tier)}
+                    aria-current={filters.impact_tier === tier ? "true" : undefined}
+                    data-empty={impactCounts[tier] === 0 && filters.impact_tier !== tier ? "true" : undefined}
+                  >
+                    {impactLabels[tier]} <span className="proof-chip-count">{impactCounts[tier]}</span>
+                  </DirectoryLink>
+                ))}
+              </nav>
+            </div>
+            <div className="proof-filter-row">
+              <span className="proof-filter-label">Outcome</span>
+              <nav className="proof-chips" aria-label="Filter by outcome">
+                {outcomeOrderList.map(kindKey => (
+                  <DirectoryLink
+                    key={kindKey}
+                    href={toggleHref("outcome", kindKey)}
+                    aria-current={filters.outcome === kindKey ? "true" : undefined}
+                    data-empty={outcomeCounts[kindKey] === 0 && filters.outcome !== kindKey ? "true" : undefined}
+                  >
+                    {outcomeLabels[kindKey]} <span className="proof-chip-count">{outcomeCounts[kindKey]}</span>
+                  </DirectoryLink>
+                ))}
+              </nav>
+            </div>
+            <div className="proof-filter-row">
+              <span className="proof-filter-label">Verification</span>
+              <nav className="proof-chips" aria-label="Filter by verification">
+                {verificationOrderList.map(vKey => (
+                  <DirectoryLink
+                    key={vKey}
+                    href={toggleHref("verification_tier", vKey)}
+                    aria-current={filters.verification_tier === vKey ? "true" : undefined}
+                    data-empty={verificationCounts[vKey] === 0 && filters.verification_tier !== vKey ? "true" : undefined}
+                  >
+                    {verificationLabels[vKey]} <span className="proof-chip-count">{verificationCounts[vKey]}</span>
+                  </DirectoryLink>
+                ))}
+              </nav>
+            </div>
           </div>
-          <div className="proof-filter-row">
-            <span className="proof-filter-label">Outcome</span>
-            <nav className="proof-chips" aria-label="Filter by outcome">
-              {outcomeOrderList.map(kindKey => (
-                <DirectoryLink
-                  key={kindKey}
-                  href={toggleHref("outcome", kindKey)}
-                  aria-current={filters.outcome === kindKey ? "true" : undefined}
-                >
-                  {outcomeLabels[kindKey]} ({outcomeCounts[kindKey]})
-                </DirectoryLink>
-              ))}
-            </nav>
-          </div>
-          <div className="proof-filter-row">
-            <span className="proof-filter-label">Verification</span>
-            <nav className="proof-chips" aria-label="Filter by verification">
-              {verificationOrderList.map(vKey => (
-                <DirectoryLink
-                  key={vKey}
-                  href={toggleHref("verification_tier", vKey)}
-                  aria-current={filters.verification_tier === vKey ? "true" : undefined}
-                >
-                  {verificationLabels[vKey]} ({verificationCounts[vKey]})
-                </DirectoryLink>
-              ))}
-            </nav>
-          </div>
-        </div>
+        </>
       )}
       <ProofSearch key={JSON.stringify(state)}>
         {kind && <input type="hidden" name="kind" value={kind} />}
@@ -319,7 +310,7 @@ function ProofDirectoryView({ results, statements, query }: Props & {
       </ProofSearch>
       <div className="proof-count" id="proof-results">
         <strong role="status">{resultCount}</strong>
-        {hasFilters && <DirectoryLink href={formalizations ? formalizationLink : "/research"}>Clear search and filters</DirectoryLink>}
+        {hasFilters && <DirectoryLink href={formalizations ? formalizationLink : "/research"}>Reset filters</DirectoryLink>}
       </div>
       {matches.length === 0 && <p className="proof-empty">{formalizations && !entries.length
         ? "Formal statements appear here once accepted."
@@ -335,6 +326,16 @@ function ProofDirectoryView({ results, statements, query }: Props & {
           : <DirectoryLink key={number} aria-label={`Page ${number}`} href={pageLink(number)}>{number}</DirectoryLink>)}
         {page < pageCount ? <DirectoryLink rel="next" href={pageLink(page + 1)}>Next</DirectoryLink> : <span aria-disabled="true">Next</span>}
       </nav>}
+      <nav className="more-links" aria-label="Research resources">
+        <a href="/research/feed.xml">RSS</a>
+        <Link href="/research/corrections">Corrections</Link>
+        <Link href="/research/categories">How we categorize</Link>
+        {!formalizations && statements.length > 0 && (
+          <DirectoryLink href="/research?kind=formalizations" onClick={() => window.scrollTo({ top: 0 })}>
+            Lean statements ({statements.length})
+          </DirectoryLink>
+        )}
+      </nav>
     </>
   );
 }
