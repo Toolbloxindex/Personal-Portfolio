@@ -31,6 +31,63 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "nicol-filaseta-cyclotomic-sum-irreducibility",
+    "title": "Non-cyclotomic irreducibility for prime-multiple shifted cyclotomic products on almost all ternary supports and large-prime extensions",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T05:34:54.342349Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24994245",
+    "summary": "Shifted cyclotomic products with prime-ratio indices have irreducible remainders for almost all three-prime supports and large-prime extensions.",
+    "short_description": "Shifted cyclotomic products with prime-ratio indices have irreducible remainders for almost all three-prime supports and large-prime extensions.",
+    "theorem": "Let $\\Phi_n$ denote the $n$th cyclotomic polynomial and let the odd radical of an integer be the product of its distinct odd prime factors. The non-cyclotomic part is the quotient by all monic cyclotomic factors counted with multiplicity. For positive integers $s,t$ put $K(s)=2(s+1)3^s$ and $S_t=2^{2+2^t}$.\n\n**Theorem 1.** Let $d$ be an odd squarefree positive integer. If $d>1$, assume $\\Phi_d(x)+1$ is irreducible over $\\mathbb Q$. Let $v>1$ be odd and squarefree, with $\\gcd(d,v)=1$, and let $t$ be the number of primes dividing $dv$. If the least prime dividing $v$ is greater than $2^{t-1}dK(S_t)$, then the non-cyclotomic part of $\\Phi_m\\Phi_{\\ell m}+1$ is irreducible over $\\mathbb Q$ for every $m>1$ of odd radical $dv$ and every prime $\\ell\\nmid m$.\n\n**Theorem 2.** Let $m>1$ have odd radical $pqr$, where $p<q<r$ are odd primes and $C=K(38)$. The non-cyclotomic part of $\\Phi_m\\Phi_{\\ell m}+1$ is irreducible over $\\mathbb Q$ for every prime $\\ell\\nmid m$ whenever at least one of the following holds.\n\n1. $p\\ge 4C$ or $q\\ge 3pC$.\n2. All five inequalities hold:\n   $$r\\ne pq+1-p,\\qquad r\\ne pq+1-q,\\qquad r\\ne pq-p-q,$$\n   $$r(q-p)\\ne pq+1,\\qquad r(q-p)\\ne pq-1.$$\n\nConsequently every possible exceptional triple has $p<4C$, $q<3pC$ and $r\\le pq+1$, and satisfies at least one of the five corresponding equalities.\n\n**Corollary 3.** For every fixed $k\\ge 1$ and all distinct primes $s_1,\\ldots,s_k$ greater than $105\\cdot 2^{k+2}K(S_{k+3})$, the non-cyclotomic part of $\\Phi_m\\Phi_{\\ell m}+1$ is irreducible for every $m$ of odd radical $105s_1\\cdots s_k$ and every prime $\\ell\\nmid m$. For each of these radicals $a$, two nonempty subsets of divisors, one from each of the lists with Möbius sign $\\mu(a/e)=1$ and $\\mu(a/e)=-1$, have equal sums. For $k=1$ the cutoff can be taken to be $120K(584)$.",
+    "claim_note": "Written proof with independent AI review and an independently reproduced exact modular seed check.",
+    "aiUse": "OpenAI Codex (GPT-6, serving variant unspecified) developed the proof, searched the literature, wrote the certificate and prepared the exposition. An independent OpenAI Codex session reviewed the argument and implemented the separate modular check.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/02a25b24c04426c1e0f074968aa36752eb0a83ab/research/nicol-filaseta-cyclotomic-sum-irreducibility",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/pdf/2610.05568v1#page=3",
+    "sourceCredit": "Michael Filaseta, Lilit Martirosyan and London Cameron Swan, Conjecture 1.5 (2026)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "11 Number theory",
+    "subject": "Cyclotomic polynomials and irreducibility",
+    "importance_tier": "B",
+    "importance_reason": "Proves a prime-multiple family of Conjecture 1.5 that includes persistent divisor subset-sum collisions.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The full shifted-product conjecture, the conjecture about sums and the ternary cases left by the stated exception set remain outside these results. Human expert review and Lean kernel verification are pending.",
+    "proofSource": "PROOF.md",
+    "keywords": "prime-multiple shifted cyclotomic products, cyclotomic polynomials, polynomial irreducibility, lacunary polynomials, number theory",
+    "certificateSha256": "ea0398b64624e5318a845aa6de916ff257a4beb5e474818519250887d817b667",
+    "references": [
+      {
+        "label": "Filaseta, Martirosyan and Swan, Conjecture 1.5, p. 3",
+        "url": "https://arxiv.org/pdf/2610.05568v1#page=3"
+      },
+      {
+        "label": "Schinzel, Reducibility of lacunary polynomials I, Lemmas 7 and 12",
+        "url": "https://doi.org/10.4064/aa-16-2-123-160"
+      },
+      {
+        "label": "Filaseta, Ford and Konyagin, Theorem 2 and §4",
+        "url": "https://doi.org/10.1215/ijm/1256060421"
+      },
+      {
+        "label": "Filaseta, Theorems 3.1 and 4.1",
+        "url": "https://doi.org/10.4064/aa220723-16-5"
+      }
+    ],
+    "files": [
+      {
+        "label": "Modular replay and data",
+        "url": "https://zenodo.org/records/24994245/files/nicol-filaseta-cyclotomic-sum-irreducibility-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24994245/files/nicol-filaseta-cyclotomic-sum-irreducibility-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "malle-robinson-block-sectional-rank",
     "title": "Sylow 2-defect groups of type G₂ and at most 14 Brauer characters in two unipotent 2-block families of E₈(q) for odd q",
     "date": "2026-12-09",
