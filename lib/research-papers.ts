@@ -31,6 +31,71 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "clark-laugesen-riesz-brunn-minkowski",
+    "title": "Riesz capacity is superadditive on planar ellipse pairs for exponents between zero and one",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T03:02:22.526672Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24991699",
+    "summary": "For every Riesz exponent between zero and one, the capacity of the sum of two planar ellipses is at least the sum of their capacities.",
+    "short_description": "For every Riesz exponent between zero and one, the capacity of the sum of two planar ellipses is at least the sum of their capacities.",
+    "theorem": "Fix $0<p<1$. If $K,L\\subset\\mathbb R^2$ are translates of linear images of the closed unit disk, then $C_p(K+L)\\ge C_p(K)+C_p(L)$. If both capacities are positive, equality holds exactly when $L=cK+b$ for $c>0$ and $b\\in\\mathbb R^2$. If a summand is a point, equality holds.",
+    "claim_note": "Written analytic proof with independent AI review. Human expert review and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, serving variant unspecified, 9 December 2026) developed the proof, drafted the text and wrote the replay code. Gemini 4 Neon independently audited the proof and ran separate numerical checks. A further Codex session prepared the preprint and website summary.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/d07e4720ad36c19204b747e8a2602fad1a63d0d7/research/clark-laugesen-riesz-brunn-minkowski",
+    "source": "literature",
+    "source_url": "https://arxiv.org/html/2611.19258v2#S1",
+    "sourceCredit": "Carrie Clark and Richard S. Laugesen, Conjecture 3, 18 November 2026",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "31 Potential theory",
+    "subject": "Riesz capacity",
+    "importance_tier": "B",
+    "importance_reason": "Proves the ellipse-pair case of Clark and Laugesen’s Conjecture 3 throughout the planar exponent range.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The capacity inequality is proved for two planar ellipses, including segments and points. Conjecture 3 for arbitrary planar compact pairs and the higher-dimensional conjectured range remain open.",
+    "proofSource": "PROOF.md",
+    "keywords": "Riesz capacity, Brunn-Minkowski inequality, planar ellipses, equilibrium measures, Minkowski addition",
+    "certificateSha256": "5b83d9773a356b96706b8c90041a5ed9b2915c3448e0a6c83e3149feda0cdfac",
+    "references": [
+      {
+        "label": "Carrie Clark and Richard S. Laugesen (2026), Theorem 2, Conjecture 3, and Theorem 13",
+        "url": "https://arxiv.org/html/2611.19258v2#S1"
+      },
+      {
+        "label": "Carrie Clark and Richard S. Laugesen (2026), Theorems 1 and 2",
+        "url": "https://arxiv.org/html/2611.17640v2#S1"
+      },
+      {
+        "label": "Matteo Novaga and Berardo Ruffini (2015), Theorem 1.1 and Conjecture 3.3",
+        "url": "https://doi.org/10.68381/jca22059"
+      },
+      {
+        "label": "Murat Akman (2026), Theorems A and B",
+        "url": "https://arxiv.org/html/2610.28421v1#S1"
+      },
+      {
+        "label": "Marcel Riesz (1938), Section 16, equation (1)",
+        "url": "https://acta.bibl.u-szeged.hu/13487/1/math_009_001-042.pdf#page=16"
+      },
+      {
+        "label": "Sergiy V. Borodachov, Douglas P. Hardin, and Edward B. Saff (2019), Proposition 4.6.1",
+        "url": "https://doi.org/10.1007/978-0-387-84808-2"
+      }
+    ],
+    "files": [
+      {
+        "label": "Verification replay",
+        "url": "https://zenodo.org/records/24991699/files/clark-laugesen-riesz-brunn-minkowski-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24991699/files/clark-laugesen-riesz-brunn-minkowski-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "ivanov-viola-symmetric-mod-correlation",
     "title": "All maximizers of complex mod-five correlation on n bits at degree at most n−1 when n is a positive multiple of thirty",
     "date": "2026-12-09",
