@@ -31,6 +31,63 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "crampe-vinet-zaimi-askey-wilson-centralizer",
+    "title": "Three-spin centralizers: generic Askey–Wilson presentations, a Casimir repair, and counterexamples to the quantum block and classical Racah conjectures",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T09:30:52.697754Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25004900",
+    "summary": "Two quantum centralizer presentations hold generically, a Casimir relation repairs the failing block presentation, and the classical Racah conjecture fails.",
+    "short_description": "Two quantum centralizer presentations hold generically, a Casimir relation repairs the failing block presentation, and the classical Racah conjecture fails.",
+    "theorem": "For any three nonnegative integer or half-integer spins, both quantum quotient presentations give the diagonal centralizer over $\\mathbb C(q)$ and outside a finite exceptional set for each fixed triple. For each integer $m\\ge 3$, the block presentation fails at some real $q>1$ for three spins $m+\\tfrac12$. Adding the Casimir relation (4.17) repairs it at every nonzero complex non-root of unity. For three spins $7/2$, there is a positive real parameter where Conjecture 4.1 holds and Conjecture 4.2 fails. The classical Racah presentation fails for the infinite equal-spin family with $(4s+2)+(2x+1)\\sqrt3=(2+\\sqrt3)^n$ for odd $n\\ge3$, starting at $(s,x)=(6,7)$.",
+    "claim_note": "Written proofs with independent machine review. Human expert review and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, 9 December 2026) assisted with the mathematical search, derivations, computations, drafting and release preparation. Gemini 4 Neon independently reviewed the proofs and repeated symbolic, finite-field and exact-arithmetic checks. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/c824877ef4090b7c8e779e30b9e59a778f943446/research/crampe-vinet-zaimi-askey-wilson-centralizer",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/2008.04905v1",
+    "sourceCredit": "Nicolas Crampé, Luc Vinet and Meri Zaimi, Conjectures 4.1 and 4.2; Nicolas Crampé, Loïc Poulain d’Andecy and Luc Vinet, Conjecture 2.1",
+    "result_type": "disproof_counterexample",
+    "assurance": "written_reviewed",
+    "subject_area": "16 Associative rings and algebras",
+    "subject": "Quantum groups and centralizer algebras",
+    "importance_tier": "A",
+    "importance_reason": "An infinite equal-spin family refutes Crampé, Vinet and Zaimi’s block conjecture at positive real parameters greater than one.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "The behavior of Conjecture 4.1 across the full exceptional parameter set is outside the results of this paper.",
+    "proofSource": "PROOF.md",
+    "keywords": "Askey–Wilson centralizer conjectures, Askey–Wilson algebra, Racah algebra, quantum sl(2), centralizer presentations, Pell equation",
+    "certificateSha256": "bd24f4a1b5f067eb69921a3891505569721640bbdd47954e319bb058166097ba",
+    "references": [
+      {
+        "label": "Nicolas Crampé, Luc Vinet and Meri Zaimi, Conjectures 4.1 and 4.2, Definitions 4.1 and 4.2, and equation (4.17)",
+        "url": "https://arxiv.org/abs/2008.04905v1"
+      },
+      {
+        "label": "Nicolas Crampé, Loïc Poulain d’Andecy and Luc Vinet, Conjecture 2.1 and equations (19)–(26)",
+        "url": "https://arxiv.org/abs/1905.06346v1"
+      },
+      {
+        "label": "Hau-Wen Huang, universal Askey–Wilson modules, Lemmas 4.3 and 5.1 and Theorem 4.7",
+        "url": "https://arxiv.org/abs/1210.1740v2"
+      },
+      {
+        "label": "Nicolas Crampé, Loïc Poulain d’Andecy, Luc Vinet and Meri Zaimi, braid presentation, Theorem 2.2",
+        "url": "https://arxiv.org/abs/2206.11150v1"
+      }
+    ],
+    "files": [
+      {
+        "label": "Exact verification replay",
+        "url": "https://zenodo.org/records/25004900/files/crampe-vinet-zaimi-askey-wilson-centralizer-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/25004900/files/crampe-vinet-zaimi-askey-wilson-centralizer-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "tang-wang-sequestration-three-steady-states",
     "title": "A sharp maximum of three positive steady states and equivalence of multistationarity and bistability in fully open sequestration networks of odd order at least three and integer production factor at least two",
     "date": "2026-12-09",
