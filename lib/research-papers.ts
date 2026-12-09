@@ -31,6 +31,67 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "insko-yong-peterson-tangent-cone",
+    "title": "Completed local rings on two-block cells of complex Peterson varieties",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T01:53:03.729901Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24990711",
+    "summary": "A polynomial-factor curve gives the completed local rings and multiplicities on all two-block cells of complex Peterson varieties.",
+    "short_description": "A polynomial-factor curve gives the completed local rings and multiplicities on all two-block cells of complex Peterson varieties.",
+    "theorem": "Let $a,b\\ge 1$ with $n=a+b\\ge 3$. Let $J_{a,b}$ be the cell of the complex type-A Peterson variety $\\operatorname{Pet}_n$ indexed by the permutation $(a,a-1,\\ldots,1,n,n-1,\\ldots,a+1)$. Write $C_{n,b}$ for the scheme of degree-$b$ monic factors $Q(t)$ of $t^n-z$ as the scalar $z$ varies, cut out by the polynomial remainder. At every $p\\in J_{a,b}$ the completed local ring is\n$$\n\\widehat{\\mathcal O}_{\\operatorname{Pet}_n,p}\n\\cong \\widehat{\\mathcal O}_{C_{n,b},(t^b,0)}[[y_1,\\ldots,y_{n-2}]].\n$$\nThe associated graded rings are isomorphic throughout each cell. The Hilbert numerator is coefficientwise upper semicontinuous on the union of these cells in its relative Zariski topology. The Hilbert–Samuel multiplicity is $n^{-1}\\sum_{S} d(S)$, where $S$ runs through the $b$-element subsets of the $n$th roots of unity and $d(S)$ is the first positive index of a nonzero elementary symmetric function of $S$. For $\\min(a,b)=3$ it is $(n-1)(n-2)/6+(2/3)\\mathbf{1}_{3\\mid n}$. For prime $n$ it is $\\binom{n}{b}/n$. When $\\min(a,b)=2$, put $q=\\lfloor n/2\\rfloor$. The tangent ideal in degree-one coordinates is $(x_2^q)$ if $n=2q+1$ and $(x_1x_2^{q-1})$ if $n=2q$, with $n-2$ free coordinates. These cones are Cohen–Macaulay with Hilbert numerator $1+\\eta+\\cdots+\\eta^{q-1}$. When $\\min(a,b)=1$ the cone is linear.",
+    "claim_note": "Written proofs with independent AI mathematical review and exact computational cross-checks. Human specialist review and Lean formalization are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, December 2026) developed the arguments, code and draft. Gemini 4 Neon via Antigravity independently reviewed the proofs and checked finite cases with separate code. A further Codex session prepared the preprint and website summary.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/59fe6a6fced7648d815e019cb73067c707d151ca/research/insko-yong-peterson-tangent-cone",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/1101.3255v2#page=17",
+    "sourceCredit": "Erik Insko and Alexander Yong, Question 6.1 and Conjecture 6.7 (2012)",
+    "result_type": "exact_values",
+    "assurance": "written_reviewed",
+    "subject_area": "14 Algebraic geometry",
+    "subject": "Schubert geometry",
+    "importance_tier": "B",
+    "importance_reason": "The local ring formula answers the constancy question on every two-block cell and gives partial progress on the tangent-cone conjecture.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The upper semicontinuity result concerns the union of the two-block cells with its relative Zariski topology. Cohen–Macaulayness for larger block lengths and both assertions on the full variety remain open here.",
+    "proofSource": "PROOF.md",
+    "keywords": "Peterson varieties, tangent cones, Hilbert–Samuel multiplicity, flag varieties",
+    "certificateSha256": "693c5214f5e1fd43808ef0ecd6a2c2f3ed91288105df71748709d4e653143b29",
+    "references": [
+      {
+        "label": "Erik Insko and Alexander Yong (2012), §6.2, Question 6.1",
+        "url": "https://arxiv.org/pdf/1101.3255v2#page=16"
+      },
+      {
+        "label": "Erik Insko and Alexander Yong (2012), §6.2, Table 1 and Conjecture 6.7",
+        "url": "https://arxiv.org/pdf/1101.3255v2#page=17"
+      },
+      {
+        "label": "Alexander Woo and Alexander Yong (2023), Problem 9.7",
+        "url": "https://arxiv.org/pdf/2303.01436v1#page=49"
+      },
+      {
+        "label": "Konstanze Rietsch (2003), Theorem 4.2",
+        "url": "https://arxiv.org/pdf/math/0112024v1#page=12"
+      },
+      {
+        "label": "Konstanze Rietsch (2001), Theorem 3.4, §3.1 and Corollary 5.2",
+        "url": "https://arxiv.org/pdf/math/0112022v1#page=5"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24990711/files/insko-yong-peterson-tangent-cone-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24990711/files/insko-yong-peterson-tangent-cone-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "carlson-chebolu-minac-tate-fg",
     "title": "An ordinary cup-product criterion for finite generation of Tate cohomology",
     "date": "2026-12-09",
