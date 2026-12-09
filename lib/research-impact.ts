@@ -193,6 +193,8 @@ export const LEAN4_VERIFIED_SLUGS = new Set<string>([
   "hagendorf-fendley-eight-vertex-susy",
   "binary-upcycle-powers-two",
   "zaremba-seven-exponent-45",
+  "wooltorton-brown-colbeck-mabk-randomness",
+  "baseilhac-gainutdinov-lemarthe-q-onsager-universal-k",
 ]);
 
 /** Results independently audited across all three model families (OpenAI + Google + Anthropic). */
