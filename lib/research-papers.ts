@@ -31,6 +31,91 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "kazarin-sangroniz-coprime-classes",
+    "title": "The conjugacy-class inequality for coprime factorizations of finite almost-simple groups",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T01:03:22.720411Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24990126",
+    "summary": "In a coprime factorization of a finite almost-simple group, the group has at most the product of the factors’ conjugacy-class numbers.",
+    "short_description": "In a coprime factorization of a finite almost-simple group, the group has at most the product of the factors’ conjugacy-class numbers.",
+    "theorem": "Let $L$ be a finite nonabelian simple group and let $L\\le G\\le\\operatorname{Aut}(L)$. If $A,B\\le G$, $G=AB$ and $\\gcd(|A|,|B|)=1$, then $k(G)\\le k(A)k(B)$, where $k(X)$ is the number of conjugacy classes of $X$.",
+    "claim_note": "Written proof with independent AI mathematical review and finite computational cross-checks. Human specialist review is pending. The theorem has no Lean formalization.",
+    "aiUse": "OpenAI Codex developed the proof, searched the literature and prepared the computation code and exposition. Gemini 4 Neon independently reviewed the proof and recomputed selected cases in Python. A separate Codex session prepared the preprint and website summary.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/1b65d48d92dc4175d2598a8a37e48f2619fd0e1b/research/kazarin-sangroniz-coprime-classes",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/1401.0300v51#page=80",
+    "sourceCredit": "Lev S. Kazarin and Josu Sangroniz, The Kourovka Notebook, Problem 14.44 (1999)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "20 Group theory",
+    "subject": "Finite groups",
+    "importance_tier": "B",
+    "importance_reason": "Proves the conjugacy-class inequality in Kourovka Notebook Problem 14.44 for every finite almost-simple group.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "The unrestricted question for finite groups remains open.",
+    "proofSource": "PROOF.md",
+    "keywords": "coprime factorizations, almost-simple groups, conjugacy classes, finite groups",
+    "certificateSha256": "c8134c89e89849d8161685c2ef07a22f247848042f0b2b5fb94902e996d5a7dd",
+    "references": [
+      {
+        "label": "Kazarin and Sangroniz, The Kourovka Notebook, Problem 14.44, 21st edition, p. 80",
+        "url": "https://arxiv.org/pdf/1401.0300v51#page=80"
+      },
+      {
+        "label": "Gallagher (1970), pp. 175–179",
+        "url": "https://doi.org/10.1007/BF01113339"
+      },
+      {
+        "label": "Reid (2008), Theorems A and F",
+        "url": "https://arxiv.org/abs/0810.5494v1"
+      },
+      {
+        "label": "Feng, Li, Li, Wang, Xia and Zou (2025), Theorem 1.2",
+        "url": "https://arxiv.org/abs/2407.12416v2"
+      },
+      {
+        "label": "Fulman and Guralnick (2012), Lemma 2.1 and Proposition 3.6(1)",
+        "url": "https://doi.org/10.1090/S0002-9947-2012-05427-4"
+      },
+      {
+        "label": "Malle and Navarro (2011), Proposition 3.2 and its proof",
+        "url": "https://doi.org/10.4171/DM/355"
+      },
+      {
+        "label": "Burness and Li (2021), Theorem 3 and Tables 4–5",
+        "url": "https://arxiv.org/abs/1910.00644v2"
+      },
+      {
+        "label": "Li, Wang and Xia (2023), Table 1.1, rows 4–23",
+        "url": "https://arxiv.org/abs/2012.09551v6"
+      },
+      {
+        "label": "ATLAS of Finite Group Representations, outer automorphism group of A6",
+        "url": "https://brauer.maths.qmul.ac.uk/Atlas/v3/alt/A6/"
+      },
+      {
+        "label": "ATLAS of Finite Group Representations, M11 conjugacy classes",
+        "url": "https://brauer.maths.qmul.ac.uk/Atlas/v3/group/M11"
+      },
+      {
+        "label": "ATLAS of Finite Group Representations, M23 conjugacy classes",
+        "url": "https://brauer.maths.qmul.ac.uk/Atlas/v3/group/M23"
+      }
+    ],
+    "files": [
+      {
+        "label": "Computational cross-checks",
+        "url": "https://zenodo.org/records/24990126/files/kazarin-sangroniz-coprime-classes-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24990126/files/kazarin-sangroniz-coprime-classes-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "banuelos-kim-discrete-riesz-norms",
     "title": "Exact ℓ² norms and maximizing frequencies of sampled diagonal Riesz-transform differences",
     "date": "2026-12-09",
