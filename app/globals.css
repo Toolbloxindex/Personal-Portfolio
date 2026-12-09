@@ -77,7 +77,10 @@ svg {
   display: block;
 }
 
-button {
+button,
+input,
+select,
+textarea {
   font-family: inherit;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;

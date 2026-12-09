@@ -72,7 +72,7 @@ export const hero = {
 
 export const now = [
   { label: "currently", text: "studying Computer Science at TU Delft" },
-  { label: "in progress", text: "developing an agentic math research laboratory" },
+  { label: "in progress", text: "developing an agentic science research laboratory" },
 ];
 
 export type ProjectSection = { heading: string; paragraphs: string[] };
@@ -121,11 +121,11 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "solved-problems",
-    title: "Agentic Math Research",
+    title: "Agentic Science Research",
     year: "2026",
-    role: "Independent mathematics research",
-    summary: "I’m building an autonomous math research lab to explore how AI agents can tackle open conjectures.",
-    primaryLink: { label: "Mathematical Research", href: "/research" },
+    role: "Independent scientific research",
+    summary: "I’m building an autonomous research lab to explore how AI agents can tackle open conjectures across mathematics, physics, biology, and computer science.",
+    primaryLink: { label: "Agentic Research", href: "/research" },
     stack: ["Python", "Lean"],
     links: [{ label: "Source and verification code", href: "https://github.com/Toolbloxindex/solved-problems", external: true }],
     body: [
@@ -138,7 +138,7 @@ export const projects: Project[] = [
       {
         heading: "Building the lab",
         paragraphs: [
-          "I took a leap and decided to build my own autonomous math research lab, starting with a custom harness for GPT-6.2 Astra. I’m refining the workflow to get better results while keeping model usage in check. That means deciding which problems to pursue, how much time to spend on each one, which model to use, how many agents to assign, and how those agents should collaborate and log their work.",
+          "I took a leap and decided to build my own autonomous research lab, starting with a custom harness for GPT-6.2 Astra and expanding across mathematics, mathematical physics, mathematical biology, and theoretical computer science. I’m refining the workflow to get better results while keeping model usage in check. That means deciding which problems to pursue, how much time to spend on each one, which model to use, how many agents to assign, and how those agents should collaborate and log their work.",
           "It’s far more intricate than I imagined. The project is still in progress, and I’ll share updates as it develops.",
         ],
       },

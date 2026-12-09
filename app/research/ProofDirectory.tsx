@@ -5,12 +5,14 @@ import type { ComponentProps } from "react";
 import { categoryFilters, formalizationFilters, labels, searchable, type Formalization, type ProofClassification } from "@/lib/proof-catalogue";
 import { newestFirst } from "@/lib/research-entry";
 import {
+  domainLabels,
   impactLabels,
   impactRank,
   outcomeLabels,
   verificationLabels,
   type ImpactTier,
   type OutcomeKind,
+  type ResearchDomain,
   type VerificationTier,
 } from "@/lib/research-impact";
 import ResearchBadges from "./ResearchBadges";
@@ -22,6 +24,7 @@ const sizes = [10, 15, 20];
 const sorts = { impact: "Impact (Major first)", date: "Newest first" };
 const subjectValue = (area: string, subject: string) => `${area.slice(0, 2)} ${subject}`;
 
+const domainOrderList: ResearchDomain[] = ["math", "physics", "biology", "cs"];
 const impactOrderList: ImpactTier[] = ["major", "flagship", "standard", "note"];
 const outcomeOrderList: OutcomeKind[] = ["full_resolution", "disproof", "partial_progress"];
 const verificationOrderList: VerificationTier[] = ["lean4", "tri_family", "cross_family"];
@@ -33,6 +36,7 @@ export type DirectoryEntry = {
   title: string;
   description: string;
   published_at: string;
+  domain: ResearchDomain;
   impact: ImpactTier;
   outcome: OutcomeKind;
   verificationTier: VerificationTier;
@@ -69,19 +73,23 @@ function ProofDirectoryView({ results, statements, query }: Props & {
   const formalizations = read("kind") === "formalizations";
   const entries = formalizations ? statements : results;
   const activeFilters = formalizations ? formalizationFilters : categoryFilters;
+  const filters = Object.fromEntries(activeFilters.map(([key]) => {
+    const selected = read(key);
+    return [key, Object.hasOwn(labels[key], selected) ? selected : ""];
+  }));
+
+  const domainEntries = !formalizations && filters.domain
+    ? entries.filter(entry => entry.domain === filters.domain)
+    : entries;
 
   const subjects = new Map<string, Set<string>>();
-  for (const { subject_area, subject } of entries) {
+  for (const { subject_area, subject } of domainEntries) {
     if (!subject_area || !subject) continue;
     if (!subjects.has(subject_area)) subjects.set(subject_area, new Set());
     subjects.get(subject_area)?.add(subject);
   }
   const groups = [...subjects].sort(([a], [b]) => a.localeCompare(b));
   const subjectOptions = groups.flatMap(([area, fields]) => [...fields].map(field => subjectValue(area, field)));
-  const filters = Object.fromEntries(activeFilters.map(([key]) => {
-    const selected = read(key);
-    return [key, Object.hasOwn(labels[key], selected) ? selected : ""];
-  }));
   const subject = subjectOptions.includes(read("subject")) ? read("subject") : "";
   const q = read("q");
   const rawSort = read("sort");
@@ -92,6 +100,7 @@ function ProofDirectoryView({ results, statements, query }: Props & {
     if (subject && (!entry.subject_area || !entry.subject || subjectValue(entry.subject_area, entry.subject) !== subject)) return false;
     const categories: Record<string, string | undefined> = {
       ...entry,
+      domain: entry.domain,
       impact_tier: entry.impact,
       outcome: entry.outcome,
       verification_tier: entry.verificationTier,
@@ -132,16 +141,17 @@ function ProofDirectoryView({ results, statements, query }: Props & {
   display.set("kind", "formalizations");
   const formalizationLink = `/research?${display}`;
 
-  function toggleHref(axis: "impact_tier" | "outcome" | "verification_tier", value: string) {
+  function buildHref(overrides: Partial<Record<"domain" | "impact_tier" | "outcome" | "verification_tier" | "subject", string>>) {
     const next: Record<string, string> = {
+      domain: filters.domain,
       impact_tier: filters.impact_tier,
       outcome: filters.outcome,
       verification_tier: filters.verification_tier,
       source: filters.source,
       subject,
       q,
+      ...overrides,
     };
-    next[axis] = next[axis] === value ? "" : value;
     const params = new URLSearchParams();
     if (sort !== "impact") params.set("sort", sort);
     if (size !== 20) params.set("size", String(size));
@@ -152,15 +162,16 @@ function ProofDirectoryView({ results, statements, query }: Props & {
     return qs ? `/research?${qs}` : "/research";
   }
 
-  function clearTopHref() {
-    const params = new URLSearchParams();
-    if (sort !== "impact") params.set("sort", sort);
-    if (size !== 20) params.set("size", String(size));
-    if (subject) params.set("subject", subject);
-    if (q) params.set("q", q);
-    if (filters.source) params.set("source", filters.source);
-    const qs = params.toString();
-    return qs ? `/research?${qs}` : "/research";
+  function domainHref(value: ResearchDomain | "") {
+    return buildHref({ domain: value, subject: "" });
+  }
+
+  function toggleHref(axis: "impact_tier" | "outcome" | "verification_tier", value: string) {
+    return buildHref({ [axis]: filters[axis] === value ? "" : value });
+  }
+
+  function clearFacetsHref() {
+    return buildHref({ impact_tier: "", outcome: "", verification_tier: "" });
   }
 
   function pageLink(number: number) {
@@ -169,35 +180,58 @@ function ProofDirectoryView({ results, statements, query }: Props & {
     return `/research?${params}`;
   }
 
-  const matchesWithout = (omit: "impact_tier" | "outcome" | "verification_tier") =>
+  const matchesWithout = (omit: "domain" | "impact_tier" | "outcome" | "verification_tier") =>
     results.filter(entry => {
+      if (omit !== "domain" && filters.domain && entry.domain !== filters.domain) return false;
       if (omit !== "impact_tier" && filters.impact_tier && entry.impact !== filters.impact_tier) return false;
       if (omit !== "outcome" && filters.outcome && entry.outcome !== filters.outcome) return false;
       if (omit !== "verification_tier" && filters.verification_tier && entry.verificationTier !== filters.verification_tier) return false;
       return true;
     });
+  const domainSlice = matchesWithout("domain");
   const impactSlice = matchesWithout("impact_tier");
   const outcomeSlice = matchesWithout("outcome");
   const verificationSlice = matchesWithout("verification_tier");
+
+  const domainCounts = Object.fromEntries(domainOrderList.map(k => [k, domainSlice.filter(r => r.domain === k).length])) as Record<ResearchDomain, number>;
   const impactCounts = Object.fromEntries(impactOrderList.map(k => [k, impactSlice.filter(r => r.impact === k).length])) as Record<ImpactTier, number>;
   const outcomeCounts = Object.fromEntries(outcomeOrderList.map(k => [k, outcomeSlice.filter(r => r.outcome === k).length])) as Record<OutcomeKind, number>;
   const verificationCounts = Object.fromEntries(verificationOrderList.map(k => [k, verificationSlice.filter(r => r.verificationTier === k).length])) as Record<VerificationTier, number>;
 
-  const isAllTop = !formalizations && !filters.impact_tier && !filters.outcome && !filters.verification_tier;
+  const domainTotal = filters.domain ? results.filter(r => r.domain === filters.domain).length : results.length;
+  const isAllImpact = !formalizations && !filters.impact_tier && !filters.outcome && !filters.verification_tier;
 
   return (
     <>
-      <nav className="proof-kind" aria-label="Kind">
-        <DirectoryLink href={resultLink} aria-current={formalizations ? undefined : "page"}>Results</DirectoryLink>
-        <DirectoryLink href={formalizationLink} aria-current={formalizations ? "page" : undefined}>Formalizations</DirectoryLink>
-      </nav>
+      <div className="proof-top-bar">
+        {!formalizations ? (
+          <nav className="proof-domains" aria-label="Domain">
+            <DirectoryLink href={domainHref("")} aria-current={!filters.domain ? "true" : undefined}>
+              All <span className="proof-tab-count">{domainSlice.length}</span>
+            </DirectoryLink>
+            {domainOrderList.map(dom => (
+              <DirectoryLink
+                key={dom}
+                href={domainHref(dom)}
+                aria-current={filters.domain === dom ? "true" : undefined}
+              >
+                {domainLabels[dom]} <span className="proof-tab-count">{domainCounts[dom]}</span>
+              </DirectoryLink>
+            ))}
+          </nav>
+        ) : <div />}
+        <nav className="proof-kind" aria-label="Kind">
+          <DirectoryLink href={resultLink} aria-current={formalizations ? undefined : "page"}>Results</DirectoryLink>
+          <DirectoryLink href={formalizationLink} aria-current={formalizations ? "page" : undefined}>Formalizations</DirectoryLink>
+        </nav>
+      </div>
       {!formalizations && (
         <div className="proof-filter-bars" role="region" aria-label="Research filters">
           <div className="proof-filter-row">
             <span className="proof-filter-label">Impact</span>
             <nav className="proof-chips" aria-label="Filter by impact">
-              <DirectoryLink href={clearTopHref()} aria-current={isAllTop ? "true" : undefined}>
-                All ({results.length})
+              <DirectoryLink href={clearFacetsHref()} aria-current={isAllImpact ? "true" : undefined}>
+                All ({domainTotal})
               </DirectoryLink>
               {impactOrderList.map(tier => (
                 <DirectoryLink
@@ -242,6 +276,7 @@ function ProofDirectoryView({ results, statements, query }: Props & {
       )}
       <ProofSearch key={JSON.stringify(state)}>
         {kind && <input type="hidden" name="kind" value={kind} />}
+        {!formalizations && filters.domain && <input type="hidden" name="domain" value={filters.domain} />}
         {!formalizations && filters.impact_tier && <input type="hidden" name="impact_tier" value={filters.impact_tier} />}
         {!formalizations && filters.outcome && <input type="hidden" name="outcome" value={filters.outcome} />}
         {!formalizations && filters.verification_tier && <input type="hidden" name="verification_tier" value={filters.verification_tier} />}
@@ -321,13 +356,17 @@ function DirectoryCard({ entry, formalization }: { entry: DirectoryEntry; formal
       entry={{
         slug: entry.slug,
         result: entry.result,
+        domain: entry.domain,
         impact_tier: entry.impact,
         importance_tier: entry.tier,
         scope: entry.coverage,
         result_type: entry.result_type,
         assurance: entry.assurance,
+        subject_area: entry.subject_area,
+        subject: entry.subject,
         published_at: entry.published_at,
       }}
+      domain={entry.domain}
       impact={entry.impact}
       outcome={formalization ? undefined : entry.outcome}
       verificationTier={formalization ? undefined : entry.verificationTier}

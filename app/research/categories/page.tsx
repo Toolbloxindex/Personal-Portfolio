@@ -15,7 +15,15 @@ export default function CategoriesPage() {
         <h1 className="page-title">How we categorize</h1>
       </header>
       <div className="prose proof-text">
-        <p>Every research entry is organized along three independent, composable axes shown directly at the top of the directory: <strong>Impact</strong>, <strong>Outcome</strong>, and <strong>Verification</strong>. Separating scientific impact from outcome scope and verification strength keeps landmark proofs and disproofs easy to discover while staying completely transparent about what is settled and how it was checked.</p>
+        <p>Every research entry can be browsed by scientific <strong>Domain</strong> (Mathematics, Physics, Biology, and Computer Science) using the top bar, and filtered along three independent, composable axes: <strong>Impact</strong>, <strong>Outcome</strong>, and <strong>Verification</strong>. Separating scientific impact from outcome scope and verification strength keeps landmark proofs and disproofs easy to discover while staying transparent about what is settled and how it was checked.</p>
+
+        <h2>Domains</h2>
+        <ul>
+          <li><strong>Mathematics:</strong> Combinatorics, algebra, algebraic geometry, number theory, group and representation theory, topology, discrete geometry, analysis, and probability.</li>
+          <li><strong>Physics:</strong> Mathematical and statistical physics, integrable spin chains, quantum centralizer algebras, and random matrix kernels.</li>
+          <li><strong>Biology:</strong> Mathematical biology and chemical reaction network theory (multistationarity, steady-state bounds, and stability).</li>
+          <li><strong>Computer Science:</strong> Theoretical computer science, circuit complexity, quantum circuit complexity, information theory, coding theory, and automata theory.</li>
+        </ul>
 
         <h2>1. Impact</h2>
         <h3>Major Breakthrough</h3>

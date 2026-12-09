@@ -1,8 +1,16 @@
 import type { ProofClassification } from "./proof-catalogue";
 
+export type ResearchDomain = "math" | "physics" | "biology" | "cs";
 export type ImpactTier = "major" | "flagship" | "standard" | "note";
 export type OutcomeKind = "full_resolution" | "disproof" | "partial_progress";
 export type VerificationTier = "lean4" | "tri_family" | "cross_family";
+
+export const domainLabels: Record<ResearchDomain, string> = {
+  math: "Mathematics",
+  physics: "Physics",
+  biology: "Biology",
+  cs: "Computer Science",
+};
 
 export const impactLabels: Record<ImpactTier, string> = {
   major: "Major Breakthrough",
@@ -162,9 +170,46 @@ export const TRI_FAMILY_AUDITED_SLUGS = new Set<string>([
   "mulcahy-sinclair-malnormal-matrices",
 ]);
 
+/** Curated scientific domain assignments (with automatic MSC fallback below). */
+export const PHYSICS_SLUGS = new Set<string>([
+  "hagendorf-fendley-eight-vertex-susy",
+  "crampe-vinet-zaimi-askey-wilson-centralizer",
+  "koornwinder-cauchy-two-boundaries",
+  "kieburg-polya-hard-edge-kernel",
+  "shigechi-two-boundary-tl-ground-state",
+  "degier-pyatov-tl-qkz-separation",
+]);
+
+export const BIOLOGY_SLUGS = new Set<string>([
+  "conradi-obatake-shiu-tang-erk-three-steady-states",
+  "feliu-helmer-fewnomial-crnt-three",
+  "tang-wang-sequestration-three-steady-states",
+  "kaufman-soule-crnt-multistationarity",
+  "joshi-shiu-crnt-nondegeneracy",
+]);
+
+export const CS_SLUGS = new Set<string>([
+  "ivanov-viola-symmetric-mod-correlation",
+  "csirmaz-ingleton-region-erasure",
+  "rauh-jost-unique-info-keyrate",
+  "nadimpalli-yuen-qac0-pauli",
+  "vippathalla-chan-kashyap-fls-omniscience",
+  "abin-gohari-xor-source-key-capacity",
+  "himelfarb-schwartz-dual-melas-poisson",
+  "chen-cheraghchi-folded-rs-list-recovery",
+  "fang-rs-repair-subpacketization",
+  "binary-deletion-intersection",
+  "five-state-reset-frontier-six-state-cutoffs",
+  "six-state-threshold-13-alphabet-bounds",
+  "grunbaum-yaakobi-regular-coverage-stage-2",
+]);
+
 export type ImpactClassifiable = {
   slug?: string;
   result?: string;
+  domain?: ResearchDomain;
+  subject_area?: string;
+  subject?: string;
   impact_tier?: ImpactTier;
   importance_tier?: ProofClassification["importance_tier"];
   scope?: ProofClassification["scope"];
@@ -173,6 +218,26 @@ export type ImpactClassifiable = {
   compendiumCitation?: string;
   isLegacyRelease?: boolean;
 };
+
+export function classifyDomain(entry: Pick<ImpactClassifiable, "slug" | "result" | "domain" | "subject_area" | "subject">): ResearchDomain {
+  if (entry.domain) return entry.domain;
+  const key = entry.slug ?? entry.result ?? "";
+  if (key && BIOLOGY_SLUGS.has(key)) return "biology";
+  if (key && PHYSICS_SLUGS.has(key)) return "physics";
+  if (key && CS_SLUGS.has(key)) return "cs";
+  const area = (entry.subject_area ?? "").trim();
+  const combined = `${area} ${entry.subject ?? ""}`.toLowerCase();
+  if (/^92\b/.test(area) || /\b(?:biology|chemical reaction network|biochem|epidemiol|ecolog)/.test(combined)) {
+    return "biology";
+  }
+  if (/^(?:70|74|76|78|80|81|82|83|85)\b/.test(area) || /\b(?:statistical mechanics|quantum spin|integrable systems|temperley|askey-wilson|physics)\b/.test(combined)) {
+    return "physics";
+  }
+  if (/^(?:68|94)\b/.test(area) || /\b(?:computer science|information theory|coding theory|automata theory|computational complexity|quantum circuit)\b/.test(combined)) {
+    return "cs";
+  }
+  return "math";
+}
 
 export function classifyImpact(entry: ImpactClassifiable): ImpactTier {
   if (entry.impact_tier) return entry.impact_tier;

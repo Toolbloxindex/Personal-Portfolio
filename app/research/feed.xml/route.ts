@@ -24,6 +24,6 @@ export async function GET() {
     ...researchPapers.map(paper => ({ ...paper, path: researchPaperPath(paper) })),
     ...proofs.map(proof => ({ ...proof, path: proofPath(proof) })),
   ].sort(newestFirst).map(item);
-  return new Response(`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>${escapeXml(catalogueName)}</title><link>${siteUrl("/research")}</link><description>Published mathematical results</description>${items.join("")}</channel></rss>`,
+  return new Response(`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>${escapeXml(catalogueName)}</title><link>${siteUrl("/research")}</link><description>Published research results</description>${items.join("")}</channel></rss>`,
     { headers: { "Content-Type": "application/rss+xml; charset=utf-8" } });
 }

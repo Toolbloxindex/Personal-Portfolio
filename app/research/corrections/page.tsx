@@ -10,7 +10,7 @@ import ProofMarkdown from "../ProofMarkdown";
 export const dynamic = "force-static";
 
 export const metadata = {
-  ...pageMetadata("/research/corrections", "Corrections", "A dated record of corrections to published mathematical results."),
+  ...pageMetadata("/research/corrections", "Corrections", "A dated record of corrections to published research results."),
   other: { "proof-data-revision": proofData.revision },
 };
 

@@ -5,7 +5,16 @@ import { projects } from "@/lib/data";
 import { catalogueName, formalizationPath, proofPath, searchable } from "@/lib/proof-catalogue";
 import { JsonLd } from "@/app/research/JsonLd";
 import { directoryDescription, directoryKeywords, directoryStructuredData, directoryTitle, getProofCatalogue } from "@/lib/proof-seo";
-import { classifyImpact, classifyOutcome, classifyVerification, impactLabels, outcomeLabels, verificationLabels } from "@/lib/research-impact";
+import {
+  classifyDomain,
+  classifyImpact,
+  classifyOutcome,
+  classifyVerification,
+  domainLabels,
+  impactLabels,
+  outcomeLabels,
+  verificationLabels,
+} from "@/lib/research-impact";
 import { researchPaperPath, researchPapers } from "@/lib/research-papers";
 import { pageMetadata, siteUrl } from "@/lib/site-metadata";
 import ProofDirectory, { type DirectoryEntry } from "./ProofDirectory";
@@ -33,6 +42,13 @@ export default async function ProofsPage() {
       const isPaper = "slug" in row;
       const slug = isPaper ? row.slug : undefined;
       const result = isPaper ? undefined : row.result;
+      const domain = classifyDomain({
+        slug,
+        result,
+        domain: "domain" in row ? row.domain : undefined,
+        subject_area: row.subject_area,
+        subject: row.subject,
+      });
       const impact = classifyImpact({
         slug,
         result,
@@ -53,6 +69,7 @@ export default async function ProofsPage() {
         title: row.title,
         description: row.short_description,
         published_at: row.published_at,
+        domain,
         impact,
         outcome,
         verificationTier,
@@ -67,6 +84,7 @@ export default async function ProofsPage() {
         search: searchable([
           row.title, row.importance_reason, row.subject, row.subject_area, row.summary,
           row.claim_note, row.keywords, row.doi,
+          domain, domainLabels[domain],
           impact, impactLabels[impact], outcome, outcomeLabels[outcome], verificationTier, verificationLabels[verificationTier],
           ...(isPaper ? [row.slug] : [row.result, row.what_this_settles, row.explainer]),
         ].filter(Boolean).join(" ")),
@@ -78,6 +96,7 @@ export default async function ProofsPage() {
       title: row.title,
       description: row.short_description,
       published_at: row.published_at,
+      domain: classifyDomain({ result: row.id, subject_area: row.subject_area, subject: row.subject }),
       impact: classifyImpact({
         result: row.id,
         importance_tier: row.importance_tier,

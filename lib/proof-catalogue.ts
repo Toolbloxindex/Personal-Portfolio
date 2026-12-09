@@ -1,4 +1,4 @@
-export const catalogueName = "Mathematical Research";
+export const catalogueName = "Agentic Research";
 export const graffiti138Formalization = "https://github.com/EvanDashRust/Conjecture-Killers/tree/5ea46d1651c936693b8332082de8b45f9c670fab/Results/Graffiti138";
 export const proofRepository = "https://github.com/Toolbloxindex/solved-problems";
 
@@ -18,6 +18,7 @@ export function formalizationPath(id: string) {
 }
 
 export const labels = {
+  domain: { math: "Mathematics", physics: "Physics", biology: "Biology", cs: "Computer Science" },
   impact_tier: { major: "Major Breakthrough", flagship: "Flagship", standard: "Standard", note: "Note" },
   outcome: { full_resolution: "Full Resolution", disproof: "Disproof", partial_progress: "Partial Progress" },
   verification_tier: { lean4: "Lean 4 Verified", tri_family: "Tri-Family Audited", cross_family: "Cross-Family Checked" },
@@ -34,7 +35,8 @@ export const labels = {
 } as const;
 
 type Categories = { [K in keyof typeof labels]: keyof (typeof labels)[K] };
-export type ProofClassification = Omit<Categories, "problem_status" | "proof_status" | "acceptance" | "impact_tier" | "outcome" | "verification_tier"> & {
+export type ProofClassification = Omit<Categories, "problem_status" | "proof_status" | "acceptance" | "domain" | "impact_tier" | "outcome" | "verification_tier"> & {
+  domain?: Categories["domain"];
   impact_tier?: Categories["impact_tier"];
   importance_reason: string;
   source_url: string;
@@ -44,6 +46,7 @@ export type ProofClassification = Omit<Categories, "problem_status" | "proof_sta
 };
 
 export const categoryFilters = [
+  ["domain", "Domain"],
   ["impact_tier", "Impact"],
   ["outcome", "Outcome"],
   ["verification_tier", "Verification"],
