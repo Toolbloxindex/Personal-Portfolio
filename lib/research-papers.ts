@@ -31,6 +31,79 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "herr-rehn-schurmann-core-points",
+    "title": "Core-point finiteness modulo all-ones translations characterizes 2-homogeneity for primitive affine permutation groups",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T01:27:09.010919Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24990407",
+    "summary": "Primitive affine groups have finitely many core points up to all-ones translations exactly when they are transitive on unordered pairs.",
+    "short_description": "Primitive affine groups have finitely many core points up to all-ones translations exactly when they are transitive on unordered pairs.",
+    "theorem": "Let $V$ be a nonzero finite-dimensional vector space over a prime field and let $H\\leq\\mathrm{GL}(V)$ act irreducibly. The affine group $V\\rtimes H$ has finitely many core points modulo integer all-ones translations exactly when it is transitive on unordered pairs. If $H$ has more than one orbit on the lines of the dual space, there is an explicit integral core-point ray of coordinate sum one whose orbit simplices have strictly increasing normalized volume.",
+    "claim_note": "Written proof with independent AI mathematical review and exact integer and rational cross-checks. Human specialist review and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, serving variant unspecified, 9 December 2026) developed the incidence reduction, proofs, test code and draft. A separate Codex session reviewed the proofs and literature and independently enumerated the finite lattice quotients. A further Codex session prepared the preprint and website summary.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/2b4cb2e07f1ac70d65e65577ca28443d1aebdc4d/research/herr-rehn-schurmann-core-points",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/1401.3638v2#page=17",
+    "sourceCredit": "Katrin Herr, Thomas Rehn and Achill Schürmann, Conjecture 21, 2015",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "52 Convex and discrete geometry",
+    "subject": "Lattice orbit polytopes",
+    "importance_tier": "B",
+    "importance_reason": "The finiteness equivalence holds for all primitive affine actions. Hyperplane incidence gives an explicit ray with increasing simplex volumes when the dual lines have several orbits.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The finiteness equivalence is proved for primitive affine groups. The general nonaffine primitive case remains open.",
+    "proofSource": "PROOF.md",
+    "keywords": "core points, lattice orbit polytopes, primitive affine groups, empty simplices, hyperplane incidence",
+    "certificateSha256": "a2704caff2aaffca47f21929c27a109c1d6db918b0dc9d5f85cd34b77dba27ae",
+    "references": [
+      {
+        "label": "Herr, Rehn and Schürmann (2015), Conjecture 21",
+        "url": "https://arxiv.org/pdf/1401.3638v2#page=17"
+      },
+      {
+        "label": "Herr, Rehn and Schürmann (2015), Corollary 10",
+        "url": "https://arxiv.org/pdf/1401.3638v2#page=6"
+      },
+      {
+        "label": "Herr, Rehn and Schürmann (2015), §5.3",
+        "url": "https://arxiv.org/pdf/1401.3638v2#page=24"
+      },
+      {
+        "label": "Rehn (2013), §5.4 and Proposition 5.37",
+        "url": "https://rosdok.uni-rostock.de/file/rosdok_disshab_0000001151/rosdok_derivate_0000005285/Dissertation_Rehn_2014.pdf#page=81"
+      },
+      {
+        "label": "Ladisch and Schürmann (2018), Conjecture 5.12",
+        "url": "https://arxiv.org/pdf/1703.01152#page=20"
+      },
+      {
+        "label": "Dixon (2005), Theorem 12 and its proof",
+        "url": "https://doi.org/10.1017/S0004972700038508"
+      },
+      {
+        "label": "Brouwer and van Lint (1984), §C(i)",
+        "url": "https://pure.tue.nl/ws/files/2394798/595248.pdf#page=29"
+      },
+      {
+        "label": "Haemers and Tonchev (1996), Theorem 8.1",
+        "url": "https://research.tue.nl/files/4236970/439377.pdf#page=15"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24990407/files/herr-rehn-schurmann-core-points-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24990407/files/herr-rehn-schurmann-core-points-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "blachere-hollander-steif-scenery",
     "title": "No bad configurations above four-fifths bias in one-dimensional random walk in random scenery",
     "date": "2026-12-09",
