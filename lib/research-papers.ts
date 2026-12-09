@@ -31,6 +31,67 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "ayyer-banerjee-rs-shape-inversions",
+    "title": "Permutations one inversion above the minimum for Robinson–Schensted shapes with column heights at least two",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T08:27:13.827772Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25002063",
+    "summary": "An exact formula counts permutations one inversion above the minimum for any fixed Robinson–Schensted shape with column heights at least two.",
+    "short_description": "An exact formula counts permutations one inversion above the minimum for any fixed Robinson–Schensted shape with column heights at least two.",
+    "theorem": "Let $\\lambda$ be a Robinson–Schensted shape with $M$ columns, all of height at least two, and let $m_1,\\ldots,m_k$ be the multiplicities of its distinct column heights. The number of permutations of shape $\\lambda$ with exactly one more inversion than its minimum is $2(M-1)\\binom{M}{m_1,\\ldots,m_k}$.",
+    "claim_note": "Machine-reviewed only. The written proof has received independent machine review. Human expert and Lean verification are pending. The supplemental census checked all 1,059 admissible pairs at width at least three through size 16. An independent program checked permutations through size ten.",
+    "aiUse": "OpenAI Codex (GPT-6 family, 9 December 2026) assisted with the proof, code, exposition and publication preparation. A separate Codex session independently reviewed the argument and ran a separately implemented finite check. The exact model variants were unavailable. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/3439b7278cacb83be1b2f615731b34fcac8e5649/research/ayyer-banerjee-rs-shape-inversions",
+    "source": "literature",
+    "source_url": "https://ecajournal.haifa.ac.il/Volume2022/ECA2022_S4PP1.pdf#page=4",
+    "sourceCredit": "Arvind Ayyer and Naya Banerjee, The Number of Inversions of Permutations With Fixed Shape (2022), Conjecture 2.1, p. 4",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "05 Combinatorics",
+    "subject": "Enumerative combinatorics",
+    "importance_tier": "B",
+    "importance_reason": "The formula in Ayyer and Banerjee’s Conjecture 2.1 holds at excess one for every width with all column heights at least two.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The general formula at larger admissible excess remains open.",
+    "proofSource": "PROOF.md",
+    "keywords": "fixed-shape inversion excess, Robinson–Schensted correspondence, permutation inversions, direct-sum decomposition, colored partitions",
+    "certificateSha256": "3f840b661b54a4b4268c8e9367412378123e78246510a4ba8a09fc3093385875",
+    "references": [
+      {
+        "label": "Arvind Ayyer and Naya Banerjee, The Number of Inversions of Permutations With Fixed Shape (2022), Theorem 2.2, p. 3",
+        "url": "https://ecajournal.haifa.ac.il/Volume2022/ECA2022_S4PP1.pdf#page=3"
+      },
+      {
+        "label": "Arvind Ayyer and Naya Banerjee, The Number of Inversions of Permutations With Fixed Shape (2022), Theorem 2.3 and Conjecture 2.1, p. 4",
+        "url": "https://ecajournal.haifa.ac.il/Volume2022/ECA2022_S4PP1.pdf#page=4"
+      },
+      {
+        "label": "Christophe Hohlweg, Minimal and maximal elements in two-sided cells of Sₙ and Robinson–Schensted correspondence (2005), Theorem 1.1 and §2",
+        "url": "https://arxiv.org/pdf/math/0304059v4#page=2"
+      },
+      {
+        "label": "C. Schensted, Longest Increasing and Decreasing Subsequences (1961), pp. 180–181",
+        "url": "https://doi.org/10.4153/CJM-1961-015-3"
+      },
+      {
+        "label": "Sergey Fomin, Schensted Algorithms for Dual Graded Graphs (1995), Algorithm 4.2.3 and Definition 4.2.4",
+        "url": "https://www.kurims.kyoto-u.ac.jp/EMIS/journals/JACO/Volume4_1/j3330612tm0w1m47.fulltext.pdf#page=29"
+      }
+    ],
+    "files": [
+      {
+        "label": "Enumeration code and verification data",
+        "url": "https://zenodo.org/records/25002063/files/ayyer-banerjee-rs-shape-inversions-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/25002063/files/ayyer-banerjee-rs-shape-inversions-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "degier-pyatov-tl-qkz-separation",
     "title": "Signed-coordinate formulas and sharp sign support for all Type B Temperley–Lieb qKZ truncations",
     "date": "2026-12-09",
