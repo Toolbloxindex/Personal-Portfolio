@@ -31,6 +31,54 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "abin-gohari-xor-source-key-capacity",
+    "title": "The constrained secret-key bound for binary XOR sources equals mutual information",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T05:57:49.108036Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24995057",
+    "summary": "For binary XOR sources, the constrained secret-key bound equals mutual information at every admissible threshold, including on independent-copy blocks.",
+    "short_description": "For binary XOR sources, the constrained secret-key bound equals mutual information at every admissible threshold, including on independent-copy blocks.",
+    "theorem": "For any binary pair $X,Y$ and $Z=X\\oplus Y$, $\\Psi_\\Delta(X;Y\\|Z)=I(X;Y)$ for $0\\leq\\Delta\\leq H(Z)$. On $n$ independent copies the bound is $nI(X;Y)$ for $0\\leq\\Delta_n\\leq nH(Z)$, with arbitrary block comparison channels.",
+    "claim_note": "Written proof with independent machine review. Human expert review and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6 family, 9 December 2026) assisted the derivation, implementation and exposition. Gemini 4 Neon independently reviewed the argument and repeated symbolic and finite checks. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/1844201cc4b9a776998ec5fc11a8acd1281cf5f9/research/abin-gohari-xor-source-key-capacity",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/2502.00294v3",
+    "sourceCredit": "Hamidreza Abin and Amin Gohari, §4.1 item 3 and Theorem 6, equations (29)–(30)",
+    "result_type": "exact_values",
+    "assurance": "written_reviewed",
+    "subject_area": "94 Information and communication",
+    "subject": "Information theory",
+    "importance_tier": "B",
+    "importance_reason": "The proof evaluates Abin and Gohari’s constrained converse on the entire binary XOR family, including independent-copy blocks and every admissible threshold.",
+    "scope": "full",
+    "status_before": "open_problem",
+    "remainsOpen": "The two-way XOR capacity question and the coupling inequality in Conjectures 2 and 1 remain open.",
+    "proofSource": "PROOF.md",
+    "keywords": "constrained secret-key bound for binary XOR sources, source model key agreement, mutual information, residual entropy, product decomposition",
+    "references": [
+      {
+        "label": "Hamidreza Abin and Amin Gohari, On the Source Model Key Agreement Problem, §4.1 item 3 and Theorem 6, equations (29)–(30)",
+        "url": "https://arxiv.org/abs/2502.00294v3"
+      },
+      {
+        "label": "Amin Aminzadeh Gohari and Venkat Anantharam, Information-Theoretic Key Agreement of Multiple Terminals, Part I, Corollary 2",
+        "url": "https://doi.org/10.1109/TIT.2010.2050832"
+      }
+    ],
+    "files": [
+      {
+        "label": "Exact verification replay",
+        "url": "https://zenodo.org/records/24995057/files/abin-gohari-xor-source-key-capacity-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24995057/files/abin-gohari-xor-source-key-capacity-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "nadimpalli-yuen-qac0-pauli",
     "title": "Stretched-exponential Choi-Pauli tail bounds at entangling depth two with arbitrary auxiliary states",
     "date": "2026-12-09",
