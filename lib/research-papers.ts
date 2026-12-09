@@ -31,6 +31,67 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "baseilhac-gainutdinov-lemarthe-q-onsager-universal-k",
+    "title": "Determinant-normalized spin-one-half evaluation of an existing universal K-matrix for the centrally extended q-Onsager algebra",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T12:59:52.713653Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25012300",
+    "summary": "For the q-Onsager central extension, the normalized current operator equals the spin-one-half evaluation of an existing universal K-matrix.",
+    "short_description": "For the q-Onsager central extension, the normalized current operator equals the spin-one-half evaluation of an existing universal K-matrix.",
+    "theorem": "For each non-root-of-unity $q\\in\\mathbb C^*$ and nonzero boundary parameters, assume a nonzero universal $K$-matrix for the alternating central extension $\\mathcal A_q$ with the twist of Lemarthe, Baseilhac and Gainutdinov in a completion admitting the source evaluations. Its spin-one-half evaluation is $\\nu(u)K^{(1/2)}(u)$, where $K^{(1/2)}(u)$ is the fundamental current operator and $\\nu(u)$ is the invertible central series in $u^{-2}$ fixed up to sign by the quantum determinant.",
+    "claim_note": "Machine-reviewed only. Independent AI review and exact rational checks support the algebraic proof. Human specialist review and Lean kernel verification remain outstanding.",
+    "aiUse": "OpenAI Codex (GPT-6, December 2026) derived the proof, drafted the paper and wrote the arithmetic replay. A separate Codex session produced an independent mathematical audit and rational replay. Gemini 4 Neon performed an independent cross-family mathematical audit and clean-room exact verification. OpenAI Codex prepared the release. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/4bc47ad26612b2c129cf4a44ad0a2e4b1ceb6316/research/baseilhac-gainutdinov-lemarthe-q-onsager-universal-k",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/2511.15876v3#page=23",
+    "sourceCredit": "Pascal Baseilhac, Azat M. Gainutdinov and Guillaume Lemarthe, Conjecture 3.1 (2026)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "81 Quantum theory",
+    "subject": "Quantum algebras and integrable systems",
+    "importance_tier": "A",
+    "importance_reason": "Proves the unrestricted evaluation and determinant normalization in Conjecture 3.1 under its universal-existence hypothesis.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "Existence of a universal K-matrix for the specified twist in a completion admitting the source evaluations remains a hypothesis.",
+    "proofSource": "PROOF.md",
+    "keywords": "q-Onsager algebra, universal K-matrices, quantum determinants, quantum loop algebras, transfer matrices",
+    "certificateSha256": "ccaf22d2a24d6c196cfb563f0ef843f27ecd81e8bf92419f22541c01ca798b20",
+    "references": [
+      {
+        "label": "Baseilhac, Gainutdinov and Lemarthe (2026), Conjecture 3.1, Corollary 3.2 and Theorem 3.3",
+        "url": "https://arxiv.org/pdf/2511.15876v3#page=23"
+      },
+      {
+        "label": "Lemarthe, Baseilhac and Gainutdinov (2026), Conjecture 6.1 and Lemma 6.2",
+        "url": "https://sigma-journal.com/2026/026/sigma26-026.pdf#page=51"
+      },
+      {
+        "label": "Lemarthe, Baseilhac and Gainutdinov (2023), Section 7",
+        "url": "https://arxiv.org/abs/2301.00781v1"
+      },
+      {
+        "label": "Terwilliger (2021), Definition 2.4 and Theorems 10.2–10.4",
+        "url": "https://doi.org/10.1007/s00220-021-04171-2"
+      },
+      {
+        "label": "Baseilhac and Gainutdinov (2026), Section 7.3",
+        "url": "https://arxiv.org/abs/2611.12874v1"
+      }
+    ],
+    "files": [
+      {
+        "label": "Exact verification replay",
+        "url": "https://zenodo.org/records/25012300/files/baseilhac-gainutdinov-lemarthe-q-onsager-universal-k-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/25012300/files/baseilhac-gainutdinov-lemarthe-q-onsager-universal-k-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "three-qubit-two-body-sector-lengths",
     "title": "The exact two-body Pauli sector-length region of three-qubit states",
     "date": "2026-12-09",
