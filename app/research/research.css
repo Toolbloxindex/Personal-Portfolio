@@ -12,7 +12,7 @@
 .proof-pending p { margin-top: .35rem; }
 .proof-text a { text-decoration: underline; text-underline-offset: .2em; }
 
-/* Level 1: Single-line domain rail (locked to horizontal axis on touch devices) */
+/* Level 1: Single-line domain rail on desktop; wraps into clean pills on mobile/narrow viewports */
 .proof-domains {
   display: flex;
   flex-wrap: nowrap;
@@ -129,7 +129,7 @@
 
 /* Hover strictly on pointer devices to prevent sticky iOS Safari hover states */
 @media (hover: hover) {
-  .proof-domains a:hover { color: var(--text); }
+  .proof-domains a:not([aria-current="true"]):hover { color: var(--text); }
   .proof-chips a:hover { border-color: var(--text-2); color: var(--text); }
   .proof-index .proof-filters button:hover { border-color: var(--text); background: var(--bg-hover); }
 }
@@ -150,8 +150,45 @@
 .proof-more-filters > summary:hover { color: var(--text); }
 .proof-more-filters[open] > summary { margin-bottom: .75rem; }
 
+@media (max-width: 720px) {
+  .proof-domains {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    overflow-y: visible;
+    touch-action: auto;
+    overscroll-behavior-x: auto;
+    gap: .42rem;
+    padding-bottom: .9rem;
+  }
+  .proof-domains a {
+    padding: .42rem .72rem;
+    border-radius: var(--radius);
+    background: rgba(242, 237, 237, 0.055);
+    box-shadow: none;
+    font-size: .875rem;
+    line-height: 1.15;
+    color: var(--text-2);
+    transition: color .15s ease, background-color .15s ease;
+  }
+  .proof-domains a[aria-current="true"] {
+    background: var(--text);
+    color: var(--bg);
+    font-weight: 500;
+    box-shadow: none;
+  }
+  .proof-domains a[aria-current="true"] .proof-tab-count {
+    color: rgba(19, 16, 16, 0.62);
+  }
+}
+
+@media (max-width: 720px) and (hover: hover) {
+  .proof-domains a:not([aria-current="true"]):hover {
+    background: var(--bg-hover);
+    color: var(--text);
+  }
+}
+
 @media (max-width: 640px) {
-  .proof-domains { gap: 1.05rem; }
   .proof-filter-bars { gap: .8rem; }
   .proof-filter-row { grid-template-columns: 1fr; gap: .32rem; }
   .proof-filter-label { padding-top: 0; font-size: .8rem; }
