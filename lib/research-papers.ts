@@ -35,8 +35,8 @@ const papers: ResearchPaper[] = [
     "title": "NP-completeness of constrained shuffle for finite stars with an occurring letter and no positive pure power of that letter",
     "date": "2026-12-09",
     "published_at": "2026-12-09T18:27:42.816872Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25021105",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25022091",
     "summary": "Constrained shuffle is NP-complete for a fixed finite star if a letter occurs in a generator and no generator is a positive power of that letter.",
     "short_description": "Constrained shuffle is NP-complete for a fixed finite star if a letter occurs in a generator and no generator is a positive power of that letter.",
     "theorem": "Let $A$ be a finite alphabet and $F\\subseteq A^*$ a finite language. Suppose some letter $a\\in A$ occurs in a word of $F$ and $F\\cap a^+=\\varnothing$. For this fixed $F$, deciding whether a tuple of words over $A$ has a shuffle in $F^*$ is NP-complete under polynomial-time many-one reductions.",
@@ -83,11 +83,11 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Lean and finite verification replay",
-        "url": "https://zenodo.org/records/25021105/files/finite-star-shuffle-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25022091/files/finite-star-shuffle-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/25021105/files/finite-star-shuffle-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25022091/files/finite-star-shuffle-sources.tar.gz?download=1"
       }
     ]
   },
@@ -152,8 +152,8 @@ const papers: ResearchPaper[] = [
     "title": "Exact maximum joint Shannon entropy at every nonlocal even-party MABK score",
     "date": "2026-12-09",
     "published_at": "2026-12-09T17:06:22.269227Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25019050",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25022470",
     "summary": "For every even number of parties, the exact maximum joint entropy at the all-zero input is determined at every nonlocal MABK score.",
     "short_description": "For every even number of parties, the exact maximum joint entropy at the all-zero input is determined at every nonlocal MABK score.",
     "theorem": "For each even $N\\geq 2$, the greatest MABK score with uniform joint outputs at input $0^N$ is $m_N^*$. At a nonlocal score $s$, the largest joint Shannon entropy at that input is $N$ for $s\\leq m_N^*$ and $N-1+H_{\\rm bin}((1-\\sin(N\\phi_s))/2)$ above the threshold, through the quantum maximum. Here $m_N^*$ and $\\phi_s$ are the threshold and attaining angle of Conjectures 1 and 2. The same curve is the optimal achievable device-independent randomness rate.",
@@ -203,11 +203,11 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Exact verification replay",
-        "url": "https://zenodo.org/records/25019050/files/wooltorton-brown-colbeck-mabk-randomness-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25022470/files/wooltorton-brown-colbeck-mabk-randomness-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/25019050/files/wooltorton-brown-colbeck-mabk-randomness-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25022470/files/wooltorton-brown-colbeck-mabk-randomness-sources.tar.gz?download=1"
       }
     ]
   },
@@ -216,8 +216,8 @@ const papers: ResearchPaper[] = [
     "title": "NP-completeness of k-switch matrix and k-crossing election recognition for every fixed k at least four",
     "date": "2026-12-09",
     "published_at": "2026-12-09T17:02:53.395597Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25018894",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25022281",
     "summary": "For every fixed bound of four or more, recognizing matrices with bounded switches and elections with bounded crossings is NP-complete.",
     "short_description": "For every fixed bound of four or more, recognizing matrices with bounded switches and elections with bounded crossings is NP-complete.",
     "theorem": "For each fixed integer $k\\ge4$, deciding whether a binary matrix has a row order with at most $k$ switches per column is NP-complete. Deciding whether voters with strict rankings have an order with at most $k$ reversals per candidate pair is also NP-complete.",
@@ -255,11 +255,11 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Finite verification replay",
-        "url": "https://zenodo.org/records/25018894/files/constantinescu-wattenhofer-k-crossing-recognition-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25022281/files/constantinescu-wattenhofer-k-crossing-recognition-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/25018894/files/constantinescu-wattenhofer-k-crossing-recognition-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25022281/files/constantinescu-wattenhofer-k-crossing-recognition-sources.tar.gz?download=1"
       }
     ]
   },
@@ -525,8 +525,8 @@ const papers: ResearchPaper[] = [
     "title": "Determinant-normalized spin-one-half evaluation of an existing universal K-matrix for the centrally extended q-Onsager algebra",
     "date": "2026-12-09",
     "published_at": "2026-12-09T12:59:52.713653Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25012300",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25022394",
     "summary": "For the q-Onsager central extension, the normalized current operator equals the spin-one-half evaluation of an existing universal K-matrix.",
     "short_description": "For the q-Onsager central extension, the normalized current operator equals the spin-one-half evaluation of an existing universal K-matrix.",
     "theorem": "For each non-root-of-unity $q\\in\\mathbb C^*$ and nonzero boundary parameters, assume a nonzero universal $K$-matrix for the alternating central extension $\\mathcal A_q$ with the twist of Lemarthe, Baseilhac and Gainutdinov in a completion admitting the source evaluations. Its spin-one-half evaluation is $\\nu(u)K^{(1/2)}(u)$, where $K^{(1/2)}(u)$ is the fundamental current operator and $\\nu(u)$ is the invertible central series in $u^{-2}$ fixed up to sign by the quantum determinant.",
@@ -573,11 +573,11 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Exact verification replay",
-        "url": "https://zenodo.org/records/25012300/files/baseilhac-gainutdinov-lemarthe-q-onsager-universal-k-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25022394/files/baseilhac-gainutdinov-lemarthe-q-onsager-universal-k-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/25012300/files/baseilhac-gainutdinov-lemarthe-q-onsager-universal-k-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25022394/files/baseilhac-gainutdinov-lemarthe-q-onsager-universal-k-sources.tar.gz?download=1"
       }
     ]
   },
