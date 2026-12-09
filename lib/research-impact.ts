@@ -57,6 +57,7 @@ export const MAJOR_SLUGS = new Set<string>([
   "crampe-vinet-zaimi-askey-wilson-centralizer",
   "amarilli-paperman-constrained-shuffle-finite-star",
   "duong-han-random-evolutionary-equilibria-density-monotonicity",
+  "heninger-rains-sloane-bch-weight-enumerator-roots",
   "ayyer-disordered-asymmetric-glauber-partition-function",
   "heninger-rains-sloane-bch-weight-enumerator-roots",
   "constantinescu-wattenhofer-k-crossing-recognition",
