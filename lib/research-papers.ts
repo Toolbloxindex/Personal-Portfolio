@@ -31,6 +31,75 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "four-punctured-sphere-mutation-fan",
+    "title": "The real mutation fan of the four-punctured sphere and its equality with the cluster scattering fan",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T00:23:50.332661Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24989701",
+    "summary": "The four-punctured sphere’s mutation and scattering fans agree, with irrational rays precisely the irrational directions in a two-dimensional plane.",
+    "short_description": "The four-punctured sphere’s mutation and scattering fans agree, with irrational rays precisely the irrational directions in a two-dimensional plane.",
+    "theorem": "For the Figure 1 exchange matrix of Barnard, Meehan, Reading, and Viel, the rational quasi-lamination fan and the irrational rays in $P=\\{(x,y,z,x,y,z):x+y+z=0\\}$ form the complete mutation fan in $\\mathbb R^6$. The rational fan covers the complement of the nonzero parts of those rays. Adding one nonzero vector on each irrational ray to all allowable-curve shear rows gives universal geometric coefficients over $\\mathbb R$. In Reading’s conventions, the complete cluster scattering and mutation fans agree for every tagged triangulation of the four-punctured sphere.",
+    "claim_note": "Written proof with independent AI review and targeted exact Python checks. Human specialist review and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, 8 December 2026) developed the proof, checked source conventions and wrote the first arithmetic replay. A separate Codex session reviewed the exact proof and implemented independent arithmetic checks. Codex prepared the article and website summary on 9 December 2026. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/773095d03766a03e8a5d99d8d4fb68003034a479/research/four-punctured-sphere-mutation-fan",
+    "source": "literature",
+    "source_url": "https://arxiv.org/html/1602.03448v2#S11",
+    "sourceCredit": "Emily Barnard, Emily Meehan, Nathan Reading, and Shira Viel, Universal Geometric Coefficients for the Four-Punctured Sphere, Conjectures 11.1–11.3 (2018)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "13 Commutative algebra",
+    "subject": "Cluster algebras and scattering diagrams",
+    "importance_tier": "A",
+    "importance_reason": "Determines the complete real mutation fan and universal geometric coefficients in Conjectures 11.1–11.3 of Barnard, Meehan, Reading, and Viel.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "The general classification for connected exchange matrices remains open.",
+    "proofSource": "PROOF.md",
+    "keywords": "cluster algebras, cluster scattering fans, mutation fans, four-punctured sphere, universal coefficients",
+    "certificateSha256": "95592516ceb7cdee84f7850b3b61d6d6a082701e0edf10effee1a32a715fd106",
+    "references": [
+      {
+        "label": "Barnard, Meehan, Reading, and Viel, Figure 1, Theorem 3.10, and Conjectures 11.1–11.3",
+        "url": "https://arxiv.org/html/1602.03448v2#S11"
+      },
+      {
+        "label": "Reading, Scattering Fans, Theorem 4.10 and Conjecture 4.11",
+        "url": "https://arxiv.org/pdf/1712.06968v3#page=23"
+      },
+      {
+        "label": "Yurikusa, Theorems 1.2 and 2.10 and Proposition 2.14",
+        "url": "https://arxiv.org/html/1904.12479v3#S2"
+      },
+      {
+        "label": "Fomin, Shapiro, and Thurston, Proposition 7.10 and Theorem 7.11",
+        "url": "https://doi.org/10.1007/s11511-008-0030-7"
+      },
+      {
+        "label": "Reading, A Combinatorial Approach to Scattering Diagrams, Corollary 2.6",
+        "url": "https://doi.org/10.5802/alco.107"
+      },
+      {
+        "label": "Gross, Hacking, Keel, and Kontsevich, Theorem 0.8",
+        "url": "https://doi.org/10.1090/jams/890"
+      },
+      {
+        "label": "Correia, once-punctured torus comparison, Theorem 1 (8 December 2026)",
+        "url": "https://doi.org/10.5281/zenodo.24988576"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24989701/files/four-punctured-sphere-mutation-fan-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24989701/files/four-punctured-sphere-mutation-fan-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "milojevic-sudakov-weighted-bernoulli",
     "title": "Weighted Bernoulli sums exceed their mean with probability at least the bias at and just above one quarter",
     "date": "2026-12-08",
