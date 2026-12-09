@@ -1999,8 +1999,8 @@ const papers: ResearchPaper[] = [
     "title": "Reflection-odd spectra lie in reflection-even spectra at zero momentum in odd periodic XYZ chains",
     "date": "2026-12-09",
     "published_at": "2026-12-09T02:45:17.991759Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.24991490",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25006045",
     "summary": "At zero momentum, every reflection-odd eigenvalue of an odd periodic XYZ chain occurs with at least the same multiplicity at even reflection parity.",
     "short_description": "At zero momentum, every reflection-odd eigenvalue of an odd periodic XYZ chain occurs with at least the same multiplicity at even reflection parity.",
     "theorem": "For every odd length $N\\geq 1$, at zero momentum and each fixed spin parity, the characteristic polynomial of the reflection-odd restriction of the periodic spin-one-half XYZ Hamiltonian divides that of the reflection-even restriction in $\\mathbb{Q}[J_x,J_y,J_z][\\lambda]$. Thus the spectral inclusion holds with algebraic multiplicities for all complex couplings.",
@@ -2047,11 +2047,11 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Finite verification replay",
-        "url": "https://zenodo.org/records/24991490/files/hagendorf-fendley-eight-vertex-susy-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25006045/files/hagendorf-fendley-eight-vertex-susy-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/24991490/files/hagendorf-fendley-eight-vertex-susy-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25006045/files/hagendorf-fendley-eight-vertex-susy-sources.tar.gz?download=1"
       }
     ]
   },
@@ -2222,8 +2222,8 @@ const papers: ResearchPaper[] = [
     "title": "Uniform malnormality of contractions from two independent Haar unitaries",
     "date": "2026-12-09",
     "published_at": "2026-12-09T02:18:59.525553Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.24991079",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25006209",
     "summary": "A contraction built from two independent Haar unitaries has a uniform commutator gap for all traceless self-adjoint matrices with high probability.",
     "short_description": "A contraction built from two independent Haar unitaries has a uniform commutator gap for all traceless self-adjoint matrices with high probability.",
     "theorem": "Let $U_n,V_n$ be independent Haar unitaries of size $n$ and set $J_n=(\\operatorname{Re}U_n+i\\operatorname{Im}V_n)/2$, with Hermitian real and imaginary parts. For each fixed $0<c<(1-\\sqrt{3}/2)/(4\\sqrt{2})$, with probability tending to one as $n\\to\\infty$, $\\|[J_n,B]\\|_2\\ge c\\|B\\|_2$ simultaneously for every traceless self-adjoint $B\\in M_n(\\mathbb C)$. Here $\\|\\cdot\\|_2$ is the Hilbert–Schmidt norm and $[J_n,B]=J_nB-BJ_n$. In particular $c=1/50$ works.",
@@ -2274,11 +2274,11 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Numerical replay and data",
-        "url": "https://zenodo.org/records/24991079/files/mulcahy-sinclair-malnormal-matrices-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25006209/files/mulcahy-sinclair-malnormal-matrices-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/24991079/files/mulcahy-sinclair-malnormal-matrices-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25006209/files/mulcahy-sinclair-malnormal-matrices-sources.tar.gz?download=1"
       }
     ]
   },
@@ -2579,8 +2579,8 @@ const papers: ResearchPaper[] = [
     "title": "No bad configurations above four-fifths bias in one-dimensional random walk in random scenery",
     "date": "2026-12-09",
     "published_at": "2026-12-09T01:29:44.017846Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.24990469",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25009795",
     "summary": "Every future color record is a point of continuity above four-fifths rightward bias, for any holding probability below one.",
     "short_description": "Every future color record is a point of continuity above four-fifths rightward bias, for any holding probability below one.",
     "theorem": "Let a walk start at zero and, independently at each step, hold with probability $\\varepsilon\\in[0,1)$ or move one site, choosing right with probability $p$ conditional on moving. Give each integer an independent fair binary color, independently of the walk, and write $Y_i$ for the color seen at time $i$. For $4/5<p\\leq 1$, there is $c>0$ depending only on the bias and holding probability such that\n$$\n\\left|\\mathbb P(Y_0=1\\mid Y_{1:n}=w)-\n\\mathbb P(Y_0=1\\mid Y_{1:n}=w')\\right|\\le e^{-cm}\n$$\nfor every $n\\ge m\\ge 1$ and every two length-$n$ records $w,w'$ with the same first $m$ colors.",
@@ -2623,11 +2623,11 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Finite verification replay",
-        "url": "https://zenodo.org/records/24990469/files/blachere-hollander-steif-scenery-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25009795/files/blachere-hollander-steif-scenery-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/24990469/files/blachere-hollander-steif-scenery-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25009795/files/blachere-hollander-steif-scenery-sources.tar.gz?download=1"
       }
     ]
   },
@@ -3288,8 +3288,8 @@ const papers: ResearchPaper[] = [
     "title": "The first-row criterion for full support and Steinberg vanishing in unipotent tensor squares of finite general linear groups",
     "date": "2026-12-08",
     "published_at": "2026-12-08T22:27:31.910090Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.24988303",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25006271",
     "summary": "A unipotent tensor square of GL(n,q) has full unipotent support exactly when its first row has length at most the ceiling of n/2.",
     "short_description": "A unipotent tensor square of GL(n,q) has full unipotent support exactly when its first row has length at most the ceiling of n/2.",
     "theorem": "For every $n\\ge 1$ and prime power $q$, let $U^\\mu$ be the unipotent irreducible character of $\\mathrm{GL}_n(\\mathbb F_q)$ indexed by $\\mu\\vdash n$. If $\\mu_1\\le\\lceil n/2\\rceil$, then $U^\\mu\\otimes U^\\mu$ contains every $U^\\tau$ with $\\tau\\vdash n$. If $\\mu_1>\\lceil n/2\\rceil$, its Steinberg multiplicity is zero.",
@@ -3355,11 +3355,11 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Exact arithmetic checks",
-        "url": "https://zenodo.org/records/24988303/files/letellier-nam-unipotent-tensor-square-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25006271/files/letellier-nam-unipotent-tensor-square-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/24988303/files/letellier-nam-unipotent-tensor-square-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25006271/files/letellier-nam-unipotent-tensor-square-sources.tar.gz?download=1"
       }
     ]
   },
@@ -3368,8 +3368,8 @@ const papers: ResearchPaper[] = [
     "title": "Principal-minor valuations form a valuated delta-matroid when A + A* has rank at most one",
     "date": "2026-12-08",
     "published_at": "2026-12-08T22:24:10.758397Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.24988265",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25006393",
     "summary": "Principal-minor valuations form a valuated delta-matroid whenever the matrix plus its conjugate transpose has rank at most one.",
     "short_description": "Principal-minor valuations form a valuated delta-matroid whenever the matrix plus its conjugate transpose has rank at most one.",
     "theorem": "Let $K$ have a real-valued nonarchimedean valuation $\\nu$ and a valuation-preserving automorphic involution. If $A\\in K^{n\\times n}$ satisfies $\\operatorname{rank}(A+A^*)\\leq 1$, then $S\\mapsto\\nu(\\det A[S,S])$ is a valuated $\\Delta$-matroid. Here $A^*$ is the conjugate transpose. The theorem covers both rank-one matrix perturbations and yields the transversal-minor result for maximal isotropic subspaces in odd-dimensional nondegenerate Hermitian spaces of maximal Witt index with a nontrivial involution.",
@@ -3408,11 +3408,11 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Lean and arithmetic verification",
-        "url": "https://zenodo.org/records/24988265/files/vinzant-valuated-delta-matroids-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25006393/files/vinzant-valuated-delta-matroids-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/24988265/files/vinzant-valuated-delta-matroids-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25006393/files/vinzant-valuated-delta-matroids-sources.tar.gz?download=1"
       }
     ]
   },
@@ -3421,8 +3421,8 @@ const papers: ResearchPaper[] = [
     "title": "Tensor eigenvalue multiplicity is at least the scheme-theoretic span dimension",
     "date": "2026-12-08",
     "published_at": "2026-12-08T22:19:15.333516Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.24988184",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25006241",
     "summary": "For complex tensors, each eigenvalue’s algebraic multiplicity is at least the dimension of the scheme-theoretic span of its eigenscheme.",
     "short_description": "For complex tensors, each eigenvalue’s algebraic multiplicity is at least the dimension of the scheme-theoretic span of its eigenscheme.",
     "theorem": "Let $T,t\\in\\mathbb C^n\\otimes((\\mathbb C^n)^*)^{\\otimes d}$ with $n,d\\ge1$ and $\\operatorname{Res}(t)\\ne0$. At every $\\lambda_0\\in\\mathbb C$, the order of $\\operatorname{Res}(T-\\lambda t)$ is at least $h_Z(1)$, the affine dimension of the scheme-theoretic linear span of the eigenscheme. Here $Z$ is its projectivization, and $h_Z(k)$ is the dimension of the image of the degree-$k$ forms in $H^0(Z,\\mathcal O_Z(k))$. For $d\\ge2$ the stronger bound is $h_Z(d-1)$, which also bounds the multiplicity of the universal resultant at the corresponding tuple.",
@@ -3476,11 +3476,11 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Exact arithmetic replay",
-        "url": "https://zenodo.org/records/24988184/files/galuppi-tensor-eigenvalue-multiplicity-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25006241/files/galuppi-tensor-eigenvalue-multiplicity-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/24988184/files/galuppi-tensor-eigenvalue-multiplicity-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25006241/files/galuppi-tensor-eigenvalue-multiplicity-sources.tar.gz?download=1"
       }
     ]
   },
@@ -3489,8 +3489,8 @@ const papers: ResearchPaper[] = [
     "title": "An infinite family of solvable counterexamples to Moretó’s global picky conjectures",
     "date": "2026-12-08",
     "published_at": "2026-12-08T22:16:49.045392Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.24988132",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25006345",
     "summary": "In infinitely many solvable groups, three picky elements give 1,100 irreducible characters globally and 1,148 in the Sylow normalizer.",
     "short_description": "In infinitely many solvable groups, three picky elements give 1,100 irreducible characters globally and 1,148 in the Sylow normalizer.",
     "theorem": "For each positive odd integer $m$, let $E_m$ be the extraspecial Heisenberg group of order $3^{2m+1}$, with the diagonal quaternion action on its symplectic quotient. Let $G_m=(E_m\\rtimes Q_8)^3\\rtimes C_3$, where $C_3$ cycles the factors. The elements $(z,z,i)$, $(z,z,j)$ and $(z,z,k)$, with $z=-1$ and $k=ij$ in $Q_8$, each belong to the unique Sylow $2$-subgroup $P=Q_8^3$. For their set $X$, the numbers of irreducible characters nonzero at some element of $X$ are $1100$ in $G_m$ and $1148$ in $N_{G_m}(P)$. The counts for singletons and pairs are $932$ and $1040$ on both sides. The groups are solvable and pairwise nonisomorphic.",
@@ -3533,11 +3533,11 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Lean and finite verification replay",
-        "url": "https://zenodo.org/records/24988132/files/moreto-picky-elements-mckay-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25006345/files/moreto-picky-elements-mckay-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/24988132/files/moreto-picky-elements-mckay-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25006345/files/moreto-picky-elements-mckay-sources.tar.gz?download=1"
       }
     ]
   },
@@ -3546,8 +3546,8 @@ const papers: ResearchPaper[] = [
     "title": "Stabilization strictly enlarges the Ingleton region of a fair bit",
     "date": "2026-12-08",
     "published_at": "2026-12-08T22:14:02.136434Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.24988103",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25006422",
     "summary": "Two independent copies of a fair bit attain an Ingleton-region point excluded by an explicit positive gap for a single copy.",
     "short_description": "Two independent copies of a fair bit attain an Ingleton-region point excluded by an explicit positive gap for a single copy.",
     "theorem": "For a fair bit $A$ and $B=1-A$, let $W_{1/2}$ be the closed Ingleton region, with coordinates $(x,y,z)=(H(A\\mid C),H(A\\mid D),I(C;D))$ for finite auxiliaries. Every point in $W_{1/2}$ satisfies $(1-x)^2(1-y)^2\\le4\\ln(2)(x+y+2z-1)$. At $x=y=1/2$ this gives $z\\ge 1/(128\\ln 2)$ bits. The stabilized region $W^*_{1/2}$ contains $(1/2,1/2,0)$ using two independent copies, so the inclusion is strict.",
@@ -3586,11 +3586,11 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Finite verification replay",
-        "url": "https://zenodo.org/records/24988103/files/csirmaz-ingleton-region-erasure-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25006422/files/csirmaz-ingleton-region-erasure-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/24988103/files/csirmaz-ingleton-region-erasure-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25006422/files/csirmaz-ingleton-region-erasure-sources.tar.gz?download=1"
       }
     ]
   },
@@ -4197,8 +4197,8 @@ const papers: ResearchPaper[] = [
     "title": "Dyadic integrality of every entry of the half-plane percolation kernel",
     "date": "2026-12-08",
     "published_at": "2026-12-08T22:11:08.052508Z",
-    "edition": "2.0",
-    "doi": "10.5281/zenodo.24988005",
+    "edition": "3.0",
+    "doi": "10.5281/zenodo.25006170",
     "summary": "The conjectured dyadic denominator bound holds for every entry of the half-plane percolation kernel and is sharp.",
     "short_description": "The conjectured dyadic denominator bound holds for every entry of the half-plane percolation kernel and is sharp.",
     "theorem": "Let $H_\\infty(a,b)$ be the limit of the kernel in Equation (4.7). For all integers $1\\le b<a$, $2^{2a+2b-2}H_\\infty(a,b)$ is an integer and is odd at $(a,b)=(20,12)$. For every integer $k\\ge1$, the probability of $k$ nested arches in the half-plane lies in $2^{-4k^2-2k}\\mathbb Z$.",
@@ -4241,11 +4241,11 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Finite verification replay",
-        "url": "https://zenodo.org/records/24988005/files/berestycki-romik-percolation-dyadic-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25006170/files/berestycki-romik-percolation-dyadic-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/24988005/files/berestycki-romik-percolation-dyadic-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25006170/files/berestycki-romik-percolation-dyadic-sources.tar.gz?download=1"
       }
     ]
   },
@@ -4429,8 +4429,8 @@ const papers: ResearchPaper[] = [
     "title": "Langlands-dual monomial inequalities define Kashiwara embedding images in symmetrizable type for every adapted sequence",
     "date": "2026-12-08",
     "published_at": "2026-12-08T22:19:35.709451Z",
-    "edition": "2.0",
-    "doi": "10.5281/zenodo.24988160",
+    "edition": "3.0",
+    "doi": "10.5281/zenodo.25006372",
     "summary": "Langlands-dual fundamental monomial inequalities describe the Kashiwara embedding image in every symmetrizable type for every adapted sequence.",
     "short_description": "Langlands-dual fundamental monomial inequalities describe the Kashiwara embedding image in every symmetrizable type for every adapted sequence.",
     "theorem": "For every symmetrizable Kac–Moody algebra $\\mathfrak g$ and every adapted sequence $\\iota$, the image of the Kashiwara embedding $\\Psi_\\iota$ of $B(\\infty)$ is the set of all finitely supported integer vectors $a$ satisfying $\\varphi(a)\\ge 0$ for every $\\varphi$ in $\\bigcup_{s\\ge1,\\,k\\in I}\\operatorname{Trop}(\\mathcal M_{s,k,\\iota})$, where $\\mathcal M_{s,k,\\iota}$ is the fundamental monomial component of $\\mathfrak g^L$ with highest monomial $Y_{s,k}$.",
@@ -4493,11 +4493,11 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Verification replay",
-        "url": "https://zenodo.org/records/24988160/files/kanakubo-crystal-monomial-polyhedral-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25006372/files/kanakubo-crystal-monomial-polyhedral-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/24988160/files/kanakubo-crystal-monomial-polyhedral-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25006372/files/kanakubo-crystal-monomial-polyhedral-sources.tar.gz?download=1"
       }
     ]
   },
@@ -5194,8 +5194,8 @@ const papers: ResearchPaper[] = [
     "title": "Terminating expected-signature cumulants have PBW degree at most two",
     "date": "2026-12-08",
     "published_at": "2026-12-08T22:26:48.544728Z",
-    "edition": "2.0",
-    "doi": "10.5281/zenodo.24988280",
+    "edition": "3.0",
+    "doi": "10.5281/zenodo.25006449",
     "summary": "Every terminating expected-signature cumulant is a sum of Lie polynomials and products of two Lie polynomials.",
     "short_description": "Every terminating expected-signature cumulant is a sum of Lie polynomials and products of two Lie polynomials.",
     "theorem": "Let $V$ be a finite-dimensional real vector space and let $X$ be a coefficientwise integrable random grouplike element of $T((V))$. If the full cumulant $A=\\log_\\otimes\\mathbb E[X]$ lies in $T(V)$, then $A\\in L(V)+L(V)L(V)$. Here $L(V)$ is the free Lie algebra on $V$, and $L(V)L(V)$ is the linear span of products of two Lie polynomials. If $A$ has tensor degree $D\\ge3$, the symmetrized PBW decomposition of $A_D$ contains no factor from $L_1=V$.",
@@ -5241,11 +5241,11 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Exact computation and replay",
-        "url": "https://zenodo.org/records/24988280/files/friz-marcinkiewicz-expected-signatures-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25006449/files/friz-marcinkiewicz-expected-signatures-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/24988280/files/friz-marcinkiewicz-expected-signatures-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25006449/files/friz-marcinkiewicz-expected-signatures-sources.tar.gz?download=1"
       }
     ]
   },
