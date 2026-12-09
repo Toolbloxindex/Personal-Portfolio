@@ -286,8 +286,8 @@ const papers: ResearchPaper[] = [
     "title": "A sharp maximum of three positive steady states and equivalence of multistationarity and bistability in fully open sequestration networks of odd order at least three and integer production factor at least two",
     "date": "2026-12-09",
     "published_at": "2026-12-09T09:28:14.521467Z",
-    "edition": "2.0",
-    "doi": "10.5281/zenodo.25004673",
+    "edition": "3.0",
+    "doi": "10.5281/zenodo.25012074",
     "summary": "Fully open odd-order sequestration networks with production factor at least two have at most three positive steady states, and the bound is sharp.",
     "short_description": "Fully open odd-order sequestration networks with production factor at least two have at most three positive steady states, and the bound is sharp.",
     "theorem": "For every odd number of species at least three and integer production factor at least two, fully open sequestration networks have at most three distinct positive steady states at any positive mass-action rates. When three occur, all are nondegenerate, with two locally exponentially stable outer states and an unstable middle state when ordered by first concentration. Positive rates attain three for each order and factor in this range. Multistationarity and bistability are equivalent.",
@@ -342,11 +342,11 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Finite verification replay",
-        "url": "https://zenodo.org/records/25004673/files/tang-wang-sequestration-three-steady-states-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25012074/files/tang-wang-sequestration-three-steady-states-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/25004673/files/tang-wang-sequestration-three-steady-states-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25012074/files/tang-wang-sequestration-three-steady-states-sources.tar.gz?download=1"
       }
     ]
   },
@@ -2011,8 +2011,8 @@ const papers: ResearchPaper[] = [
     "title": "All maximizers of complex mod-five correlation on n bits at degree at most n−1 when n is a positive multiple of thirty",
     "date": "2026-12-09",
     "published_at": "2026-12-09T02:46:46.580353Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.24991505",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25011546",
     "summary": "For positive multiples of thirty variables, every mod-five correlation maximizer at degree at most one less than the dimension is asymmetric.",
     "short_description": "For positive multiples of thirty variables, every mod-five correlation maximizer at degree at most one less than the dimension is asymmetric.",
     "theorem": "Let $n$ be a positive multiple of $30$. Among multilinear polynomials over $\\mathbb F_2$ of degree at most $n-1$, consider the maximum of $|\\mathbb E_x[(-1)^{p(x)}e^{2\\pi i|x|/5}]|$, where $x$ is uniform on $\\{0,1\\}^n$ and $|x|$ counts its ones. For each input $a$ of weight $2\\bmod 5$, the indicator of weights $0$ or $1\\bmod 5$, with its value toggled at $a$, is a maximizer. Output complementation and complementation of all input bits give all other maximizers. Every maximizer has exact degree $n-1$ and strictly beats every symmetric polynomial of degree at most $n-1$.",
@@ -2047,11 +2047,11 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Finite verification replay",
-        "url": "https://zenodo.org/records/24991505/files/ivanov-viola-symmetric-mod-correlation-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25011546/files/ivanov-viola-symmetric-mod-correlation-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/24991505/files/ivanov-viola-symmetric-mod-correlation-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25011546/files/ivanov-viola-symmetric-mod-correlation-sources.tar.gz?download=1"
       }
     ]
   },
