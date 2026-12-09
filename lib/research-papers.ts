@@ -31,6 +31,78 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "behrend-fischer-gangl-gog-magog-pentagons",
+    "title": "Gog and Magog pentagons are equinumerous for a left cutoff of two and a right cutoff of two or three",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T13:32:08.610735Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25013006",
+    "summary": "Gog and Magog pentagons have equal counts in every admissible order when the left cutoff is two and the right cutoff is two or three.",
+    "short_description": "Gog and Magog pentagons have equal counts in every admissible order when the left cutoff is two and the right cutoff is two or three.",
+    "theorem": "For integers $n\\ge5$ and $k\\ge2$ with $k=n-3$ or $k=n-4$, the $(n,k,3)$-Gog pentagons and the $(n,k,n+k-4)$-Magog pentagons have the same cardinality. These are the cases $l=2$, $r=2n-5$ or $r=2n-6$ of Gangl’s Conjecture 6.6. For $k=n-3$ the common cardinality is $A_n-2nA_{n-1}+(2n-1)A_{n-2}$, where $A_j$ counts alternating sign matrices of order $j$.",
+    "claim_note": "Written proofs with independent machine review and exact finite computational checks. Human expert review and Lean kernel verification remain pending.",
+    "aiUse": "OpenAI Codex (GPT-6 family, 9 December 2026) derived the proof, searched the literature, wrote the text and implemented the replay. A separate Gemini 4 Neon session via Antigravity reviewed the arguments and implemented independent finite checks. OpenAI Codex (GPT-6) prepared and checked the publication edition. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/cb8bbf29dc442ab1e7ac948e25ccc1f5556abf84/research/behrend-fischer-gangl-gog-magog-pentagons",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/2309.15043v2#page=24",
+    "sourceCredit": "Roger E. Behrend, posed in Ilse Fischer (2019), §8, and stated by Moritz Gangl (2025), Conjecture 6.6, p. 24 of the preprint",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "05 Combinatorics",
+    "subject": "Enumerative combinatorics",
+    "importance_tier": "B",
+    "importance_reason": "Proves two infinite families of Behrend’s Gog–Magog pentagon conjecture and gives a closed count for equal cutoffs.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The two families are unweighted counts. The first-moment reduction leaves other widths with left cutoff two unresolved here. The paper does not settle the remaining cases of the conjecture.",
+    "proofSource": "PROOF.md",
+    "keywords": "Gog pentagons, Magog pentagons, alternating sign matrices, alternating sign triangles, boundary deletion, enumerative combinatorics",
+    "references": [
+      {
+        "label": "Moritz Gangl (2025), Conjecture 6.6, p. 24, and Theorems 2.8 and 2.10",
+        "url": "https://arxiv.org/pdf/2309.15043v2#page=24"
+      },
+      {
+        "label": "Ilse Fischer (2019), §8, pp. 20–21 of the preprint",
+        "url": "https://arxiv.org/pdf/1804.03630v1#page=21"
+      },
+      {
+        "label": "Doron Zeilberger (1996), Alternating Sign Matrix Theorem and Lemma 1",
+        "url": "https://doi.org/10.37236/1271"
+      },
+      {
+        "label": "Arvind Ayyer, Roger E. Behrend and Ilse Fischer (2020), Theorem 1.2 and §5.5",
+        "url": "https://arxiv.org/pdf/1611.03823v2#page=29"
+      },
+      {
+        "label": "Roger E. Behrend (2013), §2.1 and equation (44)",
+        "url": "https://arxiv.org/pdf/1203.3187v3#page=17"
+      },
+      {
+        "label": "Yu. G. Stroganov (2004 preprint revision), §5, equation (34)",
+        "url": "https://arxiv.org/pdf/math-ph/0204042v3#page=14"
+      },
+      {
+        "label": "Doron Zeilberger (1996), refined alternating sign matrix Main Theorem",
+        "url": "https://arxiv.org/pdf/math/9606224v1#page=1"
+      },
+      {
+        "label": "Jérémie Bettinelli (2016), §§3–4",
+        "url": "https://arxiv.org/pdf/1512.03305v2"
+      }
+    ],
+    "files": [
+      {
+        "label": "Exact arithmetic checks",
+        "url": "https://zenodo.org/records/25013006/files/behrend-fischer-gangl-gog-magog-pentagons-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/25013006/files/behrend-fischer-gangl-gog-magog-pentagons-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "wyderka-guhne-sector-length-binomial",
     "title": "Linear bounds for Pauli sector thresholds and the exact fourth-order threshold of eight qubits",
     "date": "2026-12-09",
