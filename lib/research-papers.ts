@@ -32,70 +32,63 @@ export type ResearchPaper = Pick<ProofClassification,
 const papers: ResearchPaper[] = [
   {
     "slug": "banaji-fully-open-crn-no-imaginary-eigenvalues",
-    "title": "A Jacobian criterion excluding periodic orbits in two classes of fully open planar reaction networks",
+    "title": "Positive hyperbolic periodic orbits in fully open reaction paths with everywhere Hurwitz Jacobians",
     "date": "2026-12-09",
-    "published_at": "2026-12-09T13:33:50.932938Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25013108",
-    "summary": "A Jacobian spectral criterion rules out positive periodic orbits in two classes of fully open reaction networks with two species.",
-    "short_description": "A Jacobian spectral criterion rules out positive periodic orbits in two classes of fully open reaction networks with two species.",
-    "theorem": "In a fully open two-species reaction network, suppose no Jacobian has a nonzero purely imaginary eigenvalue at any positive concentration for any allowed rates. Then no allowed system has a nonconstant positive periodic orbit if all reactant derivatives can be prescribed independently. The same implication holds if reactions can be scaled independently, all reactions with both reactants share a positive power-law monomial, and the logarithmic slope of every rate consuming its sole reactant, including an outflow, is at least the corresponding exponent of that monomial. The implication extends to networks with dependency components of at most two species for complete physical power-law and positive general kinetics, and for complete mass action when every reactant complex containing both species of a two-species component contains one copy of each. For the complete physical power-law and positive general families under that graph condition, a network admits a positive periodic orbit exactly when its Jacobian family admits a nonzero imaginary pair and exactly when it can undergo a local Hopf bifurcation at a positive equilibrium, with a simple transverse imaginary pair and all other eigenvalues off the imaginary axis. In the dependency graph an edge runs from a reactant species to a different species whose amount that reaction changes.",
-    "claim_note": "Machine-reviewed only. The written proof received independent AI review and targeted exact rational checks. The finite checks are supplementary to the proof. Human specialist review and Lean kernel verification are pending.",
-    "aiUse": "OpenAI Codex (GPT-6, December 2026) assisted with the literature search, mathematical derivation, verification code, exposition and release preparation. A separate Codex session independently reviewed the proof and ran exact rational spot checks.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/4123adc3c0db22c047eda73814b892fbd1685376/research/banaji-fully-open-crn-no-imaginary-eigenvalues",
+    "published_at": "2026-12-09T15:05:25.217728Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25015730",
+    "previousDoi": "10.5281/zenodo.25013108",
+    "summary": "Fully open reaction paths admit positive hyperbolic periodic orbits despite everywhere Hurwitz Jacobians for all positive general kinetics.",
+    "short_description": "Fully open reaction paths admit positive hyperbolic periodic orbits despite everywhere Hurwitz Jacobians for all positive general kinetics.",
+    "theorem": "For every integer $n\\ge4$, take a separate inflow and outflow for each species $X_i$ and, for $1\\le i<n$, include the reactions\n\n$$\nX_{i+1}\\to X_{i+1}+X_i,\\qquad X_i+X_{i+1}\\to X_i.\n$$\n\nAt every positive concentration, every Jacobian in the complete positive general kinetic family has eigenvalues with strictly negative real parts. Some smooth admissible rates give a positive hyperbolic periodic orbit on which every species varies. These rates also meet the boundary requirement that a rate vanish exactly when a reactant is absent.\n\nIn two planar classes the spectral implication holds. It excludes periodic orbits when every reactant slope can be prescribed independently or when freely scalable mixed rates share a monomial and consuming unary rates satisfy the corresponding logarithmic slope condition. The corresponding complete kinetic families with at most two species in each strongly connected component also satisfy the implication, with the mixed reactant coefficients equal to one in the mass-action case. In the complete physical power-law and positive general families under this graph hypothesis, periodic-orbit capacity is equivalent to local Hopf capacity.",
+    "claim_note": "Machine-reviewed only. Independent AI review by Gemini 4 Neon covered the consolidated proof and the three-species construction. Human specialist review and Lean 4 formalization are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, December 2026) assisted with the literature search, mathematical derivation, replay code, verification, writing and release preparation. Separate Codex sessions checked the component proofs. Gemini 4 Neon independently reviewed the consolidated proof and the three-species construction and ran separate mathematical and numerical checks. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/24396b03d8b158d9607d6ea30e449f00e14a4270/research/banaji-fully-open-crn-no-imaginary-eigenvalues",
     "source": "literature",
     "source_url": "https://arxiv.org/pdf/1706.00684v2#page=16",
-    "sourceCredit": "Murad Banaji, Conjecture 5.2 (2018)",
-    "result_type": "proof_of_conjecture",
+    "sourceCredit": "Murad Banaji, Conjecture 5.2, p. 16 (2018)",
+    "result_type": "disproof_counterexample",
     "assurance": "written_reviewed",
     "subject_area": "37 Dynamical systems and ergodic theory",
     "subject": "Chemical reaction network dynamics",
-    "importance_tier": "B",
-    "importance_reason": "Proves Banaji’s spectral criterion for two planar kinetic classes and extends it to networks with small strongly connected components.",
-    "scope": "partial",
+    "importance_tier": "A",
+    "importance_reason": "Disproves Banaji’s Conjecture 5.2 for fully open paths with every species count of at least four.",
+    "scope": "full",
     "status_before": "conjecture",
-    "remainsOpen": "General planar mass action with several mixed reactant orders and networks with larger strongly connected components remain outside the scope of the proof.",
+    "remainsOpen": "The path construction uses nonmonomial rates. The general mass-action and physical power-law restrictions remain open here. The three-species construction uses marginal scaling.",
     "proofSource": "PROOF.md",
-    "keywords": "chemical reaction networks, periodic orbits, Hopf bifurcation, Bendixson–Dulac criterion, physical power-law kinetics, mass action",
-    "certificateSha256": "aa1f3f6e466e82771ecffcf786556f1c981694aa953415086a01e4cae92abb01",
+    "keywords": "chemical reaction networks, periodic orbits, Hurwitz Jacobians, resonant averaging, Bendixson–Dulac criterion, Hopf bifurcation",
+    "certificateSha256": "a22393915b9ec6411bb369d27940d1fdf46535b42a5852f097a431657fad4051",
     "references": [
       {
-        "label": "Banaji, Conjecture 5.2 and Proposition 5.1",
+        "label": "Banaji, Conjecture 5.2, p. 16",
         "url": "https://arxiv.org/pdf/1706.00684v2#page=16"
       },
       {
-        "label": "Angeli, Banaji and Pantea, Section 1",
-        "url": "https://arxiv.org/pdf/1301.7076v4#page=1"
+        "label": "Jeffries, Klee and van den Driessche, Theorems 1 and 2",
+        "url": "https://doi.org/10.4153/CJM-1977-035-3"
       },
       {
-        "label": "Vassena, Theorems 8.1 and 8.2 and Remark 8.3",
-        "url": "https://arxiv.org/pdf/2402.18188v3#page=18"
+        "label": "Kaszkurewicz and Hsu, equation (3.6), p. 611",
+        "url": "https://doi.org/10.1016/0005-1098(79)90009-8"
       },
       {
-        "label": "Póta, pp. 1621–1622",
-        "url": "https://doi.org/10.1063/1.444861"
+        "label": "Castañeda and Rebollo-Perdomo, equation (6) and Lemmas 1 through 3",
+        "url": "https://arxiv.org/abs/2610.09176v1"
       },
       {
-        "label": "Banaji, Boros and Hofbauer, three-reaction paper, Lemma 3",
-        "url": "https://doi.org/10.1111/sapm.12639"
-      },
-      {
-        "label": "Banaji, Boros and Hofbauer, equation (4), Lemmas 13 and 16 and Theorem 30",
-        "url": "https://doi.org/10.1007/s11071-024-10068-1"
-      },
-      {
-        "label": "Blokhuis, Stadler and Vassena, Theorem 2.4",
-        "url": "https://arxiv.org/html/2508.15273v2"
+        "label": "Correia, preceding edition, Theorems 1 and 4 and Corollary 5",
+        "url": "https://doi.org/10.5281/zenodo.25013108"
       }
     ],
     "files": [
       {
-        "label": "Exact rational spot checks",
-        "url": "https://zenodo.org/records/25013108/files/banaji-fully-open-crn-no-imaginary-eigenvalues-replay.tar.gz?download=1"
+        "label": "Verification replay",
+        "url": "https://zenodo.org/records/25015730/files/banaji-fully-open-crn-no-imaginary-eigenvalues-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/25013108/files/banaji-fully-open-crn-no-imaginary-eigenvalues-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25015730/files/banaji-fully-open-crn-no-imaginary-eigenvalues-sources.tar.gz?download=1"
       }
     ]
   },
