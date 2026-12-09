@@ -31,6 +31,83 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "shigechi-two-boundary-tl-ground-state",
+    "title": "Ground-state sum rules at bulk parameter one for Shigechi’s two-boundary Temperley–Lieb Hamiltonian",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T04:16:05.867948Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24992840",
+    "summary": "At bulk parameter one, matching and involution formulas give Shigechi’s two-boundary Temperley–Lieb ground-state sums for every chain length.",
+    "short_description": "At bulk parameter one, matching and involution formulas give Shigechi’s two-boundary Temperley–Lieb ground-state sums for every chain length.",
+    "theorem": "For each chain length $N\\geq 1$, the normalized type A and BIII ground-state sums at bulk parameter one are $F_N(Q)$ and $F_N(Q+Q^{-1})$, where $F_N(t)$ counts symmetric binary matrices with at most one one per row by their number of ones on or above the diagonal. The shared coefficients are palindromic and have monic integer polynomial factors after binomial normalization. At unit parameters, the equal-parameter BI sum counts quarter-turn orbits of bisymmetric permutation matrices of side $2(N+1)$.",
+    "claim_note": "Written all-size proofs with independent AI review and exact finite checks through chain lengths nine and eleven. Lean formalization and human specialist review are pending.",
+    "aiUse": "OpenAI Codex (9 December 2026) derived the proofs, wrote the exposition and implemented the first replay. A separate OpenAI Codex session audited the mathematics and prior work and implemented an independent exact replay. Gemini reviewed the arguments and replayed the checks. OpenAI Codex prepared this edition.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/25fc40da434c6ca3b9453d86ebbf201a784f97db/research/shigechi-two-boundary-tl-ground-state",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/1412.7617v1#page=51",
+    "sourceCredit": "Keiichi Shigechi, Conjectures 6.5–6.7 and 6.31 (2014)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "82 Statistical mechanics",
+    "subject": "Temperley–Lieb ground-state sums",
+    "importance_tier": "A",
+    "importance_reason": "Proves Shigechi’s equal-parameter type BI sum for every chain length and establishes the corresponding matching and coefficient formulas in types A and BIII.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "The results use Shigechi’s normalization at bulk parameter one. The signed-permutation statistic in Conjecture 6.8 and generic bulk parameter remain open here.",
+    "proofSource": "PROOF.md",
+    "keywords": "two-boundary Temperley-Lieb algebra, Kazhdan-Lusztig bases, ground-state sum rules, partial matchings, involutions",
+    "certificateSha256": "0712031e3898d0661036235e982ea77e1112f1f6377e8aede3e0b1613cba1a37",
+    "references": [
+      {
+        "label": "Keiichi Shigechi, Conjectures 6.5–6.7 and Table 1, pp. 51–52",
+        "url": "https://arxiv.org/pdf/1412.7617v1#page=51"
+      },
+      {
+        "label": "Keiichi Shigechi, Conjecture 6.31, p. 32",
+        "url": "https://arxiv.org/pdf/1412.7285v1#page=32"
+      },
+      {
+        "label": "Paweł Błasiak and Philippe Flajolet, Propositions 1–2 and Eq. (27)",
+        "url": "https://arxiv.org/pdf/1010.0354v3#page=15"
+      },
+      {
+        "label": "Anna Varvak, Theorems 3.2 and 5.1",
+        "url": "https://arxiv.org/pdf/math/0402376v2#page=7"
+      },
+      {
+        "label": "Jan de Gier, Anita Ponsaing and Keiichi Shigechi, §5.4 and Eq. (5.36)",
+        "url": "https://arxiv.org/abs/0901.2961v3"
+      },
+      {
+        "label": "Andy Hardt and Justin M. Troyka, Theorem 4.2",
+        "url": "https://ericegge.net/sproj/rssp.pdf#page=15"
+      },
+      {
+        "label": "OEIS A005425, Formula",
+        "url": "https://oeis.org/A005425"
+      },
+      {
+        "label": "OEIS A000902, Comments and Formula",
+        "url": "https://oeis.org/A000902"
+      },
+      {
+        "label": "OEIS A083886, Comments and Formula",
+        "url": "https://oeis.org/A083886"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24992840/files/shigechi-two-boundary-tl-ground-state-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24992840/files/shigechi-two-boundary-tl-ground-state-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "kalfagianni-tran-strong-slope",
     "title": "The unique nonintegral boundary slope and its Euler spectrum in a family of mixed-parity pretzel knots",
     "date": "2026-12-09",
