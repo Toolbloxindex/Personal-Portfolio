@@ -56,6 +56,8 @@ export const MAJOR_SLUGS = new Set<string>([
   "crampe-frappat-vinet-bannai-ito-osp12-centralizer",
   "three-qubit-two-body-sector-lengths",
   "baseilhac-gainutdinov-lemarthe-q-onsager-universal-k",
+  "behrend-fischer-gangl-gog-magog-pentagons",
+  "banaji-fully-open-crn-no-imaginary-eigenvalues",
 ]);
 
 /**
