@@ -31,6 +31,67 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "hagendorf-fendley-eight-vertex-susy",
+    "title": "Reflection-odd spectra lie in reflection-even spectra at zero momentum in odd periodic XYZ chains",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T02:45:17.991759Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24991490",
+    "summary": "At zero momentum, every reflection-odd eigenvalue of an odd periodic XYZ chain occurs with at least the same multiplicity at even reflection parity.",
+    "short_description": "At zero momentum, every reflection-odd eigenvalue of an odd periodic XYZ chain occurs with at least the same multiplicity at even reflection parity.",
+    "theorem": "For every odd length $N\\geq 1$, at zero momentum and each fixed spin parity, the characteristic polynomial of the reflection-odd restriction of the periodic spin-one-half XYZ Hamiltonian divides that of the reflection-even restriction in $\\mathbb{Q}[J_x,J_y,J_z][\\lambda]$. Thus the spectral inclusion holds with algebraic multiplicities for all complex couplings.",
+    "claim_note": "Written algebraic proof with independent AI mathematical review and exact arithmetic corroboration. Human specialist review and Lean formalization are pending.",
+    "aiUse": "On 9 December 2026, Google Gemini 4 Neon proposed the transfer-matrix approach. OpenAI Codex (GPT-6) independently reconstructed the proof, developed the reference checks and drafted the manuscript. A separate Codex session reviewed the algebraic proof and wrote the independent exact checks. Anthropic Claude Opus 5.5 reviewed the approach. This edition and its website summary were prepared with OpenAI Codex.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/7b5bfeb46a246a06067cd0b9b2ae32b92ce459d9/research/hagendorf-fendley-eight-vertex-susy",
+    "source": "literature",
+    "source_url": "https://access.archive-ouverte.unige.ch/access/metadata/2d3c566a-6a1c-473e-b1c1-d5f3cd4b6d2f/download#page=13",
+    "sourceCredit": "Christian Hagendorf and Paul Fendley, §2.4, Conjecture 2, p. 1133 (2012)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "82 Statistical mechanics",
+    "subject": "Quantum spin chains",
+    "importance_tier": "A",
+    "importance_reason": "The theorem proves Hagendorf and Fendley’s Conjecture 2 and extends the spectral inclusion to every complex coupling, with algebraic multiplicities at each spin parity.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "The theorem concerns periodic odd-length chains at zero momentum. It compares algebraic multiplicities independently in each spin-parity sector.",
+    "proofSource": "PROOF.md",
+    "keywords": "XYZ spin chain, eight-vertex model, spatial reflection, spectral inclusion, free fermions",
+    "certificateSha256": "8fd309d85f4ede5fd36238e06dc2818d36a44fecfa6a85c13e52c6cfa976120c",
+    "references": [
+      {
+        "label": "Christian Hagendorf and Paul Fendley (2012), §2.4, Conjecture 2, p. 1133",
+        "url": "https://access.archive-ouverte.unige.ch/access/metadata/2d3c566a-6a1c-473e-b1c1-d5f3cd4b6d2f/download#page=13"
+      },
+      {
+        "label": "Bill Sutherland (1970), §III, Eqs. (3)–(5)",
+        "url": "https://doi.org/10.1063/1.1665111"
+      },
+      {
+        "label": "Christian Hagendorf (2013), §2.5",
+        "url": "https://arxiv.org/abs/1207.0357v2"
+      },
+      {
+        "label": "Christian Hagendorf and Jean Liénardy (2018), Theorems 1.1 and 2.2",
+        "url": "https://arxiv.org/abs/1711.04397v2"
+      },
+      {
+        "label": "Paul A. Pearce and Alessandra Vittorini-Orgeas (2017), §§3.2–3.3",
+        "url": "https://arxiv.org/abs/1612.09477v2"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24991490/files/hagendorf-fendley-eight-vertex-susy-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24991490/files/hagendorf-fendley-eight-vertex-susy-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "rauh-jost-unique-info-keyrate",
     "title": "Positive unique information at zero two-way secret-key rate: a computer-assisted ternary counterexample family",
     "date": "2026-12-09",
