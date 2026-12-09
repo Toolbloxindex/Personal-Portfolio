@@ -54,6 +54,8 @@ export const MAJOR_SLUGS = new Set<string>([
   "conradi-obatake-shiu-tang-erk-three-steady-states",
   "crampe-vinet-zaimi-askey-wilson-centralizer",
   "crampe-frappat-vinet-bannai-ito-osp12-centralizer",
+  "crampe-vinet-zaimi-askey-wilson-centralizer",
+  "amarilli-paperman-constrained-shuffle-finite-star",
   "three-qubit-two-body-sector-lengths",
   "baseilhac-gainutdinov-lemarthe-q-onsager-universal-k",
   "behrend-fischer-gangl-gog-magog-pentagons",
