@@ -31,6 +31,71 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "willems-malle-brauer-character-squares",
+    "title": "Brauer degree-square bounds for finite groups at three and faithful defining-characteristic sectors: a computer-assisted proof",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T06:49:00.123573Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24997443",
+    "summary": "Brauer degree squares meet Willems’ bound at three for all finite groups, and the faithful bound in defining characteristic.",
+    "short_description": "Brauer degree squares meet Willems’ bound at three for all finite groups, and the faithful bound in defining characteristic.",
+    "theorem": "For every finite group $G$, $\\sum_{\\varphi\\in\\operatorname{IBr}_3(G)}\\varphi(1)^2\\ge |G|_{3\\prime}$. If $p$ is any prime and $G$ is quasi-simple with simple quotient of Lie type in characteristic $p$ and centre of order prime to $p$, then for every faithful central character $\\theta$, $\\sum_{\\varphi\\in\\operatorname{IBr}_p(G\\mid\\theta)}\\varphi(1)^2\\ge |G/Z(G)|_{p\\prime}$.",
+    "claim_note": "Computer-assisted proof with independent AI mathematical review and exact arithmetic replay. Human specialist review and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, 9 December 2026) developed and drafted the arguments and implemented the finite computations. A separate Codex session reviewed the proof and replayed the finite checks with independently written code. A third Codex session prepared the paper and website edition.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/3271d05b7dc91a02b74a72195d5d8ced596b55aa/research/willems-malle-brauer-character-squares",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/pdf/1401.0300v51#page=193",
+    "sourceCredit": "Wolfgang Willems, §1, equation (3), and Kourovka Notebook, Problem 21.91, p. 193",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "20 Group theory",
+    "subject": "Modular representation theory",
+    "importance_tier": "B",
+    "importance_reason": "The global Brauer degree-square bound is proved at three, and the faithful central-character bound is proved in defining characteristic at every prime.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The global inequality is proved at three. The faithful central-character inequality is proved in defining characteristic at every prime under the prime-to-characteristic centre hypothesis. The general alternating-cover case at primes at least five remains open in the literature checked.",
+    "proofSource": "PROOF.md",
+    "keywords": "Brauer character degrees, modular representation theory, finite groups, alternating groups, defining characteristic, Steinberg representation",
+    "certificateSha256": "614df40a07d1af5e94cd415789a43324ef9a00ccf9d9941ea18faf577822d387",
+    "references": [
+      {
+        "label": "Khukhro and Mazurov (eds.), Kourovka Notebook, Problem 21.91, p. 193",
+        "url": "https://arxiv.org/pdf/1401.0300v51#page=193"
+      },
+      {
+        "label": "Willems (2005), §1, equation (3), and Example 2.3(a)",
+        "url": "https://doi.org/10.1090/S0002-9947-04-03561-5"
+      },
+      {
+        "label": "Tong-Viet (2020), Propositions 1.1 and 2.1",
+        "url": "https://doi.org/10.1016/j.jalgebra.2020.01.008"
+      },
+      {
+        "label": "Malle (2021), Conjectures 1 and 3, Theorems 2 and 4.3, and §§3 and 5",
+        "url": "https://arxiv.org/pdf/2012.08765v1#page=1"
+      },
+      {
+        "label": "Steinberg (2016), §13, Theorem 43",
+        "url": "https://doi.org/10.1090/ULECT/066"
+      },
+      {
+        "label": "Fayers and Morotti (2023), §2.4, Proposition 3.2(3), and the paragraph after Conjecture 3.7",
+        "url": "https://doi.org/10.1090/ert/654"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24997443/files/willems-malle-brauer-character-squares-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24997443/files/willems-malle-brauer-character-squares-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "feliu-helmer-fewnomial-crnt-three",
     "title": "At most three positive steady states in fully open mass-action networks with one reversible reaction",
     "date": "2026-12-09",
