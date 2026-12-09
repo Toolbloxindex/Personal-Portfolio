@@ -31,6 +31,67 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "koornwinder-cauchy-two-boundaries",
+    "title": "The lifted Koornwinder Cauchy identity with arbitrary refinement and two boundary parameters",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T06:02:55.324409Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24995199",
+    "summary": "The lifted Koornwinder Cauchy determinant holds in every rank with arbitrary refinement when any two of its four boundary parameters are zero.",
+    "short_description": "The lifted Koornwinder Cauchy determinant holds in every rank with arbitrary refinement when any two of its four boundary parameters are zero.",
+    "theorem": "For every positive rank and arbitrary refinement, the Hall–Littlewood series in Conjecture 2 of Betea, Wheeler and Zinn-Justin equals its proposed six-vertex determinant as a formal power series when any two of the four boundary parameters are set to zero. The two surviving boundary parameters vary independently.",
+    "claim_note": "Algebraic proof with independent AI review and exact rational checks at selected inputs. Human specialist review and Lean formalization remain pending.",
+    "aiUse": "OpenAI Codex (GPT-6, serving variant unspecified, 9 December 2026) developed and drafted the proof and implemented the primary checks. A separate Codex session reviewed the exact statement and proof and ran an independent implementation. A further Codex session prepared the preprint and website summary.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/cab8c3961f9418811ada04295c678514971a4a9c/research/koornwinder-cauchy-two-boundaries",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/pdf/1405.7035v1#page=32",
+    "sourceCredit": "Dan Betea, Michael Wheeler and Paul Zinn-Justin, Conjecture 2, Eq. (66), p. 32 (2014 preprint)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "05 Combinatorics",
+    "subject": "Symmetric functions",
+    "importance_tier": "B",
+    "importance_reason": "Proves the all-rank, arbitrary-refinement family of a published numbered conjecture on every two-boundary coordinate subspace.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "A determinant for the lifted series with three or four independent boundary parameters remains to be determined.",
+    "proofSource": "PROOF.md",
+    "keywords": "Koornwinder polynomials, Hall–Littlewood polynomials, refined Cauchy identity, six-vertex model",
+    "certificateSha256": "519489ec6e6247cc52d4e2cb7c040a8ca79e2eaea6ddda9f9b7a81f1d1e89268",
+    "references": [
+      {
+        "label": "Dan Betea, Michael Wheeler and Paul Zinn-Justin (2015), Conjecture 2, Eq. (66), p. 32 of the preprint",
+        "url": "https://arxiv.org/pdf/1405.7035v1#page=32"
+      },
+      {
+        "label": "Michael Wheeler and Paul Zinn-Justin (2016), §6, Theorem 6, Eq. (85)",
+        "url": "https://arxiv.org/pdf/1508.02236v2#page=28"
+      },
+      {
+        "label": "Eric M. Rains (2005), Definition 5, Theorem 7.1 and Proposition 7.4",
+        "url": "https://arxiv.org/pdf/math/0112035v4#page=43"
+      },
+      {
+        "label": "Vidya Venkateswaran (2013 preprint), Eqs. (1), (5) and Theorems 2.6, 2.8",
+        "url": "https://arxiv.org/pdf/1209.2933v2#page=3"
+      },
+      {
+        "label": "Ian G. Macdonald (1995), Ch. VI, (6.24)(iv), printed pp. 340–341",
+        "url": "https://math.berkeley.edu/~corteel/MATH249/macdonald.pdf#page=352"
+      }
+    ],
+    "files": [
+      {
+        "label": "Exact verification replay",
+        "url": "https://zenodo.org/records/24995199/files/koornwinder-cauchy-two-boundaries-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24995199/files/koornwinder-cauchy-two-boundaries-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "abin-gohari-xor-source-key-capacity",
     "title": "The constrained secret-key bound for binary XOR sources equals mutual information",
     "date": "2026-12-09",
