@@ -31,6 +31,71 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "mulcahy-sinclair-malnormal-matrices",
+    "title": "Uniform malnormality of contractions from two independent Haar unitaries",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T02:18:59.525553Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24991079",
+    "summary": "A contraction built from two independent Haar unitaries has a uniform commutator gap for all traceless self-adjoint matrices with high probability.",
+    "short_description": "A contraction built from two independent Haar unitaries has a uniform commutator gap for all traceless self-adjoint matrices with high probability.",
+    "theorem": "Let $U_n,V_n$ be independent Haar unitaries of size $n$ and set $J_n=(\\operatorname{Re}U_n+i\\operatorname{Im}V_n)/2$, with Hermitian real and imaginary parts. For each fixed $0<c<(1-\\sqrt{3}/2)/(4\\sqrt{2})$, with probability tending to one as $n\\to\\infty$, $\\|[J_n,B]\\|_2\\ge c\\|B\\|_2$ simultaneously for every traceless self-adjoint $B\\in M_n(\\mathbb C)$. Here $\\|\\cdot\\|_2$ is the Hilbert–Schmidt norm and $[J_n,B]=J_nB-BJ_n$. In particular $c=1/50$ works.",
+    "claim_note": "Written analytic proof with independent AI mathematical review. Human expert review and Lean formalization remain pending.",
+    "aiUse": "OpenAI Codex (GPT-6, session identification) developed and wrote the proof, implemented the numerical checks and prepared the release. Independent AI reviewers checked the proof and replayed selected computations, with additional checks using Google Gemini and Anthropic Claude Opus 5.5.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/79c1a7c73a317251a1e4cb33c9acce70f832020b/research/mulcahy-sinclair-malnormal-matrices",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/2009.11139v2#page=2",
+    "sourceCredit": "Garrett Mulcahy and Thomas Sinclair, Conjecture 1.2 (2022)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "46 Functional analysis",
+    "subject": "Random matrices and quantum expanders",
+    "importance_tier": "A",
+    "importance_reason": "Proves Mulcahy and Sinclair’s Conjecture 1.2 with an explicit dimension-independent commutator bound.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "Conjecture 4.2 on the limiting mean and concentration for the orthogonal experiment remains open in this work.",
+    "proofSource": "PROOF.md",
+    "keywords": "Malnormal matrices, Haar unitary matrices, Quantum expanders, Commutator inequalities, Eigenvalue coupling",
+    "certificateSha256": "6e3a557be2bcf890f68ec679f2d40a2fafbda03ff3544d3f6f8b50bc18dcc3c0",
+    "references": [
+      {
+        "label": "Mulcahy and Sinclair, Malnormal matrices, Theorem 1.1 and Conjecture 1.2",
+        "url": "https://arxiv.org/pdf/2009.11139v2#page=2"
+      },
+      {
+        "label": "Hastings, Random Unitaries Give Quantum Expanders, Hermitian theorem and equation (3)",
+        "url": "https://arxiv.org/pdf/0706.0556v1#page=2"
+      },
+      {
+        "label": "Diaconis and Evans, Linear Functionals of Eigenvalues of Random Matrices, Theorem 2.1(b)",
+        "url": "https://statistics.berkeley.edu/sites/default/files/tech-reports/577.pdf#page=3"
+      },
+      {
+        "label": "Collins and Male, Strong asymptotic freeness of Haar and deterministic matrices, Lemma 3.1 and Proposition 6.1",
+        "url": "https://numdam.org/item/10.24033/asens.2211.pdf"
+      },
+      {
+        "label": "Bordenave and Collins, Strong asymptotic freeness on compact groups, Theorem 2",
+        "url": "https://arxiv.org/pdf/2012.08759v2#page=6"
+      },
+      {
+        "label": "Kesten, Symmetric random walks on groups, Theorem 3",
+        "url": "https://doi.org/10.1090/S0002-9947-1959-0109367-6"
+      }
+    ],
+    "files": [
+      {
+        "label": "Numerical replay and data",
+        "url": "https://zenodo.org/records/24991079/files/mulcahy-sinclair-malnormal-matrices-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24991079/files/mulcahy-sinclair-malnormal-matrices-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "stanley-zanello-gorenstein-interval",
     "title": "Middle-entry intervals with a prescribed deficit in Gorenstein Hilbert functions",
     "date": "2026-12-09",
