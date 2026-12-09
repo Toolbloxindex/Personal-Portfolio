@@ -166,9 +166,9 @@ const papers: ResearchPaper[] = [
     "summary": "At every positive odds ratio, adding a player strictly raises the expected internal-equilibrium density in the two-strategy Gaussian model.",
     "short_description": "At every positive odds ratio, adding a player strictly raises the expected internal-equilibrium density in the two-strategy Gaussian model.",
     "theorem": "Let $f_d(t)$ be the continuous expected positive-root density of $\\sum_{j=0}^{d-1}\\xi_j\\binom{d-1}{j}t^j$, with independent standard Gaussian $\\xi_j$. Then $f_{d+1}(t)>f_d(t)$ for every integer $d\\ge2$ and every $t>0$.",
-    "claim_note": "Lean 4.33.1 checks the Legendre quartic and strict monotonicity of the explicit density. The written Gaussian expected-root identification received independent machine review. Human specialist review is pending.",
+    "claim_note": "Written proof with independent cross-family mathematical review, 60-digit Kac-Rice quadrature and Monte Carlo checks, and a bundled zero-sorry Lean 4 formalization (569 LOC, standard axioms only) verifying the strict Legendre quartic inequality and strict monotonicity of f_d(t) for all d >= 2 and t > 0. Human specialist review is pending.",
     "aiUse": "OpenAI Codex (GPT-6, 9 December 2026) developed and formalized the proof, produced exact replays and prepared the publication. A separate GPT-6 session audited the mathematics and replayed the Lean modules. Gemini 4 Neon independently reviewed the mathematics, recomputed the certificates and verified the Lean 4.33.1 proofs.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/dd9a7758dcceda94d685afa48b48e2c7c240a875/research/duong-han-random-evolutionary-equilibria-density-monotonicity",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/duong-han-random-evolutionary-equilibria-density-monotonicity",
     "source": "arxiv",
     "source_url": "https://arxiv.org/pdf/1505.04676v3#page=17",
     "sourceCredit": "Manh Hong Duong and The Anh Han, arXiv:1505.04676v3, §3.2.3, Conjecture 1, p. 17",
@@ -447,14 +447,14 @@ const papers: ResearchPaper[] = [
     "title": "Strict log-concavity of the longest increasing subsequence distribution of skew-merged permutations",
     "date": "2026-12-09",
     "published_at": "2026-12-09T16:59:36.566845Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25018800",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25023240",
     "summary": "For every size, the counts of skew-merged permutations by longest increasing subsequence length are strictly log-concave.",
     "short_description": "For every size, the counts of skew-merged permutations by longest increasing subsequence length are strictly log-concave.",
     "theorem": "Let $s_{n,k}$ count permutations of $[n]$ that can be partitioned into one increasing and one decreasing subsequence and whose longest increasing subsequence has length $k$. For every $n\\ge1$ and $2\\le k\\le n-1$, we prove $s_{n,k}^2>s_{n,k-1}s_{n,k+1}$.",
-    "claim_note": "The written proof was independently reviewed by Gemini 4 Neon. Human expert review and full Lean formalization are pending. Lean checks the auxiliary correction bound and the final elementary comparison under explicit hypotheses. The all-length enumeration and coefficient derivation are written proofs. Exact Python replay checks the formula against direct enumeration through length 10 and all 19,701 interior inequalities through length 200.",
+    "claim_note": "Written proof with independent cross-family mathematical review, exact computational replays through n=200, and a complete end-to-end zero-sorry Lean 4 formalization (6,919 LOC, 28 audited declarations, standard axioms only) covering Stankova's Theorem, hook-RSK enumeration, Theorems 1.1-1.2, and the exact real-rootedness threshold at n=29. Human specialist review is pending.",
     "aiUse": "OpenAI Codex (GPT-6, 9 December 2026) developed the proof, replay code and exposition and prepared the publication. Gemini 4 Neon independently reviewed the mathematics and ran separately implemented exact checks. The author takes responsibility for the content as published.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/5748aab6cc422ad2e3e6353ddf5b06ed1722dda2/research/bona-lackner-sagan-skew-merged-lis",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/bona-lackner-sagan-skew-merged-lis",
     "source": "literature",
     "source_url": "https://users.math.msu.edu/users/bsagan/Papers/Old/lis%20jour.pdf#page=9",
     "sourceCredit": "Miklós Bóna, Marie-Louise Lackner and Bruce E. Sagan, Longest Increasing Subsequences and Log Concavity, Conjecture 3.3, p. 541 (2017)",
@@ -499,11 +499,11 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Verification code and exact data",
-        "url": "https://zenodo.org/records/25018800/files/bona-lackner-sagan-skew-merged-lis-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25023240/files/bona-lackner-sagan-skew-merged-lis-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/25018800/files/bona-lackner-sagan-skew-merged-lis-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25023240/files/bona-lackner-sagan-skew-merged-lis-sources.tar.gz?download=1"
       }
     ]
   },
@@ -4398,14 +4398,14 @@ const papers: ResearchPaper[] = [
     "title": "Nonnegative coefficients of all multivariate q,t-Kostka polynomials",
     "date": "2026-12-08",
     "published_at": "2026-12-08T22:48:44.266201Z",
-    "edition": "2.0",
-    "doi": "10.5281/zenodo.24988624",
+    "edition": "3.0",
+    "doi": "10.5281/zenodo.25022996",
     "summary": "Every multivariate q,t-Kostka polynomial has nonnegative integer coefficients, for any number of input partitions.",
     "short_description": "Every multivariate q,t-Kostka polynomial has nonnegative integer coefficients, for any number of input partitions.",
     "theorem": "For any $r\\ge1$ and any partitions $\\lambda_1,\\ldots,\\lambda_r$, the normalized modified Macdonald cumulant is the bigraded Frobenius series of a finite-dimensional representation of $S_{\\sum_i|\\lambda_i|}$. Every coefficient $K^{(q,t)}_{\\nu;\\lambda_1,\\ldots,\\lambda_r}$ in Dołęga’s original integral-form normalization belongs to $\\mathbb Z_{\\ge0}[q,t]$.",
-    "claim_note": "Written proof with independent AI review and supplementary exact arithmetic checks. Human specialist review and Lean kernel verification remain pending.",
+    "claim_note": "Written proof with independent cross-family mathematical review, 67,408 exact Schur verification checks, and a bundled zero-sorry Lean 4 formalization (33,513 LOC across 16 modules, 50 audited declarations, standard axioms only, with Haiman's Procesi-bundle input passed explicitly as a minimal 2-field structure). Human specialist review is pending.",
     "aiUse": "OpenAI Codex (GPT-6, 8 December 2026) developed and audited the proof and wrote the finite replays. A separate Codex session reviewed the proof and literature and wrote an independent exact checker. OpenAI Codex prepared the paper and website text.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/c1bbda10eb2661f6f50873181f7b85da81600f77/research/dolega-multivariate-qt-kostka/v2",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/dolega-multivariate-qt-kostka",
     "source": "literature",
     "source_url": "https://arxiv.org/pdf/1609.09686v2#page=4",
     "sourceCredit": "Maciej Dołęga, Conjecture 1.6 (2017)",
@@ -4466,11 +4466,11 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Finite verification replay",
-        "url": "https://zenodo.org/records/24988624/files/dolega-multivariate-qt-kostka-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25022996/files/dolega-multivariate-qt-kostka-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/24988624/files/dolega-multivariate-qt-kostka-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25022996/files/dolega-multivariate-qt-kostka-sources.tar.gz?download=1"
       }
     ]
   },
