@@ -65,6 +65,9 @@ export const MAJOR_SLUGS = new Set<string>([
   "behrend-fischer-gangl-gog-magog-pentagons",
   "banaji-fully-open-crn-no-imaginary-eigenvalues",
   "wooltorton-brown-colbeck-mabk-randomness",
+  "constantinescu-elkind-scg-laminar-tilings",
+  "drumond-terra-cunha-finite-time-disentanglement",
+  "alfran-simpson-tuffley-hypercube-edge-slide-connectivity",
 ]);
 
 /**
@@ -211,6 +214,7 @@ export const PHYSICS_SLUGS = new Set<string>([
   "kieburg-polya-hard-edge-kernel",
   "shigechi-two-boundary-tl-ground-state",
   "degier-pyatov-tl-qkz-separation",
+  "drumond-terra-cunha-finite-time-disentanglement",
 ]);
 
 export const BIOLOGY_SLUGS = new Set<string>([
@@ -240,6 +244,7 @@ export const CS_SLUGS = new Set<string>([
   "five-state-reset-frontier-six-state-cutoffs",
   "six-state-threshold-13-alphabet-bounds",
   "grunbaum-yaakobi-regular-coverage-stage-2",
+  "constantinescu-elkind-scg-laminar-tilings",
 ]);
 
 export type ImpactClassifiable = {
