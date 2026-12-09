@@ -468,9 +468,9 @@ const papers: ResearchPaper[] = [
     "slug": "three-qubit-two-body-sector-lengths",
     "title": "The exact two-body Pauli sector-length region of three-qubit states",
     "date": "2026-12-09",
-    "published_at": "2026-12-09T11:13:04.470842Z",
-    "edition": "2.0",
-    "doi": "10.5281/zenodo.25011173",
+    "published_at": "2026-12-09T18:08:05.602719Z",
+    "edition": "2.1",
+    "doi": "10.5281/zenodo.25020564",
     "summary": "Three sharp inequalities and a total-length bound characterize all triples of pairwise Pauli correlation norms for three-qubit states.",
     "short_description": "Three sharp inequalities and a total-length bound characterize all triples of pairwise Pauli correlation norms for three-qubit states.",
     "theorem": "Let $a,b,c$ be the Frobenius norms of the Pauli correlation matrices for the pairs $AB,BC,CA$. A nonnegative triple is attainable by a three-qubit density matrix exactly when $a^2+b^2+c^2\\le3$ and each of $a+b-c,\\ a+c-b,\\ b+c-a$ is at most $\\sqrt3$.",
@@ -520,11 +520,11 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Computational replay",
-        "url": "https://zenodo.org/records/25011173/files/three-qubit-two-body-sector-lengths-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25020564/files/three-qubit-two-body-sector-lengths-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/25011173/files/three-qubit-two-body-sector-lengths-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25020564/files/three-qubit-two-body-sector-lengths-sources.tar.gz?download=1"
       }
     ]
   },
@@ -3020,9 +3020,9 @@ const papers: ResearchPaper[] = [
     "slug": "blachere-hollander-steif-scenery",
     "title": "No bad configurations above four-fifths bias in one-dimensional random walk in random scenery",
     "date": "2026-12-09",
-    "published_at": "2026-12-09T01:29:44.017846Z",
-    "edition": "2.0",
-    "doi": "10.5281/zenodo.25009795",
+    "published_at": "2026-12-09T18:07:43.259257Z",
+    "edition": "2.1",
+    "doi": "10.5281/zenodo.25020557",
     "summary": "Every future color record is a point of continuity above four-fifths rightward bias, for any holding probability below one.",
     "short_description": "Every future color record is a point of continuity above four-fifths rightward bias, for any holding probability below one.",
     "theorem": "Let a walk start at zero and, independently at each step, hold with probability $\\varepsilon\\in[0,1)$ or move one site, choosing right with probability $p$ conditional on moving. Give each integer an independent fair binary color, independently of the walk, and write $Y_i$ for the color seen at time $i$. For $4/5<p\\leq 1$, there is $c>0$ depending only on the bias and holding probability such that\n$$\n\\left|\\mathbb P(Y_0=1\\mid Y_{1:n}=w)-\n\\mathbb P(Y_0=1\\mid Y_{1:n}=w')\\right|\\le e^{-cm}\n$$\nfor every $n\\ge m\\ge 1$ and every two length-$n$ records $w,w'$ with the same first $m$ colors.",
@@ -3065,11 +3065,11 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Finite verification replay",
-        "url": "https://zenodo.org/records/25009795/files/blachere-hollander-steif-scenery-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25020557/files/blachere-hollander-steif-scenery-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/25009795/files/blachere-hollander-steif-scenery-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25020557/files/blachere-hollander-steif-scenery-sources.tar.gz?download=1"
       }
     ]
   },
