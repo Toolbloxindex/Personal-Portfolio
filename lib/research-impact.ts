@@ -61,6 +61,7 @@ export const MAJOR_SLUGS = new Set<string>([
   "constantinescu-wattenhofer-k-crossing-recognition",
   "bona-lackner-sagan-skew-merged-lis",
   "wooltorton-brown-colbeck-mabk-randomness",
+  "amarilli-paperman-constrained-shuffle-finite-star",
 ]);
 
 /**
@@ -101,6 +102,7 @@ export const FLAGSHIP_SLUGS = new Set<string>([
   "zaremba-seven-exponent-45",
   // Landmark partial breakthroughs & infinite-family disproofs
   "wyderka-guhne-sector-length-binomial",
+  "reiner-saliola-welker-symmetrized-shuffling-commutativity",
   "warnaar-zudilin-qrious-positivity-unimodality",
   "willems-malle-brauer-character-squares",
   "nadimpalli-yuen-qac0-pauli",
@@ -208,6 +210,7 @@ export const BIOLOGY_SLUGS = new Set<string>([
 ]);
 
 export const CS_SLUGS = new Set<string>([
+  "amarilli-paperman-constrained-shuffle-finite-star",
   "constantinescu-wattenhofer-k-crossing-recognition",
   "wooltorton-brown-colbeck-mabk-randomness",
   "ivanov-viola-symmetric-mod-correlation",
