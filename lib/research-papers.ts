@@ -31,6 +31,67 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "conradi-obatake-shiu-tang-erk-three-steady-states",
+    "title": "The minimally bistable ERK network has at most three positive steady states per compatibility class",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T08:29:10.105330Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25002165",
+    "summary": "The minimally bistable ERK model can have at most three positive steady states with the same conserved totals, and three occur.",
+    "short_description": "The minimally bistable ERK model can have at most three positive steady states with the same conserved totals, and three occur.",
+    "theorem": "For all positive rates and totals, the minimally bistable ERK model has at most three distinct positive steady states per stoichiometric compatibility class, including degenerate states, and three occur. The full network with kinase rebinding removed has sharp maxima of three positive and two exponentially stable positive steady states per class. With both rebinding reactions present, the upper bound is five.",
+    "claim_note": "Written proof with independent AI review and exact rational replay. Human specialist review and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, 9 December 2026) derived the proof, wrote the rational arithmetic replay and drafted the manuscript. Gemini 4 Neon independently reviewed the proof and ran separate exact checks. OpenAI Codex (GPT-6) prepared the paper and website edition.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/f850007384ec2575668866fd5fe7e1155887ebfc/research/conradi-obatake-shiu-tang-erk-three-steady-states",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/pdf/1910.14452v2#page=19",
+    "sourceCredit": "Carsten Conradi, Nida Obatake, Anne Shiu and Xiaoxian Tang, Conjecture 6.2, arXiv v2 (3 September 2020), p. 19",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "92 Biology and other natural sciences",
+    "subject": "Chemical reaction network theory",
+    "importance_tier": "A",
+    "importance_reason": "The sharp bound of three positive steady states per class settles Conjecture 6.2 of Conradi, Obatake, Shiu and Tang.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "The exact positive and exponentially stable maxima for the full network with both rebinding reactions present remain open.",
+    "proofSource": "PROOF.md",
+    "keywords": "ERK phosphorylation, positive steady states, mass-action kinetics, multistationarity, chemical reaction networks",
+    "certificateSha256": "018d595ea915e73da5bdf4abc67d5bc9388783f46e9dfda965ae055738561c10",
+    "references": [
+      {
+        "label": "Carsten Conradi, Nida Obatake, Anne Shiu and Xiaoxian Tang (2021), Conjecture 6.2",
+        "url": "https://arxiv.org/pdf/1910.14452v2#page=19"
+      },
+      {
+        "label": "Nida Obatake, Anne Shiu, Xiaoxian Tang and Angélica Torres (2019), Table 4 and Conjecture 5.10",
+        "url": "https://arxiv.org/pdf/1903.02617v1#page=26"
+      },
+      {
+        "label": "Nida Obatake, Anne Shiu, Xiaoxian Tang and Angélica Torres (2019), Proposition 3.1",
+        "url": "https://arxiv.org/pdf/1903.02617v1#page=11"
+      },
+      {
+        "label": "Nida Obatake, Anne Shiu, Xiaoxian Tang and Angélica Torres (2019), Theorem 4.6 and Eq. (28)",
+        "url": "https://arxiv.org/pdf/1903.02617v1#page=22"
+      },
+      {
+        "label": "Nida Kazi Obatake and Elise Walker (2024), Table 1",
+        "url": "https://doi.org/10.1016/j.aam.2024.102672"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/25002165/files/conradi-obatake-shiu-tang-erk-three-steady-states-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/25002165/files/conradi-obatake-shiu-tang-erk-three-steady-states-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "ayyer-banerjee-rs-shape-inversions",
     "title": "Permutations one inversion above the minimum for Robinson–Schensted shapes with column heights at least two",
     "date": "2026-12-09",
