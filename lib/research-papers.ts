@@ -31,6 +31,75 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "malle-robinson-block-sectional-rank",
+    "title": "Sylow 2-defect groups of type G₂ and at most 14 Brauer characters in two unipotent 2-block families of E₈(q) for odd q",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T05:26:40.036421Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24994005",
+    "summary": "Two unipotent 2-block families of E₈(q) for odd q have Sylow 2-defect groups of G₂(q) and at most 14 irreducible Brauer characters each.",
+    "short_description": "Two unipotent 2-block families of E₈(q) for odd q have Sylow 2-defect groups of G₂(q) and at most 14 irreducible Brauer characters each.",
+    "theorem": "Let $q$ be an odd prime power, and let $B$ be a unipotent $2$-block of $E_8(q)$ in row $3$ or $8$ of Enguehard’s table on p. 358. A defect group $D$ of $B$ is isomorphic to a Sylow $2$-subgroup of $G_2(q)$, has centre of order $2$, and has sectional rank $s(D)=4$. The number $\\ell(B)$ of irreducible Brauer characters in $B$ satisfies $\\ell(B)\\le14<2^{s(D)}$.",
+    "claim_note": "Written proof with independent AI review and exact Python cross-checks. Human specialist review and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, serving variant unspecified, 9 December 2026) developed the written proof and Python checks. A separate Codex session independently reviewed the argument and enumerated the small extension models with a separate program. OpenAI Codex prepared the preprint and website summary.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/269aab478face21e37765b788a2b5b125e127fa9/research/malle-robinson-block-sectional-rank",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/1512.05991v2#page=1",
+    "sourceCredit": "Gunter Malle and Geoffrey R. Robinson, Conjecture 1 (2017)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "20 Group theory and generalizations",
+    "subject": "Modular representation theory",
+    "importance_tier": "B",
+    "importance_reason": "Proves the Malle–Robinson inequality for two unipotent block families left open in Hollenbach’s Theorem 6.2 and identifies the defect groups proposed by Kessar and Malle.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "The exact Brauer character counts in these blocks and the general Malle–Robinson conjecture remain open.",
+    "proofSource": "PROOF.md",
+    "keywords": "modular representation theory, Malle–Robinson conjecture, Brauer characters, defect groups, sectional rank, finite groups of Lie type",
+    "certificateSha256": "678ab6954efbd2091c90575f1d283743f2d2dda7fa5f23a68f255bedafbf65e2",
+    "references": [
+      {
+        "label": "Malle and Robinson, Conjecture 1",
+        "url": "https://arxiv.org/pdf/1512.05991v2#page=1"
+      },
+      {
+        "label": "Enguehard, Théorème A and the table on p. 358",
+        "url": "https://doi.org/10.1006/jabr.2000.8318"
+      },
+      {
+        "label": "Hollenbach, Table 1 and Theorems 6.1–6.2 in the 2019 preprint",
+        "url": "https://arxiv.org/pdf/1907.10353v1#page=17"
+      },
+      {
+        "label": "Kessar and Malle, Theorem 1, §4.2, Proposition 7.2 and Table 10",
+        "url": "https://londmathsoc.onlinelibrary.wiley.com/doi/full/10.1112/jlms.70076"
+      },
+      {
+        "label": "Ruhstorfer, Lemmas 7.1, 7.2 and 7.4 in the 2022 preprint",
+        "url": "https://arxiv.org/html/2204.06373v1#S7"
+      },
+      {
+        "label": "Oliver, Notation 4.1 and Proposition 4.2(c)",
+        "url": "https://www.math.univ-paris13.fr/~bobol/rk4.pdf#page=56"
+      },
+      {
+        "label": "Tang, Proposition 17.1, pp. 96–98",
+        "url": "https://hexagonmath.org/pdf/2611.00426v2#page=96"
+      }
+    ],
+    "files": [
+      {
+        "label": "Exact Python replay",
+        "url": "https://zenodo.org/records/24994005/files/malle-robinson-block-sectional-rank-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24994005/files/malle-robinson-block-sectional-rank-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "kaufman-soule-crnt-multistationarity",
     "title": "Three-species counterexamples to Kaufman and Soulé’s Conjecture 1 on multistationarity",
     "date": "2026-12-09",
