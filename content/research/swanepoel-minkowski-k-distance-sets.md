@@ -1,0 +1,7 @@
+## Proof
+
+When the larger distance is at most twice the smaller, Swanepoel's volume argument bounds the set by 27. At a larger ratio, a pair is in the same class if its distance is zero or the shorter distance. The triangle inequality makes this an equivalence relation. Each class and each choice of one representative per class is equilateral, so Petty's bound gives at most seven points per class and at most seven classes outside the parallelotope case.
+
+Expand each class about a point in its convex hull. A linear functional that certifies the distance between two points in different classes shows that expansion preserves their separation. Disjoint balls around the expanded points give a volume estimate. A center obtained using Radon's and Helly's theorems controls the radii of all classes except those of size four. With seven classes and a ratio above three, the Schürmann–Swanepoel classification fixes coordinates throughout six classes and bounds the total by 17. With at most six classes, the radius estimates give a bound strictly below 38.
+
+Within a distance ratio of three, the packing estimate gives 27. Equality makes the packing a tiling by smaller copies of the unit ball, so Groemer's theorem forces a parallelotope. For a norm given by four or fewer pairs of facets, a binary encoding gives at most 16 points at ratios above two. The PDF gives the full proofs and the equality analysis.

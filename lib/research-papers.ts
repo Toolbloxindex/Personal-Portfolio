@@ -31,6 +31,71 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "swanepoel-minkowski-k-distance-sets",
+    "title": "An upper bound of 37 for two-distance sets in three-dimensional normed spaces",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T07:18:03.238772Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24998762",
+    "summary": "Every finite set with at most two nonzero pairwise distances in a three-dimensional real normed space has at most 37 points.",
+    "short_description": "Every finite set with at most two nonzero pairwise distances in a three-dimensional real normed space has at most 37 points.",
+    "theorem": "Every finite set with at most two distinct nonzero pairwise distances in a three-dimensional real normed space has at most 37 points. If exactly two distances occur and their ratio is at most three, the bound is 27. Equality forces a parallelotope unit ball and a distance ratio of two. Every parallelotope norm attains equality.\n\nThe same sharp bound and equality conclusions hold at every ratio for polytopal unit balls with at most four pairs of facets. More generally, if the norm is the maximum of the absolute values of m linear functionals and the distance ratio exceeds two, the set has at most 2 to the power m points.",
+    "claim_note": "Written proof with independent AI mathematical review. Human specialist review and Lean formalization remain pending.",
+    "aiUse": "OpenAI Codex (GPT-6 family, 9 December 2026) developed the proof, carried out supplementary lattice experiments, and prepared the paper and website summary. Gemini 4 Neon independently reviewed the proofs and reported separate exact rational checks. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/20e12c9d6718d07d1c3334c9e63c10081b95cc62/research/swanepoel-minkowski-k-distance-sets",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/0712.0953v1#page=2",
+    "sourceCredit": "Konrad J. Swanepoel, Conjecture 1, 1999",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "52 Convex and discrete geometry",
+    "subject": "Discrete geometry",
+    "importance_tier": "B",
+    "importance_reason": "Improves the upper bound from 49 to 37 toward Swanepoel’s conjecture in three dimensions.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The unrestricted bound of 27 and its equality statement remain open for three-dimensional real norms, as does the conjecture in higher dimensions.",
+    "proofSource": "PROOF.md",
+    "keywords": "two-distance sets, Minkowski spaces, equilateral sets, convex geometry, packing",
+    "certificateSha256": "d1e1574ddfa24468dbf85c12f315851339d7f057c46a0a2d90a82f7a8ba67af2",
+    "references": [
+      {
+        "label": "Konrad J. Swanepoel (1999), Conjecture 1 and Theorem 5",
+        "url": "https://arxiv.org/pdf/0712.0953v1#page=2"
+      },
+      {
+        "label": "Konrad J. Swanepoel (1999), proof of Lemma 3",
+        "url": "https://arxiv.org/pdf/0712.0953v1#page=3"
+      },
+      {
+        "label": "Clinton M. Petty (1971), Theorem 4",
+        "url": "https://doi.org/10.1090/S0002-9939-1971-0275294-8"
+      },
+      {
+        "label": "Achill Schürmann and Konrad J. Swanepoel (2006), Theorem 2.4",
+        "url": "https://msp.org/pjm/2006/228-2/pjm-v228-n2-p08-p.pdf#page=6"
+      },
+      {
+        "label": "Helmut Groemer (1961), Hilfssatz 2",
+        "url": "https://doi.org/10.1007/BF01322659"
+      },
+      {
+        "label": "Jan Draisma, Tyrrell B. McAllister and Benjamin Nill (2012), Theorem 3.2",
+        "url": "https://pure.tue.nl/ws/files/3382205/615903033247057.pdf#page=4"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24998762/files/swanepoel-minkowski-k-distance-sets-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24998762/files/swanepoel-minkowski-k-distance-sets-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "warnaar-zudilin-qrious-positivity-unimodality",
     "title": "Negative coefficients in Landau-admissible q-factorial ratios and their products with 1 + q at every sufficiently large dilation (computer-assisted proof)",
     "date": "2026-12-09",
