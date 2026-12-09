@@ -324,70 +324,71 @@ const papers: ResearchPaper[] = [
   },
   {
     "slug": "garoufalidis-norin-vuong-stable-jones",
-    "title": "Trivial induced colored Jones tail factors for disconnected graphs and graphs with clique separators, and sharp degree for complete bipartite graphs with parts two and at least two",
+    "title": "Induced-subgraph degree bounds and the fourth and fifth Euler exponents of stable colored Jones tails",
     "date": "2026-12-09",
-    "published_at": "2026-12-09T05:38:28.617493Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.24994370",
-    "summary": "In colored Jones tails, clique separators force trivial induced factors, and complete bipartite graphs with a part of size two attain the degree bound.",
-    "short_description": "In colored Jones tails, clique separators force trivial induced factors, and complete bipartite graphs with a part of size two attain the degree bound.",
-    "theorem": "For each finite simple planar graph $G$, let $R(G)=\\Phi_G(q)(1-q)^{|V(G)|-|E(G)|-1}$ when $G$ is nonempty, where $\\Phi_G$ is its stable colored Jones tail, and let $R(\\varnothing)=1$. There is a unique isomorphism-invariant family of series $\\Psi_H\\in 1+q^2\\mathbb Z[[q]]$ with $\\Psi_\\varnothing=1$ such that $R(G)=\\prod_{H\\ne\\varnothing}\\Psi_H^{i(H,G)}$, where $i(H,G)$ counts subsets inducing the isomorphism type $H$. The factor of a disconnected graph or a graph with a clique separator is $1$. For every integer $r\\ge2$, the factor of the complete bipartite graph with parts of size two and $r$ satisfies $\\Psi_{K_{2,r}}=1+q^{r+1}+O(q^{r+2})$.",
-    "claim_note": "Written proofs with independent AI review and exact integer checks on finite examples. Human specialist review and Lean formalization are pending.",
-    "aiUse": "OpenAI Codex (GPT-6, serving variant unspecified, 9 December 2026) assisted with the literature search, proof development, computations and drafting. A separate Codex session checked the proofs and primary sources, replayed the certificates and implemented a separate bipartite check. A further Codex session prepared the preprint and website summary.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/5046915613e3fc6ff8f82c06bc8525e3b4fe2f32/research/garoufalidis-norin-vuong-stable-jones",
+    "published_at": "2026-12-09T06:56:14.943921Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.24997668",
+    "previousDoi": "10.5281/zenodo.24994370",
+    "summary": "Every Euler exponent of the stable colored Jones tail depends only on small induced subgraphs, with explicit formulas for the fourth and fifth.",
+    "short_description": "Every Euler exponent of the stable colored Jones tail depends only on small induced subgraphs, with explicit formulas for the fourth and fifth.",
+    "theorem": "For a nonempty finite simple planar graph $G$, write $R(G)=(1-q)^{|V(G)|-|E(G)|-1}\\Phi_G(q)$ for its normalized stable colored Jones tail. Put $R(\\varnothing)=1$. Let $i(H,G)$ count subsets inducing $H$, and define its universal factor by $\\Psi_H=\\prod_{W\\subseteq V(H)}R(H[W])^{(-1)^{|V(H)|-|W|}}$. Write $C_k(G)$ for the exponent of $1-q^k$ in the Euler expansion of $R(G)$. A connected graph is irreducible if it has no vertex or edge connected-sum decomposition into proper graphs.\n\n**Theorem 1 (Induced-subgraph locality).** For every nonempty connected planar graph $H$, the factor $\\Psi_H$ belongs to $1+q^{|V(H)|-1}\\mathbb Z[[q]]$. The universal product\n$$\nR(G)=\\prod_{H\\ {\\rm connected,\\ irreducible}}\\Psi_H^{i(H,G)}\n$$\nholds for every planar graph $G$, with the product indexed by isomorphism classes. For each $k\\ge2$, the exponent $C_k(G)$ is an integer linear combination of the induced counts of irreducible planar graphs on at most $k+1$ vertices. Together with the vertex and edge gluing laws for $\\Phi_G$, this proves Conjectures 1.7 and 1.8. [Garoufalidis, Norin and Vuong, Conjectures 1.7–1.8 and Eq. (11)](https://arxiv.org/pdf/1309.5867v2#page=6)\n\n**Theorem 2 (Fourth and fifth exponents).** For every planar graph $G$, let $c_3$ count induced triangles and let $c_{j,i}=i(Gv^j_i,G)$, where the graphs $Gv^j_i$ are indexed as in Figures 1, 10 and 11 of Garoufalidis, Norin and Vuong. Then\n$$\n\\begin{aligned}\n C_4 &= c_3-c_{4,1}+5c_{4,2}+c_{5,1}-c_{5,2}-2c_{5,3}-3c_{5,4},\\\\\n C_5 &= c_3-c_{4,1}+12c_{4,2}+c_{5,1}-4c_{5,3}-9c_{5,4}\\\\\n     &\\quad-c_{6,1}+c_{6,2}-2c_{6,3}-c_{6,4}+2c_{6,5}+3c_{6,6}\\\\\n     &\\quad+4c_{6,8}-4c_{6,9}+2c_{6,10}+c_{6,11}-3c_{6,12}+4c_{6,13}\n                   +c_{6,14}\\\\\n     &\\quad-5c_{6,16}-16c_{6,18}+c_{6,19}.\n\\end{aligned}\n$$\nThese are Eqs. (9) and (10) of Conjecture 1.5. [Garoufalidis, Norin and Vuong, Conjecture 1.5](https://arxiv.org/pdf/1309.5867v2#page=5)\n\n**Theorem 3 (Clique separators).** The factors in (1) give the unique isomorphism-invariant assignment $\\Psi_H\\in 1+q^2\\mathbb Z[[q]]$, with $\\Psi_\\varnothing=1$, satisfying $R(G)=\\prod_{H\\ne\\varnothing}\\Psi_H^{i(H,G)}$ for every planar graph $G$. If $H$ is disconnected, or deleting a clique of $H$ leaves at least two nonempty components, then $\\Psi_H=1$.\n\n**Theorem 4 (Sharpness).** For every integer $r\\ge2$, the factor of the complete bipartite graph with parts of size two and $r$ satisfies\n$$\n\\Psi_{K_{2,r}}(q)=1+q^{r+1}+O(q^{r+2}).\n$$",
+    "claim_note": "Machine-reviewed written proofs with exact integer computation for the finite census. Human specialist review and Lean formalization are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, serving variant unspecified, 9 December 2026) assisted with proofs, code, literature checks, drafting and an independent review with separate computations. Gemini 4 Neon independently audited the proofs and replayed the exact checks. A further Codex session prepared this release.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/851d48d1ab18d0dc66eb8b98a246e24531d840a9/research/garoufalidis-norin-vuong-stable-jones/v2.0",
     "source": "literature",
     "source_url": "https://arxiv.org/pdf/1309.5867v2#page=6",
-    "sourceCredit": "Stavros Garoufalidis, Sergey Norin and Thao Vuong, Conjectures 1.7 and 1.8, p. 169 (2016)",
+    "sourceCredit": "Stavros Garoufalidis, Sergey Norin and Thao Vuong, Conjectures 1.5, 1.7 and 1.8, pp. 168–169 (2016)",
     "result_type": "proof_of_conjecture",
     "assurance": "written_reviewed",
     "subject_area": "05 Combinatorics",
     "subject": "Graph theory",
-    "importance_tier": "B",
-    "importance_reason": "The vanishing theorem reduces the degree conjecture to connected planar graphs without clique separators, and the complete bipartite family attains the proposed degree for arbitrarily large graphs.",
-    "scope": "partial",
+    "importance_tier": "A",
+    "importance_reason": "The all-orders size bound gives the universal tail product and certifies the two conjectured exponent formulas.",
+    "scope": "full",
     "status_before": "conjecture",
-    "remainsOpen": "The degree cutoff remains open in general for connected planar graphs without clique separators. The finite replays check examples of the two infinite-scope theorems.",
+    "remainsOpen": "The paper proves Conjectures 1.5, 1.7 and 1.8 for finite simple planar graphs. The exact scope of Garoufalidis and Norin’s unavailable 2014 preprint remains unresolved.",
     "proofSource": "PROOF.md",
-    "keywords": "colored Jones polynomial, stable tail, clique separators, complete bipartite graphs, Möbius inversion",
-    "certificateSha256": "9abd69fdefb6a438d008b28ce3304b2d54aab4f3a7ba778771bd0d141b7118fa",
+    "keywords": "colored Jones polynomial, stable tail, induced subgraph counts, Euler product, planar graphs",
+    "certificateSha256": "685394fd757f3ceb5bb557627dabfb8153d213e482a32a95779c8839be054953",
     "references": [
       {
-        "label": "Garoufalidis, Norin and Vuong (2016), Theorem 1.3 and Conjectures 1.7 and 1.8",
+        "label": "Garoufalidis, Norin and Vuong, Conjecture 1.5",
+        "url": "https://arxiv.org/pdf/1309.5867v2#page=5"
+      },
+      {
+        "label": "Garoufalidis, Norin and Vuong, Conjectures 1.7 and 1.8",
         "url": "https://arxiv.org/pdf/1309.5867v2#page=6"
       },
       {
-        "label": "Garoufalidis and Lê (2015), Theorem 2 and Corollary 2",
-        "url": "https://doi.org/10.1186/2197-9847-2-1"
+        "label": "Garoufalidis and Lê, Theorem 2, Corollary 2, §1.9 and reference 42",
+        "url": "https://link.springer.com/article/10.1186/2197-9847-2-1"
       },
       {
-        "label": "Armond and Dasbach (2011), Theorem 5.1 and Fig. 6",
-        "url": "https://arxiv.org/pdf/1106.3948v1#page=23"
+        "label": "Garoufalidis and Vuong, Remark 2.2(b), Eq. (8)",
+        "url": "https://arxiv.org/pdf/1304.1071v3#page=8"
       },
       {
-        "label": "Hajij (2016), Remark 6.1 and Corollary 6.5",
+        "label": "Hajij, Corollary 6.5",
         "url": "https://arxiv.org/pdf/1308.2369v4#page=29"
       },
       {
-        "label": "Elhamdadi and Hajij (2017), Proposition 6.2 and Eq. (6.7) in the preprint",
+        "label": "Elhamdadi and Hajij, Proposition 6.2",
         "url": "https://arxiv.org/pdf/1512.00129v4#page=19"
       },
       {
-        "label": "Garoufalidis and Vuong (2015), Theorem 1.2 and Corollary 3.2",
-        "url": "https://arxiv.org/pdf/1304.1071v3#page=10"
-      },
-      {
-        "label": "Osburn and Storzer (2026), Theorem 1.1",
-        "url": "https://arxiv.org/abs/2504.18060v2"
+        "label": "Correia, version 1.0, Theorems 1 and 2",
+        "url": "https://doi.org/10.5281/zenodo.24994370"
       }
     ],
     "files": [
       {
         "label": "Exact verification replay",
-        "url": "https://zenodo.org/records/24994370/files/garoufalidis-norin-vuong-stable-jones-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24997668/files/garoufalidis-norin-vuong-stable-jones-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/24994370/files/garoufalidis-norin-vuong-stable-jones-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24997668/files/garoufalidis-norin-vuong-stable-jones-sources.tar.gz?download=1"
       }
     ]
   },
