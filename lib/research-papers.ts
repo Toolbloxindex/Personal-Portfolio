@@ -31,6 +31,63 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "speyer-sutton-bihook-specht",
+    "title": "Degree-two dual numbers for equal-charge row and column Specht modules of two hooks of shape (e+1, 1^e)",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T03:55:49.319768Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24992461",
+    "summary": "For two equal-charge hooks with row and column lengths one more than the quantum characteristic, both Specht modules have dual-number endomorphism algebras.",
+    "short_description": "For two equal-charge hooks with row and column lengths one more than the quantum characteristic, both Specht modules have dual-number endomorphism algebras.",
+    "theorem": "Let $F$ be any field and $e\\geq 3$ any finite quantum characteristic. In the equal-charge level-two cyclotomic quiver Hecke algebra over $F$ of affine type $A_{e-1}^{(1)}$ on $4e+2$ strands, the row and column Specht modules of shape $((e+1,1^e),(e+1,1^e))$ each have graded endomorphism algebra $F[\\varepsilon]/(\\varepsilon^2)$ with $\\deg\\varepsilon=2$. Both modules are indecomposable as ungraded modules.",
+    "claim_note": "Written proof with exact finite checks and independent AI review. Human expert review and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, serving variant unspecified) developed the proof, programs and draft. A separate Codex session independently audited the proof and wrote and ran a separate checker. A further Codex session prepared the preprint and website summary.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/0a1bfb3c533e5008079e3f7102e085343163f3de/research/speyer-sutton-bihook-specht",
+    "source": "literature",
+    "source_url": "https://doi.org/10.2140/pjm.2020.304.655",
+    "sourceCredit": "Liron Speyer and Louise Sutton, Conjecture 4.2 (p. 667), 2020",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "20 Group theory and generalizations",
+    "subject": "Representation theory",
+    "importance_tier": "B",
+    "importance_reason": "Determines the graded endomorphism algebra and proves indecomposability for an infinite family in Speyer and Sutton’s Conjecture 4.2.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The theorem covers two identical hooks of the displayed shape at equal charges. The general classification of decomposable bihook Specht modules remains open.",
+    "proofSource": "PROOF.md",
+    "keywords": "bihook Specht modules, graded endomorphism algebras, cyclotomic quiver Hecke algebras, type B Hecke algebras, algebraic combinatorics",
+    "certificateSha256": "32d3e4ea686b6ae1c25f96ab73b1031e3ecae1c4dad795d61aedee372d1a4e5c",
+    "references": [
+      {
+        "label": "Liron Speyer and Louise Sutton (2020), Theorems 3.8 and 4.1, Conjecture 4.2 (p. 667) and following GAP remark, Proposition 4.5",
+        "url": "https://doi.org/10.2140/pjm.2020.304.655"
+      },
+      {
+        "label": "Robert Muth, Liron Speyer and Louise Sutton (2023), Corollary 5.16 and following remark",
+        "url": "https://doi.org/10.1007/s10468-021-10093-3"
+      },
+      {
+        "label": "Alexander S. Kleshchev, Andrew Mathas and Arun Ram (2012), Definitions 5.8 and 5.9, Corollaries 6.24 and 6.27, Theorem 7.25",
+        "url": "https://doi.org/10.1112/plms/pds019"
+      },
+      {
+        "label": "Jonathan Brundan and Alexander Kleshchev (2009), Main Theorem",
+        "url": "https://doi.org/10.1007/s00222-009-0204-8"
+      }
+    ],
+    "files": [
+      {
+        "label": "Verification replay",
+        "url": "https://zenodo.org/records/24992461/files/speyer-sutton-bihook-specht-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24992461/files/speyer-sutton-bihook-specht-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "domokos-langi-equilibrium-robustness",
     "title": "Exact downward robustness and strict local maximality of regular polygons with at least four sides, and the square comparison for four-stable parallelograms",
     "date": "2026-12-09",
