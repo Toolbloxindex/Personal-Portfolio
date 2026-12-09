@@ -31,6 +31,71 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "vippathalla-chan-kashyap-fls-omniscience",
+    "title": "Secure omniscience duality for finite linear sources with independent user annihilators and a four-direction separation for source-field linear discussion",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T07:52:12.120242Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25000331",
+    "summary": "Secure omniscience is dual to key agreement on triangle networks with linear wiretappers, and a separate family shows limits of fixed linear discussion.",
+    "short_description": "Secure omniscience is dual to key agreement on triangle networks with linear wiretappers, and a separate family shows limits of fixed linear discussion.",
+    "theorem": "For a finite linear source with $m\\ge 2$ terminals, write $A$ for the joint form space, $U_i$ for terminal $i$'s form space and $E$ for the wiretapper's form space intersected with $A$. If the annihilators of the $U_i$ in the dual of $A$ have direct sum, put $L=\\sum_i(U_i\\cap E)$, $a_i=\\operatorname{codim}_A(U_i+L)$ and $t=\\max\\{\\max_i a_i,\\sum_i a_i/(m-1)\\}$. In units of $\\log_2 q$ bits for a field with $q$ elements, the wiretap key capacity is $C_W=\\dim A-\\dim L-t$ and minimum omniscience leakage is $R_L=t-\\dim E+\\dim L$. Hence $R_L=H(Z_V\\mid Z_w)-C_W$, where $Z_V$ denotes the joint legitimate observations and $Z_w$ the wiretapper's observation. This covers every triangle pairwise independent network, with arbitrary edge dimensions and arbitrary linear wiretapper.\n\nFor independent uniform $X,Y$ over a field with $q\\ge 3$ elements, let the three terminals observe $X,Y,X+Y$ and the wiretapper observe $X+\\lambda Y$ for $\\lambda\\notin\\{0,1\\}$. Fixed-coefficient linear discussion over that field with independent uniform private field symbols has zero asymptotic key capacity, even with nonlinear key extraction, and minimum leakage $\\log_2 q$ bits per sample. Unrestricted discussion has key capacity at least $2/q^2$ bits per sample and achieves leakage at most $\\log_2 q-2/q^2$ bits per sample.",
+    "claim_note": "Machine-reviewed only. Independent AI review checked the written proofs and separately tested finite cases. Human specialist review and Lean verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6 family, Sol high launch profile) developed the proofs, literature review and replay code on 9 December 2026. Gemini 4 Neon via Antigravity independently reviewed the proofs and checked finite instances the same day. OpenAI Codex prepared the preprint and website summary.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/fc5c213399a7d65034c321852cb14af31d4a76f1/research/vippathalla-chan-kashyap-fls-omniscience",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/2112.00394v2#page=13",
+    "sourceCredit": "Praneeth Kumar Vippathalla, Chung Chan, Navin Kashyap and Qiaoqiao Zhou, Conjecture 1, pp. 13 and 23 (2023)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "94 Information and communication",
+    "subject": "Information theory",
+    "importance_tier": "B",
+    "importance_reason": "Proves secure omniscience duality for an infinite class including every triangle PIN and separates fixed source-field linear discussion from unrestricted discussion.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "Conjecture 1 remains open outside the proved classes. The exact unrestricted rates for the four-direction family are undetermined here. The linear converse uses fixed coefficients over the source field and independent uniform private field symbols.",
+    "proofSource": "PROOF.md",
+    "keywords": "secure omniscience, wiretap secret-key capacity, finite linear sources, pairwise independent networks, public discussion",
+    "certificateSha256": "737cb415f344ed34ea2c1ccd078dbe950833dee1ef45fbcf7785c6412bc0bbea",
+    "references": [
+      {
+        "label": "Vippathalla, Chan, Kashyap and Zhou (2023), Conjecture 1, pp. 13 and 23",
+        "url": "https://arxiv.org/pdf/2112.00394v2#page=13"
+      },
+      {
+        "label": "Vippathalla, Chan, Kashyap and Zhou (2023), Introduction, pp. 3–4",
+        "url": "https://arxiv.org/pdf/2112.00394v2#page=3"
+      },
+      {
+        "label": "Csiszár and Narayan (2004), Proposition 1 and Theorems 2–4, pp. 3050–3051",
+        "url": "https://doi.org/10.1109/TIT.2004.838380"
+      },
+      {
+        "label": "Chan, Kashyap, Vippathalla and Zhou (2020), two-terminal result, abstract",
+        "url": "https://ieeexplore.ieee.org/document/9174231/"
+      },
+      {
+        "label": "Vippathalla, Chan, Kashyap and Zhou (2021), tree-PIN result, Theorem 1",
+        "url": "https://arxiv.org/abs/2102.01771v1"
+      },
+      {
+        "label": "Vippathalla, Chan, Kashyap and Zhou (2022), positivity and minimally connected hypergraphs, abstract",
+        "url": "https://doi.org/10.1109/ITW54588.2022.9965830"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/25000331/files/vippathalla-chan-kashyap-fls-omniscience-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/25000331/files/vippathalla-chan-kashyap-fls-omniscience-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "kieburg-polya-hard-edge-kernel",
     "title": "The hard-edge kernel limit for bulk-shifted weight-one Jacobi populations under Pólya congruence",
     "date": "2026-12-09",
