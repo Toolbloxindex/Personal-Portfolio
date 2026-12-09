@@ -187,6 +187,7 @@ export const LEAN4_VERIFIED_SLUGS = new Set<string>([
   "duong-han-random-evolutionary-equilibria-density-monotonicity",
   "heninger-rains-sloane-bch-weight-enumerator-roots",
   "ayyer-disordered-asymmetric-glauber-partition-function",
+  "hagendorf-fendley-eight-vertex-susy",
   "binary-upcycle-powers-two",
   "zaremba-seven-exponent-45",
 ]);

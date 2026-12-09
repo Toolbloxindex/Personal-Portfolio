@@ -2740,20 +2740,20 @@ const papers: ResearchPaper[] = [
     "slug": "hagendorf-fendley-eight-vertex-susy",
     "title": "Reflection-odd spectra lie in reflection-even spectra at zero momentum in odd periodic XYZ chains",
     "date": "2026-12-09",
-    "published_at": "2026-12-09T02:45:17.991759Z",
-    "edition": "2.0",
-    "doi": "10.5281/zenodo.25006045",
+    "published_at": "2026-12-09T21:54:59.962333Z",
+    "edition": "3.0",
+    "doi": "10.5281/zenodo.25025309",
     "summary": "At zero momentum, every reflection-odd eigenvalue of an odd periodic XYZ chain occurs with at least the same multiplicity at even reflection parity.",
     "short_description": "At zero momentum, every reflection-odd eigenvalue of an odd periodic XYZ chain occurs with at least the same multiplicity at even reflection parity.",
     "theorem": "For every odd length $N\\geq 1$, at zero momentum and each fixed spin parity, the characteristic polynomial of the reflection-odd restriction of the periodic spin-one-half XYZ Hamiltonian divides that of the reflection-even restriction in $\\mathbb{Q}[J_x,J_y,J_z][\\lambda]$. Thus the spectral inclusion holds with algebraic multiplicities for all complex couplings.",
-    "claim_note": "Written algebraic proof with independent AI mathematical review and exact arithmetic corroboration. Human specialist review and Lean formalization are pending.",
-    "aiUse": "On 9 December 2026, Google Gemini 4 Neon proposed the transfer-matrix approach. OpenAI Codex (GPT-6) independently reconstructed the proof, developed the reference checks and drafted the manuscript. A separate Codex session reviewed the algebraic proof and wrote the independent exact checks. Anthropic Claude Opus 5.5 reviewed the approach. This edition and its website summary were prepared with OpenAI Codex.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/7b5bfeb46a246a06067cd0b9b2ae32b92ce459d9/research/hagendorf-fendley-eight-vertex-susy",
+    "claim_note": "End-to-end kernel-checked in Lean 4.33.1 (7,416 library LOC + 136 audit LOC, zero sorry, 22 audited declarations strictly under standard axioms [propext, Classical.choice, Quot.sound]) for all odd N >= 1, both spin parities, all complex couplings (Jx, Jy, Jz, E0) including the supersymmetric curve, and concrete N = 3, 5, 7 controls. Independently audited across all three model families (OpenAI, Google, Anthropic); human specialist review remains pending.",
+    "aiUse": "On 9 December 2026, Google Gemini 4 Neon proposed the transfer-matrix approach, performed the complete 7,416-LOC Lean 4.33.1 formalization, and prepared the typeset Version 3.0 edition. OpenAI Codex (GPT-6) independently reconstructed the proof, developed the reference checks and drafted the initial manuscript, with a separate Codex session reviewing the algebraic proof and independent exact checks. Anthropic Claude Opus 5.5 independently audited the proof. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/hagendorf-fendley-eight-vertex-susy",
     "source": "literature",
     "source_url": "https://access.archive-ouverte.unige.ch/access/metadata/2d3c566a-6a1c-473e-b1c1-d5f3cd4b6d2f/download#page=13",
     "sourceCredit": "Christian Hagendorf and Paul Fendley, §2.4, Conjecture 2, p. 1133 (2012)",
     "result_type": "proof_of_conjecture",
-    "assurance": "written_reviewed",
+    "assurance": "lean_full",
     "subject_area": "82 Statistical mechanics",
     "subject": "Quantum spin chains",
     "importance_tier": "A",
@@ -2788,12 +2788,16 @@ const papers: ResearchPaper[] = [
     ],
     "files": [
       {
+        "label": "Lean 4 formalization (7,416 LOC, zero sorry)",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/hagendorf-fendley-eight-vertex-susy/verify/lean4"
+      },
+      {
         "label": "Finite verification replay",
-        "url": "https://zenodo.org/records/25006045/files/hagendorf-fendley-eight-vertex-susy-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25025309/files/hagendorf-fendley-eight-vertex-susy-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/25006045/files/hagendorf-fendley-eight-vertex-susy-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25025309/files/hagendorf-fendley-eight-vertex-susy-polished-tex.tar.gz?download=1"
       }
     ]
   },
