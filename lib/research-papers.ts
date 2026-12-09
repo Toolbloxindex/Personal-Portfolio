@@ -31,6 +31,75 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "degier-pyatov-tl-qkz-separation",
+    "title": "Signed-coordinate formulas and sharp sign support for all Type B Temperley–Lieb qKZ truncations",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T07:53:16.198877Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25000420",
+    "summary": "Every Type B Temperley–Lieb truncation is a weighted sum of coordinate sign changes with a sharp bound on how many signs can flip.",
+    "short_description": "Every Type B Temperley–Lieb truncation is a weighted sum of coordinate sign changes with a sharp bound on how many signs can flip.",
+    "theorem": "For $N\\ge1$ and $1\\le k\\le n=\\lfloor(N+1)/2\\rfloor$, put $r=n-k+1$ and $m=N-r+1$. On the full base ansatz of Eq. (3.20), the Type B truncation is a weighted sum of evaluations with at most $r$ coordinate sign changes among the first $m$ coordinates. Every $r$-element subset has a generically nonzero coefficient and is necessary on that ansatz.",
+    "claim_note": "Written proof with independent AI review and exact rational and finite-field corroboration. Human specialist review and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, 9 December 2026) developed the proof, replay code and first draft. A separate OpenAI Codex (GPT-6) session independently reviewed the argument and wrote an independent checker. OpenAI Codex prepared the paper and website edition.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/2ef3defd5e8ff13dfa56144fb2c63eb9a63fef35/research/degier-pyatov-tl-qkz-separation",
+    "source": "arxiv",
+    "source_url": "https://intlpress.com/site/pub/files/_fulltext/journals/atmp/2010/0014/0003/ATMP-2010-0014-0003-a002.pdf#page=31",
+    "sourceCredit": "Jan de Gier and Pavel Pyatov, Eqs. (3.20) and (4.6), and §4.3.2 (2010)",
+    "result_type": "construction",
+    "assurance": "written_reviewed",
+    "subject_area": "82 Statistical mechanics",
+    "subject": "Integrable systems and Hecke algebras",
+    "importance_tier": "B",
+    "importance_reason": "The explicit sign-change coefficients cover all Type B truncations on the full base ansatz, with a sharp bound on simultaneous sign changes.",
+    "scope": "full",
+    "status_before": "open_problem",
+    "remainsOpen": "The formulas cover every Type B truncation on the full base ansatz at generic parameters, before the vanishing conditions are imposed. The terminal conjecture is included. The original odd-size initial single-sandwich identity and the Type A formulas are outside this paper’s scope.",
+    "proofSource": "PROOF.md",
+    "keywords": "Temperley-Lieb algebra, quantum Knizhnik-Zamolodchikov equations, Type B Hecke algebra, Yang-Baxter equation, coordinate sign changes",
+    "certificateSha256": "25be443f923d03066a66d7a454d78b653848bb05ea27afa2d083d0dec82f456f",
+    "references": [
+      {
+        "label": "De Gier and Pyatov (2010), Eq. (3.20), p. 819",
+        "url": "https://intlpress.com/site/pub/files/_fulltext/journals/atmp/2010/0014/0003/ATMP-2010-0014-0003-a002.pdf#page=25"
+      },
+      {
+        "label": "De Gier and Pyatov (2010), Eq. (4.6), pp. 825–826",
+        "url": "https://intlpress.com/site/pub/files/_fulltext/journals/atmp/2010/0014/0003/ATMP-2010-0014-0003-a002.pdf#page=31"
+      },
+      {
+        "label": "De Gier and Pyatov (2010), §4.3.2 and Conjecture 4.2, p. 828",
+        "url": "https://intlpress.com/site/pub/files/_fulltext/journals/atmp/2010/0014/0003/ATMP-2010-0014-0003-a002.pdf#page=34"
+      },
+      {
+        "label": "De Gier and Pyatov (2010), Proposition 6.1 and Eq. (6.3)",
+        "url": "https://doi.org/10.4310/ATMP.2010.v14.n3.a2"
+      },
+      {
+        "label": "Kirillov and Lascoux (2000), Lemma 1(i), Eq. (5) and Proposition 4",
+        "url": "https://arxiv.org/pdf/math/9902072v1#page=3"
+      },
+      {
+        "label": "Caley Finn (2014), thesis, Eqs. (5.54)–(5.55), Lemma 5.4 and Proposition 5.1",
+        "url": "https://hdl.handle.net/11343/50419"
+      },
+      {
+        "label": "Keiichi Shigechi (2014), Theorem 23 and Remark 24",
+        "url": "https://arxiv.org/pdf/1412.6740v1#page=16"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/25000420/files/degier-pyatov-tl-qkz-separation-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/25000420/files/degier-pyatov-tl-qkz-separation-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "vippathalla-chan-kashyap-fls-omniscience",
     "title": "Secure omniscience duality for finite linear sources with independent user annihilators and a four-direction separation for source-field linear discussion",
     "date": "2026-12-09",
