@@ -103,20 +103,20 @@ const papers: ResearchPaper[] = [
     "slug": "ayyer-disordered-asymmetric-glauber-partition-function",
     "title": "The exact stationary denominator of the disordered asymmetric Glauber chain",
     "date": "2026-12-09",
-    "published_at": "2026-12-09T20:16:43.747224Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25023319",
+    "published_at": "2026-12-09T21:35:41.838029Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25024960",
     "summary": "For every chain length, the exact stationary denominator is the product of all single-site and two-site sums of flip rates.",
     "short_description": "For every chain length, the exact stationary denominator is the product of all single-site and two-site sums of flip rates.",
     "theorem": "For each length $L\\ge 1$, fix the left boundary spin $\\eta_0=0$ and let spin $\\eta_i$ flip at rate $\\alpha_i$ when it differs from $\\eta_{i-1}$, and at rate $\\beta_i$ when it agrees. Put $s_i=\\alpha_i+\\beta_i$. Over the integer polynomial ring in all independent rates, the stationary probabilities have least common denominator $\\prod_{i=1}^{L}s_i\\prod_{1\\le i<j\\le L}(s_i+s_j)$. The resulting integer polynomial weights have no common nonunit factor.",
-    "claim_note": "Machine-reviewed only. Lean 4.33.1 kernel-checks seven residue and exterior-algebra lemmas. Exact symbolic replay checks lengths through five and an independent rational generator check extends through six. Human specialist review and full formalization of stationarity, localization and primitivity remain pending.",
-    "aiUse": "OpenAI Codex (GPT-6, December 2026) developed the derivation, implementation, Lean lemmas and exposition. A separate Codex session audited the written proof and recomputed exact checks. Gemini 4 Neon performed an independent cross-family mathematical review and clean-room exact verification, including direct rational generator comparisons through length six. The author takes responsibility for the content as published.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/e8465067deda91fb988c2e8edf6044b1e811014e/research/ayyer-disordered-asymmetric-glauber-partition-function",
+    "claim_note": "End-to-end kernel-checked in Lean 4.33.1 (7,500 library LOC + 129 audit LOC, zero sorry, 44 audited declarations depending strictly on standard axioms [propext, Classical.choice, Quot.sound]), covering the literal Glauber Markov generator, Pfaffian Collision Involution, rank-two exterior-algebra residues, Gauss's lemma occupation-moment localization, joint primitivity, exact LCD, uniqueness, positivity, and L = 1, 2, 3 controls. Independent cross-family mathematical review and exact symbolic/rational checks through L = 7 completed; human specialist review remains pending.",
+    "aiUse": "OpenAI Codex (GPT-6, December 2026) developed the initial derivation, symbolic replays, and exposition. A separate Codex session audited the written proof and recomputed exact checks. Gemini 4 Neon performed independent cross-family mathematical review, clean-room exact verification through length six, the complete 7,500-LOC Lean 4.33.1 formalization, and the typeset Version 2.0 edition. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/ayyer-disordered-asymmetric-glauber-partition-function",
     "source": "literature",
     "source_url": "https://arxiv.org/pdf/1012.0875v1#page=10",
     "sourceCredit": "Arvind Ayyer, Section 6, Conjecture 1, Eq. (26) (2011), preprint p. 10",
     "result_type": "proof_of_conjecture",
-    "assurance": "lean_partial",
+    "assurance": "lean_full",
     "subject_area": "82 Statistical mechanics",
     "subject": "Interacting particle systems",
     "importance_tier": "A",
@@ -147,12 +147,16 @@ const papers: ResearchPaper[] = [
     ],
     "files": [
       {
+        "label": "Lean 4 formalization (7,500 LOC, zero sorry)",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/ayyer-disordered-asymmetric-glauber-partition-function/verify/lean4"
+      },
+      {
         "label": "Lean and finite verification replay",
-        "url": "https://zenodo.org/records/25023319/files/glauber-stationary-denominator-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25024960/files/glauber-stationary-denominator-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/25023319/files/glauber-stationary-denominator-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25024960/files/ayyer-disordered-asymmetric-glauber-partition-function-polished-tex.tar.gz?download=1"
       }
     ]
   },
