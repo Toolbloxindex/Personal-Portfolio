@@ -32,17 +32,17 @@ export type ResearchPaper = Pick<ProofClassification,
 const papers: ResearchPaper[] = [
   {
     "slug": "tang-wang-sequestration-three-steady-states",
-    "title": "The sharp maximum of three positive steady states in fully open five-species sequestration networks",
+    "title": "A sharp maximum of three positive steady states and equivalence of multistationarity and bistability in fully open sequestration networks of odd order at least three and integer production factor at least two",
     "date": "2026-12-09",
-    "published_at": "2026-12-09T08:44:08.954403Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25002955",
-    "summary": "Fully open five-species sequestration networks have a maximum of three positive steady states for every integer production factor of at least two.",
-    "short_description": "Fully open five-species sequestration networks have a maximum of three positive steady states for every integer production factor of at least two.",
-    "theorem": "For every integer production factor at least two, the fully open five-species sequestration network has at most three distinct positive steady states for every positive rate vector. All three are nondegenerate whenever three occur. Positive rates attain three for each factor.",
-    "claim_note": "Written proof with independent AI mathematical review and an exact symbolic cross-check. Human specialist review and Lean formalization are pending.",
-    "aiUse": "OpenAI Codex (GPT-6, 9 December 2026) derived the proof, wrote and ran the symbolic check, searched the literature and drafted the exposition. Gemini 4 Neon independently reviewed the proof and recomputed the derivative by exact implicit differentiation. OpenAI Codex prepared the paper and website edition.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/d733135e638b7a34d2467734fb89a379042737cf/research/tang-wang-sequestration-three-steady-states",
+    "published_at": "2026-12-09T09:28:14.521467Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25004673",
+    "summary": "Fully open odd-order sequestration networks with production factor at least two have at most three positive steady states, and the bound is sharp.",
+    "short_description": "Fully open odd-order sequestration networks with production factor at least two have at most three positive steady states, and the bound is sharp.",
+    "theorem": "For every odd number of species at least three and integer production factor at least two, fully open sequestration networks have at most three distinct positive steady states at any positive mass-action rates. When three occur, all are nondegenerate, with two locally exponentially stable outer states and an unstable middle state when ordered by first concentration. Positive rates attain three for each order and factor in this range. Multistationarity and bistability are equivalent.",
+    "claim_note": "Analytic proof with independent AI mathematical review and exact arithmetic cross-checks. Human specialist review and Lean formalization are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, 9 December 2026) derived the proof, wrote and ran the exact checks, reviewed the literature and prepared the exposition. An independent OpenAI Codex session checked the proof and wrote a separate exact replay. Gemini 4 Neon independently audited the argument and checked the induction identities. OpenAI Codex prepared the final paper and website summary.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/e5d0d15a5c1d4b58eb42bf430296f8e0d930d2e0/research/tang-wang-sequestration-three-steady-states/v2",
     "source": "literature",
     "source_url": "https://wangjie212.github.io/jiewang/research/seqnetworks.pdf#page=9",
     "sourceCredit": "Xiaoxian Tang and Jie Wang, Bistability of sequestration networks (2021), Conjecture 1, PDF p. 9",
@@ -50,14 +50,14 @@ const papers: ResearchPaper[] = [
     "assurance": "written_reviewed",
     "subject_area": "92 Biology and other natural sciences",
     "subject": "Chemical reaction network theory",
-    "importance_tier": "B",
-    "importance_reason": "The uniform sharp bound settles the five-species steady-state count in Tang and Wang’s Conjecture 1.",
-    "scope": "partial",
+    "importance_tier": "A",
+    "importance_reason": "The sharp bound and the equivalence of multistationarity and bistability resolve Tang and Wang’s Conjecture 1 for every odd order and production factor in its scope.",
+    "scope": "full",
     "status_before": "conjecture",
-    "remainsOpen": "The paper settles the steady-state count at five species. The corresponding sharp upper bound for odd orders of at least seven remains open in the literature searched.",
+    "remainsOpen": "The theorem concerns fully open networks with an odd number of species at least three, an integer production factor at least two, and strictly positive mass-action rate constants.",
     "proofSource": "PROOF.md",
     "keywords": "sequestration networks, positive steady states, mass-action kinetics, multistationarity, chemical reaction network theory",
-    "certificateSha256": "3f50a80c3ec41bcb47a3850c0fce4d56a14d716dd925de3ee8326bd62f356722",
+    "certificateSha256": "41ef6baac661a2b6133f6685fecedb0c3cd893c07b699049bbf7bebb61198384",
     "references": [
       {
         "label": "Badal Joshi and Anne Shiu (2015), Theorem 6.4",
@@ -72,8 +72,16 @@ const papers: ResearchPaper[] = [
         "url": "https://wangjie212.github.io/jiewang/research/seqnetworks.pdf#page=6"
       },
       {
+        "label": "Xiaoxian Tang and Jie Wang (2021), Theorems 4.5–4.6 and Section 5.2",
+        "url": "https://wangjie212.github.io/jiewang/research/seqnetworks.pdf#page=18"
+      },
+      {
         "label": "Xiaoxian Tang and Jie Wang (2021), Conjecture 1",
         "url": "https://wangjie212.github.io/jiewang/research/seqnetworks.pdf#page=9"
+      },
+      {
+        "label": "Tomás Correia (9 December 2026), The sharp maximum of three positive steady states in fully open five-species sequestration networks",
+        "url": "https://doi.org/10.5281/zenodo.25002955"
       },
       {
         "label": "Gheorghe Craciun, Badal Joshi, Casian Pantea and Ike Tan (2022), Eq. (5) and Theorems 4.5 and 5.1",
@@ -83,11 +91,11 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Finite verification replay",
-        "url": "https://zenodo.org/records/25002955/files/tang-wang-sequestration-three-steady-states-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25004673/files/tang-wang-sequestration-three-steady-states-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/25002955/files/tang-wang-sequestration-three-steady-states-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25004673/files/tang-wang-sequestration-three-steady-states-sources.tar.gz?download=1"
       }
     ]
   },
