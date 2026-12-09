@@ -95,6 +95,7 @@ export const FLAGSHIP_SLUGS = new Set<string>([
   "sriwongsa-lattes-exceptional-isogeny",
   "zaremba-seven-exponent-45",
   // Landmark partial breakthroughs & infinite-family disproofs
+  "wyderka-guhne-sector-length-binomial",
   "warnaar-zudilin-qrious-positivity-unimodality",
   "willems-malle-brauer-character-squares",
   "nadimpalli-yuen-qac0-pauli",
@@ -183,6 +184,7 @@ export const PHYSICS_SLUGS = new Set<string>([
   "crampe-frappat-vinet-bannai-ito-osp12-centralizer",
   "three-qubit-two-body-sector-lengths",
   "baseilhac-gainutdinov-lemarthe-q-onsager-universal-k",
+  "wyderka-guhne-sector-length-binomial",
   "koornwinder-cauchy-two-boundaries",
   "kieburg-polya-hard-edge-kernel",
   "shigechi-two-boundary-tl-ground-state",
@@ -194,6 +196,7 @@ export const BIOLOGY_SLUGS = new Set<string>([
   "feliu-helmer-fewnomial-crnt-three",
   "tang-wang-sequestration-three-steady-states",
   "kaufman-soule-crnt-multistationarity",
+  "banaji-fully-open-crn-no-imaginary-eigenvalues",
   "joshi-shiu-crnt-nondegeneracy",
 ]);
 
