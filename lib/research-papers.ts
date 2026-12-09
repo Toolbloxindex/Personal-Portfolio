@@ -31,6 +31,70 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "wooltorton-brown-colbeck-mabk-randomness",
+    "title": "Exact maximum joint Shannon entropy at every nonlocal even-party MABK score",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T17:06:22.269227Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25019050",
+    "summary": "For every even number of parties, the exact maximum joint entropy at the all-zero input is determined at every nonlocal MABK score.",
+    "short_description": "For every even number of parties, the exact maximum joint entropy at the all-zero input is determined at every nonlocal MABK score.",
+    "theorem": "For each even $N\\geq 2$, the greatest MABK score with uniform joint outputs at input $0^N$ is $m_N^*$. At a nonlocal score $s$, the largest joint Shannon entropy at that input is $N$ for $s\\leq m_N^*$ and $N-1+H_{\\rm bin}((1-\\sin(N\\phi_s))/2)$ above the threshold, through the quantum maximum. Here $m_N^*$ and $\\phi_s$ are the threshold and attaining angle of Conjectures 1 and 2. The same curve is the optimal achievable device-independent randomness rate.",
+    "claim_note": "Written proof with independent machine review. Human expert review and Lean 4 formalization are pending.",
+    "aiUse": "OpenAI Codex (GPT-6 family, 9 December 2026) derived and drafted the proof, produced the replay and prepared the publication. A separate Codex session reviewed the proof and wrote numerical checks. Gemini 4 Neon independently reviewed the mathematics and repeated the constant checks using clean-room exact rational intervals. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/81991af8c97e835127c5a72951dd758e14ca2c14/research/wooltorton-brown-colbeck-mabk-randomness",
+    "source": "literature",
+    "source_url": "https://doi.org/10.22331/q-2025-12-05-1930",
+    "sourceCredit": "Lewis Wooltorton, Peter Brown and Roger Colbeck, Conjectures 1 and 2, Eqs. (44)–(45) and Lemma 9",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "81 Quantum theory",
+    "subject": "Quantum information",
+    "importance_tier": "A",
+    "importance_reason": "The proof gives the exact output entropy curve and uniform-output threshold in Conjectures 1 and 2 of Wooltorton, Brown and Colbeck for every even number of parties.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "The optimal guaranteed randomness rate from the score alone is a separate question.",
+    "proofSource": "PROOF.md",
+    "keywords": "MABK inequalities, device-independent randomness, joint Shannon entropy, symmetric XOR games, Bell nonlocality",
+    "references": [
+      {
+        "label": "Lewis Wooltorton, Peter Brown and Roger Colbeck, Expanding bipartite Bell inequalities for maximum multi-partite randomness, Conjectures 1 and 2, Eqs. (44)–(45), and Lemma 9",
+        "url": "https://doi.org/10.22331/q-2025-12-05-1930"
+      },
+      {
+        "label": "Lewis Wooltorton, Peter Brown and Roger Colbeck, Tight analytic bound on the trade-off between device-independent randomness and nonlocality, Proposition 3 and Appendix B",
+        "url": "https://doi.org/10.1103/PhysRevLett.129.150403"
+      },
+      {
+        "label": "Reinhard F. Werner and Michael M. Wolf, All-multipartite Bell-correlation inequalities for two dichotomic observables per site, Eqs. (20)–(23)",
+        "url": "https://doi.org/10.1103/PhysRevA.64.032112"
+      },
+      {
+        "label": "Julius Borcea and Petter Brändén, Pólya–Schur master theorems for circular domains and their boundaries, Theorem 11",
+        "url": "https://doi.org/10.4007/annals.2009.170.465"
+      },
+      {
+        "label": "Andris Ambainis, Dmitry Kravchenko, Nikolajs Nahimovs and Alexander Rivosh, Nonlocal Quantum XOR Games for Large Number of Players, §3, Lemma 1 and Eq. (3)",
+        "url": "https://doi.org/10.1007/978-3-642-13562-0_8"
+      },
+      {
+        "label": "Andris Ambainis and Jānis Iraids, Provable Advantage for Quantum Strategies in Random Symmetric XOR Games, Lemma 1",
+        "url": "https://doi.org/10.4230/LIPIcs.TQC.2013.146"
+      }
+    ],
+    "files": [
+      {
+        "label": "Exact verification replay",
+        "url": "https://zenodo.org/records/25019050/files/wooltorton-brown-colbeck-mabk-randomness-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/25019050/files/wooltorton-brown-colbeck-mabk-randomness-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "constantinescu-wattenhofer-k-crossing-recognition",
     "title": "NP-completeness of k-switch matrix and k-crossing election recognition for every fixed k at least four",
     "date": "2026-12-09",
