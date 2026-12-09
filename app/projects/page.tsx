@@ -5,7 +5,7 @@ import { majorProjects, sideProjects } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "A timeline of what Tomás Correia has built, including Agentic Science Research, BookHero, Veblen, and other projects.",
+    "A timeline of what Tomás Correia has built, including Agentic STEM Research, BookHero, Veblen, and other projects.",
 };
 
 export default function Projects() {

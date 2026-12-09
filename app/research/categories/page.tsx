@@ -15,7 +15,7 @@ export default function CategoriesPage() {
         <h1 className="page-title">How we categorize</h1>
       </header>
       <div className="prose proof-text">
-        <p>Every research entry can be browsed by scientific <strong>Domain</strong> (Mathematics, Physics, Biology, and Computer Science) using the top bar, and filtered along three independent, composable axes: <strong>Impact</strong>, <strong>Outcome</strong>, and <strong>Verification</strong>. Separating scientific impact from outcome scope and verification strength keeps landmark proofs and disproofs easy to discover while staying transparent about what is settled and how it was checked.</p>
+        <p>Every research entry can be browsed by <strong>Domain</strong> (Mathematics, Physics, Biology, and Computer Science) using the top bar, and filtered along three independent, composable axes: <strong>Impact</strong>, <strong>Outcome</strong>, and <strong>Verification</strong>. Separating research impact from outcome scope and verification strength keeps landmark proofs and disproofs easy to discover while staying transparent about what is settled and how it was checked.</p>
 
         <h2>Domains</h2>
         <ul>

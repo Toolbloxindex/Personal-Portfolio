@@ -72,7 +72,7 @@ export const hero = {
 
 export const now = [
   { label: "currently", text: "studying Computer Science at TU Delft" },
-  { label: "in progress", text: "developing an agentic science research laboratory" },
+  { label: "in progress", text: "developing an agentic STEM research laboratory" },
 ];
 
 export type ProjectSection = { heading: string; paragraphs: string[] };
@@ -121,9 +121,9 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "solved-problems",
-    title: "Agentic Science Research",
+    title: "Agentic STEM Research",
     year: "2026",
-    role: "Independent scientific research",
+    role: "Independent STEM research",
     summary: "I’m building an autonomous research lab to explore how AI agents can tackle open conjectures across mathematics, physics, biology, and computer science.",
     primaryLink: { label: "Agentic Research", href: "/research" },
     stack: ["Python", "Lean"],
