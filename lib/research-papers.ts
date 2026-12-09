@@ -31,6 +31,63 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "ayyer-disordered-asymmetric-glauber-partition-function",
+    "title": "The exact stationary denominator of the disordered asymmetric Glauber chain",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T20:16:43.747224Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25023319",
+    "summary": "For every chain length, the exact stationary denominator is the product of all single-site and two-site sums of flip rates.",
+    "short_description": "For every chain length, the exact stationary denominator is the product of all single-site and two-site sums of flip rates.",
+    "theorem": "For each length $L\\ge 1$, fix the left boundary spin $\\eta_0=0$ and let spin $\\eta_i$ flip at rate $\\alpha_i$ when it differs from $\\eta_{i-1}$, and at rate $\\beta_i$ when it agrees. Put $s_i=\\alpha_i+\\beta_i$. Over the integer polynomial ring in all independent rates, the stationary probabilities have least common denominator $\\prod_{i=1}^{L}s_i\\prod_{1\\le i<j\\le L}(s_i+s_j)$. The resulting integer polynomial weights have no common nonunit factor.",
+    "claim_note": "Machine-reviewed only. Lean 4.33.1 kernel-checks seven residue and exterior-algebra lemmas. Exact symbolic replay checks lengths through five and an independent rational generator check extends through six. Human specialist review and full formalization of stationarity, localization and primitivity remain pending.",
+    "aiUse": "OpenAI Codex (GPT-6, December 2026) developed the derivation, implementation, Lean lemmas and exposition. A separate Codex session audited the written proof and recomputed exact checks. Gemini 4 Neon performed an independent cross-family mathematical review and clean-room exact verification, including direct rational generator comparisons through length six. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/e8465067deda91fb988c2e8edf6044b1e811014e/research/ayyer-disordered-asymmetric-glauber-partition-function",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/1012.0875v1#page=10",
+    "sourceCredit": "Arvind Ayyer, Section 6, Conjecture 1, Eq. (26) (2011), preprint p. 10",
+    "result_type": "proof_of_conjecture",
+    "assurance": "lean_partial",
+    "subject_area": "82 Statistical mechanics",
+    "subject": "Interacting particle systems",
+    "importance_tier": "A",
+    "importance_reason": "Proves the exact stationary denominator in Ayyer’s Conjecture 1 for every length and independent site rates.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "The denominator is generic in the independent rates. After specializing the rates, factors may cancel.",
+    "proofSource": "PROOF.md",
+    "keywords": "disordered asymmetric Glauber model, stationary distribution, Pfaffians, interacting particle systems",
+    "certificateSha256": "158da3444c55fccf5cd9d46d116290f40dd87141cc9b946844c2435ee5e2ed58",
+    "references": [
+      {
+        "label": "Arvind Ayyer (2011), Section 6, Conjecture 1, Eq. (26), preprint p. 10",
+        "url": "https://arxiv.org/pdf/1012.0875v1#page=10"
+      },
+      {
+        "label": "Garrod, Poplavskyi, Tribe and Zaboronski (2018), Lemma 7, preprint p. 14",
+        "url": "https://arxiv.org/pdf/1507.01843v3#page=14"
+      },
+      {
+        "label": "Garrod, Poplavskyi, Tribe and Zaboronski, journal edition (2018)",
+        "url": "https://doi.org/10.1007/s00023-018-0719-x"
+      },
+      {
+        "label": "Volker Strehl (2020), Theorem 7, pp. 28–29",
+        "url": "https://www.mat.univie.ac.at/~slc/wpapers/s81strehl.pdf#page=28"
+      }
+    ],
+    "files": [
+      {
+        "label": "Lean and finite verification replay",
+        "url": "https://zenodo.org/records/25023319/files/glauber-stationary-denominator-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/25023319/files/glauber-stationary-denominator-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "duong-han-random-evolutionary-equilibria-density-monotonicity",
     "title": "Expected internal-equilibrium density strictly increases with player count in two-strategy games with independent standard Gaussian payoff differences",
     "date": "2026-12-09",
