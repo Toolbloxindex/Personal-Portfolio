@@ -31,6 +31,59 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "duong-han-random-evolutionary-equilibria-density-monotonicity",
+    "title": "Expected internal-equilibrium density strictly increases with player count in two-strategy games with independent standard Gaussian payoff differences",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T20:14:19.173851Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25023328",
+    "summary": "At every positive odds ratio, adding a player strictly raises the expected internal-equilibrium density in the two-strategy Gaussian model.",
+    "short_description": "At every positive odds ratio, adding a player strictly raises the expected internal-equilibrium density in the two-strategy Gaussian model.",
+    "theorem": "Let $f_d(t)$ be the continuous expected positive-root density of $\\sum_{j=0}^{d-1}\\xi_j\\binom{d-1}{j}t^j$, with independent standard Gaussian $\\xi_j$. Then $f_{d+1}(t)>f_d(t)$ for every integer $d\\ge2$ and every $t>0$.",
+    "claim_note": "Lean 4.33.1 checks the Legendre quartic and strict monotonicity of the explicit density. The written Gaussian expected-root identification received independent machine review. Human specialist review is pending.",
+    "aiUse": "OpenAI Codex (GPT-6, 9 December 2026) developed and formalized the proof, produced exact replays and prepared the publication. A separate GPT-6 session audited the mathematics and replayed the Lean modules. Gemini 4 Neon independently reviewed the mathematics, recomputed the certificates and verified the Lean 4.33.1 proofs.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/dd9a7758dcceda94d685afa48b48e2c7c240a875/research/duong-han-random-evolutionary-equilibria-density-monotonicity",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/pdf/1505.04676v3#page=17",
+    "sourceCredit": "Manh Hong Duong and The Anh Han, arXiv:1505.04676v3, §3.2.3, Conjecture 1, p. 17",
+    "result_type": "proof_of_conjecture",
+    "assurance": "lean_partial",
+    "subject_area": "92 Biology and other natural sciences",
+    "subject": "Evolutionary game theory and random polynomials",
+    "importance_tier": "A",
+    "importance_reason": "Strict increase at every positive odds ratio in the independent Gaussian two-strategy model settles Duong and Han’s Conjecture 1.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "The Gaussian expected-root identification remains outside the Lean formalization. Games with more than two strategies and other payoff laws are outside the theorem.",
+    "proofSource": "PROOF.md",
+    "keywords": "evolutionary games, internal equilibria, Gaussian random polynomials, Legendre polynomials, monotonicity",
+    "certificateSha256": "dd244af1be3ced54af001155f688ff669bf2850095c8fc9082178fe3b352dc6d",
+    "references": [
+      {
+        "label": "Manh Hong Duong and The Anh Han (2016), §3.2.3, Conjecture 1 and Proposition 2",
+        "url": "https://arxiv.org/pdf/1505.04676v3#page=17"
+      },
+      {
+        "label": "Van Hao Can, Manh Hong Duong and Viet Hung Pham, Theorem 1.2",
+        "url": "https://arxiv.org/pdf/2010.14198v1#page=4"
+      },
+      {
+        "label": "Sergiu Hart and Yosef Rinott (2022), Theorem 13",
+        "url": "https://arxiv.org/pdf/2209.11728v1#page=18"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/25023328/files/duong-han-random-evolutionary-equilibria-density-monotonicity-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/25023328/files/duong-han-random-evolutionary-equilibria-density-monotonicity-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "amarilli-paperman-constrained-shuffle-finite-star",
     "title": "NP-completeness of constrained shuffle for finite stars with an occurring letter and no positive pure power of that letter",
     "date": "2026-12-09",
