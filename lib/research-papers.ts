@@ -31,6 +31,75 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "banaji-fully-open-crn-no-imaginary-eigenvalues",
+    "title": "A Jacobian criterion excluding periodic orbits in two classes of fully open planar reaction networks",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T13:33:50.932938Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25013108",
+    "summary": "A Jacobian spectral criterion rules out positive periodic orbits in two classes of fully open reaction networks with two species.",
+    "short_description": "A Jacobian spectral criterion rules out positive periodic orbits in two classes of fully open reaction networks with two species.",
+    "theorem": "In a fully open two-species reaction network, suppose no Jacobian has a nonzero purely imaginary eigenvalue at any positive concentration for any allowed rates. Then no allowed system has a nonconstant positive periodic orbit if all reactant derivatives can be prescribed independently. The same implication holds if reactions can be scaled independently, all reactions with both reactants share a positive power-law monomial, and the logarithmic slope of every rate consuming its sole reactant, including an outflow, is at least the corresponding exponent of that monomial. The implication extends to networks with dependency components of at most two species for complete physical power-law and positive general kinetics, and for complete mass action when every reactant complex containing both species of a two-species component contains one copy of each. For the complete physical power-law and positive general families under that graph condition, a network admits a positive periodic orbit exactly when its Jacobian family admits a nonzero imaginary pair and exactly when it can undergo a local Hopf bifurcation at a positive equilibrium, with a simple transverse imaginary pair and all other eigenvalues off the imaginary axis. In the dependency graph an edge runs from a reactant species to a different species whose amount that reaction changes.",
+    "claim_note": "Machine-reviewed only. The written proof received independent AI review and targeted exact rational checks. The finite checks are supplementary to the proof. Human specialist review and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, December 2026) assisted with the literature search, mathematical derivation, verification code, exposition and release preparation. A separate Codex session independently reviewed the proof and ran exact rational spot checks.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/4123adc3c0db22c047eda73814b892fbd1685376/research/banaji-fully-open-crn-no-imaginary-eigenvalues",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/1706.00684v2#page=16",
+    "sourceCredit": "Murad Banaji, Conjecture 5.2 (2018)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "37 Dynamical systems and ergodic theory",
+    "subject": "Chemical reaction network dynamics",
+    "importance_tier": "B",
+    "importance_reason": "Proves Banaji’s spectral criterion for two planar kinetic classes and extends it to networks with small strongly connected components.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "General planar mass action with several mixed reactant orders and networks with larger strongly connected components remain outside the scope of the proof.",
+    "proofSource": "PROOF.md",
+    "keywords": "chemical reaction networks, periodic orbits, Hopf bifurcation, Bendixson–Dulac criterion, physical power-law kinetics, mass action",
+    "certificateSha256": "aa1f3f6e466e82771ecffcf786556f1c981694aa953415086a01e4cae92abb01",
+    "references": [
+      {
+        "label": "Banaji, Conjecture 5.2 and Proposition 5.1",
+        "url": "https://arxiv.org/pdf/1706.00684v2#page=16"
+      },
+      {
+        "label": "Angeli, Banaji and Pantea, Section 1",
+        "url": "https://arxiv.org/pdf/1301.7076v4#page=1"
+      },
+      {
+        "label": "Vassena, Theorems 8.1 and 8.2 and Remark 8.3",
+        "url": "https://arxiv.org/pdf/2402.18188v3#page=18"
+      },
+      {
+        "label": "Póta, pp. 1621–1622",
+        "url": "https://doi.org/10.1063/1.444861"
+      },
+      {
+        "label": "Banaji, Boros and Hofbauer, three-reaction paper, Lemma 3",
+        "url": "https://doi.org/10.1111/sapm.12639"
+      },
+      {
+        "label": "Banaji, Boros and Hofbauer, equation (4), Lemmas 13 and 16 and Theorem 30",
+        "url": "https://doi.org/10.1007/s11071-024-10068-1"
+      },
+      {
+        "label": "Blokhuis, Stadler and Vassena, Theorem 2.4",
+        "url": "https://arxiv.org/html/2508.15273v2"
+      }
+    ],
+    "files": [
+      {
+        "label": "Exact rational spot checks",
+        "url": "https://zenodo.org/records/25013108/files/banaji-fully-open-crn-no-imaginary-eigenvalues-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/25013108/files/banaji-fully-open-crn-no-imaginary-eigenvalues-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "behrend-fischer-gangl-gog-magog-pentagons",
     "title": "Gog and Magog pentagons are equinumerous for a left cutoff of two and a right cutoff of two or three",
     "date": "2026-12-09",
