@@ -31,6 +31,66 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "alfran-simpson-tuffley-hypercube-edge-slide-connectivity",
+    "title": "Hypercube edge-slide graphs are connected exactly for irreducible or quasi-irreducible signatures",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T22:32:40.030033Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25025938",
+    "summary": "Hypercube spanning trees with fixed direction counts are connected by edge slides exactly for irreducible or quasi-irreducible signatures.",
+    "short_description": "Hypercube spanning trees with fixed direction counts are connected by edge slides exactly for irreducible or quasi-irreducible signatures.",
+    "theorem": "For every dimension $n\\ge1$ and every signature $S$ of the hypercube $Q_n$, the edge-slide graph $\\mathcal E(S)$ is connected if and only if $S$ is irreducible or quasi-irreducible. A signature counts the tree edges by direction. It is irreducible if its restriction to no proper nonempty set of directions is a smaller cube signature. A reducible signature is quasi-irreducible if repeatedly deleting fully occupied directions leaves an irreducible signature.",
+    "claim_note": "Computer-assisted proof with independent AI mathematical review and partial Lean 4 verification. Human expert review is pending.",
+    "aiUse": "OpenAI Codex (GPT-6, 9 December 2026) developed and wrote the proof, code and checks. An independent Codex session reviewed the proof and replayed the verification. Gemini 4 Neon independently reviewed the proof, recomputed dimension five from scratch and replayed the Lean components. A separate Codex session prepared the preprint and website summary. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/1597068d64f2bc643fb1cd3142be89e9f183e06a/research/alfran-simpson-tuffley-hypercube-edge-slide-connectivity",
+    "source": "literature",
+    "source_url": "https://ajc.maths.uq.edu.au/pdf/75/ajc_v75_p259.pdf#page=35",
+    "sourceCredit": "Howida A. Al Fran, David J. W. Simpson and Christopher P. Tuffley, Conjecture 8.1 (2019), p. 293",
+    "result_type": "proof_of_conjecture",
+    "assurance": "lean_partial",
+    "subject_area": "05 Combinatorics",
+    "subject": "Graph theory and reconfiguration",
+    "importance_tier": "A",
+    "importance_reason": "This proves the full connectivity criterion in Conjecture 8.1 of Al Fran, Simpson and Tuffley for every signature in every positive dimension.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "This establishes the full conjecture. Human expert review and a complete Lean formalization remain pending.",
+    "proofSource": "PROOF.md",
+    "keywords": "hypercube, spanning trees, edge slides, graph reconfiguration, tree signatures",
+    "references": [
+      {
+        "label": "Al Fran, Simpson and Tuffley (2019), Conjecture 8.1 and Theorems 7.1, 8.2 and 8.3, p. 293",
+        "url": "https://ajc.maths.uq.edu.au/pdf/75/ajc_v75_p259.pdf#page=35"
+      },
+      {
+        "label": "Al Fran (2017), Lemma 4.2.4 and Figure 4.4, Lemma 7.2.7 and Corollary 11.3",
+        "url": "https://mro.massey.ac.nz/items/611c5d43-ab5f-4165-ae66-7ce8e080c7a5"
+      },
+      {
+        "label": "Henden (2011), The Edge Slide Graph of the 3-cube, pp. 67–90",
+        "url": "https://scholar.rose-hulman.edu/rhumj/vol12/iss2/6/"
+      },
+      {
+        "label": "Tuffley (2012), §4.5 and Corollary 15",
+        "url": "https://ajc.maths.uq.edu.au/pdf/54/ajc_v54_p189.pdf#page=15"
+      },
+      {
+        "label": "Hall (1935), Theorem 1, p. 27",
+        "url": "https://doi.org/10.1112/jlms/s1-10.37.26"
+      }
+    ],
+    "files": [
+      {
+        "label": "Exact computation and replay",
+        "url": "https://zenodo.org/records/25025938/files/alfran-simpson-tuffley-hypercube-edge-slide-connectivity-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/25025938/files/alfran-simpson-tuffley-hypercube-edge-slide-connectivity-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "drumond-terra-cunha-finite-time-disentanglement",
     "title": "Finite-time disentanglement occurs exactly when a continuous bipartite quantum evolution leaves local unitary conjugations",
     "date": "2026-12-09",
