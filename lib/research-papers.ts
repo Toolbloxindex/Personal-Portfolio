@@ -31,6 +31,70 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "three-qubit-two-body-sector-lengths",
+    "title": "The exact two-body Pauli sector-length region of three-qubit states",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T11:13:04.470842Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25009613",
+    "summary": "Three sharp inequalities and a total-length bound characterize all triples of pairwise Pauli correlation norms for three-qubit states.",
+    "short_description": "Three sharp inequalities and a total-length bound characterize all triples of pairwise Pauli correlation norms for three-qubit states.",
+    "theorem": "Let $a,b,c$ be the Frobenius norms of the Pauli correlation matrices for the pairs $AB,BC,CA$. A nonnegative triple is attainable by a three-qubit density matrix exactly when $a^2+b^2+c^2\\le3$ and each of $a+b-c,\\ a+c-b,\\ b+c-a$ is at most $\\sqrt3$.",
+    "claim_note": "Complete analytic proof with independent AI mathematical review, exact rational Pauli checks and numerical replays. Human expert and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex derived the proof, wrote the campaign replays and drafted the exposition on 9 December 2026. Gemini independently rederived the argument and ran separate exact and numerical checks. A separate OpenAI Codex session prepared the paper and release. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/ca6dbf09eb173d5f5b7b53529fa696fe88f6589c/research/three-qubit-two-body-sector-lengths",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/2309.09549v1",
+    "sourceCredit": "Shravan Shravan, Simon Morelli, Otfried Gühne and Satoya Imai, Conjecture 3 in the preprint and Conjecture 1 in the journal article (2024).",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "81 Quantum theory",
+    "subject": "Quantum information and correlations",
+    "importance_tier": "A",
+    "importance_reason": "The theorem settles all three inequalities conjectured for arbitrary three-qubit states and gives the exact attainable region.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "The characterization covers general three-qubit density matrices at every rank. It concerns the three pairwise Pauli sector lengths.",
+    "proofSource": "PROOF.md",
+    "keywords": "two-body Pauli sector lengths, three-qubit states, quantum correlations, spin reversal, quantum marginals",
+    "references": [
+      {
+        "label": "Shravan, Morelli, Gühne and Imai, Conjecture 3, Eqs. (9a)–(9c), p. 4",
+        "url": "https://arxiv.org/pdf/2309.09549v1#page=4"
+      },
+      {
+        "label": "Shravan, Morelli, Gühne and Imai, Conjecture 1 in the journal edition",
+        "url": "https://doi.org/10.1103/PhysRevA.110.062419"
+      },
+      {
+        "label": "Wyderka and Gühne, Proposition 2",
+        "url": "https://arxiv.org/abs/1905.06928v3"
+      },
+      {
+        "label": "Higuchi, Sudbery and Szulc, Eq. (3) and the three-qubit construction, p. 2",
+        "url": "https://arxiv.org/pdf/quant-ph/0209085v2#page=2"
+      },
+      {
+        "label": "Butterley, Sudbery and Szulc, Theorem 3.2 and Eqs. (3.4)–(3.8)",
+        "url": "https://arxiv.org/pdf/quant-ph/0407227v3#page=14"
+      },
+      {
+        "label": "Schwemmer et al., Constructing no-correlation states",
+        "url": "https://arxiv.org/pdf/1410.2367v2#page=2"
+      }
+    ],
+    "files": [
+      {
+        "label": "Computational replay",
+        "url": "https://zenodo.org/records/25009613/files/three-qubit-two-body-sector-lengths-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/25009613/files/three-qubit-two-body-sector-lengths-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "crampe-frappat-vinet-bannai-ito-osp12-centralizer",
     "title": "A single quadratic relation presents the threefold equal-spin osp(1|2) centralizer",
     "date": "2026-12-09",
