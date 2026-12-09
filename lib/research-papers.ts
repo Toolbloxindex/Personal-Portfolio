@@ -31,6 +31,71 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "pyber-kourovka-14-74-sylow-classes",
+    "title": "A Sylow and prime-to-p conjugacy class bound from an abelian normal p-subgroup of small Sylow index and p-group centralizer",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T07:01:41.547069Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24997954",
+    "summary": "An abelian normal p-subgroup of small Sylow index gives a bound on conjugacy classes by the Sylow and prime-to-p class counts.",
+    "short_description": "An abelian normal p-subgroup of small Sylow index gives a bound on conjugacy classes by the Sylow and prime-to-p class counts.",
+    "theorem": "Let $G$ be finite, let $p$ divide $|G|$, and let $P$ be a Sylow $p$-subgroup of $G$. Suppose $A$ is an abelian normal $p$-subgroup whose centralizer is a $p$-group. Let $e$ be the least multiplicative order of $p$ modulo a different prime dividing $|G|$. If $[P:A]\\le p^e$, then $k(G)\\le k_{p\\prime}(G)k(P)$, where $k(G)$ and $k(P)$ count conjugacy classes and $k_{p\\prime}(G)$ counts the classes of elements of order prime to $p$. For a $p$-group the index condition is vacuous and equality holds. In Navarro’s $p$-solvable setting with trivial normal $p\\prime$-core, the bound applies when $O_p(G)$ is abelian and satisfies the index cutoff. For solvable groups satisfying the theorem, Pyber’s inequality follows whenever it holds for a Hall $p\\prime$-subgroup, including when $|G|$ has exactly two prime divisors.",
+    "claim_note": "Written proof with independent AI mathematical review and separate exact Python checks of the finite examples. Human specialist review and Lean formalization remain pending.",
+    "aiUse": "OpenAI Codex (GPT-6, serving variant unspecified, 9 December 2026) assisted with the literature search, written proof, exposition and code. A separate Codex session reviewed the proof and checked the examples with independent code. A further Codex session prepared the preprint and website summary.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/5bd43aa8c3945eff9c0dda9466b8dc9a0f083930/research/pyber-kourovka-14-74-sylow-classes",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/1401.0300v51#page=83",
+    "sourceCredit": "László Pyber, Kourovka Notebook, Problem 14.74, p. 83, and Gabriel Navarro, Problem 2.3, p. 178",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "20 Group theory",
+    "subject": "Finite groups",
+    "importance_tier": "B",
+    "importance_reason": "The small-index bound gives partial progress on Pyber’s Sylow class-product question and Navarro’s prime-to-p class bound.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "Navarro’s bound is proved here in the abelian small-index case, and Pyber’s bound under the stated solvable Hall subgroup criterion. Both questions remain open in general.",
+    "proofSource": "PROOF.md",
+    "keywords": "conjugacy classes, Sylow subgroups, p-regular elements, finite groups, coprime action",
+    "certificateSha256": "b2a8b960b70e3fd8df762410360d2b802ccb8af58d14abfdbd2b736043c2b5fd",
+    "references": [
+      {
+        "label": "László Pyber, Kourovka Notebook, Problem 14.74, p. 83",
+        "url": "https://arxiv.org/pdf/1401.0300v51#page=83"
+      },
+      {
+        "label": "Gabriel Navarro (2023), Problem 2.3, p. 178",
+        "url": "https://doi.org/10.5565/PUBLMAT6712304"
+      },
+      {
+        "label": "Attila Maróti and Hung Ngoc Nguyen (2014), Proposition 5(1), p. 3 of the preprint",
+        "url": "https://arxiv.org/pdf/1306.0747v4#page=3"
+      },
+      {
+        "label": "Colin Reid (2008), Theorem A and Proposition 1.4",
+        "url": "https://arxiv.org/pdf/0810.5494v1#page=4"
+      },
+      {
+        "label": "Bret Benesh and Cong Tuan Son Van (2016), Theorem 2.5",
+        "url": "https://arxiv.org/pdf/1607.06456v1#page=2"
+      },
+      {
+        "label": "Philip Hall (1928), Theorem 2, pp. 99–100",
+        "url": "https://doi.org/10.1112/jlms/s1-3.2.98"
+      }
+    ],
+    "files": [
+      {
+        "label": "Exact verification replay",
+        "url": "https://zenodo.org/records/24997954/files/pyber-kourovka-14-74-sylow-classes-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24997954/files/pyber-kourovka-14-74-sylow-classes-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "willems-malle-brauer-character-squares",
     "title": "Brauer degree-square bounds for finite groups at three and faithful defining-characteristic sectors: a computer-assisted proof",
     "date": "2026-12-09",
