@@ -31,6 +31,67 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "tang-wang-sequestration-three-steady-states",
+    "title": "The sharp maximum of three positive steady states in fully open five-species sequestration networks",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T08:44:08.954403Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25002955",
+    "summary": "Fully open five-species sequestration networks have a maximum of three positive steady states for every integer production factor of at least two.",
+    "short_description": "Fully open five-species sequestration networks have a maximum of three positive steady states for every integer production factor of at least two.",
+    "theorem": "For every integer production factor at least two, the fully open five-species sequestration network has at most three distinct positive steady states for every positive rate vector. All three are nondegenerate whenever three occur. Positive rates attain three for each factor.",
+    "claim_note": "Written proof with independent AI mathematical review and an exact symbolic cross-check. Human specialist review and Lean formalization are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, 9 December 2026) derived the proof, wrote and ran the symbolic check, searched the literature and drafted the exposition. Gemini 4 Neon independently reviewed the proof and recomputed the derivative by exact implicit differentiation. OpenAI Codex prepared the paper and website edition.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/d733135e638b7a34d2467734fb89a379042737cf/research/tang-wang-sequestration-three-steady-states",
+    "source": "literature",
+    "source_url": "https://wangjie212.github.io/jiewang/research/seqnetworks.pdf#page=9",
+    "sourceCredit": "Xiaoxian Tang and Jie Wang, Bistability of sequestration networks (2021), Conjecture 1, PDF p. 9",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "92 Biology and other natural sciences",
+    "subject": "Chemical reaction network theory",
+    "importance_tier": "B",
+    "importance_reason": "The uniform sharp bound settles the five-species steady-state count in Tang and Wang’s Conjecture 1.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The paper settles the steady-state count at five species. The corresponding sharp upper bound for odd orders of at least seven remains open in the literature searched.",
+    "proofSource": "PROOF.md",
+    "keywords": "sequestration networks, positive steady states, mass-action kinetics, multistationarity, chemical reaction network theory",
+    "certificateSha256": "3f50a80c3ec41bcb47a3850c0fce4d56a14d716dd925de3ee8326bd62f356722",
+    "references": [
+      {
+        "label": "Badal Joshi and Anne Shiu (2015), Theorem 6.4",
+        "url": "https://arxiv.org/abs/1412.5257v3"
+      },
+      {
+        "label": "Bryan Félix, Anne Shiu and Zev Woodstock (2016), Theorems 4.5 and 5.1",
+        "url": "https://doi.org/10.1016/j.amc.2016.04.030"
+      },
+      {
+        "label": "Xiaoxian Tang and Jie Wang (2021), Theorem 4.4",
+        "url": "https://wangjie212.github.io/jiewang/research/seqnetworks.pdf#page=6"
+      },
+      {
+        "label": "Xiaoxian Tang and Jie Wang (2021), Conjecture 1",
+        "url": "https://wangjie212.github.io/jiewang/research/seqnetworks.pdf#page=9"
+      },
+      {
+        "label": "Gheorghe Craciun, Badal Joshi, Casian Pantea and Ike Tan (2022), Eq. (5) and Theorems 4.5 and 5.1",
+        "url": "https://doi.org/10.1007/s11538-022-01021-7"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/25002955/files/tang-wang-sequestration-three-steady-states-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/25002955/files/tang-wang-sequestration-three-steady-states-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "conradi-obatake-shiu-tang-erk-three-steady-states",
     "title": "The minimally bistable ERK network has at most three positive steady states per compatibility class",
     "date": "2026-12-09",
