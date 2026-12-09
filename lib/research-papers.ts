@@ -31,6 +31,62 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "kieburg-polya-hard-edge-kernel",
+    "title": "The hard-edge kernel limit for bulk-shifted weight-one Jacobi populations under Pólya congruence",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T07:28:36.474950Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24999304",
+    "summary": "A bulk-shifted weight-one Jacobi population has Kieburg’s predicted hard-edge kernel under the stated Pólya congruences.",
+    "short_description": "A bulk-shifted weight-one Jacobi population has Kieburg’s predicted hard-edge kernel under the stated Pólya congruences.",
+    "theorem": "Fix an interior point $c$ of $[-1,1]$. Let $A_n$ be the weight-one Jacobi unitary ensemble on $[-1,1]$ and set $H_n=n(A_n-cI_n)$. Let $G_n$ be independent and square multiplicative Pólya, with weights satisfying Kieburg’s Assumptions 2.2 and converging in $L^2(0,\\infty)$. Then the biorthogonal correlation kernel of $G_nH_nG_n^*$ given by Eq. (61) with the orthogonal-polynomial input kernel converges locally uniformly on $\\mathbb R\\times(\\mathbb R\\setminus\\{0\\})$ to Eq. (130) in the nonnegative imaginary Green boundary convention. This includes any fixed positive number of standard square complex Ginibre factors.",
+    "claim_note": "Analytic proof with independent AI mathematical review and floating-point diagnostics. Human specialist review and Lean kernel verification remain pending.",
+    "aiUse": "OpenAI Codex (GPT-6, session variant undisclosed, 9 December 2026) developed and drafted the proof and wrote the numerical replay. A separate OpenAI Codex session independently reviewed the argument and wrote an independent numerical check. OpenAI Codex prepared this edition. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/53d088e4605086c843fde59f14ffaeaa39b6bce4/research/kieburg-polya-hard-edge-kernel",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/1909.04593v4#page=40",
+    "sourceCredit": "Mario Kieburg (2022), Conjecture 5.1 and Eq. (130), pp. 40–41 of arXiv v4",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "60 Probability theory and stochastic processes",
+    "subject": "Random matrix theory",
+    "importance_tier": "B",
+    "importance_reason": "Establishes Kieburg’s predicted kernel for a continuum of interior Jacobi shifts and a class of Pólya factors.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The theorem covers fixed interior shifts of the weight-one Jacobi population. Extending the kernel argument to other regular populations remains open.",
+    "proofSource": "PROOF.md",
+    "keywords": "bulk-shifted Jacobi ensemble, hard-edge kernel, multiplicative Pólya ensemble, random matrix products, orthogonal polynomials",
+    "references": [
+      {
+        "label": "Mario Kieburg (2022), Theorem 3.2, Eqs. (61), (77) and (130), and Conjecture 5.1",
+        "url": "https://arxiv.org/pdf/1909.04593v4#page=40"
+      },
+      {
+        "label": "Arno B. J. Kuijlaars and Maarten Vanlessen (2002), Theorem 1.1",
+        "url": "https://arxiv.org/pdf/math-ph/0204006v1#page=2"
+      },
+      {
+        "label": "Yanik-Pascal Förster, Mario Kieburg and Holger Kösters (2021), Corollary 2.6(2)",
+        "url": "https://arxiv.org/pdf/1710.08794v4#page=9"
+      },
+      {
+        "label": "Doron S. Lubinsky (2008), §2",
+        "url": "https://doi.org/10.1007/s11854-008-0053-1"
+      }
+    ],
+    "files": [
+      {
+        "label": "Numerical diagnostics",
+        "url": "https://zenodo.org/records/24999304/files/kieburg-polya-hard-edge-kernel-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24999304/files/kieburg-polya-hard-edge-kernel-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "swanepoel-minkowski-k-distance-sets",
     "title": "An upper bound of 37 for two-distance sets in three-dimensional normed spaces",
     "date": "2026-12-09",
