@@ -31,6 +31,58 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "constantinescu-wattenhofer-k-crossing-recognition",
+    "title": "NP-completeness of k-switch matrix and k-crossing election recognition for every fixed k at least four",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T17:02:53.395597Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25018894",
+    "summary": "For every fixed bound of four or more, recognizing matrices with bounded switches and elections with bounded crossings is NP-complete.",
+    "short_description": "For every fixed bound of four or more, recognizing matrices with bounded switches and elections with bounded crossings is NP-complete.",
+    "theorem": "For each fixed integer $k\\ge4$, deciding whether a binary matrix has a row order with at most $k$ switches per column is NP-complete. Deciding whether voters with strict rankings have an order with at most $k$ reversals per candidate pair is also NP-complete.",
+    "claim_note": "Written proof with independent machine review. Human expert review and Lean formalization are pending.",
+    "aiUse": "OpenAI Codex (GPT-6 family, 9 December 2026) assisted in developing the odd-bound reduction, drafting the paper and implementing finite checks. A separate Codex session reviewed the proof and wrote an independent checker. Gemini 4 Neon independently audited the full argument and repeated both exhaustive endpoint checks using a separate implementation. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/8e75e27b74665deaaa8c5911561fb404ca02ed93/research/constantinescu-wattenhofer-k-crossing-recognition",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/2205.00474v2",
+    "sourceCredit": "Andrei Constantinescu and Roger Wattenhofer, arXiv:2205.00474v2, pp. 3–4, Conjectures 5 and 9",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "68 Computer science",
+    "subject": "Computational social choice",
+    "importance_tier": "A",
+    "importance_reason": "The theorem settles Constantinescu and Wattenhofer’s Conjectures 5 and 9 for every fixed bound of at least four.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "The complexity of recognizing three-switch matrices and three-crossing elections remains open.",
+    "proofSource": "PROOF.md",
+    "keywords": "k-crossing election recognition, switch recognition, consecutive ones, computational social choice, NP-completeness",
+    "references": [
+      {
+        "label": "Andrei Constantinescu and Roger Wattenhofer, Voting in Two-Crossing Elections, pp. 3–4, Conjectures 5 and 9, Lemmas 10 and 13, and Theorem 11",
+        "url": "https://arxiv.org/pdf/2205.00474v2#page=3"
+      },
+      {
+        "label": "Paul W. Goldberg, Martin C. Golumbic, Haim Kaplan and Ron Shamir, Four Strikes Against Physical Mapping of DNA, Section 5, Lemma 5.1 and Theorem 5.2",
+        "url": "https://doi.org/10.1089/cmb.1995.2.139"
+      },
+      {
+        "label": "Rui Wang and Francis C. M. Lau, Consecutive Ones Block for Symmetric Matrices, Section 3, p. 7, circular version of Theorem 3 (2003)",
+        "url": "https://web.archive.org/web/20260211060449id_/https://citeseerx.ist.psu.edu/document?doi=ae744123fbaa7c616bd5e22abb3758abafc0a274&repid=rep1&type=pdf#page=7"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/25018894/files/constantinescu-wattenhofer-k-crossing-recognition-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/25018894/files/constantinescu-wattenhofer-k-crossing-recognition-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "bona-lackner-sagan-skew-merged-lis",
     "title": "Strict log-concavity of the longest increasing subsequence distribution of skew-merged permutations",
     "date": "2026-12-09",
