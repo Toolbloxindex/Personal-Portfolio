@@ -35,8 +35,8 @@ const papers: ResearchPaper[] = [
     "title": "The exact two-body Pauli sector-length region of three-qubit states",
     "date": "2026-12-09",
     "published_at": "2026-12-09T11:13:04.470842Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25009613",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25011173",
     "summary": "Three sharp inequalities and a total-length bound characterize all triples of pairwise Pauli correlation norms for three-qubit states.",
     "short_description": "Three sharp inequalities and a total-length bound characterize all triples of pairwise Pauli correlation norms for three-qubit states.",
     "theorem": "Let $a,b,c$ be the Frobenius norms of the Pauli correlation matrices for the pairs $AB,BC,CA$. A nonnegative triple is attainable by a three-qubit density matrix exactly when $a^2+b^2+c^2\\le3$ and each of $a+b-c,\\ a+c-b,\\ b+c-a$ is at most $\\sqrt3$.",
@@ -86,11 +86,11 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Computational replay",
-        "url": "https://zenodo.org/records/25009613/files/three-qubit-two-body-sector-lengths-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25011173/files/three-qubit-two-body-sector-lengths-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/25009613/files/three-qubit-two-body-sector-lengths-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25011173/files/three-qubit-two-body-sector-lengths-sources.tar.gz?download=1"
       }
     ]
   },
@@ -878,8 +878,8 @@ const papers: ResearchPaper[] = [
     "title": "At most three positive steady states in fully open mass-action networks with one reversible reaction",
     "date": "2026-12-09",
     "published_at": "2026-12-09T06:28:09.908644Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.24996497",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25010412",
     "summary": "With inflows and outflows for every species, one reversible mass-action reaction yields at most three positive steady states, and three are attainable.",
     "short_description": "With inflows and outflows for every species, one reversible mass-action reaction yields at most three positive steady states, and three are attainable.",
     "theorem": "Let $n\\ge1$ and let $a,b\\in\\mathbb Z_{\\ge0}^n$. Give each direction of $a_1X_1+\\cdots+a_nX_n\\rightleftharpoons b_1X_1+\\cdots+b_nX_n$ and each flow pair $0\\rightleftharpoons X_i$ positive rate constants. The network has at most three distinct positive mass-action steady states, including degenerate states. Three occur for one species with $2X\\rightleftharpoons3X$.",
@@ -926,11 +926,11 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Finite verification replay",
-        "url": "https://zenodo.org/records/24996497/files/feliu-helmer-fewnomial-crnt-three-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25010412/files/feliu-helmer-fewnomial-crnt-three-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/24996497/files/feliu-helmer-fewnomial-crnt-three-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25010412/files/feliu-helmer-fewnomial-crnt-three-sources.tar.gz?download=1"
       }
     ]
   },
@@ -2494,8 +2494,8 @@ const papers: ResearchPaper[] = [
     "title": "Core-point finiteness modulo all-ones translations characterizes 2-homogeneity for transitive permutation groups",
     "date": "2026-12-09",
     "published_at": "2026-12-09T03:04:21.403121Z",
-    "edition": "2.0",
-    "doi": "10.5281/zenodo.24991684",
+    "edition": "3.0",
+    "doi": "10.5281/zenodo.25010771",
     "summary": "A transitive permutation group has finitely many core points modulo all-ones translations exactly when it is transitive on unordered coordinate pairs.",
     "short_description": "A transitive permutation group has finitely many core points modulo all-ones translations exactly when it is transitive on unordered coordinate pairs.",
     "theorem": "An integral vector is a core point if its orbit hull contains only orbit points as integral points. For a finite transitive permutation group on at least two coordinates, the core points form finitely many classes under integer all-ones translations if and only if the action is transitive on unordered pairs of distinct coordinates. Every other such action has infinitely many core points of coordinate sum one.",
@@ -2566,11 +2566,11 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Finite verification replay",
-        "url": "https://zenodo.org/records/24991684/files/herr-rehn-schurmann-core-points-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25010771/files/herr-rehn-schurmann-core-points-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/24991684/files/herr-rehn-schurmann-core-points-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25010771/files/herr-rehn-schurmann-core-points-sources.tar.gz?download=1"
       }
     ]
   },

@@ -161,6 +161,7 @@ export const LEAN4_VERIFIED_SLUGS = new Set<string>([
   "letellier-nam-unipotent-tensor-square",
   "blachere-hollander-steif-scenery",
   "feliu-helmer-fewnomial-crnt-three",
+  "three-qubit-two-body-sector-lengths",
   "ivanov-viola-symmetric-mod-correlation",
   "herr-rehn-schurmann-core-points",
   "binary-upcycle-powers-two",
