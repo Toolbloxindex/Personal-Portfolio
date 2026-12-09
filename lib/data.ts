@@ -127,7 +127,10 @@ export const projects: Project[] = [
     summary: "I’m building an autonomous research lab to explore how AI agents can tackle open conjectures across mathematics, physics, biology, and computer science.",
     primaryLink: { label: "Agentic Research", href: "/research" },
     stack: ["Python", "Lean"],
-    links: [{ label: "Source and verification code", href: "https://github.com/Toolbloxindex/solved-problems", external: true }],
+    links: [
+      { label: "Source and verification code", href: "https://github.com/Toolbloxindex/solved-problems", external: true },
+      { label: "Selected papers on Zenodo", href: "https://zenodo.org/communities/tomas-correia-research", external: true },
+    ],
     body: [
       {
         heading: "How it started",

@@ -133,7 +133,6 @@ function ProofDirectoryView({ results, statements, query }: Props & {
     ? `${offset + 1}-${Math.min(offset + size, matches.length)} of ${matches.length} ${itemName}s`
     : matches.length === 1 ? `1 ${itemName}` : `0 ${itemName}s`;
   const hasFilters = [q, subject, ...Object.values(filters)].some(Boolean);
-  const hasSecondary = !formalizations && (Boolean(filters.source) || size !== 20);
   const kind = formalizations ? "formalizations" : "";
   const state = { kind, q, ...filters, subject, sort, size: String(size) };
   const display = new URLSearchParams({ sort, size: String(size) });
@@ -195,28 +194,32 @@ function ProofDirectoryView({ results, statements, query }: Props & {
 
   return (
     <>
-      {formalizations ? (
-        <div className="proof-mode-bar">
-          <span><strong>Standalone Lean statements</strong> ({statements.length})</span>
-          <DirectoryLink href="/research">Back to all research</DirectoryLink>
-        </div>
-      ) : (
-        <>
-          <nav className="proof-domains" aria-label="Domain">
-            <DirectoryLink href={domainHref("")} aria-current={!filters.domain ? "true" : undefined}>
-              All <span className="proof-tab-count">{domainSlice.length}</span>
-            </DirectoryLink>
-            {domainOrderList.map(dom => (
-              <DirectoryLink
-                key={dom}
-                href={domainHref(dom)}
-                aria-current={filters.domain === dom ? "true" : undefined}
-              >
-                {domainLabels[dom]} <span className="proof-tab-count">{domainCounts[dom]}</span>
-              </DirectoryLink>
-            ))}
-          </nav>
+      <section className="proof-controls" aria-label="Filter and search research">
+        {formalizations ? (
+          <div className="proof-mode-bar">
+            <span><strong>Standalone Lean statements</strong> ({statements.length})</span>
+            <DirectoryLink href="/research">Back to all research</DirectoryLink>
+          </div>
+        ) : (
           <div className="proof-filter-bars" role="region" aria-label="Research filters">
+            <div className="proof-filter-row">
+              <span className="proof-filter-label">Domain</span>
+              <nav className="proof-chips" aria-label="Filter by domain">
+                <DirectoryLink href={domainHref("")} aria-current={!filters.domain ? "true" : undefined}>
+                  All <span className="proof-chip-count">{domainSlice.length}</span>
+                </DirectoryLink>
+                {domainOrderList.map(dom => (
+                  <DirectoryLink
+                    key={dom}
+                    href={domainHref(dom)}
+                    aria-current={filters.domain === dom ? "true" : undefined}
+                    data-empty={domainCounts[dom] === 0 && filters.domain !== dom ? "true" : undefined}
+                  >
+                    {domainLabels[dom]} <span className="proof-chip-count">{domainCounts[dom]}</span>
+                  </DirectoryLink>
+                ))}
+              </nav>
+            </div>
             <div className="proof-filter-row">
               <span className="proof-filter-label">Impact</span>
               <nav className="proof-chips" aria-label="Filter by impact">
@@ -263,51 +266,43 @@ function ProofDirectoryView({ results, statements, query }: Props & {
               </nav>
             </div>
           </div>
-        </>
-      )}
-      <ProofSearch key={JSON.stringify(state)}>
-        {kind && <input type="hidden" name="kind" value={kind} />}
-        {!formalizations && filters.domain && <input type="hidden" name="domain" value={filters.domain} />}
-        {!formalizations && filters.impact_tier && <input type="hidden" name="impact_tier" value={filters.impact_tier} />}
-        {!formalizations && filters.outcome && <input type="hidden" name="outcome" value={filters.outcome} />}
-        {!formalizations && filters.verification_tier && <input type="hidden" name="verification_tier" value={filters.verification_tier} />}
-        <label className="proof-search-field">Search<input name="q" type="search" defaultValue={q} placeholder="Title, author, keyword" /></label>
-        <button type="submit">Search</button>
-        <div className="proof-filter-grid">
-          <label>Subject<select name="subject" defaultValue={subject}>
-            <option value="">All subjects</option>
-            {groups.map(([area, fields]) => <optgroup key={area} label={area}>
-              {[...fields].sort().map(field => <option key={field} value={subjectValue(area, field)}>{field}</option>)}
-            </optgroup>)}
-          </select></label>
-          {formalizations && activeFilters.map(([key, label]) => (
-            <label key={key}>{label}<select name={key} defaultValue={filters[key]}>
-              <option value="">All</option>
-              {Object.entries(labels[key]).map(([value, name]) => <option value={value} key={value}>{name}</option>)}
+        )}
+        <ProofSearch key={JSON.stringify(state)}>
+          {kind && <input type="hidden" name="kind" value={kind} />}
+          {!formalizations && filters.domain && <input type="hidden" name="domain" value={filters.domain} />}
+          {!formalizations && filters.impact_tier && <input type="hidden" name="impact_tier" value={filters.impact_tier} />}
+          {!formalizations && filters.outcome && <input type="hidden" name="outcome" value={filters.outcome} />}
+          {!formalizations && filters.verification_tier && <input type="hidden" name="verification_tier" value={filters.verification_tier} />}
+          <label className="proof-search-field">Search<input name="q" type="search" defaultValue={q} placeholder="Title, author, keyword" /></label>
+          <button type="submit">Search</button>
+          <div className={formalizations ? "proof-filter-grid" : "proof-filter-grid proof-filter-grid-main"}>
+            <label>Subject<select name="subject" defaultValue={subject}>
+              <option value="">All subjects</option>
+              {groups.map(([area, fields]) => <optgroup key={area} label={area}>
+                {[...fields].sort().map(field => <option key={field} value={subjectValue(area, field)}>{field}</option>)}
+              </optgroup>)}
             </select></label>
-          ))}
-          <label>Sort<select name="sort" defaultValue={sort} disabled={!query}>
-            {Object.entries(sorts).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-          </select></label>
-          {formalizations && <label>Formalizations per page<select name="size" defaultValue={size}>
-            {sizes.map(value => <option key={value}>{value}</option>)}
-          </select></label>}
-        </div>
-        {!formalizations && (
-          <details className="proof-more-filters" open={hasSecondary}>
-            <summary>More filters{hasSecondary ? " (active)" : ""}</summary>
-            <div className="proof-filter-grid">
-              <label>Source<select name="source" defaultValue={filters.source}>
+            {formalizations && activeFilters.map(([key, label]) => (
+              <label key={key}>{label}<select name={key} defaultValue={filters[key]}>
                 <option value="">All</option>
+                {Object.entries(labels[key]).map(([value, name]) => <option value={value} key={value}>{name}</option>)}
+              </select></label>
+            ))}
+            <label>Sort<select name="sort" defaultValue={sort} disabled={!query}>
+              {Object.entries(sorts).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+            </select></label>
+            {!formalizations && (
+              <label>Source<select name="source" defaultValue={filters.source}>
+                <option value="">All sources</option>
                 {Object.entries(labels.source).map(([value, name]) => <option value={value} key={value}>{name}</option>)}
               </select></label>
-              <label>Results per page<select name="size" defaultValue={size}>
-                {sizes.map(value => <option key={value}>{value}</option>)}
-              </select></label>
-            </div>
-          </details>
-        )}
-      </ProofSearch>
+            )}
+            <label>{formalizations ? "Formalizations per page" : "Per page"}<select name="size" defaultValue={size}>
+              {sizes.map(value => <option key={value}>{value}</option>)}
+            </select></label>
+          </div>
+        </ProofSearch>
+      </section>
       <div className="proof-count" id="proof-results">
         <strong role="status">{resultCount}</strong>
         {hasFilters && <DirectoryLink href={formalizations ? formalizationLink : "/research"}>Reset filters</DirectoryLink>}
@@ -327,6 +322,7 @@ function ProofDirectoryView({ results, statements, query }: Props & {
         {page < pageCount ? <DirectoryLink rel="next" href={pageLink(page + 1)}>Next</DirectoryLink> : <span aria-disabled="true">Next</span>}
       </nav>}
       <nav className="more-links" aria-label="Research resources">
+        <a href="https://zenodo.org/communities/tomas-correia-research" target="_blank" rel="noopener noreferrer">Selected papers on Zenodo</a>
         <a href="/research/feed.xml">RSS</a>
         <Link href="/research/corrections">Corrections</Link>
         <Link href="/research/categories">How we categorize</Link>
