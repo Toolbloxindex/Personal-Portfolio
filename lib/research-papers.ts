@@ -641,17 +641,17 @@ const papers: ResearchPaper[] = [
   },
   {
     "slug": "herr-rehn-schurmann-core-points",
-    "title": "Core-point finiteness modulo all-ones translations characterizes 2-homogeneity for primitive affine permutation groups",
+    "title": "Core-point finiteness modulo all-ones translations characterizes 2-homogeneity for transitive permutation groups",
     "date": "2026-12-09",
-    "published_at": "2026-12-09T01:27:09.010919Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.24990407",
-    "summary": "Primitive affine groups have finitely many core points up to all-ones translations exactly when they are transitive on unordered pairs.",
-    "short_description": "Primitive affine groups have finitely many core points up to all-ones translations exactly when they are transitive on unordered pairs.",
-    "theorem": "Let $V$ be a nonzero finite-dimensional vector space over a prime field and let $H\\leq\\mathrm{GL}(V)$ act irreducibly. The affine group $V\\rtimes H$ has finitely many core points modulo integer all-ones translations exactly when it is transitive on unordered pairs. If $H$ has more than one orbit on the lines of the dual space, there is an explicit integral core-point ray of coordinate sum one whose orbit simplices have strictly increasing normalized volume.",
-    "claim_note": "Written proof with independent AI mathematical review and exact integer and rational cross-checks. Human specialist review and Lean kernel verification are pending.",
-    "aiUse": "OpenAI Codex (GPT-6, serving variant unspecified, 9 December 2026) developed the incidence reduction, proofs, test code and draft. A separate Codex session reviewed the proofs and literature and independently enumerated the finite lattice quotients. A further Codex session prepared the preprint and website summary.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/2b4cb2e07f1ac70d65e65577ca28443d1aebdc4d/research/herr-rehn-schurmann-core-points",
+    "published_at": "2026-12-09T03:04:21.403121Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.24991684",
+    "summary": "A transitive permutation group has finitely many core points modulo all-ones translations exactly when it is transitive on unordered coordinate pairs.",
+    "short_description": "A transitive permutation group has finitely many core points modulo all-ones translations exactly when it is transitive on unordered coordinate pairs.",
+    "theorem": "An integral vector is a core point if its orbit hull contains only orbit points as integral points. For a finite transitive permutation group on at least two coordinates, the core points form finitely many classes under integer all-ones translations if and only if the action is transitive on unordered pairs of distinct coordinates. Every other such action has infinitely many core points of coordinate sum one.",
+    "claim_note": "Machine-reviewed only. The deductive proof received independent AI mathematical review, with exact integer and rational checks of selected examples. Human specialist review and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, serving variant unspecified, 9 December 2026) developed and consolidated the proofs, drafted the paper and wrote and replayed the example checks. Separate OpenAI Codex sessions independently reviewed the affine proof and the consolidated proof and ran separate exact example checks. Gemini 4 Neon independently reviewed the general proof. OpenAI Codex prepared this release.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/6baee9c09071eb85e6323ec054d4d2225d9bfbee/research/herr-rehn-schurmann-core-points/v2.0",
     "source": "literature",
     "source_url": "https://arxiv.org/pdf/1401.3638v2#page=17",
     "sourceCredit": "Katrin Herr, Thomas Rehn and Achill Schürmann, Conjecture 21, 2015",
@@ -659,14 +659,14 @@ const papers: ResearchPaper[] = [
     "assurance": "written_reviewed",
     "subject_area": "52 Convex and discrete geometry",
     "subject": "Lattice orbit polytopes",
-    "importance_tier": "B",
-    "importance_reason": "The finiteness equivalence holds for all primitive affine actions. Hyperplane incidence gives an explicit ray with increasing simplex volumes when the dual lines have several orbits.",
-    "scope": "partial",
+    "importance_tier": "A",
+    "importance_reason": "The finiteness equivalence holds for every transitive action on at least two coordinates. Every action in the infinite case has infinitely many core points of coordinate sum one.",
+    "scope": "full",
     "status_before": "conjecture",
-    "remainsOpen": "The finiteness equivalence is proved for primitive affine groups. The general nonaffine primitive case remains open.",
+    "remainsOpen": "The translation-equivalence result covers all transitive degrees at least two. The result on normalizer equivalence covers primitive affine actions. The general normalizer-equivalence conjecture remains open.",
     "proofSource": "PROOF.md",
-    "keywords": "core points, lattice orbit polytopes, primitive affine groups, empty simplices, hyperplane incidence",
-    "certificateSha256": "a2704caff2aaffca47f21929c27a109c1d6db918b0dc9d5f85cd34b77dba27ae",
+    "keywords": "core points, lattice orbit polytopes, transitive permutation groups, 2-homogeneity, empty simplices",
+    "certificateSha256": "9b5c7083df9f186c0cd18081000d9b3808bdc9b6b2061a729b3396404a893c5d",
     "references": [
       {
         "label": "Herr, Rehn and Schürmann (2015), Conjecture 21",
@@ -686,7 +686,7 @@ const papers: ResearchPaper[] = [
       },
       {
         "label": "Ladisch and Schürmann (2018), Conjecture 5.12",
-        "url": "https://arxiv.org/pdf/1703.01152#page=20"
+        "url": "https://arxiv.org/pdf/1703.01152v3#page=20"
       },
       {
         "label": "Dixon (2005), Theorem 12 and its proof",
@@ -699,16 +699,28 @@ const papers: ResearchPaper[] = [
       {
         "label": "Haemers and Tonchev (1996), Theorem 8.1",
         "url": "https://research.tue.nl/files/4236970/439377.pdf#page=15"
+      },
+      {
+        "label": "Ladisch and Schürmann (2018), Theorem 4.1 and Remark 4.6",
+        "url": "https://arxiv.org/pdf/1703.01152v3#page=11"
+      },
+      {
+        "label": "Shahverdi, Banihashemi and Bremner, §7",
+        "url": "https://arxiv.org/pdf/2007.10863v7#page=27"
+      },
+      {
+        "label": "Correia, first edition, 9 December 2026",
+        "url": "https://doi.org/10.5281/zenodo.24990407"
       }
     ],
     "files": [
       {
         "label": "Finite verification replay",
-        "url": "https://zenodo.org/records/24990407/files/herr-rehn-schurmann-core-points-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24991684/files/herr-rehn-schurmann-core-points-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/24990407/files/herr-rehn-schurmann-core-points-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/24991684/files/herr-rehn-schurmann-core-points-sources.tar.gz?download=1"
       }
     ]
   },
