@@ -31,6 +31,75 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "heninger-rains-sloane-bch-weight-enumerator-roots",
+    "title": "Integral roots of extended primitive narrow-sense binary BCH weight enumerators",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T20:18:32.643126Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25023464",
+    "summary": "Extended primitive narrow-sense binary BCH weight enumerators have the integral formal roots predicted by Heninger, Rains, and Sloane.",
+    "short_description": "Extended primitive narrow-sense binary BCH weight enumerators have the integral formal roots predicted by Heninger, Rains, and Sloane.",
+    "theorem": "Let $m,t$ be positive integers with $2t\\le 2^m$. Let $C$ be the overall parity extension of the primitive narrow-sense binary BCH code of length $2^m-1$ with designed distance $2t-1$. Let $d'=2^k$ be the least power of two at least $2t$. Then the Hamming weight enumerator has the coefficientwise congruence $W_C(x)\\equiv (1+x^{d'})^{2^m/d'}\\pmod{2^{m-k+1}}$. Its formal $(2^m/d')$-th root with constant term one has integer coefficients.",
+    "claim_note": "Machine-reviewed only. Lean 4.33.1 kernel-checks supporting lemmas. Human specialist review and a full Lean proof remain pending.",
+    "aiUse": "OpenAI Codex (GPT-6, December 2026) assisted with the proof, exact computations, supporting Lean work and exposition. Gemini 4 Neon independently reviewed the full written proof and recomputed exact checks. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/2079008534313db334d45f34746c024667f25a65/research/heninger-rains-sloane-bch-weight-enumerator-roots",
+    "source": "literature",
+    "source_url": "https://neilsloane.com/doc/Me284.pdf#page=8",
+    "sourceCredit": "Nadia Heninger, Eric M. Rains, and Neil J. A. Sloane, §4, Conjecture 2 (2006), journal p. 1739",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "94 Information and communication",
+    "subject": "Coding theory",
+    "importance_tier": "A",
+    "importance_reason": "Proves Conjecture 2 of Heninger, Rains, and Sloane for all admissible extended primitive narrow-sense binary BCH codes.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "The result covers every admissible designed distance under the source’s primitive narrow-sense convention.",
+    "proofSource": "PROOF.md",
+    "keywords": "BCH codes, Reed–Muller codes, weight enumerators, formal power series, translation orbits",
+    "certificateSha256": "1b2d5cd6a1bf22756a34dae309a9f9c4e56acfa72409e61d47078b7cce13409b",
+    "references": [
+      {
+        "label": "Heninger, Rains, and Sloane (2006), Section 4, Conjecture 2, journal p. 1739",
+        "url": "https://neilsloane.com/doc/Me284.pdf#page=8"
+      },
+      {
+        "label": "Heninger, Rains, and Sloane, companion BCH construction",
+        "url": "https://oeis.org/A109477"
+      },
+      {
+        "label": "Kasami, Lin, and Peterson (1968), primitive codes",
+        "url": "https://doi.org/10.1109/TIT.1968.1054127"
+      },
+      {
+        "label": "Desaki, Fujiwara, and Kasami (1997), length-128 weight distributions",
+        "url": "https://doi.org/10.1109/18.605611"
+      },
+      {
+        "label": "Desaki (1997), dissertation, Tables 4.2–4.4, pp. 32–33",
+        "url": "https://ir.library.osaka-u.ac.jp/repo/ouka/all/1279/"
+      },
+      {
+        "label": "Pomerat and Straub (2024), Theorem 1.1",
+        "url": "https://arxiv.org/abs/2406.12010"
+      },
+      {
+        "label": "MacWilliams (1963), the weight transform",
+        "url": "https://doi.org/10.1002/j.1538-7305.1963.tb04003.x"
+      }
+    ],
+    "files": [
+      {
+        "label": "Lean and finite verification replay",
+        "url": "https://zenodo.org/records/25023464/files/bch-weight-enumerator-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/25023464/files/bch-weight-enumerator-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "ayyer-disordered-asymmetric-glauber-partition-function",
     "title": "The exact stationary denominator of the disordered asymmetric Glauber chain",
     "date": "2026-12-09",
