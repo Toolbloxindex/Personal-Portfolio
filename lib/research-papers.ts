@@ -31,6 +31,67 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "kaufman-soule-crnt-multistationarity",
+    "title": "Three-species counterexamples to Kaufman and Soulé’s Conjecture 1 on multistationarity",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T04:34:18.074588Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24993086",
+    "summary": "An open family of three-species reaction networks disproves Kaufman and Soulé’s conjectured graphical condition for multiple steady states.",
+    "short_description": "An open family of three-species reaction networks disproves Kaufman and Soulé’s conjectured graphical condition for multiple steady states.",
+    "theorem": "For every $a>h>0$, $b>a^2$, and $T>a+h+1$, a three-species network of stoichiometric rank two with positive continuously differentiable rates has two positive nondegenerate steady states on $x+y+z=T$. Its polynomial formation map satisfies Kaufman and Soulé’s condition (C). At each positive concentration there is at most one admissible two-vertex hooping, and every such labelled hooping has fixed edge signs. Both alternatives of their Conjecture 1 fail.",
+    "claim_note": "Complete written proof with independent AI mathematical review and exact rational replay. Human specialist review and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, serving variant unspecified, 9 December 2026) constructed the proof and wrote the replay. Gemini performed independent AI mathematical review and separate exact checks. OpenAI Codex prepared this edition.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/733e37d5356d50c547ea068bfd34398e3ace1f3f/research/kaufman-soule-crnt-multistationarity",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/1903.06499v1#page=7",
+    "sourceCredit": "Marcelle Kaufman and Christophe Soulé (2019), Conjecture 1",
+    "result_type": "disproof_counterexample",
+    "assurance": "written_reviewed",
+    "subject_area": "37 Dynamical systems and ergodic theory",
+    "subject": "Chemical reaction network theory",
+    "importance_tier": "A",
+    "importance_reason": "An open family of positive differentiable three-species kinetics with a polynomial formation map and two nondegenerate steady states on one class disproves both alternatives in the conjecture.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "The theorem concerns the conjecture as stated for differentiable kinetics on the positive orthant. The construction fails an analogous overlap condition on the rate derivatives and leaves the version with real-analytic rates outside its scope.",
+    "proofSource": "PROOF.md",
+    "keywords": "chemical reaction network theory, multistationarity, reaction-labelled influence graph, conservation law, nondegenerate steady states",
+    "certificateSha256": "b4758a9be37c3e89c682d31c20c86d37dde733c0bc17b1df6a2254fe1e8bc2ba",
+    "references": [
+      {
+        "label": "Marcelle Kaufman and Christophe Soulé (2019), Conjecture 1",
+        "url": "https://arxiv.org/pdf/1903.06499v1#page=7"
+      },
+      {
+        "label": "Marcelle Kaufman and Christophe Soulé (2019), Theorem 3",
+        "url": "https://arxiv.org/pdf/1903.06499v1#page=8"
+      },
+      {
+        "label": "Elisenda Feliu and Carsten Wiuf (2015), “The polynomial and circuits”",
+        "url": "https://link.springer.com/article/10.1186/s12918-015-0164-0"
+      },
+      {
+        "label": "Marcelle Kaufman, Christophe Soulé and René Thomas (2007), Theorem 2 and §4.2",
+        "url": "https://www.ihes.fr/~soule/documents/kst2.pdf#page=8"
+      },
+      {
+        "label": "Carsten Wiuf and Elisenda Feliu (2013), Definition 3.3",
+        "url": "https://arxiv.org/pdf/1202.3621v3#page=6"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24993086/files/kaufman-soule-crnt-multistationarity-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24993086/files/kaufman-soule-crnt-multistationarity-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "himelfarb-schwartz-dual-melas-poisson",
     "title": "Exact maxima for cyclic zero windows of length at least the field degree in nonzero binary dual Melas codewords",
     "date": "2026-12-09",
