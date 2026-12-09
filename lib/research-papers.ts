@@ -31,6 +31,67 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "feliu-helmer-fewnomial-crnt-three",
+    "title": "At most three positive steady states in fully open mass-action networks with one reversible reaction",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T06:28:09.908644Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24996497",
+    "summary": "With inflows and outflows for every species, one reversible mass-action reaction yields at most three positive steady states, and three are attainable.",
+    "short_description": "With inflows and outflows for every species, one reversible mass-action reaction yields at most three positive steady states, and three are attainable.",
+    "theorem": "Let $n\\ge1$ and let $a,b\\in\\mathbb Z_{\\ge0}^n$. Give each direction of $a_1X_1+\\cdots+a_nX_n\\rightleftharpoons b_1X_1+\\cdots+b_nX_n$ and each flow pair $0\\rightleftharpoons X_i$ positive rate constants. The network has at most three distinct positive mass-action steady states, including degenerate states. Three occur for one species with $2X\\rightleftharpoons3X$.",
+    "claim_note": "Written proof with independent AI review and exact rational example checks. Human specialist review and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, 9 December 2026) developed the proof, example code and first draft. Gemini 4 Neon independently reviewed the argument and ran separate rational checks. OpenAI Codex (GPT-6) prepared the paper and website edition.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/63bbaf26d2c8c91531efbdb061de6f1fd1a8f7a8/research/feliu-helmer-fewnomial-crnt-three",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/pdf/1807.02991v2#page=19",
+    "sourceCredit": "Elisenda Feliu and Martin Helmer, Conjecture 4.1, arXiv v2 (3 December 2018), p. 19",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "92 Biology and other natural sciences",
+    "subject": "Chemical reaction network theory",
+    "importance_tier": "A",
+    "importance_reason": "The sharp bound of three positive steady states holds in every dimension, settling Feliu and Helmer’s Conjecture 4.1.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "The theorem gives the sharp maximum over the stated network family, including degenerate steady states. It addresses steady-state counts; stability and networks with more than one additional reaction are outside its scope.",
+    "proofSource": "PROOF.md",
+    "keywords": "mass-action kinetics, positive steady states, fully open reaction networks, multistationarity, fewnomials",
+    "certificateSha256": "6538c6bc698c66c9f8d0702f585638ae9167593bc6b77eac861c482cb3565ade",
+    "references": [
+      {
+        "label": "Elisenda Feliu and Martin Helmer (2019), Eq. (30) and Conjecture 4.1",
+        "url": "https://arxiv.org/pdf/1807.02991v2#page=19"
+      },
+      {
+        "label": "Feliu and Helmer (2019), Eq. (38)",
+        "url": "https://arxiv.org/pdf/1807.02991v2#page=20"
+      },
+      {
+        "label": "Feliu and Helmer (2019), Proposition 4.4",
+        "url": "https://arxiv.org/pdf/1807.02991v2#page=21"
+      },
+      {
+        "label": "Feliu and Helmer (2019), Proposition 4.6",
+        "url": "https://arxiv.org/pdf/1807.02991v2#page=23"
+      },
+      {
+        "label": "Badal Joshi (2013), Theorem 4.1(2)",
+        "url": "https://arxiv.org/pdf/1207.6018v3#page=11"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24996497/files/feliu-helmer-fewnomial-crnt-three-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24996497/files/feliu-helmer-fewnomial-crnt-three-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "koornwinder-cauchy-two-boundaries",
     "title": "The lifted Koornwinder Cauchy identity with arbitrary refinement and two boundary parameters",
     "date": "2026-12-09",
