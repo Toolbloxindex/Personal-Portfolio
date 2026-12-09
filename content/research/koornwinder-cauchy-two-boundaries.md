@@ -1,5 +1,9 @@
-The starting point is Wheeler and Zinn-Justin’s ordinary reflecting Cauchy identity with all four boundaries zero. The vertical Hall–Littlewood Pieri rule introduces one boundary factor at a time. In the signed permutation sum, ordering the lowered parts within an equal-part block gives the same Gaussian binomial as the Pieri rule. Inversion of the last variable removes surplus boundary factors attached to zero parts.
+At ordinary rank, the signed-permutation formula allows two of the boundary factors to be expanded by vertical strips. A recurrence removes the negative exponents from the resulting monomials. Rational continuation in the rank parameter turns this computation into a formula for the lifted series in terms of the two-boundary determinant.
 
-At ordinary rank greater than the number of Hall–Littlewood variables, set the surplus Hall–Littlewood variables to zero. Their determinant rows become polynomial rows. Eliminating those rows makes the excess rank enter as a power of the Hall–Littlewood parameter.
+A separate calculation keeps one Hall–Littlewood variable and all spectral variables. Let $t$ be the Hall–Littlewood parameter, $u$ the refinement, and $n$ the rank. Write $L_B$ for the conjecture's series, $D_B$ for its proposed determinant, and $E_i$ for the elementary symmetric polynomials of the four boundaries $B$. With $r=ut^{n-2}$ and $W_n=\prod_{j=0}^{n-1}(1-ut^j)$, partial fractions give
 
-On reciprocal alphabets of sufficiently large rank, the finitely many power sums appearing in any fixed series coefficient are algebraically independent. Rains’s rank specialization then gives agreement at infinitely many distinct refinement values. Rationality gives the claimed equality for arbitrary refinement. See the PDF for the determinant and the full proof. [Wheeler and Zinn-Justin, Theorem 6, Eq. (85)](https://arxiv.org/pdf/1508.02236v2#page=28) · [Macdonald, Ch. VI, (6.24)(iv)](https://math.berkeley.edu/~corteel/MATH249/macdonald.pdf#page=352) · [Rains, Theorem 7.1](https://arxiv.org/pdf/math/0112035v4#page=43)
+$$
+(L_B-D_B)(X,0,\ldots,0)=W_n\left(\frac{rE_3-r^2E_4E_1}{1-r^2E_4}X-rE_4X^2\right).
+$$
+
+The quadratic coefficient forces the product of the four boundaries to vanish, and the linear coefficient then forces a second boundary to vanish. At the double-U-turn choice highlighted by the authors, the linear coefficient is zero and the quadratic coefficient is generically nonzero in every rank. The paper gives the full coefficient-transfer proof and states the regularity hypotheses.
