@@ -31,6 +31,58 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "andruskiewitsch-post-nichols-noetherian",
+    "title": "Exponential growth of both order-two Cartan A2 pre-Nichols covers",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T00:22:31.055964Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24989688",
+    "summary": "Both order-two Cartan A2 covers proconsidered by Andruskiewitsch and Sanmarco have exponential growth and infinite Gelfand–Kirillov dimension.",
+    "short_description": "Both order-two Cartan A2 covers proconsidered by Andruskiewitsch and Sanmarco have exponential growth and infinite Gelfand–Kirillov dimension.",
+    "theorem": "Let $k$ be algebraically closed of characteristic zero and let $V=kx_1\\oplus kx_2$ have diagonal Cartan type $A_2$ braiding with $q_{11}=q_{22}=-1$ and $q_{12}q_{21}=-1$. Each of $T(V)/(x_{221},x_{11112})$ and $T(V)/(x_{112},x_{22221})$, with subscripts denoting iterated braided adjoints, has a graded algebra quotient containing a free algebra on two generators of degrees $2$ and $5$. Consequently both covers have exponential growth and infinite Gelfand–Kirillov dimension.",
+    "claim_note": "Written proof with independent AI review and an exact Python replay of the relator expansions and finite block transitions. Human specialist review and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, serving variant unspecified, 8 December 2026) derived the proof, developed the checker and drafted the mathematical note. Claude Opus via Antigravity independently reviewed the proof and ran separate computations on 9 December 2026. A separate Codex session prepared the preprint and website summary. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/261681e8f6349808e6a8d98586558ed46fd029d0/research/andruskiewitsch-post-nichols-noetherian",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/2002.11087v1#page=32",
+    "sourceCredit": "Nicolás Andruskiewitsch and Guillermo Sanmarco, §5.1, Question 5.2 (2020 preprint, 2021 journal article)",
+    "result_type": "disproof_counterexample",
+    "assurance": "written_reviewed",
+    "subject_area": "16 Associative rings and algebras",
+    "subject": "Nichols algebras",
+    "importance_tier": "B",
+    "importance_reason": "Both candidate covers in a published question of Andruskiewitsch and Sanmarco have infinite Gelfand–Kirillov dimension.",
+    "scope": "full",
+    "status_before": "open_problem",
+    "remainsOpen": "The result settles Question 5.2 for the two specified covers. The existence of an eminent pre-Nichols algebra for this braiding and the general post-Nichols Noetherianity equivalences remain open.",
+    "proofSource": "PROOF.md",
+    "keywords": "order-two Cartan A2, pre-Nichols algebras, Gelfand–Kirillov dimension, exponential growth, monomial algebras",
+    "references": [
+      {
+        "label": "Andruskiewitsch and Sanmarco (2021), §5.1, Question 5.2",
+        "url": "https://arxiv.org/pdf/2002.11087v1#page=32"
+      },
+      {
+        "label": "Angiono, Campagnolo and Sanmarco (2021 preprint), introduction",
+        "url": "https://arxiv.org/html/2110.11217v1"
+      },
+      {
+        "label": "Andruskiewitsch, Heckenberger and Vendramin (2026), Conjectures 5 and 22 and Problem 57",
+        "url": "https://arxiv.org/html/2608.15856v1"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24989688/files/andruskiewitsch-post-nichols-noetherian-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24989688/files/andruskiewitsch-post-nichols-noetherian-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "four-punctured-sphere-mutation-fan",
     "title": "The real mutation fan of the four-punctured sphere and its equality with the cluster scattering fan",
     "date": "2026-12-09",
