@@ -31,6 +31,70 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "mann-praeger-fpf-p-group-exponent",
+    "title": "Exponent five for nontrivial finite transitive 5-groups of class at most nine with all derangements of order five",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T03:36:08.241191Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24992140",
+    "summary": "A nontrivial finite 5-group of class at most nine acting faithfully and transitively has exponent five if all its derangements have order five.",
+    "short_description": "A nontrivial finite 5-group of class at most nine acting faithfully and transitively has exponent five if all its derangements have order five.",
+    "theorem": "Let $G$ be a nontrivial finite $5$-group of nilpotency class at most nine with a faithful transitive permutation action. If every element without fixed points has order $5$, then every element has fifth power one, and $G$ has exponent $5$.",
+    "claim_note": "Written proofs with independent AI mathematical review and two independent Python checks of the finite-field arithmetic. Human expert review and Lean verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, 9 December 2026) developed and drafted the proof and wrote the first arithmetic check. A separate Codex session reviewed both proofs and independently checked the arithmetic. A further Codex session prepared the paper and ran the publication replay. Tomás Correia takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/9bcda76f7101e2d515a6d675d0c73958867c6e10/research/mann-praeger-fpf-p-group-exponent",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/1401.0300v51#page=99",
+    "sourceCredit": "Avinoam Mann and Cheryl E. Praeger, 1996, question after Proposition 2",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "20 Group theory and generalizations",
+    "subject": "Group theory",
+    "importance_tier": "B",
+    "importance_reason": "Extends the uniform class-eight exponent result to class nine at the prime five for Kourovka Notebook Problem 15.95.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "The exponent conclusion covers the prime five through nilpotency class nine. The question at five in classes above nine and the unrestricted cases at higher primes remain open in the sources checked.",
+    "proofSource": "PROOF.md",
+    "keywords": "derangements in finite transitive 5-groups, finite p-groups, group exponent, Lazard correspondence, splitting automorphisms, Kourovka Notebook Problem 15.95",
+    "references": [
+      {
+        "label": "Mann and Praeger (1996), Proposition 2 and the following question, pp. 905–906",
+        "url": "https://doi.org/10.1006/jabr.1996.0152"
+      },
+      {
+        "label": "Kourovka Notebook, 21st ed., Problem 15.95, p. 99",
+        "url": "https://arxiv.org/pdf/1401.0300v51#page=99"
+      },
+      {
+        "label": "Khukhro (1983), Theorem 2, p. 233",
+        "url": "https://doi.org/10.1070/SM1983v044n02ABEH000963"
+      },
+      {
+        "label": "Garaialde Ocaña and González-Sánchez (2017), Theorem 1 and §2",
+        "url": "https://doi.org/10.1142/S0219498817501195"
+      },
+      {
+        "label": "Macdonald (1969), theorem and Corollaries 1–3, pp. 478–479",
+        "url": "https://doi.org/10.1017/S1446788700007746"
+      },
+      {
+        "label": "Havas and Vaughan-Lee (2009), §4",
+        "url": "https://staff.itee.uq.edu.au/havas/hughes/hpp.pdf#page=12"
+      }
+    ],
+    "files": [
+      {
+        "label": "Exact arithmetic replay",
+        "url": "https://zenodo.org/records/24992140/files/mann-praeger-fpf-p-group-exponent-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24992140/files/mann-praeger-fpf-p-group-exponent-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "clark-laugesen-riesz-brunn-minkowski",
     "title": "Riesz capacity is superadditive on planar ellipse pairs for exponents between zero and one",
     "date": "2026-12-09",
