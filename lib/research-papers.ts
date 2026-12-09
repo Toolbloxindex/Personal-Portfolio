@@ -31,6 +31,75 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "garoufalidis-norin-vuong-stable-jones",
+    "title": "Trivial induced colored Jones tail factors for disconnected graphs and graphs with clique separators, and sharp degree for complete bipartite graphs with parts two and at least two",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T05:38:28.617493Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24994370",
+    "summary": "In colored Jones tails, clique separators force trivial induced factors, and complete bipartite graphs with a part of size two attain the degree bound.",
+    "short_description": "In colored Jones tails, clique separators force trivial induced factors, and complete bipartite graphs with a part of size two attain the degree bound.",
+    "theorem": "For each finite simple planar graph $G$, let $R(G)=\\Phi_G(q)(1-q)^{|V(G)|-|E(G)|-1}$ when $G$ is nonempty, where $\\Phi_G$ is its stable colored Jones tail, and let $R(\\varnothing)=1$. There is a unique isomorphism-invariant family of series $\\Psi_H\\in 1+q^2\\mathbb Z[[q]]$ with $\\Psi_\\varnothing=1$ such that $R(G)=\\prod_{H\\ne\\varnothing}\\Psi_H^{i(H,G)}$, where $i(H,G)$ counts subsets inducing the isomorphism type $H$. The factor of a disconnected graph or a graph with a clique separator is $1$. For every integer $r\\ge2$, the factor of the complete bipartite graph with parts of size two and $r$ satisfies $\\Psi_{K_{2,r}}=1+q^{r+1}+O(q^{r+2})$.",
+    "claim_note": "Written proofs with independent AI review and exact integer checks on finite examples. Human specialist review and Lean formalization are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, serving variant unspecified, 9 December 2026) assisted with the literature search, proof development, computations and drafting. A separate Codex session checked the proofs and primary sources, replayed the certificates and implemented a separate bipartite check. A further Codex session prepared the preprint and website summary.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/5046915613e3fc6ff8f82c06bc8525e3b4fe2f32/research/garoufalidis-norin-vuong-stable-jones",
+    "source": "literature",
+    "source_url": "https://arxiv.org/pdf/1309.5867v2#page=6",
+    "sourceCredit": "Stavros Garoufalidis, Sergey Norin and Thao Vuong, Conjectures 1.7 and 1.8, p. 169 (2016)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "05 Combinatorics",
+    "subject": "Graph theory",
+    "importance_tier": "B",
+    "importance_reason": "The vanishing theorem reduces the degree conjecture to connected planar graphs without clique separators, and the complete bipartite family attains the proposed degree for arbitrarily large graphs.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The degree cutoff remains open in general for connected planar graphs without clique separators. The finite replays check examples of the two infinite-scope theorems.",
+    "proofSource": "PROOF.md",
+    "keywords": "colored Jones polynomial, stable tail, clique separators, complete bipartite graphs, Möbius inversion",
+    "certificateSha256": "9abd69fdefb6a438d008b28ce3304b2d54aab4f3a7ba778771bd0d141b7118fa",
+    "references": [
+      {
+        "label": "Garoufalidis, Norin and Vuong (2016), Theorem 1.3 and Conjectures 1.7 and 1.8",
+        "url": "https://arxiv.org/pdf/1309.5867v2#page=6"
+      },
+      {
+        "label": "Garoufalidis and Lê (2015), Theorem 2 and Corollary 2",
+        "url": "https://doi.org/10.1186/2197-9847-2-1"
+      },
+      {
+        "label": "Armond and Dasbach (2011), Theorem 5.1 and Fig. 6",
+        "url": "https://arxiv.org/pdf/1106.3948v1#page=23"
+      },
+      {
+        "label": "Hajij (2016), Remark 6.1 and Corollary 6.5",
+        "url": "https://arxiv.org/pdf/1308.2369v4#page=29"
+      },
+      {
+        "label": "Elhamdadi and Hajij (2017), Proposition 6.2 and Eq. (6.7) in the preprint",
+        "url": "https://arxiv.org/pdf/1512.00129v4#page=19"
+      },
+      {
+        "label": "Garoufalidis and Vuong (2015), Theorem 1.2 and Corollary 3.2",
+        "url": "https://arxiv.org/pdf/1304.1071v3#page=10"
+      },
+      {
+        "label": "Osburn and Storzer (2026), Theorem 1.1",
+        "url": "https://arxiv.org/abs/2504.18060v2"
+      }
+    ],
+    "files": [
+      {
+        "label": "Exact verification replay",
+        "url": "https://zenodo.org/records/24994370/files/garoufalidis-norin-vuong-stable-jones-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24994370/files/garoufalidis-norin-vuong-stable-jones-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "fradelizi-marsiglietti-eventual-concavity",
     "title": "Eventual concavity of outer parallel volume roots for polytopal summands and globally subanalytic pairs",
     "date": "2026-12-09",
