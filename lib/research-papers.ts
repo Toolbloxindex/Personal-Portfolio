@@ -333,8 +333,8 @@ const papers: ResearchPaper[] = [
     "title": "Positive hyperbolic periodic orbits in fully open reaction paths with everywhere Hurwitz Jacobians",
     "date": "2026-12-09",
     "published_at": "2026-12-09T15:05:25.217728Z",
-    "edition": "2.0",
-    "doi": "10.5281/zenodo.25015730",
+    "edition": "3.0",
+    "doi": "10.5281/zenodo.25021769",
     "previousDoi": "10.5281/zenodo.25013108",
     "summary": "Fully open reaction paths admit positive hyperbolic periodic orbits despite everywhere Hurwitz Jacobians for all positive general kinetics.",
     "short_description": "Fully open reaction paths admit positive hyperbolic periodic orbits despite everywhere Hurwitz Jacobians for all positive general kinetics.",
@@ -382,11 +382,11 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Verification replay",
-        "url": "https://zenodo.org/records/25015730/files/banaji-fully-open-crn-no-imaginary-eigenvalues-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25021769/files/banaji-fully-open-crn-no-imaginary-eigenvalues-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/25015730/files/banaji-fully-open-crn-no-imaginary-eigenvalues-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25021769/files/banaji-fully-open-crn-no-imaginary-eigenvalues-sources.tar.gz?download=1"
       }
     ]
   },
@@ -395,8 +395,8 @@ const papers: ResearchPaper[] = [
     "title": "Gog and Magog pentagon counts agree for every parameter triple in Gangl's Conjecture 6.6",
     "date": "2026-12-09",
     "published_at": "2026-12-09T14:45:41.154399Z",
-    "edition": "2.0",
-    "doi": "10.5281/zenodo.25015301",
+    "edition": "3.0",
+    "doi": "10.5281/zenodo.25021742",
     "previousDoi": "10.5281/zenodo.25013006",
     "summary": "Gog and Magog pentagons have equal counts for every order, width and cutoff in Gangl's formulation of Behrend's conjecture.",
     "short_description": "Gog and Magog pentagons have equal counts for every order, width and cutoff in Gangl's formulation of Behrend's conjecture.",
@@ -439,11 +439,11 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Exact arithmetic checks",
-        "url": "https://zenodo.org/records/25015301/files/behrend-fischer-gangl-gog-magog-pentagons-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25021742/files/behrend-fischer-gangl-gog-magog-pentagons-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/25015301/files/behrend-fischer-gangl-gog-magog-pentagons-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25021742/files/behrend-fischer-gangl-gog-magog-pentagons-sources.tar.gz?download=1"
       }
     ]
   },
@@ -723,8 +723,8 @@ const papers: ResearchPaper[] = [
     "title": "Three-spin centralizers: generic Askey–Wilson presentations, a Casimir repair, and counterexamples to the quantum block and classical Racah conjectures",
     "date": "2026-12-09",
     "published_at": "2026-12-09T09:30:52.697754Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25004900",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25021813",
     "summary": "Two quantum centralizer presentations hold generically, a Casimir relation repairs the failing block presentation, and the classical Racah conjecture fails.",
     "short_description": "Two quantum centralizer presentations hold generically, a Casimir relation repairs the failing block presentation, and the classical Racah conjecture fails.",
     "theorem": "For any three nonnegative integer or half-integer spins, both quantum quotient presentations give the diagonal centralizer over $\\mathbb C(q)$ and outside a finite exceptional set for each fixed triple. For each integer $m\\ge 3$, the block presentation fails at some real $q>1$ for three spins $m+\\tfrac12$. Adding the Casimir relation (4.17) repairs it at every nonzero complex non-root of unity. For three spins $7/2$, there is a positive real parameter where Conjecture 4.1 holds and Conjecture 4.2 fails. The classical Racah presentation fails for the infinite equal-spin family with $(4s+2)+(2x+1)\\sqrt3=(2+\\sqrt3)^n$ for odd $n\\ge3$, starting at $(s,x)=(6,7)$.",
@@ -767,11 +767,11 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Exact verification replay",
-        "url": "https://zenodo.org/records/25004900/files/crampe-vinet-zaimi-askey-wilson-centralizer-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25021813/files/crampe-vinet-zaimi-askey-wilson-centralizer-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/25004900/files/crampe-vinet-zaimi-askey-wilson-centralizer-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25021813/files/crampe-vinet-zaimi-askey-wilson-centralizer-sources.tar.gz?download=1"
       }
     ]
   },
