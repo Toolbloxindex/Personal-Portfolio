@@ -31,6 +31,79 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "krause-zahlten-cross-number",
+    "title": "Exact cross numbers under an elementary Sylow 2-rank bound and low-rank transfer",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T01:17:01.450010Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.24990320",
+    "summary": "Character and divisor bounds give both cross-number formulas for families with an elementary Sylow 2-subgroup.",
+    "short_description": "Character and divisor bounds give both cross-number formulas for families with an elementary Sylow 2-subgroup.",
+    "theorem": "Let $C_n$ denote a cyclic group of order $n$. For a finite abelian group $G$, the little and large cross numbers $k(G)$ and $K(G)$ maximize the sum of reciprocal term orders over zero-sum-free sequences and minimal zero-sum sequences, respectively. Let $k^*(G)$ sum $1-1/n$ over the orders $n$ of the cyclic prime-power summands, and let $K^*(G)=k^*(G)+1/\\exp(G)$. Both equalities $k(G)=k^*(G)$ and $K(G)=K^*(G)$ hold for $G=C_2^r\\oplus H$ when $H$ is a nontrivial finite abelian $q$-group for odd prime $q$, $r\\ge 1$, and $2^{r-1}\\le r(q-1)$. Both also hold for $r=5$ when $H$ has exponent three. If both equalities hold in a nontrivial group $H$ of exponent dividing $3q^b$ for a prime $q\\ge5$ and $b\\ge1$, they hold in $C_2^r\\oplus H$ for $r=1,2$. When $r=1$, the transfer holds for odd $\\exp(H)$ with at most two distinct prime divisors.",
+    "claim_note": "Written proofs with independent AI mathematical review and exact computational spot checks. Human specialist review and Lean formalization are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, December 2026) developed the arguments, code and draft. A separate Codex session reviewed both proofs and independently checked finite boundary cases. A further Codex session prepared the preprint and website summary.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/5a76f9032e92a4da96f41a7c144e8775d6ef077b/research/krause-zahlten-cross-number",
+    "source": "literature",
+    "source_url": "https://imsc.uni-graz.at/geroldinger/55-zero-sum-problems-survey.pdf#page=25",
+    "sourceCredit": "Weidong Gao and Alfred Geroldinger, Conjecture 9.4, p. 361 (2006)",
+    "result_type": "exact_values",
+    "assurance": "written_reviewed",
+    "subject_area": "11 Number theory",
+    "subject": "Zero-sum theory",
+    "importance_tier": "B",
+    "importance_reason": "Both cross-number equalities predicted by Gao and Geroldinger hold on the stated elementary Sylow 2-subgroup families.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The formulas remain conjectural for general finite abelian groups. In particular the rank-five theorem at the prime three here requires odd exponent three. The separate conjecture about unique factorization indexed sequences is outside the result.",
+    "proofSource": "PROOF.md",
+    "keywords": "cross number, zero-sum sequences, finite abelian groups, group algebra",
+    "certificateSha256": "788de6acbbfcf7938f737eae3571b44a08d449c5d1d6dd805fbfd266d6279c45",
+    "references": [
+      {
+        "label": "Weidong Gao and Alfred Geroldinger (2006), Definition 9.3 and Conjecture 9.4, p. 361",
+        "url": "https://imsc.uni-graz.at/geroldinger/55-zero-sum-problems-survey.pdf#page=25"
+      },
+      {
+        "label": "Xiaoyu He (2014), Conjecture 1 and Theorem 7",
+        "url": "https://arxiv.org/pdf/1308.3896v2#page=5"
+      },
+      {
+        "label": "Bumsoo Kim (2015), Theorems 2, 7 and 8",
+        "url": "https://arxiv.org/pdf/1410.6867v3#page=6"
+      },
+      {
+        "label": "Alfred Geroldinger and Rudolf Schneider (1994), Theorems 1 and 2",
+        "url": "https://doi.org/10.1006/eujc.1994.1043"
+      },
+      {
+        "label": "Alfred Geroldinger and Rudolf Schneider (1997), Theorem and Corollary 1",
+        "url": "https://combinatorialpress.com/article/ars/Volume%20046/volume-46-paper-24.pdf#page=2"
+      },
+      {
+        "label": "Aqsa Bashir, joint work with Wolfgang A. Schmid (25 January 2024), Remarks II, items 1 and 2",
+        "url": "https://imsc.uni-graz.at/AlgNTh/slides/Slides_Bashir_250124.pdf#page=29"
+      },
+      {
+        "label": "Aqsa Bashir and Wolfgang A. Schmid (2024 preprint), Proposition 6.2",
+        "url": "https://arxiv.org/pdf/2403.07138v1#page=14"
+      },
+      {
+        "label": "Benjamin Girard (2009), Theorem 2.1 and Corollary 2.2",
+        "url": "https://arxiv.org/pdf/0712.0331#page=8"
+      }
+    ],
+    "files": [
+      {
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/24990320/files/krause-zahlten-cross-number-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/24990320/files/krause-zahlten-cross-number-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "kazarin-sangroniz-coprime-classes",
     "title": "The conjugacy-class inequality for coprime factorizations of finite almost-simple groups",
     "date": "2026-12-09",
