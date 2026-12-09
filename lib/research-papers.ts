@@ -31,6 +31,62 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "reiner-saliola-welker-symmetrized-shuffling-commutativity",
+    "title": "Commutativity classification for symmetrized shuffling operators with a hook operand",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T18:26:49.875470Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25021058",
+    "summary": "This classifies all commuting pairs of distinct nontrivial symmetrized shuffling operators with a hook operand.",
+    "short_description": "This classifies all commuting pairs of distinct nontrivial symmetrized shuffling operators with a hook operand.",
+    "theorem": "Let $n\\ge4$, $2\\le a<n$, and let $\\lambda$ be a partition of $n$ distinct from $(a,1^{n-a})$, $(n)$ and $(1^n)$. For a partition $\\gamma$, let $\\nu_\\gamma\\in\\mathbb Z[S_n]$ have coefficient at $w$ equal to the number of set partitions of type $\\gamma$ on whose blocks $w$ is increasing. Then $\\nu_{(a,1^{n-a})}$ commutes with $\\nu_\\lambda$ if and only if $\\lambda$ is a hook or $a=2$ and all parts of $\\lambda$ are at most two.",
+    "claim_note": "Written proof with independent machine review. Human expert review and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, 9 December 2026) derived the proof, developed the replay and prepared the exposition. A separate Codex (GPT-6) session independently reviewed the argument and wrote direct enumeration checks. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/7cd0154167976b8eee36a4f3a928a70dd4a54624/research/reiner-saliola-welker-symmetrized-shuffling-commutativity",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/pdf/1102.2460v2#page=5",
+    "sourceCredit": "Victor Reiner, Franco Saliola and Volkmar Welker, Conjecture 1.7, pp. 5–6",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "05 Combinatorics",
+    "subject": "Algebraic combinatorics",
+    "importance_tier": "B",
+    "importance_reason": "The theorem classifies every pair with a hook operand in the commutativity question posed by Reiner, Saliola and Welker in Conjecture 1.7.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The commutativity classification for two nonhook operands and the spectral integrality converse remain open.",
+    "proofSource": "PROOF.md",
+    "keywords": "hook-operand commutativity of symmetrized shuffling operators, algebraic combinatorics, symmetric group, Specht modules, random-to-random shuffling",
+    "references": [
+      {
+        "label": "Victor Reiner, Franco Saliola and Volkmar Welker, Theorems 1.1 and 1.6 and Conjecture 1.7, pp. 5–6",
+        "url": "https://arxiv.org/pdf/1102.2460v2#page=5"
+      },
+      {
+        "label": "Anton B. Dieker and Franco Saliola, Theorem 5",
+        "url": "https://arxiv.org/pdf/1509.08580v3#page=9"
+      },
+      {
+        "label": "Nadia Lafrenière, Theorem 16 and Corollary 18",
+        "url": "https://arxiv.org/html/1811.07196v3"
+      },
+      {
+        "label": "Sarah Brauner, Patricia Commins, Darij Grinberg and Franco Saliola, §2.1, Theorems 5.7 and 5.10 and Corollaries 5.13 and 6.7",
+        "url": "https://arxiv.org/html/2503.17580v4#S2.SS1"
+      }
+    ],
+    "files": [
+      {
+        "label": "Exact verification replay",
+        "url": "https://zenodo.org/records/25021058/files/reiner-saliola-welker-symmetrized-shuffling-commutativity-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/25021058/files/reiner-saliola-welker-symmetrized-shuffling-commutativity-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "wooltorton-brown-colbeck-mabk-randomness",
     "title": "Exact maximum joint Shannon entropy at every nonlocal even-party MABK score",
     "date": "2026-12-09",

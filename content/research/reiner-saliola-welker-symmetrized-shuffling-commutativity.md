@@ -1,0 +1,9 @@
+For a partition of the number of positions, the coefficient of a permutation in the shuffling element counts set partitions of that type on whose blocks the permutation is increasing. Reiner, Saliola and Welker proved pairwise commutativity among hooks and among the shapes with parts at most two. The size-two hook belongs to both families.
+
+Label the blocks and encode each ordered placement of their tokens as a word. The pair matrix of the shuffling element is the Gram matrix of the stable placements, divided by the product of the factorials of the multiplicities of equal block sizes.
+
+For a hook with a block of size at least three, work on symmetric pairs with all vertex sums zero. The projected distance between positions generates its simple largest eigenspace. The hook spectral recurrence gives this by a strict comparison on the Specht module of shape $(n-2,2)$. A four-edge vector orthogonal to the line detects any shape with two blocks of size at least two. Swapping adjacent distinct labels cancels terms in pairs. Each surviving contribution is twice an interval-overlap length, and two distinct blocks yield a positive overlap.
+
+For the size-two hook, work on alternating pairs perpendicular to the gradients. Its action has rank one there and the line is the projection of the sign of the position difference. The two adjacent swaps now have a one-position gap. For each unordered pair of blocks of sizes $a,b\ge 2$, write $x=a-2$ and $y=b-2$. Up to a positive factor the signed contrast contributes $-[xy(x+y)+2(x^2+y^2+xy+x+y)]$. At least one pair contributes strictly negatively whenever the shape has two blocks of size at least two and one of them has size at least three.
+
+In both representations an operator commuting with the hook must preserve the corresponding line. The paper derives the two contrasts and gives the full proof.
