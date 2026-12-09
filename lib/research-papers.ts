@@ -31,6 +31,58 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "constantinescu-elkind-scg-laminar-tilings",
+    "title": "Canonical Chamberlin–Courant tilings of rectangular single-crossing grids are laminar",
+    "date": "2026-12-09",
+    "published_at": "2026-12-09T22:19:38.848998Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25025676",
+    "summary": "Every canonical Chamberlin–Courant assignment on a rectangular single-crossing grid partitions into rectangles separated by recursive full cuts.",
+    "short_description": "Every canonical Chamberlin–Courant assignment on a rectangular single-crossing grid partitions into rectangles separated by recursive full cuts.",
+    "theorem": "Let voters with strict candidate rankings occupy a nonempty finite rectangular grid. For each candidate pair, suppose their comparison changes at most once along every shortest path. Fix any nonempty committee and give each voter their highest-ranked member. Then each nonempty candidate fiber is a rectangle, and recursive full cuts between consecutive rows or columns separate the fibers without splitting any of them. Consequently every such election admits a laminar optimum at its original positive committee budget for every weakly preference-monotone rational cost function.",
+    "claim_note": "Lean checks canonical laminarity and optimality transfer with zero axioms. The written proof has independent machine review. Human specialist review is pending.",
+    "aiUse": "OpenAI Codex (GPT-6 family, 9 December 2026) developed and wrote the proof from an AI-scouted strategy, formalized the structural theorem and optimality transfer in Lean, and ran the computational checks. Google Gemini 4 Neon independently audited the full written argument, replayed the computations and ran separate exhaustive and adversarial checks. OpenAI Codex prepared and checked the publication artifacts. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/4013b9d96abbe76989483711ff31d36c8282d616/research/constantinescu-elkind-scg-laminar-tilings",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/pdf/2010.08637v1#page=8",
+    "sourceCredit": "Andrei Constantinescu and Edith Elkind, Section 5, arXiv Conjecture 1 and journal Conjecture 22",
+    "result_type": "proof_of_conjecture",
+    "assurance": "lean_partial",
+    "subject_area": "68 Computer science",
+    "subject": "Computational social choice",
+    "importance_tier": "A",
+    "importance_reason": "This proves Constantinescu and Elkind’s conjecture for every rectangular grid and makes their exact polynomial-time dynamic program unconditional in two dimensions.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "The theorem covers two-dimensional rectangular grids.",
+    "proofSource": "PROOF.md",
+    "keywords": "single-crossing grid elections, Chamberlin–Courant rule, laminar tilings, computational social choice, dynamic programming",
+    "references": [
+      {
+        "label": "Andrei Constantinescu and Edith Elkind, arXiv version, Section 5, Lemma 6, Conjecture 1 and Theorem 7",
+        "url": "https://arxiv.org/pdf/2010.08637v1#page=8"
+      },
+      {
+        "label": "Andrei Constantinescu and Edith Elkind, Review of Economic Design, Section 5, Lemma 20, Conjecture 22 and Theorem 24",
+        "url": "https://doi.org/10.1007/s10058-026-00402-x"
+      },
+      {
+        "label": "Adam Clearwater, Clemens Puppe and Arkadii Slinko, Lemma 3.5",
+        "url": "https://arxiv.org/pdf/1505.06982v1#page=3"
+      }
+    ],
+    "files": [
+      {
+        "label": "Lean and computational replay",
+        "url": "https://zenodo.org/records/25025676/files/constantinescu-elkind-scg-laminar-tilings-replay.tar.gz?download=1"
+      },
+      {
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/25025676/files/constantinescu-elkind-scg-laminar-tilings-sources.tar.gz?download=1"
+      }
+    ]
+  },
+  {
     "slug": "heninger-rains-sloane-bch-weight-enumerator-roots",
     "title": "Integral roots of extended primitive narrow-sense binary BCH weight enumerators",
     "date": "2026-12-09",
