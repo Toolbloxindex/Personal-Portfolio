@@ -53,6 +53,8 @@ export const MAJOR_SLUGS = new Set<string>([
   "feliu-helmer-fewnomial-crnt-three",
   "conradi-obatake-shiu-tang-erk-three-steady-states",
   "crampe-vinet-zaimi-askey-wilson-centralizer",
+  "crampe-frappat-vinet-bannai-ito-osp12-centralizer",
+  "three-qubit-two-body-sector-lengths",
 ]);
 
 /**
@@ -158,6 +160,7 @@ export const LEAN4_VERIFIED_SLUGS = new Set<string>([
   "vinzant-valuated-delta-matroids",
   "letellier-nam-unipotent-tensor-square",
   "blachere-hollander-steif-scenery",
+  "feliu-helmer-fewnomial-crnt-three",
   "ivanov-viola-symmetric-mod-correlation",
   "herr-rehn-schurmann-core-points",
   "binary-upcycle-powers-two",
@@ -174,6 +177,8 @@ export const TRI_FAMILY_AUDITED_SLUGS = new Set<string>([
 export const PHYSICS_SLUGS = new Set<string>([
   "hagendorf-fendley-eight-vertex-susy",
   "crampe-vinet-zaimi-askey-wilson-centralizer",
+  "crampe-frappat-vinet-bannai-ito-osp12-centralizer",
+  "three-qubit-two-body-sector-lengths",
   "koornwinder-cauchy-two-boundaries",
   "kieburg-polya-hard-edge-kernel",
   "shigechi-two-boundary-tl-ground-state",
