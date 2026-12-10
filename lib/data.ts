@@ -48,7 +48,7 @@ export const profile = {
 };
 
 export const photo = {
-  src: "/images/About%20Me/IMG_6059.jpeg",
+  src: "/images/About%20Me/pfp-cropped.jpeg",
   alt: "Portrait of Tomás Correia",
   width: 3017,
   height: 3186,
@@ -1022,7 +1022,8 @@ export const aboutGallery: ProjectImage[] = [
   { src: "/images/About%20Me/IMG_4096.JPG", caption: "Tomás Correia", width: 4000, height: 3159 },
   { src: "/images/About%20Me/IMG_5931.jpg", caption: "Tomás Correia", width: 1206, height: 2116 },
   { src: "/images/About%20Me/IMG_0299.jpeg", caption: "Tomás Correia", width: 3024, height: 4032 },
-  { src: "/images/About%20Me/IMG_6059.jpeg", caption: "Tomás Correia", width: 3017, height: 3186 }
+  { src: "/images/About%20Me/IMG_6059.jpeg", caption: "Tomás Correia", width: 3017, height: 3186 },
+  { src: "/images/About%20Me/pfp.jpeg", caption: "Tomás Correia", width: 2752, height: 4128 }
 ];
 
 export const photography: ProjectImage[] = [
