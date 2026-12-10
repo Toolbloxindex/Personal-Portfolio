@@ -215,6 +215,8 @@ export const LEAN4_VERIFIED_SLUGS = new Set<string>([
   "alfran-simpson-tuffley-hypercube-edge-slide-connectivity",
   "cranston-west-med-decomposition-cubic-graphs",
   "freixas-kurz-nakamura-number-types-bound",
+  "matsui-multistate-asep-positivity-tasep",
+  "brak-moore-five-parameter-asep-bimoment-ldu",
 ]);
 
 /** Results independently audited across all three model families (OpenAI + Google + Anthropic). */

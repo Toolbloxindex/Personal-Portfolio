@@ -35,31 +35,32 @@ const papers: ResearchPaper[] = [
     "title": "Exact braid-fusion positivity cone and TASEP limit for the multi-state asymmetric simple exclusion process",
     "date": "2026-12-10",
     "published_at": "2026-12-10T14:58:54.437242Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25058675",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25065010",
+    "previousDoi": "10.5281/zenodo.25058675",
     "summary": "An exact Hecke braid-fusion identity and q-binomial inversion resolve both conjectures of Matsui on the multi-state ASEP, characterizing its exact simplicial positivity cone and O(q^2) TASEP limit.",
     "short_description": "An exact Hecke braid-fusion identity and q-binomial inversion resolve both conjectures of Matsui on the multi-state ASEP, characterizing its exact simplicial positivity cone and O(q^2) TASEP limit.",
     "theorem": "For every integer $\\ell \\ge 1$ and asymmetry parameter $q > 0$, consider Matsui's $U_q(\\mathfrak{sl}_2)$-invariant $(\\ell + 1)$-state ASEP generator $M_{i,i+1}^{(\\ell)} = \\sum_{r=1}^{\\ell} \\genfrac{[}{]}{0pt}{}{\\ell}{r}_q \\widetilde{b}_r^{(\\ell)} M_{i,i+1}^{(\\ell;r)}$ with $c_r = (-1)^{r-1}\\widetilde{b}_r^{(\\ell)}$ and $\\widetilde{q} = \\min(q, q^{-1})$. First, Conjecture 1 of Matsui (2015) fails for every $\\ell \\ge 2$ and $0 < q < 1$: the exact boundary transition rate $\\langle 0, i+s | M_{i,i+1}^{(\\ell)} | i, s \\rangle$ carries weight $q^{-(\\ell-s+1)k}\\genfrac{[}{]}{0pt}{}{s}{k}_q$ rather than $q^{(s-1)k}\\genfrac{[}{]}{0pt}{}{s}{k}_q$, and the geometric family $\\widetilde{b}_r^{(\\ell)} = (-1)^{r-1}\\gamma^{r-1}$ ($\\gamma \\in (q^\\ell, 1)$) strictly satisfies every stated inequality of Conjecture 1 while producing a strictly negative off-diagonal rate. Second, the restricted $m^2$-crossing rectangular Hecke braid satisfies $\\widehat{\\mathbf{B}}_m = \\sum_{k=0}^m (-1)^k q^{-m(m-k)}\\genfrac{[}{]}{0pt}{}{m}{k}_q e_i^{(\\ell;k)}$ ($m = 1, \\dots, \\ell$), which via triangular $q$-binomial inversion and $q \\leftrightarrow q^{-1}$ site-swap symmetry proves that $M_{i,i+1}^{(\\ell)}(c; q)$ is a valid continuous-time Markov generator if and only if $c$ lies in the $\\ell$-dimensional simplicial cone $\\mathcal{C}_\\ell(q)$ defined by the $\\ell$ irredundant top-row facets $L_{\\ell-i, i}(c; \\widetilde{q}) = \\sum_{k=0}^{\\ell-i} (-1)^k \\widetilde{q}^{-(i+1)k} \\genfrac{[}{]}{0pt}{}{\\ell-i}{k}_q c_{i+k} \\ge 0$ ($i = 1, \\dots, \\ell$). Third, under $c_r = q^{r\\ell} a_r$, every matrix element converges as $q \\to 0^+$ at rate $O(q^2)$ to a finite multi-state TASEP with vanishing rightward rates and capacity-truncated leftward rates $a_x - \\mathbf{1}_{x < \\min(s, \\ell-r)} a_{x+1}$, stochastic if and only if $a_1 \\ge \\dots \\ge a_\\ell \\ge 0$, resolving Conjecture 2 and refuting its conjectured rates, sign parity, and independent parameter controllability.",
-    "claim_note": "Written algebraic proof audited by independent blind hostile mathematical review and verified by 47,147/47,147 exact rational checks across eight suites in a clean-room Python verifier. Independent human specialist peer review and Lean kernel verification remain pending.",
-    "aiUse": "AI mathematical reasoning tools assisted with proof discovery, counterexample construction, exposition, and exact-arithmetic verification scripting. Independent blind hostile mathematical review and a clean-room exact-rational verification suite (47,147/47,147 checks) audited every theorem, counterexample, and limit. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "claim_note": "Formally verified end-to-end in Lean 4.33.1 against Mathlib (11,243 library lines across 8 files plus 57 audit lines, zero sorry, zero warnings under -DwarningAsError=true, strictly standard axioms [propext, Classical.choice, Quot.sound] across all 40 exported declarations, 59.68s clean rebuild, with 54-line STATEMENT_CHECK.md): proves Lemmas 2.1 and 5.1, Propositions 2.2-2.3, Corollary 2.4, Theorem 1(a)-(b) disproving Conjecture 1 for all l >= 2 and 0 < q < 1, Lemmas 4.1-4.3 and Theorem 2 (Exact Braid-Fusion Identity) uniformly for all q > 0, Theorem 3 (exact simplicial positivity cone, facet irredundancy, and lower-facet redundancy), Corollary 5.2 (q = 1 hypergeometric kernel), Lemma 6.1, Theorem 4(a)-(c) (O(q^2) TASEP limit, sharp monotone simplex, Conjecture 2 refutation, and batch-channel decomposition), Corollary 6.2 (mirror TASEP), and all non-vacuity controls. Also audited by independent blind hostile mathematical review and cross-checked by 47,147/47,147 exact rational checks across eight suites in a clean-room Python verifier. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof discovery, counterexample construction, exposition, exact-arithmetic verification scripting, and end-to-end Lean 4.33.1 formalization (11,243 library lines across 8 files plus 57 audit lines, zero sorry, 40/40 standard axioms). Independent blind hostile mathematical review, a clean-room exact-rational verification suite (47,147/47,147 checks), and Lean 4 kernel checking certified every headline theorem, counterexample, limit, and non-vacuity control. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
     "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/matsui-multistate-asep-positivity-tasep",
     "source": "arxiv",
     "source_url": "https://arxiv.org/abs/1311.7473v3",
-    "sourceCredit": "Chihiro Matsui, Multi-state asymmetric simple exclusion processes, J. Stat. Phys. 158 (2015), 158-191, Section 3.2 Conjecture 1 (Eqs. (34)-(35)) and Section 3.3.2 Conjecture 2 (Eq. (41)) (arXiv:1311.7473v3, pp. 13, 15-16)",
+    "sourceCredit": "Chihiro Matsui, Multi-state asymmetric simple exclusion processes, J. Stat. Phys. 158(1) (2015), 158-191, Section 3.2 Conjecture 1 (Eqs. (34)-(35)) and Section 3.3.2 Conjecture 2 (Eq. (41)) (doi:10.1007/s10955-014-1121-9, arXiv:1311.7473v3, pp. 13, 15-16)",
     "result_type": "proof_of_conjecture",
-    "assurance": "written_reviewed",
+    "assurance": "lean_full",
     "subject_area": "82 Statistical mechanics, structure of matter",
     "subject": "Non-equilibrium statistical mechanics",
     "importance_tier": "A",
-    "importance_reason": "Completely resolves both open conjectures of Matsui (J. Stat. Phys. 158, 2015) across every spin parameter l >= 1 and real asymmetry q > 0 via an exact Hecke braid-fusion identity, characterizing the exact simplicial positivity cone and O(q^2) multi-state TASEP limit.",
+    "importance_reason": "Completely resolves both open conjectures of Matsui (J. Stat. Phys. 158(1), 2015) across every spin parameter l >= 1 and real asymmetry q > 0 via an exact Hecke braid-fusion identity, characterizing the exact simplicial positivity cone and O(q^2) multi-state TASEP limit, with full end-to-end Lean 4 verification.",
     "scope": "full",
     "status_before": "conjecture",
-    "remainsOpen": "Both Conjecture 1 and Conjecture 2 of Matsui (2015) are completely resolved for all l >= 1 and q > 0. Matrix-product steady states and exact hydrodynamic current profiles on open chains along the non-extremal interior of the simplicial positivity cone, together with formal proof-assistant verification, remain open.",
+    "remainsOpen": "Both Conjecture 1 and Conjecture 2 of Matsui (2015), together with end-to-end Lean 4 kernel verification of all headline theorems, are completely resolved for all l >= 1 and q > 0. Matrix-product steady states and exact hydrodynamic current profiles on open chains along the non-extremal interior of the simplicial positivity cone remain open.",
     "proofSource": "paper.tex",
-    "keywords": "asymmetric simple exclusion process, multi-state ASEP, fused Temperley-Lieb algebra, Hecke algebra, quantum group U_q(sl_2), positivity cone, totally asymmetric simple exclusion process, TASEP limit, q-binomial inversion, non-equilibrium statistical mechanics",
+    "keywords": "asymmetric simple exclusion process, multi-state ASEP, fused Temperley-Lieb algebra, Hecke algebra, quantum group U_q(sl_2), positivity cone, totally asymmetric simple exclusion process, TASEP limit, q-binomial inversion, non-equilibrium statistical mechanics, Lean 4",
     "references": [
       {
-        "label": "Matsui (2015), Multi-state asymmetric simple exclusion processes, J. Stat. Phys. 158, 158-191, Conjectures 1 and 2",
+        "label": "Matsui (2015), Multi-state asymmetric simple exclusion processes, J. Stat. Phys. 158(1), 158-191, Conjectures 1 and 2",
         "url": "https://doi.org/10.1007/s10955-014-1121-9"
       },
       {
@@ -94,15 +95,23 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Typeset paper (PDF)",
-        "url": "https://zenodo.org/records/25058675/files/matsui-multistate-asep-positivity-tasep.pdf?download=1"
+        "url": "https://zenodo.org/records/25065010/files/matsui-multistate-asep-positivity-tasep.pdf?download=1"
       },
       {
         "label": "LaTeX sources and verification suite",
-        "url": "https://zenodo.org/records/25058675/files/matsui-multistate-asep-positivity-tasep-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25065010/files/matsui-multistate-asep-positivity-tasep-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Lean 4 verification",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/matsui-multistate-asep-positivity-tasep/verify/lean4"
+      },
+      {
+        "label": "Statement check",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/matsui-multistate-asep-positivity-tasep/verify/lean4/STATEMENT_CHECK.md"
       },
       {
         "label": "Record metadata (JSON)",
-        "url": "https://zenodo.org/records/25058675/files/metadata.json?download=1"
+        "url": "https://zenodo.org/records/25065010/files/metadata.json?download=1"
       }
     ]
   },
@@ -417,28 +426,29 @@ const papers: ResearchPaper[] = [
     "title": "Unconditional LDU decomposition of the five-parameter ASEP bimoment matrix and resolution of the Brak-Moore conjecture",
     "date": "2026-12-10",
     "published_at": "2026-12-10T13:18:35.883254Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25052876",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25065813",
+    "previousDoi": "10.5281/zenodo.25052876",
     "summary": "The infinite bimoment matrix of the five-parameter asymmetric simple exclusion process admits an unconditional explicit LDU factorization, settling the Brak-Moore conjecture and ten dependent theorems.",
     "short_description": "The infinite bimoment matrix of the five-parameter asymmetric simple exclusion process admits an unconditional explicit LDU factorization, settling the Brak-Moore conjecture and ten dependent theorems.",
     "theorem": "Let $\\mathbb{K}$ be any field and let $(q, a, b, c, d) \\in \\mathbb{K}^5$ satisfy $q \\ne 0$ and $1 - abcd q^m \\ne 0$ for all integers $m \\ge -2$. There exists a unique $\\mathbb{K}$-linear functional $\\mathcal{L} : \\mathbb{K}\\langle \\mathbf{d}, \\mathbf{e} \\rangle \\to \\mathbb{K}$ obeying the five-parameter ASEP matrix-product relations with $\\mathcal{L}(1) = 1$, realized explicitly by $\\mathcal{L}(w(\\mathbf{d}, \\mathbf{e})) = e_0^T w(\\mathsf{d}, \\mathsf{e}) e_0$ for square-root-free tridiagonal operators $\\mathsf{d}, \\mathsf{e}$. The infinite bimoment matrix $\\mathbf{B}_{i,j} = \\mathcal{L}(\\mathbf{d}^i \\mathbf{e}^j)$ satisfies $\\mathbf{B} = \\mathbf{L}\\mathbf{D}\\mathbf{U}$ with unit-triangular factors $\\mathbf{L}, \\mathbf{U}$ obeying the Brak-Moore recurrences and $\\mathbf{D}_n = \\prod_{k=0}^{n-1} g_k$, yielding the Askey-Wilson $q$-Pochhammer determinant formula for every leading principal minor $\\det \\mathbf{B}^{(n)}$ and rendering Corollaries 1-3 and Theorems 3-9 of Brak and Moore (2019) unconditional.",
-    "claim_note": "Written algebraic proof audited by independent blind mathematical review and verified by 477 exact multivariate polynomial and rational arithmetic checks in a clean-room suite. Human specialist peer review and Lean kernel verification remain pending.",
-    "aiUse": "AI mathematical reasoning tools assisted with proof exploration, exact symbolic and rational verification scripting, and manuscript exposition. Independent blind mathematical review and clean-room exact-arithmetic suites audited every algebraic identity and boundary case. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "claim_note": "Formally verified end-to-end in Lean 4.33.1 against Mathlib (2,878 library lines across 7 files plus 66 audit lines, zero sorry, zero warnings under -DwarningAsError=true, strictly standard axioms [propext, Classical.choice, Quot.sound] across all 53 exported declarations, 41.11s clean rebuild, with 58-line STATEMENT_CHECK.md): proves all five-diagonal commutator and boundary rational identities, square-root-free tridiagonal operator realization on the free algebra, division-free functional uniqueness, Theorem 1 (unconditional B = LDU and Askey-Wilson q-Pochhammer determinant formula over any non-degenerate field K), LDU uniqueness, explicit two-sided inverses and Corollary 1(a), the corrected Eq. (3.26) recursion and exact printed discrepancy -b*d*q^m*(1 - g_m)*D_{m+1}, generic Q(q, a, b, c, d) and concrete Q/physical benchmarks, and the 3-parameter specialization to Brak and Moore (J. Phys. A 48, 2015, 315205). Also audited by independent blind mathematical review and cross-checked by 477 exact multivariate polynomial and rational arithmetic checks in a clean-room suite. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof exploration, exact symbolic and rational verification scripting, manuscript exposition, and end-to-end Lean 4.33.1 formalization (2,878 library lines across 7 files plus 66 audit lines, zero sorry, 53/53 standard axioms). Independent blind mathematical review, clean-room exact-arithmetic suites (477 checks), and Lean 4 kernel checking audited every algebraic identity, boundary case, determinant formula, and non-vacuity control. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
     "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/brak-moore-five-parameter-asep-bimoment-ldu",
     "source": "arxiv",
     "source_url": "https://arxiv.org/pdf/1902.06373v1#page=9",
-    "sourceCredit": "Richard Brak and William Moore, Bi-orthogonal polynomials and the five parameter asymmetric simple exclusion process, Section 3, Conjecture 1, p. 9, arXiv:1902.06373v1 (February 2019)",
+    "sourceCredit": "R. Brak and W. Moore, Bi-orthogonal polynomials and the five parameter asymmetric simple exclusion process, Section 3, Conjecture 1, p. 9, arXiv:1902.06373v1 (February 2019), and 3-parameter specialization in J. Phys. A: Math. Theor. 48 (2015), 315205",
     "result_type": "proof_of_conjecture",
-    "assurance": "written_reviewed",
+    "assurance": "lean_full",
     "subject_area": "82 Statistical mechanics, structure of matter",
     "subject": "Exactly solvable models",
     "importance_tier": "A",
-    "importance_reason": "Resolves Conjecture 1 of Brak and Moore (2019) unconditionally over an arbitrary field via square-root-free tridiagonal operators, unlocking all ten dependent theorems and corollaries including the Askey-Wilson q-Pochhammer determinant formula for the five-parameter ASEP.",
+    "importance_reason": "Resolves Conjecture 1 of Brak and Moore (2019) unconditionally over an arbitrary field via square-root-free tridiagonal operators, unlocking all ten dependent theorems and corollaries including the Askey-Wilson q-Pochhammer determinant formula for the five-parameter ASEP, with full end-to-end Lean 4 verification.",
     "scope": "full",
     "status_before": "conjecture",
-    "remainsOpen": "Conjecture 1 and all ten dependent results of Brak and Moore (2019) are settled completely under the standing non-degeneracy hypothesis q != 0 and 1 - abcd q^m != 0 (m >= -2). Degenerate parameter strata where denominators 1 - abcd q^m vanish require separate limiting analysis, and formal proof-assistant verification remains pending.",
+    "remainsOpen": "Conjecture 1 and all ten dependent results of Brak and Moore (2019), together with end-to-end Lean 4 kernel verification of the unconditional LDU factorization, Askey-Wilson determinant formula, explicit inverses, and 3-parameter specialization, are settled completely under the standing non-degeneracy hypothesis q != 0 and 1 - abcd q^m != 0 (m >= -2). Degenerate parameter strata where denominators 1 - abcd q^m vanish require separate limiting analysis.",
     "proofSource": "paper.tex",
-    "keywords": "asymmetric simple exclusion process, five-parameter ASEP, bimoment matrix, LDU decomposition, bi-orthogonal polynomials, Askey-Wilson polynomials, q-Pochhammer determinant",
+    "keywords": "asymmetric simple exclusion process, five-parameter ASEP, bimoment matrix, LDU decomposition, bi-orthogonal polynomials, Askey-Wilson polynomials, q-Pochhammer determinant, Lean 4",
     "references": [
       {
         "label": "Brak and Moore (2019), Conjecture 1, Section 3, p. 9, arXiv:1902.06373v1",
@@ -464,15 +474,23 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Typeset paper (PDF)",
-        "url": "https://zenodo.org/records/25052876/files/brak-moore-five-parameter-asep-bimoment-ldu.pdf?download=1"
+        "url": "https://zenodo.org/records/25065813/files/brak-moore-five-parameter-asep-bimoment-ldu.pdf?download=1"
       },
       {
         "label": "LaTeX sources and verification suite",
-        "url": "https://zenodo.org/records/25052876/files/brak-moore-five-parameter-asep-bimoment-ldu-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25065813/files/brak-moore-five-parameter-asep-bimoment-ldu-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Lean 4 verification",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/brak-moore-five-parameter-asep-bimoment-ldu/verify/lean4"
+      },
+      {
+        "label": "Statement check",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/brak-moore-five-parameter-asep-bimoment-ldu/verify/lean4/STATEMENT_CHECK.md"
       },
       {
         "label": "Record metadata (JSON)",
-        "url": "https://zenodo.org/records/25052876/files/metadata.json?download=1"
+        "url": "https://zenodo.org/records/25065813/files/metadata.json?download=1"
       }
     ]
   },
