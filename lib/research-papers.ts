@@ -31,6 +31,534 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "czabarka-dossou-olory-szekely-wagner-dary-tree-inducibility",
+    "title": "Exact topological inducibility of the six-leaf even ternary tree and a disproof of the arity-dependence conjecture",
+    "date": "2026-12-10",
+    "published_at": "2026-12-10T13:03:10.957109Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25052232",
+    "summary": "The six-leaf even ternary phylogenetic tree has exact inducibility 15/121 across every finite arity bound at least three and in unrestricted topological trees, disproving the arity-dependence conjecture.",
+    "short_description": "The six-leaf even ternary phylogenetic tree has exact inducibility 15/121 across every finite arity bound at least three and in unrestricted topological trees, disproving the arity-dependence conjecture.",
+    "theorem": "Let $E_6^3 = (C_2, C_2, C_2)$ be the six-leaf rooted topological tree whose root has three cherry children. For every finite rooted topological tree $T$ with $n = |T| \\ge 1$ leaves and arbitrary internal outdegrees, $c(E_6^3, T) \\le (n^6 - n)/5808$. For every $h \\ge 0$, the complete ternary tree $T_h^{(3)}$ with $n = 3^h$ leaves satisfies $c(E_6^3, T_h^{(3)}) = (n^6 - n)/5808 - (n^5 - n)/640 + (n^4 - n)/208 - (n^3 - n)/192$. Consequently, for every integer $d \\ge 3$, $i_d(E_6^3) = I_d(E_6^3) = J(E_6^3) = 15/121$, disproving Conjecture 1 of Czabarka, Dossou-Olory, Székely, and Wagner (2020) for all $d \\ge 3$ and answering Question 2 of Dossou-Olory and Wagner (2019) affirmatively.",
+    "claim_note": "Formally verified end-to-end in Lean 4.33.1 against Mathlib (3,358 library lines plus 159 audit lines, zero sorry, standard axioms only across all 45 exported declarations), complemented by 38,531 exact-arithmetic checks. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof discovery, exposition, exact-arithmetic verification scripting, and end-to-end Lean 4 formalization. Independent automated review and clean-room exact-arithmetic suites cross-checked every theorem and control. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/czabarka-dossou-olory-szekely-wagner-dary-tree-inducibility",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/1802.03817v1",
+    "sourceCredit": "Éva Czabarka, Audace A. V. Dossou-Olory, László A. Székely, and Stephan Wagner, Discrete Math. 343 (2020), no. 2, 111671, Section 8, Conjecture 1 (arXiv:1802.03817v1); and Audace A. V. Dossou-Olory and Stephan Wagner, Quaest. Math. 42 (2019), no. 6, 749-764, Section 4, Question 2 (arXiv:1802.06696v1)",
+    "result_type": "disproof_counterexample",
+    "assurance": "lean_full",
+    "subject_area": "92 Biology and other natural sciences",
+    "subject": "Mathematical phylogenetics",
+    "importance_tier": "A",
+    "importance_reason": "Simultaneously disproves Conjecture 1 of Czabarka, Dossou-Olory, Székely, and Wagner (2020) across every nontrivial arity d >= 3 and answers Question 2 of Dossou-Olory and Wagner (2019) affirmatively by establishing the exact unrestricted topological inducibility J(E_6^3) = 15/121, with full end-to-end Lean 4 verification.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "The general classification of all rooted topological trees whose arity-restricted inducibility stabilizes at a finite outdegree bound remains open, including whether the five-leaf even ternary tree and the 2r-leaf even r-ary trees for r >= 4 achieve arity stability.",
+    "proofSource": "paper.tex",
+    "keywords": "phylogenetic trees, d-ary trees, topological trees, leaf-induced subtrees, inducibility, symmetric inequalities, Lean 4",
+    "references": [
+      {
+        "label": "Czabarka, Dossou-Olory, Székely, and Wagner (2020), Discrete Math. 343, 111671, Section 8, Conjecture 1",
+        "url": "https://doi.org/10.1016/j.disc.2019.111671"
+      },
+      {
+        "label": "Czabarka, Dossou-Olory, Székely, and Wagner (2018), arXiv:1802.03817v1",
+        "url": "https://arxiv.org/abs/1802.03817v1"
+      },
+      {
+        "label": "Dossou-Olory and Wagner (2019), Quaest. Math. 42, 749-764, Section 4, Question 2",
+        "url": "https://doi.org/10.2989/16073606.2018.1497725"
+      },
+      {
+        "label": "Dossou-Olory and Wagner (2018), arXiv:1802.06696v1",
+        "url": "https://arxiv.org/abs/1802.06696v1"
+      },
+      {
+        "label": "Dossou-Olory and Wagner (2019), On the inducibility of small trees, DMTCS 21(4), #14",
+        "url": "https://doi.org/10.23638/DMTCS-21-4-14"
+      },
+      {
+        "label": "Dossou-Olory and Wagner (2021), Further results on the inducibility of d-ary trees, arXiv:1811.11235v2",
+        "url": "https://arxiv.org/abs/1811.11235v2"
+      },
+      {
+        "label": "Czabarka, Székely, and Wagner (2017), SIAM J. Discrete Math. 31, 1732-1750",
+        "url": "https://doi.org/10.1137/16M1060741"
+      },
+      {
+        "label": "Pippenger and Golumbic (1975), The inducibility of graphs, J. Combin. Theory Ser. B 19, 189-203",
+        "url": "https://doi.org/10.1016/0095-8956(75)90084-2"
+      }
+    ],
+    "files": [
+      {
+        "label": "Typeset paper (PDF)",
+        "url": "https://zenodo.org/records/25052232/files/czabarka-dossou-olory-szekely-wagner-dary-tree-inducibility.pdf?download=1"
+      },
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25052232/files/czabarka-dossou-olory-szekely-wagner-dary-tree-inducibility-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25052232/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "brak-moore-five-parameter-asep-bimoment-ldu",
+    "title": "Unconditional LDU decomposition of the five-parameter ASEP bimoment matrix and resolution of the Brak-Moore conjecture",
+    "date": "2026-12-10",
+    "published_at": "2026-12-10T13:18:35.883254Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25052876",
+    "summary": "The infinite bimoment matrix of the five-parameter asymmetric simple exclusion process admits an unconditional explicit LDU factorization, settling the Brak-Moore conjecture and ten dependent theorems.",
+    "short_description": "The infinite bimoment matrix of the five-parameter asymmetric simple exclusion process admits an unconditional explicit LDU factorization, settling the Brak-Moore conjecture and ten dependent theorems.",
+    "theorem": "Let $\\mathbb{K}$ be any field and let $(q, a, b, c, d) \\in \\mathbb{K}^5$ satisfy $q \\ne 0$ and $1 - abcd q^m \\ne 0$ for all integers $m \\ge -2$. There exists a unique $\\mathbb{K}$-linear functional $\\mathcal{L} : \\mathbb{K}\\langle \\mathbf{d}, \\mathbf{e} \\rangle \\to \\mathbb{K}$ obeying the five-parameter ASEP matrix-product relations with $\\mathcal{L}(1) = 1$, realized explicitly by $\\mathcal{L}(w(\\mathbf{d}, \\mathbf{e})) = e_0^T w(\\mathsf{d}, \\mathsf{e}) e_0$ for square-root-free tridiagonal operators $\\mathsf{d}, \\mathsf{e}$. The infinite bimoment matrix $\\mathbf{B}_{i,j} = \\mathcal{L}(\\mathbf{d}^i \\mathbf{e}^j)$ satisfies $\\mathbf{B} = \\mathbf{L}\\mathbf{D}\\mathbf{U}$ with unit-triangular factors $\\mathbf{L}, \\mathbf{U}$ obeying the Brak-Moore recurrences and $\\mathbf{D}_n = \\prod_{k=0}^{n-1} g_k$, yielding the Askey-Wilson $q$-Pochhammer determinant formula for every leading principal minor $\\det \\mathbf{B}^{(n)}$ and rendering Corollaries 1-3 and Theorems 3-9 of Brak and Moore (2019) unconditional.",
+    "claim_note": "Written algebraic proof audited by independent blind mathematical review and verified by 477 exact multivariate polynomial and rational arithmetic checks in a clean-room suite. Human specialist peer review and Lean kernel verification remain pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof exploration, exact symbolic and rational verification scripting, and manuscript exposition. Independent blind mathematical review and clean-room exact-arithmetic suites audited every algebraic identity and boundary case. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/brak-moore-five-parameter-asep-bimoment-ldu",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/pdf/1902.06373v1#page=9",
+    "sourceCredit": "Richard Brak and William Moore, Bi-orthogonal polynomials and the five parameter asymmetric simple exclusion process, Section 3, Conjecture 1, p. 9, arXiv:1902.06373v1 (February 2019)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "82 Statistical mechanics, structure of matter",
+    "subject": "Exactly solvable models",
+    "importance_tier": "A",
+    "importance_reason": "Resolves Conjecture 1 of Brak and Moore (2019) unconditionally over an arbitrary field via square-root-free tridiagonal operators, unlocking all ten dependent theorems and corollaries including the Askey-Wilson q-Pochhammer determinant formula for the five-parameter ASEP.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "Conjecture 1 and all ten dependent results of Brak and Moore (2019) are settled completely under the standing non-degeneracy hypothesis q != 0 and 1 - abcd q^m != 0 (m >= -2). Degenerate parameter strata where denominators 1 - abcd q^m vanish require separate limiting analysis, and formal proof-assistant verification remains pending.",
+    "proofSource": "paper.tex",
+    "keywords": "asymmetric simple exclusion process, five-parameter ASEP, bimoment matrix, LDU decomposition, bi-orthogonal polynomials, Askey-Wilson polynomials, q-Pochhammer determinant",
+    "references": [
+      {
+        "label": "Brak and Moore (2019), Conjecture 1, Section 3, p. 9, arXiv:1902.06373v1",
+        "url": "https://arxiv.org/pdf/1902.06373v1#page=9"
+      },
+      {
+        "label": "Brak and Moore (2015), J. Phys. A: Math. Theor. 48, 315205",
+        "url": "https://doi.org/10.1088/1751-8113/48/31/315205"
+      },
+      {
+        "label": "Brak and Moore (2014), arXiv:1412.7235",
+        "url": "https://arxiv.org/abs/1412.7235"
+      },
+      {
+        "label": "Uchiyama, Sasamoto, and Wadati (2004), J. Phys. A: Math. Gen. 37, 4985-5002",
+        "url": "https://doi.org/10.1088/0305-4470/37/18/006"
+      },
+      {
+        "label": "Uchiyama, Sasamoto, and Wadati (2003), arXiv:cond-mat/0312457",
+        "url": "https://arxiv.org/abs/cond-mat/0312457"
+      }
+    ],
+    "files": [
+      {
+        "label": "Typeset paper (PDF)",
+        "url": "https://zenodo.org/records/25052876/files/brak-moore-five-parameter-asep-bimoment-ldu.pdf?download=1"
+      },
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25052876/files/brak-moore-five-parameter-asep-bimoment-ldu-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25052876/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "chen-zwicker-ef1-graph-spectrum",
+    "title": "A non-unimodal EF1_outer spectrum on an eight-vertex graph: disproving the Chen-Zwicker spectrum conjecture",
+    "date": "2026-12-10",
+    "published_at": "2026-12-10T13:31:48.463903Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25053334",
+    "summary": "An explicit eight-vertex connected graph has the doubly alternating fair-division spectrum (yes, no, yes, no, YES) under common additive and common monotone valuations, disproving the Chen-Zwicker conjecture.",
+    "short_description": "An explicit eight-vertex connected graph has the doubly alternating fair-division spectrum (yes, no, yes, no, YES) under common additive and common monotone valuations, disproving the Chen-Zwicker conjecture.",
+    "theorem": "Let $G_8^+ = (V, E)$ be the eight-vertex, twelve-edge connected graph formed by a hub triangle $H = \\{a, b, c\\}$, two nonadjacent central connectors $u, v$ each joined to every vertex of $H$, and three pendant leaves $\\ell_a, \\ell_b, \\ell_c$ attached to distinct hubs. Under both common additive ($\\mathrm{CA}$) and common monotone ($\\mathrm{CM}$) valuations, $G_8^+$ has the exact $\\mathrm{EF1}_{\\mathrm{outer}}$ spectrum $\\mathrm{Spec}_{\\mathrm{CA}}(G_8^+) = \\mathrm{Spec}_{\\mathrm{CM}}(G_8^+) = \\langle \\mathrm{yes}, \\mathrm{no}, \\mathrm{yes}, \\mathrm{no}, \\mathrm{YES} \\rangle$: plain connected $\\mathrm{EF1}$ fails under $\\mathrm{CA}$ valuations at $n = 2$ and $n = 4$, while connected $\\mathrm{EF1}_{\\mathrm{outer}}$ allocations exist for all $\\mathrm{CM}$ valuations at $n = 3$ and for all arbitrary monotone valuations at $n = 1$ and $n \\ge 5$. This disproves Conjecture 1 of Chen and Zwicker (2024).",
+    "claim_note": "Formally verified end-to-end in Lean 4.33.1 against Mathlib (3,877 library lines plus 154 audit lines, zero sorry, standard axioms only across all 31 exported declarations), complemented by 36,416,603 exact clean-room assertions. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with counterexample discovery, proof construction, verification scripting, exposition, and end-to-end Lean 4 formalization. Independent automated review and clean-room verification suites checked all 36,416,603 assertions and every Lean declaration. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/chen-zwicker-ef1-graph-spectrum",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/pdf/2402.05884v1#page=20",
+    "sourceCredit": "Jiehua Chen and William S. Zwicker, Cutsets and EF1 fair division of graphs, Proc. AAMAS 2024, pp. 2192-2194 (doi:10.65109/wkem9998); full version arXiv:2402.05884v1, Section 5, Conjecture 1, p. 20",
+    "result_type": "disproof_counterexample",
+    "assurance": "lean_full",
+    "subject_area": "68 Computer science",
+    "subject": "Fair division of graphs",
+    "importance_tier": "A",
+    "importance_reason": "Disproves Conjecture 1 of Chen and Zwicker (AAMAS 2024) by exhibiting an explicit eight-vertex connected graph whose exact EF1_outer spectrum alternates twice under common additive and common monotone valuations, verified end-to-end in Lean 4.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "Whether G_8^+ also guarantees connected EF1_outer allocations for three agents with arbitrary monotone valuations, whether a connected graph on six or seven vertices already exhibits a non-unimodal spectrum, and whether connected graphs can realize arbitrarily many alternating yes/no blocks remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "fair division of graphs, envy-freeness up to one outer good, EF1 spectrum, graph cutsets, serial dictatorship, Chen-Zwicker conjecture, Lean 4",
+    "references": [
+      {
+        "label": "Chen and Zwicker (2024), Cutsets and EF1 fair division of graphs, AAMAS 2024, pp. 2192-2194",
+        "url": "https://doi.org/10.65109/wkem9998"
+      },
+      {
+        "label": "Chen and Zwicker (2024), full version, Section 5, Conjecture 1, p. 20, arXiv:2402.05884v1",
+        "url": "https://arxiv.org/pdf/2402.05884v1#page=20"
+      },
+      {
+        "label": "Bilò et al. (2022), Almost envy-free allocations with connected bundles, Games Econom. Behav. 131, 197-221",
+        "url": "https://doi.org/10.1016/j.geb.2021.11.006"
+      },
+      {
+        "label": "Bouveret, Cechlárová, Elkind, Igarashi, and Peters (2017), Fair division of a graph, IJCAI 2017, pp. 135-141",
+        "url": "https://doi.org/10.24963/ijcai.2017/20"
+      },
+      {
+        "label": "Igarashi (2023), How to cut a discrete cake fairly, AAAI 2023, pp. 5681-5688",
+        "url": "https://doi.org/10.1609/aaai.v37i5.25705"
+      },
+      {
+        "label": "Igarashi and Zwicker (2024), Fair division of graphs and of tangled cakes, Math. Program. 206, 3-32",
+        "url": "https://doi.org/10.1007/s10107-023-01962-4"
+      },
+      {
+        "label": "Lipton, Markakis, Mossel, and Saberi (2004), EC 2004, pp. 125-131",
+        "url": "https://doi.org/10.1145/988772.988792"
+      },
+      {
+        "label": "Hall (1935), On representatives of subsets, J. London Math. Soc. s1-10, 26-30",
+        "url": "https://doi.org/10.1112/jlms/s1-10.37.26"
+      }
+    ],
+    "files": [
+      {
+        "label": "Typeset paper (PDF)",
+        "url": "https://zenodo.org/records/25053334/files/chen-zwicker-ef1-graph-spectrum.pdf?download=1"
+      },
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25053334/files/chen-zwicker-ef1-graph-spectrum-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25053334/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "chen-li-zhu-aklt-projector-spectral-bound",
+    "title": "Exact rational spectrum of adjacent maximal-spin AKLT projectors and proof of the Chen-Li-Zhu conjecture",
+    "date": "2026-12-10",
+    "published_at": "2026-12-10T13:18:53.865541Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25052886",
+    "summary": "The exact spectrum of adjacent maximal-spin AKLT bond projectors is rational and strictly decreasing, yielding a closed formula for the verification parameter and proving the Chen-Li-Zhu conjecture.",
+    "short_description": "The exact spectrum of adjacent maximal-spin AKLT bond projectors is rational and strictly decreasing, yielding a closed formula for the verification parameter and proving the Chen-Li-Zhu conjecture.",
+    "theorem": "Let $S_1, S_2, S_3 \\in \\frac{1}{2}\\mathbb{Z}_{>0}$, set $a = 2S_1$, $b = 2S_2$, $c = 2S_3$, and $m = \\min(a, c)$, and let $P_{12}$ and $P_{23}$ be the maximal-spin orthogonal projectors on $\\mathcal{H}_{S_1} \\otimes \\mathcal{H}_{S_2} \\otimes \\mathcal{H}_{S_3}$. The distinct nonzero eigenvalues of $P_{12} P_{23} P_{12}$ are $\\lambda_k(a, b, c) = \\binom{a}{k}\\binom{c}{k} / \\bigl(\\binom{a+b}{k}\\binom{b+c}{k}\\bigr) \\in \\mathbb{Q}$ with multiplicity $a + b + c - 2k + 1$ for $0 \\le k \\le m$, and they satisfy $1 = \\lambda_0 > \\lambda_1 > \\dots > \\lambda_m > 0$. Consequently, $s^2(P_{12} P_{23}) = \\lambda_1 = S_1 S_3 / \\bigl((S_1 + S_2)(S_2 + S_3)\\bigr) \\in \\mathbb{Q}$. Across the positive octant, $s^2(P_{12} P_{23}) \\le 1/4$ if and only if $3 S_1 S_3 \\le S_2(S_1 + S_2 + S_3)$; in particular, $S_1, S_3 \\le S_2$ implies $s^2(P_{12} P_{23}) \\le 1/4$ with equality if and only if $S_1 = S_2 = S_3$, proving Conjecture 1 of Chen, Li, and Zhu (2023).",
+    "claim_note": "Written proof via two independent derivations (elementary Dicke-state Chu-Vandermonde evaluation and one-term Racah 6j collapse), audited by independent blind mathematical review and verified by 7,440 exact rational and SU(2) matrix checks. Human specialist peer review and Lean kernel verification remain pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof discovery, exposition, and independent exact-arithmetic verification scripting. Independent blind mathematical review and clean-room exact rational and SU(2) matrix suites checked all 7,440 test cases and all 126 published table controls. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/chen-li-zhu-aklt-projector-spectral-bound",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/pdf/2206.15307v1#page=10",
+    "sourceCredit": "T. Chen, Y. Li, and H. Zhu, Efficient verification of Affleck-Kennedy-Lieb-Tasaki states, Phys. Rev. A 107 (2023), 022616, Section V.B, Conjecture 1, Eq. (80) (arXiv:2206.15307v1, p. 10)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "81 Quantum theory",
+    "subject": "Quantum information and spin chains",
+    "importance_tier": "A",
+    "importance_reason": "Proves Conjecture 1 of Chen, Li, and Zhu (Phys. Rev. A 107, 022616, 2023) in full by determining the complete exact rational spectrum, multiplicities, rank, and trace of adjacent maximal-spin AKLT bond projectors, with direct corollaries for AKLT state verification and two-bond spectral gaps.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "Conjecture 1 of Chen, Li, and Zhu (2023), the exact degree formula for the graph verification parameter s^2(G), and the exact spectrum and gap of every two-bond AKLT Hamiltonian are resolved completely. Tighter global spectral-gap lower bounds for multi-bond AKLT Hamiltonians on general graphs and formal proof-assistant verification remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "AKLT states, quantum state verification, maximal-spin projectors, SU(2) representation theory, Dicke states, Chu-Vandermonde identity, Wigner 6j-symbol, Halmos two-projection theorem",
+    "references": [
+      {
+        "label": "Chen, Li, and Zhu (2023), Efficient verification of AKLT states, Phys. Rev. A 107, 022616, Conjecture 1",
+        "url": "https://doi.org/10.1103/PhysRevA.107.022616"
+      },
+      {
+        "label": "Chen, Li, and Zhu (2022), arXiv:2206.15307v1, p. 10, Eq. (80)",
+        "url": "https://arxiv.org/pdf/2206.15307v1#page=10"
+      },
+      {
+        "label": "Affleck, Kennedy, Lieb, and Tasaki (1987), Phys. Rev. Lett. 59, 799-802",
+        "url": "https://doi.org/10.1103/PhysRevLett.59.799"
+      },
+      {
+        "label": "Affleck, Kennedy, Lieb, and Tasaki (1988), Commun. Math. Phys. 115, 477-528",
+        "url": "https://doi.org/10.1007/BF01218021"
+      },
+      {
+        "label": "Halmos (1969), Two subspaces, Trans. Amer. Math. Soc. 144, 381-389",
+        "url": "https://doi.org/10.1090/S0002-9947-1969-0251519-5"
+      },
+      {
+        "label": "Racah (1942), Theory of complex spectra II, Phys. Rev. 62, 438-462",
+        "url": "https://doi.org/10.1103/PhysRev.62.438"
+      },
+      {
+        "label": "Xu and Korepin (2008), J. Phys. A: Math. Theor. 41, 505302",
+        "url": "https://doi.org/10.1088/1751-8113/41/50/505302"
+      },
+      {
+        "label": "Korepin and Xu (2010), Int. J. Mod. Phys. B 24, 1361-1440",
+        "url": "https://doi.org/10.1142/S0217979210055676"
+      }
+    ],
+    "files": [
+      {
+        "label": "Typeset paper (PDF)",
+        "url": "https://zenodo.org/records/25052886/files/chen-li-zhu-aklt-projector-spectral-bound.pdf?download=1"
+      },
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25052886/files/chen-li-zhu-aklt-projector-spectral-bound-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25052886/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "ahmed-shiu-directed-cycle-singular-locus",
+    "title": "Singular-locus hyperplanes of directed-cycle linear compartmental models: disproof and complete dichotomy",
+    "date": "2026-12-10",
+    "published_at": "2026-12-10T13:39:36.169870Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25053826",
+    "summary": "A sharp dichotomy settles Conjecture 4.6 for directed-cycle compartmental models: the predicted singular-locus hyperplanes hold if and only if a leak strictly precedes the output compartment.",
+    "short_description": "A sharp dichotomy settles Conjecture 4.6 for directed-cycle compartmental models: the predicted singular-locus hyperplanes hold if and only if a leak strictly precedes the output compartment.",
+    "theorem": "Let $n \\ge 3$, $1 \\le p \\le n$, and let $\\mathcal{M} = (G, \\{1\\}, \\{p\\}, \\mathrm{Leak})$ be a leak-interlacing $n$-compartment directed-cycle linear compartmental model with singular locus $\\mathcal{S}_{\\mathcal{M}} \\subseteq \\mathbb{R}^{n + |\\mathrm{Leak}|}$. For $a \\in [p-1] \\setminus \\mathrm{Leak}$ and $\\ell \\in \\mathrm{Leak} \\cap [p]$, let $H_{a,\\ell} = \\{k_{\\ell+1,\\ell} + k_{0\\ell} = k_{a+1,a}\\}$. If $2 \\le p \\le n$ and $\\mathrm{Leak} = \\{p\\}$, then $H_{a,p} \\not\\subseteq \\mathcal{S}_{\\mathcal{M}}$ for every $a \\in [p-1]$, disproving Conjecture 4.6 of Ahmed et al. (2026) via an exact signed Vandermonde-Lagrange maximal Jacobian minor. Conversely, if $\\mathrm{Leak} \\cap [p-1] \\ne \\varnothing$, then $H_{a,\\ell} \\subseteq \\mathcal{S}_{\\mathcal{M}}$ for every valid $(a, \\ell)$, certified by explicit polynomial Jacobian nullvectors. At $p = n$, the complete singular locus of every single-leak model contains an irreducible real nonlinear hypersurface for all $n \\ge 4$.",
+    "claim_note": "Written algebraic proof audited by independent blind mathematical review and verified by 1,158 exact rational checks together with symbolic Groebner saturation checks. Human specialist peer review and Lean kernel verification remain pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof exploration, exact-arithmetic verification scripting, and manuscript exposition. Independent blind mathematical review, clean-room exact rational verification (1,158 checks), and symbolic Groebner saturation audited every algebraic identity and boundary case. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/ahmed-shiu-directed-cycle-singular-locus",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/pdf/2412.05283v3#page=24",
+    "sourceCredit": "Saber Ahmed, Natasha Crepeau, Paul R. Dessauer Jr., Alexis Edozie, Odalys Garcia-Lopez, Tanisha Grimsley, Jordy Lopez Garcia, Viridiana Neri, and Anne Shiu, SIAM J. Appl. Dyn. Syst. 25 (2026), no. 1, 304-350, Section 4.1, Conjecture 4.6 (arXiv:2412.05283v3, p. 24)",
+    "result_type": "disproof_counterexample",
+    "assurance": "written_reviewed",
+    "subject_area": "92 Biology and other natural sciences",
+    "subject": "Linear compartmental models",
+    "importance_tier": "A",
+    "importance_reason": "Completely settles Conjecture 4.6 of Ahmed et al. (SIADS 2026) by proving an exact necessary-and-sufficient dichotomy across all single-input, single-output leak-interlacing directed-cycle models, disproving the unique single-leak family Leak = {p} and proving all remaining cases.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "Conjecture 4.6 is settled completely across all single-input, single-output directed-cycle models. Determining the full irreducible decomposition and codimension-one purity of the singular locus for rectangular Jacobians (2 <= p <= n - 1), as well as extending the hyperplane dichotomy to multi-input and multi-output directed cycles, remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "linear compartmental models, structural identifiability, directed-cycle models, singular locus, leak-interlacing, Vandermonde determinant, Jacobian nullvectors",
+    "references": [
+      {
+        "label": "Ahmed et al. (2026), Identifiability of directed-cycle and catenary linear compartmental models, SIAM J. Appl. Dyn. Syst. 25(1), 304-350",
+        "url": "https://doi.org/10.1137/25M1728636"
+      },
+      {
+        "label": "Ahmed et al. (2025), arXiv:2412.05283v3, Section 4.1, Conjecture 4.6, p. 24",
+        "url": "https://arxiv.org/pdf/2412.05283v3#page=24"
+      },
+      {
+        "label": "Gross, Meshkat, and Shiu (2022), Identifiability of linear compartmental models: the singular locus, Adv. in Appl. Math. 133, 102268",
+        "url": "https://doi.org/10.1016/j.aam.2021.102268"
+      },
+      {
+        "label": "Gross, Harrington, Meshkat, and Shiu (2019), SIAM J. Appl. Math. 79(4), 1423-1447",
+        "url": "https://doi.org/10.1137/18M1204826"
+      },
+      {
+        "label": "Gerberding, Obatake, and Shiu (2022), Linear Multilinear Algebra 70(14), 2782-2803",
+        "url": "https://doi.org/10.1080/03081087.2020.1812497"
+      },
+      {
+        "label": "Bortner and Meshkat (2022), Bull. Math. Biol. 84(5), Paper No. 53",
+        "url": "https://doi.org/10.1007/s11538-022-01007-5"
+      },
+      {
+        "label": "Meshkat, Sullivant, and Eisenberg (2015), Bull. Math. Biol. 77(8), 1620-1651",
+        "url": "https://doi.org/10.1007/s11538-015-0098-0"
+      },
+      {
+        "label": "Ovchinnikov, Pogudin, and Thompson (2023), IEEE Trans. Automat. Control 68(2), 812-824",
+        "url": "https://doi.org/10.1109/TAC.2022.3145571"
+      }
+    ],
+    "files": [
+      {
+        "label": "Typeset paper (PDF)",
+        "url": "https://zenodo.org/records/25053826/files/ahmed-shiu-directed-cycle-singular-locus.pdf?download=1"
+      },
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25053826/files/ahmed-shiu-directed-cycle-singular-locus-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25053826/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "zhang-tepedelenlioglu-nonnegative-projection",
+    "title": "Sharp disproof of the Zhang-Tepedelenlioglu nonnegative projection conjecture and unconditional rescue of its peeling lemmas",
+    "date": "2026-12-10",
+    "published_at": "2026-12-10T13:31:56.411510Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25053342",
+    "summary": "The Zhang-Tepedelenlioglu nonnegative projection conjecture holds unconditionally for at most three columns and fails for every dimension from four onward, while its peeling lemmas hold unconditionally.",
+    "short_description": "The Zhang-Tepedelenlioglu nonnegative projection conjecture holds unconditionally for at most three columns and fails for every dimension from four onward, while its peeling lemmas hold unconditionally.",
+    "theorem": "Let $m \\ge n \\ge 1$ and let $G \\in \\mathbb{R}_{\\ge 0}^{m \\times n}$ have linearly independent columns. For $n \\le 3$, Conjecture 1 of Zhang and Tepedelenlioğlu (2014) holds unconditionally: at least one column $g_*$ of $G$ has nonnegative unconstrained least-squares projection $\\hat{x} = \\arg\\min_x \\|g_* - G_* x\\|_2^2 \\ge 0$ onto the remaining $n - 1$ columns. For every integer $n \\ge 4$, Conjecture 1 is false, with closed-form counterexamples across unimodular integer matrices, strictly positive matrices, doubly stochastic circulant matrices $W_n^{(\\alpha)} = \\alpha I_n + (1 - \\alpha) C_n$, and genuine $n^2 \\times n$ Shannon channel-inclusion dictionary submatrices. Nevertheless, both peeling lemmas in Appendix H of Zhang and Tepedelenlioğlu (2014) hold unconditionally for every full-column-rank real matrix $G \\in \\mathbb{R}^{m \\times n}$ and every $y \\in \\mathbb{R}_{\\ge 0}^n$ via a signal-dependent minimum-residual column selection rule, rescuing Theorem 7 after repairing a depth-s boundary termination defect in Algorithm 2.",
+    "claim_note": "Written proof audited by independent blind mathematical review and verified by 13,107 plus 3,368 exact-rational checks across independent clean-room Python suites. Human specialist peer review and Lean kernel verification remain pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof discovery, counterexample construction, exposition, and exact-arithmetic verification scripting. Independent blind mathematical review and clean-room exact rational suites (13,107 plus 3,368 checks) certified every matrix witness, closed-form inverse, sharpness bound, and algorithmic theorem. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/zhang-tepedelenlioglu-nonnegative-projection",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/pdf/1302.1484v1#page=16",
+    "sourceCredit": "Yuan Zhang and Cihan Tepedelenlioğlu, Analytical and numerical characterizations of Shannon ordering for discrete memoryless channels, IEEE Trans. Inform. Theory 60 (2014), no. 1, 72-83, Section V, Conjecture 1 (arXiv:1302.1484v1, p. 16)",
+    "result_type": "disproof_counterexample",
+    "assurance": "written_reviewed",
+    "subject_area": "94 Information and communication theory, circuits",
+    "subject": "Information theory and sparse recovery",
+    "importance_tier": "A",
+    "importance_reason": "Settles Conjecture 1 of Zhang and Tepedelenlioğlu (IEEE Trans. Inform. Theory, 2014) with an exact dimensional threshold (true for n <= 3, false for all n >= 4 including genuine channel-inclusion dictionaries) while unconditionally rescuing their Appendix H peeling lemmas and repairing Algorithm 2.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "Conjecture 1, its exact dimensional threshold (n <= 3 versus n >= 4), and the unconditional rescue of the Appendix H peeling lemmas are resolved completely. Worst-case backtracking complexity of repaired Algorithm 2 on high-dimensional channel-inclusion dictionaries and formal proof-assistant verification remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "Shannon channel ordering, discrete memoryless channels, nonnegative least squares, orthogonal matching pursuit, Schur complement, circulant matrices, Stieltjes matrices",
+    "references": [
+      {
+        "label": "Zhang and Tepedelenlioğlu (2014), IEEE Trans. Inform. Theory 60(1), 72-83",
+        "url": "https://doi.org/10.1109/TIT.2013.2284771"
+      },
+      {
+        "label": "Zhang and Tepedelenlioğlu (2013), arXiv:1302.1484v1, Section V, Conjecture 1, p. 16",
+        "url": "https://arxiv.org/pdf/1302.1484v1#page=16"
+      },
+      {
+        "label": "Zhang and Tepedelenlioğlu (2012), Proc. IEEE ISIT 2012, pp. 865-869",
+        "url": "https://doi.org/10.1109/ISIT.2012.6284684"
+      },
+      {
+        "label": "Shannon (1958), A note on a partial ordering for communication channels, Information and Control 1(4), 390-397",
+        "url": "https://doi.org/10.1016/S0019-9958(58)90239-0"
+      },
+      {
+        "label": "Blackwell (1953), Equivalent comparisons of experiments, Ann. Math. Statist. 24(2), 265-272",
+        "url": "https://doi.org/10.1214/aoms/1177729032"
+      },
+      {
+        "label": "Raginsky (2011), Proc. IEEE ISIT 2011, pp. 1220-1224",
+        "url": "https://doi.org/10.1109/ISIT.2011.6033729"
+      },
+      {
+        "label": "Tropp and Gilbert (2007), IEEE Trans. Inform. Theory 53(12), 4655-4666",
+        "url": "https://doi.org/10.1109/TIT.2007.909108"
+      },
+      {
+        "label": "Berman and Plemmons (1994), Nonnegative Matrices in the Mathematical Sciences, SIAM",
+        "url": "https://doi.org/10.1137/1.9781611971262"
+      }
+    ],
+    "files": [
+      {
+        "label": "Typeset paper (PDF)",
+        "url": "https://zenodo.org/records/25053342/files/zhang-tepedelenlioglu-nonnegative-projection.pdf?download=1"
+      },
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25053342/files/zhang-tepedelenlioglu-nonnegative-projection-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25053342/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "readdy-moduli-space-hilbert-asymptotics",
+    "title": "Exact polynomiality and disproof of Readdy's conjecture on the Hilbert series of the moduli space Mbar(0,n)",
+    "date": "2026-12-10",
+    "published_at": "2026-12-10T13:27:20.390399Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25053167",
+    "summary": "Lagrange inversion and defect grading disprove Readdy's polynomiality conjecture for the Hilbert series of Mbar(0,n) for every k >= 2 and establish the exact degree-3k polynomial replacement for all k >= 0.",
+    "short_description": "Lagrange inversion and defect grading disprove Readdy's polynomiality conjecture for the Hilbert series of Mbar(0,n) for every k >= 2 and establish the exact degree-3k polynomial replacement for all k >= 0.",
+    "theorem": "Let $f_j(x) = \\sum_{i \\ge 0} \\alpha_{i,j} x^{i+2}/(i+2)!$ ($j \\ge 0$) be the diagonal exponential generating functions of the graded Hilbert series of $H^*(\\overline{\\mathcal{M}}_{0, n+3})$. For every integer $k \\ge 0$, there exists a unique bivariate polynomial $R_k(s, t) \\in \\mathbb{Q}[s, t]$ of exact total degree $3k$ such that $[x^{2s-k} e^{tx}] f_{s+t-1}(x) = (-1)^s \\frac{t^{2s+2t-2k-2}}{2^s s! t!} R_k(s, t)$ for all $s \\ge 0$, $t \\ge 1$ with $2s \\ge k$, with top homogeneous part $\\frac{1}{k!}(\\frac{2}{3} st(5s + 9t))^k$ and exact divisibility $s^{\\underline{\\lceil k/2 \\rceil}} t^k \\mid R_k(s, t)$. Consequently, the ratio $Q_k(s, t) = R_k(s, t)/(2^k s^{\\underline{k}} t^{\\underline{k}})$ in Conjecture 4.1 of Readdy (2011) agrees with a polynomial on $\\{(s, t) \\in \\mathbb{Z}^2 : s, t \\ge k\\}$ if and only if $k \\in \\{0, 1\\}$, and for every $k \\ge 2$ retains $\\lfloor 3k/2 \\rfloor - 1 \\ge 2$ non-cancelling simple pole lines; in particular, $Q_2(s, 2) = (50s^2 + 197s + 288)/18 + 11/(s - 1)$.",
+    "claim_note": "Written proof audited by independent blind mathematical review (passing with zero mathematical errors) and cross-checked over exact rational arithmetic across eight independent clean-room verification suites. Human specialist peer review and Lean kernel verification remain pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof discovery, exposition, and exact-arithmetic verification scripting. Independent blind mathematical review confirmed all proofs with zero mathematical errors, and eight independent clean-room exact-rational verification suites cross-checked every formula and numerical table. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/readdy-moduli-space-hilbert-asymptotics",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/pdf/1009.4938v2#page=13",
+    "sourceCredit": "Margaret A. Readdy, Enumerative and asymptotic analysis of a moduli space, Adv. in Appl. Math. 47 (2011), no. 3, 575-588, Section 4, Conjecture 4.1, Eq. (4.1) (arXiv:1009.4938v2, p. 13)",
+    "result_type": "disproof_counterexample",
+    "assurance": "written_reviewed",
+    "subject_area": "14 Algebraic geometry",
+    "subject": "Moduli spaces and algebraic combinatorics",
+    "importance_tier": "A",
+    "importance_reason": "Completely resolves Conjecture 4.1 of Readdy (Adv. in Appl. Math., 2011) on the cohomology Hilbert series of Mbar(0,n) by proving an exact degree-3k polynomial replacement theorem for all k >= 0 and refuting polynomiality of Q_k(s, t) for every k >= 2 via explicit non-cancelling pole lines.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "Conjecture 4.1 of Readdy (2011) and its exact degree-3k polynomial replacement are resolved completely for all k >= 0. Direct combinatorial interpretation of the coefficients of R_k(s, t) in terms of rooted trees or intersection numbers on Mbar(0,n) and formal proof-assistant verification remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "moduli space of pointed curves, Hilbert series, Lagrange inversion, exponential polynomials, Readdy conjecture",
+    "references": [
+      {
+        "label": "Readdy (2011), Enumerative and asymptotic analysis of a moduli space, Adv. in Appl. Math. 47(3), 575-588, Conjecture 4.1",
+        "url": "https://doi.org/10.1016/j.aam.2010.12.001"
+      },
+      {
+        "label": "Readdy (2010), arXiv:1009.4938v2, Section 4, Conjecture 4.1, p. 13",
+        "url": "https://arxiv.org/pdf/1009.4938v2#page=13"
+      },
+      {
+        "label": "Keel (1992), Intersection theory of moduli space of stable n-pointed curves of genus zero, Trans. Amer. Math. Soc. 330(2), 545-574",
+        "url": "https://doi.org/10.1090/S0002-9947-1992-1034665-0"
+      },
+      {
+        "label": "Manin (1995), Generating functions in algebraic geometry and sums over trees, arXiv:alg-geom/9407005",
+        "url": "https://arxiv.org/abs/alg-geom/9407005"
+      },
+      {
+        "label": "Kontsevich and Manin (1994), Comm. Math. Phys. 164(3), 525-562",
+        "url": "https://doi.org/10.1007/BF02101490"
+      },
+      {
+        "label": "Kontsevich and Manin (1996), Invent. Math. 124, 313-339",
+        "url": "https://doi.org/10.1007/s002220050055"
+      },
+      {
+        "label": "Deligne and Mumford (1969), Publ. Math. Inst. Hautes Études Sci. 36, 75-109",
+        "url": "https://doi.org/10.1007/BF02684599"
+      },
+      {
+        "label": "Knudsen (1983), Math. Scand. 52, 161-199",
+        "url": "https://doi.org/10.7146/math.scand.a-12001"
+      },
+      {
+        "label": "Corless, Gonnet, Hare, Jeffrey, and Knuth (1996), On the Lambert W function, Adv. Comput. Math. 5, 329-359",
+        "url": "https://doi.org/10.1007/BF02124750"
+      },
+      {
+        "label": "Flajolet and Odlyzko (1990), Singularity analysis of generating functions, SIAM J. Discrete Math. 3(2), 216-240",
+        "url": "https://doi.org/10.1137/0403019"
+      }
+    ],
+    "files": [
+      {
+        "label": "Typeset paper (PDF)",
+        "url": "https://zenodo.org/records/25053167/files/readdy-moduli-space-hilbert-asymptotics.pdf?download=1"
+      },
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25053167/files/readdy-moduli-space-hilbert-asymptotics-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25053167/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
     "slug": "alfran-simpson-tuffley-hypercube-edge-slide-connectivity",
     "title": "Hypercube edge-slide graphs are connected exactly for irreducible or quasi-irreducible signatures",
     "date": "2026-12-09",

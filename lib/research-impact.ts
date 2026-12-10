@@ -70,6 +70,13 @@ export const MAJOR_SLUGS = new Set<string>([
   "constantinescu-elkind-scg-laminar-tilings",
   "drumond-terra-cunha-finite-time-disentanglement",
   "alfran-simpson-tuffley-hypercube-edge-slide-connectivity",
+  "czabarka-dossou-olory-szekely-wagner-dary-tree-inducibility",
+  "brak-moore-five-parameter-asep-bimoment-ldu",
+  "chen-zwicker-ef1-graph-spectrum",
+  "chen-li-zhu-aklt-projector-spectral-bound",
+  "ahmed-shiu-directed-cycle-singular-locus",
+  "zhang-tepedelenlioglu-nonnegative-projection",
+  "readdy-moduli-space-hilbert-asymptotics",
 ]);
 
 /**
@@ -197,6 +204,8 @@ export const LEAN4_VERIFIED_SLUGS = new Set<string>([
   "zaremba-seven-exponent-45",
   "wooltorton-brown-colbeck-mabk-randomness",
   "baseilhac-gainutdinov-lemarthe-q-onsager-universal-k",
+  "czabarka-dossou-olory-szekely-wagner-dary-tree-inducibility",
+  "chen-zwicker-ef1-graph-spectrum",
 ]);
 
 /** Results independently audited across all three model families (OpenAI + Google + Anthropic). */
@@ -219,6 +228,8 @@ export const PHYSICS_SLUGS = new Set<string>([
   "shigechi-two-boundary-tl-ground-state",
   "degier-pyatov-tl-qkz-separation",
   "drumond-terra-cunha-finite-time-disentanglement",
+  "brak-moore-five-parameter-asep-bimoment-ldu",
+  "chen-li-zhu-aklt-projector-spectral-bound",
 ]);
 
 export const BIOLOGY_SLUGS = new Set<string>([
@@ -229,6 +240,8 @@ export const BIOLOGY_SLUGS = new Set<string>([
   "kaufman-soule-crnt-multistationarity",
   "banaji-fully-open-crn-no-imaginary-eigenvalues",
   "joshi-shiu-crnt-nondegeneracy",
+  "czabarka-dossou-olory-szekely-wagner-dary-tree-inducibility",
+  "ahmed-shiu-directed-cycle-singular-locus",
 ]);
 
 export const CS_SLUGS = new Set<string>([
@@ -249,6 +262,8 @@ export const CS_SLUGS = new Set<string>([
   "six-state-threshold-13-alphabet-bounds",
   "grunbaum-yaakobi-regular-coverage-stage-2",
   "constantinescu-elkind-scg-laminar-tilings",
+  "chen-zwicker-ef1-graph-spectrum",
+  "zhang-tepedelenlioglu-nonnegative-projection",
 ]);
 
 export type ImpactClassifiable = {
