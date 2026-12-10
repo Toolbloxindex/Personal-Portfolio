@@ -217,6 +217,9 @@ export const LEAN4_VERIFIED_SLUGS = new Set<string>([
   "freixas-kurz-nakamura-number-types-bound",
   "matsui-multistate-asep-positivity-tasep",
   "brak-moore-five-parameter-asep-bimoment-ldu",
+  "crawford-kahrl-gedeon-genetic-network-distinguishability",
+  "ahmed-shiu-directed-cycle-singular-locus",
+  "readdy-moduli-space-hilbert-asymptotics",
 ]);
 
 /** Results independently audited across all three model families (OpenAI + Google + Anthropic). */

@@ -120,28 +120,29 @@ const papers: ResearchPaper[] = [
     "title": "Quantitative Resolution of the Crawford-Kahrl-Nerem-Cummins-Gedeon Conjecture on Expected Distinguishability under Vertex Duplication",
     "date": "2026-12-10",
     "published_at": "2026-12-10T15:01:05.618616Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25058802",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25066872",
+    "previousDoi": "10.5281/zenodo.25058802",
     "summary": "Counterexamples show variable empirical edge-label frequencies can collapse expected distinguishability, yet for n >= 74 an exponentially overwhelming fraction of all networks obey Conjecture 4.15 pointwise.",
     "short_description": "Counterexamples show variable empirical edge-label frequencies can collapse expected distinguishability, yet for n >= 74 an exponentially overwhelming fraction of all networks obey Conjecture 4.15 pointwise.",
     "theorem": "Let $\\mathtt{D}(G)$ denote the ancestral distinguishability of an $n$-vertex edge-labeled graph $G$ over a finite alphabet $L$ of size $q \\ge 2$, and let $\\langle \\mathtt{D}(G) \\rangle$ denote its expectation under empirical i.i.d. edge relabeling with label distribution $p_G$. First, unlike fixed-probability monotonicity (Lemma B.1), variable-$p_G$ monotonicity fails already on four-vertex undirected and directed paw graphs ($215/128 \\to 209/125$, drop $-123/16000$), fails from perfectly balanced binary label frequencies on $K_6 \\sqcup K_{1,45} \\sqcup 30 K_2$ ($84115/16384 > 2636516/531441$), and triggers both unbounded additive drops ($\\to -\\infty$) and multiplicative collapse ($\\to 0$) along the balanced bipartite family $K_{2^r, r} \\sqcup K_{1, r 2^r}$. Second, across all eight graph models (labeled and unlabeled, undirected and directed, loopless and looped) and every finite alphabet size $q \\ge 2$, for every $n \\ge 74$ the failing fractions obey $1 - |\\mathcal{U}_n|/|\\mathcal{G}_n| \\le B_{\\mathrm{lab}}(n, q) = O(n^2 e^{-c_q n})$ and $1 - |\\widetilde{\\mathcal{U}}_n|/|\\widetilde{\\mathcal{G}}_n| \\le B_{\\mathrm{lab}}(n, q) + 2 n^2 (q + 1)^{-(n-2)/2}$, with every graph in the certified $1 - O(n^2 e^{-c_q n})$ subset satisfying the stronger pointwise inequalities $\\langle \\mathtt{D}(D_d(G)) \\rangle > n \\ge \\langle \\mathtt{D}(G) \\rangle$ and $\\Delta(D_d(G)) < \\Delta(G)$ for every vertex $d \\in V$, resolving Conjecture 4.15 of Crawford-Kahrl, Nerem, Cummins, and Gedeon (2022).",
-    "claim_note": "Written probabilistic and combinatorial proof audited by independent blind hostile mathematical review and verified by exact rational and integer arithmetic in a clean-room Python suite (7,611 small-order census checks, 32,768 exact K_6 relabelings, 12,312 edge-disjointness checks, 23,624 Burnside orbit checks, and 9,600 random n = 60 duplications). Independent human specialist peer review and Lean kernel verification remain pending.",
-    "aiUse": "AI mathematical reasoning tools assisted with counterexample discovery, proof construction, exposition, and exact-arithmetic verification scripting. Independent blind hostile mathematical review and a self-contained exact-arithmetic Python suite audited every theorem, counterexample, finite-n threshold, and Burnside bound. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "claim_note": "Formally verified end-to-end in Lean 4.33.1 against Mathlib (10,160 library lines across 7 files plus 232 audit lines, zero sorry, zero warnings under -DwarningAsError=true, strictly standard axioms [propext, Classical.choice, Quot.sound] across all 44 exported declarations, 95.37s clean rebuild, with 55-line STATEMENT_CHECK.md): proves CKNCG Corollary 4.12, Theorem 1(a)-(c) (4-vertex paw and 3-vertex looped decreases, balanced K_6 disjoint-union witness via algebraic partition-lattice Mobius inversion, and bipartite additive and multiplicative collapse), Lemmas 1-8 and Propositions 1-2 (pairwise edge-disjointness, vertex-deletion alteration, finite Bernoulli-MGF Hoeffding concentration, collision-probability stability, sharp n >= 74 threshold, and Burnside slot-orbit asymmetry bound), Theorem 2 across all 8 graph models and every alphabet q >= 2, Corollary 1 pointwise deviation decrease, and all non-vacuity controls. Also audited by independent blind hostile mathematical review and cross-checked by exact rational and integer arithmetic in a clean-room Python suite (7,611 small-order census checks, 32,768 exact K_6 relabelings, 12,312 edge-disjointness checks, 23,624 Burnside orbit checks, and 9,600 random n = 60 duplications). Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with counterexample discovery, proof construction, exposition, exact-arithmetic verification scripting, and end-to-end Lean 4.33.1 formalization (10,160 library lines across 7 files plus 232 audit lines, zero sorry, 44/44 standard axioms). Independent blind hostile mathematical review, a self-contained exact-arithmetic Python suite, and Lean 4 kernel checking certified every headline theorem, counterexample, finite-n threshold, Burnside bound, and non-vacuity control. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
     "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/crawford-kahrl-gedeon-genetic-network-distinguishability",
     "source": "arxiv",
     "source_url": "https://arxiv.org/abs/2107.12352v1",
-    "sourceCredit": "Peter Crawford-Kahrl, Robert R. Nerem, Bree Cummins, and Tomas Gedeon, Genetic networks encode secrets of their past, J. Theor. Biol. 541 (2022), 111092, Section 4.4, Conjecture 4.15, Eq. (8) (arXiv:2107.12352v1, p. 9)",
+    "sourceCredit": "Peter Crawford-Kahrl, Robert R. Nerem, Bree Cummins, and Tomas Gedeon, Genetic networks encode secrets of their past, J. Theor. Biol. 541 (2022), 111092, Section 4.4, Conjecture 4.15, Eq. (8) (doi:10.1016/j.jtbi.2022.111092, arXiv:2107.12352v1, p. 9)",
     "result_type": "proof_of_conjecture",
-    "assurance": "written_reviewed",
+    "assurance": "lean_full",
     "subject_area": "92 Biology and other natural sciences",
     "subject": "Systems biology and genetic network evolution",
     "importance_tier": "A",
-    "importance_reason": "Completely and quantitatively resolves Conjecture 4.15 of Crawford-Kahrl, Nerem, Cummins, and Gedeon (J. Theor. Biol. 541, 2022) across all eight graph models and every finite alphabet size q >= 2 with explicit finite-n threshold n >= 74 and stronger pointwise monotonicity, while establishing unbounded variable-p_G monotonicity collapse.",
+    "importance_reason": "Completely and quantitatively resolves Conjecture 4.15 of Crawford-Kahrl, Nerem, Cummins, and Gedeon (J. Theor. Biol. 541, 2022) across all eight graph models and every finite alphabet size q >= 2 with explicit finite-n threshold n >= 74 and stronger pointwise monotonicity, while establishing unbounded variable-p_G monotonicity collapse, with full end-to-end Lean 4 verification.",
     "scope": "full",
     "status_before": "conjecture",
-    "remainsOpen": "Conjecture 4.15 is completely resolved across all eight uniform graph models and every finite alphabet q >= 2. Extending the quantitative concentration bounds to sparse biological network ensembles with bounded average degree or heavy-tailed degree distributions, as well as formal proof-assistant verification, remains open.",
+    "remainsOpen": "Conjecture 4.15, together with end-to-end Lean 4 kernel verification across all eight uniform graph models and every finite alphabet q >= 2, is completely resolved. Extending the quantitative concentration bounds to sparse biological network ensembles with bounded average degree or heavy-tailed degree distributions remains open.",
     "proofSource": "paper.tex",
-    "keywords": "genetic regulatory networks, gene duplication, ancestral distinguishability, expected distinguishability, distinguishability deviation, vertex duplication, random edge-labeled graphs, Hoeffding concentration, Burnside asymmetry, systems biology",
+    "keywords": "genetic regulatory networks, gene duplication, ancestral distinguishability, expected distinguishability, distinguishability deviation, vertex duplication, random edge-labeled graphs, Hoeffding concentration, Burnside asymmetry, systems biology, Lean 4",
     "references": [
       {
         "label": "Crawford-Kahrl, Nerem, Cummins, and Gedeon (2022), Genetic networks encode secrets of their past, J. Theor. Biol. 541, 111092, Conjecture 4.15",
@@ -175,15 +176,23 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Typeset paper (PDF)",
-        "url": "https://zenodo.org/records/25058802/files/crawford-kahrl-gedeon-genetic-network-distinguishability.pdf?download=1"
+        "url": "https://zenodo.org/records/25066872/files/crawford-kahrl-gedeon-genetic-network-distinguishability.pdf?download=1"
       },
       {
         "label": "LaTeX sources and verification suite",
-        "url": "https://zenodo.org/records/25058802/files/crawford-kahrl-gedeon-genetic-network-distinguishability-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25066872/files/crawford-kahrl-gedeon-genetic-network-distinguishability-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Lean 4 verification",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/crawford-kahrl-gedeon-genetic-network-distinguishability/verify/lean4"
+      },
+      {
+        "label": "Statement check",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/crawford-kahrl-gedeon-genetic-network-distinguishability/verify/lean4/STATEMENT_CHECK.md"
       },
       {
         "label": "Record metadata (JSON)",
-        "url": "https://zenodo.org/records/25058802/files/metadata.json?download=1"
+        "url": "https://zenodo.org/records/25066872/files/metadata.json?download=1"
       }
     ]
   },
@@ -660,28 +669,29 @@ const papers: ResearchPaper[] = [
     "title": "Singular-locus hyperplanes of directed-cycle linear compartmental models: disproof and complete dichotomy",
     "date": "2026-12-10",
     "published_at": "2026-12-10T13:39:36.169870Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25053826",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25068397",
+    "previousDoi": "10.5281/zenodo.25053826",
     "summary": "A sharp dichotomy settles Conjecture 4.6 for directed-cycle compartmental models: the predicted singular-locus hyperplanes hold if and only if a leak strictly precedes the output compartment.",
     "short_description": "A sharp dichotomy settles Conjecture 4.6 for directed-cycle compartmental models: the predicted singular-locus hyperplanes hold if and only if a leak strictly precedes the output compartment.",
     "theorem": "Let $n \\ge 3$, $1 \\le p \\le n$, and let $\\mathcal{M} = (G, \\{1\\}, \\{p\\}, \\mathrm{Leak})$ be a leak-interlacing $n$-compartment directed-cycle linear compartmental model with singular locus $\\mathcal{S}_{\\mathcal{M}} \\subseteq \\mathbb{R}^{n + |\\mathrm{Leak}|}$. For $a \\in [p-1] \\setminus \\mathrm{Leak}$ and $\\ell \\in \\mathrm{Leak} \\cap [p]$, let $H_{a,\\ell} = \\{k_{\\ell+1,\\ell} + k_{0\\ell} = k_{a+1,a}\\}$. If $2 \\le p \\le n$ and $\\mathrm{Leak} = \\{p\\}$, then $H_{a,p} \\not\\subseteq \\mathcal{S}_{\\mathcal{M}}$ for every $a \\in [p-1]$, disproving Conjecture 4.6 of Ahmed et al. (2026) via an exact signed Vandermonde-Lagrange maximal Jacobian minor. Conversely, if $\\mathrm{Leak} \\cap [p-1] \\ne \\varnothing$, then $H_{a,\\ell} \\subseteq \\mathcal{S}_{\\mathcal{M}}$ for every valid $(a, \\ell)$, certified by explicit polynomial Jacobian nullvectors. At $p = n$, the complete singular locus of every single-leak model contains an irreducible real nonlinear hypersurface for all $n \\ge 4$.",
-    "claim_note": "Written algebraic proof audited by independent blind mathematical review and verified by 1,158 exact rational checks together with symbolic Groebner saturation checks. Human specialist peer review and Lean kernel verification remain pending.",
-    "aiUse": "AI mathematical reasoning tools assisted with proof exploration, exact-arithmetic verification scripting, and manuscript exposition. Independent blind mathematical review, clean-room exact rational verification (1,158 checks), and symbolic Groebner saturation audited every algebraic identity and boundary case. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "claim_note": "Formally verified end-to-end in Lean 4.33.1 against Mathlib (3,714 library lines across 7 files plus 196 audit lines, zero sorry, zero warnings under -DwarningAsError=true, strictly standard axioms [propext, Classical.choice, Quot.sound] across all 36 exported declarations, 45.96s clean rebuild, with 58-line STATEMENT_CHECK.md): proves all four anti-loophole bridges (characteristic polynomial of the compartmental matrix, analytic derivative match, rank-deficiency nullvector equivalence, and GLI implies leak-interlacing), Theorem 1.1(a) (full disproof for Leak = {p} with strictly positive integer witness and principal Zariski-openness), Theorem 1.1(b) (3-column, 4-column, and 2-column boundary Jacobian nullvectors whenever Leak intersects [p-1]), Theorem 1.1(c) (exact Leak intersects [p-1] dichotomy), Theorem 1.2(a)-(c) (division-free signed Vandermonde-Lagrange minor factorization over Z[theta], H_{a,p} specialization, irreducibility of P_m over C for all m >= 2, and exact singular locus at p = n), and all concrete non-vacuity controls. Also audited by independent blind mathematical review and cross-checked by 1,158 exact rational checks together with symbolic Groebner saturation checks. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof exploration, exact-arithmetic verification scripting, manuscript exposition, and end-to-end Lean 4.33.1 formalization (3,714 library lines across 7 files plus 196 audit lines, zero sorry, 36/36 standard axioms). Independent blind mathematical review, clean-room exact rational verification (1,158 checks), symbolic Groebner saturation, and Lean 4 kernel checking certified every headline theorem, minor factorization, irreducibility proof, nullvector, and non-vacuity control. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
     "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/ahmed-shiu-directed-cycle-singular-locus",
     "source": "arxiv",
     "source_url": "https://arxiv.org/pdf/2412.05283v3#page=24",
-    "sourceCredit": "Saber Ahmed, Natasha Crepeau, Paul R. Dessauer Jr., Alexis Edozie, Odalys Garcia-Lopez, Tanisha Grimsley, Jordy Lopez Garcia, Viridiana Neri, and Anne Shiu, SIAM J. Appl. Dyn. Syst. 25 (2026), no. 1, 304-350, Section 4.1, Conjecture 4.6 (arXiv:2412.05283v3, p. 24)",
+    "sourceCredit": "Saber Ahmed, Natasha Crepeau, Paul R. Dessauer Jr., Alexis Edozie, Odalys Garcia-Lopez, Tanisha Grimsley, Jordy Lopez Garcia, Viridiana Neri, and Anne Shiu, Identifiability of directed-cycle and catenary linear compartmental models, SIAM J. Appl. Dyn. Syst. 25(1) (2026), 304-350, Section 4.1, Conjecture 4.6 (doi:10.1137/25M1728636, arXiv:2412.05283v3, p. 24)",
     "result_type": "disproof_counterexample",
-    "assurance": "written_reviewed",
+    "assurance": "lean_full",
     "subject_area": "92 Biology and other natural sciences",
     "subject": "Linear compartmental models",
     "importance_tier": "A",
-    "importance_reason": "Completely settles Conjecture 4.6 of Ahmed et al. (SIADS 2026) by proving an exact necessary-and-sufficient dichotomy across all single-input, single-output leak-interlacing directed-cycle models, disproving the unique single-leak family Leak = {p} and proving all remaining cases.",
+    "importance_reason": "Completely settles Conjecture 4.6 of Ahmed et al. (SIADS 2026) by proving an exact necessary-and-sufficient dichotomy across all single-input, single-output leak-interlacing directed-cycle models, disproving the unique single-leak family Leak = {p} and proving all remaining cases, with full end-to-end Lean 4 verification.",
     "scope": "full",
     "status_before": "conjecture",
-    "remainsOpen": "Conjecture 4.6 is settled completely across all single-input, single-output directed-cycle models. Determining the full irreducible decomposition and codimension-one purity of the singular locus for rectangular Jacobians (2 <= p <= n - 1), as well as extending the hyperplane dichotomy to multi-input and multi-output directed cycles, remains open.",
+    "remainsOpen": "Conjecture 4.6, together with end-to-end Lean 4 kernel verification of the complete dichotomy, signed minor factorization, and irreducibility of P_m over C, is settled completely across all single-input, single-output directed-cycle models. Determining the full irreducible decomposition and codimension-one purity of the singular locus for rectangular Jacobians (2 <= p <= n - 1), as well as extending the hyperplane dichotomy to multi-input and multi-output directed cycles, remains open.",
     "proofSource": "paper.tex",
-    "keywords": "linear compartmental models, structural identifiability, directed-cycle models, singular locus, leak-interlacing, Vandermonde determinant, Jacobian nullvectors",
+    "keywords": "linear compartmental models, structural identifiability, directed-cycle models, singular locus, leak-interlacing, Vandermonde determinant, Jacobian nullvectors, Lean 4",
     "references": [
       {
         "label": "Ahmed et al. (2026), Identifiability of directed-cycle and catenary linear compartmental models, SIAM J. Appl. Dyn. Syst. 25(1), 304-350",
@@ -719,15 +729,23 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Typeset paper (PDF)",
-        "url": "https://zenodo.org/records/25053826/files/ahmed-shiu-directed-cycle-singular-locus.pdf?download=1"
+        "url": "https://zenodo.org/records/25068397/files/ahmed-shiu-directed-cycle-singular-locus.pdf?download=1"
       },
       {
         "label": "LaTeX sources and verification suite",
-        "url": "https://zenodo.org/records/25053826/files/ahmed-shiu-directed-cycle-singular-locus-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25068397/files/ahmed-shiu-directed-cycle-singular-locus-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Lean 4 verification",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/ahmed-shiu-directed-cycle-singular-locus/verify/lean4"
+      },
+      {
+        "label": "Statement check",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/ahmed-shiu-directed-cycle-singular-locus/verify/lean4/STATEMENT_CHECK.md"
       },
       {
         "label": "Record metadata (JSON)",
-        "url": "https://zenodo.org/records/25053826/files/metadata.json?download=1"
+        "url": "https://zenodo.org/records/25068397/files/metadata.json?download=1"
       }
     ]
   },
@@ -821,28 +839,29 @@ const papers: ResearchPaper[] = [
     "title": "Exact polynomiality and disproof of Readdy's conjecture on the Hilbert series of the moduli space Mbar(0,n)",
     "date": "2026-12-10",
     "published_at": "2026-12-10T13:27:20.390399Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25053167",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25068635",
+    "previousDoi": "10.5281/zenodo.25053167",
     "summary": "Lagrange inversion and defect grading disprove Readdy's polynomiality conjecture for the Hilbert series of Mbar(0,n) for every k >= 2 and establish the exact degree-3k polynomial replacement for all k >= 0.",
     "short_description": "Lagrange inversion and defect grading disprove Readdy's polynomiality conjecture for the Hilbert series of Mbar(0,n) for every k >= 2 and establish the exact degree-3k polynomial replacement for all k >= 0.",
     "theorem": "Let $f_j(x) = \\sum_{i \\ge 0} \\alpha_{i,j} x^{i+2}/(i+2)!$ ($j \\ge 0$) be the diagonal exponential generating functions of the graded Hilbert series of $H^*(\\overline{\\mathcal{M}}_{0, n+3})$. For every integer $k \\ge 0$, there exists a unique bivariate polynomial $R_k(s, t) \\in \\mathbb{Q}[s, t]$ of exact total degree $3k$ such that $[x^{2s-k} e^{tx}] f_{s+t-1}(x) = (-1)^s \\frac{t^{2s+2t-2k-2}}{2^s s! t!} R_k(s, t)$ for all $s \\ge 0$, $t \\ge 1$ with $2s \\ge k$, with top homogeneous part $\\frac{1}{k!}(\\frac{2}{3} st(5s + 9t))^k$ and exact divisibility $s^{\\underline{\\lceil k/2 \\rceil}} t^k \\mid R_k(s, t)$. Consequently, the ratio $Q_k(s, t) = R_k(s, t)/(2^k s^{\\underline{k}} t^{\\underline{k}})$ in Conjecture 4.1 of Readdy (2011) agrees with a polynomial on $\\{(s, t) \\in \\mathbb{Z}^2 : s, t \\ge k\\}$ if and only if $k \\in \\{0, 1\\}$, and for every $k \\ge 2$ retains $\\lfloor 3k/2 \\rfloor - 1 \\ge 2$ non-cancelling simple pole lines; in particular, $Q_2(s, 2) = (50s^2 + 197s + 288)/18 + 11/(s - 1)$.",
-    "claim_note": "Written proof audited by independent blind mathematical review (passing with zero mathematical errors) and cross-checked over exact rational arithmetic across eight independent clean-room verification suites. Human specialist peer review and Lean kernel verification remain pending.",
-    "aiUse": "AI mathematical reasoning tools assisted with proof discovery, exposition, and exact-arithmetic verification scripting. Independent blind mathematical review confirmed all proofs with zero mathematical errors, and eight independent clean-room exact-rational verification suites cross-checked every formula and numerical table. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "claim_note": "Formally verified end-to-end in Lean 4.33.1 against Mathlib (8,228 library lines across 10 files plus 65 audit lines, zero sorry, zero warnings under -DwarningAsError=true, strictly standard axioms [propext, Classical.choice, Quot.sound] across all 46 exported declarations, 72.54s clean rebuild, with 50-line STATEMENT_CHECK.md): proves the symmetrized Keel recursion and Readdy Lemma 2.3, exponential-polynomial algebraic injectivity, formal Lagrange-Burmann inversion, the quasilinear PDE and formal implicit curve W^u - u^2 W = A, defect grading and master finite sum R_k(s, t), the Positive Replacement Theorem (uniqueness, exact total degree 3k, top homogeneous component, falling-factorial divisibility by s^(ceil(k/2)) t^k, and leading [s^{2k}]/[t^{2k}] coefficients), explicit closed forms for k = 0, 1, 2, partial-fraction pole decomposition along t = 2 and the infinite prime-pole theorem, non-divisibility on all floor(3k/2) - 1 pole lines, complete disproof of Conjecture 4.1 (even without degree restriction) for every k >= 2, the exact k in {0, 1} dichotomy, and Table 1-2 non-vacuity controls. Also audited by independent blind mathematical review (passing with zero mathematical errors) and cross-checked over exact rational arithmetic across eight independent clean-room verification suites. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof discovery, exposition, exact-arithmetic verification scripting, and end-to-end Lean 4.33.1 formalization (8,228 library lines across 10 files plus 65 audit lines, zero sorry, 46/46 standard axioms). Independent blind mathematical review confirmed all proofs with zero mathematical errors, eight independent clean-room exact-rational verification suites cross-checked every formula and numerical table, and Lean 4 kernel checking certified every headline theorem, pole witness, and non-vacuity control. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
     "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/readdy-moduli-space-hilbert-asymptotics",
     "source": "arxiv",
     "source_url": "https://arxiv.org/pdf/1009.4938v2#page=13",
-    "sourceCredit": "Margaret A. Readdy, Enumerative and asymptotic analysis of a moduli space, Adv. in Appl. Math. 47 (2011), no. 3, 575-588, Section 4, Conjecture 4.1, Eq. (4.1) (arXiv:1009.4938v2, p. 13)",
+    "sourceCredit": "M. A. Readdy, Enumerative and asymptotic analysis of a moduli space, Adv. in Appl. Math. 47(3) (2011), 575-588, Section 4, Conjecture 4.1, Eq. (4.1) (doi:10.1016/j.aam.2010.12.001, arXiv:1009.4938v2, p. 13)",
     "result_type": "disproof_counterexample",
-    "assurance": "written_reviewed",
+    "assurance": "lean_full",
     "subject_area": "14 Algebraic geometry",
     "subject": "Moduli spaces and algebraic combinatorics",
     "importance_tier": "A",
-    "importance_reason": "Completely resolves Conjecture 4.1 of Readdy (Adv. in Appl. Math., 2011) on the cohomology Hilbert series of Mbar(0,n) by proving an exact degree-3k polynomial replacement theorem for all k >= 0 and refuting polynomiality of Q_k(s, t) for every k >= 2 via explicit non-cancelling pole lines.",
+    "importance_reason": "Completely resolves Conjecture 4.1 of Readdy (Adv. in Appl. Math., 2011) on the cohomology Hilbert series of Mbar(0,n) by proving an exact degree-3k polynomial replacement theorem for all k >= 0 and refuting polynomiality of Q_k(s, t) for every k >= 2 via explicit non-cancelling pole lines, with full end-to-end Lean 4 verification.",
     "scope": "full",
     "status_before": "conjecture",
-    "remainsOpen": "Conjecture 4.1 of Readdy (2011) and its exact degree-3k polynomial replacement are resolved completely for all k >= 0. Direct combinatorial interpretation of the coefficients of R_k(s, t) in terms of rooted trees or intersection numbers on Mbar(0,n) and formal proof-assistant verification remain open.",
+    "remainsOpen": "Conjecture 4.1 of Readdy (2011) and its exact degree-3k polynomial replacement, together with end-to-end Lean 4 kernel verification for all k >= 0, are resolved completely. Direct combinatorial interpretation of the coefficients of R_k(s, t) in terms of rooted trees or intersection numbers on Mbar(0,n) remains open.",
     "proofSource": "paper.tex",
-    "keywords": "moduli space of pointed curves, Hilbert series, Lagrange inversion, exponential polynomials, Readdy conjecture",
+    "keywords": "moduli space of pointed curves, Hilbert series, Lagrange inversion, exponential polynomials, Readdy conjecture, Lean 4",
     "references": [
       {
         "label": "Readdy (2011), Enumerative and asymptotic analysis of a moduli space, Adv. in Appl. Math. 47(3), 575-588, Conjecture 4.1",
@@ -888,15 +907,23 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Typeset paper (PDF)",
-        "url": "https://zenodo.org/records/25053167/files/readdy-moduli-space-hilbert-asymptotics.pdf?download=1"
+        "url": "https://zenodo.org/records/25068635/files/readdy-moduli-space-hilbert-asymptotics.pdf?download=1"
       },
       {
         "label": "LaTeX sources and verification suite",
-        "url": "https://zenodo.org/records/25053167/files/readdy-moduli-space-hilbert-asymptotics-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25068635/files/readdy-moduli-space-hilbert-asymptotics-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Lean 4 verification",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/readdy-moduli-space-hilbert-asymptotics/verify/lean4"
+      },
+      {
+        "label": "Statement check",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/readdy-moduli-space-hilbert-asymptotics/verify/lean4/STATEMENT_CHECK.md"
       },
       {
         "label": "Record metadata (JSON)",
-        "url": "https://zenodo.org/records/25053167/files/metadata.json?download=1"
+        "url": "https://zenodo.org/records/25068635/files/metadata.json?download=1"
       }
     ]
   },
