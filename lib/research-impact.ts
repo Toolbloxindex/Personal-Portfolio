@@ -62,6 +62,8 @@ export const MAJOR_SLUGS = new Set<string>([
   "bona-lackner-sagan-skew-merged-lis",
   "three-qubit-two-body-sector-lengths",
   "baseilhac-gainutdinov-lemarthe-q-onsager-universal-k",
+  "drumond-terra-cunha-finite-time-disentanglement",
+  "constantinescu-elkind-scg-laminar-tilings",
   "behrend-fischer-gangl-gog-magog-pentagons",
   "banaji-fully-open-crn-no-imaginary-eigenvalues",
   "wooltorton-brown-colbeck-mabk-randomness",
