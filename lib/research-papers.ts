@@ -183,28 +183,29 @@ const papers: ResearchPaper[] = [
     "title": "Exact maximum Nakamura numbers by player types: disproof of a conjecture of Freixas and Kurz and separation across simple game classes",
     "date": "2026-12-10",
     "published_at": "2026-12-10T14:56:47.201484Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25058561",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25063293",
+    "previousDoi": "10.5281/zenodo.25058561",
     "summary": "Maximum Nakamura numbers by player types disprove Conjecture 1 of Freixas and Kurz for all t >= 5, separate complete from general simple games at t = 7, and establish a double-logarithmic Dedekind regime.",
     "short_description": "Maximum Nakamura numbers by player types disprove Conjecture 1 of Freixas and Kurz for all t >= 5, separate complete from general simple games at t = 7, and establish a double-logarithmic Dedekind regime.",
     "theorem": "Let $\\operatorname{Nak}^{\\mathcal{T}}(n, t)$, $\\operatorname{Nak}^{\\mathcal{C}}(n, t)$, and $\\operatorname{Nak}^{\\mathcal{S}}(n, t)$ denote the maximum Nakamura number over vetoer-free weighted voting games, complete simple games, and arbitrary simple games on $n$ players with $t$ desirability equivalence classes, and set $r(t) = \\min\\{r \\in \\mathbb{Z}_{\\ge 0} : 2^r + r \\ge t\\}$. First, for every $t \\ge 5$ and $n \\ge t$ (and for $1 \\le t \\le 4$ with $n \\ge t + 1$, as no vetoer-free complete simple games exist for $n \\le t \\le 4$), $\\operatorname{Nak}^{\\mathcal{T}}(n, t) = \\operatorname{Nak}^{\\mathcal{C}}(n, t) = n - r(t) = n - \\log_2 t + O(1)$, disproving Conjecture 1 of Freixas and Kurz (2019) for every $t \\ge 5$ and $n \\ge t$ with excess $t - r(t) - 2 \\to \\infty$. Second, every vetoer-free simple game with $\\nu = n - 2$ has at most $7$ player types, yielding $\\operatorname{Nak}^{\\mathcal{T}}(n, t) = \\operatorname{Nak}^{\\mathcal{C}}(n, t) = \\operatorname{Nak}^{\\mathcal{S}}(n, t) = n - 2$ for $t \\in \\{5, 6\\}$, the exact first strict separation $\\operatorname{Nak}^{\\mathcal{T}}(n, 7) = \\operatorname{Nak}^{\\mathcal{C}}(n, 7) = n - 3 < n - 2 = \\operatorname{Nak}^{\\mathcal{S}}(n, 7)$ for all $n \\ge 7$, and $\\operatorname{Nak}^{\\mathcal{S}}(n, t) = n - 3$ for all $8 \\le t \\le 22$. Third, letting $D(k)$ denote the $k$-th Dedekind number, $D(r) - 1 + r \\le t_{\\max}^{\\mathcal{S}}(r) \\le D(2r) - 1 + 2r$ for all $r \\ge 2$, establishing the double-logarithmic asymptotic regime $\\operatorname{Nak}^{\\mathcal{S}}(n, t) = n - \\Theta(\\log_2 \\log_2 t)$.",
-    "claim_note": "Written combinatorial and order-theoretic proof audited by independent blind hostile mathematical review and verified by exact integer arithmetic in a clean-room Python suite (19 published controls, exhaustive n = 2..4 and n = 7..10 censuses, 250 bin-packing checks, 108 binary-weight instances, 41 Dedekind instances, and over 5,000 randomized and adversarial tests). Independent human specialist peer review and Lean kernel verification remain pending.",
-    "aiUse": "AI mathematical reasoning tools assisted with counterexample construction, proof development, exposition, and exact-integer verification scripting. Independent blind hostile mathematical review and a clean-room exact-integer Python verification suite audited every theorem, explicit family, and census bound. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "claim_note": "Formally verified end-to-end in Lean 4.33.1 against Mathlib (6,402 library lines across 7 modules plus 236 audit lines, zero sorry, zero warnings under -DwarningAsError=true, strictly standard axioms [propext, Classical.choice, Quot.sound] across all 40 exported declarations, 48.65s clean rebuild, with 56-line STATEMENT_CHECK.md): proves Theorems 1.1, 1.2, 1.3, Prop. 4.3, exact Nak^T = Nak^C, exact Nak^S for 5 <= t <= 22, first strict separation at t = 7, Dedekind double-log bounds, and all non-vacuity controls. Also audited by independent blind hostile mathematical review and verified by exact integer arithmetic in a clean-room Python suite (19 published controls, exhaustive n = 2..4 and n = 7..10 censuses, 250 bin-packing checks, 108 binary-weight instances, 41 Dedekind instances, and over 5,000 randomized and adversarial tests). Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with counterexample construction, proof development, exposition, exact-integer verification scripting, and end-to-end Lean 4.33.1 formalization (6,402 library lines across 7 modules plus 236 audit lines, zero sorry, 40/40 standard axioms). Independent blind hostile mathematical review, a clean-room exact-integer Python verification suite, and Lean 4 kernel checking certified every headline theorem, explicit family, and non-vacuity control. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
     "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/freixas-kurz-nakamura-number-types-bound",
     "source": "arxiv",
     "source_url": "https://arxiv.org/abs/1711.06611v3",
     "sourceCredit": "Josep Freixas and Sascha Kurz, Bounds for the Nakamura number, Soc. Choice Welf. 52 (2019), no. 4, 607-634, Section 6, Conjecture 1 and Open Problem (arXiv:1711.06611v3)",
     "result_type": "disproof_counterexample",
-    "assurance": "written_reviewed",
+    "assurance": "lean_full",
     "subject_area": "68 Computer science",
     "subject": "Social choice theory and algorithmic game theory",
     "importance_tier": "A",
-    "importance_reason": "Completely disproves Conjecture 1 of Freixas and Kurz (Soc. Choice Welf. 52, 2019) for every t >= 5 and n >= t, determines Nak^T(n, t) = Nak^C(n, t) = n - min{r >= 0 : 2^r + r >= t} across all admissible parameters, proves the exact first separation from general simple games at t = 7, and establishes the Dedekind double-logarithmic regime.",
+    "importance_reason": "Completely disproves Conjecture 1 of Freixas and Kurz (Soc. Choice Welf. 52, 2019) for every t >= 5 and n >= t, determines Nak^T(n, t) = Nak^C(n, t) = n - min{r >= 0 : 2^r + r >= t} across all admissible parameters, proves the exact first separation from general simple games at t = 7, and establishes the Dedekind double-logarithmic regime, with full end-to-end Lean 4 verification.",
     "scope": "full",
     "status_before": "conjecture",
-    "remainsOpen": "Conjecture 1, the exact determination of Nak^T(n, t) and Nak^C(n, t) across all admissible parameters, and Nak^S(n, t) for all t <= 22 are settled completely. Pinning down the exact value of t_max^S(r) for r >= 3 between D(r) - 1 + r and D(2r) - 1 + 2r and formal proof-assistant verification remain open.",
+    "remainsOpen": "Conjecture 1, the exact determination of Nak^T(n, t) and Nak^C(n, t) across all admissible parameters, Nak^S(n, t) for all t <= 22, and end-to-end Lean 4 kernel verification of all headline theorems are settled completely. Pinning down the exact value of t_max^S(r) for r >= 3 between D(r) - 1 + r and D(2r) - 1 + 2r remains open.",
     "proofSource": "paper.tex",
-    "keywords": "Nakamura number, simple games, complete simple games, weighted voting games, desirability equivalence classes, player types, bin packing, Dedekind numbers, social choice theory, algorithmic game theory",
+    "keywords": "Nakamura number, simple games, complete simple games, weighted voting games, desirability equivalence classes, player types, bin packing, Dedekind numbers, social choice theory, algorithmic game theory, Lean 4",
     "references": [
       {
         "label": "Freixas and Kurz (2019), Bounds for the Nakamura number, Soc. Choice Welf. 52(4), 607-634, Conjecture 1",
@@ -238,15 +239,23 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Typeset paper (PDF)",
-        "url": "https://zenodo.org/records/25058561/files/freixas-kurz-nakamura-number-types-bound.pdf?download=1"
+        "url": "https://zenodo.org/records/25063293/files/freixas-kurz-nakamura-number-types-bound.pdf?download=1"
       },
       {
         "label": "LaTeX sources and verification suite",
-        "url": "https://zenodo.org/records/25058561/files/freixas-kurz-nakamura-number-types-bound-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25063293/files/freixas-kurz-nakamura-number-types-bound-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Lean 4 verification",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/freixas-kurz-nakamura-number-types-bound/verify/lean4"
+      },
+      {
+        "label": "Statement check",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/freixas-kurz-nakamura-number-types-bound/verify/lean4/STATEMENT_CHECK.md"
       },
       {
         "label": "Record metadata (JSON)",
-        "url": "https://zenodo.org/records/25058561/files/metadata.json?download=1"
+        "url": "https://zenodo.org/records/25063293/files/metadata.json?download=1"
       }
     ]
   },
@@ -255,28 +264,29 @@ const papers: ResearchPaper[] = [
     "title": "Disproof of the Cranston-West MED Decomposition Conjecture and an Exact Triangle-Covering Dichotomy for Cubic Graphs",
     "date": "2026-12-10",
     "published_at": "2026-12-10T14:53:10.474696Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25058406",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25062409",
+    "previousDoi": "10.5281/zenodo.25058406",
     "summary": "Triangle exclusion yields an exact 3-edge-coloring dichotomy for triangle-covering cubic graphs, disproving the Cranston-West MED conjecture with 3-connected counterexamples of every even order n >= 22.",
     "short_description": "Triangle exclusion yields an exact 3-edge-coloring dichotomy for triangle-covering cubic graphs, disproving the Cranston-West MED conjecture with 3-connected counterexamples of every even order n >= 22.",
     "theorem": "In any simple $3$-regular graph $G$, no vertex lying in a triangle can be a center of any $6$-vertex double-star component of a MED decomposition (Triangle Exclusion Lemma). Consequently, if every edge of a simple $3$-regular graph $G$ has at least one endpoint in a triangle, then $G$ admits a MED decomposition if and only if $G$ is $3$-edge-colorable. Truncating vertex covers of the Petersen graph ($|S| \\in \\{6, 7, 8\\}$, orders $22, 24, 26$) and inductively truncating all three vertices of a triangle ($+6$ vertices) constructs $3$-connected simple $3$-regular counterexamples to Conjecture 9 of Cranston and West (2009) of every even order $n \\ge 22$. Among all $2$-connected triangle-covering simple $3$-regular graphs admitting no MED decomposition, the minimum order is $n = 22$, achieved uniquely up to isomorphism by $G_{22} = \\operatorname{Tr}_{S_6}(\\mathrm{Pet})$. Across all $2^{10} = 1024$ subsets $S \\subseteq V(\\mathrm{Pet})$, $\\operatorname{Tr}_S(\\mathrm{Pet})$ admits a MED decomposition if and only if $S$ is not a vertex cover ($948$ admitting MED versus $76$ failing MED), and every vertex-cover truncation $\\operatorname{Tr}_S(J_k)$ of an Isaacs flower snark $J_k$ (odd $k \\ge 5$) yields a $3$-connected counterexample.",
-    "claim_note": "Written graph-theoretic proof audited by independent blind hostile mathematical review and verified by exact combinatorial computation in a clean-room Python suite (exhaustive small cubic census through order 10, independent exhaustive MED checks on G_22 and Tr(Pet), complete 1,024-subset Petersen partial-truncation audit, inductive 3-connectivity through n = 60 across 17,730 vertex pairs, and Isaacs flower snarks J_5, J_7, J_9). Independent human specialist peer review and Lean kernel verification remain pending.",
-    "aiUse": "AI mathematical reasoning tools assisted with counterexample discovery, proof construction, exposition, and exact graph-combinatorial verification scripting. Independent blind hostile mathematical review and a self-contained exact Python verification suite audited every theorem, counterexample, and exhaustive census. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "claim_note": "Formally verified end-to-end in Lean 4.33.1 against Mathlib (6,906 library lines across 7 modules plus 237 audit lines, zero sorry, zero warnings under -DwarningAsError=true, strictly standard axioms [propext, Classical.choice, Quot.sound] across all 93 exported declarations, 83.00s clean rebuild, with 56-line STATEMENT_CHECK.md): proves Def. 4, Lemma 1, Theorem 1, Prop. 1, Lemmas 2-3 and 4(b), explicit G_22, Theorem 4 across all 1,024 Petersen truncations, Theorem 2 for all even n >= 22, Lemma 6 and Theorem 5 for truncated Isaacs flower snarks J_k for all odd k >= 5, and 3 non-vacuity controls; Theorem 3 minimality across all 120 cubic multigraphs through order 10 is verified analytically and by exhaustive Python suite. Also audited by independent blind hostile mathematical review and cross-checked by exact combinatorial computation in a clean-room Python suite. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with counterexample discovery, proof construction, exposition, exact graph-combinatorial verification scripting, and end-to-end Lean 4.33.1 formalization (6,906 library lines across 7 modules plus 237 audit lines, zero sorry, 93/93 standard axioms). Independent blind hostile mathematical review, a self-contained exact Python verification suite, and Lean 4 kernel checking audited the counterexamples, dichotomy, partial-truncation classification, and infinite truncated Isaacs flower snark families. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
     "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/cranston-west-med-decomposition-cubic-graphs",
     "source": "arxiv",
     "source_url": "https://arxiv.org/abs/0806.1348v1",
     "sourceCredit": "Daniel W. Cranston and Douglas B. West, Classes of 3-Regular Graphs That Are (7, 2)-Edge-Choosable, SIAM J. Discrete Math. 23 (2009), no. 2, 872-881, Section 3, Conjecture 9 (arXiv:0806.1348v1, p. 10)",
     "result_type": "disproof_counterexample",
-    "assurance": "written_reviewed",
+    "assurance": "lean_full",
     "subject_area": "05 Combinatorics",
     "subject": "Graph theory and edge decompositions",
     "importance_tier": "A",
-    "importance_reason": "Completely disproves Conjecture 9 of Cranston and West (SIAM J. Discrete Math. 23, 2009) even under 3-connectivity and 3-regularity for every even order n >= 22, proves global minimality and uniqueness of the 22-vertex counterexample G_22, and classifies all 1,024 partial truncations of the Petersen graph.",
+    "importance_reason": "Completely disproves Conjecture 9 of Cranston and West (SIAM J. Discrete Math. 23, 2009) even under 3-connectivity and 3-regularity for every even order n >= 22, proves global minimality and uniqueness of the 22-vertex counterexample G_22, and classifies all 1,024 partial truncations of the Petersen graph, with full end-to-end Lean 4 verification.",
     "scope": "full",
     "status_before": "conjecture",
-    "remainsOpen": "Conjecture 9 of Cranston and West (2009) is completely disproved for every even order n >= 22 among 3-connected cubic graphs. Whether triangle-free snarks (or cyclically 4-edge-connected snarks) always admit MED decompositions, the exact minimum order of a 2-connected counterexample without the triangle-covering hypothesis, and formal proof-assistant verification remain open.",
+    "remainsOpen": "Conjecture 9 of Cranston and West (2009) is completely disproved for every even order n >= 22 among 3-connected cubic graphs, with end-to-end Lean 4 kernel verification of the disproof, dichotomy, all 1,024 Petersen partial truncations, and truncated Isaacs flower snarks. Whether triangle-free snarks (or cyclically 4-edge-connected snarks) always admit MED decompositions, the exact minimum order of a 2-connected counterexample without the triangle-covering hypothesis, and formalizing the exhaustive small cubic census for Theorem 3 in Lean remain open.",
     "proofSource": "paper.tex",
-    "keywords": "MED decomposition, cubic graphs, 3-regular graphs, double-star decomposition, 3-edge-coloring, snarks, Petersen graph, vertex truncation, Isaacs flower snarks, (7,2)-edge-choosability",
+    "keywords": "MED decomposition, cubic graphs, 3-regular graphs, double-star decomposition, 3-edge-coloring, snarks, Petersen graph, vertex truncation, Isaacs flower snarks, (7,2)-edge-choosability, Lean 4",
     "references": [
       {
         "label": "Cranston and West (2009), Classes of 3-Regular Graphs That Are (7, 2)-Edge-Choosable, SIAM J. Discrete Math. 23(2), 872-881, Conjecture 9",
@@ -306,15 +316,23 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Typeset paper (PDF)",
-        "url": "https://zenodo.org/records/25058406/files/cranston-west-med-decomposition-cubic-graphs.pdf?download=1"
+        "url": "https://zenodo.org/records/25062409/files/cranston-west-med-decomposition-cubic-graphs.pdf?download=1"
       },
       {
         "label": "LaTeX sources and verification suite",
-        "url": "https://zenodo.org/records/25058406/files/cranston-west-med-decomposition-cubic-graphs-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25062409/files/cranston-west-med-decomposition-cubic-graphs-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Lean 4 verification",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/cranston-west-med-decomposition-cubic-graphs/verify/lean4"
+      },
+      {
+        "label": "Statement check",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/cranston-west-med-decomposition-cubic-graphs/verify/lean4/STATEMENT_CHECK.md"
       },
       {
         "label": "Record metadata (JSON)",
-        "url": "https://zenodo.org/records/25058406/files/metadata.json?download=1"
+        "url": "https://zenodo.org/records/25062409/files/metadata.json?download=1"
       }
     ]
   },

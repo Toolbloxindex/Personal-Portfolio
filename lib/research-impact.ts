@@ -213,6 +213,8 @@ export const LEAN4_VERIFIED_SLUGS = new Set<string>([
   "chen-li-zhu-aklt-projector-spectral-bound",
   "zhang-tepedelenlioglu-nonnegative-projection",
   "alfran-simpson-tuffley-hypercube-edge-slide-connectivity",
+  "cranston-west-med-decomposition-cubic-graphs",
+  "freixas-kurz-nakamura-number-types-bound",
 ]);
 
 /** Results independently audited across all three model families (OpenAI + Google + Anthropic). */
