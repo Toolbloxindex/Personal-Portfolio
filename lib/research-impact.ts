@@ -77,6 +77,10 @@ export const MAJOR_SLUGS = new Set<string>([
   "ahmed-shiu-directed-cycle-singular-locus",
   "zhang-tepedelenlioglu-nonnegative-projection",
   "readdy-moduli-space-hilbert-asymptotics",
+  "matsui-multistate-asep-positivity-tasep",
+  "crawford-kahrl-gedeon-genetic-network-distinguishability",
+  "freixas-kurz-nakamura-number-types-bound",
+  "cranston-west-med-decomposition-cubic-graphs",
 ]);
 
 /**
@@ -206,6 +210,7 @@ export const LEAN4_VERIFIED_SLUGS = new Set<string>([
   "baseilhac-gainutdinov-lemarthe-q-onsager-universal-k",
   "czabarka-dossou-olory-szekely-wagner-dary-tree-inducibility",
   "chen-zwicker-ef1-graph-spectrum",
+  "chen-li-zhu-aklt-projector-spectral-bound",
 ]);
 
 /** Results independently audited across all three model families (OpenAI + Google + Anthropic). */
@@ -230,6 +235,7 @@ export const PHYSICS_SLUGS = new Set<string>([
   "drumond-terra-cunha-finite-time-disentanglement",
   "brak-moore-five-parameter-asep-bimoment-ldu",
   "chen-li-zhu-aklt-projector-spectral-bound",
+  "matsui-multistate-asep-positivity-tasep",
 ]);
 
 export const BIOLOGY_SLUGS = new Set<string>([
@@ -242,6 +248,7 @@ export const BIOLOGY_SLUGS = new Set<string>([
   "joshi-shiu-crnt-nondegeneracy",
   "czabarka-dossou-olory-szekely-wagner-dary-tree-inducibility",
   "ahmed-shiu-directed-cycle-singular-locus",
+  "crawford-kahrl-gedeon-genetic-network-distinguishability",
 ]);
 
 export const CS_SLUGS = new Set<string>([
@@ -264,6 +271,7 @@ export const CS_SLUGS = new Set<string>([
   "constantinescu-elkind-scg-laminar-tilings",
   "chen-zwicker-ef1-graph-spectrum",
   "zhang-tepedelenlioglu-nonnegative-projection",
+  "freixas-kurz-nakamura-number-types-bound",
 ]);
 
 export type ImpactClassifiable = {

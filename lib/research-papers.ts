@@ -31,6 +31,294 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "matsui-multistate-asep-positivity-tasep",
+    "title": "Exact braid-fusion positivity cone and TASEP limit for the multi-state asymmetric simple exclusion process",
+    "date": "2026-12-10",
+    "published_at": "2026-12-10T14:58:54.437242Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25058675",
+    "summary": "An exact Hecke braid-fusion identity and q-binomial inversion resolve both conjectures of Matsui on the multi-state ASEP, characterizing its exact simplicial positivity cone and O(q^2) TASEP limit.",
+    "short_description": "An exact Hecke braid-fusion identity and q-binomial inversion resolve both conjectures of Matsui on the multi-state ASEP, characterizing its exact simplicial positivity cone and O(q^2) TASEP limit.",
+    "theorem": "For every integer $\\ell \\ge 1$ and asymmetry parameter $q > 0$, consider Matsui's $U_q(\\mathfrak{sl}_2)$-invariant $(\\ell + 1)$-state ASEP generator $M_{i,i+1}^{(\\ell)} = \\sum_{r=1}^{\\ell} \\genfrac{[}{]}{0pt}{}{\\ell}{r}_q \\widetilde{b}_r^{(\\ell)} M_{i,i+1}^{(\\ell;r)}$ with $c_r = (-1)^{r-1}\\widetilde{b}_r^{(\\ell)}$ and $\\widetilde{q} = \\min(q, q^{-1})$. First, Conjecture 1 of Matsui (2015) fails for every $\\ell \\ge 2$ and $0 < q < 1$: the exact boundary transition rate $\\langle 0, i+s | M_{i,i+1}^{(\\ell)} | i, s \\rangle$ carries weight $q^{-(\\ell-s+1)k}\\genfrac{[}{]}{0pt}{}{s}{k}_q$ rather than $q^{(s-1)k}\\genfrac{[}{]}{0pt}{}{s}{k}_q$, and the geometric family $\\widetilde{b}_r^{(\\ell)} = (-1)^{r-1}\\gamma^{r-1}$ ($\\gamma \\in (q^\\ell, 1)$) strictly satisfies every stated inequality of Conjecture 1 while producing a strictly negative off-diagonal rate. Second, the restricted $m^2$-crossing rectangular Hecke braid satisfies $\\widehat{\\mathbf{B}}_m = \\sum_{k=0}^m (-1)^k q^{-m(m-k)}\\genfrac{[}{]}{0pt}{}{m}{k}_q e_i^{(\\ell;k)}$ ($m = 1, \\dots, \\ell$), which via triangular $q$-binomial inversion and $q \\leftrightarrow q^{-1}$ site-swap symmetry proves that $M_{i,i+1}^{(\\ell)}(c; q)$ is a valid continuous-time Markov generator if and only if $c$ lies in the $\\ell$-dimensional simplicial cone $\\mathcal{C}_\\ell(q)$ defined by the $\\ell$ irredundant top-row facets $L_{\\ell-i, i}(c; \\widetilde{q}) = \\sum_{k=0}^{\\ell-i} (-1)^k \\widetilde{q}^{-(i+1)k} \\genfrac{[}{]}{0pt}{}{\\ell-i}{k}_q c_{i+k} \\ge 0$ ($i = 1, \\dots, \\ell$). Third, under $c_r = q^{r\\ell} a_r$, every matrix element converges as $q \\to 0^+$ at rate $O(q^2)$ to a finite multi-state TASEP with vanishing rightward rates and capacity-truncated leftward rates $a_x - \\mathbf{1}_{x < \\min(s, \\ell-r)} a_{x+1}$, stochastic if and only if $a_1 \\ge \\dots \\ge a_\\ell \\ge 0$, resolving Conjecture 2 and refuting its conjectured rates, sign parity, and independent parameter controllability.",
+    "claim_note": "Written algebraic proof audited by independent blind hostile mathematical review and verified by 47,147/47,147 exact rational checks across eight suites in a clean-room Python verifier. Independent human specialist peer review and Lean kernel verification remain pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof discovery, counterexample construction, exposition, and exact-arithmetic verification scripting. Independent blind hostile mathematical review and a clean-room exact-rational verification suite (47,147/47,147 checks) audited every theorem, counterexample, and limit. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/matsui-multistate-asep-positivity-tasep",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/1311.7473v3",
+    "sourceCredit": "Chihiro Matsui, Multi-state asymmetric simple exclusion processes, J. Stat. Phys. 158 (2015), 158-191, Section 3.2 Conjecture 1 (Eqs. (34)-(35)) and Section 3.3.2 Conjecture 2 (Eq. (41)) (arXiv:1311.7473v3, pp. 13, 15-16)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "82 Statistical mechanics, structure of matter",
+    "subject": "Non-equilibrium statistical mechanics",
+    "importance_tier": "A",
+    "importance_reason": "Completely resolves both open conjectures of Matsui (J. Stat. Phys. 158, 2015) across every spin parameter l >= 1 and real asymmetry q > 0 via an exact Hecke braid-fusion identity, characterizing the exact simplicial positivity cone and O(q^2) multi-state TASEP limit.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "Both Conjecture 1 and Conjecture 2 of Matsui (2015) are completely resolved for all l >= 1 and q > 0. Matrix-product steady states and exact hydrodynamic current profiles on open chains along the non-extremal interior of the simplicial positivity cone, together with formal proof-assistant verification, remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "asymmetric simple exclusion process, multi-state ASEP, fused Temperley-Lieb algebra, Hecke algebra, quantum group U_q(sl_2), positivity cone, totally asymmetric simple exclusion process, TASEP limit, q-binomial inversion, non-equilibrium statistical mechanics",
+    "references": [
+      {
+        "label": "Matsui (2015), Multi-state asymmetric simple exclusion processes, J. Stat. Phys. 158, 158-191, Conjectures 1 and 2",
+        "url": "https://doi.org/10.1007/s10955-014-1121-9"
+      },
+      {
+        "label": "Matsui (2014), arXiv:1311.7473v3, Sections 3.2 and 3.3.2",
+        "url": "https://arxiv.org/abs/1311.7473v3"
+      },
+      {
+        "label": "Derrida, Evans, Hakim, and Pasquier (1993), J. Phys. A: Math. Gen. 26, 1493-1517",
+        "url": "https://doi.org/10.1088/0305-4470/26/7/011"
+      },
+      {
+        "label": "Gwa and Spohn (1992), Phys. Rev. Lett. 68, 725-728",
+        "url": "https://doi.org/10.1103/PhysRevLett.68.725"
+      },
+      {
+        "label": "Sandow and Schütz (1994), Europhys. Lett. 26, 7-12",
+        "url": "https://doi.org/10.1209/0295-5075/26/1/002"
+      },
+      {
+        "label": "Birman and Wenzl (1989), Trans. Amer. Math. Soc. 313, 249-273",
+        "url": "https://doi.org/10.1090/S0002-9947-1989-0992598-X"
+      },
+      {
+        "label": "Fendley and Read (2002), J. Phys. A: Math. Gen. 35, 10675-10704",
+        "url": "https://doi.org/10.1088/0305-4470/35/50/301"
+      },
+      {
+        "label": "Zinn-Justin (2007), Comm. Math. Phys. 272, 661-687",
+        "url": "https://doi.org/10.1007/s00220-007-0225-3"
+      }
+    ],
+    "files": [
+      {
+        "label": "Typeset paper (PDF)",
+        "url": "https://zenodo.org/records/25058675/files/matsui-multistate-asep-positivity-tasep.pdf?download=1"
+      },
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25058675/files/matsui-multistate-asep-positivity-tasep-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25058675/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "crawford-kahrl-gedeon-genetic-network-distinguishability",
+    "title": "Quantitative Resolution of the Crawford-Kahrl-Nerem-Cummins-Gedeon Conjecture on Expected Distinguishability under Vertex Duplication",
+    "date": "2026-12-10",
+    "published_at": "2026-12-10T15:01:05.618616Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25058802",
+    "summary": "Counterexamples show variable empirical edge-label frequencies can collapse expected distinguishability, yet for n >= 74 an exponentially overwhelming fraction of all networks obey Conjecture 4.15 pointwise.",
+    "short_description": "Counterexamples show variable empirical edge-label frequencies can collapse expected distinguishability, yet for n >= 74 an exponentially overwhelming fraction of all networks obey Conjecture 4.15 pointwise.",
+    "theorem": "Let $\\mathtt{D}(G)$ denote the ancestral distinguishability of an $n$-vertex edge-labeled graph $G$ over a finite alphabet $L$ of size $q \\ge 2$, and let $\\langle \\mathtt{D}(G) \\rangle$ denote its expectation under empirical i.i.d. edge relabeling with label distribution $p_G$. First, unlike fixed-probability monotonicity (Lemma B.1), variable-$p_G$ monotonicity fails already on four-vertex undirected and directed paw graphs ($215/128 \\to 209/125$, drop $-123/16000$), fails from perfectly balanced binary label frequencies on $K_6 \\sqcup K_{1,45} \\sqcup 30 K_2$ ($84115/16384 > 2636516/531441$), and triggers both unbounded additive drops ($\\to -\\infty$) and multiplicative collapse ($\\to 0$) along the balanced bipartite family $K_{2^r, r} \\sqcup K_{1, r 2^r}$. Second, across all eight graph models (labeled and unlabeled, undirected and directed, loopless and looped) and every finite alphabet size $q \\ge 2$, for every $n \\ge 74$ the failing fractions obey $1 - |\\mathcal{U}_n|/|\\mathcal{G}_n| \\le B_{\\mathrm{lab}}(n, q) = O(n^2 e^{-c_q n})$ and $1 - |\\widetilde{\\mathcal{U}}_n|/|\\widetilde{\\mathcal{G}}_n| \\le B_{\\mathrm{lab}}(n, q) + 2 n^2 (q + 1)^{-(n-2)/2}$, with every graph in the certified $1 - O(n^2 e^{-c_q n})$ subset satisfying the stronger pointwise inequalities $\\langle \\mathtt{D}(D_d(G)) \\rangle > n \\ge \\langle \\mathtt{D}(G) \\rangle$ and $\\Delta(D_d(G)) < \\Delta(G)$ for every vertex $d \\in V$, resolving Conjecture 4.15 of Crawford-Kahrl, Nerem, Cummins, and Gedeon (2022).",
+    "claim_note": "Written probabilistic and combinatorial proof audited by independent blind hostile mathematical review and verified by exact rational and integer arithmetic in a clean-room Python suite (7,611 small-order census checks, 32,768 exact K_6 relabelings, 12,312 edge-disjointness checks, 23,624 Burnside orbit checks, and 9,600 random n = 60 duplications). Independent human specialist peer review and Lean kernel verification remain pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with counterexample discovery, proof construction, exposition, and exact-arithmetic verification scripting. Independent blind hostile mathematical review and a self-contained exact-arithmetic Python suite audited every theorem, counterexample, finite-n threshold, and Burnside bound. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/crawford-kahrl-gedeon-genetic-network-distinguishability",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/2107.12352v1",
+    "sourceCredit": "Peter Crawford-Kahrl, Robert R. Nerem, Bree Cummins, and Tomas Gedeon, Genetic networks encode secrets of their past, J. Theor. Biol. 541 (2022), 111092, Section 4.4, Conjecture 4.15, Eq. (8) (arXiv:2107.12352v1, p. 9)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "92 Biology and other natural sciences",
+    "subject": "Systems biology and genetic network evolution",
+    "importance_tier": "A",
+    "importance_reason": "Completely and quantitatively resolves Conjecture 4.15 of Crawford-Kahrl, Nerem, Cummins, and Gedeon (J. Theor. Biol. 541, 2022) across all eight graph models and every finite alphabet size q >= 2 with explicit finite-n threshold n >= 74 and stronger pointwise monotonicity, while establishing unbounded variable-p_G monotonicity collapse.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "Conjecture 4.15 is completely resolved across all eight uniform graph models and every finite alphabet q >= 2. Extending the quantitative concentration bounds to sparse biological network ensembles with bounded average degree or heavy-tailed degree distributions, as well as formal proof-assistant verification, remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "genetic regulatory networks, gene duplication, ancestral distinguishability, expected distinguishability, distinguishability deviation, vertex duplication, random edge-labeled graphs, Hoeffding concentration, Burnside asymmetry, systems biology",
+    "references": [
+      {
+        "label": "Crawford-Kahrl, Nerem, Cummins, and Gedeon (2022), Genetic networks encode secrets of their past, J. Theor. Biol. 541, 111092, Conjecture 4.15",
+        "url": "https://doi.org/10.1016/j.jtbi.2022.111092"
+      },
+      {
+        "label": "Crawford-Kahrl, Nerem, Cummins, and Gedeon (2021), arXiv:2107.12352v1, Section 4.4, p. 9",
+        "url": "https://arxiv.org/abs/2107.12352v1"
+      },
+      {
+        "label": "Hoeffding (1963), Probability inequalities for sums of bounded random variables, J. Amer. Statist. Assoc. 58, 13-30",
+        "url": "https://doi.org/10.1080/01621459.1963.10500830"
+      },
+      {
+        "label": "Erdős and Rényi (1963), Asymmetric graphs, Acta Math. Acad. Sci. Hungar. 14, 295-315",
+        "url": "https://doi.org/10.1007/BF01895716"
+      },
+      {
+        "label": "Wagner (2003), Proc. R. Soc. Lond. B 270, 457-466",
+        "url": "https://doi.org/10.1098/rspb.2002.2269"
+      },
+      {
+        "label": "Vinayagam et al. (2014), Nature Methods 11, 94-99",
+        "url": "https://doi.org/10.1038/nmeth.2733"
+      },
+      {
+        "label": "Collombet et al. (2017), Proc. Natl. Acad. Sci. USA 114, 5792-5799",
+        "url": "https://doi.org/10.1073/pnas.1610622114"
+      }
+    ],
+    "files": [
+      {
+        "label": "Typeset paper (PDF)",
+        "url": "https://zenodo.org/records/25058802/files/crawford-kahrl-gedeon-genetic-network-distinguishability.pdf?download=1"
+      },
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25058802/files/crawford-kahrl-gedeon-genetic-network-distinguishability-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25058802/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "freixas-kurz-nakamura-number-types-bound",
+    "title": "Exact maximum Nakamura numbers by player types: disproof of a conjecture of Freixas and Kurz and separation across simple game classes",
+    "date": "2026-12-10",
+    "published_at": "2026-12-10T14:56:47.201484Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25058561",
+    "summary": "Maximum Nakamura numbers by player types disprove Conjecture 1 of Freixas and Kurz for all t >= 5, separate complete from general simple games at t = 7, and establish a double-logarithmic Dedekind regime.",
+    "short_description": "Maximum Nakamura numbers by player types disprove Conjecture 1 of Freixas and Kurz for all t >= 5, separate complete from general simple games at t = 7, and establish a double-logarithmic Dedekind regime.",
+    "theorem": "Let $\\operatorname{Nak}^{\\mathcal{T}}(n, t)$, $\\operatorname{Nak}^{\\mathcal{C}}(n, t)$, and $\\operatorname{Nak}^{\\mathcal{S}}(n, t)$ denote the maximum Nakamura number over vetoer-free weighted voting games, complete simple games, and arbitrary simple games on $n$ players with $t$ desirability equivalence classes, and set $r(t) = \\min\\{r \\in \\mathbb{Z}_{\\ge 0} : 2^r + r \\ge t\\}$. First, for every $t \\ge 5$ and $n \\ge t$ (and for $1 \\le t \\le 4$ with $n \\ge t + 1$, as no vetoer-free complete simple games exist for $n \\le t \\le 4$), $\\operatorname{Nak}^{\\mathcal{T}}(n, t) = \\operatorname{Nak}^{\\mathcal{C}}(n, t) = n - r(t) = n - \\log_2 t + O(1)$, disproving Conjecture 1 of Freixas and Kurz (2019) for every $t \\ge 5$ and $n \\ge t$ with excess $t - r(t) - 2 \\to \\infty$. Second, every vetoer-free simple game with $\\nu = n - 2$ has at most $7$ player types, yielding $\\operatorname{Nak}^{\\mathcal{T}}(n, t) = \\operatorname{Nak}^{\\mathcal{C}}(n, t) = \\operatorname{Nak}^{\\mathcal{S}}(n, t) = n - 2$ for $t \\in \\{5, 6\\}$, the exact first strict separation $\\operatorname{Nak}^{\\mathcal{T}}(n, 7) = \\operatorname{Nak}^{\\mathcal{C}}(n, 7) = n - 3 < n - 2 = \\operatorname{Nak}^{\\mathcal{S}}(n, 7)$ for all $n \\ge 7$, and $\\operatorname{Nak}^{\\mathcal{S}}(n, t) = n - 3$ for all $8 \\le t \\le 22$. Third, letting $D(k)$ denote the $k$-th Dedekind number, $D(r) - 1 + r \\le t_{\\max}^{\\mathcal{S}}(r) \\le D(2r) - 1 + 2r$ for all $r \\ge 2$, establishing the double-logarithmic asymptotic regime $\\operatorname{Nak}^{\\mathcal{S}}(n, t) = n - \\Theta(\\log_2 \\log_2 t)$.",
+    "claim_note": "Written combinatorial and order-theoretic proof audited by independent blind hostile mathematical review and verified by exact integer arithmetic in a clean-room Python suite (19 published controls, exhaustive n = 2..4 and n = 7..10 censuses, 250 bin-packing checks, 108 binary-weight instances, 41 Dedekind instances, and over 5,000 randomized and adversarial tests). Independent human specialist peer review and Lean kernel verification remain pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with counterexample construction, proof development, exposition, and exact-integer verification scripting. Independent blind hostile mathematical review and a clean-room exact-integer Python verification suite audited every theorem, explicit family, and census bound. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/freixas-kurz-nakamura-number-types-bound",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/1711.06611v3",
+    "sourceCredit": "Josep Freixas and Sascha Kurz, Bounds for the Nakamura number, Soc. Choice Welf. 52 (2019), no. 4, 607-634, Section 6, Conjecture 1 and Open Problem (arXiv:1711.06611v3)",
+    "result_type": "disproof_counterexample",
+    "assurance": "written_reviewed",
+    "subject_area": "68 Computer science",
+    "subject": "Social choice theory and algorithmic game theory",
+    "importance_tier": "A",
+    "importance_reason": "Completely disproves Conjecture 1 of Freixas and Kurz (Soc. Choice Welf. 52, 2019) for every t >= 5 and n >= t, determines Nak^T(n, t) = Nak^C(n, t) = n - min{r >= 0 : 2^r + r >= t} across all admissible parameters, proves the exact first separation from general simple games at t = 7, and establishes the Dedekind double-logarithmic regime.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "Conjecture 1, the exact determination of Nak^T(n, t) and Nak^C(n, t) across all admissible parameters, and Nak^S(n, t) for all t <= 22 are settled completely. Pinning down the exact value of t_max^S(r) for r >= 3 between D(r) - 1 + r and D(2r) - 1 + 2r and formal proof-assistant verification remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "Nakamura number, simple games, complete simple games, weighted voting games, desirability equivalence classes, player types, bin packing, Dedekind numbers, social choice theory, algorithmic game theory",
+    "references": [
+      {
+        "label": "Freixas and Kurz (2019), Bounds for the Nakamura number, Soc. Choice Welf. 52(4), 607-634, Conjecture 1",
+        "url": "https://doi.org/10.1007/s00355-018-1164-y"
+      },
+      {
+        "label": "Freixas and Kurz (2018), arXiv:1711.06611v3, Section 6",
+        "url": "https://arxiv.org/abs/1711.06611v3"
+      },
+      {
+        "label": "Nakamura (1979), The vetoers in a simple game with ordinal preferences, Int. J. Game Theory 8(1), 55-61",
+        "url": "https://doi.org/10.1007/BF01763051"
+      },
+      {
+        "label": "Peleg (1978), Consistent voting systems, Econometrica 46(1), 153-161",
+        "url": "https://doi.org/10.2307/1913652"
+      },
+      {
+        "label": "Greenberg (1979), Consistent majority rule over compact sets of alternatives, Econometrica 47(3), 627-636",
+        "url": "https://doi.org/10.2307/1910410"
+      },
+      {
+        "label": "Ferejohn and Grether (1974), J. Econ. Theory 8(4), 471-482",
+        "url": "https://doi.org/10.1016/0022-0531(74)90022-2"
+      },
+      {
+        "label": "Schofield (1984), J. Econ. Theory 33(1), 59-71",
+        "url": "https://doi.org/10.1016/0022-0531(84)90040-1"
+      }
+    ],
+    "files": [
+      {
+        "label": "Typeset paper (PDF)",
+        "url": "https://zenodo.org/records/25058561/files/freixas-kurz-nakamura-number-types-bound.pdf?download=1"
+      },
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25058561/files/freixas-kurz-nakamura-number-types-bound-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25058561/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "cranston-west-med-decomposition-cubic-graphs",
+    "title": "Disproof of the Cranston-West MED Decomposition Conjecture and an Exact Triangle-Covering Dichotomy for Cubic Graphs",
+    "date": "2026-12-10",
+    "published_at": "2026-12-10T14:53:10.474696Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25058406",
+    "summary": "Triangle exclusion yields an exact 3-edge-coloring dichotomy for triangle-covering cubic graphs, disproving the Cranston-West MED conjecture with 3-connected counterexamples of every even order n >= 22.",
+    "short_description": "Triangle exclusion yields an exact 3-edge-coloring dichotomy for triangle-covering cubic graphs, disproving the Cranston-West MED conjecture with 3-connected counterexamples of every even order n >= 22.",
+    "theorem": "In any simple $3$-regular graph $G$, no vertex lying in a triangle can be a center of any $6$-vertex double-star component of a MED decomposition (Triangle Exclusion Lemma). Consequently, if every edge of a simple $3$-regular graph $G$ has at least one endpoint in a triangle, then $G$ admits a MED decomposition if and only if $G$ is $3$-edge-colorable. Truncating vertex covers of the Petersen graph ($|S| \\in \\{6, 7, 8\\}$, orders $22, 24, 26$) and inductively truncating all three vertices of a triangle ($+6$ vertices) constructs $3$-connected simple $3$-regular counterexamples to Conjecture 9 of Cranston and West (2009) of every even order $n \\ge 22$. Among all $2$-connected triangle-covering simple $3$-regular graphs admitting no MED decomposition, the minimum order is $n = 22$, achieved uniquely up to isomorphism by $G_{22} = \\operatorname{Tr}_{S_6}(\\mathrm{Pet})$. Across all $2^{10} = 1024$ subsets $S \\subseteq V(\\mathrm{Pet})$, $\\operatorname{Tr}_S(\\mathrm{Pet})$ admits a MED decomposition if and only if $S$ is not a vertex cover ($948$ admitting MED versus $76$ failing MED), and every vertex-cover truncation $\\operatorname{Tr}_S(J_k)$ of an Isaacs flower snark $J_k$ (odd $k \\ge 5$) yields a $3$-connected counterexample.",
+    "claim_note": "Written graph-theoretic proof audited by independent blind hostile mathematical review and verified by exact combinatorial computation in a clean-room Python suite (exhaustive small cubic census through order 10, independent exhaustive MED checks on G_22 and Tr(Pet), complete 1,024-subset Petersen partial-truncation audit, inductive 3-connectivity through n = 60 across 17,730 vertex pairs, and Isaacs flower snarks J_5, J_7, J_9). Independent human specialist peer review and Lean kernel verification remain pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with counterexample discovery, proof construction, exposition, and exact graph-combinatorial verification scripting. Independent blind hostile mathematical review and a self-contained exact Python verification suite audited every theorem, counterexample, and exhaustive census. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/cranston-west-med-decomposition-cubic-graphs",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/0806.1348v1",
+    "sourceCredit": "Daniel W. Cranston and Douglas B. West, Classes of 3-Regular Graphs That Are (7, 2)-Edge-Choosable, SIAM J. Discrete Math. 23 (2009), no. 2, 872-881, Section 3, Conjecture 9 (arXiv:0806.1348v1, p. 10)",
+    "result_type": "disproof_counterexample",
+    "assurance": "written_reviewed",
+    "subject_area": "05 Combinatorics",
+    "subject": "Graph theory and edge decompositions",
+    "importance_tier": "A",
+    "importance_reason": "Completely disproves Conjecture 9 of Cranston and West (SIAM J. Discrete Math. 23, 2009) even under 3-connectivity and 3-regularity for every even order n >= 22, proves global minimality and uniqueness of the 22-vertex counterexample G_22, and classifies all 1,024 partial truncations of the Petersen graph.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "Conjecture 9 of Cranston and West (2009) is completely disproved for every even order n >= 22 among 3-connected cubic graphs. Whether triangle-free snarks (or cyclically 4-edge-connected snarks) always admit MED decompositions, the exact minimum order of a 2-connected counterexample without the triangle-covering hypothesis, and formal proof-assistant verification remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "MED decomposition, cubic graphs, 3-regular graphs, double-star decomposition, 3-edge-coloring, snarks, Petersen graph, vertex truncation, Isaacs flower snarks, (7,2)-edge-choosability",
+    "references": [
+      {
+        "label": "Cranston and West (2009), Classes of 3-Regular Graphs That Are (7, 2)-Edge-Choosable, SIAM J. Discrete Math. 23(2), 872-881, Conjecture 9",
+        "url": "https://doi.org/10.1137/080716335"
+      },
+      {
+        "label": "Cranston and West (2008), arXiv:0806.1348v1, Section 3, Conjecture 9, p. 10",
+        "url": "https://arxiv.org/abs/0806.1348v1"
+      },
+      {
+        "label": "Máčajová (2013), Bridgeless cubic graphs are (7, 2)-edge-choosable, SIAM J. Discrete Math. 27(2), 757-767",
+        "url": "https://doi.org/10.1137/110840820"
+      },
+      {
+        "label": "Isaacs (1975), Infinite families of nontrivial trivalent graphs which are not Tait colorable, Amer. Math. Monthly 82, 221-239",
+        "url": "https://doi.org/10.1080/00029890.1975.11993805"
+      },
+      {
+        "label": "Bussemaker, Čobeljić, Cvetković, and Seidel (1977), Cubic graphs on <= 14 vertices, J. Combin. Theory Ser. B 23, 234-235",
+        "url": "https://doi.org/10.1016/0095-8956(77)90034-X"
+      },
+      {
+        "label": "Kőnig (1916), Über Graphen und ihre Anwendung auf Determinantentheorie und Mengenlehre, Math. Ann. 77, 453-465",
+        "url": "https://doi.org/10.1007/BF01456961"
+      }
+    ],
+    "files": [
+      {
+        "label": "Typeset paper (PDF)",
+        "url": "https://zenodo.org/records/25058406/files/cranston-west-med-decomposition-cubic-graphs.pdf?download=1"
+      },
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25058406/files/cranston-west-med-decomposition-cubic-graphs-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25058406/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
     "slug": "czabarka-dossou-olory-szekely-wagner-dary-tree-inducibility",
     "title": "Exact topological inducibility of the six-leaf even ternary tree and a disproof of the arity-dependence conjecture",
     "date": "2026-12-10",
@@ -250,29 +538,30 @@ const papers: ResearchPaper[] = [
     "slug": "chen-li-zhu-aklt-projector-spectral-bound",
     "title": "Exact rational spectrum of adjacent maximal-spin AKLT projectors and proof of the Chen-Li-Zhu conjecture",
     "date": "2026-12-10",
-    "published_at": "2026-12-10T13:18:53.865541Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25052886",
+    "published_at": "2026-12-10T14:40:34.933747Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25056978",
+    "previousDoi": "10.5281/zenodo.25052886",
     "summary": "The exact spectrum of adjacent maximal-spin AKLT bond projectors is rational and strictly decreasing, yielding a closed formula for the verification parameter and proving the Chen-Li-Zhu conjecture.",
     "short_description": "The exact spectrum of adjacent maximal-spin AKLT bond projectors is rational and strictly decreasing, yielding a closed formula for the verification parameter and proving the Chen-Li-Zhu conjecture.",
     "theorem": "Let $S_1, S_2, S_3 \\in \\frac{1}{2}\\mathbb{Z}_{>0}$, set $a = 2S_1$, $b = 2S_2$, $c = 2S_3$, and $m = \\min(a, c)$, and let $P_{12}$ and $P_{23}$ be the maximal-spin orthogonal projectors on $\\mathcal{H}_{S_1} \\otimes \\mathcal{H}_{S_2} \\otimes \\mathcal{H}_{S_3}$. The distinct nonzero eigenvalues of $P_{12} P_{23} P_{12}$ are $\\lambda_k(a, b, c) = \\binom{a}{k}\\binom{c}{k} / \\bigl(\\binom{a+b}{k}\\binom{b+c}{k}\\bigr) \\in \\mathbb{Q}$ with multiplicity $a + b + c - 2k + 1$ for $0 \\le k \\le m$, and they satisfy $1 = \\lambda_0 > \\lambda_1 > \\dots > \\lambda_m > 0$. Consequently, $s^2(P_{12} P_{23}) = \\lambda_1 = S_1 S_3 / \\bigl((S_1 + S_2)(S_2 + S_3)\\bigr) \\in \\mathbb{Q}$. Across the positive octant, $s^2(P_{12} P_{23}) \\le 1/4$ if and only if $3 S_1 S_3 \\le S_2(S_1 + S_2 + S_3)$; in particular, $S_1, S_3 \\le S_2$ implies $s^2(P_{12} P_{23}) \\le 1/4$ with equality if and only if $S_1 = S_2 = S_3$, proving Conjecture 1 of Chen, Li, and Zhu (2023).",
-    "claim_note": "Written proof via two independent derivations (elementary Dicke-state Chu-Vandermonde evaluation and one-term Racah 6j collapse), audited by independent blind mathematical review and verified by 7,440 exact rational and SU(2) matrix checks. Human specialist peer review and Lean kernel verification remain pending.",
-    "aiUse": "AI mathematical reasoning tools assisted with proof discovery, exposition, and independent exact-arithmetic verification scripting. Independent blind mathematical review and clean-room exact rational and SU(2) matrix suites checked all 7,440 test cases and all 126 published table controls. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "claim_note": "Formally verified end-to-end in Lean 4.33.1 against Mathlib (7,170 library lines plus 241 audit lines, zero sorry, strictly standard axioms [propext, Classical.choice, Quot.sound] across all 40 exported theorems, with live STATEMENT_CHECK.md), audited by independent blind mathematical review, and cross-checked by 7,440/7,440 exact rational and SU(2) matrix checks. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof discovery, exposition, independent exact-arithmetic verification scripting, and end-to-end Lean 4 formalization. Independent blind mathematical review, clean-room exact rational and SU(2) matrix suites (7,440/7,440 checks and all 126 published table controls), and Lean 4 kernel checking (7,170 library lines plus 241 audit lines, zero sorry, 40/40 standard axioms) audited every theorem. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
     "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/chen-li-zhu-aklt-projector-spectral-bound",
     "source": "arxiv",
     "source_url": "https://arxiv.org/pdf/2206.15307v1#page=10",
-    "sourceCredit": "T. Chen, Y. Li, and H. Zhu, Efficient verification of Affleck-Kennedy-Lieb-Tasaki states, Phys. Rev. A 107 (2023), 022616, Section V.B, Conjecture 1, Eq. (80) (arXiv:2206.15307v1, p. 10)",
+    "sourceCredit": "Tianyi Chen, Yunting Li, and Huangjun Zhu, Efficient verification of Affleck-Kennedy-Lieb-Tasaki states, Phys. Rev. A 107 (2023), 022616, Section V.B, Conjecture 1, Eq. (80) (arXiv:2206.15307v1, p. 10)",
     "result_type": "proof_of_conjecture",
-    "assurance": "written_reviewed",
+    "assurance": "lean_full",
     "subject_area": "81 Quantum theory",
     "subject": "Quantum information and spin chains",
     "importance_tier": "A",
-    "importance_reason": "Proves Conjecture 1 of Chen, Li, and Zhu (Phys. Rev. A 107, 022616, 2023) in full by determining the complete exact rational spectrum, multiplicities, rank, and trace of adjacent maximal-spin AKLT bond projectors, with direct corollaries for AKLT state verification and two-bond spectral gaps.",
+    "importance_reason": "Proves Conjecture 1 of Chen, Li, and Zhu (Phys. Rev. A 107, 022616, 2023) in full by determining the complete exact rational spectrum, multiplicities, rank, and trace of adjacent maximal-spin AKLT bond projectors, with full end-to-end Lean 4 verification and direct corollaries for AKLT state verification and two-bond spectral gaps.",
     "scope": "full",
     "status_before": "conjecture",
-    "remainsOpen": "Conjecture 1 of Chen, Li, and Zhu (2023), the exact degree formula for the graph verification parameter s^2(G), and the exact spectrum and gap of every two-bond AKLT Hamiltonian are resolved completely. Tighter global spectral-gap lower bounds for multi-bond AKLT Hamiltonians on general graphs and formal proof-assistant verification remain open.",
+    "remainsOpen": "Conjecture 1 of Chen, Li, and Zhu (2023), the exact degree formula for the graph verification parameter s^2(G), the exact spectrum and gap of every two-bond AKLT Hamiltonian, and end-to-end Lean 4 kernel verification are resolved completely. Tighter global spectral-gap lower bounds for multi-bond AKLT Hamiltonians on general graphs remain open.",
     "proofSource": "paper.tex",
-    "keywords": "AKLT states, quantum state verification, maximal-spin projectors, SU(2) representation theory, Dicke states, Chu-Vandermonde identity, Wigner 6j-symbol, Halmos two-projection theorem",
+    "keywords": "AKLT states, quantum state verification, maximal-spin projectors, SU(2) representation theory, Dicke states, Chu-Vandermonde identity, Wigner 6j-symbol, Halmos two-projection theorem, Lean 4",
     "references": [
       {
         "label": "Chen, Li, and Zhu (2023), Efficient verification of AKLT states, Phys. Rev. A 107, 022616, Conjecture 1",
@@ -310,15 +599,23 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Typeset paper (PDF)",
-        "url": "https://zenodo.org/records/25052886/files/chen-li-zhu-aklt-projector-spectral-bound.pdf?download=1"
+        "url": "https://zenodo.org/records/25056978/files/chen-li-zhu-aklt-projector-spectral-bound.pdf?download=1"
       },
       {
         "label": "LaTeX sources and verification suite",
-        "url": "https://zenodo.org/records/25052886/files/chen-li-zhu-aklt-projector-spectral-bound-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25056978/files/chen-li-zhu-aklt-projector-spectral-bound-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Lean 4 verification",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/chen-li-zhu-aklt-projector-spectral-bound/verify/lean4"
+      },
+      {
+        "label": "Statement check",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/chen-li-zhu-aklt-projector-spectral-bound/verify/lean4/STATEMENT_CHECK.md"
       },
       {
         "label": "Record metadata (JSON)",
-        "url": "https://zenodo.org/records/25052886/files/metadata.json?download=1"
+        "url": "https://zenodo.org/records/25056978/files/metadata.json?download=1"
       }
     ]
   },
