@@ -1616,29 +1616,29 @@ const papers: ResearchPaper[] = [
     "title": "Positive hyperbolic periodic orbits in fully open reaction paths with everywhere Hurwitz Jacobians",
     "date": "2026-12-09",
     "published_at": "2026-12-09T15:05:25.217728Z",
-    "edition": "3.0",
-    "doi": "10.5281/zenodo.25021769",
-    "previousDoi": "10.5281/zenodo.25013108",
+    "edition": "4.0",
+    "doi": "10.5281/zenodo.25071422",
+    "previousDoi": "10.5281/zenodo.25021769",
     "summary": "Fully open reaction paths admit positive hyperbolic periodic orbits despite everywhere Hurwitz Jacobians for all positive general kinetics.",
     "short_description": "Fully open reaction paths admit positive hyperbolic periodic orbits despite everywhere Hurwitz Jacobians for all positive general kinetics.",
     "theorem": "For every integer $n\\ge4$, take a separate inflow and outflow for each species $X_i$ and, for $1\\le i<n$, include the reactions\n\n$$\nX_{i+1}\\to X_{i+1}+X_i,\\qquad X_i+X_{i+1}\\to X_i.\n$$\n\nAt every positive concentration, every Jacobian in the complete positive general kinetic family has eigenvalues with strictly negative real parts. Some smooth admissible rates give a positive hyperbolic periodic orbit on which every species varies. These rates also meet the boundary requirement that a rate vanish exactly when a reactant is absent.\n\nIn two planar classes the spectral implication holds. It excludes periodic orbits when every reactant slope can be prescribed independently or when freely scalable mixed rates share a monomial and consuming unary rates satisfy the corresponding logarithmic slope condition. The corresponding complete kinetic families with at most two species in each strongly connected component also satisfy the implication, with the mixed reactant coefficients equal to one in the mass-action case. In the complete physical power-law and positive general families under this graph hypothesis, periodic-orbit capacity is equivalent to local Hopf capacity.",
-    "claim_note": "Machine-reviewed only. Independent AI review by Gemini 4 Neon covered the consolidated proof and the three-species construction. Human specialist review and Lean 4 formalization are pending.",
-    "aiUse": "OpenAI Codex (GPT-6, December 2026) assisted with the literature search, mathematical derivation, replay code, verification, writing and release preparation. Separate Codex sessions checked the component proofs. Gemini 4 Neon independently reviewed the consolidated proof and the three-species construction and ran separate mathematical and numerical checks. The author takes responsibility for the content as published.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/24396b03d8b158d9607d6ea30e449f00e14a4270/research/banaji-fully-open-crn-no-imaginary-eigenvalues",
+    "claim_note": "Formally verified end-to-end in Lean 4.33.1 against Mathlib (8,216 library lines across 12 .lean files plus 170 audit lines, 8,386 total lines, zero sorry, zero warnings under -DwarningAsError=true, strictly standard axioms [propext, Classical.choice, Quot.sound] across all 67 exported declarations, 74.98s clean rebuild and 77.87s with audit, with 56-line STATEMENT_CHECK.md): proves Theorem 1 disproving Murad Banaji (2018) Conjecture 5.2 for all n >= 4 under both complete positive general kinetics (Def. 3.4) and complete smooth general kinetics (Def. 3.5), including everywhere-Hurwitz tridiagonal Jacobians, 4D resonant averaging and Volterra IFT continuation, inductive n -> n + 1 hyperbolic continuation, and 5 concrete non-vacuity controls. Sections 3-4 (planar exclusion and three-species marginal-scaling construction) received independent AI mathematical review and clean-room computational checks. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with the literature search, mathematical derivation, replay code, independent verification, writing, release preparation, and the complete end-to-end Lean 4.33.1 formalization of Theorem 1 (8,216 library lines across 12 .lean files plus 170 audit lines, zero sorry, 67/67 standard axioms). Separate sessions checked the component proofs, Gemini 4 Neon independently reviewed the consolidated proof and three-species construction, and Lean 4 kernel checking certified Theorem 1 for all n >= 4 and all 5 non-vacuity controls. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/banaji-fully-open-crn-no-imaginary-eigenvalues",
     "source": "literature",
     "source_url": "https://arxiv.org/pdf/1706.00684v2#page=16",
-    "sourceCredit": "Murad Banaji, Conjecture 5.2, p. 16 (2018)",
+    "sourceCredit": "Murad Banaji, Inheritance of oscillation in chemical reaction networks, Appl. Math. Comput. 325 (2018), 191-209, Conjecture 5.2, p. 16 (doi:10.1016/j.amc.2017.12.012, arXiv:1706.00684v2)",
     "result_type": "disproof_counterexample",
-    "assurance": "written_reviewed",
+    "assurance": "lean_full",
     "subject_area": "37 Dynamical systems and ergodic theory",
     "subject": "Chemical reaction network dynamics",
     "importance_tier": "A",
-    "importance_reason": "Disproves Banaji’s Conjecture 5.2 for fully open paths with every species count of at least four.",
+    "importance_reason": "Disproves Banaji's Conjecture 5.2 for fully open paths with every species count of at least four, with full end-to-end Lean 4 verification of Theorem 1 for all n >= 4 (8,216 library lines).",
     "scope": "full",
     "status_before": "conjecture",
-    "remainsOpen": "The path construction uses nonmonomial rates. The general mass-action and physical power-law restrictions remain open here. The three-species construction uses marginal scaling.",
+    "remainsOpen": "Theorem 1 (disproof of Banaji Conjecture 5.2 for all n >= 4 under positive and smooth general kinetics) is formally verified end-to-end in Lean 4. The path construction uses nonmonomial rates, so the general mass-action and physical power-law restrictions remain open; the three-species construction uses marginal scaling, and formalizing Sections 3-4 as well as human specialist peer review remain open.",
     "proofSource": "PROOF.md",
-    "keywords": "chemical reaction networks, periodic orbits, Hurwitz Jacobians, resonant averaging, Bendixson–Dulac criterion, Hopf bifurcation",
+    "keywords": "chemical reaction networks, periodic orbits, Hurwitz Jacobians, resonant averaging, Bendixson-Dulac criterion, Hopf bifurcation, Lean 4",
     "certificateSha256": "a22393915b9ec6411bb369d27940d1fdf46535b42a5852f097a431657fad4051",
     "references": [
       {
@@ -1658,18 +1658,34 @@ const papers: ResearchPaper[] = [
         "url": "https://arxiv.org/abs/2610.09176v1"
       },
       {
-        "label": "Correia, preceding edition, Theorems 1 and 4 and Corollary 5",
-        "url": "https://doi.org/10.5281/zenodo.25013108"
+        "label": "Correia, preceding edition (v3.0)",
+        "url": "https://doi.org/10.5281/zenodo.25021769"
       }
     ],
     "files": [
       {
-        "label": "Verification replay",
-        "url": "https://zenodo.org/records/25021769/files/banaji-fully-open-crn-no-imaginary-eigenvalues-replay.tar.gz?download=1"
+        "label": "Typeset paper (PDF)",
+        "url": "https://zenodo.org/records/25071422/files/banaji-fully-open-crn-no-imaginary-eigenvalues.pdf?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/25021769/files/banaji-fully-open-crn-no-imaginary-eigenvalues-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25071422/files/banaji-fully-open-crn-no-imaginary-eigenvalues-polished-tex.tar.gz?download=1"
+      },
+      {
+        "label": "Verification replay",
+        "url": "https://zenodo.org/records/25071422/files/banaji-fully-open-crn-no-imaginary-eigenvalues-replay.tar.gz?download=1"
+      },
+      {
+        "label": "Lean 4 verification",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/banaji-fully-open-crn-no-imaginary-eigenvalues/verify/lean4"
+      },
+      {
+        "label": "Statement check",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/banaji-fully-open-crn-no-imaginary-eigenvalues/verify/lean4/STATEMENT_CHECK.md"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25071422/files/metadata.json?download=1"
       }
     ]
   },

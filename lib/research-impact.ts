@@ -220,6 +220,7 @@ export const LEAN4_VERIFIED_SLUGS = new Set<string>([
   "crawford-kahrl-gedeon-genetic-network-distinguishability",
   "ahmed-shiu-directed-cycle-singular-locus",
   "readdy-moduli-space-hilbert-asymptotics",
+  "banaji-fully-open-crn-no-imaginary-eigenvalues",
 ]);
 
 /** Results independently audited across all three model families (OpenAI + Google + Anthropic). */
