@@ -700,28 +700,29 @@ const papers: ResearchPaper[] = [
     "title": "Sharp disproof of the Zhang-Tepedelenlioglu nonnegative projection conjecture and unconditional rescue of its peeling lemmas",
     "date": "2026-12-10",
     "published_at": "2026-12-10T13:31:56.411510Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25053342",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25059924",
+    "previousDoi": "10.5281/zenodo.25053342",
     "summary": "The Zhang-Tepedelenlioglu nonnegative projection conjecture holds unconditionally for at most three columns and fails for every dimension from four onward, while its peeling lemmas hold unconditionally.",
     "short_description": "The Zhang-Tepedelenlioglu nonnegative projection conjecture holds unconditionally for at most three columns and fails for every dimension from four onward, while its peeling lemmas hold unconditionally.",
     "theorem": "Let $m \\ge n \\ge 1$ and let $G \\in \\mathbb{R}_{\\ge 0}^{m \\times n}$ have linearly independent columns. For $n \\le 3$, Conjecture 1 of Zhang and Tepedelenlioğlu (2014) holds unconditionally: at least one column $g_*$ of $G$ has nonnegative unconstrained least-squares projection $\\hat{x} = \\arg\\min_x \\|g_* - G_* x\\|_2^2 \\ge 0$ onto the remaining $n - 1$ columns. For every integer $n \\ge 4$, Conjecture 1 is false, with closed-form counterexamples across unimodular integer matrices, strictly positive matrices, doubly stochastic circulant matrices $W_n^{(\\alpha)} = \\alpha I_n + (1 - \\alpha) C_n$, and genuine $n^2 \\times n$ Shannon channel-inclusion dictionary submatrices. Nevertheless, both peeling lemmas in Appendix H of Zhang and Tepedelenlioğlu (2014) hold unconditionally for every full-column-rank real matrix $G \\in \\mathbb{R}^{m \\times n}$ and every $y \\in \\mathbb{R}_{\\ge 0}^n$ via a signal-dependent minimum-residual column selection rule, rescuing Theorem 7 after repairing a depth-s boundary termination defect in Algorithm 2.",
-    "claim_note": "Written proof audited by independent blind mathematical review and verified by 13,107 plus 3,368 exact-rational checks across independent clean-room Python suites. Human specialist peer review and Lean kernel verification remain pending.",
-    "aiUse": "AI mathematical reasoning tools assisted with proof discovery, counterexample construction, exposition, and exact-arithmetic verification scripting. Independent blind mathematical review and clean-room exact rational suites (13,107 plus 3,368 checks) certified every matrix witness, closed-form inverse, sharpness bound, and algorithmic theorem. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "claim_note": "Formally verified end-to-end in Lean 4.33.1 against Mathlib (5,435 library lines across 9 modules plus 287 audit lines, zero sorry, zero warnings under -DwarningAsError=true, strictly standard axioms [propext, Classical.choice, Quot.sound] across all 57 exported theorems, 60.79s clean rebuild, with 58-line STATEMENT_CHECK.md), audited by independent blind mathematical review, and cross-checked by 13,107 plus 3,368 exact-rational checks across clean-room Python suites. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof discovery, counterexample construction, exposition, exact-arithmetic verification scripting, and end-to-end Lean 4 formalization. Independent blind mathematical review, clean-room exact rational suites (13,107 plus 3,368 checks), and Lean 4 kernel checking (5,435 library lines across 9 modules plus 287 audit lines, zero sorry, 57/57 standard axioms) certified every matrix witness, closed-form inverse, sharpness bound, and algorithmic theorem. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
     "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/zhang-tepedelenlioglu-nonnegative-projection",
     "source": "arxiv",
     "source_url": "https://arxiv.org/pdf/1302.1484v1#page=16",
     "sourceCredit": "Yuan Zhang and Cihan Tepedelenlioğlu, Analytical and numerical characterizations of Shannon ordering for discrete memoryless channels, IEEE Trans. Inform. Theory 60 (2014), no. 1, 72-83, Section V, Conjecture 1 (arXiv:1302.1484v1, p. 16)",
     "result_type": "disproof_counterexample",
-    "assurance": "written_reviewed",
+    "assurance": "lean_full",
     "subject_area": "94 Information and communication theory, circuits",
     "subject": "Information theory and sparse recovery",
     "importance_tier": "A",
-    "importance_reason": "Settles Conjecture 1 of Zhang and Tepedelenlioğlu (IEEE Trans. Inform. Theory, 2014) with an exact dimensional threshold (true for n <= 3, false for all n >= 4 including genuine channel-inclusion dictionaries) while unconditionally rescuing their Appendix H peeling lemmas and repairing Algorithm 2.",
+    "importance_reason": "Settles Conjecture 1 of Zhang and Tepedelenlioğlu (IEEE Trans. Inform. Theory, 2014) with an exact dimensional threshold (true for n <= 3, false for all n >= 4 including genuine channel-inclusion dictionaries) while unconditionally rescuing their Appendix H peeling lemmas and repairing Algorithm 2, with full end-to-end Lean 4 verification.",
     "scope": "full",
     "status_before": "conjecture",
-    "remainsOpen": "Conjecture 1, its exact dimensional threshold (n <= 3 versus n >= 4), and the unconditional rescue of the Appendix H peeling lemmas are resolved completely. Worst-case backtracking complexity of repaired Algorithm 2 on high-dimensional channel-inclusion dictionaries and formal proof-assistant verification remain open.",
+    "remainsOpen": "Conjecture 1, its exact dimensional threshold (n <= 3 versus n >= 4), the unconditional rescue of the Appendix H peeling lemmas, and end-to-end Lean 4 kernel verification are resolved completely. Worst-case backtracking complexity of repaired Algorithm 2 on high-dimensional channel-inclusion dictionaries remains open.",
     "proofSource": "paper.tex",
-    "keywords": "Shannon channel ordering, discrete memoryless channels, nonnegative least squares, orthogonal matching pursuit, Schur complement, circulant matrices, Stieltjes matrices",
+    "keywords": "Shannon channel ordering, discrete memoryless channels, nonnegative least squares, orthogonal matching pursuit, Schur complement, circulant matrices, Stieltjes matrices, Lean 4",
     "references": [
       {
         "label": "Zhang and Tepedelenlioğlu (2014), IEEE Trans. Inform. Theory 60(1), 72-83",
@@ -759,15 +760,23 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "Typeset paper (PDF)",
-        "url": "https://zenodo.org/records/25053342/files/zhang-tepedelenlioglu-nonnegative-projection.pdf?download=1"
+        "url": "https://zenodo.org/records/25059924/files/zhang-tepedelenlioglu-nonnegative-projection.pdf?download=1"
       },
       {
         "label": "LaTeX sources and verification suite",
-        "url": "https://zenodo.org/records/25053342/files/zhang-tepedelenlioglu-nonnegative-projection-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25059924/files/zhang-tepedelenlioglu-nonnegative-projection-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Lean 4 verification",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/zhang-tepedelenlioglu-nonnegative-projection/verify/lean4"
+      },
+      {
+        "label": "Statement check",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/zhang-tepedelenlioglu-nonnegative-projection/verify/lean4/STATEMENT_CHECK.md"
       },
       {
         "label": "Record metadata (JSON)",
-        "url": "https://zenodo.org/records/25053342/files/metadata.json?download=1"
+        "url": "https://zenodo.org/records/25059924/files/metadata.json?download=1"
       }
     ]
   },
@@ -860,28 +869,29 @@ const papers: ResearchPaper[] = [
     "title": "Hypercube edge-slide graphs are connected exactly for irreducible or quasi-irreducible signatures",
     "date": "2026-12-09",
     "published_at": "2026-12-09T22:32:40.030033Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25025938",
+    "edition": "3.0",
+    "doi": "10.5281/zenodo.25061832",
+    "previousDoi": "10.5281/zenodo.25050992",
     "summary": "Hypercube spanning trees with fixed direction counts are connected by edge slides exactly for irreducible or quasi-irreducible signatures.",
     "short_description": "Hypercube spanning trees with fixed direction counts are connected by edge slides exactly for irreducible or quasi-irreducible signatures.",
     "theorem": "For every dimension $n\\ge1$ and every signature $S$ of the hypercube $Q_n$, the edge-slide graph $\\mathcal E(S)$ is connected if and only if $S$ is irreducible or quasi-irreducible. A signature counts the tree edges by direction. It is irreducible if its restriction to no proper nonempty set of directions is a smaller cube signature. A reducible signature is quasi-irreducible if repeatedly deleting fully occupied directions leaves an irreducible signature.",
-    "claim_note": "Computer-assisted proof with independent AI mathematical review and partial Lean 4 verification. Human expert review is pending.",
-    "aiUse": "OpenAI Codex (GPT-6, 9 December 2026) developed and wrote the proof, code and checks. An independent Codex session reviewed the proof and replayed the verification. Gemini 4 Neon independently reviewed the proof, recomputed dimension five from scratch and replayed the Lean components. A separate Codex session prepared the preprint and website summary. The author takes responsibility for the content as published.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/1597068d64f2bc643fb1cd3142be89e9f183e06a/research/alfran-simpson-tuffley-hypercube-edge-slide-connectivity",
+    "claim_note": "Formally verified end-to-end in Lean 4.33.1 against Mathlib (20,233 library lines across 13 modules plus 61 audit lines, zero sorry, zero warnings under -DwarningAsError=true, strictly standard axioms [propext, Classical.choice, Quot.sound] across all 40 exported theorems and examples, 152.19s clean rebuild, with 56-line STATEMENT_CHECK.md): a completely computer-search-free Lean proof for all n >= 1 via a uniform inductive step for all n >= 5 and constructive base cases n = 1..4, also cross-checked by an independent 3-implementation Q_5 census (629,604 states). Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof discovery, independent dimension-five census checks, exposition, and the complete end-to-end Lean 4.33.1 formalization (20,233 library lines across 13 modules plus 61 audit lines, zero sorry, 40/40 standard axioms, removing the dimension-five computer search via a uniform inductive proof for all n >= 5 and constructive base cases n = 1..4). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/alfran-simpson-tuffley-hypercube-edge-slide-connectivity",
     "source": "literature",
     "source_url": "https://ajc.maths.uq.edu.au/pdf/75/ajc_v75_p259.pdf#page=35",
-    "sourceCredit": "Howida A. Al Fran, David J. W. Simpson and Christopher P. Tuffley, Conjecture 8.1 (2019), p. 293",
+    "sourceCredit": "H. A. Al Fran, D. J. W. Simpson, and C. P. Tuffley, Characterisation and classification of signatures of spanning trees of the n-cube, Australas. J. Combin. 75(3) (2019), 259-295, Conjecture 8.1, p. 293 (arXiv:1807.11183v2)",
     "result_type": "proof_of_conjecture",
-    "assurance": "lean_partial",
+    "assurance": "lean_full",
     "subject_area": "05 Combinatorics",
     "subject": "Graph theory and reconfiguration",
     "importance_tier": "A",
-    "importance_reason": "This proves the full connectivity criterion in Conjecture 8.1 of Al Fran, Simpson and Tuffley for every signature in every positive dimension.",
+    "importance_reason": "Proves the full connectivity criterion in Conjecture 8.1 of H. A. Al Fran, D. J. W. Simpson, and C. P. Tuffley (Australas. J. Combin. 75(3), 2019) for every signature in every positive dimension n >= 1, with a completely computer-search-free end-to-end Lean 4 formalization (20,233 library lines).",
     "scope": "full",
     "status_before": "conjecture",
-    "remainsOpen": "This establishes the full conjecture. Human expert review and a complete Lean formalization remain pending.",
+    "remainsOpen": "Conjecture 8.1 of Al Fran, Simpson, and Tuffley (2019) and its end-to-end computer-search-free Lean 4 kernel verification for all n >= 1 are resolved completely. Diameter bounds and mixing times for hypercube edge-slide reconfiguration graphs remain open.",
     "proofSource": "PROOF.md",
-    "keywords": "hypercube, spanning trees, edge slides, graph reconfiguration, tree signatures",
+    "keywords": "hypercube, spanning trees, edge slides, graph reconfiguration, tree signatures, Lean 4",
     "references": [
       {
         "label": "Al Fran, Simpson and Tuffley (2019), Conjecture 8.1 and Theorems 7.1, 8.2 and 8.3, p. 293",
@@ -906,12 +916,28 @@ const papers: ResearchPaper[] = [
     ],
     "files": [
       {
-        "label": "Exact computation and replay",
-        "url": "https://zenodo.org/records/25025938/files/alfran-simpson-tuffley-hypercube-edge-slide-connectivity-replay.tar.gz?download=1"
+        "label": "Typeset paper (PDF)",
+        "url": "https://zenodo.org/records/25061832/files/alfran-simpson-tuffley-hypercube-edge-slide-connectivity.pdf?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/25025938/files/alfran-simpson-tuffley-hypercube-edge-slide-connectivity-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25061832/files/alfran-simpson-tuffley-hypercube-edge-slide-connectivity-polished-tex.tar.gz?download=1"
+      },
+      {
+        "label": "Exact computation and replay",
+        "url": "https://zenodo.org/records/25061832/files/alfran-simpson-tuffley-hypercube-edge-slide-connectivity-replay.tar.gz?download=1"
+      },
+      {
+        "label": "Lean 4 verification",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/alfran-simpson-tuffley-hypercube-edge-slide-connectivity/verify/lean4"
+      },
+      {
+        "label": "Statement check",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/alfran-simpson-tuffley-hypercube-edge-slide-connectivity/verify/lean4/STATEMENT_CHECK.md"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25061832/files/metadata.json?download=1"
       }
     ]
   },

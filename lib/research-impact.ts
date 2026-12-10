@@ -211,6 +211,8 @@ export const LEAN4_VERIFIED_SLUGS = new Set<string>([
   "czabarka-dossou-olory-szekely-wagner-dary-tree-inducibility",
   "chen-zwicker-ef1-graph-spectrum",
   "chen-li-zhu-aklt-projector-spectral-bound",
+  "zhang-tepedelenlioglu-nonnegative-projection",
+  "alfran-simpson-tuffley-hypercube-edge-slide-connectivity",
 ]);
 
 /** Results independently audited across all three model families (OpenAI + Google + Anthropic). */
