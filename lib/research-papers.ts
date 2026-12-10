@@ -444,17 +444,18 @@ const papers: ResearchPaper[] = [
   },
   {
     "slug": "reiner-saliola-welker-symmetrized-shuffling-commutativity",
-    "title": "Commutativity classification for symmetrized shuffling operators with a hook operand",
-    "date": "2026-12-09",
-    "published_at": "2026-12-09T18:26:49.875470Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25021058",
-    "summary": "This classifies all commuting pairs of distinct nontrivial symmetrized shuffling operators with a hook operand.",
-    "short_description": "This classifies all commuting pairs of distinct nontrivial symmetrized shuffling operators with a hook operand.",
-    "theorem": "Let $n\\ge4$, $2\\le a<n$, and let $\\lambda$ be a partition of $n$ distinct from $(a,1^{n-a})$, $(n)$ and $(1^n)$. For a partition $\\gamma$, let $\\nu_\\gamma\\in\\mathbb Z[S_n]$ have coefficient at $w$ equal to the number of set partitions of type $\\gamma$ on whose blocks $w$ is increasing. Then $\\nu_{(a,1^{n-a})}$ commutes with $\\nu_\\lambda$ if and only if $\\lambda$ is a hook or $a=2$ and all parts of $\\lambda$ are at most two.",
-    "claim_note": "Written proof with independent machine review. Human expert review and Lean kernel verification are pending.",
-    "aiUse": "OpenAI Codex (GPT-6, 9 December 2026) derived the proof, developed the replay and prepared the exposition. A separate Codex (GPT-6) session independently reviewed the argument and wrote direct enumeration checks. The author takes responsibility for the content as published.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/7cd0154167976b8eee36a4f3a928a70dd4a54624/research/reiner-saliola-welker-symmetrized-shuffling-commutativity",
+    "title": "Commutativity classification and irrational eigenvalues for families of symmetrized shuffling operators",
+    "date": "2026-12-10",
+    "published_at": "2026-12-10T00:43:01.643001Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25028340",
+    "previousDoi": "10.5281/zenodo.25021058",
+    "summary": "The paper classifies all commuting pairs of distinct nontrivial symmetrized shuffles and proves irrational spectra in several infinite families.",
+    "short_description": "The paper classifies all commuting pairs of distinct nontrivial symmetrized shuffles and proves irrational spectra in several infinite families.",
+    "theorem": "A symmetrized shuffling operator is indexed by a partition of the deck size. Its coefficient at a permutation counts set partitions of that type on whose blocks the permutation is increasing. Two operators of distinct types, excluding the one-block and all-singleton types, commute exactly when both types have at most one nonsingleton block or both have parts at most two.\n\nA shuffle with exactly one triple, at least one double block and any number of singletons has an irrational eigenvalue. For exactly one block of size four and $k\\ge1$ double blocks, the proof gives an irrational eigenvalue with zero or one singleton, with sufficiently many doubles for every fixed singleton count, or with $3t$ doubles and $8t$ singletons for any integer $t\\ge1$. Among these size-four types of deck size at most $N$, at most $O(N(1+\\log N)^{15})$ have integral spectrum.",
+    "claim_note": "Written proofs with independent machine review and exact arithmetic certificates. Human expert review and Lean kernel verification are pending.",
+    "aiUse": "OpenAI Codex (GPT-6, December 2026) derived the arguments, searched the literature and prepared the proofs and certificates. A separate Codex (GPT-6) session independently reviewed the proofs, replayed the certificates and wrote direct exact checks. The author takes responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/4c8cf4d118a57b1ab0fe7a32445e5e353288b4a3/research/reiner-saliola-welker-symmetrized-shuffling-commutativity/v2.0",
     "source": "arxiv",
     "source_url": "https://arxiv.org/pdf/1102.2460v2#page=5",
     "sourceCredit": "Victor Reiner, Franco Saliola and Volkmar Welker, Conjecture 1.7, pp. 5–6",
@@ -463,38 +464,55 @@ const papers: ResearchPaper[] = [
     "subject_area": "05 Combinatorics",
     "subject": "Algebraic combinatorics",
     "importance_tier": "B",
-    "importance_reason": "The theorem classifies every pair with a hook operand in the commutativity question posed by Reiner, Saliola and Welker in Conjecture 1.7.",
+    "importance_reason": "The paper settles the commutativity clause of Reiner, Saliola and Welker’s Conjecture 1.7 and proves the spectral converse for several infinite families.",
     "scope": "partial",
     "status_before": "conjecture",
-    "remainsOpen": "The commutativity classification for two nonhook operands and the spectral integrality converse remain open.",
+    "remainsOpen": "The integral-spectrum converse remains open for general mixed partitions.",
     "proofSource": "PROOF.md",
-    "keywords": "hook-operand commutativity of symmetrized shuffling operators, algebraic combinatorics, symmetric group, Specht modules, random-to-random shuffling",
+    "keywords": "symmetrized shuffling operators, algebraic combinatorics, symmetric group, irrational eigenvalues, commutativity",
+    "certificateSha256": "710c29a3076eed969bfd710c7575ddc22a4e0b018940831135ad39dd4fe65164",
     "references": [
       {
-        "label": "Victor Reiner, Franco Saliola and Volkmar Welker, Theorems 1.1 and 1.6 and Conjecture 1.7, pp. 5–6",
+        "label": "Reiner, Saliola and Welker, Theorems 1.1 and 1.6 and Conjecture 1.7",
         "url": "https://arxiv.org/pdf/1102.2460v2#page=5"
       },
       {
-        "label": "Anton B. Dieker and Franco Saliola, Theorem 5",
-        "url": "https://arxiv.org/pdf/1509.08580v3#page=9"
+        "label": "Lafrenière, Theorem 16 and Corollary 18",
+        "url": "https://arxiv.org/html/1811.07196v3#S3.SS5"
       },
       {
-        "label": "Nadia Lafrenière, Theorem 16 and Corollary 18",
-        "url": "https://arxiv.org/html/1811.07196v3"
+        "label": "Lafrenière, Conjecture 140",
+        "url": "https://arxiv.org/pdf/1912.07718v1#page=154"
       },
       {
-        "label": "Sarah Brauner, Patricia Commins, Darij Grinberg and Franco Saliola, §2.1, Theorems 5.7 and 5.10 and Corollaries 5.13 and 6.7",
+        "label": "Brauner, Commins, Grinberg and Saliola, §2.1",
         "url": "https://arxiv.org/html/2503.17580v4#S2.SS1"
+      },
+      {
+        "label": "Grinberg, MIT handout, §3.6",
+        "url": "https://darijgrinberg.gitlab.io/algebra/da2026.pdf#page=21"
+      },
+      {
+        "label": "Brauner, Commins, Grinberg and Saliola, Definition 4.1.1",
+        "url": "https://darijgrinberg.gitlab.io/algebra/dyadic.pdf#page=54"
+      },
+      {
+        "label": "Maximon, DLMF equations 34.3.5 and 34.3.19",
+        "url": "https://dlmf.nist.gov/34.3"
+      },
+      {
+        "label": "Correia, first edition, Theorem 1",
+        "url": "https://doi.org/10.5281/zenodo.25021058"
       }
     ],
     "files": [
       {
         "label": "Exact verification replay",
-        "url": "https://zenodo.org/records/25021058/files/reiner-saliola-welker-symmetrized-shuffling-commutativity-replay.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25028340/files/reiner-saliola-welker-symmetrized-shuffling-commutativity-replay.tar.gz?download=1"
       },
       {
         "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/25021058/files/reiner-saliola-welker-symmetrized-shuffling-commutativity-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25028340/files/reiner-saliola-welker-symmetrized-shuffling-commutativity-sources.tar.gz?download=1"
       }
     ]
   },
