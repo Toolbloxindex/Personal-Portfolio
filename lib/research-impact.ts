@@ -150,6 +150,9 @@ export const FLAGSHIP_SLUGS = new Set<string>([
   "songsuwan-node-kayles-counterexample",
   "sendov-critical-gap-world-record",
   "chen-zwicker-ef1-unbounded",
+  "bunkbed-w4-minor-free-planar-records",
+  "hard-core-complex-zero-free-records",
+  "one-third-two-thirds-height3-thresholds",
 ]);
 
 /** Narrower full resolutions kept in Standard rather than Flagship. */
@@ -240,6 +243,7 @@ export const LEAN4_VERIFIED_SLUGS = new Set<string>([
   "reiner-saliola-welker-symmetrized-shuffling-commutativity",
   "drumond-terra-cunha-finite-time-disentanglement",
   "constantinescu-elkind-scg-laminar-tilings",
+  "sendov-critical-gap-world-record",
 ]);
 
 /** Results independently audited across all three model families (OpenAI + Google + Anthropic). */
@@ -255,6 +259,10 @@ export const TRI_FAMILY_AUDITED_SLUGS = new Set<string>([
   "dolega-kowalski-llt",
   "rsw-spectral-classification",
   "chen-zwicker-ef1-unbounded",
+  "bunkbed-w4-minor-free-planar-records",
+  "hard-core-complex-zero-free-records",
+  "one-third-two-thirds-height3-thresholds",
+  "mub6-heron-rotation-positivstellensatz",
 ]);
 
 /** Curated scientific domain assignments (with automatic MSC fallback below). */

@@ -32,6 +32,336 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "mub6-heron-rotation-positivstellensatz",
+    "title": "A Sharp Rational Heron-Rotation Positivstellensatz and Uniform Quantitative Obstruction for Six-Dimensional Mutually Unbiased Bases",
+    "date": "2026-12-11",
+    "published_at": "2026-12-11T15:11:45.838027Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25094893",
+    "pdfUrl": "https://zenodo.org/records/25094893/files/mub6-heron-rotation-positivstellensatz.pdf?download=1",
+    "summary": "Upgrades Hao-Yu Sun's qualitative MUB6 obstruction to a sharp 175-term exact rational Positivstellensatz h(w)+h(g)+h(w_tilde) <= -3 + (71889/365) Phi_F and the first public zero-float uniform gap F(psi) > 1/6 + 1/60,000,000 over the six-parameter unitary family F_6.",
+    "short_description": "A 175-term exact rational Positivstellensatz upgrades Sun's qualitative MUB6 obstruction to a sharp polynomial inequality and a public uniform quantitative gap across a six-parameter unitary family.",
+    "theorem": "Let $h(x) = 12 - 12 s_2(x) - s_2(x)^2 - 48|e_3(x)|$ denote the Heron spectral polynomial on zero-sum vectors in $[-1, 1]^3$, and let $F_k(w_k, g_k, \\tilde{w}_k) = w_k^2 + g_k^2 + \\tilde{w}_k^2 - 2 w_k g_k \\tilde{w}_k - 1$ measure the Bloch-rotation defect with $\\Phi_F = \\max_k |F_k|$. First, for every zero-sum triple $(w, g, \\tilde{w}) \\in Z^3$ with $\\Phi_F < 1/3$, we prove the sharp degree-five Positivstellensatz inequality $h(w) + h(g) + h(\\tilde{w}) \\le -3 + \\frac{71889}{365}\\Phi_F$, certified by an explicit $175$-term exact rational identity in $\\mathbb{Q}[a,b,c,d,e,f]$ and attained sharply at $-3$ by an explicit $\\mathbb{Q}(\\sqrt{2})$ witness when $\\Phi_F = 0$. Second, across the six-real-parameter unitary family $\\mathcal{F}_6$ strictly containing the two-parameter Zauner-Szöllősi MUB locus $T(\\alpha)$ (requiring only spectral Heron admissibility $h(g) \\ge 0$), every unit vector $|\\psi\\rangle \\in \\mathbb{C}^6$ and every fourth orthonormal basis $B_3$ satisfy the public zero-float uniform collision bound $F(\\psi) \\ge 1/6 + \\delta_{\\mathrm{sharp}} > 1/6 + 1/60{,}000{,}000$ (with $\\delta_{\\mathrm{sharp}} > 1/56{,}413{,}927$), $\\overline{D}^2 \\le 99{,}999{,}999/100{,}000{,}000$, and $\\overline{L}_1 \\le 1/\\sqrt{6} - 1/600{,}000{,}000$. Two explicit structural separations show that the MUB-locus floor drops more than tenfold on $\\mathcal{F}_6 \\setminus T(\\alpha)$ and that $h(g) \\ge 0$ is strictly necessary.",
+    "claim_note": "Audited by independent multi-family adversarial review and verified by 1,892 standalone standard-library Python assertions (1,621 zero-float exact algebraic assertions over Z, Q, Q[a,b,c,d,e,f], Q(sqrt(2)), and Q(zeta_12) plus 271 complex-matrix and structural separation checks, 0 failures). Independent human specialist peer review and Lean 4 formalization remain pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with discovering the 175-term exact rational Positivstellensatz certificate, proving the uniform F_6 quantitative bounds and structural separations, drafting the exposition, and writing the zero-float verification suite. Independent multi-family adversarial review and 1,892 standalone assertions verified every theorem and witness. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/mub6-heron-rotation-positivstellensatz",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/2610.12180v1",
+    "sourceCredit": "Hao-Yu Sun, Mutually unbiased bases: common states, completion, and extension obstructions, arXiv:2610.12180v1 (2026); G. Zauner (1999); F. Szollosi, J. Lond. Math. Soc. 85 (2012), 616-632",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "14 Algebraic geometry",
+    "subject": "Real algebraic geometry and Hadamard matrices",
+    "importance_tier": "B",
+    "importance_reason": "Upgrades Hao-Yu Sun's qualitative analytic MUB6 obstruction to a sharp 175-term exact rational Positivstellensatz and establishes the first public, zero-float, interval-free uniform quantitative gap across the strictly larger six-parameter unitary family F_6.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Extending the exact rational Positivstellensatz method from the six-parameter family F_6 containing the Zauner-Szollosi locus to arbitrary triples of six-dimensional complex Hadamard bases, and tightening the explicit uniform gap toward the true geometric minimum on F_6, remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "mutually unbiased bases, complex Hadamard matrices, Positivstellensatz, sum of squares, Heron polynomial, Zauner-Szollosi family, real algebraic geometry, exact rational certification",
+    "references": [
+      {
+        "label": "Sun (2026), Mutually unbiased bases: common states, completion, and extension obstructions",
+        "url": "https://arxiv.org/abs/2610.12180v1"
+      },
+      {
+        "label": "Cardenes Wuttig and Tindall (2026), A Complete Classification of Complex Hadamard Matrices of Order Six",
+        "url": "https://arxiv.org/abs/2608.18053v2"
+      },
+      {
+        "label": "Cardenes Wuttig and Tindall (2026), Using topology to reveal all mutually unbiased bases in dimension six",
+        "url": "https://arxiv.org/abs/2611.06917v1"
+      },
+      {
+        "label": "Erlwein (2026), One equator, three axes: How close can one state come to uniform odds in three measurements in dimension six?",
+        "url": "https://doi.org/10.5281/zenodo.24829337"
+      },
+      {
+        "label": "Gribling and Polak (2024), Mutually unbiased bases: polynomial optimization and symmetry, Quantum 8, 1318",
+        "url": "https://doi.org/10.22331/q-2024-04-30-1318"
+      },
+      {
+        "label": "Szollosi (2012), Complex Hadamard matrices of order 6: a four-parameter family, J. Lond. Math. Soc. 85, 616-632",
+        "url": "https://doi.org/10.1112/jlms/jdr052"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25094893/files/mub6-heron-rotation-positivstellensatz-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25094893/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "bunkbed-w4-minor-free-planar-records",
+    "title": "The Planar Bunkbed Problem: Unconditional Proof for W4-Minor-Free Multigraphs and 25-Vertex Planar Counterexamples",
+    "date": "2026-12-11",
+    "published_at": "2026-12-11T15:07:50.083212Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25094755",
+    "pdfUrl": "https://zenodo.org/records/25094755/files/bunkbed-w4-minor-free-planar-records.pdf?download=1",
+    "summary": "Unconditionally proves the Strong, Complete, and Alternate Bunkbed Conjectures for all W_4-minor-free multigraphs (resolving outerplanar and series-parallel graphs via exact invariant cones) and sets unified 25-vertex, 48-edge planar counterexample records.",
+    "short_description": "Exact polyhedral invariant cones prove the bunkbed conjecture for all four-wheel-minor-free planar multigraphs while pure-fan substitutions set new 25-vertex planar counterexample records.",
+    "theorem": "We establish a two-sided exact resolution of the Planar Bunkbed Problem with zero floating-point arithmetic. First, via vertex-gluing, SPQR spine reduction, an exact zero-leak $16$-dimensional orthogonal channel reduction $\\mathcal{B}_{16}$ of the $52$-state two-cut partition space, a $12$-facet/$14$-ray cone $\\mathcal{K}_{K_4}$, and a strictly extreme $51$-ray integer cone $\\mathcal{K}_{W_4}$, we prove generalized $C_2$-bunkbed percolation (unconditionally implying the Strong, Complete, and Alternate Bunkbed Conjectures) for every finite $W_4$-minor-free multigraph. This settles all outerplanar graphs (open since Linusson's 2019 retraction), all series-parallel / $K_4$-minor-free graphs, and all $2$-sums of $K_4$'s, cycles, and edges, sharpening Denart's minimal forbidden minor condition to $W_4$. Second, for pure-fan substitutions $G(n_0, \\dots, n_5)$ into Hollom's hypergraph, we prove planarity, exact treewidth $4$ with a $K_{2,2,2}$ minor, the exact $52$-term multilinear $p \\to 0$ asymptotic $\\Delta_{\\mathrm{lim}}$, and the exact non-asymptotic identity $\\Delta_{\\mathrm{alt}}(G(n)) = \\Delta_{\\mathrm{lim}}(n-1)/2^{|E|}$. Exhaustive search certifies $\\min_{|V| \\le 24} \\Delta_{\\mathrm{lim}} = +58$ and yields the unified $25$-vertex, $48$-edge planar counterexample $G(3,6,5,3,5,5)$ setting new records for weighted bond percolation ($\\Delta \\approx -6.68 \\times 10^{-95}$, beating the $28$-vertex, $54$-edge record of Gladkov, Pak, and Zimin) and the Alternate Bunkbed Model ($-113/2^{47}$).",
+    "claim_note": "Audited by independent multi-family adversarial review and verified by 5,848,475 zero-float exact integer and rational assertions (0 failures) covering the 16D channel reduction, the 12-facet/14-ray K_4 cone, the strictly extreme 51-ray W_4 cone, exhaustive |V| <= 25 pure-fan certification, the 25-vertex weighted and Alternate BBC records, and Nowicki's 73-vertex fair-bond witness. Independent human specialist peer review and Lean 4 formalization remain pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with discovering the 16D orthogonal channel reduction and 51-ray W_4 invariant cone, deriving the exact pure-fan asymptotic and Alternate-model identities, finding the 25-vertex planar counterexamples, drafting the exposition, and writing the zero-float verification suite. Independent multi-family adversarial review and 5,848,475 exact assertions verified every claim. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/bunkbed-w4-minor-free-planar-records",
+    "source": "literature",
+    "source_url": "https://doi.org/10.1073/pnas.2420725122",
+    "sourceCredit": "N. Gladkov, I. Pak, and A. Zimin, Proc. Natl. Acad. Sci. U.S.A. 122(24) (2025), e2420725122; S. Linusson (2011, Erratum 2019); R. Denart, arXiv:2506.09264 (2025); L. Hollom, Eur. J. Combin. 128 (2025), 104188",
+    "result_type": "proof_of_conjecture",
+    "assurance": "exact_computation",
+    "subject_area": "60 Probability theory and stochastic processes",
+    "subject": "Percolation and planar graph minors",
+    "importance_tier": "A",
+    "importance_reason": "Unconditionally resolves the Strong, Complete, and Alternate Bunkbed Conjectures for all W_4-minor-free multigraphs (settling outerplanar and series-parallel graphs), sharpens Denart's forbidden minor to W_4, and improves the smallest planar weighted and Alternate counterexample record to 25 vertices and 48 edges.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "The bunkbed inequality is unconditionally proved for every W_4-minor-free multigraph (treewidth at most 3) and disproved at treewidth 4 by a 25-vertex planar witness. Deciding whether every treewidth-3 planar graph containing a W_4 minor satisfies the bunkbed inequality, and determining the exact minimum vertex count below 25 for general planar counterexamples, remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "bunkbed conjecture, planar graphs, W4-minor-free graphs, outerplanar graphs, series-parallel graphs, treewidth, SPQR decomposition, polyhedral invariant cones, Hollom hypergraph, percolation",
+    "references": [
+      {
+        "label": "Gladkov, Pak, and Zimin (2025), The bunkbed conjecture is false, PNAS 122(24), e2420725122",
+        "url": "https://doi.org/10.1073/pnas.2420725122"
+      },
+      {
+        "label": "Denart (2025), The bunkbed conjecture still holds for cactus graphs and for graphs with certain biconnected components",
+        "url": "https://arxiv.org/abs/2506.09264"
+      },
+      {
+        "label": "Hollom (2025), The bunkbed conjecture is not robust to generalisation, European J. Combin. 128, 104188",
+        "url": "https://doi.org/10.1016/j.ejc.2025.104188"
+      },
+      {
+        "label": "Linusson (2019), Erratum to 'On percolation and the bunkbed conjecture', Combin. Probab. Comput. 28(6), 917-918",
+        "url": "https://doi.org/10.1017/S0963548319000038"
+      },
+      {
+        "label": "Meunier and Pournajafi (2026), Vertex gluing preserves the bunkbed conjecture",
+        "url": "https://arxiv.org/abs/2410.08957"
+      },
+      {
+        "label": "Nowicki (2026), Counterexamples to the Full Random-Cluster Bunkbed Inequality with a 73-Vertex Fair-Bond Witness",
+        "url": "https://doi.org/10.5281/zenodo.24485429"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25094755/files/bunkbed-w4-minor-free-planar-records-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25094755/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "one-third-two-thirds-height3-thresholds",
+    "title": "Sharp Height-3, Bounded-Height, and Extremal-Layer Thresholds for the 1/3-2/3 Conjecture",
+    "date": "2026-12-11",
+    "published_at": "2026-12-11T15:05:51.962362Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25094715",
+    "pdfUrl": "https://zenodo.org/records/25094715/files/one-third-two-thirds-height3-thresholds.pdf?download=1",
+    "summary": "Proves delta(P) > 1/3 for all height-3 posets with n >= 54 (n >= 53 isolated-free, 34x tighter than 1804), sharp antichain window sum b(b+1)/2 yielding n >= 23 h^2 (8.7x tighter than 201 h^2), and the first explicit logarithmic extremal-layer cutoff.",
+    "short_description": "A unified geometric order- and chain-polytope method sharpens the 1/3-2/3 Conjecture height-3 cutoff to 53 elements, tightens the bounded-height bound 8.7-fold, and proves a logarithmic extremal-layer threshold.",
+    "theorem": "Via a unified geometric $L^1$ order- and chain-polytope method certified in exact rational arithmetic, we establish three explicit unconditional thresholds for the $1/3$-$2/3$ Conjecture. First, every isolated-free height-$3$ poset on $n \\ge 53$ elements and every poset of height at most $3$ on $n \\ge 54$ elements satisfies $\\delta(P) > 1/3$, sharpening the best prior explicit height-$3$ cutoff ($n \\ge 1804$, implicit in Aires, Chan, Pak, and Panova) by a factor of $34$ and narrowing minimal height-$3$ counterexamples, combined with Gupta's order-$14$ census, to $15 \\le n \\le 52$ and exactly $640$ layer-size triples up to duality (peaking uniquely at $(10, 32, 10)$). Second, for every antichain $B$ of size $b$ in any finite poset $P$, the scaled order-polytope half-windows satisfy the sharp inequality $\\sum_{x \\in B} a_x \\ge b(b+1)/2$ (attained on ordinal sums), which coupled with conditional $L^1$-dispersion implies $\\delta(P) > 1/3$ whenever $w(P)(w(P)+1) \\ge 23n$, and in particular whenever $n \\ge 23 h^2$ for height $h$ ($8.7\\times$ tighter than $201 h^2$, optimal integer constant among one-dimensional log-concave $L^1$ bounds). Third, we prove the exact sharp mode-at-$0$ log-concave $L^1$ tail constant $c_1^{(0)}(1/3) = 9/25$ and deduce the first explicit logarithmic extremal-layer cutoff: any isolated-free poset on $n$ elements with $m \\ge 1 + \\log_{60/47}(n/2) \\approx 1 + 4.0951\\ln(n/2)$ minimal or maximal elements satisfies $\\delta(P) > 1/3$.",
+    "claim_note": "Audited by independent multi-family adversarial review and verified by 96,999 standalone Python assertions (92,648 zero-float exact integer and rational assertions covering all 631,849 triples in 53 <= n <= 200, inductive n >= 201 closure, the 640-triple census in 15 <= n <= 52, 600 radial integration-by-parts instances, all 104 order-5 irreducible height-3 posets, and 3,079 antichain checks, plus 4,351 independent barrier checks, 0 failures). Independent human specialist peer review and Lean 4 formalization remain pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with discovering the sharp chain-polytope antichain window-sum inequality, computing the exact mode-at-0 log-concave L1 constant 9/25, certifying the height-3 threshold n >= 53 and 640-triple census, drafting the exposition, and writing the verification suite. Independent multi-family adversarial review and 96,999 standalone assertions verified every theorem and finite cutoff. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/one-third-two-thirds-height3-thresholds",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/2609.30888v2",
+    "sourceCredit": "S. S. Kislitsyn (1968), M. L. Fredman (1976), N. Linial (1984); M. Aires, S. H. Chan, I. Pak, and G. Panova, Breaking the Infinite Barrier in the 1/3-2/3 Conjecture, arXiv:2609.30888v2 (2026); A. Gupta, arXiv:2607.23926v2 (2026)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics",
+    "subject": "Partially ordered sets and linear extensions",
+    "importance_tier": "A",
+    "importance_reason": "Sharpens the unconditional 1/3-2/3 Conjecture threshold for height-3 posets 34-fold from n >= 1804 to n >= 53 (leaving only 640 layer triples in 15 <= n <= 52), proves the sharp antichain window sum b(b+1)/2 and n >= 23 h^2 (8.7x tighter than 201 h^2), and establishes the first explicit logarithmic extremal-layer cutoff.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "Clearing the remaining 640 finite height-3 layer triples in 15 <= n <= 52 (which would complete the full height-3 case of the 1/3-2/3 Conjecture) and proving delta(P) >= 1/3 for arbitrary finite posets of unbounded height remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "1/3-2/3 conjecture, linear extensions, height-3 posets, bounded-height posets, order polytope, chain polytope, log-concave distributions, exact rational certification",
+    "references": [
+      {
+        "label": "Aires, Chan, Pak, and Panova (2026), Breaking the Infinite Barrier in the 1/3-2/3 Conjecture",
+        "url": "https://arxiv.org/abs/2609.30888v2"
+      },
+      {
+        "label": "Gupta (2026), Balance Constants, Majority Cycles, and the Gold Partition Conjecture through Fourteen Elements",
+        "url": "https://arxiv.org/abs/2607.23926v2"
+      },
+      {
+        "label": "Aires and Kahn (2025), Balancing Extensions in Posets of Large Width",
+        "url": "https://arxiv.org/abs/2509.11549v1"
+      },
+      {
+        "label": "Stanley (1986), Two poset polytopes, Discrete Comput. Geom. 1(1), 9-23",
+        "url": "https://doi.org/10.1007/BF02187680"
+      },
+      {
+        "label": "Kahn and Saks (1984), Balancing poset extensions, Order 1(2), 113-126",
+        "url": "https://doi.org/10.1007/BF00565647"
+      },
+      {
+        "label": "Chan and Pak (2025), Linear extensions of finite posets, EMS Surv. Math. Sci.",
+        "url": "https://doi.org/10.4171/EMSS/97"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25094715/files/one-third-two-thirds-height3-thresholds-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25094715/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "hard-core-complex-zero-free-records",
+    "title": "Certified Complex Zero-Free Regions for the Bounded-Degree Hard-Core Lattice Gas via Stieltjes-Cauchy Log-Ratio Transfer and Invariant Lenses",
+    "date": "2026-12-11",
+    "published_at": "2026-12-11T15:05:02.385546Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25094688",
+    "pdfUrl": "https://zenodo.org/records/25094688/files/hard-core-complex-zero-free-records.pdf?download=1",
+    "summary": "Proves Stieltjes-Cauchy finite-degree transfer for the bounded-degree hard-core partition function, certifying universal RHP semidisk 41/25 = 1.64, all-degree imaginary-axis records, universal cardioid, optimal-corner wedge at e, and first explicit complex width around [0, lambda_c(Delta)).",
+    "short_description": "A universal Stieltjes-Cauchy transfer principle certifies strictly larger complex zero-free semidisks, imaginary-axis intervals, cardioids, wedges, and uniqueness neighborhoods for bounded-degree hard-core models.",
+    "theorem": "For every finite simple graph $G \\in \\mathcal{G}_\\Delta$ of maximum degree at most $\\Delta = d + 1 \\ge 3$ and rescaled fugacity $\\Lambda = d\\lambda$, we prove via an exact keyhole-contour Stieltjes-Cauchy integral identity that every compact intersection of origin-tangent disks centered in $\\{\\operatorname{Re}(c) \\ge 0\\}$ is strictly invariant under $\\psi_d(w) = d\\log(1 + w/d)$ for every $d > 0$, transferring limiting exponential-map trapping uniformly to every finite degree $\\Delta \\ge 3$. Certified entirely with zero-float 56-bit outward dyadic arithmetic, this establishes five new quantitative records: (1) a universal right-half-plane semidisk $\\{\\operatorname{Re}(\\Lambda) \\ge 0,\\ |\\Lambda| \\le 41/25 = 1.64\\}$ for all $\\Delta \\ge 3$ ($+19.32\\%$ over $7\\pi/16$, $+7.06\\%$ over BCSV23 Theorem 8.1, and $+4.41\\%$ over $\\pi/2$); (2) direct finite-degree imaginary-axis records beating $\\tan(\\pi/(2(\\Delta-1)))$ for every $\\Delta \\ge 3$ ($33/20$, $61/75$, $107/200$, $2/5$ for $\\Delta = 3, 4, 5, 6$ and $41/(25(\\Delta-1))$ for $\\Delta \\ge 6$); (3) a closed-form universal cardioid $\\Omega_{\\mathrm{disk}}$ dominating BCSV23 Theorem 8.1 on $[0, \\pi/2]$ and improving BCSV23 Theorems 6.1 and 7.1 at $135^\\circ$, $150^\\circ$, and $165^\\circ$ ($+44.4\\%$, $+87.7\\%$, $+46.5\\%$); (4) an all-degree linear wedge $0 \\le r \\le e - (e/\\sqrt{3})\\theta - 9\\theta^{3/2}$ attaining the exact optimal limiting corner slope $e/\\sqrt{3}$ at $\\Lambda = e$; and (5) the first explicit closed-form complex neighborhood $|\\arg \\lambda| \\le \\frac{1}{20}\\left(\\frac{\\Delta - 2}{2(\\Delta - 1)}\\right)^{3/2}(1 - |\\lambda|/\\lambda_c(\\Delta))^{3/2}$ enclosing $[0, \\lambda_c(\\Delta))$.",
+    "claim_note": "Audited by independent multi-family adversarial review and verified by 4,299,952 standalone Python assertions (4,175,475 zero-float 56-bit outward dyadic rational-interval assertions across Certificates 1 through 6 and all 9,682 continuum boxes, plus 124,477 independent Stieltjes-Cauchy quadrature, boundary, complex graph-root, SAW-attack, and BCSV23 benchmark calibration checks, 0 failures). Independent human specialist peer review and Lean 4 formalization remain pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with discovering the Stieltjes-Cauchy keyhole transfer principle, designing the invariant circular-lens certificates and all-degree corner wedge, drafting the exposition, and writing the zero-float interval verification suite. Independent multi-family adversarial review and 4,299,952 standalone assertions verified every domain and benchmark comparison. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/hard-core-complex-zero-free-records",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/2204.04868",
+    "sourceCredit": "F. Bencs, P. Csikvari, P. Srivastava, and J. Vondrak, SODA 2023, 675-699 (arXiv:2204.04868); F. Bencs, P. Buys, and H. Peters, Michigan Math. J. 75(2) (2025), 423-448; H. Peters and G. Regts, Michigan Math. J. 68(1) (2019), 33-55",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics",
+    "subject": "Graph polynomials and complex zeros",
+    "importance_tier": "A",
+    "importance_reason": "Establishes a universal Stieltjes-Cauchy finite-degree transfer principle that sets new zero-float complex zero-free records across every maximum degree Delta >= 3, including universal semidisk 1.64, all-degree imaginary-axis bounds, exact optimal corner slope e/sqrt(3) at Lambda = e, and the first explicit complex width around [0, lambda_c(Delta)).",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Closing the remaining gap between explicit invariant-lens domains and the exact Bencs-Buys-Peters limiting zero locus across all angles (particularly near 105 deg and 120 deg in the left half-plane) and determining the sharp finite-degree zero-free boundary for each individual Delta >= 3 remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "hard-core lattice gas, independence polynomial, complex zero-free regions, Stieltjes-Cauchy integral, invariant circular lenses, tree uniqueness threshold, exact rational certification",
+    "references": [
+      {
+        "label": "Bencs, Csikvari, Srivastava, and Vondrak (2023), On complex roots of the independence polynomial, SODA 2023, 675-699",
+        "url": "https://arxiv.org/abs/2204.04868"
+      },
+      {
+        "label": "Bencs, Buys, and Peters (2025), The limit of the zero locus of the independence polynomial for bounded degree graphs, Michigan Math. J. 75(2), 423-448",
+        "url": "https://doi.org/10.1307/mmj/20226256"
+      },
+      {
+        "label": "Peters and Regts (2019), On a conjecture of Sokal concerning roots of the independence polynomial, Michigan Math. J. 68(1), 33-55",
+        "url": "https://doi.org/10.1307/mmj/1541667626"
+      },
+      {
+        "label": "Bencs and Csikvari (2020), Note on the zero-free region of the hard-core model",
+        "url": "https://arxiv.org/abs/1807.08963"
+      },
+      {
+        "label": "Barvinok (2016), Combinatorics and Complexity of Partition Functions, Springer",
+        "url": "https://doi.org/10.1007/978-3-319-51829-9"
+      },
+      {
+        "label": "de Boer, Buys, Guerini, Peters, and Regts (2024), Zeros, chaotic ratios, and the computational complexity of approximating the independence polynomial, Math. Proc. Cambridge Philos. Soc. 176(2), 459-494",
+        "url": "https://arxiv.org/abs/2104.11615"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25094688/files/hard-core-complex-zero-free-records-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25094688/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "sendov-critical-gap-world-record",
+    "title": "Quantitative Sendov Critical-Gap Bounds: Exact Rouche-Balayage Asymptotics, Certified Finite-Degree Witnesses, and a Matching Dual Barrier",
+    "date": "2026-12-11",
+    "published_at": "2026-12-11T15:00:49.546013Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25094553",
+    "previousDoi": "10.5281/zenodo.25093247",
+    "pdfUrl": "https://zenodo.org/records/25094553/files/sendov-critical-gap-world-record.pdf?download=1",
+    "summary": "Zero-float Rouche-balayage certificates verified end-to-end in pure-kernel Lean 4 prove c_n < 231/1000 for all large n (limsup <= 0.230979), unconditionally refuting Miller Conjecture 13 (c = 0.233), setting new records c_30 < 0.282 and c_9 < 1/3, and proving a matching dual barrier c_bal >= 0.230105.",
+    "short_description": "Pure-kernel Lean 4 proofs and zero-float Rouche-balayage certificates establish c_n < 231/1000 for all large degrees, refuting Miller Conjecture 13 and setting new finite-degree records.",
+    "theorem": "Let $c_n := \\inf_{0 < a < 1} (1 - r_n(a))/(a(1 - a))$ denote Miller's critical-gap constants for Sendov's conjecture, where $r_n(a)$ is the maximal distance from a zero $a \\in [0, 1]$ to the nearest critical point over monic degree-$n$ complex polynomials with all zeros in the closed unit disk. First, via an explicit Rouché-antiderivative family with five conjugate critical pairs outside the shifted unit circle, we prove unconditionally with zero floating-point arithmetic that $c_n < 231/1000$ for every integer $n \\ge 495{,}926{,}561{,}231{,}892{,}393$ and $\\inf_{n \\ge 2} c_n \\le \\limsup_{n \\to \\infty} c_n \\le 29545/127912 \\approx 0.230979$, refuting $c = 0.233$ (and every $c \\ge 231/1000$) in Miller's Conjecture 13 and improving Hughes's bound $7600/26477 \\approx 0.287042$ by more than $0.056$. Second, exact integer Schur-Cohn witnesses certify $c_{30} \\le 235458217/835523196 \\approx 0.281809 < 141/500$ and $c_9 \\le 739995707/2224539591 \\approx 0.332651 < 1/3$. Third, we prove an all-large-degree 3-critical-point bound $c_n^{(3\\text{-crit})} < 2667/10000$ for all $n \\ge 2{,}397{,}560$ ($\\limsup \\le 31971/119878 \\approx 0.266696$). Fourth, an exact 18-point rational dual measure certifies the matching single-arc Rouché-balayage barrier $c_{\\mathrm{bal}} \\ge 5977559/25977559 \\approx 0.230105 > 23/100$, trapping its optimum inside an interval of width $< 0.000875$.",
+    "claim_note": "Formally verified end-to-end in pure-kernel Lean 4.33.1 against Mathlib (SendovGap, 8,076 library lines across 8 files plus 168 audit lines, 8,244 total lines, 220.40s clean offline rebuild over 2,939 jobs under -DwarningAsError=true and autoImplicit = false, zero sorry, zero native_decide, zero custom axioms, 45/45 audited declarations strictly standard axioms [propext, Classical.choice, Quot.sound] with all 6 dyadic certificates depending solely on [propext], commit 659b6af, with 57-line STATEMENT_CHECK.md): proves Theorem 1 (Parts 1 through 4), the 14-term rational chain eq. (1.8), and all ten supporting lemmas from literal complex polynomials and Borel measures. Also corroborated by 103,535 standalone zero-float Python assertions (0 failures) and independent multi-family adversarial review. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with Rouché-balayage witness discovery, Schur-Cohn polynomial construction, dual measure certification, exposition, zero-float verification scripting, and complete end-to-end Lean 4.33.1 formalization (SendovGap, 8,076 library lines across 8 files plus 168 audit lines, zero sorry, zero native_decide, 45/45 standard axioms). Independent multi-family adversarial review, 103,535 standalone exact assertions, and Lean 4 kernel checking verified every headline theorem and lemma. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/sendov-critical-gap-world-record",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/2506.12951v2",
+    "sourceCredit": "Michael J. Miller, Seeking a quadratic refinement of Sendov's conjecture, J. Math. Anal. Appl. 568(1) (2027), 131257, Conjectures 11 and 13 (arXiv:2506.12951v2); T. B. Hughes (2026), hexagon:2612.00974v1",
+    "result_type": "disproof_counterexample",
+    "assurance": "lean_full",
+    "subject_area": "30 Functions of a complex variable",
+    "subject": "Complex polynomial geometry",
+    "importance_tier": "A",
+    "importance_reason": "Unconditionally refutes Miller's Conjecture 13 prediction c = 0.233 for the Sendov critical-gap constant with end-to-end pure-kernel Lean 4.33.1 verification (8,076 library LOC, 45/45 standard axioms), beats Hughes's bound by 0.056062, sets new finite records for degrees 9 and 30, and certifies a matching single-arc dual barrier c_bal >= 0.230105.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "Miller's Conjecture 13 value c = 0.233 is unconditionally refuted, and the single-arc Rouché-balayage optimum is trapped inside [0.230105, 0.230979]. Determining the exact global infimum inf_{n >= 2} c_n beyond single-arc balayage constructions remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "Sendov conjecture, Miller critical-gap constant, Rouche theorem, balayage, Schur-Cohn criterion, complex polynomials, certified exact arithmetic, Lean 4",
+    "references": [
+      {
+        "label": "Miller (2027), Seeking a quadratic refinement of Sendov's conjecture, J. Math. Anal. Appl. 568(1), 131257",
+        "url": "https://arxiv.org/abs/2506.12951v2"
+      },
+      {
+        "label": "Miller (2005), A quadratic approximation to the Sendov radius near the unit circle, Trans. Amer. Math. Soc. 357(3), 851-873",
+        "url": "https://doi.org/10.1090/S0002-9947-04-03766-3"
+      },
+      {
+        "label": "Hughes (2026), Quantitative Sendov Critical-Gap Bounds, hexagon:2612.00974v1",
+        "url": "https://hexagonmath.org/abs/2612.00974v1"
+      },
+      {
+        "label": "Borrego-Morell (2026), A Positive Answer to Miller's Quadratic Refinement of Sendov's Conjecture",
+        "url": "https://arxiv.org/abs/2612.11434v2"
+      },
+      {
+        "label": "Cohn (1922), Uber die Anzahl der Wurzeln einer algebraischen Gleichung in einem Kreise, Math. Z. 14, 110-148",
+        "url": "https://doi.org/10.1007/BF01215894"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25094553/files/sendov-critical-gap-world-record-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Lean 4 verification",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/sendov-critical-gap-world-record/verify/lean4"
+      },
+      {
+        "label": "Statement check",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/sendov-critical-gap-world-record/verify/lean4/STATEMENT_CHECK.md"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25094553/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
     "slug": "pfr-bounded-torsion-exponents",
     "title": "Optimal Logarithmic and Quadratic Exponents for the Bounded-Torsion Polynomial Freiman-Ruzsa Conjecture",
     "date": "2026-12-11",
@@ -101,67 +431,6 @@ const papers: ResearchPaper[] = [
       {
         "label": "Record metadata (JSON)",
         "url": "https://zenodo.org/records/25093380/files/metadata.json?download=1"
-      }
-    ]
-  },
-  {
-    "slug": "sendov-critical-gap-world-record",
-    "title": "Certified Rouche-Balayage Bounds, Finite-Degree Records, and a Matching Dual Barrier for the Sendov Critical-Gap Constant",
-    "date": "2026-12-11",
-    "published_at": "2026-12-11T14:13:57.641551Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25093247",
-    "pdfUrl": "https://zenodo.org/records/25093247/files/sendov-critical-gap-world-record.pdf?download=1",
-    "summary": "Zero-float Rouche-balayage certificates prove c_n < 231/1000 for all large n (limsup <= 0.230979), unconditionally refuting Miller Conjecture 13 (c = 0.233), setting new records c_30 < 0.282 and c_9 < 1/3, and proving a matching dual barrier c_bal >= 0.230105.",
-    "short_description": "Zero-float Rouche-balayage certificates prove c_n < 231/1000 for all large degrees, unconditionally refuting Miller Conjecture 13 and setting new records for degrees 9 and 30.",
-    "theorem": "Let $c_n := \\inf_{0 < a < 1} (1 - r_n(a))/(a(1 - a))$ denote Miller's critical-gap constants for Sendov's conjecture, where $r_n(a)$ is the maximal distance from a zero $a \\in [0, 1]$ to the nearest critical point over monic degree-$n$ complex polynomials with all zeros in the closed unit disk. First, via an explicit Rouché-antiderivative family with five conjugate critical pairs outside the shifted unit circle, we prove unconditionally with zero floating-point arithmetic that $c_n < 231/1000$ for every integer $n \\ge 495{,}926{,}561{,}231{,}892{,}393$ and $\\inf_{n \\ge 2} c_n \\le \\limsup_{n \\to \\infty} c_n \\le 29545/127912 \\approx 0.230979$, refuting $c = 0.233$ (and every $c \\ge 231/1000$) in Miller's Conjecture 13 and improving Hughes's bound $7600/26477 \\approx 0.287042$ by more than $0.056$. Second, exact integer Schur-Cohn witnesses certify $c_{30} \\le 235458217/835523196 \\approx 0.281809 < 141/500$ and $c_9 \\le 739995707/2224539591 \\approx 0.332651 < 1/3$. Third, we prove an all-large-degree 3-critical-point bound $c_n^{(3\\text{-crit})} < 2667/10000$ for all $n \\ge 2{,}397{,}560$ ($\\limsup \\le 31971/119878 \\approx 0.266696$). Fourth, an exact 18-point rational dual measure certifies the matching single-arc Rouché-balayage barrier $c_{\\mathrm{bal}} \\ge 5977559/25977559 \\approx 0.230105 > 23/100$, trapping its optimum inside an interval of width $< 0.000875$.",
-    "claim_note": "Audited by independent multi-family adversarial mathematical review and verified by 103,535 standalone zero-float exact integer and rational assertions (0 failures) covering Rouché boundary bounds, integer Schur-Cohn root confinement for degrees 9 and 30, 3-critical-point envelopes, and the 18-point rational dual measure. Independent human specialist peer review and Lean 4 formalization remain pending.",
-    "aiUse": "AI mathematical reasoning tools assisted with Rouché-balayage witness discovery, Schur-Cohn polynomial construction, dual measure certification, exposition, and exact zero-float verification scripting. Independent multi-family adversarial review and 103,535 standalone exact rational and integer assertions certified every headline inequality. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/sendov-critical-gap-world-record",
-    "source": "arxiv",
-    "source_url": "https://arxiv.org/abs/2506.12951v2",
-    "sourceCredit": "Michael J. Miller, Seeking a quadratic refinement of Sendov's conjecture, J. Math. Anal. Appl. 568(1) (2027), 131257, Conjectures 11 and 13 (arXiv:2506.12951v2); T. B. Hughes (2026), hexagon:2612.00974v1",
-    "result_type": "disproof_counterexample",
-    "assurance": "exact_computation",
-    "subject_area": "30 Functions of a complex variable",
-    "subject": "Complex polynomial geometry",
-    "importance_tier": "A",
-    "importance_reason": "Unconditionally refutes Miller's Conjecture 13 prediction c = 0.233 for the Sendov critical-gap constant with zero-float certificates (limsup c_n <= 0.230979), beats Hughes's bound by 0.056062, sets new finite records for degrees 9 and 30, and certifies a matching single-arc dual barrier c_bal >= 0.230105.",
-    "scope": "partial",
-    "status_before": "conjecture",
-    "remainsOpen": "Miller's Conjecture 13 value c = 0.233 is unconditionally refuted, and the single-arc Rouché-balayage optimum is trapped inside [0.230105, 0.230979]. Determining the exact global infimum inf_{n >= 2} c_n beyond single-arc balayage constructions remains open.",
-    "proofSource": "paper.tex",
-    "keywords": "Sendov conjecture, Miller critical-gap constant, Rouche theorem, balayage, Schur-Cohn criterion, complex polynomials, certified exact arithmetic",
-    "references": [
-      {
-        "label": "Miller (2027), Seeking a quadratic refinement of Sendov's conjecture, J. Math. Anal. Appl. 568(1), 131257",
-        "url": "https://arxiv.org/abs/2506.12951v2"
-      },
-      {
-        "label": "Miller (2005), A quadratic approximation to the Sendov radius near the unit circle, Trans. Amer. Math. Soc. 357(3), 851-873",
-        "url": "https://doi.org/10.1090/S0002-9947-04-03766-3"
-      },
-      {
-        "label": "Hughes (2026), Quantitative Sendov Critical-Gap Bounds, hexagon:2612.00974v1",
-        "url": "https://hexagonmath.org/abs/2612.00974v1"
-      },
-      {
-        "label": "Borrego-Morell (2026), A Positive Answer to Miller's Quadratic Refinement of Sendov's Conjecture",
-        "url": "https://arxiv.org/abs/2612.11434v2"
-      },
-      {
-        "label": "Cohn (1922), Uber die Anzahl der Wurzeln einer algebraischen Gleichung in einem Kreise, Math. Z. 14, 110-148",
-        "url": "https://doi.org/10.1007/BF01215894"
-      }
-    ],
-    "files": [
-      {
-        "label": "LaTeX sources and verification suite",
-        "url": "https://zenodo.org/records/25093247/files/sendov-critical-gap-world-record-sources.tar.gz?download=1"
-      },
-      {
-        "label": "Record metadata (JSON)",
-        "url": "https://zenodo.org/records/25093247/files/metadata.json?download=1"
       }
     ]
   },
