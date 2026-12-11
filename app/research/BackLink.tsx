@@ -14,7 +14,7 @@ export function BackLink({ parent }: { parent: string }) {
   const router = useRouter();
 
   return (
-    <Link href={parent} className="crumb back-link" aria-label="Back" onNavigate={event => {
+    <Link href={parent} prefetch={false} className="crumb back-link" aria-label="Back" onNavigate={event => {
       event.preventDefault();
       const navigation = (window as WindowWithNavigation).navigation;
       const previous = navigation?.currentEntry && navigation.entries()[navigation.currentEntry.index - 1]?.url;

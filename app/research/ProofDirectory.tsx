@@ -1,13 +1,23 @@
 "use client";
 
 import Link from "next/link";
-import type { ComponentProps } from "react";
-import { categoryFilters, formalizationFilters, labels, searchable, type Formalization, type ProofClassification } from "@/lib/proof-catalogue";
-import { newestFirst } from "@/lib/research-entry";
+import { useEffect, useState, type ComponentProps } from "react";
+import { categoryFilters, formalizationFilters, labels, searchable } from "@/lib/proof-catalogue";
+import {
+  buildSubjectGroups,
+  compareDirectoryEntries,
+  domainOrderList,
+  impactOrderList,
+  outcomeOrderList,
+  subjectValue,
+  verificationOrderList,
+  type DirectoryEntry,
+  type InitialCounts,
+  type SubjectGroup,
+} from "@/lib/research-directory";
 import {
   domainLabels,
   impactLabels,
-  impactRank,
   outcomeLabels,
   verificationLabels,
   type ImpactTier,
@@ -20,42 +30,84 @@ import ProofMarkdown from "./ProofMarkdown";
 import ProofSearch from "./ProofSearch";
 import { replaceDirectoryQuery, useDirectoryQuery } from "./directory-query";
 
+export type { DirectoryEntry } from "@/lib/research-directory";
+
 const sizes = [10, 15, 20];
 const sorts = { impact: "By impact", date: "Newest" };
-const subjectValue = (area: string, subject: string) => `${area.slice(0, 2)} ${subject}`;
 
-const domainOrderList: ResearchDomain[] = ["math", "physics", "biology", "cs"];
-const impactOrderList: ImpactTier[] = ["major", "flagship", "standard", "note"];
-const outcomeOrderList: OutcomeKind[] = ["full_resolution", "disproof", "partial_progress"];
-const verificationOrderList: VerificationTier[] = ["lean4", "tri_family", "cross_family"];
+let catalogCache: DirectoryEntry[] | null = null;
+let catalogPromise: Promise<DirectoryEntry[]> | null = null;
+let statementsCache: DirectoryEntry[] | null = null;
+let statementsPromise: Promise<DirectoryEntry[]> | null = null;
+let searchCache: Record<string, string> | null = null;
+let searchPromise: Promise<Record<string, string>> | null = null;
 
-export type DirectoryEntry = {
-  path: string;
-  slug?: string;
-  result?: string;
-  title: string;
-  description: string;
-  published_at: string;
-  domain: ResearchDomain;
-  impact: ImpactTier;
-  outcome: OutcomeKind;
-  verificationTier: VerificationTier;
-  tier?: ProofClassification["importance_tier"];
-  originalStatus?: ProofClassification["status_before"];
-  coverage?: ProofClassification["scope"];
-  source?: ProofClassification["source"];
-  result_type?: ProofClassification["result_type"];
-  assurance?: ProofClassification["assurance"];
-  problem_status?: Formalization["problem_status"];
-  proof_status?: Formalization["proof_status"];
-  subject?: string;
-  subject_area?: string;
-  search: string;
-};
+function fetchCatalog(): Promise<DirectoryEntry[]> {
+  if (catalogCache) return Promise.resolve(catalogCache);
+  if (!catalogPromise) {
+    catalogPromise = fetch("/research-catalog.json")
+      .then(res => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json() as Promise<DirectoryEntry[]>;
+      })
+      .then(data => {
+        catalogCache = data;
+        return data;
+      })
+      .catch(err => {
+        catalogPromise = null;
+        throw err;
+      });
+  }
+  return catalogPromise;
+}
+
+function fetchStatements(): Promise<DirectoryEntry[]> {
+  if (statementsCache) return Promise.resolve(statementsCache);
+  if (!statementsPromise) {
+    statementsPromise = fetch("/research-statements.json")
+      .then(res => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json() as Promise<DirectoryEntry[]>;
+      })
+      .then(data => {
+        statementsCache = data;
+        return data;
+      })
+      .catch(err => {
+        statementsPromise = null;
+        throw err;
+      });
+  }
+  return statementsPromise;
+}
+
+function fetchSearchIndex(): Promise<Record<string, string>> {
+  if (searchCache) return Promise.resolve(searchCache);
+  if (!searchPromise) {
+    searchPromise = fetch("/research-search.json")
+      .then(res => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json() as Promise<Record<string, string>>;
+      })
+      .then(data => {
+        searchCache = data;
+        return data;
+      })
+      .catch(err => {
+        searchPromise = null;
+        throw err;
+      });
+  }
+  return searchPromise;
+}
 
 type Props = {
-  results: DirectoryEntry[];
-  statements: DirectoryEntry[];
+  initialResults: DirectoryEntry[];
+  totalResults: number;
+  statementCount: number;
+  initialCounts: InitialCounts;
+  initialSubjectGroups: SubjectGroup[];
 };
 
 export default function ProofDirectory(props: Props) {
@@ -63,75 +115,167 @@ export default function ProofDirectory(props: Props) {
   return <ProofDirectoryView {...props} query={query} />;
 }
 
-function ProofDirectoryView({ results, statements, query }: Props & {
+function ProofDirectoryView({
+  initialResults,
+  totalResults,
+  statementCount,
+  initialCounts,
+  initialSubjectGroups,
+  query,
+}: Props & {
   query?: Pick<URLSearchParams, "getAll">;
 }) {
+  const [catalog, setCatalog] = useState<DirectoryEntry[] | null>(() => catalogCache);
+  const [statements, setStatements] = useState<DirectoryEntry[] | null>(() => statementsCache);
+  const [searchIndex, setSearchIndex] = useState<Record<string, string> | null>(() => searchCache);
+  const [loadError, setLoadError] = useState(false);
+
   const read = (key: string) => {
     const values = query?.getAll(key);
     return values?.length === 1 ? values[0].trim() : "";
   };
   const formalizations = read("kind") === "formalizations";
-  const entries = formalizations ? statements : results;
   const activeFilters = formalizations ? formalizationFilters : categoryFilters;
   const filters = Object.fromEntries(activeFilters.map(([key]) => {
     const selected = read(key);
     return [key, Object.hasOwn(labels[key], selected) ? selected : ""];
   }));
 
-  const domainEntries = !formalizations && filters.domain
-    ? entries.filter(entry => entry.domain === filters.domain)
-    : entries;
-
-  const subjects = new Map<string, Set<string>>();
-  for (const { subject_area, subject } of domainEntries) {
-    if (!subject_area || !subject) continue;
-    if (!subjects.has(subject_area)) subjects.set(subject_area, new Set());
-    subjects.get(subject_area)?.add(subject);
-  }
-  const groups = [...subjects].sort(([a], [b]) => a.localeCompare(b));
-  const subjectOptions = groups.flatMap(([area, fields]) => [...fields].map(field => subjectValue(area, field)));
-  const subject = subjectOptions.includes(read("subject")) ? read("subject") : "";
+  const rawSubject = read("subject");
   const q = read("q");
   const rawSort = read("sort");
   const sort = rawSort === "date" ? "date" : "impact";
   const size = sizes.map(String).includes(read("size")) ? Number(read("size")) : 20;
-  const terms = searchable(q).split(/\s+/).filter(Boolean);
-  const matches = entries.filter(entry => {
-    if (subject && (!entry.subject_area || !entry.subject || subjectValue(entry.subject_area, entry.subject) !== subject)) return false;
-    const categories: Record<string, string | undefined> = {
-      ...entry,
-      domain: entry.domain,
-      impact_tier: entry.impact,
-      outcome: entry.outcome,
-      verification_tier: entry.verificationTier,
-      importance_tier: entry.tier,
-      status_before: entry.originalStatus,
-      scope: entry.coverage,
-    };
-    for (const [key] of activeFilters) {
-      const selected = filters[key];
-      if (selected && categories[key] !== selected) return false;
-    }
-    return terms.every(term => entry.search.includes(term));
-  });
-  matches.sort((a, b) => {
-    if (sort === "impact") {
-      const imp = impactRank(a.impact) - impactRank(b.impact);
-      if (imp) return imp;
-      const tier = (a.tier ?? "Z").localeCompare(b.tier ?? "Z");
-      if (tier) return tier;
-    }
-    return newestFirst(a, b) || a.path.localeCompare(b.path);
-  });
-
-  const pageCount = Math.max(1, Math.ceil(matches.length / size));
   const requestedPage = /^\d+$/.test(read("page")) ? Number(read("page")) : 1;
+  const terms = searchable(q).split(/\s+/).filter(Boolean);
+
+  const hasFilterParam = Boolean(q || rawSubject || Object.values(filters).some(Boolean));
+  const needsCatalog = !formalizations && (hasFilterParam || sort !== "impact" || requestedPage > 1);
+  const needsStatements = formalizations;
+  const needsSearch = terms.length > 0;
+
+  useEffect(() => {
+    let cancelled = false;
+    if (needsCatalog && !catalog) {
+      fetchCatalog()
+        .then(data => {
+          if (!cancelled) {
+            setCatalog(data);
+            setLoadError(false);
+          }
+        })
+        .catch(() => {
+          if (!cancelled) setLoadError(true);
+        });
+    }
+    if (needsStatements && !statements) {
+      fetchStatements()
+        .then(data => {
+          if (!cancelled) {
+            setStatements(data);
+            setLoadError(false);
+          }
+        })
+        .catch(() => {
+          if (!cancelled) setLoadError(true);
+        });
+    }
+    if (needsSearch && !searchIndex) {
+      fetchSearchIndex()
+        .then(data => {
+          if (!cancelled) {
+            setSearchIndex(data);
+            setLoadError(false);
+          }
+        })
+        .catch(() => {
+          if (!cancelled) setLoadError(true);
+        });
+    }
+    return () => {
+      cancelled = true;
+    };
+  }, [needsCatalog, catalog, needsStatements, statements, needsSearch, searchIndex]);
+
+  function warmSearch() {
+    void fetchSearchIndex().catch(() => {});
+    if (formalizations) {
+      void fetchStatements().catch(() => {});
+    } else {
+      void fetchCatalog().catch(() => {});
+    }
+  }
+
+  let groups: SubjectGroup[];
+  if (formalizations) {
+    groups = statements ? buildSubjectGroups(statements) : [];
+  } else if (catalog) {
+    const domainEntries = filters.domain
+      ? catalog.filter(entry => entry.domain === filters.domain)
+      : catalog;
+    groups = buildSubjectGroups(domainEntries);
+  } else {
+    groups = initialSubjectGroups;
+  }
+
+  const subjectOptions = groups.flatMap(([area, fields]) => fields.map(field => subjectValue(area, field)));
+  const subject = subjectOptions.includes(rawSubject) ? rawSubject : "";
+
+  const isLoading = !loadError && (
+    (needsCatalog && catalog === null)
+    || (needsStatements && statements === null)
+    || (needsSearch && searchIndex === null)
+  );
+
+  const itemName = formalizations ? "formalization" : "result";
+  let totalMatchCount: number;
+  let visibleEntries: DirectoryEntry[];
+
+  if (isLoading) {
+    totalMatchCount = formalizations ? statementCount : totalResults;
+    visibleEntries = [];
+  } else if (!formalizations && catalog === null) {
+    totalMatchCount = totalResults;
+    visibleEntries = initialResults.slice(0, size);
+  } else {
+    const entries = formalizations ? (statements ?? []) : (catalog ?? []);
+    const matches = entries.filter(entry => {
+      if (subject && (!entry.subject_area || !entry.subject || subjectValue(entry.subject_area, entry.subject) !== subject)) return false;
+      const categories: Record<string, string | undefined> = {
+        domain: entry.domain,
+        impact_tier: entry.impact,
+        outcome: entry.outcome,
+        verification_tier: entry.verificationTier,
+        source: entry.source,
+        problem_status: entry.problem_status,
+        proof_status: entry.proof_status,
+      };
+      for (const [key] of activeFilters) {
+        const selected = filters[key];
+        if (selected && categories[key] !== selected) return false;
+      }
+      if (terms.length > 0) {
+        const haystack = searchIndex?.[entry.path] ?? "";
+        if (!terms.every(term => haystack.includes(term))) return false;
+      }
+      return true;
+    });
+    matches.sort((a, b) => compareDirectoryEntries(a, b, sort));
+    totalMatchCount = matches.length;
+    const computedPageCount = Math.max(1, Math.ceil(totalMatchCount / size));
+    const computedPage = Math.min(computedPageCount, Math.max(1, requestedPage));
+    const computedOffset = (computedPage - 1) * size;
+    visibleEntries = matches.slice(computedOffset, computedOffset + size);
+  }
+
+  const pageCount = Math.max(1, Math.ceil(totalMatchCount / size));
   const page = Math.min(pageCount, Math.max(1, requestedPage));
   const offset = (page - 1) * size;
-  const itemName = formalizations ? "formalization" : "result";
-  const resultCount = matches.length > 1
-    ? `${offset + 1}-${Math.min(offset + size, matches.length)} of ${matches.length} ${itemName}s`
-    : matches.length === 1 ? `1 ${itemName}` : `0 ${itemName}s`;
+  const resultCount = isLoading
+    ? `Loading ${itemName}s...`
+    : totalMatchCount > 1
+      ? `${offset + 1}-${Math.min(offset + size, totalMatchCount)} of ${totalMatchCount} ${itemName}s`
+      : totalMatchCount === 1 ? `1 ${itemName}` : `0 ${itemName}s`;
   const hasFilters = [q, subject, ...Object.values(filters)].some(Boolean);
   const kind = formalizations ? "formalizations" : "";
   const state = { kind, q, ...filters, subject, sort, size: String(size) };
@@ -174,30 +318,44 @@ function ProofDirectoryView({ results, statements, query }: Props & {
     return `/research?${params}`;
   }
 
-  const matchesWithout = (omit: "domain" | "impact_tier" | "outcome" | "verification_tier") =>
-    results.filter(entry => {
-      if (omit !== "domain" && filters.domain && entry.domain !== filters.domain) return false;
-      if (omit !== "impact_tier" && filters.impact_tier && entry.impact !== filters.impact_tier) return false;
-      if (omit !== "outcome" && filters.outcome && entry.outcome !== filters.outcome) return false;
-      if (omit !== "verification_tier" && filters.verification_tier && entry.verificationTier !== filters.verification_tier) return false;
-      return true;
-    });
-  const domainSlice = matchesWithout("domain");
-  const impactSlice = matchesWithout("impact_tier");
-  const outcomeSlice = matchesWithout("outcome");
-  const verificationSlice = matchesWithout("verification_tier");
+  let domainTotal: number;
+  let domainCounts: Record<ResearchDomain, number>;
+  let impactCounts: Record<ImpactTier, number>;
+  let outcomeCounts: Record<OutcomeKind, number>;
+  let verificationCounts: Record<VerificationTier, number>;
 
-  const domainCounts = Object.fromEntries(domainOrderList.map(k => [k, domainSlice.filter(r => r.domain === k).length])) as Record<ResearchDomain, number>;
-  const impactCounts = Object.fromEntries(impactOrderList.map(k => [k, impactSlice.filter(r => r.impact === k).length])) as Record<ImpactTier, number>;
-  const outcomeCounts = Object.fromEntries(outcomeOrderList.map(k => [k, outcomeSlice.filter(r => r.outcome === k).length])) as Record<OutcomeKind, number>;
-  const verificationCounts = Object.fromEntries(verificationOrderList.map(k => [k, verificationSlice.filter(r => r.verificationTier === k).length])) as Record<VerificationTier, number>;
+  if (!formalizations && catalog !== null) {
+    const matchesWithout = (omit: "domain" | "impact_tier" | "outcome" | "verification_tier") =>
+      catalog.filter(entry => {
+        if (omit !== "domain" && filters.domain && entry.domain !== filters.domain) return false;
+        if (omit !== "impact_tier" && filters.impact_tier && entry.impact !== filters.impact_tier) return false;
+        if (omit !== "outcome" && filters.outcome && entry.outcome !== filters.outcome) return false;
+        if (omit !== "verification_tier" && filters.verification_tier && entry.verificationTier !== filters.verification_tier) return false;
+        return true;
+      });
+    const domainSlice = matchesWithout("domain");
+    const impactSlice = matchesWithout("impact_tier");
+    const outcomeSlice = matchesWithout("outcome");
+    const verificationSlice = matchesWithout("verification_tier");
+    domainTotal = domainSlice.length;
+    domainCounts = Object.fromEntries(domainOrderList.map(k => [k, domainSlice.filter(r => r.domain === k).length])) as Record<ResearchDomain, number>;
+    impactCounts = Object.fromEntries(impactOrderList.map(k => [k, impactSlice.filter(r => r.impact === k).length])) as Record<ImpactTier, number>;
+    outcomeCounts = Object.fromEntries(outcomeOrderList.map(k => [k, outcomeSlice.filter(r => r.outcome === k).length])) as Record<OutcomeKind, number>;
+    verificationCounts = Object.fromEntries(verificationOrderList.map(k => [k, verificationSlice.filter(r => r.verificationTier === k).length])) as Record<VerificationTier, number>;
+  } else {
+    domainTotal = totalResults;
+    domainCounts = initialCounts.domain;
+    impactCounts = initialCounts.impact;
+    outcomeCounts = initialCounts.outcome;
+    verificationCounts = initialCounts.verification;
+  }
 
   return (
     <>
       <section className="proof-controls" aria-label="Filter and search research">
         {formalizations ? (
           <div className="proof-mode-bar">
-            <span><strong>Standalone Lean statements</strong> ({statements.length})</span>
+            <span><strong>Standalone Lean statements</strong> ({statements ? statements.length : statementCount})</span>
             <DirectoryLink href="/research">Back to all research</DirectoryLink>
           </div>
         ) : (
@@ -206,7 +364,7 @@ function ProofDirectoryView({ results, statements, query }: Props & {
               <span className="proof-filter-label">Domain</span>
               <nav className="proof-chips" aria-label="Filter by domain">
                 <DirectoryLink href={domainHref("")} aria-current={!filters.domain ? "true" : undefined}>
-                  All <span className="proof-chip-count">{domainSlice.length}</span>
+                  All <span className="proof-chip-count">{domainTotal}</span>
                 </DirectoryLink>
                 {domainOrderList.map(dom => (
                   <DirectoryLink
@@ -273,13 +431,13 @@ function ProofDirectoryView({ results, statements, query }: Props & {
           {!formalizations && filters.impact_tier && <input type="hidden" name="impact_tier" value={filters.impact_tier} />}
           {!formalizations && filters.outcome && <input type="hidden" name="outcome" value={filters.outcome} />}
           {!formalizations && filters.verification_tier && <input type="hidden" name="verification_tier" value={filters.verification_tier} />}
-          <label className="proof-search-field">Search<input name="q" type="search" defaultValue={q} placeholder="Title, author, keyword" /></label>
+          <label className="proof-search-field">Search<input name="q" type="search" defaultValue={q} placeholder="Title, author, keyword" onFocus={warmSearch} onChange={warmSearch} /></label>
           <button type="submit">Search</button>
           <div className={formalizations ? "proof-filter-grid" : "proof-filter-grid proof-filter-grid-main"}>
             <label>Subject<select name="subject" defaultValue={subject}>
               <option value="">All subjects</option>
               {groups.map(([area, fields]) => <optgroup key={area} label={area}>
-                {[...fields].sort().map(field => <option key={field} value={subjectValue(area, field)}>{field}</option>)}
+                {fields.map(field => <option key={field} value={subjectValue(area, field)}>{field}</option>)}
               </optgroup>)}
             </select></label>
             {formalizations && activeFilters.map(([key, label]) => (
@@ -307,11 +465,14 @@ function ProofDirectoryView({ results, statements, query }: Props & {
         <strong role="status">{resultCount}</strong>
         {hasFilters && <DirectoryLink href={formalizations ? formalizationLink : "/research"}>Reset filters</DirectoryLink>}
       </div>
-      {matches.length === 0 && <p className="proof-empty">{formalizations && !entries.length
+      {loadError && (
+        <p className="proof-empty">Could not load research directory data. Please refresh and try again.</p>
+      )}
+      {!isLoading && !loadError && totalMatchCount === 0 && <p className="proof-empty">{formalizations && !(statements?.length)
         ? "Formal statements appear here once accepted."
         : `No ${itemName}s match the search and filters.`}</p>}
       <ul className="proof-results">
-        {matches.slice(offset, offset + size).map(entry =>
+        {visibleEntries.map(entry =>
           <DirectoryCard key={entry.path} entry={entry} formalization={formalizations} />)}
       </ul>
       {pageCount > 1 && <nav aria-label="Pagination" className="proof-pagination">
@@ -324,11 +485,11 @@ function ProofDirectoryView({ results, statements, query }: Props & {
       <nav className="more-links" aria-label="Research resources">
         <a href="https://zenodo.org/communities/tomas-correia-research" target="_blank" rel="noopener noreferrer">Selected papers on Zenodo</a>
         <a href="/research/feed.xml">RSS</a>
-        <Link href="/research/corrections">Corrections</Link>
-        <Link href="/research/categories">How we categorize</Link>
-        {!formalizations && statements.length > 0 && (
+        <Link href="/research/corrections" prefetch={false}>Corrections</Link>
+        <Link href="/research/categories" prefetch={false}>How we categorize</Link>
+        {!formalizations && statementCount > 0 && (
           <DirectoryLink href="/research?kind=formalizations" onClick={() => window.scrollTo({ top: 0 })}>
-            Lean statements ({statements.length})
+            Lean statements ({statementCount})
           </DirectoryLink>
         )}
       </nav>
@@ -343,7 +504,6 @@ function DirectoryLink({ href, ...props }: Omit<ComponentProps<typeof Link>, "hr
   }} />;
 }
 
-
 function DirectoryCard({ entry, formalization }: { entry: DirectoryEntry; formalization: boolean }) {
   const title = formalization ? entry.title : <ProofMarkdown inline preserveWording>{entry.title}</ProofMarkdown>;
   return <li className="proof-entry">
@@ -351,14 +511,9 @@ function DirectoryCard({ entry, formalization }: { entry: DirectoryEntry; formal
     <p>{entry.description}</p>
     <ResearchBadges
       entry={{
-        slug: entry.slug,
-        result: entry.result,
         domain: entry.domain,
         impact_tier: entry.impact,
         importance_tier: entry.tier,
-        scope: entry.coverage,
-        result_type: entry.result_type,
-        assurance: entry.assurance,
         subject_area: entry.subject_area,
         subject: entry.subject,
         published_at: entry.published_at,

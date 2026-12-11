@@ -157,17 +157,22 @@ export function researchPaperStructuredData(paper: ResearchPaper) {
   });
 }
 
-export function directoryStructuredData(releases: ProofRelease[], formalizations: Formalization[]) {
-  const entries = [...researchPapers.map(paper => ({ name: paper.title, path: researchPaperPath(paper) })),
-    ...releases.map(release => ({ name: release.title, path: proofPath(release) })),
-    ...formalizations.map(entry => ({ name: entry.title, path: formalizationPath(entry.id) }))];
+export function directoryStructuredData(
+  releases: ProofRelease[],
+  formalizations: Formalization[],
+  featured: { title: string; path: string }[] = [],
+) {
+  const totalItems = researchPapers.length + releases.length + formalizations.length;
+  const items = featured.length > 0
+    ? featured.map(({ title, path }) => ({ name: title, path }))
+    : researchPapers.slice(0, 20).map(paper => ({ name: paper.title, path: researchPaperPath(paper) }));
   const url = siteUrl("/research");
   return {
     "@context": schema, "@type": "CollectionPage", url, name: directoryTitle, description: directoryDescription,
     keywords: directoryKeywords,
     mainEntity: {
-      "@type": "ItemList", numberOfItems: entries.length,
-      itemListElement: entries.map(({ name, path }, index) => ({
+      "@type": "ItemList", numberOfItems: totalItems,
+      itemListElement: items.map(({ name, path }, index) => ({
         "@type": "ListItem", position: index + 1, name, url: siteUrl(path),
       })),
     },

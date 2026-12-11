@@ -36,7 +36,7 @@ export default async function CorrectionsPage() {
     <div className="prose proof-text">
       {records.length === 0 && <p>No corrections have been published.</p>}
       {records.map(record => <article key={record.id} id={`correction-${record.id}`}>
-        <h2><Link href={`/research/${record.address}`}>
+        <h2><Link href={`/research/${record.address}`} prefetch={false}>
           <ProofMarkdown inline preserveWording>{record.after.title}</ProofMarkdown>
         </Link></h2>
         <p><time dateTime={record.date}>{record.date}</time></p>
