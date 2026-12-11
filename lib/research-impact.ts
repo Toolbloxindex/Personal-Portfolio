@@ -67,8 +67,6 @@ export const MAJOR_SLUGS = new Set<string>([
   "behrend-fischer-gangl-gog-magog-pentagons",
   "banaji-fully-open-crn-no-imaginary-eigenvalues",
   "wooltorton-brown-colbeck-mabk-randomness",
-  "constantinescu-elkind-scg-laminar-tilings",
-  "drumond-terra-cunha-finite-time-disentanglement",
   "alfran-simpson-tuffley-hypercube-edge-slide-connectivity",
   "czabarka-dossou-olory-szekely-wagner-dary-tree-inducibility",
   "brak-moore-five-parameter-asep-bimoment-ldu",
@@ -81,6 +79,16 @@ export const MAJOR_SLUGS = new Set<string>([
   "crawford-kahrl-gedeon-genetic-network-distinguishability",
   "freixas-kurz-nakamura-number-types-bound",
   "cranston-west-med-decomposition-cubic-graphs",
+  "pfr-bounded-torsion-exponents",
+  "chiribella-real-ipt-squared",
+  "christandl-ppt2-d4-clifford",
+  "dadderio-riccardi-siconolfi-dyck",
+  "serrano-ensastiga-martin",
+  "phylogenetic-arity-stability",
+  "dolega-kowalski-llt",
+  "rsw-spectral-classification",
+  "dairyko-hogben-lin-graph-entropies",
+  "pernice-deletion-channel-symmetry",
 ]);
 
 /**
@@ -140,6 +148,8 @@ export const FLAGSHIP_SLUGS = new Set<string>([
   "centrally-symmetric-four-polytope-edges",
   "plane-thrackle-edge-bound-1991-1602",
   "songsuwan-node-kayles-counterexample",
+  "sendov-critical-gap-world-record",
+  "chen-zwicker-ef1-unbounded",
 ]);
 
 /** Narrower full resolutions kept in Standard rather than Flagship. */
@@ -221,12 +231,30 @@ export const LEAN4_VERIFIED_SLUGS = new Set<string>([
   "ahmed-shiu-directed-cycle-singular-locus",
   "readdy-moduli-space-hilbert-asymptotics",
   "banaji-fully-open-crn-no-imaginary-eigenvalues",
+  "pfr-bounded-torsion-exponents",
+  "chiribella-real-ipt-squared",
+  "dadderio-riccardi-siconolfi-dyck",
+  "dairyko-hogben-lin-graph-entropies",
+  "pernice-deletion-channel-symmetry",
+  "behrend-fischer-gangl-gog-magog-pentagons",
+  "reiner-saliola-welker-symmetrized-shuffling-commutativity",
+  "drumond-terra-cunha-finite-time-disentanglement",
+  "constantinescu-elkind-scg-laminar-tilings",
 ]);
 
 /** Results independently audited across all three model families (OpenAI + Google + Anthropic). */
 export const TRI_FAMILY_AUDITED_SLUGS = new Set<string>([
   "hagendorf-fendley-eight-vertex-susy",
   "mulcahy-sinclair-malnormal-matrices",
+  "sendov-critical-gap-world-record",
+  "christandl-ppt2-d4-clifford",
+  "log-rank-column-quadratic-boolean",
+  "rota-basis-explicit-packing",
+  "serrano-ensastiga-martin",
+  "phylogenetic-arity-stability",
+  "dolega-kowalski-llt",
+  "rsw-spectral-classification",
+  "chen-zwicker-ef1-unbounded",
 ]);
 
 /** Curated scientific domain assignments (with automatic MSC fallback below). */
@@ -246,6 +274,9 @@ export const PHYSICS_SLUGS = new Set<string>([
   "brak-moore-five-parameter-asep-bimoment-ldu",
   "chen-li-zhu-aklt-projector-spectral-bound",
   "matsui-multistate-asep-positivity-tasep",
+  "chiribella-real-ipt-squared",
+  "christandl-ppt2-d4-clifford",
+  "serrano-ensastiga-martin",
 ]);
 
 export const BIOLOGY_SLUGS = new Set<string>([
@@ -259,6 +290,7 @@ export const BIOLOGY_SLUGS = new Set<string>([
   "czabarka-dossou-olory-szekely-wagner-dary-tree-inducibility",
   "ahmed-shiu-directed-cycle-singular-locus",
   "crawford-kahrl-gedeon-genetic-network-distinguishability",
+  "phylogenetic-arity-stability",
 ]);
 
 export const CS_SLUGS = new Set<string>([
@@ -282,6 +314,9 @@ export const CS_SLUGS = new Set<string>([
   "chen-zwicker-ef1-graph-spectrum",
   "zhang-tepedelenlioglu-nonnegative-projection",
   "freixas-kurz-nakamura-number-types-bound",
+  "log-rank-column-quadratic-boolean",
+  "chen-zwicker-ef1-unbounded",
+  "pernice-deletion-channel-symmetry",
 ]);
 
 export type ImpactClassifiable = {

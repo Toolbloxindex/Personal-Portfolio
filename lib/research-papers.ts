@@ -11,6 +11,7 @@ export type ResearchPaper = Pick<ProofClassification,
   published_at: string;
   edition: string;
   doi: string;
+  pdfUrl?: string;
   compendiumCitation?: string;
   markdownOnly?: boolean;
   claim_note: string;
@@ -30,6 +31,878 @@ export type ResearchPaper = Pick<ProofClassification,
 };
 
 const papers: ResearchPaper[] = [
+  {
+    "slug": "pfr-bounded-torsion-exponents",
+    "title": "Optimal Logarithmic and Quadratic Exponents for the Bounded-Torsion Polynomial Freiman-Ruzsa Conjecture",
+    "date": "2026-12-11",
+    "published_at": "2026-12-11T14:18:32.089415Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25093380",
+    "pdfUrl": "https://zenodo.org/records/25093380/files/pfr-bounded-torsion-exponents.pdf?download=1",
+    "summary": "A non-coprime prime-factorization theorem collapses prime-power bounded-torsion PFR exponents exponentially to optimal Theta(log m) on 2-groups, proves 3 K^{33} on F_3^n, and sharpens U^3(F_p^n) inverse correlation to eta^{O(p^2)}, verified end-to-end in Lean 4.",
+    "short_description": "A non-coprime factorization theorem collapses prime-power bounded-torsion PFR exponents to optimal logarithmic growth on 2-groups and sharpens F_3^n and U^3 inverse bounds.",
+    "theorem": "Let $G$ be a finite abelian group of exponent $m \\ge 2$ and let $A \\subset G$ be a finite nonempty subset with doubling constant $K = |A + A|/|A|$. First, our Non-Coprime Prime-Factorization Theorem proves $B(m_1 m_2) \\le B(m_1) + B(m_2) + 2 + f(\\min(m_1, m_2))$ for two-sided-admissible diagonal penalties with $f(a) \\le 5\\lfloor \\log_2 a \\rfloor$. For every $2$-group ($m = 2^a$), this yields $B(2^a) \\le 13\\log_2 m - 5$ unconditionally via Liao's $B(2) = 8$ (and $B(2^a) \\le 9.031\\log_2 m - 5$ via Uyar's Lean-verified $B(2) \\le 4.031$), matching an $\\Omega(\\log m)$ lower bound on $\\mathbb{Z}/2^{2h}\\mathbb{Z}$ and establishing the optimal $2$-group exponent as $\\Theta(\\log m)$ (improving Shmalo's $O(q^2)$ bound at $m = 1024$ by $54{,}138\\times$ to $79{,}182\\times$). Second, for every odd integer $p \\ge 3$, a Latin-square multidistance array, balanced dilates, and exact $\\Delta$-cancellation prove $B(p) \\le 9p^2 - 11p + 2p\\lceil \\log_2((p-1)/2) \\rceil < 10p^2$ and $B_+(p) \\le \\frac{p-1}{p}B(p)$, yielding the sharper $\\mathbb{F}_3^n$ covering bound $3K^{33}$ (and $3K^{32.875}$), the unified bound $B(m) < 10m^2$ (covering $mK^{20m^2}$) for all $m \\ge 2$, and the Gowers $U^3(\\mathbb{F}_p^n)$ inverse correlation bound $\\gg \\eta^{O(p^2)}$.",
+    "claim_note": "Formally verified end-to-end in Lean 4.33.1 against Mathlib (9,638 library lines across 6 files plus 171 audit lines, 9,809 total lines, zero sorry, zero native_decide, zero warnings under -DwarningAsError=true, strictly standard axioms [propext, Classical.choice, Quot.sound] across all 40 exported declarations, commit 9d99183, with live STATEMENT_CHECK.md): proves the Non-Coprime Prime-Factorization Theorem, optimal Theta(log m) 2-group PFR bounds and Omega(log m) lower bound, odd-torsion quadratic bound B(p) < 10 p^2, F_3^n covering record 3 K^{33} (and 3 K^{32.875}), and unified B(m) < 10 m^2. Also corroborated by 43,964 exact rational assertions (0 failures) and independent multi-family adversarial review. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with theorem discovery, proof architecture, exposition, exact-rational verification scripting, and end-to-end Lean 4.33.1 formalization (9,638 library lines across 6 files plus 171 audit lines, zero sorry, 40/40 standard axioms). Independent multi-family adversarial audit, a 43,964-assertion exact-rational Python suite, and Lean 4 kernel checking verified every main theorem and numerical record. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/pfr-bounded-torsion-exponents",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/2404.02244v2",
+    "sourceCredit": "W. T. Gowers, B. Green, F. Manners, and T. Tao, Marton's Conjecture in abelian groups with bounded torsion, Ann. Fac. Sci. Toulouse Math. (6) 35(1) (2026), 1-33 (arXiv:2404.02244v2); Y. Shmalo (2026), doi:10.5281/zenodo.24738727",
+    "result_type": "bound",
+    "assurance": "lean_full",
+    "subject_area": "11 Number theory",
+    "subject": "Additive combinatorics",
+    "importance_tier": "A",
+    "importance_reason": "Collapses bounded-torsion Polynomial Freiman-Ruzsa exponents exponentially on prime powers to optimal Theta(log m) on 2-groups, establishes a new F_3^n covering record 3 K^{33} (3 K^{32.875}), and improves the U^3(F_p^n) inverse theorem to eta^{O(p^2)}, with complete end-to-end Lean 4.33.1 kernel verification.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "The optimal 2-group PFR exponent Theta(log m) is settled up to multiplicative constants, and all odd-torsion bounds are reduced to quadratic O(p^2). Determining whether prime-order PFR exponents B(p) can be lowered further from O(p^2) to O(p) or O(log p) remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "Polynomial Freiman-Ruzsa conjecture, Marton conjecture, bounded torsion, entropic Ruzsa distance, 2-groups, Gowers U^3 inverse theorem, additive combinatorics, Lean 4",
+    "references": [
+      {
+        "label": "Gowers, Green, Manners, and Tao (2026), Marton's Conjecture in abelian groups with bounded torsion, Ann. Fac. Sci. Toulouse Math. 35(1), 1-33",
+        "url": "https://arxiv.org/abs/2404.02244v2"
+      },
+      {
+        "label": "Gowers, Green, Manners, and Tao (2025), On a conjecture of Marton, Ann. of Math. 201(2), 515-549",
+        "url": "https://arxiv.org/abs/2311.05762v2"
+      },
+      {
+        "label": "Shmalo (2026), Explicit quadratic bounds in bounded-torsion entropic Freiman-Ruzsa theory",
+        "url": "https://doi.org/10.5281/zenodo.24738727"
+      },
+      {
+        "label": "Liao (2024), Improved Exponent for Marton's Conjecture in F_2^n",
+        "url": "https://arxiv.org/abs/2404.09639v1"
+      },
+      {
+        "label": "Bukh (2008), Sums of dilates, Combin. Probab. Comput. 17(5), 627-639",
+        "url": "https://doi.org/10.1017/S096354830800919X"
+      },
+      {
+        "label": "Green and Tao (2008), An inverse theorem for the Gowers U^3(G) norm, Proc. Edinb. Math. Soc. 51(1), 73-153",
+        "url": "https://arxiv.org/abs/math/0503014v4"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25093380/files/pfr-bounded-torsion-exponents-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Lean 4 verification",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/pfr-bounded-torsion-exponents/verify/lean4"
+      },
+      {
+        "label": "Statement check",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/pfr-bounded-torsion-exponents/verify/lean4/STATEMENT_CHECK.md"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25093380/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "sendov-critical-gap-world-record",
+    "title": "Certified Rouche-Balayage Bounds, Finite-Degree Records, and a Matching Dual Barrier for the Sendov Critical-Gap Constant",
+    "date": "2026-12-11",
+    "published_at": "2026-12-11T14:13:57.641551Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25093247",
+    "pdfUrl": "https://zenodo.org/records/25093247/files/sendov-critical-gap-world-record.pdf?download=1",
+    "summary": "Zero-float Rouche-balayage certificates prove c_n < 231/1000 for all large n (limsup <= 0.230979), unconditionally refuting Miller Conjecture 13 (c = 0.233), setting new records c_30 < 0.282 and c_9 < 1/3, and proving a matching dual barrier c_bal >= 0.230105.",
+    "short_description": "Zero-float Rouche-balayage certificates prove c_n < 231/1000 for all large degrees, unconditionally refuting Miller Conjecture 13 and setting new records for degrees 9 and 30.",
+    "theorem": "Let $c_n := \\inf_{0 < a < 1} (1 - r_n(a))/(a(1 - a))$ denote Miller's critical-gap constants for Sendov's conjecture, where $r_n(a)$ is the maximal distance from a zero $a \\in [0, 1]$ to the nearest critical point over monic degree-$n$ complex polynomials with all zeros in the closed unit disk. First, via an explicit Rouché-antiderivative family with five conjugate critical pairs outside the shifted unit circle, we prove unconditionally with zero floating-point arithmetic that $c_n < 231/1000$ for every integer $n \\ge 495{,}926{,}561{,}231{,}892{,}393$ and $\\inf_{n \\ge 2} c_n \\le \\limsup_{n \\to \\infty} c_n \\le 29545/127912 \\approx 0.230979$, refuting $c = 0.233$ (and every $c \\ge 231/1000$) in Miller's Conjecture 13 and improving Hughes's bound $7600/26477 \\approx 0.287042$ by more than $0.056$. Second, exact integer Schur-Cohn witnesses certify $c_{30} \\le 235458217/835523196 \\approx 0.281809 < 141/500$ and $c_9 \\le 739995707/2224539591 \\approx 0.332651 < 1/3$. Third, we prove an all-large-degree 3-critical-point bound $c_n^{(3\\text{-crit})} < 2667/10000$ for all $n \\ge 2{,}397{,}560$ ($\\limsup \\le 31971/119878 \\approx 0.266696$). Fourth, an exact 18-point rational dual measure certifies the matching single-arc Rouché-balayage barrier $c_{\\mathrm{bal}} \\ge 5977559/25977559 \\approx 0.230105 > 23/100$, trapping its optimum inside an interval of width $< 0.000875$.",
+    "claim_note": "Audited by independent multi-family adversarial mathematical review and verified by 103,535 standalone zero-float exact integer and rational assertions (0 failures) covering Rouché boundary bounds, integer Schur-Cohn root confinement for degrees 9 and 30, 3-critical-point envelopes, and the 18-point rational dual measure. Independent human specialist peer review and Lean 4 formalization remain pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with Rouché-balayage witness discovery, Schur-Cohn polynomial construction, dual measure certification, exposition, and exact zero-float verification scripting. Independent multi-family adversarial review and 103,535 standalone exact rational and integer assertions certified every headline inequality. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/sendov-critical-gap-world-record",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/2506.12951v2",
+    "sourceCredit": "Michael J. Miller, Seeking a quadratic refinement of Sendov's conjecture, J. Math. Anal. Appl. 568(1) (2027), 131257, Conjectures 11 and 13 (arXiv:2506.12951v2); T. B. Hughes (2026), hexagon:2612.00974v1",
+    "result_type": "disproof_counterexample",
+    "assurance": "exact_computation",
+    "subject_area": "30 Functions of a complex variable",
+    "subject": "Complex polynomial geometry",
+    "importance_tier": "A",
+    "importance_reason": "Unconditionally refutes Miller's Conjecture 13 prediction c = 0.233 for the Sendov critical-gap constant with zero-float certificates (limsup c_n <= 0.230979), beats Hughes's bound by 0.056062, sets new finite records for degrees 9 and 30, and certifies a matching single-arc dual barrier c_bal >= 0.230105.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "Miller's Conjecture 13 value c = 0.233 is unconditionally refuted, and the single-arc Rouché-balayage optimum is trapped inside [0.230105, 0.230979]. Determining the exact global infimum inf_{n >= 2} c_n beyond single-arc balayage constructions remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "Sendov conjecture, Miller critical-gap constant, Rouche theorem, balayage, Schur-Cohn criterion, complex polynomials, certified exact arithmetic",
+    "references": [
+      {
+        "label": "Miller (2027), Seeking a quadratic refinement of Sendov's conjecture, J. Math. Anal. Appl. 568(1), 131257",
+        "url": "https://arxiv.org/abs/2506.12951v2"
+      },
+      {
+        "label": "Miller (2005), A quadratic approximation to the Sendov radius near the unit circle, Trans. Amer. Math. Soc. 357(3), 851-873",
+        "url": "https://doi.org/10.1090/S0002-9947-04-03766-3"
+      },
+      {
+        "label": "Hughes (2026), Quantitative Sendov Critical-Gap Bounds, hexagon:2612.00974v1",
+        "url": "https://hexagonmath.org/abs/2612.00974v1"
+      },
+      {
+        "label": "Borrego-Morell (2026), A Positive Answer to Miller's Quadratic Refinement of Sendov's Conjecture",
+        "url": "https://arxiv.org/abs/2612.11434v2"
+      },
+      {
+        "label": "Cohn (1922), Uber die Anzahl der Wurzeln einer algebraischen Gleichung in einem Kreise, Math. Z. 14, 110-148",
+        "url": "https://doi.org/10.1007/BF01215894"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25093247/files/sendov-critical-gap-world-record-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25093247/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "rota-basis-explicit-packing",
+    "title": "Explicit All-Rank Packing Bounds for Rota's Basis Conjecture via Exponential-Potential Konig-Bucket Transfer",
+    "date": "2026-12-11",
+    "published_at": "2026-12-11T13:43:58.120107Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25092467",
+    "pdfUrl": "https://zenodo.org/records/25092467/files/rota-basis-explicit-packing.pdf?download=1",
+    "summary": "Exponential-Potential Konig-Bucket Transfer establishes explicit zero-threshold all-rank packing bounds for Rota's basis conjecture, including ceil(n/4), floor(n/3) - 1, and n/2 - (2/3) n^{3/4} (ln n)^{1/4} for every rank n >= 2.",
+    "short_description": "Exponential-Potential Konig-Bucket Transfer proves explicit zero-threshold all-rank packing bounds approaching n/2 for Rota's basis conjecture across every matroid rank.",
+    "theorem": "Let $\\mathcal{B} = (B_1, \\dots, B_n)$ be any $n$-tuple of bases in a rank-$n$ matroid $M$, and let $t(\\mathcal{B})$ denote the maximum number of pairwise disjoint transversal bases packable in $\\mathcal{B}$. Via a single-shot lexicographic maximization of volume and an exponential deficit potential coupled to König's edge-colouring theorem and a sharpened discrete exchange cascade, we prove unconditionally for all finite ranks with zero asymptotic thresholds: $t(\\mathcal{B}) \\ge \\lceil n/4 \\rceil$ and $t(\\mathcal{B}) \\ge \\lfloor n/3 \\rfloor - 1$ for every $n \\ge 1$, $t(\\mathcal{B}) \\ge \\frac{n}{2} - \\frac{2}{3} n^{3/4} (\\ln n)^{1/4}$ for every $n \\ge 2$, and the sharp two-term refinement $t(\\mathcal{B}) \\ge \\frac{n}{2} - (2/27)^{1/4} n^{3/4} (\\ln n)^{1/4} - n^{3/4} (\\ln n)^{-3/4}$ for every $n \\ge 1800$ (holding for all $n \\ge 2$ with second-order constant $11/10$). We also prove an exact discrete geometric-bucket bound (yielding $4{,}141$ at $n = 10^4$, $44{,}731$ at $n = 10^5$, and $468{,}540$ at $n = 10^6$) and certify sharp half-rank and rank-$5$ obstructions.",
+    "claim_note": "Audited by independent multi-family adversarial review and corroborated by 112,743 exact zero-float deterministic verification checks (0 failures) validating every finite-rank threshold, discrete geometric-bucket bound, and rank-5 witness. Independent human specialist peer review and Lean 4 formalization remain pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with the Exponential-Potential Konig-Bucket Transfer proof, finite-rank constant optimization, exposition, and exact zero-float verification scripting. Independent multi-family adversarial review and 112,743 exact deterministic assertions checked every theorem and finite bound. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/rota-basis-explicit-packing",
+    "source": "literature",
+    "source_url": "https://doi.org/10.1016/0012-365X(94)90114-7",
+    "sourceCredit": "Rosa Huang and Gian-Carlo Rota, On the relations of various conjectures on Latin squares and straightening coefficients, Discrete Math. 128(1-3) (1994), 225-236; M. Bucic, M. Kwan, A. Pokrovskiy, and B. Sudakov, IMRN 2020(21), 8007-8026",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "05 Combinatorics",
+    "subject": "Matroid theory",
+    "importance_tier": "B",
+    "importance_reason": "Improves all prior explicit zero-threshold closed-form packing bounds for Rota's basis conjecture from floor(n/10) to ceil(n/4), floor(n/3) - 1, and n/2 - O(n^{3/4} (ln n)^{1/4}) across every matroid rank n >= 2 with explicit constants.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "Proving exact full packing t(B) = n for all finite ranks n, or obtaining explicit zero-threshold closed-form bounds surpassing the half-rank barrier n/2, remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "Rota basis conjecture, matroids, transversal bases, Konig edge colouring, exponential potential, packing bounds",
+    "references": [
+      {
+        "label": "Huang and Rota (1994), On the relations of various conjectures on Latin squares and straightening coefficients, Discrete Math. 128, 225-236",
+        "url": "https://doi.org/10.1016/0012-365X(94)90114-7"
+      },
+      {
+        "label": "Bucic, Kwan, Pokrovskiy, and Sudakov (2020), Halfway to Rota's basis conjecture, IMRN 2020(21), 8007-8026",
+        "url": "https://doi.org/10.1093/imrn/rnaa004"
+      },
+      {
+        "label": "Dong and Geelen (2019), Improved bounds for Rota's basis conjecture, Combinatorica 39(2), 265-272",
+        "url": "https://doi.org/10.1007/s00493-018-3859-1"
+      },
+      {
+        "label": "Pokrovskiy (2025), Rota's basis conjecture holds asymptotically, Proc. Amer. Math. Soc.",
+        "url": "https://doi.org/10.1090/proc/16581"
+      },
+      {
+        "label": "Montgomery and Sauermann (2025), Asymptotically-tight packing and covering with transversal bases",
+        "url": "https://arxiv.org/abs/2508.05601v1"
+      },
+      {
+        "label": "Aharoni and Loebl (2015), The odd case of Rota's bases conjecture, Adv. Math. 282, 427-442",
+        "url": "https://doi.org/10.1016/j.aim.2015.06.015"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25092467/files/rota-basis-explicit-packing-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25092467/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "log-rank-column-quadratic-boolean",
+    "title": "Quantitative Log-Rank Upper Bound for General Column-Quadratic Boolean Matrices",
+    "date": "2026-12-11",
+    "published_at": "2026-12-11T13:43:39.937308Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25092464",
+    "pdfUrl": "https://zenodo.org/records/25092464/files/log-rank-column-quadratic-boolean.pdf?download=1",
+    "summary": "Proves the first unconditional ambient-dimension-free quadratic log-rank upper bound for arbitrary column-quadratic Boolean matrices, yielding D(M) < (3/2)(log_2 r)^2 for all r >= 16384 with sharp exponent 2.",
+    "short_description": "Proves the first unconditional ambient-dimension-free quadratic log-rank upper bound for arbitrary column-quadratic Boolean matrices with sharp exponent two.",
+    "theorem": "Let $M \\in \\{0, 1\\}^{\\mathbb{F}_2^a \\times Y}$ be a nonempty Boolean matrix on the full hypercube $\\mathbb{F}_2^a$ whose columns are arbitrary $\\mathbb{F}_2$-polynomials of degree at most $2$, with real rank $r = \\operatorname{rank}_{\\mathbb{R}}(M)$ and sign-matrix rank $r' = \\operatorname{rank}_{\\mathbb{R}}(J - 2M) \\in [\\max(1, r-1), r+1]$. Setting $k_0 = \\lfloor \\frac{1}{2}\\log_2 r' \\rfloor$, the number of distinct columns satisfies $N_{\\mathrm{col}}(M) \\le \\Phi(r') := \\left\\lfloor \\frac{r'(4^{k_0+1}-1)}{4^{k_0+1}-r'} \\right\\rfloor \\sum_{d=0}^{\\min(2k_0, r'-1)} \\binom{r'}{d+1} 2^{d(d+1)/2 + 1} < 2^{\\frac{3}{2}(\\log_2 r')^2 + \\frac{37}{8}}$, independent of the ambient dimension $a$. Consequently, deterministic one-way and two-way communication complexities satisfy $D^{B \\to A}(M) < \\frac{3}{2}(\\log_2 r')^2$ for all $r' \\ge 4096$ and $D(M) < \\frac{3}{2}(\\log_2 r)^2$ for all $r \\ge 16384$ (and symmetrically for row-quadratic matrices). Equivalently, any collection of second-order Reed-Muller codewords $\\mathrm{RM}(2, a)$ spanning an $r'$-dimensional real subspace has cardinality at most $\\Phi(r')$, with sharp quadratic exponent $2$.",
+    "claim_note": "Audited by independent multi-family adversarial review and corroborated by 471,345 standalone exact verification checks (0 failures) testing Dickson symplectic normal forms, Walsh-Hadamard duality, Welch-Alon Gram packing, shifted Fourier row-basis projections, and bent-lifted non-XOR witness families. Independent human specialist peer review and Lean 4 formalization remain pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with the Dickson normal form and Welch-Alon packing proof, sharpness witnesses, exposition, and exact verification scripting. Independent multi-family adversarial review and 471,345 exact standalone assertions checked every step and bound. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/log-rank-column-quadratic-boolean",
+    "source": "literature",
+    "source_url": "https://doi.org/10.1109/SFCS.1988.21924",
+    "sourceCredit": "Laszlo Lovasz and Michael Saks, Lattices, Mobius functions and communication complexity, FOCS 1988, 81-90 (J. Comput. System Sci. 47(2), 1993, 322-349); Shachar Lovett, J. ACM 63(1) (2016), Art. 1",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "68 Computer science",
+    "subject": "Communication complexity",
+    "importance_tier": "B",
+    "importance_reason": "Establishes the first unconditional, ambient-dimension-free, non-asymptotic quadratic log-rank upper bound for arbitrary non-XOR column-quadratic Boolean matrices (and second-order Reed-Muller spans) with sharp exponent 2 and explicit constant 3/2.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "Extending ambient-dimension-free polylogarithmic log-rank bounds beyond degree-two column polynomials to degree-three or general low-degree Boolean matrices, and resolving the general Lovasz-Saks log-rank conjecture, remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "log-rank conjecture, communication complexity, Boolean matrices, Reed-Muller codes, Dickson normal form, Walsh-Hadamard transform, Welch bound",
+    "references": [
+      {
+        "label": "Lovasz and Saks (1988), Lattices, Mobius functions and communication complexity, FOCS 1988, 81-90",
+        "url": "https://doi.org/10.1109/SFCS.1988.21924"
+      },
+      {
+        "label": "Lovett (2016), Communication is bounded by root of rank, J. ACM 63(1), Art. 1",
+        "url": "https://doi.org/10.1145/2724704"
+      },
+      {
+        "label": "Ben-Sasson, Lovett, and Ron-Zewi (2014), An additive combinatorics approach relating rank to communication complexity, J. ACM 61(4), Art. 22",
+        "url": "https://doi.org/10.1145/2629400"
+      },
+      {
+        "label": "Hambardzumyan, Lovett, and Shirley (2026), The log-rank conjecture: New equivalent formulations, CCC 2026",
+        "url": "https://arxiv.org/abs/2510.02583v3"
+      },
+      {
+        "label": "Hatami, Hosseini, Lovett, and Ostuni (2024), Refuting approaches to the log-rank conjecture for XOR functions",
+        "url": "https://arxiv.org/abs/2312.09400v2"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25092464/files/log-rank-column-quadratic-boolean-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25092464/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "christandl-ppt2-d4-clifford",
+    "title": "Open-Neighborhood Clifford-Symplectic Theorems for Christandl's Complex PPT^2 Conjecture in Dimension Four",
+    "date": "2026-12-11",
+    "published_at": "2026-12-11T13:03:15.017258Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25091385",
+    "previousDoi": "10.5281/zenodo.25076157",
+    "pdfUrl": "https://zenodo.org/records/25091385/files/christandl-ppt2-d4-clifford.pdf?download=1",
+    "summary": "Eight unconditional Clifford-symplectic theorems advance Christandl's complex PPT^2 conjecture in dimension four, proving one-sided arbitrary-partner entanglement breaking, exact Horodecki private-bit separability, a universal Breuer-Hall no-go theorem, and a nonlinear sp(2) bound-entanglement witness.",
+    "short_description": "Eight Clifford-symplectic theorems prove open-neighborhood entanglement breaking, exact private-bit separability, and universal Breuer-Hall no-go for Christandl's PPT^2 conjecture in dimension four.",
+    "theorem": "Via the canonical $6 + 10$ Clifford and symplectic splitting of Hermitian operators on $\\mathbb{C}^4$, a singular-marginal Clifford matrix-ball inequality, and a master operator-ball separability criterion sharp on the exact Werner boundary in every dimension $d \\ge 2$, we prove eight unconditional theorems (Theorems A through H) for positive-partial-transpose (PPT) maps factoring through $M_4(\\mathbb{C})$. Theorems A-C and E establish entanglement breaking for one-sided open neighborhoods of spin-factor PPT maps composed against arbitrary PPT partners (eliminating the rank-one-output blind spot on one side), across full-dimensional non-unital, non-covariant open neighborhoods strictly exceeding both the Gurvits-Barnum ball and Hildebrand's exact absolute-PPT LMI, and for a complementary pure-symplectic dual regime and low-birank or local-rank-three maps. Theorem D proves a universal $m$-dimensional reduction-map PPT matrix-ball inequality yielding a five-line proof of Henry's qubit-wire theorem in arbitrary outer dimensions. Theorem F introduces Cartan deflation to prove exact closed-form separability of $\\mathrm{Horodecki\\_Pbit\\_R8}^2$ at operator-ball ratio $1$. Theorem G proves a six-line Universal Breuer-Hall Witness No-Go Theorem for arbitrary wire dimension $m$. Theorem H establishes a sharp nonlinear $\\mathfrak{sp}(2)$ matrix-ball separability bound of $2$ and certifies a strict-interior Gaussian-integer PPT bound-entanglement witness escaping CCNR, CMC, and Breuer-Hall via zero-float exact rational $LDL^T$ factorization.",
+    "claim_note": "Audited by independent multi-family adversarial mathematical review and verified by 402/402 strict zero-float exact rational and Gaussian-integer LDL^T verification assertions (0 failures) covering all eight theorems (A through H), Cartan deflation of Horodecki_Pbit_R8^2, Breuer-Hall no-go, and the nonlinear sp(2) bound-entanglement witness. Independent human specialist peer review and Lean 4 formalization remain pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with discovering the Clifford-symplectic framework, proving Theorems A through H, constructing the exact Gaussian-integer bound-entanglement witness, drafting the exposition, and writing the zero-float verification suite. Independent multi-family adversarial review and 402/402 exact rational LDL^T checks audited every claim. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/christandl-ppt2-d4-clifford",
+    "source": "literature",
+    "source_url": "https://doi.org/10.1007/s00023-019-00774-7",
+    "sourceCredit": "Matthias Christandl, PPT square conjecture, BIRS Workshop on Operator Structures in Quantum Information Theory (2012); M. Christandl, A. Muller-Hermes, and M. M. Wolf, Ann. Henri Poincare 20 (2019), 2295-2322",
+    "result_type": "proof_of_conjecture",
+    "assurance": "exact_computation",
+    "subject_area": "81 Quantum theory",
+    "subject": "Quantum information theory",
+    "importance_tier": "A",
+    "importance_reason": "Establishes eight unconditional Clifford-symplectic theorems in the first open complex dimension d = 4 of Christandl's PPT^2 conjecture, including one-sided arbitrary-partner entanglement breaking, exact closed-form Horodecki_Pbit_R8^2 separability, a universal Breuer-Hall no-go theorem, and a nonlinear sp(2) witness beating CCNR, CMC, and Breuer-Hall.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "Whether every pair of arbitrary complex PPT channels in local dimension d = 4 has entanglement-breaking composition remains open in full generality outside the proved Clifford-symplectic, low-birank, and open-neighborhood regimes.",
+    "proofSource": "paper.tex",
+    "keywords": "PPT^2 conjecture, quantum channels, entanglement breaking, bound entanglement, Clifford algebra, symplectic splitting, Breuer-Hall witness, quantum information",
+    "references": [
+      {
+        "label": "Christandl, Muller-Hermes, and Wolf (2019), When do composed maps become entanglement breaking?, Ann. Henri Poincare 20, 2295-2322",
+        "url": "https://doi.org/10.1007/s00023-019-00774-7"
+      },
+      {
+        "label": "Breuer (2006), Optimal Entanglement Criterion for Mixed Quantum States, Phys. Rev. Lett. 97, 080501",
+        "url": "https://doi.org/10.1103/PhysRevLett.97.080501"
+      },
+      {
+        "label": "Chen, Yang, and Tang (2019), Positive-partial-transpose channel has entanglement-breaking square in dimension three, Phys. Rev. A 99, 012337",
+        "url": "https://doi.org/10.1103/PhysRevA.99.012337"
+      },
+      {
+        "label": "Horodecki, Shor, and Ruskai (2003), Entanglement breaking channels, Rev. Math. Phys. 15, 629-641",
+        "url": "https://doi.org/10.1142/S0129055X03001709"
+      },
+      {
+        "label": "Correia (2026), An Unconditional Dimension-14 Counterexample to the Real and Complex IPT-Squared Conjecture",
+        "url": "https://doi.org/10.5281/zenodo.25091375"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25091385/files/christandl-ppt2-d4-clifford-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Polished LaTeX bundle",
+        "url": "https://zenodo.org/records/25091385/files/christandl-ppt2-d4-clifford-polished-tex.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25091385/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "chiribella-real-ipt-squared",
+    "title": "An Unconditional Dimension-14 Counterexample to the Real and Complex IPT-Squared Conjecture",
+    "date": "2026-12-11",
+    "published_at": "2026-12-11T13:02:53.287094Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25091375",
+    "previousDoi": "10.5281/zenodo.25076137",
+    "pdfUrl": "https://zenodo.org/records/25091375/files/chiribella-real-ipt-squared.pdf?download=1",
+    "summary": "Constructs an explicit, Lean 4 verified dimension-14 counterexample to the real and complex IPT-squared and PPT-squared conjectures via a single trace-preserving real IPT quantum channel, lowering the record from 15 to 14.",
+    "short_description": "Constructs an explicit dimension-14 trace-preserving real IPT quantum channel refuting the real and complex IPT-squared and PPT-squared conjectures, verified end-to-end in Lean 4.",
+    "theorem": "For every local dimension $n \\ge 14$, there exists an explicit trace-preserving completely positive linear map $\\Theta^{(n)} \\colon M_n(\\mathbb{R}) \\to M_n(\\mathbb{R})$ invariant under partial transposition (real IPT, and hence complex PPT upon complexification) whose square $\\Theta^{(n)} \\circ \\Theta^{(n)}$ is neither $\\mathbb{C}$-entanglement breaking nor $\\mathbb{R}$-entanglement breaking. In local dimension $n = 14$, four integer $6 \\times 4$ matrices with entries in $\\{-2, -1, 0, 1, 2\\}$ satisfying $M_i^T M_j = M_j^T M_i$ define a real IPT map $L \\colon M_4(\\mathbb{R}) \\to M_4(\\mathbb{R})$ whose singular locus splits into a projective line $\\ell \\subset \\mathbb{P}^3$ and $16$ isolated points with Galois group $S_{16}$ (certified via primes $19, 43, 97$). Two-dimensional zero-overlap gluing ($10 + 6 - 2 = 14$) with a zero-extra-dimension absorbing sink forces a sharp range-kernel obstruction ($9 + 6 = 15 < 16$), unconditionally refuting Conjecture 9.7 of Chiribella, Davidson, Paulsen, and Rahaman (2023) and improving the smallest known single-channel dimension for both $\\mathrm{IPT}^2$ and $\\mathrm{PPT}^2$ from $15$ to $14$.",
+    "claim_note": "Formally verified end-to-end in Lean 4.33.1 against Mathlib (9,125 library lines across 12 modules plus 134 audit lines, 9,259 total lines, zero sorry, zero native_decide, zero warnings under -DwarningAsError=true, strictly standard axioms [propext, Classical.choice, Quot.sound] across all 52 exported declarations, commit 4889649, with live STATEMENT_CHECK.md): certifies the exact integer matrices, singular locus splitting, S_16 Galois irreducibility and general position, exact LDL^T positive definiteness, trace-preserving absorbing-sink channel Theta_TP, compressed square Choi identity, range-kernel obstruction 9 + 6 = 15 < 16, and direct-sum extensions for all n >= 14. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with discovering the integer matrix pencil, certifying the S_16 Galois general-position obstruction, constructing the dimension-14 absorbing-sink channel, drafting the manuscript, and completing the end-to-end Lean 4.33.1 formalization (9,125 library lines across 12 modules plus 134 audit lines, zero sorry, 52/52 standard axioms). Independent multi-family adversarial audit and Lean 4 kernel checking verified every theorem. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/chiribella-real-ipt-squared",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/2207.02510v2",
+    "sourceCredit": "Giulio Chiribella, Kenneth R. Davidson, Vern I. Paulsen, and Mizanur Rahaman, Positive maps and entanglement in real Hilbert spaces, Ann. Henri Poincare 24 (2023), 4139-4168, Section 9.1 Conjecture 9.7 (arXiv:2207.02510v2)",
+    "result_type": "disproof_counterexample",
+    "assurance": "lean_full",
+    "subject_area": "81 Quantum theory",
+    "subject": "Quantum information theory",
+    "importance_tier": "A",
+    "importance_reason": "Unconditionally refutes Chiribella-Davidson-Paulsen-Rahaman Conjecture 9.7 (real and complex IPT-squared) and sets a new world record single-channel counterexample dimension n = 14 (and all n >= 14) for both IPT^2 and PPT^2, with complete end-to-end Lean 4.33.1 kernel verification.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "Conjecture 9.7 is completely disproved for every n >= 14 over both R and C. Determining the exact minimal single-channel counterexample dimension between n = 4 and n = 14 remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "IPT-squared conjecture, PPT-squared conjecture, real quantum theory, entanglement breaking channels, Galois group S_16, quantum information, Lean 4",
+    "references": [
+      {
+        "label": "Chiribella, Davidson, Paulsen, and Rahaman (2023), Positive maps and entanglement in real Hilbert spaces, Ann. Henri Poincare 24, 4139-4168",
+        "url": "https://arxiv.org/abs/2207.02510v2"
+      },
+      {
+        "label": "Christandl, Muller-Hermes, and Wolf (2019), When do composed maps become entanglement breaking?, Ann. Henri Poincare 20, 2295-2322",
+        "url": "https://doi.org/10.1007/s00023-019-00774-7"
+      },
+      {
+        "label": "Henry (2026), Uniform slope-1 entanglement-breaking bounds and a dimension-15 single-channel PPT^2 counterexample",
+        "url": "https://doi.org/10.5281/zenodo.24964330"
+      },
+      {
+        "label": "Henry (2026), A dimension-6-to-10 asymmetric Hodge-Wedge PPT^2 counterexample",
+        "url": "https://doi.org/10.5281/zenodo.24964138"
+      },
+      {
+        "label": "Chen, Yang, and Tang (2019), Positive-partial-transpose channel has entanglement-breaking square in dimension three, Phys. Rev. A 99, 012337",
+        "url": "https://doi.org/10.1103/PhysRevA.99.012337"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25091375/files/chiribella-real-ipt-squared-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Lean 4 verification",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/chiribella-real-ipt-squared/verify/lean4"
+      },
+      {
+        "label": "Statement check",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/chiribella-real-ipt-squared/verify/lean4/STATEMENT_CHECK.md"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25091375/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "chen-zwicker-ef1-unbounded",
+    "title": "Unbounded EF1_outer spectral alternations and exact minimum non-unimodal order eight in connected graph fair division",
+    "date": "2026-12-11",
+    "published_at": "2026-12-11T01:50:33.511367Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25076154",
+    "pdfUrl": "https://zenodo.org/records/25076154/files/chen-zwicker-ef1-unbounded.pdf?download=1",
+    "summary": "Constructs an infinite split-graph family achieving arbitrarily many alternating yes/no blocks in connected graph EF1 and EF1_outer spectra, and proves exact minimum non-unimodal order 8 across all 996 connected graphs on at most 7 vertices.",
+    "short_description": "Constructs split graphs realizing arbitrarily many EF1 and EF1_outer spectral alternations and proves exact minimum non-unimodal order eight across all graphs up to seven vertices.",
+    "theorem": "In connected fair division of a finite connected graph $G$ among $n$ agents under common additive (CA) or common monotone (CM) valuations, we settle both remaining structural questions on $\\mathrm{EF1}_{\\mathrm{outer}}$ and plain connected $\\mathrm{EF1}$ spectra. First, for every integer $k \\ge 1$, the connected split graph $G_k$ on $4k$ vertices and $4k^2 - 3k + 2$ edges has exact spectrum $\\langle (\\mathrm{yes}, \\mathrm{no})^k, \\mathrm{YES} \\rangle$ with threshold $2k + 1$ under both $\\mathrm{EF1}_{\\mathrm{outer}}$ and plain $\\mathrm{EF1}$ for CA and CM valuations: every $\\mathrm{no}$ index defeats plain $\\mathrm{EF1}$ under $\\{0, 1, 3\\}$ CA weights (even allowing empty bundles), while every $\\mathrm{yes}$ index ($n \\le 4k$) admits a non-empty $\\mathrm{EF1}_{\\mathrm{outer}}$ allocation for all CM valuations in $O(k^2)$ queries. Second, combining a plain-$\\mathrm{EF1}$ universal cherry obstruction, cherry-free $(m - 2)$-existence, constructive CM algorithms on two seven-vertex subgraphs, and a zero-float census of all $996$ connected graphs on at most $7$ vertices ($419/419$ plain-$\\mathrm{EF1}$ obstructions), every connected graph on at most $7$ vertices has identical unimodal CA and CM spectra under $\\mathrm{EF1}_{\\mathrm{outer}}$ and plain $\\mathrm{EF1}$, proving that order $8$ is the exact minimum for non-unimodality.",
+    "claim_note": "Audited by independent multi-family adversarial review and verified by 49,255 exact integer assertions (0 failures) covering the infinite split-graph family G_k and the complete census of all 996 connected graphs on at most 7 vertices. Explicitly credits Levinstein (2026, doi:10.5281/zenodo.24536131) for the first eight-vertex counterexample and binary-additive minimality. Independent human specialist peer review and Lean 4 formalization remain pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with discovering the infinite split-graph construction G_k, designing the constructive CM algorithms, running the zero-float census across all 996 graphs on at most 7 vertices, and drafting the exposition. Independent multi-family adversarial review and 49,255 exact integer assertions checked every claim. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/chen-zwicker-ef1-unbounded",
+    "source": "literature",
+    "source_url": "https://doi.org/10.65109/wkem9998",
+    "sourceCredit": "Jiehua Chen and William S. Zwicker, Cutsets and EF1 fair division of graphs, AAMAS 2024, pp. 2192-2194 (doi:10.65109/wkem9998); Salem Levinstein (2026), doi:10.5281/zenodo.24536131",
+    "result_type": "disproof_counterexample",
+    "assurance": "exact_computation",
+    "subject_area": "68 Computer science",
+    "subject": "Algorithmic game theory",
+    "importance_tier": "A",
+    "importance_reason": "Constructs an infinite split-graph family realizing arbitrarily many yes/no alternations under both EF1_outer and plain connected EF1, and establishes exact minimum non-unimodal order 8 for general common additive and common monotone valuations across all 996 graphs on at most 7 vertices.",
+    "scope": "full",
+    "status_before": "open_problem",
+    "remainsOpen": "Both unbounded spectral alternation and exact minimum non-unimodal order 8 for CA/CM valuations under EF1_outer and plain EF1 are resolved. Characterizing which arbitrary finite yes/no binary strings can occur as connected EF1 spectra remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "fair division, EF1, EF1_outer, connected graph allocation, split graphs, non-unimodal spectrum, algorithmic game theory",
+    "references": [
+      {
+        "label": "Chen and Zwicker (2024), Cutsets and EF1 fair division of graphs, AAMAS 2024, 2192-2194",
+        "url": "https://doi.org/10.65109/wkem9998"
+      },
+      {
+        "label": "Levinstein (2026), An eight-vertex counterexample to the Chen-Zwicker EF1_outer spectrum conjecture",
+        "url": "https://doi.org/10.5281/zenodo.24536131"
+      },
+      {
+        "label": "Correia (2026), A non-unimodal EF1_outer spectrum on an eight-vertex graph",
+        "url": "https://doi.org/10.5281/zenodo.25053334"
+      },
+      {
+        "label": "Igarashi and Zwicker (2024), Fair division of graphs and of tangled cakes, Math. Program. 203(1), 931-975",
+        "url": "https://doi.org/10.1007/s10107-023-01945-5"
+      },
+      {
+        "label": "Bilo et al. (2022), Almost envy-free allocations with connected bundles, Games Econom. Behav. 131, 197-221",
+        "url": "https://doi.org/10.1016/j.geb.2021.11.006"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25076154/files/chen-zwicker-ef1-unbounded-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25076154/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "serrano-ensastiga-martin",
+    "title": "Resolution of two conjectures on maximum entanglement and absolute separability of mixed symmetric qubit states",
+    "date": "2026-12-11",
+    "published_at": "2026-12-11T01:50:15.035305Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25076145",
+    "pdfUrl": "https://zenodo.org/records/25076145/files/serrano-ensastiga-martin.pdf?download=1",
+    "summary": "Disproves Conjecture 1 of Serrano-Ensastiga and Martin via an exact rational SO(4, Q) witness and outward-rounded interval branch-and-bound, and proves Conjecture 2 completely for the exact inner and outer symmetric absolute-separability balls.",
+    "short_description": "Disproves Conjecture 1 of Serrano-Ensastiga and Martin via an exact rational SO(4) witness and proves Conjecture 2 completely for symmetric three-qubit absolute-separability balls.",
+    "theorem": "We resolve both open conjectures of Serrano-Ensástiga and Martin (SciPost Phys. 15, 2023) for mixed symmetric three-qubit states. First, we disprove Conjecture 1: at the full-rank rational spectrum $\\lambda^* = (50, 35, 14, 1)/100$, an explicit rational special orthogonal matrix $O_{\\mathrm{rat}} \\in SO(4, \\mathbb{Q})$ attains bipartite negativity $\\mathcal{N}(O_{\\mathrm{rat}} \\Lambda^* O_{\\mathrm{rat}}^T) = 0.391094318570\\ldots$, strictly exceeding the global maximum $0.391029715883\\ldots$ over the entire three-parameter family $\\tilde{U}_S(\\alpha_1, \\alpha_2, \\alpha_3)$ up to all $12$ symmetry-reduced eigenvalue permutations (certified by an algebraic rank-2 projector lower bound and IEEE-754 outward-rounded interval branch-and-bound pruning $15{,}397{,}430$ boxes across $[0, \\pi]^3$). Second, we prove Conjecture 2 in full: an explicit symbolic $SU(2)$-covariant two-copy semidefinite dual certificate establishes the exact inner Hilbert-Schmidt ball radius $r_{\\mathrm{SAS}}^{(3)} = 1/(2\\sqrt{19})$ (purity $5/19$), and a convex-polytope reduction paired with an algebraic rank-2 sum-of-squares proof that $p_4 = (3, 3, 3, 1)/10$ is symmetrically absolutely separable establishes the exact outer radius $R_{\\mathrm{SAS}}^{(3)} = \\sqrt{3}/10$ (purity $7/25$). We also provide algebraic global proofs for two-qubit symmetric states over $SU(3)$ and arbitrary-spin isotropic states over $SU(2j + 1)$.",
+    "claim_note": "Audited by independent multi-family adversarial review, verified by an IEEE-754 FE_UPWARD outward-rounded interval C branch-and-bound certificate (-O2 -frounding-math -ffp-contract=off, 12/12 permutations pruned across 15,397,430 boxes) for Conjecture 1, and checked by 5/5 symbolic exact-arithmetic Python suites (0 failures) for Conjecture 2 and the SU(3)/isotropic proofs. Independent human specialist peer review and Lean 4 formalization remain pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with discovering the rational SO(4, Q) counterexample, deriving the symbolic SU(2)-covariant SDP dual and rank-2 SOS certificates, implementing the outward-rounded C interval verifier and symbolic Python suites, and drafting the exposition. Independent multi-family adversarial review checked every proof and certificate. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/serrano-ensastiga-martin",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/2112.05102",
+    "sourceCredit": "Eduardo Serrano-Ensastiga and John Martin, Maximum entanglement of mixed symmetric states under unitary transformations, SciPost Phys. 15 (2023), 120, Conjectures 1 and 2 (arXiv:2112.05102)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "exact_computation",
+    "subject_area": "81 Quantum theory",
+    "subject": "Quantum entanglement",
+    "importance_tier": "A",
+    "importance_reason": "Resolves both open conjectures of Serrano-Ensastiga and Martin (SciPost Phys. 2023) on mixed symmetric three-qubit states, refuting Conjecture 1 via a certified rational SO(4) witness and proving Conjecture 2 completely for the exact inner and outer symmetric absolute-separability balls.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "Both Conjecture 1 (disproved) and Conjecture 2 (proved) for three-qubit symmetric states are completely settled. Determining the exact inner and outer symmetric absolute-separability balls for four or more symmetric qubits remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "symmetric qubit states, maximum entanglement, bipartite negativity, absolute separability, semidefinite dual, interval arithmetic, quantum information",
+    "references": [
+      {
+        "label": "Serrano-Ensastiga and Martin (2023), Maximum entanglement of mixed symmetric states under unitary transformations, SciPost Phys. 15, 120",
+        "url": "https://arxiv.org/abs/2112.05102"
+      },
+      {
+        "label": "Serrano-Ensastiga, Denis, and Martin (2024), Absolute-separability witnesses for symmetric multiqubit states, Phys. Rev. A 109, 022430",
+        "url": "https://doi.org/10.1103/PhysRevA.109.022430"
+      },
+      {
+        "label": "Louvet, Serrano-Ensastiga, Bastin, and Martin (2025), Nonequivalence between absolute separability and PPT in the symmetric subspace, Phys. Rev. A 111, 042418",
+        "url": "https://arxiv.org/abs/2411.16461"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25076145/files/serrano-ensastiga-martin-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25076145/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "phylogenetic-arity-stability",
+    "title": "Phylogenetic arity stability, phase transitions, and exact topological inducibility",
+    "date": "2026-12-11",
+    "published_at": "2026-12-11T01:49:57.707300Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25076143",
+    "pdfUrl": "https://zenodo.org/records/25076143/files/phylogenetic-arity-stability.pdf?download=1",
+    "summary": "Maps the three-regime phase diagram of phylogenetic arity stability across infinite non-binary tree families via six exact theorems, identifies the sharp r = 6 phase transition, closes the nine-leaf ternary gap to 560/6561, and completes the four- and five-leaf census.",
+    "short_description": "Proves six exact theorems mapping the three-regime phase diagram of phylogenetic arity stability, closing the nine-leaf ternary gap to 560/6561 and completing the small-tree census.",
+    "theorem": "Pairing a convexity-in-product lemma with a finite-size supersaturation trade-off, we prove six exact theorems mapping the three-regime phase diagram of $d$-ary and unrestricted topological inducibility across infinite families of non-binary rooted phylogenetic trees. First, for cherry-branched trees $E_{2r}^r$ ($r \\ge 2$), exact $d$-ary and unrestricted inducibilities are determined for all $d \\ge r$: immediate stability holds precisely for $r \\in \\{2, 3, 4, 5\\}$ ($210/5461$ at $r = 4$, $5670/488281$ at $r = 5$) and breaks strictly at $r = 6$ with optimal arity $\\sim \\alpha_2 r$ ($\\alpha_2 \\approx 1.255001$), while iterated even towers stay immediately stable at all heights for $r \\in \\{3, 4, 5\\}$. Second, for star-branched trees $E_{kr}^r$ ($k \\ge 3, r \\ge 2$), two-level giant-star trees attain exact unrestricted inducibility while every finite $d$-ary value is strictly smaller; replacing stars by binary caterpillars preserves the limit yet restores immediate stability for $3 \\le r < r_0(k) \\sim e^k - 1$, closing the nine-leaf ternary gap of Dossou-Olory and Wagner (2021) to $560/6561$. Third, we solve all cherry-plus-leaf trees, settling $E_4^3$ ($6/13 < 4/7 < 18/31$) and $E_5^3$ ($3/8$), prove leaf-dust collapse for $T_5^* = (F_3^2, C_1, C_1)$ ($216/625$) and star starvation for $(C_3, C_2)$ ($5/8$), and complete the four- and five-leaf census.",
+    "claim_note": "Audited by independent multi-family adversarial review and verified by 8/8 exact Python verification modules (27,529/27,529 exact rational assertions passed, 0 failures) checking every exact inducibility formula, phase-transition threshold, and small-tree census case. Independent human specialist peer review and Lean 4 formalization remain pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with discovering the convexity-in-product and supersaturation proof framework, computing the exact inducibilities and phase-transition thresholds, drafting the exposition, and building the 27,529-assertion exact-rational verification suite. Independent multi-family adversarial review checked every theorem. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/phylogenetic-arity-stability",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/1811.11235v2",
+    "sourceCredit": "Audace A. V. Dossou-Olory and Stephan Wagner, Further results on the inducibility of d-ary trees, Australas. J. Combin. 81(1) (2021), 1-24 (arXiv:1811.11235v2); Czabarka, Dossou-Olory, Szekely, and Wagner, Discrete Math. 343 (2020)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "exact_computation",
+    "subject_area": "92 Biology and other natural sciences",
+    "subject": "Mathematical phylogenetics",
+    "importance_tier": "A",
+    "importance_reason": "Completely maps the three-regime phase diagram of phylogenetic arity stability across infinite non-binary tree families via six exact theorems, closes the open nine-leaf ternary gap of Dossou-Olory and Wagner (2021) to 560/6561, and finishes the four- and five-leaf topological inducibility census.",
+    "scope": "full",
+    "status_before": "open_problem",
+    "remainsOpen": "The arity-stability phase diagram for cherry-branched and star-branched families, the nine-leaf ternary gap, and the four- and five-leaf censuses are resolved. Determining exact unrestricted inducibilities for general unbalanced trees of six or more leaves remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "phylogenetic trees, tree inducibility, d-ary trees, topological inducibility, arity stability, phase transition, mathematical biology",
+    "references": [
+      {
+        "label": "Dossou-Olory and Wagner (2021), Further results on the inducibility of d-ary trees, Australas. J. Combin. 81(1), 1-24",
+        "url": "https://arxiv.org/abs/1811.11235v2"
+      },
+      {
+        "label": "Dossou-Olory and Wagner (2019), Inducibility of topological trees, Quaest. Math. 42(6), 749-764",
+        "url": "https://doi.org/10.2989/16073606.2018.1497725"
+      },
+      {
+        "label": "Dossou-Olory and Wagner (2019), On the inducibility of small trees, DMTCS 21(4), #13",
+        "url": "https://doi.org/10.23638/DMTCS-21-4-13"
+      },
+      {
+        "label": "Czabarka, Szekely, and Wagner (2017), Inducibility in binary trees and crossings in random tanglegrams, SIAM J. Discrete Math. 31(3), 1732-1750",
+        "url": "https://doi.org/10.1137/16M1060741"
+      },
+      {
+        "label": "Correia (2026), Exact inducibility of the six-leaf even ternary tree across all arities",
+        "url": "https://doi.org/10.5281/zenodo.25052232"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25076143/files/phylogenetic-arity-stability-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25076143/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "dadderio-riccardi-siconolfi-dyck",
+    "title": "Quasisymmetric Power-Sum Expansions and Composition Symmetry for Interval and Dyck Graphs",
+    "date": "2026-12-11",
+    "published_at": "2026-12-11T01:38:23.583256Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25075825",
+    "pdfUrl": "https://zenodo.org/records/25075825/files/dadderio-riccardi-siconolfi-dyck.pdf?download=1",
+    "summary": "Completely resolves Conjectures 11.1, 11.3, and 11.4 of D'Adderio, Riccardi, and Siconolfi via two independent proofs for naturally labelled co-comparability and Dyck graphs, verified end-to-end in Lean 4.",
+    "short_description": "Resolves Conjectures 11.1, 11.3, and 11.4 of D'Adderio, Riccardi, and Siconolfi on quasisymmetric power-sum expansions and Dyck graph symmetry with full Lean 4 verification.",
+    "theorem": "We prove all three open conjectures in Section 11 of D'Adderio, Riccardi, and Siconolfi (Combinatorial Theory 5(1), 2025). First, combining the Alexandersson-Sulzgruber expansion of fundamental quasisymmetric functions into type 1 quasisymmetric power sums with an explicit inversion-set-preserving sign-reversing involution on unimodal permutations, we prove the forest-level power-sum expansion (Conjecture 11.4) and the chromatic power-sum expansion (Conjecture 11.1) for the incomparability graph of every naturally labelled poset (including all interval graphs). Second, we deduce composition symmetry of graph-inversion polynomials on all Dyck graphs (Conjecture 11.3) and recover Athanasiadis's power-sum formula via two independent proofs: one through symmetry of Shareshian-Wachs chromatic quasisymmetric functions, and a purely combinatorial proof via a pairwise twin-orbit modular law, closed-form clique-union evaluation, and Abreu-Nigro modular-law uniqueness. Minimal sharpness counterexamples certify that neither co-comparability nor unit-interval symmetry can be dropped.",
+    "claim_note": "Formally verified end-to-end in Lean 4.33.1 against Mathlib (13,982 library lines across 9 files plus 168 audit lines, 14,150 total lines, zero sorry, zero warnings under -DwarningAsError=true, strictly standard axioms [propext, Classical.choice, Quot.sound] across all 41 audited declarations, 122.77s clean rebuild, commit de0bee6, with live STATEMENT_CHECK.md): proves Conjectures 11.1 and 11.4 from first principles, both independent proofs of Conjecture 11.3 (including first-principles Shareshian-Wachs symmetry and Abreu-Nigro modular-law uniqueness), Athanasiadis's formula, and both sharpness counterexamples. Also corroborated by 32,489/32,489 exact Python Dyck checks (0 failures) and independent multi-family adversarial review. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with discovering the unimodal involution and pairwise twin-orbit modular-law proofs, drafting the exposition, writing the 32,489-check Python suite, and completing the end-to-end Lean 4.33.1 formalization (13,982 library lines across 9 files plus 168 audit lines, zero sorry, 41/41 standard axioms). Independent multi-family adversarial review and Lean 4 kernel checking verified every theorem. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/dadderio-riccardi-siconolfi-dyck",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/2311.09685v1",
+    "sourceCredit": "Michele D'Adderio, Roberto Riccardi, and Viola Siconolfi, Chromatic functions, interval orders and increasing forests, Combinatorial Theory 5(1) (2025), Section 11 Conjectures 11.1, 11.3, and 11.4 (doi:10.5070/C65165016, arXiv:2311.09685v1)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "lean_full",
+    "subject_area": "05 Combinatorics",
+    "subject": "Algebraic combinatorics",
+    "importance_tier": "A",
+    "importance_reason": "Completely resolves all three open conjectures (Conjectures 11.1, 11.3, and 11.4) of D'Adderio, Riccardi, and Siconolfi (Combinatorial Theory 2025) via two independent proofs with sharpness counterexamples and full end-to-end Lean 4.33.1 formalization.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "Conjectures 11.1, 11.3, and 11.4 of D'Adderio, Riccardi, and Siconolfi, together with end-to-end Lean 4 verification of both proofs and sharpness counterexamples, are completely resolved. Extending analogous type 1 power-sum expansions to chromatic quasisymmetric functions of broader non-co-comparability graph classes remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "chromatic quasisymmetric functions, quasisymmetric power sums, Dyck graphs, interval graphs, increasing spanning forests, modular law, algebraic combinatorics, Lean 4",
+    "references": [
+      {
+        "label": "D'Adderio, Riccardi, and Siconolfi (2025), Chromatic functions, interval orders and increasing forests, Combinatorial Theory 5(1)",
+        "url": "https://doi.org/10.5070/C65165016"
+      },
+      {
+        "label": "Alexandersson and Sulzgruber (2021), P-partitions and p-positivity, IMRN 2021(14), 10848-10907",
+        "url": "https://doi.org/10.1093/imrn/rnz130"
+      },
+      {
+        "label": "Abreu and Nigro (2021), Chromatic symmetric functions from the modular law, J. Combin. Theory Ser. A 180, 105407",
+        "url": "https://doi.org/10.1016/j.jcta.2021.105407"
+      },
+      {
+        "label": "Shareshian and Wachs (2016), Chromatic quasisymmetric functions, Adv. Math. 295, 497-551",
+        "url": "https://doi.org/10.1016/j.aim.2015.12.018"
+      },
+      {
+        "label": "Athanasiadis (2015), Power sum expansion of chromatic quasisymmetric functions, Electron. J. Combin. 22(2), P2.7",
+        "url": "https://doi.org/10.37236/4761"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25075825/files/dadderio-riccardi-siconolfi-dyck-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Lean 4 verification",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/dadderio-riccardi-siconolfi-dyck/verify/lean4"
+      },
+      {
+        "label": "Statement check",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/dadderio-riccardi-siconolfi-dyck/verify/lean4/STATEMENT_CHECK.md"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25075825/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "rsw-spectral-classification",
+    "title": "Spectral classification, Hahn block diagonalization, and domino-halving inheritance for Reiner-Saliola-Welker symmetrized shuffling operators",
+    "date": "2026-12-11",
+    "published_at": "2026-12-11T01:38:05.088851Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25075821",
+    "pdfUrl": "https://zenodo.org/records/25075821/files/rsw-spectral-classification.pdf?download=1",
+    "summary": "Establishes four spectral theorems for Reiner-Saliola-Welker symmetrized shuffling operators across arbitrary first parts and multiplicities via universal 2x2 blocks, Hahn block diagonalization, and domino-halving inheritance.",
+    "short_description": "Proves four spectral theorems for Reiner-Saliola-Welker symmetrized shuffles via bivariate Bernstein squarefreeness, Hahn block diagonalization, and domino-halving inheritance.",
+    "theorem": "For a partition $\\lambda \\vdash n$, let $\\nu_\\lambda \\in \\mathbb{Z}[S_n]$ be the Reiner-Saliola-Welker symmetrized shuffling operator. Extending our companion commutativity classification, we prove four spectral theorems across arbitrary first parts and multiplicities. First, we derive universal closed-form $2 \\times 2$ blocks on $S^{(n-2, 1, 1)}$ for all $\\lambda_1 = 3$ and $\\lambda_1 = 4$ partitions: exact bivariate Bernstein positivity proves the $\\lambda_1 = 3$ discriminant is unconditionally squarefree of degree six in $n$ (yielding Faltings finiteness for each fixed $(r, k)$), consecutive squares settle $(3, 2^k)$, sporadic $\\lambda_1 = 4$ coincidences begin at $(4, 4, 4, 3, 1, 1, 1) \\vdash 18$, and a modulo-$3$ Runge expansion settles fixed $m$ in $(4, 2^k, 1^m)$. Second, for every single-odd-part partition ($o(\\lambda) = 1$), an exact discrete-Chebyshev (Hahn) $2 \\times 2$ orthogonal block diagonalization on $S^{(2, 1^{n-2})}$ unconditionally proves irrationality for all odd-dominated partitions $(2q + 1, 2b_1, \\dots, 2b_r)$ ($r \\ge 1, q \\ge 2$) with $\\lambda_1 - \\lambda_2 \\ge 3$. Third, a two-block domino-swap involution establishes exact scale-$1$ spectral inheritance under doubling $\\tilde{\\lambda} \\mapsto 2\\tilde{\\lambda}$, embedding $S^{(m-2, 1, 1)} \\hookrightarrow S^{(3, 1^{2m-3})}$ ($m \\ge 3$) and $S^{(m-2, 2)} \\hookrightarrow S^{(2, 2, 1^{2m-4})}$ ($m \\ge 4$) and unlocking $(6, 4^k)$, $(8, 4^k)$, $(8, 4^k, 2)$, $(8, 4^{3t}, 2^{8t})$, and density-one irrationality in $(8, 4^k, 2^m)$.",
+    "claim_note": "Audited by independent multi-family adversarial review and verified across six clean-room pure-Python exact integer and rational arithmetic suites (267,580 exact assertions, 0 failures, including bivariate Bernstein squarefreeness of Delta_3, Hahn block diagonalization, and domino-halving embeddings). Independent human specialist peer review and Lean 4 formalization remain pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with deriving the universal 2x2 Specht blocks, bivariate Bernstein squarefreeness proof, Hahn orthogonal diagonalization, domino-swap spectral inheritance, exposition, and exact-arithmetic verification suite. Independent multi-family adversarial review and 267,580 exact assertions verified every theorem. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/rsw-spectral-classification",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/1102.2460v2",
+    "sourceCredit": "Victor Reiner, Franco Saliola, and Volkmar Welker, Spectra of symmetrized shuffling operators, Mem. Amer. Math. Soc. 228(1072) (2014), Conjecture 1.7 (doi:10.1090/memo/1072, arXiv:1102.2460v2)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics",
+    "subject": "Symmetric group representation theory",
+    "importance_tier": "A",
+    "importance_reason": "Resolves major infinite families of the Reiner-Saliola-Welker integrality-spectrum conjecture across arbitrary first parts and multiplicities using exact bivariate Bernstein squarefreeness, discrete-Chebyshev Hahn diagonalization, and exact domino-halving spectral inheritance.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "The four structural families (lambda_1 = 3, lambda_1 = 4, odd-dominated single-odd-part partitions, and doubled domino-halving families) are established unconditionally. Eliminating all remaining sporadic non-hook, non-dyadic partitions in a single uniform classification remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "symmetrized shuffling operators, Reiner-Saliola-Welker conjecture, Specht modules, Hahn polynomials, domino-halving inheritance, algebraic combinatorics",
+    "references": [
+      {
+        "label": "Reiner, Saliola, and Welker (2014), Spectra of symmetrized shuffling operators, Mem. Amer. Math. Soc. 228(1072)",
+        "url": "https://doi.org/10.1090/memo/1072"
+      },
+      {
+        "label": "Dieker and Saliola (2018), Spectral analysis of random-to-random Markov chains, Adv. Math. 323, 427-485",
+        "url": "https://doi.org/10.1016/j.aim.2017.10.025"
+      },
+      {
+        "label": "Brauner, Commins, Grinberg, and Saliola (2026), The q-deformed random-to-random family in the Hecke algebra",
+        "url": "https://arxiv.org/abs/2503.17580v4"
+      },
+      {
+        "label": "Correia (2026), Commutativity classification and irrational eigenvalues for families of symmetrized shuffling operators",
+        "url": "https://doi.org/10.5281/zenodo.25051119"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25075821/files/rsw-spectral-classification-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25075821/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "dolega-kowalski-llt",
+    "title": "Cospin LLT cumulant positivity for unicellular and ribbon skew diagrams via Hessenberg twin manifolds",
+    "date": "2026-12-11",
+    "published_at": "2026-12-11T01:37:47.844498Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25075815",
+    "pdfUrl": "https://zenodo.org/records/25075815/files/dolega-kowalski-llt.pdf?download=1",
+    "summary": "Proves Conjecture 2.7 of Dolega and Kowalski on Schur positivity of normalized cospin LLT cumulants for all unicellular tuples and all 2x2-free skew diagrams via GKM modules of Hessenberg twin manifolds, yielding a Hilbert-scheme-free proof of Macdonald cumulant positivity.",
+    "short_description": "Proves cospin LLT cumulant Schur positivity for all unicellular and 2x2-free skew diagrams via Hessenberg twin manifold GKM resolutions, giving a Hilbert-scheme-free Macdonald proof.",
+    "theorem": "We prove Conjecture 2.7 of Maciej Dołęga and Maciej Kowalski (Electron. J. Combin. 29(4), 2022), asserting Schur positivity in $\\mathbb{Z}_{\\ge 0}[q]$ of normalized cospin LLT cumulants, unconditionally for all unicellular tuples (arbitrary unit interval graphs, all orders $r \\ge 1$, and all surjective colorings) and for all $2 \\times 2$-free skew diagrams (all ribbons, vertical strips, horizontal strips, unicellular shapes, and disconnected $2 \\times 2$-free skew shapes with arbitrary integer content shifts and colorings). Replacing Haiman's Procesi bundle with equivariant cohomology GKM modules of Hessenberg twin manifolds, we construct an exact mixed-hypercube GKM free resolution encoding vertical and horizontal ribbon steps simultaneously, prove universal pairwise cospin divisibility via a locally nilpotent translation derivation and height-one localization, and collapse all lower cohomology of the rescaled partition-chain complex via a prism-and-cone contracting homotopy. We also repair the printed cospin inversion formula using column heights, deduce an independent Hilbert-scheme-free proof of Dołęga's 2017 Macdonald cumulant positivity conjecture, and pinpoint the geometric boundary of direct GKM methods at $2 \\times 2$ squares.",
+    "claim_note": "Audited by independent multi-family adversarial review and verified across all five clean-room exact Python verification suites (0 failures, covering combinatorial identities, GKM linear algebra, contracting homotopy, mixed-hypercube resolution, translation divisibility, rescaled collision complex, and ribbon dominance). Independent human specialist peer review and Lean 4 formalization remain pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with discovering the Hessenberg twin manifold GKM resolution, prism-and-cone homotopy, column-height cospin repair, exposition, and exact Python verification suites. Independent multi-family adversarial review checked every theorem and algebraic computation. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/dolega-kowalski-llt",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/2112.12676v2",
+    "sourceCredit": "Maciej Dolega and Maciej Kowalski, LLT cumulants and graph coloring, Electron. J. Combin. 29(4) (2022), Paper P4.5, Conjecture 2.7 (doi:10.37236/10977, arXiv:2112.12676v2)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "05 Combinatorics",
+    "subject": "Symmetric functions",
+    "importance_tier": "A",
+    "importance_reason": "Proves Dolega-Kowalski Conjecture 2.7 unconditionally for all unicellular tuples and all 2x2-free skew diagrams via Hessenberg twin manifold GKM modules, yielding an independent Hilbert-scheme-free proof of Dolega's Macdonald cumulant positivity conjecture.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "Conjecture 2.7 is settled for all unicellular tuples and all 2x2-free skew diagrams. Extending Schur positivity to general skew diagrams containing 2x2 squares requires techniques beyond direct GKM freeness due to the identified claw, four-cycle, and 3x2 Bruhat obstructions.",
+    "proofSource": "paper.tex",
+    "keywords": "LLT polynomials, cospin cumulants, Schur positivity, Hessenberg twin manifolds, GKM theory, ribbon skew diagrams, Macdonald polynomials",
+    "references": [
+      {
+        "label": "Dolega and Kowalski (2022), LLT cumulants and graph coloring, Electron. J. Combin. 29(4), P4.5",
+        "url": "https://doi.org/10.37236/10977"
+      },
+      {
+        "label": "Kowalski (2020), LLT cumulants of unicellular Young diagrams, parking functions and Schur positivity",
+        "url": "https://arxiv.org/abs/2011.15080v2"
+      },
+      {
+        "label": "Kowalski (2023), A combinatorial formula for LLT cumulants of melting lollipops in terms of spanning trees",
+        "url": "https://arxiv.org/abs/2301.08933"
+      },
+      {
+        "label": "Correia (2026), Positivity of multivariate q,t-Kostka polynomials for all orders",
+        "url": "https://doi.org/10.5281/zenodo.25022996"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25075815/files/dolega-kowalski-llt-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25075815/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "pernice-deletion-channel-symmetry",
+    "title": "Exact symmetry groups of the binary and q-ary deletion channels",
+    "date": "2026-12-11",
+    "published_at": "2026-12-11T00:21:52.283181Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25074934",
+    "pdfUrl": "https://zenodo.org/records/25074934/files/pernice-deletion-channel-symmetry.pdf?download=1",
+    "summary": "Completely settles Pernice Conjecture IV.3 for all deletion probabilities and blocklengths by proving that binary deletion channel symmetry groups equal the Klein four-group V_4, classifying q-ary groups with exact Burnside orbit counts, verified end-to-end in Lean 4.",
+    "short_description": "Settles Pernice Conjecture IV.3 by proving all binary deletion channel symmetry groups equal the Klein four-group and classifying q-ary deletion channel groups, verified in Lean 4.",
+    "theorem": "For every deletion probability $d \\in (0, 1)$, both the all-length channel symmetry group of the binary deletion channel (even without assuming length preservation on inputs) and the independent fixed-blocklength channel group at every blocklength $n \\ge 2$ coincide exactly with the Klein four-group $V_4$ generated by bit complementation and string reversal, of order $4$, with unique witnessing output automorphism equal to the input inverse. Consequently, every orbit of $\\{0, 1\\}^n$ has cardinality at most $4$ (resolving Conjecture IV.3 of Pernice, Allerton 2022, with sharp maximum $4$ for all $n \\ge 3$) and exact Burnside orbit count $(2^n + 2^{\\lceil n/2 \\rceil} + \\mathbf{1}_{2 \\mid n} 2^{n/2})/4$ for all $n \\ge 1$. Over a $q$-ary alphabet ($q \\ge 2$), the all-length group and every fixed-blocklength group for $n \\ge 3$ have order $2 q!$, whereas at blocklength $n = 2$ the fixed-blocklength group strictly enlarges to order $q! \\cdot 2^{\\binom{q}{2}}$ whenever $q \\ge 3$.",
+    "claim_note": "Formally verified end-to-end in Lean 4.33.1 against Mathlib (3,791 library lines across 6 files plus 124 audit lines, 3,915 total lines, zero sorry, zero warnings under -DwarningAsError=true, strictly standard axioms [propext, Classical.choice, Quot.sound] across all 47 audited declarations, 26.54s clean rebuild, with 52-line STATEMENT_CHECK.md): proves Conjecture IV.3, exact V_4 classification of Pernice's all-length group, Polyanskiy's unrestricted all-length group, and the independent fixed-blocklength group, exact Burnside orbit counts, and the q-ary n = 2 vs n >= 3 phase transition. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with discovering the support-only subsequence-poset proof, classifying the q-ary n = 2 enlargement, drafting the exposition, and completing the end-to-end Lean 4.33.1 formalization (3,791 library lines across 6 files plus 124 audit lines, zero sorry, 47/47 standard axioms). Independent adversarial audit and Lean 4 kernel checking verified every theorem. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/pernice-deletion-channel-symmetry",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/2202.03633v2",
+    "sourceCredit": "Francisco Pernice, On the Symmetries of the Deletion Channel, 58th Annual Allerton Conference on Communication, Control, and Computing (2022), 1-6, Conjecture IV.3 (doi:10.1109/Allerton49937.2022.9929324, arXiv:2202.03633v2)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "lean_full",
+    "subject_area": "94 Information and communication theory, circuits",
+    "subject": "Information theory",
+    "importance_tier": "A",
+    "importance_reason": "Completely settles Pernice's Conjecture IV.3 (Allerton 2022) and classifies the exact symmetry groups of both binary and q-ary deletion channels across all blocklengths and deletion probabilities, with full end-to-end Lean 4.33.1 kernel verification.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "Conjecture IV.3 and the complete binary and q-ary deletion channel symmetry group classifications are fully resolved and verified in Lean 4. Classifying symmetry groups of combined insertion-deletion-substitution channels remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "binary deletion channel, channel symmetry group, Polyanskiy converse, subsequence poset, Burnside orbit count, information theory, Lean 4",
+    "references": [
+      {
+        "label": "Pernice (2022), On the symmetries of the deletion channel, 58th Annual Allerton Conference, 1-6",
+        "url": "https://doi.org/10.1109/Allerton49937.2022.9929324"
+      },
+      {
+        "label": "Pernice (2022), arXiv:2202.03633v2, Section IV.B Conjecture IV.3",
+        "url": "https://arxiv.org/abs/2202.03633v2"
+      },
+      {
+        "label": "Polyanskiy (2013), Saddle point in the minimax converse for channel coding, IEEE Trans. Inform. Theory 59(5), 2576-2595",
+        "url": "https://doi.org/10.1109/TIT.2012.2236382"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25074934/files/pernice-deletion-channel-symmetry-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Lean 4 verification",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/pernice-deletion-channel-symmetry/verify/lean4"
+      },
+      {
+        "label": "Statement check",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/pernice-deletion-channel-symmetry/verify/lean4/STATEMENT_CHECK.md"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25074934/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "dairyko-hogben-lin-graph-entropies",
+    "title": "Extremal von Neumann and Renyi entropies of graphs: resolution of conjectures of Dairyko et al.",
+    "date": "2026-12-11",
+    "published_at": "2026-12-11T00:17:13.870182Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25074860",
+    "pdfUrl": "https://zenodo.org/records/25074860/files/dairyko-hogben-lin-graph-entropies.pdf?download=1",
+    "summary": "Resolves Conjectures 1.2, 1.3, and 3.3 of Dairyko et al. across broad Renyi regimes via four majorization-bypassing Stieltjes and Kirchhoff theorems, refuting star minimality on (0, 1) via pineapple graphs, verified end-to-end in Lean 4.",
+    "short_description": "Resolves Conjectures 1.2, 1.3, and 3.3 of Dairyko et al. on extremal graph entropies via Stieltjes and Kirchhoff theorems and refutes star minimality on (0, 1), verified in Lean 4.",
+    "theorem": "For the trace-normalized combinatorial Laplacian density matrix $\\rho(G) = L(G)/(2m)$ of a connected graph $G$, we resolve major regimes of Conjectures 1.2, 1.3, and 3.3 of Dairyko, Hogben, Lin, Lockhart, Roberson, Severini, and Young (Linear Algebra Appl. 521, 2017) using four majorization-bypassing theorems. First, a real-axis Stieltjes integral identity comparing shifted Laplacian characteristic polynomials proves that coefficientwise dominance forces strict Rényi entropy ordering for all $\\alpha \\in (0, 2]$; paired with Csikvári's generalized tree shift poset and unicyclic bounds, this resolves Conjecture 1.3 (the path uniquely maximizes entropy among trees for all $\\alpha \\in (0, 2]$, all integer $\\alpha \\ge 2$, and $\\alpha = \\infty$) and determines unicyclic extremals. Second, a Simplex-Ball $\\ell_\\alpha$-maximization lemma proves Conjecture 3.3 (star minimality among all connected graphs) across $\\alpha \\in [2, \\infty]$. Third, a Kirchhoff Matrix-Tree variational theorem proves Conjectures 1.2 and 3.3 across $(0, \\infty]$ for all trees, unicyclic, bicyclic, and tricyclic graphs on at most $18$ vertices. Fourth, an $\\alpha \\to 0^+$ expansion refutes star minimality on $(0, 1)$ via pineapple graphs from $13$ vertices (shutting down at $\\alpha = 1$), and an exact rank-one Stieltjes identity characterizes the Holevo edge-addition deficit.",
+    "claim_note": "Formally verified end-to-end in Lean 4.33.1 against Mathlib (16,105 library lines across 14 files plus 34 audit lines, 16,139 total lines, zero sorry, zero warnings under -DwarningAsError=true, strictly standard axioms [propext, Classical.choice, Quot.sound] across all 32 exported declarations, with 49-line STATEMENT_CHECK.md): proves the Stieltjes characteristic-polynomial ordering, tree spectral-moment theorem, Conjecture 1.3 for trees, Conjecture 3.3 for alpha in [2, infinity], Kirchhoff Matrix-Tree variational theorem for trees/unicyclic/bicyclic graphs, pineapple disproof of star minimality on (0, 1), rank-one Stieltjes edge-addition identity, and all non-vacuity controls. Also verified by 332,882 exact Python assertions (0 failures). Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with discovering the Stieltjes integral and Kirchhoff variational theorems, finding the 13-vertex pineapple counterexample family, drafting the exposition, writing the 332,882-assertion Python suite, and completing the end-to-end Lean 4.33.1 formalization (16,105 library lines across 14 files plus 34 audit lines, zero sorry, 32/32 standard axioms). Independent adversarial audit and Lean 4 kernel checking verified every theorem. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/dairyko-hogben-lin-graph-entropies",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/1609.00420",
+    "sourceCredit": "M. Dairyko, L. Hogben, J. C.-H. Lin, J. Lockhart, D. Roberson, S. Severini, and M. Young, Note on von Neumann and Renyi entropies of a graph, Linear Algebra Appl. 521 (2017), 240-253, Conjectures 1.2, 1.3, and 3.3 (doi:10.1016/j.laa.2017.01.037, arXiv:1609.00420)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "lean_full",
+    "subject_area": "05 Combinatorics",
+    "subject": "Spectral graph theory",
+    "importance_tier": "A",
+    "importance_reason": "Resolves Conjecture 1.3 for trees across (0, 2], integer alpha >= 2, and infinity, proves Conjecture 3.3 across [2, infinity] and sparse graph classes via Kirchhoff's Matrix-Tree theorem, and refutes star minimality on (0, 1) via pineapple graphs, with complete end-to-end Lean 4.33.1 formalization.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "Conjecture 1.3 on trees for alpha in (0, 2], integer alpha >= 2, and infinity, Conjecture 3.3 on [2, infinity] and sparse graph classes, and the disproof on (0, 1) are resolved and verified in Lean 4. Star minimality for general dense connected graphs in the intermediate window alpha in [1, 2) remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "von Neumann graph entropy, Renyi graph entropy, combinatorial Laplacian, Stieltjes integral, Kirchhoff Matrix-Tree theorem, spectral graph theory, Lean 4",
+    "references": [
+      {
+        "label": "Dairyko, Hogben, Lin, Lockhart, Roberson, Severini, and Young (2017), Note on von Neumann and Renyi entropies of a graph, Linear Algebra Appl. 521, 240-253",
+        "url": "https://doi.org/10.1016/j.laa.2017.01.037"
+      },
+      {
+        "label": "Dairyko et al. (2016), arXiv:1609.00420",
+        "url": "https://arxiv.org/abs/1609.00420"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25074860/files/dairyko-hogben-lin-graph-entropies-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Lean 4 verification",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/dairyko-hogben-lin-graph-entropies/verify/lean4"
+      },
+      {
+        "label": "Statement check",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/dairyko-hogben-lin-graph-entropies/verify/lean4/STATEMENT_CHECK.md"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25074860/files/metadata.json?download=1"
+      }
+    ]
+  },
   {
     "slug": "matsui-multistate-asep-positivity-tasep",
     "title": "Exact braid-fusion positivity cone and TASEP limit for the multi-state asymmetric simple exclusion process",
@@ -1009,19 +1882,19 @@ const papers: ResearchPaper[] = [
     "title": "Finite-time disentanglement occurs exactly when a continuous bipartite quantum evolution leaves local unitary conjugations",
     "date": "2026-12-09",
     "published_at": "2026-12-09T22:27:49.061170Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25025785",
+    "edition": "3.0",
+    "doi": "10.5281/zenodo.25051718",
     "summary": "A continuous bipartite quantum evolution from the identity avoids finite-time disentanglement exactly when every map is local unitary conjugation.",
     "short_description": "A continuous bipartite quantum evolution from the identity avoids finite-time disentanglement exactly when every map is local unitary conjugation.",
     "theorem": "Let $H_A$ and $H_B$ be finite-dimensional complex Hilbert spaces, each of dimension at least two. Let $\\Lambda_t$ be a continuous family of completely positive trace-preserving maps on $H_A\\otimes H_B$ starting at the identity. An initially entangled state has separable output throughout a nonempty open interval of positive times if and only if some $\\Lambda_t$ is outside the local unitary conjugations. Equivalently, some entangled state has an interior separable output at a positive time.",
-    "claim_note": "The written proof received independent OpenAI Codex and Gemini 4 Neon reviews. Lean checks eleven component lemmas. Exact Python replay certifies 23 finite examples. Human specialist review and a full Lean formalization remain pending.",
-    "aiUse": "OpenAI Codex developed the argument and prepared the Lean lemmas and numerical certificates. A separate Codex session audited the proof and replayed the certificates with separate exact code. Gemini 4 Neon independently audited the proof and recomputed selected identities and examples in Python on 9 December 2026. A separate Codex session prepared this edition. The author takes responsibility for the content as published.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/d4ad9cde37583f05a66e7894fcd7d8cbeb80a417/research/drumond-terra-cunha-finite-time-disentanglement",
+    "claim_note": "Formally verified end-to-end in Lean 4.33.1 against Mathlib (DrumondTerraCunha, 10,219 library lines across 6 files plus 137 audit lines, 10,356 total lines, zero sorry, zero native_decide, zero warnings under -DwarningAsError=true, strictly standard axioms [propext, Classical.choice, Quot.sound] across all 34 exported declarations including Theorem 1, Lemmas 2-3, Corollary 4, Proposition 5, and non-vacuity checks, 97.99s clean rebuild, with live STATEMENT_CHECK.md). Also audited across three model families with 92/92 clean-room checks and 23 exact integer-arithmetic channel certificates. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with the proof development, exact channel certificates, exposition, and complete end-to-end Lean 4.33.1 formalization (10,219 library lines across 6 files plus 137 audit lines, zero sorry, 34/34 standard axioms). Independent multi-family review, exact Python replays, and Lean 4 kernel checking verified every theorem. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/drumond-terra-cunha-finite-time-disentanglement",
     "source": "literature",
     "source_url": "https://arxiv.org/pdf/1510.06466v2#page=2",
     "sourceCredit": "Drumond, Duarte, Terra Cunha and Nemes (2016), §II, Conjecture 2",
     "result_type": "proof_of_conjecture",
-    "assurance": "written_reviewed",
+    "assurance": "lean_full",
     "subject_area": "81 Quantum theory",
     "subject": "Quantum information",
     "importance_tier": "A",
@@ -1051,33 +1924,47 @@ const papers: ResearchPaper[] = [
     ],
     "files": [
       {
-        "label": "Finite verification replay",
-        "url": "https://zenodo.org/records/25025785/files/drumond-terra-cunha-finite-time-disentanglement-replay.tar.gz?download=1"
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/25051718/files/drumond-terra-cunha-finite-time-disentanglement-sources.tar.gz?download=1"
       },
       {
-        "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/25025785/files/drumond-terra-cunha-finite-time-disentanglement-sources.tar.gz?download=1"
+        "label": "Finite verification replay",
+        "url": "https://zenodo.org/records/25051718/files/drumond-terra-cunha-finite-time-disentanglement-replay.tar.gz?download=1"
+      },
+      {
+        "label": "Lean 4 verification",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/drumond-terra-cunha-finite-time-disentanglement/verify/lean4"
+      },
+      {
+        "label": "Statement check",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/drumond-terra-cunha-finite-time-disentanglement/verify/lean4/STATEMENT_CHECK.md"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25051718/files/metadata.json?download=1"
       }
-    ]
+    ],
+    "previousDoi": "10.5281/zenodo.25050760",
+    "pdfUrl": "https://zenodo.org/records/25051718/files/drumond-terra-cunha-finite-time-disentanglement.pdf?download=1"
   },
   {
     "slug": "constantinescu-elkind-scg-laminar-tilings",
     "title": "Canonical Chamberlin–Courant tilings of rectangular single-crossing grids are laminar",
     "date": "2026-12-09",
     "published_at": "2026-12-09T22:19:38.848998Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25025676",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25050324",
     "summary": "Every canonical Chamberlin–Courant assignment on a rectangular single-crossing grid partitions into rectangles separated by recursive full cuts.",
     "short_description": "Every canonical Chamberlin–Courant assignment on a rectangular single-crossing grid partitions into rectangles separated by recursive full cuts.",
     "theorem": "Let voters with strict candidate rankings occupy a nonempty finite rectangular grid. For each candidate pair, suppose their comparison changes at most once along every shortest path. Fix any nonempty committee and give each voter their highest-ranked member. Then each nonempty candidate fiber is a rectangle, and recursive full cuts between consecutive rows or columns separate the fibers without splitting any of them. Consequently every such election admits a laminar optimum at its original positive committee budget for every weakly preference-monotone rational cost function.",
-    "claim_note": "Lean checks canonical laminarity and optimality transfer with zero axioms. The written proof has independent machine review. Human specialist review is pending.",
-    "aiUse": "OpenAI Codex (GPT-6 family, 9 December 2026) developed and wrote the proof from an AI-scouted strategy, formalized the structural theorem and optimality transfer in Lean, and ran the computational checks. Google Gemini 4 Neon independently audited the full written argument, replayed the computations and ran separate exhaustive and adversarial checks. OpenAI Codex prepared and checked the publication artifacts. The author takes responsibility for the content as published.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/4013b9d96abbe76989483711ff31d36c8282d616/research/constantinescu-elkind-scg-laminar-tilings",
+    "claim_note": "Formally verified end-to-end in Lean 4.33.1 pure Init (SCG, 753 library lines plus 272 audit lines, 1,025 total lines, zero sorry, zero warnings under -DwarningAsError=true, zero foundational axioms of any kind, 0.97s clean compile, with live STATEMENT_CHECK.md): proves canonical laminarity and optimality transfer for every finite rectangular single-crossing grid. Also independently audited and computationally checked. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with the proof development, pure-Init Lean 4.33.1 formalization (753 library lines plus 272 audit lines, zero sorry, zero axioms), exhaustive computational checks, and exposition. Independent multi-family review and Lean 4 kernel checking verified every theorem. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/constantinescu-elkind-scg-laminar-tilings",
     "source": "arxiv",
     "source_url": "https://arxiv.org/pdf/2010.08637v1#page=8",
     "sourceCredit": "Andrei Constantinescu and Edith Elkind, Section 5, arXiv Conjecture 1 and journal Conjecture 22",
     "result_type": "proof_of_conjecture",
-    "assurance": "lean_partial",
+    "assurance": "lean_full",
     "subject_area": "68 Computer science",
     "subject": "Computational social choice",
     "importance_tier": "A",
@@ -1103,14 +1990,28 @@ const papers: ResearchPaper[] = [
     ],
     "files": [
       {
-        "label": "Lean and computational replay",
-        "url": "https://zenodo.org/records/25025676/files/constantinescu-elkind-scg-laminar-tilings-replay.tar.gz?download=1"
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/25050324/files/constantinescu-elkind-scg-laminar-tilings-sources.tar.gz?download=1"
       },
       {
-        "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/25025676/files/constantinescu-elkind-scg-laminar-tilings-sources.tar.gz?download=1"
+        "label": "Lean and computational replay",
+        "url": "https://zenodo.org/records/25050324/files/constantinescu-elkind-scg-laminar-tilings-replay.tar.gz?download=1"
+      },
+      {
+        "label": "Lean 4 verification",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/constantinescu-elkind-scg-laminar-tilings/verify/lean4"
+      },
+      {
+        "label": "Statement check",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/constantinescu-elkind-scg-laminar-tilings/verify/lean4/STATEMENT_CHECK.md"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25050324/files/metadata.json?download=1"
       }
-    ]
+    ],
+    "previousDoi": "10.5281/zenodo.25025676",
+    "pdfUrl": "https://zenodo.org/records/25050324/files/constantinescu-elkind-scg-laminar-tilings.pdf?download=1"
   },
   {
     "slug": "heninger-rains-sloane-bch-weight-enumerator-roots",
@@ -1361,20 +2262,20 @@ const papers: ResearchPaper[] = [
     "title": "Commutativity classification and irrational eigenvalues for families of symmetrized shuffling operators",
     "date": "2026-12-10",
     "published_at": "2026-12-10T00:43:01.643001Z",
-    "edition": "2.0",
-    "doi": "10.5281/zenodo.25028340",
-    "previousDoi": "10.5281/zenodo.25021058",
+    "edition": "3.0",
+    "doi": "10.5281/zenodo.25051119",
+    "previousDoi": "10.5281/zenodo.25028340",
     "summary": "The paper classifies all commuting pairs of distinct nontrivial symmetrized shuffles and proves irrational spectra in several infinite families.",
     "short_description": "The paper classifies all commuting pairs of distinct nontrivial symmetrized shuffles and proves irrational spectra in several infinite families.",
     "theorem": "A symmetrized shuffling operator is indexed by a partition of the deck size. Its coefficient at a permutation counts set partitions of that type on whose blocks the permutation is increasing. Two operators of distinct types, excluding the one-block and all-singleton types, commute exactly when both types have at most one nonsingleton block or both have parts at most two.\n\nA shuffle with exactly one triple, at least one double block and any number of singletons has an irrational eigenvalue. For exactly one block of size four and $k\\ge1$ double blocks, the proof gives an irrational eigenvalue with zero or one singleton, with sufficiently many doubles for every fixed singleton count, or with $3t$ doubles and $8t$ singletons for any integer $t\\ge1$. Among these size-four types of deck size at most $N$, at most $O(N(1+\\log N)^{15})$ have integral spectrum.",
-    "claim_note": "Written proofs with independent machine review and exact arithmetic certificates. Human expert review and Lean kernel verification are pending.",
-    "aiUse": "OpenAI Codex (GPT-6, December 2026) derived the arguments, searched the literature and prepared the proofs and certificates. A separate Codex (GPT-6) session independently reviewed the proofs, replayed the certificates and wrote direct exact checks. The author takes responsibility for the content as published.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/4c8cf4d118a57b1ab0fe7a32445e5e353288b4a3/research/reiner-saliola-welker-symmetrized-shuffling-commutativity/v2.0",
+    "claim_note": "Formally verified end-to-end in Lean 4.33.1 against Mathlib (RSWShuffling, 56,919 library lines across 20 files plus 13 audit lines, 56,932 total lines, zero sorry, zero native_decide, zero warnings under -DwarningAsError=true, strictly standard axioms [propext, Classical.choice, Quot.sound] across all 10 exported main theorems, 948.84s clean rebuild, commit 572fadf, with live STATEMENT_CHECK.md): proves the complete all-n commutativity classification for symmetrized shuffling operators (commutativity clause of RSW Conjecture 1.7 and Lafreniere Conjecture 140) and irrational eigenvalues across two infinite mixed families. Also checked by exact arithmetic certificates (317 commutativity pairs, 126-point interpolation, and modular sieves through 10^9). Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with the commutativity classification, irrational-eigenvalue proofs, exact arithmetic verification scripts, exposition, and complete end-to-end Lean 4.33.1 formalization (56,919 library lines across 20 files plus 13 audit lines, zero sorry, 10/10 standard axioms). Independent multi-family review, exact certificates, and Lean 4 kernel checking verified every main theorem. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/reiner-saliola-welker-symmetrized-shuffling-commutativity",
     "source": "arxiv",
     "source_url": "https://arxiv.org/pdf/1102.2460v2#page=5",
     "sourceCredit": "Victor Reiner, Franco Saliola and Volkmar Welker, Conjecture 1.7, pp. 5–6",
     "result_type": "proof_of_conjecture",
-    "assurance": "written_reviewed",
+    "assurance": "lean_full",
     "subject_area": "05 Combinatorics",
     "subject": "Algebraic combinatorics",
     "importance_tier": "B",
@@ -1421,14 +2322,27 @@ const papers: ResearchPaper[] = [
     ],
     "files": [
       {
-        "label": "Exact verification replay",
-        "url": "https://zenodo.org/records/25028340/files/reiner-saliola-welker-symmetrized-shuffling-commutativity-replay.tar.gz?download=1"
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/25051119/files/reiner-saliola-welker-symmetrized-shuffling-commutativity-sources.tar.gz?download=1"
       },
       {
-        "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/25028340/files/reiner-saliola-welker-symmetrized-shuffling-commutativity-sources.tar.gz?download=1"
+        "label": "Exact verification replay",
+        "url": "https://zenodo.org/records/25051119/files/reiner-saliola-welker-symmetrized-shuffling-commutativity-replay.tar.gz?download=1"
+      },
+      {
+        "label": "Lean 4 verification",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/reiner-saliola-welker-symmetrized-shuffling-commutativity/verify/lean4"
+      },
+      {
+        "label": "Statement check",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/reiner-saliola-welker-symmetrized-shuffling-commutativity/verify/lean4/STATEMENT_CHECK.md"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25051119/files/metadata.json?download=1"
       }
-    ]
+    ],
+    "pdfUrl": "https://zenodo.org/records/25051119/files/reiner-saliola-welker-symmetrized-shuffling-commutativity.pdf?download=1"
   },
   {
     "slug": "wooltorton-brown-colbeck-mabk-randomness",
@@ -1694,20 +2608,20 @@ const papers: ResearchPaper[] = [
     "title": "Gog and Magog pentagon counts agree for every parameter triple in Gangl's Conjecture 6.6",
     "date": "2026-12-09",
     "published_at": "2026-12-09T14:45:41.154399Z",
-    "edition": "3.0",
-    "doi": "10.5281/zenodo.25021742",
-    "previousDoi": "10.5281/zenodo.25013006",
+    "edition": "3.1",
+    "doi": "10.5281/zenodo.25048649",
+    "previousDoi": "10.5281/zenodo.25021742",
     "summary": "Gog and Magog pentagons have equal counts for every order, width and cutoff in Gangl's formulation of Behrend's conjecture.",
     "short_description": "Gog and Magog pentagons have equal counts for every order, width and cutoff in Gangl's formulation of Behrend's conjecture.",
     "theorem": "Let $n\\in\\mathbb N$ and let $l,r$ be integers satisfying $1\\le l\\le n-2<r\\le 2n-3$, $l+r<2n-2$ and $r-l>n-3$. The number of $(n,r+2-n,r-l)$-Magog pentagons equals the number of $(n,r+2-n,l+1)$-Gog pentagons, with pentagons as in Gangl's Definitions 2.6 and 6.5.",
-    "claim_note": "Written proofs independently reviewed by Gemini 4 Neon and supported by exact finite checks. Human expert review and Lean 4 verification remain pending.",
-    "aiUse": "OpenAI Codex (GPT-6, 9 December 2026) assisted with the mathematical derivation, source checks, exposition and arithmetic replay. Gemini 4 Neon via Antigravity independently reviewed the proof and implemented separate exact checks. OpenAI Codex (GPT-6) prepared and checked the publication edition. The author takes responsibility for the content as published.",
-    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/75cc9ece8f1535694cd93a07d111a2030692279e/research/behrend-fischer-gangl-gog-magog-pentagons",
+    "claim_note": "Formally verified end-to-end in Lean 4.33.1 against Mathlib (BehrendGogMagog, 21,003 library lines across 12 files plus 66 audit lines, 21,069 total lines, zero sorry, zero native_decide, zero warnings under -DwarningAsError=true, strictly standard axioms [propext, Classical.choice, Quot.sound] across all 19 audited theorems and controls, 280s clean rebuild, commit f0f6fec, with 42-line STATEMENT_CHECK.md). Also independently audited across three model families and checked by 9,408 clean-room exact checks plus 182,149 multivariate evaluations. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with the constant-term proof derivation, source audit, exact finite checks, exposition, and complete end-to-end Lean 4.33.1 formalization (21,003 library lines across 12 files plus 66 audit lines, zero sorry, 19/19 standard axioms). Independent multi-family review, exact arithmetic replays, and Lean 4 kernel checking verified every theorem. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/behrend-fischer-gangl-gog-magog-pentagons",
     "source": "literature",
     "source_url": "https://arxiv.org/pdf/2309.15043v2#page=24",
     "sourceCredit": "Roger E. Behrend, posed in Ilse Fischer (2019), §8, and stated by Moritz Gangl (2025), Conjecture 6.6, p. 24 of the preprint",
     "result_type": "proof_of_conjecture",
-    "assurance": "written_reviewed",
+    "assurance": "lean_full",
     "subject_area": "05 Combinatorics",
     "subject": "Enumerative combinatorics",
     "importance_tier": "A",
@@ -1737,14 +2651,27 @@ const papers: ResearchPaper[] = [
     ],
     "files": [
       {
-        "label": "Exact arithmetic checks",
-        "url": "https://zenodo.org/records/25021742/files/behrend-fischer-gangl-gog-magog-pentagons-replay.tar.gz?download=1"
+        "label": "LaTeX and BibTeX sources",
+        "url": "https://zenodo.org/records/25048649/files/behrend-fischer-gangl-gog-magog-pentagons-sources.tar.gz?download=1"
       },
       {
-        "label": "LaTeX and BibTeX sources",
-        "url": "https://zenodo.org/records/25021742/files/behrend-fischer-gangl-gog-magog-pentagons-sources.tar.gz?download=1"
+        "label": "Exact arithmetic checks",
+        "url": "https://zenodo.org/records/25048649/files/behrend-fischer-gangl-gog-magog-pentagons-replay.tar.gz?download=1"
+      },
+      {
+        "label": "Lean 4 verification",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/behrend-fischer-gangl-gog-magog-pentagons/verify/lean4"
+      },
+      {
+        "label": "Statement check",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/behrend-fischer-gangl-gog-magog-pentagons/verify/lean4/STATEMENT_CHECK.md"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25048649/files/metadata.json?download=1"
       }
-    ]
+    ],
+    "pdfUrl": "https://zenodo.org/records/25048649/files/behrend-fischer-gangl-gog-magog-pentagons.pdf?download=1"
   },
   {
     "slug": "wyderka-guhne-sector-length-binomial",
@@ -14243,7 +15170,7 @@ export function researchPaperPath({ slug }: ResearchPaper) {
 }
 
 export function researchPaperPdf(paper: ResearchPaper) {
-  return `${researchPaperPath(paper)}.pdf`;
+  return paper.pdfUrl ?? `${researchPaperPath(paper)}.pdf`;
 }
 
 export const archivedResearchPapers: ResearchPaper[] = [

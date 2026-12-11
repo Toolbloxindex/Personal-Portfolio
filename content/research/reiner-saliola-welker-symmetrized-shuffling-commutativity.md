@@ -6,3 +6,4 @@ For one triple, signed placements on an exterior power reduce the calculation to
 
 The alternating-pair scalar for the parts-at-most-two family was announced by Brauner, Commins, Grinberg and Saliola. The paper derives it by placements and gives the common eigenline in pair coordinates. [Grinberg, §3.6, p. 21](https://darijgrinberg.gitlab.io/algebra/da2026.pdf#page=21)
 
+Lean 4.33.1 kernel verification (`RSWShuffling`, commit `572fadf`): Version 3.0 is accompanied by a complete end-to-end machine-checked formalization against Mathlib (56,919 library lines across 20 files plus 13 audit lines, 56,932 total lines, zero `sorry`, zero `native_decide`, zero warnings under `-DwarningAsError=true`, strictly standard axioms `[propext, Classical.choice, Quot.sound]` across all 10 exported main theorems, 948.84s clean rebuild, with live `STATEMENT_CHECK.md`).
