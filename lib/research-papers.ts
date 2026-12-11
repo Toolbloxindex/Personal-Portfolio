@@ -564,31 +564,31 @@ const papers: ResearchPaper[] = [
     "slug": "christandl-ppt2-d4-clifford",
     "title": "Open-Neighborhood Clifford-Symplectic Theorems for Christandl's Complex PPT^2 Conjecture in Dimension Four",
     "date": "2026-12-11",
-    "published_at": "2026-12-11T13:03:15.017258Z",
-    "edition": "2.0",
-    "doi": "10.5281/zenodo.25091385",
-    "previousDoi": "10.5281/zenodo.25076157",
-    "pdfUrl": "https://zenodo.org/records/25091385/files/christandl-ppt2-d4-clifford.pdf?download=1",
-    "summary": "Eight unconditional Clifford-symplectic theorems advance Christandl's complex PPT^2 conjecture in dimension four, proving one-sided arbitrary-partner entanglement breaking, exact Horodecki private-bit separability, a universal Breuer-Hall no-go theorem, and a nonlinear sp(2) bound-entanglement witness.",
-    "short_description": "Eight Clifford-symplectic theorems prove open-neighborhood entanglement breaking, exact private-bit separability, and universal Breuer-Hall no-go for Christandl's PPT^2 conjecture in dimension four.",
+    "published_at": "2026-12-11T17:17:08.130392Z",
+    "edition": "3.0",
+    "doi": "10.5281/zenodo.25098858",
+    "previousDoi": "10.5281/zenodo.25091385",
+    "pdfUrl": "https://zenodo.org/records/25098858/files/christandl-ppt2-d4-clifford.pdf?download=1",
+    "summary": "Eight unconditional Clifford-symplectic theorems advance Christandl's complex PPT^2 conjecture in dimension four, proving one-sided arbitrary-partner entanglement breaking, exact Horodecki private-bit separability, a universal Breuer-Hall no-go theorem, and a nonlinear sp(2) bound-entanglement witness, verified end-to-end in Lean 4.",
+    "short_description": "Eight Lean-verified Clifford-symplectic theorems prove open-neighborhood entanglement breaking, exact private-bit separability, and universal Breuer-Hall no-go for Christandl's PPT^2 conjecture in dimension four.",
     "theorem": "Via the canonical $6 + 10$ Clifford and symplectic splitting of Hermitian operators on $\\mathbb{C}^4$, a singular-marginal Clifford matrix-ball inequality, and a master operator-ball separability criterion sharp on the exact Werner boundary in every dimension $d \\ge 2$, we prove eight unconditional theorems (Theorems A through H) for positive-partial-transpose (PPT) maps factoring through $M_4(\\mathbb{C})$. Theorems A-C and E establish entanglement breaking for one-sided open neighborhoods of spin-factor PPT maps composed against arbitrary PPT partners (eliminating the rank-one-output blind spot on one side), across full-dimensional non-unital, non-covariant open neighborhoods strictly exceeding both the Gurvits-Barnum ball and Hildebrand's exact absolute-PPT LMI, and for a complementary pure-symplectic dual regime and low-birank or local-rank-three maps. Theorem D proves a universal $m$-dimensional reduction-map PPT matrix-ball inequality yielding a five-line proof of Henry's qubit-wire theorem in arbitrary outer dimensions. Theorem F introduces Cartan deflation to prove exact closed-form separability of $\\mathrm{Horodecki\\_Pbit\\_R8}^2$ at operator-ball ratio $1$. Theorem G proves a six-line Universal Breuer-Hall Witness No-Go Theorem for arbitrary wire dimension $m$. Theorem H establishes a sharp nonlinear $\\mathfrak{sp}(2)$ matrix-ball separability bound of $2$ and certifies a strict-interior Gaussian-integer PPT bound-entanglement witness escaping CCNR, CMC, and Breuer-Hall via zero-float exact rational $LDL^T$ factorization.",
-    "claim_note": "Audited by independent multi-family adversarial mathematical review and verified by 402/402 strict zero-float exact rational and Gaussian-integer LDL^T verification assertions (0 failures) covering all eight theorems (A through H), Cartan deflation of Horodecki_Pbit_R8^2, Breuer-Hall no-go, and the nonlinear sp(2) bound-entanglement witness. Independent human specialist peer review and Lean 4 formalization remain pending.",
-    "aiUse": "AI mathematical reasoning tools assisted with discovering the Clifford-symplectic framework, proving Theorems A through H, constructing the exact Gaussian-integer bound-entanglement witness, drafting the exposition, and writing the zero-float verification suite. Independent multi-family adversarial review and 402/402 exact rational LDL^T checks audited every claim. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "claim_note": "Formally verified end-to-end in pure-kernel Lean 4.33.1 against Mathlib (ChristandlPPT2, 11,760 library lines across 9 files plus 171 audit lines, 11,931 total lines, 117.10s clean offline rebuild over 2,657 jobs under -DwarningAsError=true and autoImplicit = false, zero sorry, zero native_decide, zero custom axioms, 53/53 audited main declarations depending strictly on [propext, Classical.choice, Quot.sound], commit 41789f6, with live 55-line STATEMENT_CHECK.md): proves Lemmas 1.4-1.5, Propositions 2.1 and 3.1, Corollaries 1.6-1.7, Theorems A through H (including pure-kernel verification of the Gaussian-integer bound-entanglement witness C_int and its CCNR, CMC, and Breuer-Hall escape certificates), and Example 5.3. Also audited by independent multi-family adversarial review and 402/402 strict zero-float exact rational LDL^T assertions (0 failures). Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with discovering the Clifford-symplectic framework, proving Theorems A through H, constructing the exact Gaussian-integer bound-entanglement witness, drafting the exposition, writing the zero-float verification suite, and building the complete end-to-end pure-kernel Lean 4.33.1 formalization (ChristandlPPT2, 11,760 library lines across 9 files plus 171 audit lines, zero sorry, 53/53 standard axioms). Independent multi-family adversarial review, 402/402 exact rational LDL^T checks, and Lean 4 kernel verification audited every claim. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
     "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/christandl-ppt2-d4-clifford",
     "source": "literature",
     "source_url": "https://doi.org/10.1007/s00023-019-00774-7",
     "sourceCredit": "Matthias Christandl, PPT square conjecture, BIRS Workshop on Operator Structures in Quantum Information Theory (2012); M. Christandl, A. Muller-Hermes, and M. M. Wolf, Ann. Henri Poincare 20 (2019), 2295-2322",
     "result_type": "proof_of_conjecture",
-    "assurance": "exact_computation",
+    "assurance": "lean_full",
     "subject_area": "81 Quantum theory",
     "subject": "Quantum information theory",
     "importance_tier": "A",
-    "importance_reason": "Establishes eight unconditional Clifford-symplectic theorems in the first open complex dimension d = 4 of Christandl's PPT^2 conjecture, including one-sided arbitrary-partner entanglement breaking, exact closed-form Horodecki_Pbit_R8^2 separability, a universal Breuer-Hall no-go theorem, and a nonlinear sp(2) witness beating CCNR, CMC, and Breuer-Hall.",
+    "importance_reason": "Establishes eight unconditional Clifford-symplectic theorems in the first open complex dimension d = 4 of Christandl's PPT^2 conjecture with complete end-to-end pure-kernel Lean 4.33.1 verification (ChristandlPPT2, 11,760 library LOC, 53/53 standard axioms), including one-sided arbitrary-partner entanglement breaking, exact closed-form Horodecki_Pbit_R8^2 separability, a universal Breuer-Hall no-go theorem, and a nonlinear sp(2) witness beating CCNR, CMC, and Breuer-Hall.",
     "scope": "partial",
     "status_before": "conjecture",
     "remainsOpen": "Whether every pair of arbitrary complex PPT channels in local dimension d = 4 has entanglement-breaking composition remains open in full generality outside the proved Clifford-symplectic, low-birank, and open-neighborhood regimes.",
     "proofSource": "paper.tex",
-    "keywords": "PPT^2 conjecture, quantum channels, entanglement breaking, bound entanglement, Clifford algebra, symplectic splitting, Breuer-Hall witness, quantum information",
+    "keywords": "PPT^2 conjecture, quantum channels, entanglement breaking, bound entanglement, Clifford algebra, symplectic splitting, Breuer-Hall witness, quantum information, Lean 4",
     "references": [
       {
         "label": "Christandl, Muller-Hermes, and Wolf (2019), When do composed maps become entanglement breaking?, Ann. Henri Poincare 20, 2295-2322",
@@ -614,15 +614,23 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "LaTeX sources and verification suite",
-        "url": "https://zenodo.org/records/25091385/files/christandl-ppt2-d4-clifford-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25098858/files/christandl-ppt2-d4-clifford-sources.tar.gz?download=1"
       },
       {
         "label": "Polished LaTeX bundle",
-        "url": "https://zenodo.org/records/25091385/files/christandl-ppt2-d4-clifford-polished-tex.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25098858/files/christandl-ppt2-d4-clifford-polished-tex.tar.gz?download=1"
+      },
+      {
+        "label": "Lean 4 verification",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/christandl-ppt2-d4-clifford/verify/lean4"
+      },
+      {
+        "label": "Statement check",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/christandl-ppt2-d4-clifford/verify/lean4/STATEMENT_CHECK.md"
       },
       {
         "label": "Record metadata (JSON)",
-        "url": "https://zenodo.org/records/25091385/files/metadata.json?download=1"
+        "url": "https://zenodo.org/records/25098858/files/metadata.json?download=1"
       }
     ]
   },

@@ -244,6 +244,7 @@ export const LEAN4_VERIFIED_SLUGS = new Set<string>([
   "drumond-terra-cunha-finite-time-disentanglement",
   "constantinescu-elkind-scg-laminar-tilings",
   "sendov-critical-gap-world-record",
+  "christandl-ppt2-d4-clifford",
 ]);
 
 /** Results independently audited across all three model families (OpenAI + Google + Anthropic). */
