@@ -69,11 +69,14 @@ export async function getResearchDirectoryData() {
       ...(isPaper ? [row.slug] : [row.result, row.what_this_settles, row.explainer]),
     ].filter(Boolean).join(" "));
 
+    const doi = isPaper ? row.doi : (!row.commitment ? (row.doi ?? row.collection_doi) : undefined);
+
     return {
       path,
       title: row.title,
       description: row.short_description,
       published_at: row.published_at,
+      ...(doi ? { doi } : {}),
       domain,
       impact,
       ...(selectedHighlight ? { selectedHighlight: true } : {}),
@@ -115,6 +118,7 @@ export async function getResearchDirectoryData() {
   statements.sort((a, b) => compareDirectoryEntries(a, b, "impact"));
 
   return {
+    releases,
     proofs,
     rawStatements,
     results,

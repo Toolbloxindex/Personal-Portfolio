@@ -2,7 +2,7 @@ import { JsonLd } from "@/app/research/JsonLd";
 import archivedPublications from "@/content/archived-publication-links.json";
 import proofData from "@/content/proof-data.json";
 import { formalizationPath, graffiti138Formalization, proofPath } from "@/lib/proof-catalogue";
-import { getProofCatalogue, proofAssurance, proofMetadata, proofStructuredData } from "@/lib/proof-seo";
+import { getPalomarStatus, getProofCatalogue, palomarEntryUrl, proofAssurance, proofMetadata, proofStructuredData } from "@/lib/proof-seo";
 import { getCorrections, getProofEdition, getProofOverview, getZenodoProofPdf, proofRepository } from "@/lib/proofs";
 import { proofSections, requireInlineProof } from "@/lib/proof-sections";
 import { siteUrl } from "@/lib/site-metadata";
@@ -42,11 +42,16 @@ async function findRelease(params: Promise<Params>) {
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { canonicalRelease, canonical } = await findRelease(params);
-  return { ...proofMetadata(canonicalRelease, canonical), other: { "proof-data-revision": proofData.revision } };
+  const zenodoPdf = canonicalRelease.commitment ? undefined : await getZenodoProofPdf(canonicalRelease.doi);
+  const base = proofMetadata(canonicalRelease, canonical, zenodoPdf);
+  return { ...base, other: { ...base.other, "proof-data-revision": proofData.revision } };
 }
 
 export default async function ProofPage({ params }: { params: Promise<Params> }) {
-  const { release, canonicalRelease, canonical, formalization, publishedPath, publishedRelease, successor } = await findRelease(params);
+  const [{ release, canonicalRelease, canonical, formalization, publishedPath, publishedRelease, successor }, palomarStatus] = await Promise.all([
+    findRelease(params),
+    getPalomarStatus(),
+  ]);
   const source = `${proofRepository}/tree/${release.version}/results/${release.result}`;
   const address = `${release.version}/${release.result}`;
   const history = (await getCorrections()).filter(entry => entry.address === address);
@@ -157,6 +162,11 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
         <a href={`${proofRepository}/blob/${proofData.revision}/${correction.edition}`}>Corrected GitHub edition</a>
       </p>}
     </>}>
-    <JsonLd value={proofStructuredData(canonicalRelease, canonical)} />
+    <JsonLd value={proofStructuredData(
+      canonicalRelease,
+      canonical,
+      palomarEntryUrl(palomarStatus, `${canonicalRelease.version}/${canonicalRelease.result}`),
+      pdf ?? publishedEdition?.pdf,
+    )} />
   </ResearchEntry>;
 }

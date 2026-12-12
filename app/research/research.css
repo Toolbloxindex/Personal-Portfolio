@@ -202,6 +202,8 @@
 .research-badges li.research-badge-major { background: rgba(242, 237, 237, 0.14); color: var(--text); border-color: var(--text); font-weight: 600; }
 .research-badges li.research-badge-flagship { border-color: var(--text-2); color: var(--text); font-weight: 500; }
 .research-badges li.research-badge-lean { border-color: var(--border-strong); color: var(--text); }
+.research-badges li.research-badge-doi a { color: inherit; text-decoration: none; }
+.research-badges li.research-badge-doi a:hover { text-decoration: underline; text-underline-offset: .18em; }
 .research-actions { display: flex; flex-wrap: wrap; gap: .25rem .65rem; margin-block: 1.25rem; }
 .research-actions a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: .75rem; border: 1px solid var(--border-strong); border-radius: var(--radius); text-decoration: underline; text-underline-offset: .2em; }
 .research-palomar-status { align-self: center; padding-inline: .35rem; color: var(--text-2); }

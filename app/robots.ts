@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { siteUrl } from "@/lib/site-metadata";
+import { siteOrigin, siteUrl } from "@/lib/site-metadata";
 
 export const dynamic = "force-static";
 
@@ -12,31 +12,27 @@ const allowedSearchBots = [
   "ia_archiver",
 ];
 
-const blockedScraperBots = [
-  "Bytespider",
-  "PetalBot",
-  "SemrushBot",
-  "AhrefsBot",
-  "MJ12bot",
-  "DotBot",
-  "BLEXBot",
-  "DataForSeoBot",
-  "CCBot",
+const allowedAiBots = [
   "GPTBot",
   "ChatGPT-User",
   "OAI-SearchBot",
   "ClaudeBot",
   "Claude-Web",
+  "Claude-SearchBot",
   "anthropic-ai",
-  "Amazonbot",
+  "PerplexityBot",
+  "Perplexity-User",
+  "Google-Extended",
+  "Applebot-Extended",
+  "MistralAI-User",
+  "YouBot",
+  "Cohere-ai",
   "meta-externalagent",
   "FacebookBot",
-  "PerplexityBot",
-  "Applebot-Extended",
-  "Google-Extended",
-  "Omgilibot",
+  "Amazonbot",
+  "CCBot",
   "Diffbot",
-  "Scrapy",
+  "Omgilibot",
 ];
 
 export default function robots(): MetadataRoute.Robots {
@@ -45,10 +41,12 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: allowedSearchBots,
         allow: "/",
+        disallow: ["/videos/"],
       },
       {
-        userAgent: blockedScraperBots,
-        disallow: "/",
+        userAgent: allowedAiBots,
+        allow: "/",
+        disallow: ["/videos/"],
       },
       {
         userAgent: "*",
@@ -57,5 +55,6 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
     sitemap: siteUrl("/sitemap.xml"),
+    host: siteOrigin,
   };
 }

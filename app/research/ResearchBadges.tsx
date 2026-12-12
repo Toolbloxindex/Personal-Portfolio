@@ -25,7 +25,7 @@ export type Badged = Pick<Partial<ProofClassification>, "domain" | "impact" | "i
   isLegacyRelease?: boolean;
 };
 
-export default function ResearchBadges({ entry, verification, domain, impact, selectedHighlight, outcome, verificationLevel }: {
+export default function ResearchBadges({ entry, verification, domain, impact, selectedHighlight, outcome, verificationLevel, doi }: {
   entry: Badged;
   verification?: string;
   domain?: ResearchDomain;
@@ -33,6 +33,7 @@ export default function ResearchBadges({ entry, verification, domain, impact, se
   selectedHighlight?: boolean;
   outcome?: OutcomeKind;
   verificationLevel?: VerificationLevel;
+  doi?: string;
 }) {
   const dom = domain ?? classifyDomain(entry);
   const level = impact ?? classifyImpact(entry);
@@ -52,5 +53,6 @@ export default function ResearchBadges({ entry, verification, domain, impact, se
     {out && <li>{outcomeLabels[out]}</li>}
     {verifyLabel && <li className={vLevel === "lean4" && !verification ? "research-badge-lean" : undefined}>{verifyLabel}</li>}
     <li><time dateTime={entry.published_at}>{entry.published_at.slice(0, 10)}</time></li>
+    {doi && <li className="research-badge-doi"><a href={`https://doi.org/${doi}`} target="_blank" rel="noopener noreferrer">DOI {doi}</a></li>}
   </ul>;
 }

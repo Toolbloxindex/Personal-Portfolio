@@ -3,12 +3,11 @@ import path from "node:path";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/app/research/JsonLd";
-import { classificationLabels } from "@/lib/proof-catalogue";
 import { classifyImpact } from "@/lib/research-impact";
 import { requireInlineProof } from "@/lib/proof-sections";
-import { researchPaperStructuredData } from "@/lib/proof-seo";
+import { getPalomarStatus, palomarEntryUrl, researchPaperMetadata, researchPaperStructuredData } from "@/lib/proof-seo";
 import { archivedResearchPapers, researchPapers, researchPaperPath, researchPaperPdf } from "@/lib/research-papers";
-import { pageMetadata, siteAuthor, siteUrl } from "@/lib/site-metadata";
+import { siteAuthor } from "@/lib/site-metadata";
 import ProofMarkdown from "../ProofMarkdown";
 import ResearchEntry from "../ResearchEntry";
 
@@ -31,23 +30,13 @@ async function findPaper(params: Promise<Params>) {
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const paper = await findPaper(params);
-  return {
-    ...pageMetadata(researchPaperPath(paper), paper.title, paper.short_description, paper.published_at),
-    keywords: classificationLabels(paper),
-    other: {
-      citation_title: paper.title,
-      citation_author: siteAuthor.name,
-      citation_publication_date: paper.date.replaceAll("-", "/"),
-      citation_doi: paper.doi,
-      ...(paper.markdownOnly ? {} : { citation_pdf_url: siteUrl(researchPaperPdf(paper)) }),
-    },
-  };
+  return researchPaperMetadata(paper);
 }
 
 export default async function ResearchPaperPage({ params }: { params: Promise<Params> }) {
-  const paper = await findPaper(params);
+  const [paper, palomarStatus] = await Promise.all([findPaper(params), getPalomarStatus()]);
   const proof = await readFile(path.join(process.cwd(), "content/research", `${paper.slug}.md`), "utf8");
-  const pdf = paper.markdownOnly ? undefined : researchPaperPdf(paper);
+  const pdf = paper.markdownOnly && !paper.pdfUrl ? undefined : researchPaperPdf(paper);
   const requiresInline = classifyImpact(paper) !== "note";
   if (requiresInline) {
     if (!paper.proofSource) throw new Error(`${paper.slug}: standalone paper needs a full proof source`);
@@ -55,10 +44,11 @@ export default async function ResearchPaperPage({ params }: { params: Promise<Pa
   }
   const proofSource = paper.proofSource && `${paper.repository.replace("/tree/", "/blob/")}/${paper.proofSource}`;
   const earlierPaper = archivedResearchPapers.find(entry => entry.doi === paper.previousDoi);
-  const structuredData = researchPaperStructuredData(paper);
-  if (paper.markdownOnly) {
-    Reflect.deleteProperty(structuredData["@graph"][0], "encoding");
-  }
+  const zenodoRecord = /^10\.5281\/zenodo\.([1-9]\d*)$/.exec(paper.doi ?? "")?.[1];
+  const palomarUrl = zenodoRecord && !paper.compendiumCitation
+    ? palomarEntryUrl(palomarStatus, `zenodo/${zenodoRecord}`)
+    : undefined;
+  const structuredData = researchPaperStructuredData(paper, palomarUrl);
   return <ResearchEntry entry={paper} description={paper.short_description} path={researchPaperPath(paper)} sourceCode={paper.repository}
     pdf={pdf} doi={paper.doi} compendiumCitation={paper.compendiumCitation} edition={paper.edition} extra={paper.files}
     result={<ProofMarkdown preserveWording>{paper.theorem}</ProofMarkdown>}

@@ -26,7 +26,8 @@ async function findFormalization(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const entry = await findFormalization(params);
-  return { ...formalizationMetadata(entry), other: { "proof-data-revision": proofData.revision } };
+  const base = formalizationMetadata(entry);
+  return { ...base, other: { ...base.other, "proof-data-revision": proofData.revision } };
 }
 
 const statusLabels = {

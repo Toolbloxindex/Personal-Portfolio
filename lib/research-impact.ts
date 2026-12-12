@@ -50,7 +50,7 @@ const verificationOrder: Record<VerificationLevel, number> = {
  * Selected Highlights: curated marquee field-wide landmarks featured at the top
  * of the unified research catalog under Importance sort and one-click filtering.
  */
-export const SELECTED_HIGHLIGHT_SLUGS = new Set<string>([
+export const SELECTED_HIGHLIGHT_ORDER = [
   "union-closed-labelled-040111",
   "pptk-unbounded-eb-index",
   "ppt2-ipt2-dim10-single-channel",
@@ -58,7 +58,18 @@ export const SELECTED_HIGHLIGHT_SLUGS = new Set<string>([
   "bunkbed-exact-counterexamples-54v",
   "evo-moran-sharp-asymptotics",
   "sendov-critical-gap-world-record",
-]);
+] as const;
+
+export const SELECTED_HIGHLIGHT_SLUGS = new Set<string>(SELECTED_HIGHLIGHT_ORDER);
+
+const selectedHighlightIndex = new Map<string, number>(
+  SELECTED_HIGHLIGHT_ORDER.map((slug, index) => [slug, index]),
+);
+
+export function selectedHighlightRank(keyOrPath: string): number {
+  const slug = keyOrPath.includes("/") ? (keyOrPath.split("/").at(-1) ?? keyOrPath) : keyOrPath;
+  return selectedHighlightIndex.get(slug) ?? Number.POSITIVE_INFINITY;
+}
 
 /**
  * Major Breakthroughs: strictly reserved for top marquee field-wide landmarks.

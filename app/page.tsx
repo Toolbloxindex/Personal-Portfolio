@@ -1,11 +1,25 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import { JsonLd } from "@/app/research/JsonLd";
 import { ProjectList } from "@/components/ProjectList";
 import { contact, hero, keySkills, majorProjects, now, portrait, profile } from "@/lib/data";
+import { pageMetadata, siteStructuredData } from "@/lib/site-metadata";
+
+const homeTitle = "Tomás Correia · Founder & Full-Stack Developer";
+const homeDescription =
+  "Tomás Correia is a founder, full-stack developer, and Computer Science student at TU Delft building an autonomous AI-assisted STEM research laboratory.";
+const homeBaseMetadata = pageMetadata("/", homeTitle, homeDescription);
+
+export const metadata: Metadata = {
+  ...homeBaseMetadata,
+  title: { absolute: homeTitle },
+};
 
 export default function Home() {
   return (
     <main id="main" className="main home container">
+      <JsonLd value={siteStructuredData} />
       <section className="hero">
         <div>
           <h1 className="hero-name">{hero.name}</h1>

@@ -1,26 +1,181 @@
-import { classificationLabels, formalizationPath, proofPath } from "@/lib/proof-catalogue";
-import type { ImpactClassifiable } from "@/lib/research-impact";
-import { directoryDescription, directoryTitle, getProofCatalogue } from "@/lib/proof-seo";
-import { researchPapers, researchPaperPath } from "@/lib/research-papers";
-import { siteName, siteUrl } from "@/lib/site-metadata";
+import { proofPath, proofRepository } from "@/lib/proof-catalogue";
+import { directoryDescription, directoryTitle, paperLeanUrl, stripEmDashes } from "@/lib/proof-seo";
+import {
+  domainOrderList,
+  impactOrderList,
+  outcomeOrderList,
+  verificationOrderList,
+  type DirectoryEntry,
+} from "@/lib/research-directory";
+import { getResearchDirectoryData } from "@/lib/research-directory-data";
+import { plainProse } from "@/lib/research-entry";
+import {
+  domainLabels,
+  impactLabels,
+  outcomeLabels,
+  selectedHighlightLabel,
+  verificationLabels,
+} from "@/lib/research-impact";
+import { researchPapers, researchPaperPath, researchPaperPdf, type ResearchPaper } from "@/lib/research-papers";
+import type { ProofRelease } from "@/lib/proofs";
+import {
+  githubResearchUrl,
+  orcidUrl,
+  palomarSearchUrl,
+  siteAffiliation,
+  siteName,
+  siteOrigin,
+  siteUrl,
+  zenodoCommunityUrl,
+} from "@/lib/site-metadata";
 
 export const dynamic = "force-static";
 
-function item(title: string, path: string, summary: string, entry: ImpactClassifiable) {
-  const label = title.replace(/[\[\]\\]/g, "\\$&").replace(/\s+/g, " ");
-  const classification = classificationLabels(entry);
-  return `- [${label}](${siteUrl(path)}): ${[summary, ...classification.map(name => `${name}.`)].join(" ")}`;
+function cleanLabel(text: string): string {
+  return stripEmDashes(plainProse(text)).replace(/[\[\]\\]/g, "\\$&").replace(/\s+/g, " ").trim();
+}
+
+function cleanText(text: string): string {
+  return stripEmDashes(plainProse(text)).replace(/\s+/g, " ").trim();
+}
+
+function formatBreakdown<T extends string>(order: T[], labels: Record<T, string>, counts: Record<T, number>): string {
+  return order.map(key => `${labels[key]}: ${counts[key]}`).join(", ");
+}
+
+function formatHighlight(
+  index: number,
+  entry: DirectoryEntry,
+  paper: ResearchPaper | undefined,
+  release: ProofRelease | undefined,
+): string[] {
+  const title = cleanLabel(entry.title);
+  const url = siteUrl(entry.path);
+  const doi = entry.doi ? `https://doi.org/${entry.doi}` : undefined;
+  const pdf = paper && (!paper.markdownOnly || Boolean(paper.pdfUrl)) ? siteUrl(researchPaperPdf(paper)) : undefined;
+  const leanUrl = paper ? paperLeanUrl(paper) : undefined;
+  const repoUrl = paper?.repository ?? (release ? `${proofRepository}/tree/${release.version}/results/${release.result}` : undefined);
+
+  const lines = [
+    `${index}. [${title}](${url})`,
+    `   - Result: ${cleanText(entry.description)}`,
+    `   - Classification: Domain: ${domainLabels[entry.domain]} | Impact: ${impactLabels[entry.impact]} (${selectedHighlightLabel}) | Outcome: ${outcomeLabels[entry.outcome]} | Verification: ${verificationLabels[entry.verification]} | Published: ${entry.published_at.slice(0, 10)}`,
+  ];
+  if (doi) lines.push(`   - Zenodo DOI: ${doi}`);
+  if (pdf) lines.push(`   - PDF: ${pdf}`);
+  if (leanUrl) lines.push(`   - GitHub Lean 4: ${leanUrl}`);
+  if (repoUrl) lines.push(`   - Source Archive: ${repoUrl}`);
+  return lines;
+}
+
+function formatDirectoryLine(entry: DirectoryEntry, paper?: ResearchPaper): string {
+  const title = cleanLabel(entry.title);
+  const url = siteUrl(entry.path);
+  const meta = [
+    domainLabels[entry.domain],
+    impactLabels[entry.impact],
+    outcomeLabels[entry.outcome],
+    verificationLabels[entry.verification],
+    entry.published_at.slice(0, 10),
+    ...(entry.doi ? [`DOI: ${entry.doi}`] : []),
+  ];
+  const leanUrl = paper ? paperLeanUrl(paper) : undefined;
+  const leanSuffix = leanUrl ? ` Lean 4: ${leanUrl}` : "";
+  return `- [${title}](${url}): ${cleanText(entry.description)} [${meta.join(" | ")}]${leanSuffix}`;
+}
+
+function formatStatementLine(entry: DirectoryEntry): string {
+  const title = cleanLabel(entry.title);
+  const url = siteUrl(entry.path);
+  const meta = [
+    domainLabels[entry.domain],
+    impactLabels[entry.impact],
+    "Lean 4 Statement",
+    entry.published_at.slice(0, 10),
+  ];
+  return `- [${title}](${url}): ${cleanText(entry.description)} [${meta.join(" | ")}]`;
 }
 
 export async function GET() {
-  const { proofs, formalizations } = await getProofCatalogue();
-  const lines = [
-    `# ${directoryTitle} by ${siteName}`, "", `> ${directoryDescription}`, "",
-    "## Results", "",
-    ...researchPapers.map(paper => item(paper.title, researchPaperPath(paper), paper.short_description, paper)),
-    ...proofs.map(proof => item(proof.title, proofPath(proof), proof.short_description, proof)),
-    "", "## Formalizations", "",
-    ...formalizations.map(entry => item(entry.title, formalizationPath(entry.id), "Formal statement in Lean 4.", entry)), "",
+  const { releases, results, statements, initialCounts } = await getResearchDirectoryData();
+  const paperByPath = new Map(researchPapers.map(paper => [researchPaperPath(paper), paper]));
+  const releaseByPath = new Map(releases.map(release => [proofPath(release), release]));
+
+  const highlights = results.filter(entry => entry.selectedHighlight);
+  const otherMajor = results.filter(entry => !entry.selectedHighlight && entry.impact === "major");
+  const flagship = results.filter(entry => !entry.selectedHighlight && entry.impact === "flagship");
+  const standard = results.filter(entry => !entry.selectedHighlight && entry.impact === "standard");
+  const notes = results.filter(entry => !entry.selectedHighlight && entry.impact === "note");
+
+  const lines: string[] = [
+    `# ${directoryTitle} by ${siteName}`,
+    "",
+    `> ${stripEmDashes(directoryDescription)}`,
+    "",
+    "## Author and Identity",
+    "",
+    `- Author: ${siteName}`,
+    `- Affiliation: ${siteAffiliation.name} (${siteAffiliation.alternateName}), Delft, Netherlands`,
+    `- Canonical Website: ${siteOrigin}`,
+    `- Research Directory: ${siteUrl("/research")}`,
+    `- ORCID: ${orcidUrl}`,
+    `- Zenodo Community: ${zenodoCommunityUrl}`,
+    `- GitHub Research Archive: ${githubResearchUrl}`,
+    `- Palomar Registry: ${palomarSearchUrl}`,
+    "",
+    "## Machine-Readable Endpoints and Feeds",
+    "",
+    `- Unified Research Directory (HTML): ${siteUrl("/research")}`,
+    `- Categorization Taxonomy (HTML): ${siteUrl("/research/categories")}`,
+    `- Corrections Log (HTML): ${siteUrl("/research/corrections")}`,
+    `- Full Results Catalog (JSON): ${siteUrl("/research-catalog.json")}`,
+    `- Full-Text Search Index (JSON): ${siteUrl("/research-search.json")}`,
+    `- Standalone Lean 4 Statements (JSON): ${siteUrl("/research-statements.json")}`,
+    `- RSS Feed (XML): ${siteUrl("/research/feed.xml")}`,
+    `- XML Sitemap: ${siteUrl("/sitemap.xml")}`,
+    "",
+    "## Live Catalog Summary",
+    "",
+    `- Total Published Results: ${results.length} (plus ${statements.length} standalone Lean 4 problem statements)`,
+    `- Selected Highlights: ${initialCounts.highlights}`,
+    `- Domain Breakdown: ${formatBreakdown(domainOrderList, domainLabels, initialCounts.domain)}`,
+    `- Impact Breakdown: ${formatBreakdown(impactOrderList, impactLabels, initialCounts.impact)}`,
+    `- Outcome Breakdown: ${formatBreakdown(outcomeOrderList, outcomeLabels, initialCounts.outcome)}`,
+    `- Verification Breakdown: ${formatBreakdown(verificationOrderList, verificationLabels, initialCounts.verification)}`,
+    "",
+    `## Selected Highlights (Top ${highlights.length})`,
+    "",
+    ...highlights.flatMap((entry, idx) => [
+      ...formatHighlight(idx + 1, entry, paperByPath.get(entry.path), releaseByPath.get(entry.path)),
+      "",
+    ]),
+    "## Full Research Directory (Sorted by Importance)",
+    "",
   ];
-  return new Response(lines.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+
+  if (otherMajor.length > 0) {
+    lines.push(`### Additional Major Breakthroughs (${otherMajor.length})`, "");
+    for (const entry of otherMajor) lines.push(formatDirectoryLine(entry, paperByPath.get(entry.path)));
+    lines.push("");
+  }
+
+  lines.push(`### Flagship (${flagship.length})`, "");
+  for (const entry of flagship) lines.push(formatDirectoryLine(entry, paperByPath.get(entry.path)));
+  lines.push("");
+
+  lines.push(`### Standard (${standard.length})`, "");
+  for (const entry of standard) lines.push(formatDirectoryLine(entry, paperByPath.get(entry.path)));
+  lines.push("");
+
+  lines.push(`### Notes (${notes.length})`, "");
+  for (const entry of notes) lines.push(formatDirectoryLine(entry));
+  lines.push("");
+
+  lines.push(`## Standalone Lean 4 Formalizations (${statements.length})`, "");
+  for (const entry of statements) lines.push(formatStatementLine(entry));
+  lines.push("");
+
+  return new Response(stripEmDashes(lines.join("\n")), {
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
+  });
 }

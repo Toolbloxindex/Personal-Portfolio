@@ -507,6 +507,7 @@ function ProofDirectoryView({
       <nav className="more-links" aria-label="Research resources">
         <a href="https://zenodo.org/communities/tomas-correia-research" target="_blank" rel="noopener noreferrer">Selected papers on Zenodo</a>
         <a href="/research/feed.xml">RSS</a>
+        <a href="/llms.txt">LLMs.txt</a>
         <Link href="/research/corrections" prefetch={false}>Corrections</Link>
         <Link href="/research/categories" prefetch={false}>How we categorize</Link>
         {!formalizations && statementCount > 0 && (
@@ -546,6 +547,7 @@ function DirectoryCard({ entry, formalization }: { entry: DirectoryEntry; formal
       outcome={formalization ? undefined : entry.outcome}
       verificationLevel={formalization ? undefined : entry.verification}
       verification={formalization ? "Lean statement" : undefined}
+      doi={formalization ? undefined : entry.doi}
     />
   </li>;
 }

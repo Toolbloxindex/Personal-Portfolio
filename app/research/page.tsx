@@ -6,14 +6,13 @@ import { catalogueName } from "@/lib/proof-catalogue";
 import { JsonLd } from "@/app/research/JsonLd";
 import { directoryDescription, directoryKeywords, directoryStructuredData, directoryTitle } from "@/lib/proof-seo";
 import { getResearchDirectoryData } from "@/lib/research-directory-data";
-import { pageMetadata, siteUrl } from "@/lib/site-metadata";
+import { pageMetadata } from "@/lib/site-metadata";
 import ProofDirectory from "./ProofDirectory";
 
 const directoryMetadata = pageMetadata("/research", directoryTitle, directoryDescription);
 export const metadata: Metadata = {
   ...directoryMetadata,
   keywords: directoryKeywords,
-  alternates: { ...directoryMetadata.alternates, types: { "application/rss+xml": siteUrl("/research/feed.xml") } },
 };
 
 export const dynamic = "force-static";
@@ -23,8 +22,6 @@ const proofsProjectPath = proofsProject ? `/projects/${proofsProject.slug}` : nu
 
 export default async function ProofsPage() {
   const {
-    proofs,
-    rawStatements,
     results,
     statements,
     initialCounts,
@@ -33,7 +30,7 @@ export default async function ProofsPage() {
   const initialResults = results.slice(0, 20);
 
   return <>
-    <JsonLd value={directoryStructuredData(proofs, rawStatements, initialResults)} />
+    <JsonLd value={directoryStructuredData(results.length, statements.length, initialResults)} />
     <main id="main" className="main container proof-index">
       <div><BackLink parent="/" /></div>
       {proofsProjectPath && <Link className="crumb" href={proofsProjectPath} prefetch={false}>About the project</Link>}
@@ -50,7 +47,7 @@ export default async function ProofsPage() {
       />
       <noscript>
         <p className="sub">
-          Full directory index is available via <a href="/sitemap.xml">sitemap.xml</a> and <a href="/llms.txt">llms.txt</a>.
+          Full directory index is available via <a href="/llms.txt">llms.txt</a>, <a href="/research-catalog.json">research-catalog.json</a>, and <a href="/sitemap.xml">sitemap.xml</a>.
         </p>
       </noscript>
     </main>

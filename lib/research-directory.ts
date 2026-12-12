@@ -2,6 +2,7 @@ import type { Formalization, ProofClassification } from "./proof-catalogue";
 import { newestFirst } from "./research-entry";
 import {
   impactRank,
+  selectedHighlightRank,
   verificationRank,
   type ImpactLevel,
   type OutcomeKind,
@@ -19,6 +20,7 @@ export type DirectoryEntry = {
   title: string;
   description: string;
   published_at: string;
+  doi?: string;
   domain: ResearchDomain;
   impact: ImpactLevel;
   selectedHighlight?: boolean;
@@ -51,6 +53,10 @@ export function compareDirectoryEntries(
   if (sort === "impact") {
     const hl = Number(Boolean(b.selectedHighlight)) - Number(Boolean(a.selectedHighlight));
     if (hl) return hl;
+    if (a.selectedHighlight && b.selectedHighlight) {
+      const rankDiff = selectedHighlightRank(a.path) - selectedHighlightRank(b.path);
+      if (rankDiff) return rankDiff;
+    }
     const imp = impactRank(a.impact) - impactRank(b.impact);
     if (imp) return imp;
     const ver = verificationRank(a.verification) - verificationRank(b.verification);

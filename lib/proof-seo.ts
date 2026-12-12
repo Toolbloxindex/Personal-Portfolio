@@ -1,9 +1,21 @@
+import type { Metadata } from "next";
 import { plainProse } from "./research-entry";
 import { catalogueName, classificationLabels, formalizationPath, labels, proofPath, type Formalization } from "./proof-catalogue";
+import type { DirectoryEntry } from "./research-directory";
 import { selectedHighlightLabel } from "./research-impact";
 import { getFormalizations, getReleases, proofRepository, type ProofRelease } from "./proofs";
 import { researchPapers, researchPaperPath, researchPaperPdf, type ResearchPaper } from "./research-papers";
-import { pageMetadata, siteAuthor, siteUrl, socialImage } from "./site-metadata";
+import {
+  citationAuthor,
+  orcidUrl,
+  pageMetadata,
+  siteAffiliation,
+  siteAuthor,
+  siteName,
+  siteOrigin,
+  siteUrl,
+  socialImage,
+} from "./site-metadata";
 
 export const directoryTitle = catalogueName;
 export const directoryDescription = "Research papers, Lean 4 proofs, and computer-verified results across mathematics, physics, biology, and computer science from our AI-assisted research lab. See each claim, its status, and how it was checked.";
@@ -14,6 +26,104 @@ export const directoryKeywords = [
   ...Object.values(labels.outcome),
   ...Object.values(labels.verification),
 ];
+
+type PalomarRecord = { status?: string; id?: string; url?: string };
+type PalomarStatusFeed = Record<string, PalomarRecord>;
+const palomarFeedUrl = "https://raw.githubusercontent.com/Toolbloxindex/solved-problems/main/palomar-status.json";
+const palomarIdPattern = /^PALOMAR-\d{4}-\d{2}-\d{2}-\d{6}$/;
+let palomarStatusPromise: Promise<PalomarStatusFeed> | undefined;
+
+export function getPalomarStatus(): Promise<PalomarStatusFeed> {
+  palomarStatusPromise ??= fetch(palomarFeedUrl, {
+    cache: "force-cache",
+    headers: { "User-Agent": "Toolbloxindex-LTS-Factory/1" },
+    signal: AbortSignal.timeout(8_000),
+  })
+    .then(async response => (response.ok ? (await response.json() as PalomarStatusFeed) : {}))
+    .catch(() => ({}));
+  return palomarStatusPromise;
+}
+
+export function palomarEntryUrl(statusMap: PalomarStatusFeed, address?: string): string | undefined {
+  if (!address) return undefined;
+  const record = statusMap[address];
+  if (record?.status?.toLowerCase() !== "registered" || typeof record.id !== "string" || !palomarIdPattern.test(record.id)) {
+    return undefined;
+  }
+  const url = new URL("https://palomar-registry.org/entry.html");
+  url.searchParams.set("id", record.id);
+  if (record.url) {
+    const version = /^https:\/\/palomar-registry\.org\/entry\.html\?id=PALOMAR-\d{4}-\d{2}-\d{2}-\d{6}&version=([1-9]\d*)$/
+      .exec(record.url)?.[1];
+    if (version) url.searchParams.set("version", version);
+  }
+  return url.href;
+}
+
+export function paperLeanUrl(paper: Pick<ResearchPaper, "files">): string | undefined {
+  return paper.files.find(
+    file => (/\/verify\/lean4\/?$/i.test(file.url) || /^lean\s*4/i.test(file.label)) && !/STATEMENT_CHECK\.md$/i.test(file.url),
+  )?.url;
+}
+
+export function stripEmDashes(text: string): string {
+  return text.replaceAll("\u2014", " - ");
+}
+
+function mergeKeywords(classification: string[], rawKeywords?: string): string[] {
+  const extra = rawKeywords
+    ? (rawKeywords.includes(",") ? rawKeywords.split(",") : [rawKeywords])
+        .map(item => stripEmDashes(item).trim())
+        .filter(Boolean)
+    : [];
+  const seen = new Set<string>();
+  const merged: string[] = [];
+  for (const term of [...classification, ...extra]) {
+    const clean = stripEmDashes(term).trim();
+    const key = clean.toLowerCase();
+    if (clean && !seen.has(key)) {
+      seen.add(key);
+      merged.push(clean);
+    }
+  }
+  return merged;
+}
+
+function uniqueUrls(urls: (string | undefined)[]): string[] {
+  return [...new Set(urls.filter((url): url is string => Boolean(url)))];
+}
+
+function scholarlyCitationMeta({
+  title,
+  date,
+  path,
+  doi,
+  pdfUrl,
+  keywords,
+}: {
+  title: string;
+  date: string;
+  path: string;
+  doi?: string;
+  pdfUrl?: string;
+  keywords: string[];
+}): Record<string, string> {
+  const formattedDate = date.replaceAll("-", "/");
+  return {
+    citation_title: stripEmDashes(plainProse(title)),
+    citation_author: citationAuthor,
+    citation_author_institution: siteAffiliation.name,
+    citation_author_orcid: orcidUrl,
+    citation_publication_date: formattedDate,
+    citation_online_date: formattedDate,
+    citation_abstract_html_url: siteUrl(path),
+    citation_language: "en",
+    citation_publisher: doi?.startsWith("10.5281/zenodo.") ? "Zenodo" : siteName,
+    ...(doi ? { citation_doi: doi } : {}),
+    ...(pdfUrl ? { citation_pdf_url: siteUrl(pdfUrl) } : {}),
+    ...(keywords.length > 0 ? { citation_keywords: keywords.join(", ") } : {}),
+  };
+}
 
 export function proofAddresses(releases: ProofRelease[]) {
   const byPath = new Map(releases.map(release => [proofPath(release), release]));
@@ -87,14 +197,61 @@ function proofLabel(release: ProofRelease) {
   return result;
 }
 
-export function proofMetadata(release: ProofRelease, canonical: string) {
-  return { ...pageMetadata(canonical, `${plainProse(release.title)} | ${proofLabel(release)}`,
-    release.short_description, release.commitment ? undefined : release.published_at), keywords: classificationLabels(release) };
+export function researchPaperMetadata(paper: ResearchPaper): Metadata {
+  const path = researchPaperPath(paper);
+  const keywords = mergeKeywords(classificationLabels(paper), paper.keywords);
+  const pdfUrl = paper.markdownOnly && !paper.pdfUrl ? undefined : researchPaperPdf(paper);
+  return {
+    ...pageMetadata(path, stripEmDashes(plainProse(paper.title)), stripEmDashes(paper.short_description), paper.published_at),
+    keywords,
+    other: scholarlyCitationMeta({
+      title: paper.title,
+      date: paper.date,
+      path,
+      doi: paper.doi,
+      pdfUrl,
+      keywords,
+    }),
+  };
 }
 
-export function formalizationMetadata(entry: Formalization) {
-  return { ...pageMetadata(formalizationPath(entry.id), plainProse(entry.title), entry.short_description),
-    keywords: classificationLabels(entry) };
+export function proofMetadata(release: ProofRelease, canonical: string, pdfUrl?: string): Metadata {
+  const keywords = mergeKeywords(classificationLabels(release), release.keywords);
+  const doi = !release.commitment ? (release.doi ?? release.collection_doi) : undefined;
+  return {
+    ...pageMetadata(
+      canonical,
+      `${stripEmDashes(plainProse(release.title))} | ${proofLabel(release)}`,
+      stripEmDashes(release.short_description),
+      release.commitment ? undefined : release.published_at,
+    ),
+    keywords,
+    ...(release.commitment ? {} : {
+      other: scholarlyCitationMeta({
+        title: release.title,
+        date: release.date,
+        path: canonical,
+        doi,
+        pdfUrl,
+        keywords,
+      }),
+    }),
+  };
+}
+
+export function formalizationMetadata(entry: Formalization): Metadata {
+  const path = formalizationPath(entry.id);
+  const keywords = classificationLabels(entry);
+  return {
+    ...pageMetadata(path, stripEmDashes(plainProse(entry.title)), stripEmDashes(entry.short_description)),
+    keywords,
+    other: scholarlyCitationMeta({
+      title: entry.title,
+      date: entry.date,
+      path,
+      keywords,
+    }),
+  };
 }
 
 const schema = "https://schema.org";
@@ -110,13 +267,15 @@ function breadcrumbs(name: string, path: string) {
 
 function resultGraph(entry: { title: string; source_url?: string; subject?: string; date: string; date_modified?: string; published_at: string }, path: string,
   properties: Record<string, unknown>) {
-  const title = plainProse(entry.title);
+  const title = stripEmDashes(plainProse(entry.title));
   const url = siteUrl(path);
   return {
     "@context": schema,
     "@graph": [{
       "@id": `${url}#result`, url, name: title, headline: title, author: siteAuthor,
-      datePublished: entry.published_at, dateModified: entry.date_modified ?? entry.published_at, inLanguage: "en",
+      datePublished: entry.published_at, dateModified: entry.date_modified ?? entry.published_at,
+      inLanguage: "en",
+      isAccessibleForFree: true,
       about: { "@type": "Thing", name: entry.subject || title },
       ...(entry.source_url && /^https?:\/\//.test(entry.source_url) ? { citation: entry.source_url } : {}),
       ...properties,
@@ -124,59 +283,108 @@ function resultGraph(entry: { title: string; source_url?: string; subject?: stri
   };
 }
 
-export function proofStructuredData(release: ProofRelease, canonical: string) {
+export function proofStructuredData(release: ProofRelease, canonical: string, palomarUrl?: string, pdfUrl?: string) {
   const doi = !release.commitment && release.doi ? `https://doi.org/${release.doi}` : undefined;
   const collection = !release.commitment && release.collection_doi
     ? `https://doi.org/${release.collection_doi}` : undefined;
   const repository = `${proofRepository}/tree/${release.version}/results/${release.result}`;
+  const keywords = mergeKeywords(classificationLabels(release), release.keywords);
   return resultGraph(release, canonical, {
     "@type": release.commitment ? "CreativeWork" : "ScholarlyArticle",
-    description: release.short_description,
-    keywords: classificationLabels(release),
+    description: stripEmDashes(release.short_description),
+    abstract: stripEmDashes(plainProse(release.summary || release.short_description)),
+    keywords,
     identifier: doi ? { "@type": "PropertyValue", propertyID: "DOI", value: release.doi, url: doi }
       : `${release.version}/${release.result}`,
     ...(collection ? { isPartOf: { "@type": "Collection", "@id": collection } } : {}),
-    ...(release.commitment ? {} : { image: socialImage.url, sameAs: doi ? [doi, repository] : [repository] }),
+    ...(!release.commitment && pdfUrl
+      ? { encoding: { "@type": "MediaObject", contentUrl: siteUrl(pdfUrl), encodingFormat: "application/pdf" } }
+      : {}),
+    ...(release.commitment ? {} : { image: socialImage.url, sameAs: uniqueUrls([doi, repository, palomarUrl]) }),
   });
 }
 
 export function formalizationStructuredData(entry: Formalization) {
   return resultGraph(entry, formalizationPath(entry.id), {
-    "@type": "ScholarlyArticle", description: entry.short_description, keywords: classificationLabels(entry),
-    identifier: entry.id, sameAs: entry.lean_file,
+    "@type": "ScholarlyArticle",
+    description: stripEmDashes(entry.short_description),
+    keywords: classificationLabels(entry),
+    identifier: entry.id,
+    sameAs: [entry.lean_file],
   });
 }
 
-export function researchPaperStructuredData(paper: ResearchPaper) {
+export function researchPaperStructuredData(paper: ResearchPaper, palomarUrl?: string) {
   const doi = `https://doi.org/${paper.doi}`;
+  const keywords = mergeKeywords(classificationLabels(paper), paper.keywords);
+  const hasPdf = !paper.markdownOnly || Boolean(paper.pdfUrl);
   return resultGraph(paper, researchPaperPath(paper), {
     "@type": "ScholarlyArticle",
-    description: paper.short_description,
-    keywords: classificationLabels(paper),
+    description: stripEmDashes(paper.short_description),
+    abstract: stripEmDashes(plainProse(paper.summary || paper.short_description)),
+    keywords,
     identifier: { "@type": "PropertyValue", propertyID: "DOI", value: paper.doi, url: doi },
-    encoding: { "@type": "MediaObject", contentUrl: siteUrl(researchPaperPdf(paper)), encodingFormat: "application/pdf" },
-    sameAs: [doi, paper.repository],
+    image: socialImage.url,
+    ...(hasPdf
+      ? { encoding: { "@type": "MediaObject", contentUrl: siteUrl(researchPaperPdf(paper)), encodingFormat: "application/pdf" } }
+      : {}),
+    sameAs: uniqueUrls([doi, paper.repository, paperLeanUrl(paper), palomarUrl]),
   });
 }
 
 export function directoryStructuredData(
-  releases: ProofRelease[],
-  formalizations: Formalization[],
-  featured: { title: string; path: string }[] = [],
+  totalResults: number,
+  statementCount: number,
+  featured: Pick<DirectoryEntry, "title" | "path" | "description" | "published_at" | "doi">[] = [],
 ) {
-  const totalItems = researchPapers.length + releases.length + formalizations.length;
   const items = featured.length > 0
-    ? featured.map(({ title, path }) => ({ name: title, path }))
-    : researchPapers.slice(0, 20).map(paper => ({ name: paper.title, path: researchPaperPath(paper) }));
+    ? featured
+    : researchPapers.slice(0, 20).map(paper => ({
+        title: paper.title,
+        path: researchPaperPath(paper),
+        description: paper.short_description,
+        published_at: paper.published_at,
+        doi: paper.doi,
+      }));
   const url = siteUrl("/research");
   return {
-    "@context": schema, "@type": "CollectionPage", url, name: directoryTitle, description: directoryDescription,
+    "@context": schema,
+    "@type": "CollectionPage",
+    url,
+    name: directoryTitle,
+    description: directoryDescription,
+    inLanguage: "en",
+    isAccessibleForFree: true,
+    author: siteAuthor,
     keywords: directoryKeywords,
     mainEntity: {
-      "@type": "ItemList", numberOfItems: totalItems,
-      itemListElement: items.map(({ name, path }, index) => ({
-        "@type": "ListItem", position: index + 1, name, url: siteUrl(path),
+      "@type": "ItemList",
+      name: `${directoryTitle} results`,
+      numberOfItems: totalResults,
+      itemListOrder: "https://schema.org/ItemListOrderDescending",
+      itemListElement: items.map((entry, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: stripEmDashes(plainProse(entry.title)),
+        url: siteUrl(entry.path),
+        item: {
+          "@type": "ScholarlyArticle",
+          name: stripEmDashes(plainProse(entry.title)),
+          url: siteUrl(entry.path),
+          description: stripEmDashes(entry.description),
+          datePublished: entry.published_at,
+          author: { "@type": "Person", name: siteAuthor.name, url: siteOrigin },
+          ...(entry.doi ? { sameAs: `https://doi.org/${entry.doi}` } : {}),
+        },
       })),
     },
+    ...(statementCount > 0 ? {
+      hasPart: {
+        "@type": "ItemList",
+        name: "Standalone Lean 4 problem statements",
+        url: siteUrl("/research?kind=formalizations"),
+        numberOfItems: statementCount,
+      },
+    } : {}),
   };
 }
