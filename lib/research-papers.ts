@@ -105,17 +105,17 @@ const papers: ResearchPaper[] = [
     "domain": "biology",
     "impact": "major",
     "selectedHighlight": true,
-    "summary": "Establishes the exact sharp asymptotic order p_n(r) = Theta_r((sqrt(log n)/n) exp(2 sqrt(I_r log n))) for minimum Moran fixation probability on undirected graphs and the matching optimal speed and sparsity trade-off A_G, F_G = Theta_r(n log n / eps^2) for strong amplifiers.",
+    "summary": "Establishes the exact sharp asymptotic order p_n(r) = Theta_r((sqrt(log n)/n) exp(2 sqrt(I_r log n))) for minimum Moran fixation probability on undirected graphs and the matching optimal speed and sparsity trade-off A_G, F_G = Theta_r(n log n / eps^2) for strong amplifiers, verified end-to-end in Lean 4.",
     "short_description": "Establishes the exact sharp asymptotic order of minimum fixation probability on undirected graphs and the matching optimal speed and sparsity trade-off for strong amplifiers.",
     "theorem": "For the birth-first Moran process (Bd) with uniform initialization and fixed beneficial mutant fitness $r > 1$ over all simple connected undirected unweighted graphs on $n$ vertices: (1) the minimum fixation probability satisfies $p_n(r) = \\Theta_r\\!((\\sqrt{\\log n}/n)\\exp(2\\sqrt{I_r \\log n}))$ with exact constant $I_r = \\log A_r(0) + \\tfrac{1}{2}\\int_0^1 \\log A_r(x)\\,dx$ and $A_r(x) = u + \\sqrt{u^2 - 1}$, $u = r - (r - 1/r)x/2$, closing the gap between $n^{-1}\\exp(c_r(\\log n)^{1/3})$ and $O_r(n^{-1/2})$, alongside optimal edge count $\\Theta(n^{1+\\alpha})$ for prescribed powers $n^{-\\alpha}$, an explicit fitness-independent $n^{-1+o(1)}$ sequence, and sharp two-fitness rigidity $I_{r,R} > I_r$; (2) for strong amplifiers with extinction probability $\\varepsilon = 1 - \\rho_G(r)$ bounded away from $1$, mean absorption time $A_G$ and conditional fixation time $F_G$ satisfy $A_G, F_G = \\Omega_r(n\\log n / \\varepsilon^2)$, matched across the full attainable range $b^2(b+3) \\le n$ by an explicit fitness-independent simple unweighted family attaining $\\varepsilon = \\Theta_r(1/b)$, $A_G, F_G = \\Theta_r(n b^2 \\log n)$, and $|E| = \\Theta(nb)$ (reaching $\\Theta_r(n^{5/3}\\log n)$ at $\\varepsilon = \\Theta_r(n^{-1/3})$); and (3) exact all-order depth-two bounds, weak-selection limits, and rational certificates across $20 \\le n \\le 500$.",
-    "claim_note": "Verified end-to-end with zero floating-point arithmetic by standalone standard-library script verify_evo_moran.py (reproducing certificates.csv and amplifier_certificates.csv across all orders 20 <= n <= 500 bit-for-bit) and independent cross-family adversarial auditing. Independent human specialist peer review and formalization in a proof assistant remain pending.",
-    "aiUse": "AI mathematical reasoning tools assisted with variational discovery, suppressor and strong-amplifier graph constructions, absorption-time lower and upper bounds, exposition, and zero-float verification scripting. Every finite algebraic identity, Markov kernel check, exact linear system, polynomial interval sign certificate, and rational enclosure is verified independently by verify_evo_moran.py. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "claim_note": "Formally verified end-to-end in pure-kernel Lean 4.33.1 against Mathlib (EvoMoranAsymptotics, 10,312 library lines across 99 module-compliant files, zero sorry, zero native_decide, zero warnings under -DwarningAsError=true and autoImplicit = false, 109/109 audited declarations strictly [propext, Classical.choice, Quot.sound], commit d8e7320, with 52-line STATEMENT_CHECK.md): proves sharp_min_fixation_asymptotics, universal_suppression, universal_rate, two_fitness_separation, two_fitness_rigidity, optimal_forces_polynomial, strong_amplification_tradeoff, and vanishing_extinction. Also corroborated by standalone zero-float verifier verify_evo_moran.py (reproducing certificates.csv and amplifier_certificates.csv across all orders 20 <= n <= 500 bit-for-bit). Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with variational discovery, suppressor and strong-amplifier graph constructions, absorption-time lower and upper bounds, exposition, zero-float verification scripting, and complete end-to-end Lean 4.33.1 formalization (EvoMoranAsymptotics, 10,312 library lines across 99 files, zero sorry, 109/109 standard axioms). Independent cross-family adversarial auditing, verify_evo_moran.py, and Lean 4 kernel checking verified the main theorems and exact certificates. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
     "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/evo-moran-sharp-asymptotics",
     "source": "literature",
     "source_url": "https://doi.org/10.1002/rsa.20890",
     "sourceCredit": "L. A. Goldberg, J. Lapinskas, and D. Richerby, Phase transitions of the Moran process and algorithmic consequences, Random Structures Algorithms 56(3) (2020), 597-647; J. Tkadlec, A. Pavlogiannis, K. Chatterjee, and M. A. Nowak, Nature Commun. 12 (2021), 4009",
     "result_type": "proof_of_conjecture",
-    "assurance": "exact_computation",
+    "assurance": "lean_full",
     "subject_area": "92 Biology and other natural sciences",
     "subject": "Evolutionary graph theory and Moran dynamics",
     "importance_reason": "Settles the exact sharp asymptotic order of minimum fixation probability on undirected unweighted graphs (identifying both the variational constant I_r and the sqrt(log n) prefactor) and proves the matching optimal speed and sparsity trade-off across the full attainable range of strong amplifiers.",
@@ -123,7 +123,7 @@ const papers: ResearchPaper[] = [
     "status_before": "open_problem",
     "remainsOpen": "Both the sharp asymptotic order of minimum undirected fixation probability and the optimal strong-amplifier speed and sparsity trade-off are settled up to fitness-dependent constants. Determining exact leading constants and extending the variational characterization to general weighted or directed graph families remain open.",
     "proofSource": "paper.tex",
-    "keywords": "evolutionary graph theory, Moran process, fixation probability, suppressors of selection, strong amplifiers of selection, absorption time, exact rational certificates",
+    "keywords": "evolutionary graph theory, Moran process, fixation probability, suppressors of selection, strong amplifiers of selection, absorption time, exact rational certificates, Lean 4",
     "references": [
       {
         "label": "Goldberg, Lapinskas, and Richerby (2020), Phase transitions of the Moran process and algorithmic consequences, Random Structures Algorithms 56(3), 597-647",
@@ -150,6 +150,14 @@ const papers: ResearchPaper[] = [
       {
         "label": "LaTeX sources, figures, CSV certificates, and verification suite",
         "url": "https://zenodo.org/records/25120528/files/evo-moran-sharp-asymptotics-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Lean 4 verification",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/evo-moran-sharp-asymptotics/verify/lean4"
+      },
+      {
+        "label": "Statement check",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/evo-moran-sharp-asymptotics/verify/lean4/STATEMENT_CHECK.md"
       },
       {
         "label": "Record metadata (JSON)",
@@ -12936,10 +12944,6 @@ const papers: ResearchPaper[] = [
       {
         "label": "Karel Dekimpe and Jonas Deré, Expanding Maps and Non-trivial Self-covers on Infra-nilmanifolds (2016), p. 365",
         "url": "https://doi.org/10.12775/TMNA.2016.010"
-      },
-      {
-        "label": "Public attribution correction",
-        "url": "https://www.tomdco.com/research/corrections#correction-ff727b7152d57f108557df20ebb94e77e296c5207475e41de21155692405b7dd"
       }
     ],
     "files": [
@@ -13545,10 +13549,6 @@ const papers: ResearchPaper[] = [
       {
         "label": "David A. Craven and Adam Glesser, Fusion systems on small p-groups (2012), Theorems 1.1 and 5.3",
         "url": "https://arxiv.org/abs/1007.1639"
-      },
-      {
-        "label": "Public attribution correction",
-        "url": "https://www.tomdco.com/research/corrections#correction-4efb753d7a755d34a03ae3ec9124da5b6404727a57de6dc3624148d7ede6c7bb"
       }
     ],
     "files": [

@@ -218,6 +218,7 @@ export const LEAN4_VERIFIED_SLUGS = new Set<string>([
   "ppt2-ipt2-dim10-single-channel",
   "bunkbed-exact-counterexamples-54v",
   "pptk-unbounded-eb-index",
+  "evo-moran-sharp-asymptotics",
   "berestycki-romik-percolation-dyadic",
   "csirmaz-ingleton-region-erasure",
   "moreto-picky-elements-mckay",

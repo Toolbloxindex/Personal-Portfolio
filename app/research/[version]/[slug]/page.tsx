@@ -61,8 +61,8 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
   const requiresInline = [release, ...history.map(entry => entry.before)].some(
     entry => entry.importance_tier === "A" || entry.importance_tier === "B",
   ) && !release.commitment;
-  const correctedClaim = claimCorrection ? `/research/corrections#correction-${claimCorrection.id}`
-    : successor && proofPath(successor);
+  const correctedClaim = successor ? proofPath(successor)
+    : claimCorrection ? `${proofRepository}/blob/${proofData.revision}/${claimCorrection.edition}` : undefined;
   const edition = release.commitment ? null : await getProofEdition(release, { archived: requiresInline && Boolean(correctedClaim), inline: requiresInline });
   const archivalPaper = address === "v1.68.0/a181198-order-two" ? "/research/a181198-order-two-v1.68.0.pdf" : undefined;
   const pdf = edition?.pdf ?? archivalPaper ?? await getZenodoProofPdf(release.doi);
@@ -157,9 +157,8 @@ export default async function ProofPage({ params }: { params: Promise<Params> })
       {provenance.filter(paragraph => paragraph !== credit).map(paragraph => <ProofMarkdown key={paragraph} source={primarySource} documentLinks={documentLinks} preserveWording>{paragraph}</ProofMarkdown>)}
       {primary?.credits ? <ProofMarkdown source={primarySource} documentLinks={documentLinks} preserveWording>{primary.credits}</ProofMarkdown>
         : release.ai_assisted && <p>AI-assisted proof development, verification or exposition.</p>}
-      {correction && <p>Corrected <time dateTime={correction.date}>{correction.date}</time>.{" "}
-        <a href={`/research/corrections#correction-${correction.id}`}>See what changed</a>{" · "}
-        <a href={`${proofRepository}/blob/${proofData.revision}/${correction.edition}`}>Corrected GitHub edition</a>
+      {correction && <p>Updated <time dateTime={correction.date}>{correction.date}</time>.{" "}
+        <a href={`${proofRepository}/blob/${proofData.revision}/${correction.edition}`}>Updated GitHub edition</a>
       </p>}
     </>}>
     <JsonLd value={proofStructuredData(

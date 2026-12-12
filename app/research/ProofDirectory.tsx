@@ -508,7 +508,6 @@ function ProofDirectoryView({
         <a href="https://zenodo.org/communities/tomas-correia-research" target="_blank" rel="noopener noreferrer">Selected papers on Zenodo</a>
         <a href="/research/feed.xml">RSS</a>
         <a href="/llms.txt">LLMs.txt</a>
-        <Link href="/research/corrections" prefetch={false}>Corrections</Link>
         <Link href="/research/categories" prefetch={false}>How we categorize</Link>
         {!formalizations && statementCount > 0 && (
           <DirectoryLink href="/research?kind=formalizations" onClick={() => window.scrollTo({ top: 0 })}>

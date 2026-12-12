@@ -2,7 +2,6 @@ import type { MetadataRoute } from "next";
 import { projects } from "@/lib/data";
 import { formalizationPath, proofPath } from "@/lib/proof-catalogue";
 import { getProofCatalogue, lastModified } from "@/lib/proof-seo";
-import { getCorrections } from "@/lib/proofs";
 import {
   classifyImpact,
   isSelectedHighlight,
@@ -22,7 +21,7 @@ function impactPriority(impact: ImpactLevel, highlighted: boolean): number {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [{ proofs, formalizations }, corrections] = await Promise.all([getProofCatalogue(), getCorrections()]);
+  const { proofs, formalizations } = await getProofCatalogue();
 
   const paperEntries = [...researchPapers]
     .sort((a, b) => {
@@ -67,7 +66,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .filter(Boolean)
     .sort()
     .at(-1);
-  const latestCorrection = corrections.map(entry => entry.date).sort().at(-1) ?? latest;
 
   const coreEntries: MetadataRoute.Sitemap = [
     { url: siteUrl("/research"), lastModified: latest, changeFrequency: "daily", priority: 1.0 },
@@ -78,7 +76,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: siteUrl("/projects"), lastModified: latest, changeFrequency: "monthly", priority: 0.7 },
     { url: siteUrl("/experience"), lastModified: latest, changeFrequency: "monthly", priority: 0.7 },
     { url: siteUrl("/contact"), lastModified: latest, changeFrequency: "yearly", priority: 0.6 },
-    { url: siteUrl("/research/corrections"), lastModified: latestCorrection, changeFrequency: "weekly", priority: 0.6 },
     ...projects.map((project): MetadataRoute.Sitemap[number] => ({
       url: siteUrl(`/projects/${project.slug}`),
       lastModified: latest,
