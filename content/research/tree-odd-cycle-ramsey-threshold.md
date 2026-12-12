@@ -12,4 +12,4 @@ For odd $m\ge1000$, the proof exchanges two edges of a Hamilton cycle in the clo
 
 The article gives the full proofs, including the Hamilton-connected subgraph criterion and the earlier interval at 15. Section 11 and the accompanying replay guide list the input files, commands and exact outputs for the finite computations.
 
-Third-party Lean provenance — [tadamcz/erdos548](https://github.com/tadamcz/erdos548), Apache-2.0.
+Third-party Lean provenance: [tadamcz/erdos548](https://github.com/tadamcz/erdos548), Apache-2.0.

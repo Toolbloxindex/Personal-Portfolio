@@ -97,6 +97,17 @@
 .proof-chips a[aria-current="true"] .proof-chip-count {
   color: rgba(19, 16, 16, 0.62);
 }
+.proof-chips a.proof-chip-highlight:not([aria-current="true"]) {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+.proof-chips-divider {
+  width: 1px;
+  align-self: stretch;
+  margin-block: .28rem;
+  margin-inline: .12rem;
+  background: var(--border);
+}
 
 /* Search and select toolbar harmonized to the exact same scale */
 .proof-index .proof-filters {
@@ -187,6 +198,7 @@
 .research-description { max-width: 70ch; margin-block: .9rem; color: var(--text-2); line-height: 1.6; }
 .research-badges { display: flex; flex-wrap: wrap; gap: .4rem; margin: .65rem 0 0; padding: 0; list-style: none; }
 .research-badges li { display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: var(--radius); padding: .24rem .54rem; font-size: .82rem; line-height: 1.15; color: var(--text-2); }
+.research-badges li.research-badge-highlight { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 500; }
 .research-badges li.research-badge-major { background: rgba(242, 237, 237, 0.14); color: var(--text); border-color: var(--text); font-weight: 600; }
 .research-badges li.research-badge-flagship { border-color: var(--text-2); color: var(--text); font-weight: 500; }
 .research-badges li.research-badge-lean { border-color: var(--border-strong); color: var(--text); }

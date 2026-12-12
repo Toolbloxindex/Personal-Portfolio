@@ -1,5 +1,6 @@
 import { plainProse } from "./research-entry";
 import { catalogueName, classificationLabels, formalizationPath, labels, proofPath, type Formalization } from "./proof-catalogue";
+import { selectedHighlightLabel } from "./research-impact";
 import { getFormalizations, getReleases, proofRepository, type ProofRelease } from "./proofs";
 import { researchPapers, researchPaperPath, researchPaperPdf, type ResearchPaper } from "./research-papers";
 import { pageMetadata, siteAuthor, siteUrl, socialImage } from "./site-metadata";
@@ -7,10 +8,11 @@ import { pageMetadata, siteAuthor, siteUrl, socialImage } from "./site-metadata"
 export const directoryTitle = catalogueName;
 export const directoryDescription = "Research papers, Lean 4 proofs, and computer-verified results across mathematics, physics, biology, and computer science from our AI-assisted research lab. See each claim, its status, and how it was checked.";
 export const directoryKeywords = [
+  selectedHighlightLabel,
   ...Object.values(labels.domain),
-  ...Object.values(labels.impact_tier),
+  ...Object.values(labels.impact),
   ...Object.values(labels.outcome),
-  ...Object.values(labels.verification_tier),
+  ...Object.values(labels.verification),
 ];
 
 export function proofAddresses(releases: ProofRelease[]) {

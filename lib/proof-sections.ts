@@ -35,7 +35,7 @@ export function proofSections(markdown: string) {
   }
   const scope = sections.scope.join("\n").trim();
   const references = sections.references.join("\n").trim();
-  const statementCredit = references.split("\n").find(line => /^\s*(?:[-*] )?Formal statement\s+[—–-]/i.test(line));
+  const statementCredit = references.split("\n").find(line => /^\s*(?:[-*] )?Formal statement\s+[\u2014\u2013-]/i.test(line));
   return {
     result: sections.result.join("\n").trim(), scope, proof: sections.proof.join("\n").trim(),
     verification: sections.verification.join("\n").trim(), references, credits: sections.credits.join("\n").trim(),
@@ -58,5 +58,5 @@ export function requireInlineProof(documents: string[], address: string) {
       !/^(?:[-*] )?\[[^\]]+\]\([^)]*\)[.!]?$/.test(part) &&
       !/^(?:(?:the )?archived proof accompanies|(?:read|see|consult|download|refer to)\b[^\n]{0,100}\b(?:pdf|github|proof|source files?)\b|the full proof is awaiting publication)(?:[^\n]*)$/i.test(part));
   });
-  if (!substantive) throw new Error(`${address}: published Tier A/B entry has no inline proof`);
+  if (!substantive) throw new Error(`${address}: published standalone entry has no inline proof`);
 }

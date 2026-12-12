@@ -1,11 +1,12 @@
-import { classificationLabels, formalizationPath, proofPath, type ProofClassification } from "@/lib/proof-catalogue";
+import { classificationLabels, formalizationPath, proofPath } from "@/lib/proof-catalogue";
+import type { ImpactClassifiable } from "@/lib/research-impact";
 import { directoryDescription, directoryTitle, getProofCatalogue } from "@/lib/proof-seo";
 import { researchPapers, researchPaperPath } from "@/lib/research-papers";
 import { siteName, siteUrl } from "@/lib/site-metadata";
 
 export const dynamic = "force-static";
 
-function item(title: string, path: string, summary: string, entry: Partial<ProofClassification>) {
+function item(title: string, path: string, summary: string, entry: ImpactClassifiable) {
   const label = title.replace(/[\[\]\\]/g, "\\$&").replace(/\s+/g, " ");
   const classification = classificationLabels(entry);
   return `- [${label}](${siteUrl(path)}): ${[summary, ...classification.map(name => `${name}.`)].join(" ")}`;

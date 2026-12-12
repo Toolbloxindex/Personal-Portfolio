@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/app/research/JsonLd";
 import { classificationLabels } from "@/lib/proof-catalogue";
+import { classifyImpact } from "@/lib/research-impact";
 import { requireInlineProof } from "@/lib/proof-sections";
 import { researchPaperStructuredData } from "@/lib/proof-seo";
 import { archivedResearchPapers, researchPapers, researchPaperPath, researchPaperPdf } from "@/lib/research-papers";
@@ -47,9 +48,9 @@ export default async function ResearchPaperPage({ params }: { params: Promise<Pa
   const paper = await findPaper(params);
   const proof = await readFile(path.join(process.cwd(), "content/research", `${paper.slug}.md`), "utf8");
   const pdf = paper.markdownOnly ? undefined : researchPaperPdf(paper);
-  const requiresInline = paper.importance_tier === "A" || paper.importance_tier === "B";
+  const requiresInline = classifyImpact(paper) !== "note";
   if (requiresInline) {
-    if (!paper.proofSource) throw new Error(`${paper.slug}: Tier A/B paper needs a full proof source`);
+    if (!paper.proofSource) throw new Error(`${paper.slug}: standalone paper needs a full proof source`);
     requireInlineProof([proof], paper.slug);
   }
   const proofSource = paper.proofSource && `${paper.repository.replace("/tree/", "/blob/")}/${paper.proofSource}`;

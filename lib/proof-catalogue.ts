@@ -1,3 +1,17 @@
+import {
+  classifyDomain,
+  classifyImpact,
+  classifyOutcome,
+  classifyVerification,
+  domainLabels,
+  impactLabels,
+  isSelectedHighlight,
+  outcomeLabels,
+  selectedHighlightLabel,
+  verificationLabels,
+  type ImpactClassifiable,
+} from "./research-impact";
+
 export const catalogueName = "Agentic Research";
 export const graffiti138Formalization = "https://github.com/EvanDashRust/Conjecture-Killers/tree/5ea46d1651c936693b8332082de8b45f9c670fab/Results/Graffiti138";
 export const proofRepository = "https://github.com/Toolbloxindex/solved-problems";
@@ -19,10 +33,10 @@ export function formalizationPath(id: string) {
 
 export const labels = {
   domain: { math: "Mathematics", physics: "Physics", biology: "Biology", cs: "Computer Science" },
-  impact_tier: { major: "Major Breakthrough", flagship: "Flagship", standard: "Standard", note: "Note" },
+  impact: { major: "Major Breakthrough", flagship: "Flagship", standard: "Standard", note: "Note" },
   outcome: { full_resolution: "Full Resolution", disproof: "Disproof", partial_progress: "Partial Progress" },
-  verification_tier: { lean4: "Lean 4 Verified", tri_family: "Tri-Family Audited", cross_family: "Cross-Family Checked" },
-  importance_tier: { A: "A · Major", B: "B · Notable", C: "C · Contributing", D: "D · Supporting" },
+  verification: { lean4: "Lean 4 Verified", tri_family: "Tri-Family Audited", cross_family: "Cross-Family Checked" },
+  importance_tier: { A: "Flagship", B: "Standard", C: "Note", D: "Note" },
   status_before: { open_problem: "Open problem", conjecture: "Conjecture", known_result: "Known result", exercise: "Exercise" },
   problem_status: { open_problem: "Open problem", conjecture: "Conjecture", known_result: "Known result" },
   proof_status: { none: "No proof listed", proved: "Proved", disproved: "Disproved", partial: "Partially proved" },
@@ -35,9 +49,9 @@ export const labels = {
 } as const;
 
 type Categories = { [K in keyof typeof labels]: keyof (typeof labels)[K] };
-export type ProofClassification = Omit<Categories, "problem_status" | "proof_status" | "acceptance" | "domain" | "impact_tier" | "outcome" | "verification_tier"> & {
+export type ProofClassification = Omit<Categories, "problem_status" | "proof_status" | "acceptance" | "domain" | "impact" | "outcome" | "verification"> & {
   domain?: Categories["domain"];
-  impact_tier?: Categories["impact_tier"];
+  impact?: Categories["impact"];
   importance_reason: string;
   source_url: string;
   subject_area: string;
@@ -47,14 +61,14 @@ export type ProofClassification = Omit<Categories, "problem_status" | "proof_sta
 
 export const categoryFilters = [
   ["domain", "Domain"],
-  ["impact_tier", "Impact"],
+  ["impact", "Impact"],
   ["outcome", "Outcome"],
-  ["verification_tier", "Verification"],
+  ["verification", "Verification"],
   ["source", "Source"],
 ] as const;
 
 export const formalizationFilters = [
-  ["impact_tier", "Impact"], ["problem_status", "Problem status"], ["source", "Source"],
+  ["impact", "Impact"], ["problem_status", "Problem status"], ["source", "Source"],
   ["proof_status", "Proof status"],
 ] as const;
 
@@ -92,25 +106,15 @@ export function categoryLabel<K extends keyof Categories>(key: K, value?: Catego
   return value ? options[value] : undefined;
 }
 
-export function tierLabel(tier?: ProofClassification["importance_tier"]) {
-  const label = categoryLabel("importance_tier", tier);
-  return label && `Tier ${label}`;
-}
-
-export function classificationLabels(entry: Pick<Partial<ProofClassification>, "importance_tier" | "scope">) {
-  const tier = tierLabel(entry.importance_tier);
-  const scope = categoryLabel("scope", entry.scope);
-  return [...(tier ? [tier] : []), ...(scope ? [scope] : [])];
-}
-
-export function cardLine(entry: Partial<ProofClassification>) {
+export function classificationLabels(entry: ImpactClassifiable) {
+  const out = entry.scope || entry.result_type ? outcomeLabels[classifyOutcome(entry)] : undefined;
   return [
-    tierLabel(entry.importance_tier),
-    entry.subject,
-    categoryLabel("result_type", entry.result_type),
-    categoryLabel("scope", entry.scope),
-    categoryLabel("assurance", entry.assurance),
-  ].filter(Boolean).join(" · ");
+    ...(isSelectedHighlight(entry) ? [selectedHighlightLabel] : []),
+    impactLabels[classifyImpact(entry)],
+    domainLabels[classifyDomain(entry)],
+    ...(out ? [out] : []),
+    verificationLabels[classifyVerification(entry)],
+  ];
 }
 
 export function searchable(text: string) {

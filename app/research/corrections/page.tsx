@@ -1,7 +1,8 @@
 import Link from "next/link";
 import individual from "./individual.json";
 import { BackLink } from "@/app/research/BackLink";
-import { categoryLabel, tierLabel } from "@/lib/proof-catalogue";
+import { categoryLabel } from "@/lib/proof-catalogue";
+import { classifyImpact, impactLabels } from "@/lib/research-impact";
 import { getCorrections, type ProofCorrection, type PublishedClaim } from "@/lib/proofs";
 import { pageMetadata } from "@/lib/site-metadata";
 import proofData from "@/content/proof-data.json";
@@ -15,7 +16,7 @@ export const metadata = {
 };
 
 function Claim({ value }: { value: PublishedClaim }) {
-  const labels = [categoryLabel("scope", value.scope), tierLabel(value.importance_tier),
+  const labels = [categoryLabel("scope", value.scope), impactLabels[classifyImpact(value)],
     categoryLabel("precedence", value.precedence)].filter(Boolean);
   return <>
     <p><strong><ProofMarkdown inline preserveWording>{value.title}</ProofMarkdown></strong></p>

@@ -2,16 +2,17 @@ import type { Formalization, ProofClassification } from "./proof-catalogue";
 import { newestFirst } from "./research-entry";
 import {
   impactRank,
-  type ImpactTier,
+  verificationRank,
+  type ImpactLevel,
   type OutcomeKind,
   type ResearchDomain,
-  type VerificationTier,
+  type VerificationLevel,
 } from "./research-impact";
 
 export const domainOrderList: ResearchDomain[] = ["math", "physics", "biology", "cs"];
-export const impactOrderList: ImpactTier[] = ["major", "flagship", "standard", "note"];
+export const impactOrderList: ImpactLevel[] = ["major", "flagship", "standard", "note"];
 export const outcomeOrderList: OutcomeKind[] = ["full_resolution", "disproof", "partial_progress"];
-export const verificationOrderList: VerificationTier[] = ["lean4", "tri_family", "cross_family"];
+export const verificationOrderList: VerificationLevel[] = ["lean4", "tri_family", "cross_family"];
 
 export type DirectoryEntry = {
   path: string;
@@ -19,10 +20,10 @@ export type DirectoryEntry = {
   description: string;
   published_at: string;
   domain: ResearchDomain;
-  impact: ImpactTier;
+  impact: ImpactLevel;
+  selectedHighlight?: boolean;
   outcome: OutcomeKind;
-  verificationTier: VerificationTier;
-  tier?: ProofClassification["importance_tier"];
+  verification: VerificationLevel;
   source?: ProofClassification["source"];
   problem_status?: Formalization["problem_status"];
   proof_status?: Formalization["proof_status"];
@@ -33,24 +34,27 @@ export type DirectoryEntry = {
 export type SubjectGroup = [string, string[]];
 
 export type InitialCounts = {
+  highlights: number;
   domain: Record<ResearchDomain, number>;
-  impact: Record<ImpactTier, number>;
+  impact: Record<ImpactLevel, number>;
   outcome: Record<OutcomeKind, number>;
-  verification: Record<VerificationTier, number>;
+  verification: Record<VerificationLevel, number>;
 };
 
 export const subjectValue = (area: string, subject: string) => `${area.slice(0, 2)} ${subject}`;
 
 export function compareDirectoryEntries(
-  a: Pick<DirectoryEntry, "impact" | "tier" | "published_at" | "path">,
-  b: Pick<DirectoryEntry, "impact" | "tier" | "published_at" | "path">,
+  a: Pick<DirectoryEntry, "selectedHighlight" | "impact" | "verification" | "published_at" | "path">,
+  b: Pick<DirectoryEntry, "selectedHighlight" | "impact" | "verification" | "published_at" | "path">,
   sort: "impact" | "date",
 ) {
   if (sort === "impact") {
+    const hl = Number(Boolean(b.selectedHighlight)) - Number(Boolean(a.selectedHighlight));
+    if (hl) return hl;
     const imp = impactRank(a.impact) - impactRank(b.impact);
     if (imp) return imp;
-    const tier = (a.tier ?? "Z").localeCompare(b.tier ?? "Z");
-    if (tier) return tier;
+    const ver = verificationRank(a.verification) - verificationRank(b.verification);
+    if (ver) return ver;
   }
   return newestFirst(a, b) || a.path.localeCompare(b.path);
 }
@@ -67,16 +71,20 @@ export function buildSubjectGroups(entries: Pick<DirectoryEntry, "subject_area" 
     .map(([area, fields]) => [area, [...fields].sort()]);
 }
 
-export function computeFacetCounts(entries: Pick<DirectoryEntry, "domain" | "impact" | "outcome" | "verificationTier">[]): InitialCounts {
+export function computeFacetCounts(
+  entries: Pick<DirectoryEntry, "selectedHighlight" | "domain" | "impact" | "outcome" | "verification">[],
+): InitialCounts {
+  let highlights = 0;
   const domain = Object.fromEntries(domainOrderList.map(k => [k, 0])) as Record<ResearchDomain, number>;
-  const impact = Object.fromEntries(impactOrderList.map(k => [k, 0])) as Record<ImpactTier, number>;
+  const impact = Object.fromEntries(impactOrderList.map(k => [k, 0])) as Record<ImpactLevel, number>;
   const outcome = Object.fromEntries(outcomeOrderList.map(k => [k, 0])) as Record<OutcomeKind, number>;
-  const verification = Object.fromEntries(verificationOrderList.map(k => [k, 0])) as Record<VerificationTier, number>;
+  const verification = Object.fromEntries(verificationOrderList.map(k => [k, 0])) as Record<VerificationLevel, number>;
   for (const entry of entries) {
+    if (entry.selectedHighlight) highlights++;
     domain[entry.domain]++;
     impact[entry.impact]++;
     outcome[entry.outcome]++;
-    verification[entry.verificationTier]++;
+    verification[entry.verification]++;
   }
-  return { domain, impact, outcome, verification };
+  return { highlights, domain, impact, outcome, verification };
 }

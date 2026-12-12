@@ -1,9 +1,11 @@
 import type { ProofClassification } from "./proof-catalogue";
 
 export type ResearchDomain = "math" | "physics" | "biology" | "cs";
-export type ImpactTier = "major" | "flagship" | "standard" | "note";
+export type ImpactLevel = "major" | "flagship" | "standard" | "note";
 export type OutcomeKind = "full_resolution" | "disproof" | "partial_progress";
-export type VerificationTier = "lean4" | "tri_family" | "cross_family";
+export type VerificationLevel = "lean4" | "tri_family" | "cross_family";
+
+export const selectedHighlightLabel = "Selected Highlight";
 
 export const domainLabels: Record<ResearchDomain, string> = {
   math: "Mathematics",
@@ -12,7 +14,7 @@ export const domainLabels: Record<ResearchDomain, string> = {
   cs: "Computer Science",
 };
 
-export const impactLabels: Record<ImpactTier, string> = {
+export const impactLabels: Record<ImpactLevel, string> = {
   major: "Major Breakthrough",
   flagship: "Flagship",
   standard: "Standard",
@@ -25,48 +27,87 @@ export const outcomeLabels: Record<OutcomeKind, string> = {
   partial_progress: "Partial Progress",
 };
 
-export const verificationLabels: Record<VerificationTier, string> = {
+export const verificationLabels: Record<VerificationLevel, string> = {
   lean4: "Lean 4 Verified",
   tri_family: "Tri-Family Audited",
   cross_family: "Cross-Family Checked",
 };
 
-const impactOrder: Record<ImpactTier, number> = {
+const impactOrder: Record<ImpactLevel, number> = {
   major: 0,
   flagship: 1,
   standard: 2,
   note: 3,
 };
 
+const verificationOrder: Record<VerificationLevel, number> = {
+  lean4: 0,
+  tri_family: 1,
+  cross_family: 2,
+};
+
 /**
- * Major Breakthroughs: landmark multi-year or cross-science full conjecture resolutions
- * with deep structural proofs, major disproofs, or formal Lean 4 / Tri-Family verification.
+ * Selected Highlights: curated marquee field-wide landmarks featured at the top
+ * of the unified research catalog under Importance sort and one-click filtering.
+ */
+export const SELECTED_HIGHLIGHT_SLUGS = new Set<string>([
+  "union-closed-labelled-040111",
+  "pptk-unbounded-eb-index",
+  "ppt2-ipt2-dim10-single-channel",
+  "pfr-optimal-log-torsion",
+  "bunkbed-exact-counterexamples-54v",
+  "evo-moran-sharp-asymptotics",
+  "sendov-critical-gap-world-record",
+]);
+
+/**
+ * Major Breakthroughs: strictly reserved for top marquee field-wide landmarks.
  */
 export const MAJOR_SLUGS = new Set<string>([
-  "blachere-hollander-steif-scenery",
-  "garoufalidis-norin-vuong-stable-jones",
-  "hagendorf-fendley-eight-vertex-susy",
-  "herr-rehn-schurmann-core-points",
-  "berestycki-romik-percolation-dyadic",
+  "union-closed-labelled-040111",
+  "pptk-unbounded-eb-index",
+  "ppt2-ipt2-dim10-single-channel",
+  "pfr-optimal-log-torsion",
+  "bunkbed-exact-counterexamples-54v",
+  "evo-moran-sharp-asymptotics",
+  "sendov-critical-gap-world-record",
+]);
+
+/**
+ * Flagship works: strong named open-problem resolutions, sharp infinite-family
+ * disproofs, and landmark partial breakthroughs across mathematics, physics,
+ * biology, and theoretical computer science.
+ */
+export const FLAGSHIP_SLUGS = new Set<string>([
+  // Dec 12 Flagship
+  "complex-chsh-all-n",
+  // Strong named open-problem resolutions & structural theorems
   "dolega-multivariate-qt-kostka",
-  "koornwinder-cauchy-two-boundaries",
-  "feliu-helmer-fewnomial-crnt-three",
-  "conradi-obatake-shiu-tang-erk-three-steady-states",
   "crampe-vinet-zaimi-askey-wilson-centralizer",
   "crampe-frappat-vinet-bannai-ito-osp12-centralizer",
-  "amarilli-paperman-constrained-shuffle-finite-star",
-  "duong-han-random-evolutionary-equilibria-density-monotonicity",
-  "heninger-rains-sloane-bch-weight-enumerator-roots",
   "ayyer-disordered-asymmetric-glauber-partition-function",
-  "constantinescu-wattenhofer-k-crossing-recognition",
+  "blachere-hollander-steif-scenery",
   "bona-lackner-sagan-skew-merged-lis",
+  "amarilli-paperman-constrained-shuffle-finite-star",
+  "banaji-fully-open-crn-no-imaginary-eigenvalues",
+  "feliu-helmer-fewnomial-crnt-three",
+  "conradi-obatake-shiu-tang-erk-three-steady-states",
+  "wooltorton-brown-colbeck-mabk-randomness",
+  "herr-rehn-schurmann-core-points",
+  "heninger-rains-sloane-bch-weight-enumerator-roots",
+  "vinzant-valuated-delta-matroids",
+  "christandl-ppt2-d4-clifford",
+  "hagendorf-fendley-eight-vertex-susy",
   "three-qubit-two-body-sector-lengths",
+  "tang-wang-sequestration-three-steady-states",
+  "constantinescu-wattenhofer-k-crossing-recognition",
   "baseilhac-gainutdinov-lemarthe-q-onsager-universal-k",
+  "garoufalidis-norin-vuong-stable-jones",
+  "berestycki-romik-percolation-dyadic",
+  "koornwinder-cauchy-two-boundaries",
+  "duong-han-random-evolutionary-equilibria-density-monotonicity",
   "drumond-terra-cunha-finite-time-disentanglement",
   "constantinescu-elkind-scg-laminar-tilings",
-  "behrend-fischer-gangl-gog-magog-pentagons",
-  "banaji-fully-open-crn-no-imaginary-eigenvalues",
-  "wooltorton-brown-colbeck-mabk-randomness",
   "alfran-simpson-tuffley-hypercube-edge-slide-connectivity",
   "czabarka-dossou-olory-szekely-wagner-dary-tree-inducibility",
   "brak-moore-five-parameter-asep-bimoment-ldu",
@@ -79,9 +120,6 @@ export const MAJOR_SLUGS = new Set<string>([
   "crawford-kahrl-gedeon-genetic-network-distinguishability",
   "freixas-kurz-nakamura-number-types-bound",
   "cranston-west-med-decomposition-cubic-graphs",
-  "pfr-bounded-torsion-exponents",
-  "chiribella-real-ipt-squared",
-  "christandl-ppt2-d4-clifford",
   "dadderio-riccardi-siconolfi-dyck",
   "serrano-ensastiga-martin",
   "phylogenetic-arity-stability",
@@ -89,30 +127,9 @@ export const MAJOR_SLUGS = new Set<string>([
   "rsw-spectral-classification",
   "dairyko-hogben-lin-graph-entropies",
   "pernice-deletion-channel-symmetry",
-]);
-
-/**
- * Conditional Major Breakthroughs that promote automatically once their full-scope
- * consolidated edition (scope === "full") is live on the website.
- */
-export const MAJOR_WHEN_FULL_SLUGS = new Set<string>([
-  "tang-wang-sequestration-three-steady-states",
-]);
-
-/**
- * Curated Flagship works: full resolutions of recognized named conjectures
- * plus landmark partial breakthroughs and sharp infinite-family disproofs.
- */
-export const FLAGSHIP_SLUGS = new Set<string>([
-  // Full conjecture resolutions & disproofs
   "kieburg-polya-hard-edge-kernel",
   "mulcahy-sinclair-malnormal-matrices",
-  "galuppi-tensor-eigenvalue-multiplicity",
   "ivanov-viola-symmetric-mod-correlation",
-  "letellier-nam-unipotent-tensor-square",
-  "moreto-picky-elements-mckay",
-  "kanakubo-crystal-monomial-polyhedral",
-  "vinzant-valuated-delta-matroids",
   "csirmaz-ingleton-region-erasure",
   "friz-marcinkiewicz-expected-signatures",
   "four-punctured-sphere-mutation-fan",
@@ -123,48 +140,40 @@ export const FLAGSHIP_SLUGS = new Set<string>([
   "generalized-conway-infinite-concordance-order",
   "planar-graphs-chorded-six-dp4",
   "ayyer-banerjee-rs-shape-inversions",
-  "tang-wang-sequestration-three-steady-states",
-  "odorney-incidence-even-carry-prim",
-  "sriwongsa-lattes-exceptional-isogeny",
-  "zaremba-seven-exponent-45",
-  // Landmark partial breakthroughs & infinite-family disproofs
   "wyderka-guhne-sector-length-binomial",
   "reiner-saliola-welker-symmetrized-shuffling-commutativity",
-  "warnaar-zudilin-qrious-positivity-unimodality",
-  "willems-malle-brauer-character-squares",
   "nadimpalli-yuen-qac0-pauli",
-  "fradelizi-marsiglietti-eventual-concavity",
-  "andruskiewitsch-post-nichols-noetherian",
-  "kazarin-sangroniz-coprime-classes",
-  "chapuy-brownian-voronoi-dirichlet",
-  "milojevic-sudakov-weighted-bernoulli",
-  "heilbronn-square-eleven-upper-bound",
-  "reading-cluster-scattering-mutation-fan",
-  "kuehnel-spreer-hopf-cyclic-polytope",
-  "andrews-omega-mock-theta-periodicity",
-  "chen-larson-strata-tautological-relations",
-  "cassaigne-smooth-words-bispecial",
-  "odd-conjugacy-class-counts-through-100000001",
-  "centrally-symmetric-four-polytope-edges",
-  "plane-thrackle-edge-bound-1991-1602",
   "songsuwan-node-kayles-counterexample",
-  "sendov-critical-gap-world-record",
   "chen-zwicker-ef1-unbounded",
   "bunkbed-w4-minor-free-planar-records",
   "hard-core-complex-zero-free-records",
   "one-third-two-thirds-height3-thresholds",
 ]);
 
-/** Narrower full resolutions kept in Standard rather than Flagship. */
-export const STANDARD_A_SLUGS = new Set<string>([
+/** Clean focused single-paper specialist conjectures kept in Standard. */
+export const STANDARD_SLUGS = new Set<string>([
+  "behrend-fischer-gangl-gog-magog-pentagons",
+  "kanakubo-crystal-monomial-polyhedral",
+  "galuppi-tensor-eigenvalue-multiplicity",
+  "moreto-picky-elements-mckay",
+  "letellier-nam-unipotent-tensor-square",
+  "capset-f3-7-upper-bound-284",
   "binary-deletion-intersection",
+  "mub6-heron-rotation-positivstellensatz",
+  "log-rank-column-quadratic-boolean",
+  "rota-basis-explicit-packing",
 ]);
 
 /**
- * Superseded earlier standalone siblings or narrow finite-range records
- * that belong in Note rather than cluttering Standard/Flagship views.
+ * Compact notes, superseded stepping stones, and narrow finite-range records
+ * that belong in Note rather than crowding Flagship or Standard views.
  */
-export const NOTE_B_SLUGS = new Set<string>([
+export const NOTE_SLUGS = new Set<string>([
+  // Superseded stepping stones
+  "union-closed-resampling-03905",
+  "chiribella-real-ipt-squared",
+  "pfr-bounded-torsion-exponents",
+  // Prior superseded siblings & finite-range notes
   "generalized-conway-nonzero-twists",
   "generalized-conway-r3-infinite-concordance-order",
   "generalized-conway-r3-infinite-concordance-order-v2",
@@ -193,6 +202,11 @@ export const NOTE_B_SLUGS = new Set<string>([
 
 /** Zero-sorry Lean 4 formalizations bundled in solved-problems/research/<slug>/verify/lean4/. */
 export const LEAN4_VERIFIED_SLUGS = new Set<string>([
+  "pfr-optimal-log-torsion",
+  "union-closed-labelled-040111",
+  "ppt2-ipt2-dim10-single-channel",
+  "bunkbed-exact-counterexamples-54v",
+  "pptk-unbounded-eb-index",
   "berestycki-romik-percolation-dyadic",
   "csirmaz-ingleton-region-erasure",
   "moreto-picky-elements-mckay",
@@ -268,6 +282,9 @@ export const TRI_FAMILY_AUDITED_SLUGS = new Set<string>([
 
 /** Curated scientific domain assignments (with automatic MSC fallback below). */
 export const PHYSICS_SLUGS = new Set<string>([
+  "ppt2-ipt2-dim10-single-channel",
+  "pptk-unbounded-eb-index",
+  "complex-chsh-all-n",
   "hagendorf-fendley-eight-vertex-susy",
   "crampe-vinet-zaimi-askey-wilson-centralizer",
   "crampe-frappat-vinet-bannai-ito-osp12-centralizer",
@@ -289,6 +306,7 @@ export const PHYSICS_SLUGS = new Set<string>([
 ]);
 
 export const BIOLOGY_SLUGS = new Set<string>([
+  "evo-moran-sharp-asymptotics",
   "conradi-obatake-shiu-tang-erk-three-steady-states",
   "feliu-helmer-fewnomial-crnt-three",
   "tang-wang-sequestration-three-steady-states",
@@ -334,7 +352,8 @@ export type ImpactClassifiable = {
   domain?: ResearchDomain;
   subject_area?: string;
   subject?: string;
-  impact_tier?: ImpactTier;
+  impact?: ImpactLevel;
+  selectedHighlight?: boolean;
   importance_tier?: ProofClassification["importance_tier"];
   scope?: ProofClassification["scope"];
   result_type?: ProofClassification["result_type"];
@@ -342,6 +361,12 @@ export type ImpactClassifiable = {
   compendiumCitation?: string;
   isLegacyRelease?: boolean;
 };
+
+export function isSelectedHighlight(entry: Pick<ImpactClassifiable, "slug" | "result" | "selectedHighlight">): boolean {
+  if (entry.selectedHighlight) return true;
+  const key = entry.slug ?? entry.result ?? "";
+  return Boolean(key && SELECTED_HIGHLIGHT_SLUGS.has(key));
+}
 
 export function classifyDomain(entry: Pick<ImpactClassifiable, "slug" | "result" | "domain" | "subject_area" | "subject">): ResearchDomain {
   if (entry.domain) return entry.domain;
@@ -351,10 +376,10 @@ export function classifyDomain(entry: Pick<ImpactClassifiable, "slug" | "result"
   if (key && CS_SLUGS.has(key)) return "cs";
   const area = (entry.subject_area ?? "").trim();
   const combined = `${area} ${entry.subject ?? ""}`.toLowerCase();
-  if (/^92\b/.test(area) || /\b(?:biology|chemical reaction network|biochem|epidemiol|ecolog)/.test(combined)) {
+  if (/^92\b/.test(area) || /\b(?:biology|chemical reaction network|biochem|epidemiol|ecolog|evolutionary graph)/.test(combined)) {
     return "biology";
   }
-  if (/^(?:70|74|76|78|80|81|82|83|85)\b/.test(area) || /\b(?:statistical mechanics|quantum spin|integrable systems|temperley|askey-wilson|physics)\b/.test(combined)) {
+  if (/^(?:70|74|76|78|80|81|82|83|85)\b/.test(area) || /\b(?:statistical mechanics|quantum|integrable systems|temperley|askey-wilson|physics)\b/.test(combined)) {
     return "physics";
   }
   if (/^(?:68|94)\b/.test(area) || /\b(?:computer science|information theory|coding theory|automata theory|computational complexity|quantum circuit)\b/.test(combined)) {
@@ -363,19 +388,17 @@ export function classifyDomain(entry: Pick<ImpactClassifiable, "slug" | "result"
   return "math";
 }
 
-export function classifyImpact(entry: ImpactClassifiable): ImpactTier {
-  if (entry.impact_tier) return entry.impact_tier;
+export function classifyImpact(entry: ImpactClassifiable): ImpactLevel {
+  if (entry.impact) return entry.impact;
   const key = entry.slug ?? entry.result ?? "";
   if (key && MAJOR_SLUGS.has(key)) return "major";
-  if (key && MAJOR_WHEN_FULL_SLUGS.has(key) && entry.scope === "full") return "major";
+  if (key && NOTE_SLUGS.has(key)) return "note";
+  if (key && STANDARD_SLUGS.has(key)) return "standard";
   if (key && FLAGSHIP_SLUGS.has(key)) return "flagship";
   if (entry.compendiumCitation) return "note";
   if (entry.scope === "degenerate" || entry.scope === "supporting") return "note";
-  if (entry.importance_tier === "A") {
-    return key && STANDARD_A_SLUGS.has(key) ? "standard" : "flagship";
-  }
+  if (entry.importance_tier === "A") return "flagship";
   if (entry.importance_tier === "C" || entry.importance_tier === "D") return "note";
-  if (key && NOTE_B_SLUGS.has(key)) return "note";
   if (entry.isLegacyRelease) return "note";
   if (entry.importance_tier === "B") return "standard";
   return "note";
@@ -387,13 +410,17 @@ export function classifyOutcome(entry: Pick<ImpactClassifiable, "scope" | "resul
   return "partial_progress";
 }
 
-export function classifyVerification(entry: Pick<ImpactClassifiable, "slug" | "result" | "assurance">): VerificationTier {
+export function classifyVerification(entry: Pick<ImpactClassifiable, "slug" | "result" | "assurance">): VerificationLevel {
   const key = entry.slug ?? entry.result ?? "";
   if (entry.assurance === "lean_full" || (key && LEAN4_VERIFIED_SLUGS.has(key))) return "lean4";
   if (key && TRI_FAMILY_AUDITED_SLUGS.has(key)) return "tri_family";
   return "cross_family";
 }
 
-export function impactRank(tier: ImpactTier): number {
-  return impactOrder[tier];
+export function impactRank(level: ImpactLevel): number {
+  return impactOrder[level];
+}
+
+export function verificationRank(level: VerificationLevel): number {
+  return verificationOrder[level];
 }

@@ -13,7 +13,9 @@ import {
   classifyVerification,
   domainLabels,
   impactLabels,
+  isSelectedHighlight,
   outcomeLabels,
+  selectedHighlightLabel,
   verificationLabels,
 } from "./research-impact";
 import { researchPaperPath, researchPapers } from "./research-papers";
@@ -39,10 +41,15 @@ export async function getResearchDirectoryData() {
       subject_area: row.subject_area,
       subject: row.subject,
     });
+    const selectedHighlight = isSelectedHighlight({
+      slug,
+      result,
+      selectedHighlight: isPaper ? row.selectedHighlight : undefined,
+    });
     const impact = classifyImpact({
       slug,
       result,
-      impact_tier: "impact_tier" in row ? row.impact_tier : undefined,
+      impact: "impact" in row ? row.impact : undefined,
       importance_tier: row.importance_tier,
       scope: row.scope,
       result_type: row.result_type,
@@ -51,13 +58,14 @@ export async function getResearchDirectoryData() {
       isLegacyRelease: !isPaper,
     });
     const outcome = classifyOutcome({ scope: row.scope, result_type: row.result_type });
-    const verificationTier = classifyVerification({ slug, result, assurance: row.assurance });
+    const verification = classifyVerification({ slug, result, assurance: row.assurance });
 
     searchIndex[path] = searchable([
       row.title, row.importance_reason, row.subject, row.subject_area, row.summary,
       row.claim_note, row.keywords, row.doi,
+      selectedHighlight ? selectedHighlightLabel : undefined,
       domain, domainLabels[domain],
-      impact, impactLabels[impact], outcome, outcomeLabels[outcome], verificationTier, verificationLabels[verificationTier],
+      impact, impactLabels[impact], outcome, outcomeLabels[outcome], verification, verificationLabels[verification],
       ...(isPaper ? [row.slug] : [row.result, row.what_this_settles, row.explainer]),
     ].filter(Boolean).join(" "));
 
@@ -68,9 +76,9 @@ export async function getResearchDirectoryData() {
       published_at: row.published_at,
       domain,
       impact,
+      ...(selectedHighlight ? { selectedHighlight: true } : {}),
       outcome,
-      verificationTier,
-      ...(row.importance_tier !== undefined ? { tier: row.importance_tier } : {}),
+      verification,
       ...(row.source !== undefined ? { source: row.source } : {}),
       ...(row.subject !== undefined ? { subject: row.subject } : {}),
       ...(row.subject_area !== undefined ? { subject_area: row.subject_area } : {}),
@@ -96,8 +104,7 @@ export async function getResearchDirectoryData() {
         isLegacyRelease: true,
       }),
       outcome: "partial_progress",
-      verificationTier: "lean4",
-      tier: row.importance_tier,
+      verification: "lean4",
       source: row.source,
       problem_status: row.problem_status,
       proof_status: row.proof_status,

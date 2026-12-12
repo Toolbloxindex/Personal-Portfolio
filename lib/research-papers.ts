@@ -2,9 +2,10 @@ import { publicationTime, validateShortDescription } from "./research-entry";
 import type { ProofClassification } from "./proof-catalogue";
 
 export type ResearchPaper = Pick<ProofClassification,
-  "importance_tier" | "importance_reason" | "status_before" | "source" | "source_url" | "result_type" |
+  "importance_reason" | "status_before" | "source" | "source_url" | "result_type" |
   "scope" | "assurance" | "subject_area" | "subject"
-> & {
+> & Partial<Pick<ProofClassification, "importance_tier" | "domain" | "impact">> & {
+  selectedHighlight?: boolean;
   slug: string;
   title: string;
   date: string;
@@ -31,6 +32,598 @@ export type ResearchPaper = Pick<ProofClassification,
 };
 
 const papers: ResearchPaper[] = [
+  {
+    "slug": "complex-chsh-all-n",
+    "title": "Exact Quantum Bounds for Complex Root-of-Unity CHSH for All N >= 2",
+    "date": "2026-12-12",
+    "published_at": "2026-12-12T12:18:07.546235Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25123831",
+    "pdfUrl": "https://zenodo.org/records/25123831/files/complex-chsh-all-n.pdf?download=1",
+    "domain": "physics",
+    "impact": "flagship",
+    "summary": "Determines the exact quantum maximum beta_N of the complex root-of-unity CHSH functional for every integer N >= 2 across tensor-product, spatial, and commuting-operator models, resolving all four open problems of Van den Berg (2026).",
+    "short_description": "Exact sum-of-squares and quaternion realizations determine the quantum maximum of complex root-of-unity CHSH across every integer N at least two.",
+    "theorem": "For every integer $N \\ge 2$, the finite-dimensional tensor-product ($C_q$), spatial ($C_{qs}$), and commuting-operator ($C_{qc}$) quantum maxima of the complex root-of-unity CHSH functional $|S| = |E_{00} + E_{01} + E_{10} - E_{11}|$ coincide with exact common value $\\beta_N = \\sqrt{7}$ for $N = 3$, $\\beta_N = (2 + \\sqrt{5} + 5\\sqrt{2})/4$ for $N = 5$, and $\\beta_N = 2\\sqrt{2}$ for every even $N \\ge 2$ and every odd $N \\ge 7$, attained on maximally entangled states in local dimensions $2, 3, 2$, and $2N$ respectively. This settles all four open problems (i) through (iv) of Van den Berg (2026), proves Conjecture 10 ($\\beta_3 = \\sqrt{7}$), classifies all optimal boundary contact points on $|S| = \\beta_N$ for $N = 3$ ($12$ points: $6$ local and $6$ strictly nonlocal two-qutrit points) and $N = 5$ ($5$ strictly nonlocal two-qubit points), and proves a degree-one rational SOS obstruction at $N = 3$ via an explicit integer dual separator evaluating to $-131472 < 0$.",
+    "claim_note": "Verified end-to-end with zero floating-point arithmetic by standalone standard-library script verify_complex_chsh.py (92 strictly positive leading principal minors across five ternary SOS sectors, 337 ordered group-algebra words over Q(sqrt(2), sqrt(5)), 4-corner rational remainder bounds, exact Galois kernels, integer dual separator -131472, and seven-factor unit quaternion realizations) and independent cross-family adversarial auditing. Independent human specialist peer review and Lean 4 formalization remain pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with construction discovery, noncommutative SOS certification, quaternion polynomial factorization, Galois kernel analysis, exposition, and zero-float verification scripting. Every algebraic identity, Sylvester minor check, remainder bound, dual separator, and strategy realization is verified without floating-point arithmetic by verify_complex_chsh.py. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/complex-chsh-all-n",
+    "source": "literature",
+    "source_url": "https://doi.org/10.5281/zenodo.24983330",
+    "sourceCredit": "Gert Van den Berg, Zenodo preprints 10.5281/zenodo.24624933 and 10.5281/zenodo.24983330 (2026), Conjecture 10 and Open Problems (i) to (iv); J. F. Clauser, M. A. Horne, A. Shimony, and R. A. Holt, Phys. Rev. Lett. 23 (1969), 880-884",
+    "result_type": "proof_of_conjecture",
+    "assurance": "exact_computation",
+    "subject_area": "81 Quantum theory",
+    "subject": "Quantum nonlocality and Bell inequalities",
+    "importance_reason": "Completely classifies the exact quantum maximum beta_N of complex root-of-unity CHSH for every integer N >= 2 across C_q, C_qs, and C_qc, settling all four open problems of Van den Berg (2026) and characterizing all boundary contact points and SOS degree obstructions.",
+    "scope": "full",
+    "status_before": "open_problem",
+    "remainsOpen": "All four open problems (i) through (iv) of Van den Berg (2026) and the exact quantum maximum beta_N for every N >= 2 are fully resolved. Determining the minimum local dimension below 2N for achieving 2 sqrt(2) at odd N >= 7 and full self-testing rigidity at N = 3 and N = 5 remain open directions.",
+    "proofSource": "paper.tex",
+    "keywords": "Bell inequalities, CHSH inequality, root-of-unity correlations, Tsirelson bound, noncommutative sum of squares, quaternion factorization, commuting-operator correlations, quantum nonlocality",
+    "references": [
+      {
+        "label": "Van den Berg (2026), Complex root-of-unity CHSH open problems (v2)",
+        "url": "https://doi.org/10.5281/zenodo.24983330"
+      },
+      {
+        "label": "Van den Berg (2026), Complex root-of-unity CHSH Conjecture 10",
+        "url": "https://doi.org/10.5281/zenodo.24624933"
+      },
+      {
+        "label": "Clauser, Horne, Shimony, and Holt (1969), Proposed experiment to test local hidden-variable theories, Phys. Rev. Lett. 23, 880-884",
+        "url": "https://doi.org/10.1103/PhysRevLett.23.880"
+      },
+      {
+        "label": "Cui, Mehta, Mousavi, and Nezhadi (2019), A generalization of CHSH and the algebraic structure of optimal strategies",
+        "url": "https://arxiv.org/abs/1911.01593"
+      },
+      {
+        "label": "Navascues, Pironio, and Acin (2008), A convergent hierarchy of semidefinite programs characterizing the set of quantum correlations, New J. Phys. 10, 073013",
+        "url": "https://doi.org/10.1088/1367-2630/10/7/073013"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25123831/files/complex-chsh-all-n-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25123831/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "evo-moran-sharp-asymptotics",
+    "title": "Sharp Asymptotics of Minimum Fixation Probability and Optimal Amplification Speed in Evolutionary Graph Theory",
+    "date": "2026-12-12",
+    "published_at": "2026-12-12T10:21:55.057991Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25120528",
+    "pdfUrl": "https://zenodo.org/records/25120528/files/evo-moran-sharp-asymptotics.pdf?download=1",
+    "domain": "biology",
+    "impact": "major",
+    "selectedHighlight": true,
+    "summary": "Establishes the exact sharp asymptotic order p_n(r) = Theta_r((sqrt(log n)/n) exp(2 sqrt(I_r log n))) for minimum Moran fixation probability on undirected graphs and the matching optimal speed and sparsity trade-off A_G, F_G = Theta_r(n log n / eps^2) for strong amplifiers.",
+    "short_description": "Establishes the exact sharp asymptotic order of minimum fixation probability on undirected graphs and the matching optimal speed and sparsity trade-off for strong amplifiers.",
+    "theorem": "For the birth-first Moran process (Bd) with uniform initialization and fixed beneficial mutant fitness $r > 1$ over all simple connected undirected unweighted graphs on $n$ vertices: (1) the minimum fixation probability satisfies $p_n(r) = \\Theta_r\\!((\\sqrt{\\log n}/n)\\exp(2\\sqrt{I_r \\log n}))$ with exact constant $I_r = \\log A_r(0) + \\tfrac{1}{2}\\int_0^1 \\log A_r(x)\\,dx$ and $A_r(x) = u + \\sqrt{u^2 - 1}$, $u = r - (r - 1/r)x/2$, closing the gap between $n^{-1}\\exp(c_r(\\log n)^{1/3})$ and $O_r(n^{-1/2})$, alongside optimal edge count $\\Theta(n^{1+\\alpha})$ for prescribed powers $n^{-\\alpha}$, an explicit fitness-independent $n^{-1+o(1)}$ sequence, and sharp two-fitness rigidity $I_{r,R} > I_r$; (2) for strong amplifiers with extinction probability $\\varepsilon = 1 - \\rho_G(r)$ bounded away from $1$, mean absorption time $A_G$ and conditional fixation time $F_G$ satisfy $A_G, F_G = \\Omega_r(n\\log n / \\varepsilon^2)$, matched across the full attainable range $b^2(b+3) \\le n$ by an explicit fitness-independent simple unweighted family attaining $\\varepsilon = \\Theta_r(1/b)$, $A_G, F_G = \\Theta_r(n b^2 \\log n)$, and $|E| = \\Theta(nb)$ (reaching $\\Theta_r(n^{5/3}\\log n)$ at $\\varepsilon = \\Theta_r(n^{-1/3})$); and (3) exact all-order depth-two bounds, weak-selection limits, and rational certificates across $20 \\le n \\le 500$.",
+    "claim_note": "Verified end-to-end with zero floating-point arithmetic by standalone standard-library script verify_evo_moran.py (reproducing certificates.csv and amplifier_certificates.csv across all orders 20 <= n <= 500 bit-for-bit) and independent cross-family adversarial auditing. Independent human specialist peer review and formalization in a proof assistant remain pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with variational discovery, suppressor and strong-amplifier graph constructions, absorption-time lower and upper bounds, exposition, and zero-float verification scripting. Every finite algebraic identity, Markov kernel check, exact linear system, polynomial interval sign certificate, and rational enclosure is verified independently by verify_evo_moran.py. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/evo-moran-sharp-asymptotics",
+    "source": "literature",
+    "source_url": "https://doi.org/10.1002/rsa.20890",
+    "sourceCredit": "L. A. Goldberg, J. Lapinskas, and D. Richerby, Phase transitions of the Moran process and algorithmic consequences, Random Structures Algorithms 56(3) (2020), 597-647; J. Tkadlec, A. Pavlogiannis, K. Chatterjee, and M. A. Nowak, Nature Commun. 12 (2021), 4009",
+    "result_type": "proof_of_conjecture",
+    "assurance": "exact_computation",
+    "subject_area": "92 Biology and other natural sciences",
+    "subject": "Evolutionary graph theory and Moran dynamics",
+    "importance_reason": "Settles the exact sharp asymptotic order of minimum fixation probability on undirected unweighted graphs (identifying both the variational constant I_r and the sqrt(log n) prefactor) and proves the matching optimal speed and sparsity trade-off across the full attainable range of strong amplifiers.",
+    "scope": "full",
+    "status_before": "open_problem",
+    "remainsOpen": "Both the sharp asymptotic order of minimum undirected fixation probability and the optimal strong-amplifier speed and sparsity trade-off are settled up to fitness-dependent constants. Determining exact leading constants and extending the variational characterization to general weighted or directed graph families remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "evolutionary graph theory, Moran process, fixation probability, suppressors of selection, strong amplifiers of selection, absorption time, exact rational certificates",
+    "references": [
+      {
+        "label": "Goldberg, Lapinskas, and Richerby (2020), Phase transitions of the Moran process and algorithmic consequences, Random Structures Algorithms 56(3), 597-647",
+        "url": "https://doi.org/10.1002/rsa.20890"
+      },
+      {
+        "label": "Tkadlec, Pavlogiannis, Chatterjee, and Nowak (2021), Fast and strong amplifiers of natural selection, Nature Commun. 12, 4009",
+        "url": "https://doi.org/10.1038/s41467-021-24271-w"
+      },
+      {
+        "label": "Goldberg, Lapinskas, Lengler, Meier, Panagiotou, and Pfister (2019), Asymptotically optimal amplifiers for the Moran process, Theor. Comput. Sci. 758, 73-93",
+        "url": "https://doi.org/10.1016/j.tcs.2018.08.005"
+      },
+      {
+        "label": "Tkadlec, Pavlogiannis, Chatterjee, and Nowak (2020), Limits on amplifiers of natural selection under death-Birth updating, PLOS Comput. Biol. 16(1), e1007494",
+        "url": "https://doi.org/10.1371/journal.pcbi.1007494"
+      },
+      {
+        "label": "Diaz, Goldberg, Richerby, and Serna (2014), Absorption time of the Moran process",
+        "url": "https://arxiv.org/abs/1311.7631"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources, figures, CSV certificates, and verification suite",
+        "url": "https://zenodo.org/records/25120528/files/evo-moran-sharp-asymptotics-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25120528/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "pptk-unbounded-eb-index",
+    "title": "Disproof of the PPT^3 Conjecture and Unbounded Entanglement-Breaking Indices for Finite-Dimensional IPT Quantum Channels",
+    "date": "2026-12-12",
+    "published_at": "2026-12-12T09:26:57.767920Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25118710",
+    "pdfUrl": "https://zenodo.org/records/25118710/files/pptk-unbounded-eb-index.pdf?download=1",
+    "domain": "physics",
+    "impact": "major",
+    "selectedHighlight": true,
+    "summary": "Unconditionally disproves complex and real PPT^3 and IPT^3 and constructs purely rational unital strictly positive definite IPT channels attaining exact entanglement-breaking index k + 1 for every k >= 3, verified end-to-end in Lean 4.",
+    "short_description": "Pure-kernel Lean 4 proofs disprove the complex and real PPT-cubed conjectures and construct rational unital IPT channels with unbounded entanglement-breaking index k plus one.",
+    "theorem": "We unconditionally disprove both the complex and real $\\mathrm{PPT}^3$ and $\\mathrm{IPT}^3$ conjectures and prove that no dimension-independent upper bound exists on the entanglement-breaking index of finite-dimensional IPT (and hence PPT) quantum channels. Specifically: (1) an explicit finite-dimensional trace-preserving IPT channel $\\Phi$ (and its $1280$-bit purely rational version $\\Phi'$ in the same dimension) satisfies $\\operatorname{Tr}(W J(\\Phi^3)) = -1$ against an explicit complex-block-positive Hermitian witness while $\\Phi^4$ collapses to a pure state (exact index $4$ over both $\\mathbb{C}$ and $\\mathbb{R}$); (2) for every integer $k \\ge 3$, a qubit-initialized purely rational induction constructs a single trace-preserving unital IPT channel $\\Theta_k$ with strictly positive definite Choi matrix $J(\\Theta_k) \\succ 0$ whose $k$-th power is entangled over both $\\mathbb{C}$ and $\\mathbb{R}$ and whose $(k+1)$-th power is entanglement breaking (exact entanglement-breaking index $k + 1$ over both fields); and (3) every real IPT channel in dimension $d \\ge 2$ satisfies the fixed-dimension upper bound $n_{\\mathrm{EB}}(\\Phi) \\le d - 1$, alongside range-criterion compression obstructions for the dimension-$10$ exterior-square seed.",
+    "claim_note": "Formally verified end-to-end in pure-kernel Lean 4.33.1 against Mathlib (PPTkUnbounded, 3,290 library lines across 32 files, zero sorry, zero native_decide, zero warnings under -DwarningAsError=true and autoImplicit = false, 14/14 audited declarations strictly [propext, Classical.choice, Quot.sound], commit 315c64f, with 43-line STATEMENT_CHECK.md): proves simultaneous_index, ppt3_disproved_real, ppt3_disproved_complex, pptk_unbounded_index_real, pptk_unbounded_index_complex, unital_posdef_unbounded_index, and no_uniform_eb_bound symbolically without generated tables. Also corroborated by standalone zero-float verifier verify_ppt3_deep.py (--dense checking all 100,000,000 two-slot superoperator entries). Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with construction discovery, inductive proof architecture, exposition, zero-float verification scripting, and complete end-to-end symbolic Lean 4.33.1 formalization (PPTkUnbounded, 3,290 library lines across 32 files, zero sorry, 14/14 standard axioms). Independent cross-family adversarial review, verify_ppt3_deep.py, and Lean 4 kernel checking verified every main theorem. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/pptk-unbounded-eb-index",
+    "source": "literature",
+    "source_url": "https://doi.org/10.1007/s00023-019-00774-7",
+    "sourceCredit": "M. Christandl, PPT square conjecture, BIRS Workshop (2012); M. Christandl, A. Muller-Hermes, and M. M. Wolf, Ann. Henri Poincare 20 (2019), 2295-2322; G. Chiribella, K. R. Davidson, V. I. Paulsen, and M. Rahaman, Ann. Henri Poincare 24 (2023), 4139-4168",
+    "result_type": "disproof_counterexample",
+    "assurance": "lean_full",
+    "subject_area": "81 Quantum theory",
+    "subject": "Quantum channels and entanglement breaking",
+    "importance_reason": "Unconditionally disproves complex and real PPT^3 and IPT^3 and resolves the unbounded entanglement-breaking index problem for finite-dimensional IPT and PPT quantum channels over both R and C, backed by an end-to-end symbolic Lean 4.33.1 formalization.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "Complex and real PPT^k and IPT^k are disproved for every k >= 3 with unbounded entanglement-breaking index k + 1. Determining the minimal local dimension d(k) needed to realize entanglement-breaking index k + 1 and settling Christandl's PPT^2 conjecture in low dimensions 4 <= d <= 9 remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "PPT squared conjecture, PPT cubed conjecture, IPT channels, entanglement-breaking index, quantum channels, bound entanglement, Choi matrix, Lean 4",
+    "references": [
+      {
+        "label": "Christandl, Muller-Hermes, and Wolf (2019), When do composed maps become entanglement breaking?, Ann. Henri Poincare 20, 2295-2322",
+        "url": "https://doi.org/10.1007/s00023-019-00774-7"
+      },
+      {
+        "label": "Chiribella, Davidson, Paulsen, and Rahaman (2023), Positive maps and entanglement in real Hilbert spaces, Ann. Henri Poincare 24, 4139-4168",
+        "url": "https://arxiv.org/abs/2207.02510"
+      },
+      {
+        "label": "Correia (2026), A Rational IPT Quantum Channel in Dimension 10 with Entanglement-Breaking Index Three over Both Real and Complex Scalars",
+        "url": "https://doi.org/10.5281/zenodo.25113569"
+      },
+      {
+        "label": "Correia (2026), An Unconditional Dimension-14 Counterexample to the Real and Complex IPT-Squared Conjecture (v2.0)",
+        "url": "https://doi.org/10.5281/zenodo.25091375"
+      },
+      {
+        "label": "Chen, Yang, and Tang (2019), Positive-partial-transpose channel has entanglement-breaking square in dimension three, Phys. Rev. A 99, 012337",
+        "url": "https://doi.org/10.1103/PhysRevA.99.012337"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25118710/files/pptk-unbounded-eb-index-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Lean 4 verification",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/pptk-unbounded-eb-index/verify/lean4"
+      },
+      {
+        "label": "Statement check",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/pptk-unbounded-eb-index/verify/lean4/STATEMENT_CHECK.md"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25118710/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "bunkbed-exact-counterexamples-54v",
+    "title": "Exact Uniform Counterexamples to the Bunkbed Conjecture on 54 Vertices, 57 Planar Vertices, and 397 Vertices with Random Posts",
+    "date": "2026-12-12",
+    "published_at": "2026-12-12T06:45:05.534316Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25114707",
+    "pdfUrl": "https://zenodo.org/records/25114707/files/bunkbed-exact-counterexamples-54v.pdf?download=1",
+    "domain": "math",
+    "impact": "major",
+    "selectedHighlight": true,
+    "summary": "Certifies exact uniform p = 1/2 counterexamples to Kasteleyn's bunkbed conjecture on 54 vertices (H54), 57 planar vertices (P57, with 76-face sphere and straight-line R^2 embeddings), and 397 all-random-post vertices (U397), with H54 and P57 verified end-to-end in Lean 4.",
+    "short_description": "Pure-kernel Lean 4 proofs and zero-float exact transfer certificates establish uniform p = 1/2 bunkbed counterexamples on 54 vertices, 57 planar vertices, and 397 random-post vertices.",
+    "theorem": "With zero floating-point arithmetic and zero Monte Carlo sampling, we establish exact uniform-$1/2$ simple-graph counterexamples to Kasteleyn's bunkbed conjecture across all three benchmark categories: (1) the fixed-post witness `H54` ($54$ vertices, $130$ edges, $3$ fixed posts, nonplanar $K_{3,3}$ subdivision) with exact reduced gap $-44048346544912417043202761606423595644343 / 2^{260} < 0$; (2) the fixed-post planar witness `P57` ($57$ vertices, $131$ edges, $3$ fixed posts, certified by both a $76$-face cellular sphere rotation system with $57 - 131 + 76 = 2$ and an explicit crossing-free straight-line drawing in $\\mathbb{R}^2$) with exact reduced gap $-188535583004119652535772314039030761360823 / 2^{262} < 0$; (3) sparser witnesses `H54s` ($54$v, $129$e, $p = 7/13$) and planar `P57s` ($57$v, $130$e, $p = 7/13$) with exact polynomial root brackets, Möbius negative intervals, single-deletion minimality, and random-post positivity for all $0 \\le q < 1$; and (4) the fully unconditioned all-random-post uniform-$1/2$ counterexample `U397` ($397$ vertices, $2{,}831$ edges, all $6{,}059$ horizontal and vertical edges independently open with probability $1/2$) with exact $1{,}686$-digit odd negative numerator over $2^{5788}$, shrinking the $7{,}523$-vertex all-random construction of Gladkov, Pak, and Zimin by a factor of $19$.",
+    "claim_note": "The exact p = 1/2 fixed-post counterexamples H54 and planar P57 (including hProbabilityGap, pProbabilityGap, connectivity, the 76-face combinatorial planar_certificate, and the crossing-free straight-line R^2 embedding Drawing.straight_line) are formally verified end-to-end in pure-kernel Lean 4.33.1 against Mathlib (Bunkbed54v, 1,878 library lines across 23 files, 1,280 Lake jobs, zero sorry, zero native_decide, zero warnings under -DwarningAsError=true, 45/45 audited declarations strictly standard axioms [propext, Classical.choice, Quot.sound] or proper subset, commit 315c64f, with 35-line STATEMENT_CHECK.md). All five graphs including H54s, P57s, and U397 are independently verified with zero floats by verify_bunkbed_tiny.py. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with transfer-matrix search, counterexample discovery, planarity and straight-line embedding certification, cut-vertex hub factorization for U397, exposition, zero-float verification scripting, and complete Lean 4.33.1 formalization of H54 and P57 (Bunkbed54v, 1,878 library lines across 23 files, zero sorry, 45/45 standard axioms). Independent cross-family adversarial review, dual exact algorithms in verify_bunkbed_tiny.py, and Lean 4 kernel checking verified all claims. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/bunkbed-exact-counterexamples-54v",
+    "source": "literature",
+    "source_url": "https://doi.org/10.1073/pnas.2420725122",
+    "sourceCredit": "N. Gladkov, I. Pak, and A. Zimin, The bunkbed conjecture is false, Proc. Natl. Acad. Sci. U.S.A. 122(24) (2025), e2420725122; L. Hollom, Eur. J. Combin. 128 (2025), 104188; M. Nowicki, Zenodo 10.5281/zenodo.24485429 (2026)",
+    "result_type": "disproof_counterexample",
+    "assurance": "lean_full",
+    "subject_area": "60 Probability theory and stochastic processes",
+    "subject": "Percolation and bunkbed graphs",
+    "importance_reason": "Sets dramatic new exact zero-float uniform p = 1/2 counterexample size records across all three bunkbed benchmark categories (54v fixed-post, 57v planar, and 397v all-random-post), with H54 and planar P57 verified end-to-end in pure-kernel Lean 4.33.1.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "Exact uniform p = 1/2 counterexamples are established at 54 vertices (general fixed-post), 57 vertices (planar fixed-post), and 397 vertices (all-random posts). Determining the absolute minimum vertex counts below 54, 57, and 397 remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "bunkbed conjecture, percolation, planar graphs, exact counterexamples, transfer matrix, Mobius inversion, straight-line embedding, Lean 4",
+    "references": [
+      {
+        "label": "Gladkov, Pak, and Zimin (2025), The bunkbed conjecture is false, PNAS 122(24), e2420725122",
+        "url": "https://doi.org/10.1073/pnas.2420725122"
+      },
+      {
+        "label": "Hollom (2025), The bunkbed conjecture is not robust to generalisation, European J. Combin. 128, 104188",
+        "url": "https://doi.org/10.1016/j.ejc.2025.104188"
+      },
+      {
+        "label": "Nowicki (2026), Counterexamples to the Full Random-Cluster Bunkbed Inequality with a 73-Vertex Fair-Bond Witness",
+        "url": "https://doi.org/10.5281/zenodo.24485429"
+      },
+      {
+        "label": "Correia (2026), The Planar Bunkbed Problem: Unconditional Proof for W4-Minor-Free Multigraphs and 25-Vertex Planar Counterexamples",
+        "url": "https://doi.org/10.5281/zenodo.25094755"
+      },
+      {
+        "label": "van den Berg and Kahn (2001), A correlation inequality for connection events in percolation, Ann. Probab. 29(1), 123-126",
+        "url": "https://doi.org/10.1214/aop/1008956324"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25114707/files/bunkbed-exact-counterexamples-54v-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Lean 4 verification",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/bunkbed-exact-counterexamples-54v/verify/lean4"
+      },
+      {
+        "label": "Statement check",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/bunkbed-exact-counterexamples-54v/verify/lean4/STATEMENT_CHECK.md"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25114707/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "ppt2-ipt2-dim10-single-channel",
+    "title": "A Rational IPT Quantum Channel in Dimension 10 with Entanglement-Breaking Index Three over Both Real and Complex Scalars",
+    "date": "2026-12-12",
+    "published_at": "2026-12-12T05:49:14.548005Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25113569",
+    "pdfUrl": "https://zenodo.org/records/25113569/files/ppt2-ipt2-dim10-single-channel.pdf?download=1",
+    "domain": "physics",
+    "impact": "major",
+    "selectedHighlight": true,
+    "summary": "Constructs an explicit single trace-preserving rational real IPT (and complex PPT) quantum channel in dimension d = 10 with strictly positive definite Choi matrix and exact entanglement-breaking index 3 over R and C, verified end-to-end in Lean 4.",
+    "short_description": "A Lean 4 verified single rational trace-preserving IPT quantum channel lowers the PPT-squared and IPT-squared single-channel counterexample record from dimension 14 down to 10.",
+    "theorem": "There exists an explicit single trace-preserving rational quantum channel $\\Phi \\colon M_{10}(\\mathbb{R}) \\to M_{10}(\\mathbb{R})$ (whose complexification acts on $M_{10}(\\mathbb{C})$ with the identical Choi matrix) satisfying: (1) $J(\\Phi) \\succ 0$, $J(\\Phi)^{\\Gamma_1} = J(\\Phi)^{\\Gamma_2} = J(\\Phi)$, and $\\operatorname{Tr}_2 J(\\Phi) = I_{10}$ (full-Choi-rank real IPT and complex PPT quantum channel); (2) an explicit rational symmetric complex-block-positive witness $W \\in M_{100}(\\mathbb{Q})$ satisfies $\\operatorname{Tr}(W J(\\Phi^2)) = -1$, proving unconditionally that $\\Phi^2$ is neither $\\mathbb{C}$-entanglement breaking nor $\\mathbb{R}$-entanglement breaking; and (3) $J(\\Phi^3)$ admits an explicit finite positive rank-one real separable decomposition, so $\\Phi$ has exact entanglement-breaking index $3$ over both $\\mathbb{R}$ and $\\mathbb{C}$. By direct-sum extension, both Christandl's complex $\\mathrm{PPT}^2$ conjecture and the Chiribella-Davidson-Paulsen-Rahaman $\\mathrm{IPT}^2$ conjecture fail in every local dimension $d \\ge 10$, lowering the single-channel record from $14$ down to $10$.",
+    "claim_note": "Formally verified end-to-end in pure-kernel Lean 4.33.1 against Mathlib (PPT2Dim10, 12,325 library lines across 69 files, 2,777 Lake jobs, zero sorry, zero native_decide, zero warnings under -DwarningAsError=true and autoImplicit = false, 60/60 audited declarations strictly [propext, Classical.choice, Quot.sound], commit 315c64f, with 40-line STATEMENT_CHECK.md): proves dimension_ten, pairing_rational, cube_rank_one, eb_index_real/complex, and operational_index_real/complex. Also corroborated by standalone zero-float verifier verify_quantum_ppt.py (8,008 + 11,440 Bareiss minors, 3,375 masked triples, 10,000 exact cube residual bounds). Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with construction discovery, block-symmetrized Kraus lifting, Bareiss minor and witness certification, cube separability decomposition, exposition, zero-float verification scripting, and complete Lean 4.33.1 formalization (PPT2Dim10, 12,325 library lines across 69 files, zero sorry, 60/60 standard axioms). Independent cross-family adversarial review, verify_quantum_ppt.py, and Lean 4 kernel checking verified all claims. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/ppt2-ipt2-dim10-single-channel",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2207.02510",
+    "sourceCredit": "M. Christandl, PPT square conjecture, BIRS Workshop (2012); G. Chiribella, K. R. Davidson, V. I. Paulsen, and M. Rahaman, Ann. Henri Poincare 24 (2023), 4139-4168, Conjecture 9.7",
+    "result_type": "construction",
+    "assurance": "lean_full",
+    "subject_area": "81 Quantum theory",
+    "subject": "Quantum channels and entanglement breaking",
+    "importance_reason": "Lowers the smallest known single-channel counterexample dimension for both Christandl's PPT^2 and CDPR's IPT^2 conjectures from 14 down to d = 10 using a single strictly positive definite rational channel with exact entanglement-breaking index 3 over both R and C, verified end-to-end in Lean 4.33.1.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "Both complex PPT^2 and real/complex IPT^2 fail for single channels in every local dimension d >= 10 (and are known to hold in dimension d <= 3). Deciding single-channel PPT^2 and IPT^2 in intermediate dimensions 4 <= d <= 9 remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "PPT squared conjecture, IPT channels, dimension 10, rational quantum channel, entanglement witness, entanglement-breaking index, Choi matrix, Lean 4",
+    "references": [
+      {
+        "label": "Chiribella, Davidson, Paulsen, and Rahaman (2023), Positive maps and entanglement in real Hilbert spaces, Ann. Henri Poincare 24, 4139-4168",
+        "url": "https://arxiv.org/abs/2207.02510"
+      },
+      {
+        "label": "Christandl, Muller-Hermes, and Wolf (2019), When do composed maps become entanglement breaking?, Ann. Henri Poincare 20, 2295-2322",
+        "url": "https://doi.org/10.1007/s00023-019-00774-7"
+      },
+      {
+        "label": "Correia (2026), An Unconditional Dimension-14 Counterexample to the Real and Complex IPT-Squared Conjecture (v2.0)",
+        "url": "https://doi.org/10.5281/zenodo.25091375"
+      },
+      {
+        "label": "Correia (2026), Disproof of the PPT^3 Conjecture and Unbounded Entanglement-Breaking Indices for Finite-Dimensional IPT Quantum Channels",
+        "url": "https://doi.org/10.5281/zenodo.25118710"
+      },
+      {
+        "label": "Chen, Yang, and Tang (2019), Positive-partial-transpose channel has entanglement-breaking square in dimension three, Phys. Rev. A 99, 012337",
+        "url": "https://doi.org/10.1103/PhysRevA.99.012337"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25113569/files/ppt2-ipt2-dim10-single-channel-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Lean 4 verification",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/ppt2-ipt2-dim10-single-channel/verify/lean4"
+      },
+      {
+        "label": "Statement check",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/ppt2-ipt2-dim10-single-channel/verify/lean4/STATEMENT_CHECK.md"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25113569/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "union-closed-labelled-040111",
+    "title": "Breaking the Two-Fifths Barrier for Frankl's Union-Closed Sets Conjecture via Resampled Labelled Unions and Four-Indicator Divergence Certificates",
+    "date": "2026-12-12",
+    "published_at": "2026-12-12T05:45:12.000000Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25113498",
+    "pdfUrl": "https://zenodo.org/records/25113498/files/union-closed-labelled-040111.pdf?download=1",
+    "domain": "math",
+    "impact": "major",
+    "selectedHighlight": true,
+    "summary": "Proves the first rigorous universal lower bound strictly exceeding 2/5 = 0.40 for Frankl's 1979 union-closed sets conjecture (40111/100000 = 0.40111), verified end-to-end in pure-kernel Lean 4.",
+    "short_description": "Pure-kernel Lean 4 proofs establish the first rigorous universal lower bound exceeding two-fifths for Frankl's union-closed sets conjecture at 0.40111.",
+    "theorem": "Every finite union-closed family $\\mathcal{F}$ of distinct finite sets with nonempty union contains an element belonging to strictly more than $40111/100000 = 0.40111$ of its members, breaking the $2/5 = 0.40$ barrier for Frankl's 1979 union-closed sets conjecture (improving prior bounds $0.3905$, $0.3888$, $0.3850905$, $0.382885$, and $(3 - \\sqrt{5})/2 \\approx 0.38197$). For independent binary words $X, Y$ on finitely many coordinates with coordinatewise union $Z = X \\cup Y$, shared one-copy auxiliary coordinate labels $L$, two conditionally independent ordered decompositions $P^1, P^2$ given $(Z, L)$, and arm-choice unions $U_{jk} = P^{1,j} \\cup P^{2,k}$, we prove that $\\Pr(X_i = 0) \\ge 59889/100000$ for all $i$ implies $(3/7) H(Z) + (4/7) \\bar{H}(U) \\ge (1 + 10^{-7}) H(X)$, discharging the full posterior continuum via a four-indicator Shearer divergence theorem at $\\gamma = 3/4$ and $23$ exact entropy bands ($114{,}448$ unordered rows, $96{,}596$ reference-pair obligations) plus analytic low-entropy bounds. We also certify global test ceilings for $19$ resampling schemes and prove an exact obstruction at $0.401112$ for this local square-decoupled framework.",
+    "claim_note": "The headline union-closed theorem (union_closed_frequency) and labelled-union entropy inequality (labelled_inequality, covering all 23 entropy bands, 114,448 unordered grid rows, 96,596 dual pair checks, and 180 analytic low-entropy subintervals) are formally verified end-to-end in pure-kernel Lean 4.33.1 against Mathlib (UnionClosed040111, 12,277 library lines across 86 files, 2,302 Lake jobs, zero sorry, zero native_decide, zero warnings under -DwarningAsError=true and autoImplicit = false, 134/134 audited declarations strictly standard axioms: 108 on [propext, Classical.choice, Quot.sound], 25 on [propext, Quot.sound], 1 on [propext], commit 315c64f, with 29-line STATEMENT_CHECK.md). Also corroborated by standalone zero-float verifier verify_union_closed_040.py. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with discovering shared-label resampled decompositions and the four-indicator Shearer divergence theorem, constructing the 23-band rational certificates and obstruction analysis, drafting the exposition, writing the zero-float verifier, and completing the end-to-end pure-kernel Lean 4.33.1 formalization (UnionClosed040111, 12,277 library lines across 86 files, zero sorry, 134/134 standard axioms). Independent cross-family adversarial review, verify_union_closed_040.py, and Lean 4 kernel checking verified every main claim. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/union-closed-labelled-040111",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2211.09055",
+    "sourceCredit": "P. Frankl (1979), recorded in D. Duffus, Graphs and Order (1985), p. 525; J. Gilmer, arXiv:2211.09055 (2022); R. Alweiss, B. Huang, and M. Sellke, Electron. J. Combin. 31(3) (2024), 3.35",
+    "result_type": "bound",
+    "assurance": "lean_full",
+    "subject_area": "05 Combinatorics",
+    "subject": "Extremal set theory and entropy methods",
+    "importance_reason": "Breaks the long-sought 2/5 = 0.40 barrier on Frankl's 1979 union-closed sets conjecture with an unconditional universal lower bound exceeding 0.40111, formally verified end-to-end in pure-kernel Lean 4.33.1 from literal Finset union-closed families.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The universal frequency lower bound now strictly exceeds 0.40111 (and the local square-decoupled framework is proved unable to reach 0.401112). Closing the remaining gap from 0.40111 to Frankl's conjectured 1/2 remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "Frankl union-closed sets conjecture, Shannon entropy, Shearer inequality, labelled resampling, extremal combinatorics, exact rational certificates, Lean 4",
+    "references": [
+      {
+        "label": "Gilmer (2022), A constant lower bound for the union-closed sets conjecture",
+        "url": "https://arxiv.org/abs/2211.09055"
+      },
+      {
+        "label": "Alweiss, Huang, and Sellke (2024), Improved lower bound for Frankl's union-closed sets conjecture, Electron. J. Combin. 31(3), 3.35",
+        "url": "https://arxiv.org/abs/2211.11731"
+      },
+      {
+        "label": "Chase and Lovett (2022), Approximate union closed conjecture",
+        "url": "https://arxiv.org/abs/2211.11689"
+      },
+      {
+        "label": "Bruhn and Schaudt (2015), The journey of the union-closed sets conjecture, Graphs Combin. 31(6), 2043-2074",
+        "url": "https://arxiv.org/abs/1309.3297"
+      },
+      {
+        "label": "Correia (2026), Breaking the 0.39 Barrier for Frankl's Union-Closed Sets Conjecture via Resampled Decompositions (superseded)",
+        "url": "https://doi.org/10.5281/zenodo.25110575"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25113498/files/union-closed-labelled-040111-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Lean 4 verification",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/union-closed-labelled-040111/verify/lean4"
+      },
+      {
+        "label": "Statement check",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/union-closed-labelled-040111/verify/lean4/STATEMENT_CHECK.md"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25113498/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "union-closed-resampling-03905",
+    "title": "Breaking the 0.39 Barrier for Frankl's Union-Closed Sets Conjecture via Resampled Decompositions and Exact Rational Certificates",
+    "date": "2026-12-12",
+    "published_at": "2026-12-12T02:43:19.815225Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25110575",
+    "pdfUrl": "https://zenodo.org/records/25110575/files/union-closed-resampling-03905.pdf?download=1",
+    "domain": "math",
+    "impact": "note",
+    "summary": "Proves the first rigorous lower bound exceeding 0.39 (781/2000 = 0.3905) for Frankl's union-closed sets conjecture via union-only resampled decompositions; superseded by union-closed-labelled-040111 (10.5281/zenodo.25113498).",
+    "short_description": "Union-only resampled decompositions and exact rational certificates establish a 0.3905 lower bound for Frankl's union-closed sets conjecture, superseded by our 0.40111 bound.",
+    "theorem": "Every finite union-closed family of distinct finite sets with nonempty union contains an element belonging to strictly more than $781/2000 = 0.3905$ of its members, derived from the resampled-decomposition entropy inequality $(1 - w) H(Z) + w H(U) \\ge (1 + \\eta) H(X)$ with $w = 8/25$ and $\\eta = 1/20000$ under $\\Pr(X_i = 0) \\ge 1219/2000$, certified across $29{,}524$ unordered grid rows ($738{,}000$ outward-rounded exact rational exponential inequalities). Superseded by `union-closed-labelled-040111` (`10.5281/zenodo.25113498`), which breaks $2/5$ at $0.40111$ with end-to-end Lean 4 verification.",
+    "claim_note": "Superseded by union-closed-labelled-040111 (10.5281/zenodo.25113498). Verified end-to-end with zero floating-point operations by standalone standard-library script verify_union_closed.py (29,524 exact unordered grid rows, 738,000 exact rational inequalities, and 5,279 finite-law audits) and independent cross-family adversarial auditing. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with discovering union-only resampled decompositions, constructing the 121-node rational certificate, drafting the exposition, and writing the zero-float verifier verify_union_closed.py. Superseded by union-closed-labelled-040111 (10.5281/zenodo.25113498). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/union-closed-resampling-03905",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2211.09055",
+    "sourceCredit": "P. Frankl (1979); J. Gilmer, arXiv:2211.09055 (2022); R. Alweiss, B. Huang, and M. Sellke, Electron. J. Combin. 31(3) (2024), 3.35",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics",
+    "subject": "Extremal set theory and entropy methods",
+    "importance_reason": "First rigorous universal lower bound exceeding 0.39 for Frankl's union-closed sets conjecture (0.3905); superseded by union-closed-labelled-040111 (10.5281/zenodo.25113498), which reaches 0.40111 with full Lean 4 verification.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "Superseded by union-closed-labelled-040111 (10.5281/zenodo.25113498), which breaks 2/5 at 0.40111 and is verified in Lean 4.33.1. Closing the remaining gap to 1/2 remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "Frankl union-closed sets conjecture, Shannon entropy, resampled decompositions, extremal combinatorics, exact rational certificates",
+    "references": [
+      {
+        "label": "Correia (2026), Breaking the Two-Fifths Barrier for Frankl's Union-Closed Sets Conjecture (0.40111, superseding)",
+        "url": "https://doi.org/10.5281/zenodo.25113498"
+      },
+      {
+        "label": "Gilmer (2022), A constant lower bound for the union-closed sets conjecture",
+        "url": "https://arxiv.org/abs/2211.09055"
+      },
+      {
+        "label": "Alweiss, Huang, and Sellke (2024), Improved lower bound for Frankl's union-closed sets conjecture, Electron. J. Combin. 31(3), 3.35",
+        "url": "https://arxiv.org/abs/2211.11731"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25110575/files/union-closed-resampling-03905-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25110575/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "capset-f3-7-upper-bound-284",
+    "title": "An Upper Bound of 284 for Cap Sets in F_3^7 via Global Minimum-Direction Pencils and Exact Integer Certificates",
+    "date": "2026-12-12",
+    "published_at": "2026-12-12T02:20:06.338293Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25110330",
+    "pdfUrl": "https://zenodo.org/records/25110330/files/capset-f3-7-upper-bound-284.pdf?download=1",
+    "domain": "math",
+    "impact": "standard",
+    "summary": "Proves a(7) <= 284 for cap sets in F_3^7 from first principles via global minimum-direction codimension-2 pencils and whole-distribution 111-cap duals, improving prior upper bounds of 288 and 286.",
+    "short_description": "Global minimum-direction codimension-two pencils and exact integer certificates prove from first principles that every cap set in seven-dimensional ternary affine space has size at most 284.",
+    "theorem": "Every cap set (subset containing no three collinear points) in $\\mathbb{F}_3^7$ has cardinality at most $284$, i.e., $a(7) \\le 284$, improving prior certified upper bounds of $288$ and $286$. The self-contained proof rebuilds all low-dimensional foundations in exact integer arithmetic ($a(2) \\le 4$, $a(3) \\le 9$, $a(4) \\le 20$, affine uniqueness of $19$- and $20$-caps in $\\mathbb{F}_3^4$, minimum hyperplane section $8$ for $44$-caps in $\\mathbb{F}_3^5$, $a(5) \\le 45$ with unique spectrum, forced $(45, 45, 21)$ direction for $111$-caps in $\\mathbb{F}_3^6$, and $a(6) \\le 112$ with unique spectrum) and eliminates any $285$-cap via global minimum-direction codimension-2 pencils and exact whole-distribution $111$-cap dual inequalities over all $22{,}768{,}784$ normalized outer grids.",
+    "claim_note": "Verified end-to-end with zero floating-point operations by standalone verify_upper_bound.py (22,768,784 normalized outer grids) and independently cross-checked in signed 128-bit C++ (audit.cpp over 333,753,209 ordered outer grids and 1,455,232 ordered dim-6 grids, plus check_glue.cpp without orbit reduction), alongside cross-family adversarial review. Independent human specialist peer review and Lean 4 formalization remain pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, whole-distribution 111-cap dual certificate discovery, exact Python and C++ verification scripting, and exposition. Every finite search, gluing exclusion, and exact integer dual certificate is verified with zero floating-point operations in Python (verify_upper_bound.py) and independently in signed 128-bit C++ (audit.cpp, check_glue.cpp). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/capset-f3-7-upper-bound-284",
+    "source": "literature",
+    "source_url": "https://doi.org/10.1023/A:1027365901231",
+    "sourceCredit": "Y. Edel, Extensions of generalized product caps, Des. Codes Cryptogr. 31 (2004), 5-14; Y. Edel, S. Ferret, I. Landjev, and L. Storme, J. Combin. Theory Ser. A 99 (2002), 95-110; K. Hashimoto, Zenodo (2026)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics",
+    "subject": "Finite geometry and cap sets",
+    "importance_reason": "Improves the certified upper bound on the maximum cap set size a(7) in F_3^7 from 288 and 286 down to 284 from first principles with zero floating-point arithmetic and independent Python and 128-bit C++ verification.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "The maximum cap set size a(7) in F_3^7 is now pinned inside [236, 284]. Determining the exact value of a(7) remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "cap sets, finite affine geometry, F_3^7, codimension-2 pencils, linear programming duals, exact integer certificates",
+    "references": [
+      {
+        "label": "Edel, Ferret, Landjev, and Storme (2002), The classification of the largest caps in AG(5, 3), J. Combin. Theory Ser. A 99(1), 95-110",
+        "url": "https://doi.org/10.1006/jcta.2002.3261"
+      },
+      {
+        "label": "Edel (2004), Extensions of generalized product caps, Des. Codes Cryptogr. 31(1), 5-14",
+        "url": "https://doi.org/10.1023/A:1027365901231"
+      },
+      {
+        "label": "Ellenberg and Gijswijt (2017), On large subsets of F_q^n with no three-term arithmetic progression, Ann. of Math. 185(1), 339-343",
+        "url": "https://doi.org/10.4007/annals.2017.185.1.8"
+      },
+      {
+        "label": "Bierbrauer and Edel (2002), Bounds on affine caps, J. Combin. Des. 10(2), 111-115",
+        "url": "https://doi.org/10.1002/jcd.10000"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and Python/C++ verification suite",
+        "url": "https://zenodo.org/records/25110330/files/capset-f3-7-upper-bound-284-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25110330/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "pfr-optimal-log-torsion",
+    "title": "Optimal Logarithmic Exponents for the Bounded-Torsion Polynomial Freiman-Ruzsa Conjecture, the U^3(F_p^n) Inverse Theorem, and a Six-Variable Ternary Bound",
+    "date": "2026-12-12",
+    "published_at": "2026-12-12T02:12:21.201788Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25110264",
+    "pdfUrl": "https://zenodo.org/records/25110264/files/pfr-optimal-log-torsion.pdf?download=1",
+    "domain": "math",
+    "impact": "major",
+    "selectedHighlight": true,
+    "summary": "Proves optimal Theta(log m) bounded-torsion PFR bounds for every integer modulus m >= 2, sets a six-variable F_3^n world record 3 K^{15.94}, and proves a direct Bogolyubov-free U^3(F_p^n) inverse theorem with eta^{O(log p)} correlation, verified end-to-end in Lean 4.",
+    "short_description": "Pure-kernel Lean 4 proofs establish optimal logarithmic bounded-torsion PFR exponents for all moduli, halve the ternary covering record to 15.94, and prove a logarithmic-exponent U3 inverse theorem.",
+    "theorem": "For every integer modulus $m \\ge 2$ with $L = \\lceil \\log_2 m \\rceil$: (1) shear symmetry and binary-digit masking prove $\\log_2 \\lfloor \\sqrt{m} \\rfloor \\le B(m), B_+(m) \\le 188 L - 73$ for every two-sided-admissible penalty across all abelian groups of torsion $m$, settling the optimal bounded-torsion PFR exponent order as $\\Theta(\\log m)$ and yielding subgroup covering bounds $p_{\\max}(m) K^{188 L - 72} \\le m K^{188 L - 72}$ for both $|A + A| \\le K|A|$ and $|A - A| \\le K|A|$; (2) a six-variable entropic descent certified by an exact rational dual proves $B(3), B_+(3), c_{\\mathrm{KL}}(3) \\le 747/50 = 14.94$, yielding the $\\mathbb{F}_3^n$ subspace covering bound $3 K^{797/50} = 3 K^{15.94}$ for either doubling sign (halving prior records $32.875$ and $34.570$); and (3) for every odd prime $p \\ge 3$, a direct Bogolyubov-free $U^3(\\mathbb{F}_p^n)$ inverse theorem yields quadratic correlation at least $\\eta^{147 + 5L + 1920 C} = \\eta^{O(\\log p)}$ whenever $\\|f\\|_{U^3} \\ge \\eta$ ($0 < \\eta \\le 1/2$), with $C = 188 L - 72$ (and $\\eta^{153809/5}$ at $p = 3$).",
+    "claim_note": "Formally verified end-to-end in pure-kernel Lean 4.33.1 against Mathlib (PFRLogM, 9,484 library lines across 51 files, 3,417 Lake jobs, zero sorry, zero native_decide, zero warnings under -DwarningAsError=true and autoImplicit = false, 105/105 audited declarations strictly standard axioms: 104 on [propext, Classical.choice, Quot.sound] and 1 on [propext], commit 315c64f, with 51-line STATEMENT_CHECK.md): proves paper_logm, paper_ternary, inverse_u3, inverse_log, and inverse_three across arbitrary finite or infinite torsion-m abelian groups and literal degree-2 multivariate polynomials. Also corroborated by standalone zero-float verifier verify_pfr_optimal.py (1,019 entropy comparisons, 242 exact equalities, 59 conditional compositions, 6,132 F_3^2 checks). Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with discovering shear symmetry and binary-digit masking, constructing the six-variable ternary dual and direct U^3 inverse pipeline, drafting the exposition, writing the zero-float verifier, and completing the end-to-end pure-kernel Lean 4.33.1 formalization (PFRLogM, 9,484 library lines across 51 files, zero sorry, 105/105 standard axioms). Independent cross-family adversarial review, verify_pfr_optimal.py, and Lean 4 kernel checking verified every main theorem. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/pfr-optimal-log-torsion",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/2404.02244",
+    "sourceCredit": "W. T. Gowers, B. Green, F. Manners, and T. Tao, Marton's Conjecture in abelian groups with bounded torsion, Ann. Fac. Sci. Toulouse Math. 35(1) (2026), 1-38; B. Green and T. Tao, Proc. Edinb. Math. Soc. 51 (2008), 73-153",
+    "result_type": "proof_of_conjecture",
+    "assurance": "lean_full",
+    "subject_area": "11 Number theory",
+    "subject": "Additive combinatorics and entropic PFR",
+    "importance_reason": "Resolves the optimal Theta(log m) asymptotic exponent order for bounded-torsion PFR across every integer modulus m >= 2, halves the F_3^n covering exponent to 15.94, and proves a direct Bogolyubov-free U^3(F_p^n) inverse theorem with eta^{O(log p)} correlation, verified end-to-end in Lean 4.33.1.",
+    "scope": "full",
+    "status_before": "open_problem",
+    "remainsOpen": "The asymptotic order Theta(log m) of bounded-torsion PFR is settled for all integer moduli m >= 2 up to universal multiplicative constants. Tightening the leading constant 188 in 188 ceil(log_2 m) - 73, lowering the ternary exponent below 15.94, and extending logarithmic-exponent inverse theorems to U^4 and higher Gowers norms remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "Polynomial Freiman-Ruzsa conjecture, Marton conjecture, bounded torsion, Shannon entropy, shear symmetry, binary-digit masking, Gowers U^3 inverse theorem, Lean 4",
+    "references": [
+      {
+        "label": "Gowers, Green, Manners, and Tao (2026), Marton's Conjecture in abelian groups with bounded torsion, Ann. Fac. Sci. Toulouse Math. 35(1), 1-38",
+        "url": "https://arxiv.org/abs/2404.02244"
+      },
+      {
+        "label": "Gowers, Green, Manners, and Tao (2025), On a conjecture of Marton, Ann. of Math. 201(2), 515-549",
+        "url": "https://arxiv.org/abs/2311.05762"
+      },
+      {
+        "label": "Green and Tao (2008), An inverse theorem for the Gowers U^3(G) norm, Proc. Edinb. Math. Soc. 51(1), 73-153",
+        "url": "https://arxiv.org/abs/math/0503014"
+      },
+      {
+        "label": "Liao (2024), Improved Exponent for Marton's Conjecture in F_2^n",
+        "url": "https://arxiv.org/abs/2404.09639"
+      },
+      {
+        "label": "Correia (2026), Optimal Logarithmic and Quadratic Exponents for the Bounded-Torsion Polynomial Freiman-Ruzsa Conjecture",
+        "url": "https://doi.org/10.5281/zenodo.25093380"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25110264/files/pfr-optimal-log-torsion-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Lean 4 verification",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/pfr-optimal-log-torsion/verify/lean4"
+      },
+      {
+        "label": "Statement check",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/pfr-optimal-log-torsion/verify/lean4/STATEMENT_CHECK.md"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25110264/files/metadata.json?download=1"
+      }
+    ]
+  },
   {
     "slug": "mub6-heron-rotation-positivstellensatz",
     "title": "A Sharp Rational Heron-Rotation Positivstellensatz and Uniform Quantitative Obstruction for Six-Dimensional Mutually Unbiased Bases",
@@ -386,7 +979,7 @@ const papers: ResearchPaper[] = [
     "importance_reason": "Collapses bounded-torsion Polynomial Freiman-Ruzsa exponents exponentially on prime powers to optimal Theta(log m) on 2-groups, establishes a new F_3^n covering record 3 K^{33} (3 K^{32.875}), and improves the U^3(F_p^n) inverse theorem to eta^{O(p^2)}, with complete end-to-end Lean 4.33.1 kernel verification.",
     "scope": "partial",
     "status_before": "open_problem",
-    "remainsOpen": "The optimal 2-group PFR exponent Theta(log m) is settled up to multiplicative constants, and all odd-torsion bounds are reduced to quadratic O(p^2). Determining whether prime-order PFR exponents B(p) can be lowered further from O(p^2) to O(p) or O(log p) remains open.",
+    "remainsOpen": "While this manuscript remains submitted to Annales de la Faculte des Sciences de Toulouse (AFST), its odd-torsion O(p^2) bounds, F_3^n covering bound 3 K^{32.875}, and U^3(F_p^n) inverse correlation are subsequently sharpened to optimal Theta(log m) for every integer modulus m >= 2, 3 K^{15.94} over F_3^n, and eta^{O(log p)} inverse correlation in our Lean 4 verified follow-up pfr-optimal-log-torsion (10.5281/zenodo.25110264).",
     "proofSource": "paper.tex",
     "keywords": "Polynomial Freiman-Ruzsa conjecture, Marton conjecture, bounded torsion, entropic Ruzsa distance, 2-groups, Gowers U^3 inverse theorem, additive combinatorics, Lean 4",
     "references": [
@@ -660,7 +1253,7 @@ const papers: ResearchPaper[] = [
     "importance_reason": "Unconditionally refutes Chiribella-Davidson-Paulsen-Rahaman Conjecture 9.7 (real and complex IPT-squared) and sets a new world record single-channel counterexample dimension n = 14 (and all n >= 14) for both IPT^2 and PPT^2, with complete end-to-end Lean 4.33.1 kernel verification.",
     "scope": "full",
     "status_before": "conjecture",
-    "remainsOpen": "Conjecture 9.7 is completely disproved for every n >= 14 over both R and C. Determining the exact minimal single-channel counterexample dimension between n = 4 and n = 14 remains open.",
+    "remainsOpen": "Conjecture 9.7 of Chiribella, Davidson, Paulsen, and Rahaman (2023) is disproved in dimension 14 and higher here; this dimension record is subsequently superseded by our Lean 4 verified dimension-10 single channel (10.5281/zenodo.25113569) and unbounded entanglement-breaking index k + 1 construction (10.5281/zenodo.25118710).",
     "proofSource": "paper.tex",
     "keywords": "IPT-squared conjecture, PPT-squared conjecture, real quantum theory, entanglement breaking channels, Galois group S_16, quantum information, Lean 4",
     "references": [
@@ -7942,7 +8535,7 @@ const papers: ResearchPaper[] = [
     "markdownOnly": true,
     "remainsOpen": "The unrestricted mean comparison for simple regular graphs remains open.",
     "proofSource": "NOTE.md",
-    "compendiumCitation": "@incollection{grunbaum-yaakobi-regular-coverage-stage-2,\n  author = {Correia, Tomás},\n  title = {Slowest 2-regular graphs by edge-sampling cover-time tails and a complete-graph mean bound for sparse regular graphs},\n  booktitle = {Computational Mathematics Notes and Partial Results — 2026-12},\n  year = {2026},\n  url = {https://www.tomdco.com/research/grunbaum-yaakobi-regular-coverage-stage-2},\n  doi = {10.5281/zenodo.24979063}\n}\n",
+    "compendiumCitation": "@incollection{grunbaum-yaakobi-regular-coverage-stage-2,\n  author = {Correia, Tomás},\n  title = {Slowest 2-regular graphs by edge-sampling cover-time tails and a complete-graph mean bound for sparse regular graphs},\n  booktitle = {Computational Mathematics Notes and Partial Results - 2026-12},\n  year = {2026},\n  url = {https://www.tomdco.com/research/grunbaum-yaakobi-regular-coverage-stage-2},\n  doi = {10.5281/zenodo.24979063}\n}\n",
     "files": [
       {
         "label": "Exact gap table",
@@ -9878,7 +10471,7 @@ const papers: ResearchPaper[] = [
     "published_at": "2026-12-07T15:06:45.309722+00:00",
     "edition": "1.0",
     "doi": "10.5281/zenodo.24942260",
-    "compendiumCitation": "@incollection{hu-zhu-triangle-free-planar-list-stage-1,\n  author = {Correia, Tomás},\n  title = {A nine-vertex counterexample to Hartke et al.’s boundary list-coloring theorem (arXiv:2609.00280v1, Theorem 8)},\n  booktitle = {Computational Mathematics Notes and Partial Results — 2026-12},\n  year = {2026},\n  url = {https://www.tomdco.com/research/hu-zhu-triangle-free-planar-list-stage-1},\n  doi = {10.5281/zenodo.24942260}\n}\n",
+    "compendiumCitation": "@incollection{hu-zhu-triangle-free-planar-list-stage-1,\n  author = {Correia, Tomás},\n  title = {A nine-vertex counterexample to Hartke et al.’s boundary list-coloring theorem (arXiv:2609.00280v1, Theorem 8)},\n  booktitle = {Computational Mathematics Notes and Partial Results - 2026-12},\n  year = {2026},\n  url = {https://www.tomdco.com/research/hu-zhu-triangle-free-planar-list-stage-1},\n  doi = {10.5281/zenodo.24942260}\n}\n",
     "markdownOnly": true,
     "summary": "A nine-vertex triangle-free plane graph refutes Hartke et al.’s boundary list-coloring theorem as stated in version 1.",
     "short_description": "A nine-vertex triangle-free plane graph refutes Hartke et al.’s boundary list-coloring theorem as stated in version 1.",
@@ -10676,7 +11269,7 @@ const papers: ResearchPaper[] = [
       }
     ],
     "previousDoi": "10.5281/zenodo.24878365",
-    ...{"importance_tier": "B", "importance_reason": "Partial result of a Tier A problem under §2. Conjecture 4 asserts layered minimality for all lens spaces and uniqueness of the minimum except for S³, RP³ and L(3,1) (https://arxiv.org/pdf/0805.2425v1#page=2). For every odd n≥5, all (3n−3)/2-tetrahedron generalized triangulations of L(3n,2) are combinatorially isomorphic to its minimal layered triangulation, establishing the uniqueness clause of Jaco–Rubinstein–Tillmann Conjecture 4 on this subfamily with priority claimed only for odd n≥11 (https://arxiv.org/pdf/0805.2425v1#page=2).", "tier_reason": "Partial result of a Tier A problem under §2. Conjecture 4 asserts layered minimality for all lens spaces and uniqueness of the minimum except for S³, RP³ and L(3,1) (https://arxiv.org/pdf/0805.2425v1#page=2). For every odd n≥5, all (3n−3)/2-tetrahedron generalized triangulations of L(3n,2) are combinatorially isomorphic to its minimal layered triangulation, establishing the uniqueness clause of Jaco–Rubinstein–Tillmann Conjecture 4 on this subfamily with priority claimed only for odd n≥11 (https://arxiv.org/pdf/0805.2425v1#page=2).", "status_before": "conjecture", "scope": "partial", "precedence": "first_known"}
+    ...{"importance_tier": "B", "importance_reason": "Conjecture 4 asserts layered minimality for all lens spaces and uniqueness of the minimum except for S³, RP³ and L(3,1) (https://arxiv.org/pdf/0805.2425v1#page=2). For every odd n≥5, all (3n−3)/2-tetrahedron generalized triangulations of L(3n,2) are combinatorially isomorphic to its minimal layered triangulation, establishing the uniqueness clause of Jaco–Rubinstein–Tillmann Conjecture 4 on this subfamily with priority claimed only for odd n≥11 (https://arxiv.org/pdf/0805.2425v1#page=2).", "tier_reason": "Conjecture 4 asserts layered minimality for all lens spaces and uniqueness of the minimum except for S³, RP³ and L(3,1) (https://arxiv.org/pdf/0805.2425v1#page=2). For every odd n≥5, all (3n−3)/2-tetrahedron generalized triangulations of L(3n,2) are combinatorially isomorphic to its minimal layered triangulation, establishing the uniqueness clause of Jaco–Rubinstein–Tillmann Conjecture 4 on this subfamily with priority claimed only for odd n≥11 (https://arxiv.org/pdf/0805.2425v1#page=2).", "status_before": "conjecture", "scope": "partial", "precedence": "first_known"}
   },
   {
     "slug": "frobenius-kernel-order-bounds-for-prime-class-counts",
@@ -10774,7 +11367,7 @@ const papers: ResearchPaper[] = [
       }
     ],
     "certificateSha256": "a78f4ff9a8ad9247bfb09757e5b6cd021837487aeaf19484ca5903499592db70",
-    ...{"importance_tier": "B", "importance_reason": "Partial result of a Tier A problem under §2. Desmond MacHale's Kourovka Notebook Problem 20.51 asks whether every odd t>3 is exactly the conjugacy class count of a finite nonabelian group of odd order and carries no solution annotation in the verified edition. For the problem posed by Desmond MacHale in the Kourovka Notebook, Problem 20.51, and restated by Buckley and MacHale (2013), p. 18, the reviewed result realizes all primes in the family T defined by 3t−8=55Q(x,y), Q=x²−xy+y²≡7 mod 54, with Θ(X/(log X)^(3/2)) targets through X and odd-order Frobenius witnesses of order 1029(3t−8)/55 with nonabelian kernel and complement C3, excludes abelian-kernel witnesses at complement 3 throughout T, and for each fixed 0<ε<1 excludes abelian-kernel odd-order Frobenius witnesses of nontrivial complement order ≤floor((log X)^(1−ε)) for all but o(X/(log X)^(3/2)) targets in T and o(X/log X) prime targets 3<t≤X, yielding order ≫ε t(log t)^(2−2ε) for such abelian-kernel witnesses on relative-density-one subsets of both domains.", "tier_reason": "Partial result of a Tier A problem under §2. Desmond MacHale's Kourovka Notebook Problem 20.51 asks whether every odd t>3 is exactly the conjugacy class count of a finite nonabelian group of odd order and carries no solution annotation in the verified edition. For the problem posed by Desmond MacHale in the Kourovka Notebook, Problem 20.51, and restated by Buckley and MacHale (2013), p. 18, the reviewed result realizes all primes in the family T defined by 3t−8=55Q(x,y), Q=x²−xy+y²≡7 mod 54, with Θ(X/(log X)^(3/2)) targets through X and odd-order Frobenius witnesses of order 1029(3t−8)/55 with nonabelian kernel and complement C3, excludes abelian-kernel witnesses at complement 3 throughout T, and for each fixed 0<ε<1 excludes abelian-kernel odd-order Frobenius witnesses of nontrivial complement order ≤floor((log X)^(1−ε)) for all but o(X/(log X)^(3/2)) targets in T and o(X/log X) prime targets 3<t≤X, yielding order ≫ε t(log t)^(2−2ε) for such abelian-kernel witnesses on relative-density-one subsets of both domains.", "status_before": "open_problem", "scope": "partial", "classification": {"importance_tier": "B", "importance_reason": "Partial result of a Tier A problem under §2. Desmond MacHale's Kourovka Notebook Problem 20.51 asks whether every odd t>3 is exactly the conjugacy class count of a finite nonabelian group of odd order and carries no solution annotation in the verified edition. For the problem posed by Desmond MacHale in the Kourovka Notebook, Problem 20.51, and restated by Buckley and MacHale (2013), p. 18, the reviewed result realizes all primes in the family T defined by 3t−8=55Q(x,y), Q=x²−xy+y²≡7 mod 54, with Θ(X/(log X)^(3/2)) targets through X and odd-order Frobenius witnesses of order 1029(3t−8)/55 with nonabelian kernel and complement C3, excludes abelian-kernel witnesses at complement 3 throughout T, and for each fixed 0<ε<1 excludes abelian-kernel odd-order Frobenius witnesses of nontrivial complement order ≤floor((log X)^(1−ε)) for all but o(X/(log X)^(3/2)) targets in T and o(X/log X) prime targets 3<t≤X, yielding order ≫ε t(log t)^(2−2ε) for such abelian-kernel witnesses on relative-density-one subsets of both domains.", "tier_reason": "Partial result of a Tier A problem under §2. Desmond MacHale's Kourovka Notebook Problem 20.51 asks whether every odd t>3 is exactly the conjugacy class count of a finite nonabelian group of odd order and carries no solution annotation in the verified edition. For the problem posed by Desmond MacHale in the Kourovka Notebook, Problem 20.51, and restated by Buckley and MacHale (2013), p. 18, the reviewed result realizes all primes in the family T defined by 3t−8=55Q(x,y), Q=x²−xy+y²≡7 mod 54, with Θ(X/(log X)^(3/2)) targets through X and odd-order Frobenius witnesses of order 1029(3t−8)/55 with nonabelian kernel and complement C3, excludes abelian-kernel witnesses at complement 3 throughout T, and for each fixed 0<ε<1 excludes abelian-kernel odd-order Frobenius witnesses of nontrivial complement order ≤floor((log X)^(1−ε)) for all but o(X/(log X)^(3/2)) targets in T and o(X/log X) prime targets 3<t≤X, yielding order ≫ε t(log t)^(2−2ε) for such abelian-kernel witnesses on relative-density-one subsets of both domains.", "status_before": "open_problem", "scope": "partial"}, "precedence": "first_known", "format": "S199 approved research article (LuaLaTeX)"}
+    ...{"importance_tier": "B", "importance_reason": "Desmond MacHale's Kourovka Notebook Problem 20.51 asks whether every odd t>3 is exactly the conjugacy class count of a finite nonabelian group of odd order and carries no solution annotation in the verified edition. For the problem posed by Desmond MacHale in the Kourovka Notebook, Problem 20.51, and restated by Buckley and MacHale (2013), p. 18, the reviewed result realizes all primes in the family T defined by 3t−8=55Q(x,y), Q=x²−xy+y²≡7 mod 54, with Θ(X/(log X)^(3/2)) targets through X and odd-order Frobenius witnesses of order 1029(3t−8)/55 with nonabelian kernel and complement C3, excludes abelian-kernel witnesses at complement 3 throughout T, and for each fixed 0<ε<1 excludes abelian-kernel odd-order Frobenius witnesses of nontrivial complement order ≤floor((log X)^(1−ε)) for all but o(X/(log X)^(3/2)) targets in T and o(X/log X) prime targets 3<t≤X, yielding order ≫ε t(log t)^(2−2ε) for such abelian-kernel witnesses on relative-density-one subsets of both domains.", "tier_reason": "Desmond MacHale's Kourovka Notebook Problem 20.51 asks whether every odd t>3 is exactly the conjugacy class count of a finite nonabelian group of odd order and carries no solution annotation in the verified edition. For the problem posed by Desmond MacHale in the Kourovka Notebook, Problem 20.51, and restated by Buckley and MacHale (2013), p. 18, the reviewed result realizes all primes in the family T defined by 3t−8=55Q(x,y), Q=x²−xy+y²≡7 mod 54, with Θ(X/(log X)^(3/2)) targets through X and odd-order Frobenius witnesses of order 1029(3t−8)/55 with nonabelian kernel and complement C3, excludes abelian-kernel witnesses at complement 3 throughout T, and for each fixed 0<ε<1 excludes abelian-kernel odd-order Frobenius witnesses of nontrivial complement order ≤floor((log X)^(1−ε)) for all but o(X/(log X)^(3/2)) targets in T and o(X/log X) prime targets 3<t≤X, yielding order ≫ε t(log t)^(2−2ε) for such abelian-kernel witnesses on relative-density-one subsets of both domains.", "status_before": "open_problem", "scope": "partial", "classification": {"importance_tier": "B", "importance_reason": "Desmond MacHale's Kourovka Notebook Problem 20.51 asks whether every odd t>3 is exactly the conjugacy class count of a finite nonabelian group of odd order and carries no solution annotation in the verified edition. For the problem posed by Desmond MacHale in the Kourovka Notebook, Problem 20.51, and restated by Buckley and MacHale (2013), p. 18, the reviewed result realizes all primes in the family T defined by 3t−8=55Q(x,y), Q=x²−xy+y²≡7 mod 54, with Θ(X/(log X)^(3/2)) targets through X and odd-order Frobenius witnesses of order 1029(3t−8)/55 with nonabelian kernel and complement C3, excludes abelian-kernel witnesses at complement 3 throughout T, and for each fixed 0<ε<1 excludes abelian-kernel odd-order Frobenius witnesses of nontrivial complement order ≤floor((log X)^(1−ε)) for all but o(X/(log X)^(3/2)) targets in T and o(X/log X) prime targets 3<t≤X, yielding order ≫ε t(log t)^(2−2ε) for such abelian-kernel witnesses on relative-density-one subsets of both domains.", "tier_reason": "Desmond MacHale's Kourovka Notebook Problem 20.51 asks whether every odd t>3 is exactly the conjugacy class count of a finite nonabelian group of odd order and carries no solution annotation in the verified edition. For the problem posed by Desmond MacHale in the Kourovka Notebook, Problem 20.51, and restated by Buckley and MacHale (2013), p. 18, the reviewed result realizes all primes in the family T defined by 3t−8=55Q(x,y), Q=x²−xy+y²≡7 mod 54, with Θ(X/(log X)^(3/2)) targets through X and odd-order Frobenius witnesses of order 1029(3t−8)/55 with nonabelian kernel and complement C3, excludes abelian-kernel witnesses at complement 3 throughout T, and for each fixed 0<ε<1 excludes abelian-kernel odd-order Frobenius witnesses of nontrivial complement order ≤floor((log X)^(1−ε)) for all but o(X/(log X)^(3/2)) targets in T and o(X/log X) prime targets 3<t≤X, yielding order ≫ε t(log t)^(2−2ε) for such abelian-kernel witnesses on relative-density-one subsets of both domains.", "status_before": "open_problem", "scope": "partial"}, "precedence": "first_known", "format": "S199 approved research article (LuaLaTeX)"}
   },
   {
     "slug": "unique-minimum-triangulation-odd-lens-spaces-l3n1",
@@ -10840,7 +11433,7 @@ const papers: ResearchPaper[] = [
       }
     ],
     "previousDoi": "10.5281/zenodo.24877453",
-    ...{"importance_tier": "B", "importance_reason": "Partial result of a Tier A problem under §2. Jaco–Rubinstein–Tillmann Conjecture 4, arXiv v1 p. 2 and journal p. 158, asserts layered minimality for lens spaces and uniqueness of the minimum except for S³, RP³ and L(3,1) (https://arxiv.org/pdf/0805.2425v1#page=2). For all odd n≥7 the minimal layered triangulation of L(3n,1) is the unique minimum up to combinatorial isomorphism, as predicted by Jaco–Rubinstein–Tillmann Conjecture 4, and for odd n≥5 the L(3n,2) equality analysis leaves only the stated genus-one alternative to layeredness (https://arxiv.org/pdf/0805.2425v1#page=2).", "tier_reason": "Partial result of a Tier A problem under §2. Jaco–Rubinstein–Tillmann Conjecture 4, arXiv v1 p. 2 and journal p. 158, asserts layered minimality for lens spaces and uniqueness of the minimum except for S³, RP³ and L(3,1) (https://arxiv.org/pdf/0805.2425v1#page=2). For all odd n≥7 the minimal layered triangulation of L(3n,1) is the unique minimum up to combinatorial isomorphism, as predicted by Jaco–Rubinstein–Tillmann Conjecture 4, and for odd n≥5 the L(3n,2) equality analysis leaves only the stated genus-one alternative to layeredness (https://arxiv.org/pdf/0805.2425v1#page=2).", "status_before": "conjecture", "scope": "partial", "precedence": "first_known"}
+    ...{"importance_tier": "B", "importance_reason": "Jaco–Rubinstein–Tillmann Conjecture 4, arXiv v1 p. 2 and journal p. 158, asserts layered minimality for lens spaces and uniqueness of the minimum except for S³, RP³ and L(3,1) (https://arxiv.org/pdf/0805.2425v1#page=2). For all odd n≥7 the minimal layered triangulation of L(3n,1) is the unique minimum up to combinatorial isomorphism, as predicted by Jaco–Rubinstein–Tillmann Conjecture 4, and for odd n≥5 the L(3n,2) equality analysis leaves only the stated genus-one alternative to layeredness (https://arxiv.org/pdf/0805.2425v1#page=2).", "tier_reason": "Jaco–Rubinstein–Tillmann Conjecture 4, arXiv v1 p. 2 and journal p. 158, asserts layered minimality for lens spaces and uniqueness of the minimum except for S³, RP³ and L(3,1) (https://arxiv.org/pdf/0805.2425v1#page=2). For all odd n≥7 the minimal layered triangulation of L(3n,1) is the unique minimum up to combinatorial isomorphism, as predicted by Jaco–Rubinstein–Tillmann Conjecture 4, and for odd n≥5 the L(3n,2) equality analysis leaves only the stated genus-one alternative to layeredness (https://arxiv.org/pdf/0805.2425v1#page=2).", "status_before": "conjecture", "scope": "partial", "precedence": "first_known"}
   },
   {
     "slug": "character-table-derived-length-order-bound",
@@ -10910,7 +11503,7 @@ const papers: ResearchPaper[] = [
         "url": "https://zenodo.org/records/24877472/files/character-table-derived-length-order-bound-sources.tar.gz?download=1"
       }
     ],
-    ...{"importance_tier": "B", "importance_reason": "Partial result of a Tier A problem under §2. Sandro Mattarei asks whether finite soluble groups of derived lengths exactly two and four can have identical character tables in the 21st Kourovka Notebook, problem 20.55, printed p. 165. Orbit-degree obstruction Theorem 1 excludes finite soluble ordinary-table 2/4 pairs through order 32767 and forces p^5 to divide the abelianization order and common order at least p^15 for p-group pairs, extending the range through 16383 implied by Slattery Theorem A, Evans-Riley pp. 171–172 and the Mattarei mixed-order argument.", "tier_reason": "Partial result of a Tier A problem under §2. Sandro Mattarei asks whether finite soluble groups of derived lengths exactly two and four can have identical character tables in the 21st Kourovka Notebook, problem 20.55, printed p. 165. Orbit-degree obstruction Theorem 1 excludes finite soluble ordinary-table 2/4 pairs through order 32767 and forces p^5 to divide the abelianization order and common order at least p^15 for p-group pairs, extending the range through 16383 implied by Slattery Theorem A, Evans-Riley pp. 171–172 and the Mattarei mixed-order argument.", "status_before": "open_problem", "scope": "partial"}
+    ...{"importance_tier": "B", "importance_reason": "Sandro Mattarei asks whether finite soluble groups of derived lengths exactly two and four can have identical character tables in the 21st Kourovka Notebook, problem 20.55, printed p. 165. Orbit-degree obstruction Theorem 1 excludes finite soluble ordinary-table 2/4 pairs through order 32767 and forces p^5 to divide the abelianization order and common order at least p^15 for p-group pairs, extending the range through 16383 implied by Slattery Theorem A, Evans-Riley pp. 171–172 and the Mattarei mixed-order argument.", "tier_reason": "Sandro Mattarei asks whether finite soluble groups of derived lengths exactly two and four can have identical character tables in the 21st Kourovka Notebook, problem 20.55, printed p. 165. Orbit-degree obstruction Theorem 1 excludes finite soluble ordinary-table 2/4 pairs through order 32767 and forces p^5 to divide the abelianization order and common order at least p^15 for p-group pairs, extending the range through 16383 implied by Slattery Theorem A, Evans-Riley pp. 171–172 and the Mattarei mixed-order argument.", "status_before": "open_problem", "scope": "partial"}
   },
   {
     "slug": "frobenius-order-lower-bound-for-norm-prime-class-counts",
@@ -10984,7 +11577,7 @@ const papers: ResearchPaper[] = [
       }
     ],
     "certificateSha256": "419097be9f16321b0fbbe33f9d987abab85fe6c8a1e5f3056bc70f47820424f1",
-    ...{"importance_tier": "B", "importance_reason": "Partial result of a Tier A problem under §2. Desmond MacHale asks whether every odd integer t>3 is exactly the conjugacy class count of a finite nonabelian group of odd order in Kourovka Notebook Problem 20.51, listed without a solution annotation in v51. For MacHale’s prescribed-class-count question in Buckley–MacHale (2013), p. 18, Stage 2 Theorem 1 and Corollary 2 realize the distinct primes t=8+3Q>11 with Q=x²−xy+y²≡1 (mod 6) by nonabelian odd-order non-Frobenius witnesses of order 57(t−8), count Θ(X/(log X)^(3/2)) such targets through X, and exclude abelian-kernel odd-order Frobenius witnesses with nontrivial complement ≤ floor(sqrt(log X)/log log X) except on o(X/(log X)^(3/2)) targets, yielding an order lower bound ≫ t log t/(log log t)^2 on a relative-density-one subset.", "tier_reason": "Partial result of a Tier A problem under §2. Desmond MacHale asks whether every odd integer t>3 is exactly the conjugacy class count of a finite nonabelian group of odd order in Kourovka Notebook Problem 20.51, listed without a solution annotation in v51. For MacHale’s prescribed-class-count question in Buckley–MacHale (2013), p. 18, Stage 2 Theorem 1 and Corollary 2 realize the distinct primes t=8+3Q>11 with Q=x²−xy+y²≡1 (mod 6) by nonabelian odd-order non-Frobenius witnesses of order 57(t−8), count Θ(X/(log X)^(3/2)) such targets through X, and exclude abelian-kernel odd-order Frobenius witnesses with nontrivial complement ≤ floor(sqrt(log X)/log log X) except on o(X/(log X)^(3/2)) targets, yielding an order lower bound ≫ t log t/(log log t)^2 on a relative-density-one subset.", "status_before": "open_problem", "scope": "partial", "classification": {"importance_tier": "B", "importance_reason": "Partial result of a Tier A problem under §2. Desmond MacHale asks whether every odd integer t>3 is exactly the conjugacy class count of a finite nonabelian group of odd order in Kourovka Notebook Problem 20.51, listed without a solution annotation in v51. For MacHale’s prescribed-class-count question in Buckley–MacHale (2013), p. 18, Stage 2 Theorem 1 and Corollary 2 realize the distinct primes t=8+3Q>11 with Q=x²−xy+y²≡1 (mod 6) by nonabelian odd-order non-Frobenius witnesses of order 57(t−8), count Θ(X/(log X)^(3/2)) such targets through X, and exclude abelian-kernel odd-order Frobenius witnesses with nontrivial complement ≤ floor(sqrt(log X)/log log X) except on o(X/(log X)^(3/2)) targets, yielding an order lower bound ≫ t log t/(log log t)^2 on a relative-density-one subset.", "tier_reason": "Partial result of a Tier A problem under §2. Desmond MacHale asks whether every odd integer t>3 is exactly the conjugacy class count of a finite nonabelian group of odd order in Kourovka Notebook Problem 20.51, listed without a solution annotation in v51. For MacHale’s prescribed-class-count question in Buckley–MacHale (2013), p. 18, Stage 2 Theorem 1 and Corollary 2 realize the distinct primes t=8+3Q>11 with Q=x²−xy+y²≡1 (mod 6) by nonabelian odd-order non-Frobenius witnesses of order 57(t−8), count Θ(X/(log X)^(3/2)) such targets through X, and exclude abelian-kernel odd-order Frobenius witnesses with nontrivial complement ≤ floor(sqrt(log X)/log log X) except on o(X/(log X)^(3/2)) targets, yielding an order lower bound ≫ t log t/(log log t)^2 on a relative-density-one subset.", "status_before": "open_problem", "scope": "partial"}, "precedence": "first_known", "format": "S199 approved research article (LuaLaTeX)"}
+    ...{"importance_tier": "B", "importance_reason": "Desmond MacHale asks whether every odd integer t>3 is exactly the conjugacy class count of a finite nonabelian group of odd order in Kourovka Notebook Problem 20.51, listed without a solution annotation in v51. For MacHale’s prescribed-class-count question in Buckley–MacHale (2013), p. 18, Stage 2 Theorem 1 and Corollary 2 realize the distinct primes t=8+3Q>11 with Q=x²−xy+y²≡1 (mod 6) by nonabelian odd-order non-Frobenius witnesses of order 57(t−8), count Θ(X/(log X)^(3/2)) such targets through X, and exclude abelian-kernel odd-order Frobenius witnesses with nontrivial complement ≤ floor(sqrt(log X)/log log X) except on o(X/(log X)^(3/2)) targets, yielding an order lower bound ≫ t log t/(log log t)^2 on a relative-density-one subset.", "tier_reason": "Desmond MacHale asks whether every odd integer t>3 is exactly the conjugacy class count of a finite nonabelian group of odd order in Kourovka Notebook Problem 20.51, listed without a solution annotation in v51. For MacHale’s prescribed-class-count question in Buckley–MacHale (2013), p. 18, Stage 2 Theorem 1 and Corollary 2 realize the distinct primes t=8+3Q>11 with Q=x²−xy+y²≡1 (mod 6) by nonabelian odd-order non-Frobenius witnesses of order 57(t−8), count Θ(X/(log X)^(3/2)) such targets through X, and exclude abelian-kernel odd-order Frobenius witnesses with nontrivial complement ≤ floor(sqrt(log X)/log log X) except on o(X/(log X)^(3/2)) targets, yielding an order lower bound ≫ t log t/(log log t)^2 on a relative-density-one subset.", "status_before": "open_problem", "scope": "partial", "classification": {"importance_tier": "B", "importance_reason": "Desmond MacHale asks whether every odd integer t>3 is exactly the conjugacy class count of a finite nonabelian group of odd order in Kourovka Notebook Problem 20.51, listed without a solution annotation in v51. For MacHale’s prescribed-class-count question in Buckley–MacHale (2013), p. 18, Stage 2 Theorem 1 and Corollary 2 realize the distinct primes t=8+3Q>11 with Q=x²−xy+y²≡1 (mod 6) by nonabelian odd-order non-Frobenius witnesses of order 57(t−8), count Θ(X/(log X)^(3/2)) such targets through X, and exclude abelian-kernel odd-order Frobenius witnesses with nontrivial complement ≤ floor(sqrt(log X)/log log X) except on o(X/(log X)^(3/2)) targets, yielding an order lower bound ≫ t log t/(log log t)^2 on a relative-density-one subset.", "tier_reason": "Desmond MacHale asks whether every odd integer t>3 is exactly the conjugacy class count of a finite nonabelian group of odd order in Kourovka Notebook Problem 20.51, listed without a solution annotation in v51. For MacHale’s prescribed-class-count question in Buckley–MacHale (2013), p. 18, Stage 2 Theorem 1 and Corollary 2 realize the distinct primes t=8+3Q>11 with Q=x²−xy+y²≡1 (mod 6) by nonabelian odd-order non-Frobenius witnesses of order 57(t−8), count Θ(X/(log X)^(3/2)) such targets through X, and exclude abelian-kernel odd-order Frobenius witnesses with nontrivial complement ≤ floor(sqrt(log X)/log log X) except on o(X/(log X)^(3/2)) targets, yielding an order lower bound ≫ t log t/(log log t)^2 on a relative-density-one subset.", "status_before": "open_problem", "scope": "partial"}, "precedence": "first_known", "format": "S199 approved research article (LuaLaTeX)"}
   },
   {
     "slug": "heilbronn-square-eleven-upper-bound",
@@ -11099,7 +11692,7 @@ const papers: ResearchPaper[] = [
         "url": "https://zenodo.org/records/24876721/files/tetrahedron-minimum-odd-lens-spaces-l3n2-sources.tar.gz?download=1"
       }
     ],
-    ...{"importance_tier": "D", "importance_reason": "Partial result of a Tier C problem under §2. Jaco–Rubinstein–Tillmann Conjecture 4 asserts layered minimality for lens spaces and uniqueness with its stated exceptions, with the complexity prediction E(p,q)−3 immediately below for p>3 (https://arxiv.org/pdf/0805.2425v1#page=2). For all odd n≥5 the exact tetrahedron minimum c(L(3n,2))=(3n−3)/2 proves part of the prediction immediately after Jaco–Rubinstein–Tillmann Conjecture 4, with χ₃(x)=(3−n)/2 for both nonzero x and a supporting rank-one equivariant signature estimate (https://arxiv.org/pdf/0805.2425v1#page=2).", "tier_reason": "Partial result of a Tier C problem under §2. Jaco–Rubinstein–Tillmann Conjecture 4 asserts layered minimality for lens spaces and uniqueness with its stated exceptions, with the complexity prediction E(p,q)−3 immediately below for p>3 (https://arxiv.org/pdf/0805.2425v1#page=2). For all odd n≥5 the exact tetrahedron minimum c(L(3n,2))=(3n−3)/2 proves part of the prediction immediately after Jaco–Rubinstein–Tillmann Conjecture 4, with χ₃(x)=(3−n)/2 for both nonzero x and a supporting rank-one equivariant signature estimate (https://arxiv.org/pdf/0805.2425v1#page=2).", "status_before": "conjecture", "scope": "partial", "precedence": "first_known"}
+    ...{"importance_tier": "D", "importance_reason": "Jaco–Rubinstein–Tillmann Conjecture 4 asserts layered minimality for lens spaces and uniqueness with its stated exceptions, with the complexity prediction E(p,q)−3 immediately below for p>3 (https://arxiv.org/pdf/0805.2425v1#page=2). For all odd n≥5 the exact tetrahedron minimum c(L(3n,2))=(3n−3)/2 proves part of the prediction immediately after Jaco–Rubinstein–Tillmann Conjecture 4, with χ₃(x)=(3−n)/2 for both nonzero x and a supporting rank-one equivariant signature estimate (https://arxiv.org/pdf/0805.2425v1#page=2).", "tier_reason": "Jaco–Rubinstein–Tillmann Conjecture 4 asserts layered minimality for lens spaces and uniqueness with its stated exceptions, with the complexity prediction E(p,q)−3 immediately below for p>3 (https://arxiv.org/pdf/0805.2425v1#page=2). For all odd n≥5 the exact tetrahedron minimum c(L(3n,2))=(3n−3)/2 proves part of the prediction immediately after Jaco–Rubinstein–Tillmann Conjecture 4, with χ₃(x)=(3−n)/2 for both nonzero x and a supporting rank-one equivariant signature estimate (https://arxiv.org/pdf/0805.2425v1#page=2).", "status_before": "conjecture", "scope": "partial", "precedence": "first_known"}
   },
   {
     "slug": "plane-thrackle-edge-bound-1991-1602",
@@ -11213,7 +11806,7 @@ const papers: ResearchPaper[] = [
       }
     ],
     "certificateSha256": "95e13e07376f1e3cb12e7fae5291187cb4aed872a4edafa1c12f6cef394da612",
-    ...{"importance_tier": "B", "importance_reason": "Partial result of a Tier A problem under §2. Fulek and Pach use the established name Conway’s thrackle conjecture for the exact assertion that every ordinary plane thrackle has at most as many edges as vertices (https://arxiv.org/pdf/1002.3904v1#page=1). The ordinary plane-thrackle bound lowers Song’s Theorem 2 leading coefficient from 87/70 to 1991/1602, with additive corrections 2058/1602 for n >= 6 and 4116/1602 for bipartite n >= 11 and the older bound retained wherever stronger (https://hexagonmath.org/pdf/2612.00329v1, Theorem 2).", "tier_reason": "Partial result of a Tier A problem under §2. Fulek and Pach use the established name Conway’s thrackle conjecture for the exact assertion that every ordinary plane thrackle has at most as many edges as vertices (https://arxiv.org/pdf/1002.3904v1#page=1). The ordinary plane-thrackle bound lowers Song’s Theorem 2 leading coefficient from 87/70 to 1991/1602, with additive corrections 2058/1602 for n >= 6 and 4116/1602 for bipartite n >= 11 and the older bound retained wherever stronger (https://hexagonmath.org/pdf/2612.00329v1, Theorem 2).", "status_before": "open_problem", "scope": "partial", "classification": {"importance_tier": "B", "importance_reason": "Partial result of a Tier A problem under §2. Fulek and Pach use the established name Conway’s thrackle conjecture for the exact assertion that every ordinary plane thrackle has at most as many edges as vertices (https://arxiv.org/pdf/1002.3904v1#page=1). The ordinary plane-thrackle bound lowers Song’s Theorem 2 leading coefficient from 87/70 to 1991/1602, with additive corrections 2058/1602 for n >= 6 and 4116/1602 for bipartite n >= 11 and the older bound retained wherever stronger (https://hexagonmath.org/pdf/2612.00329v1, Theorem 2).", "tier_reason": "Partial result of a Tier A problem under §2. Fulek and Pach use the established name Conway’s thrackle conjecture for the exact assertion that every ordinary plane thrackle has at most as many edges as vertices (https://arxiv.org/pdf/1002.3904v1#page=1). The ordinary plane-thrackle bound lowers Song’s Theorem 2 leading coefficient from 87/70 to 1991/1602, with additive corrections 2058/1602 for n >= 6 and 4116/1602 for bipartite n >= 11 and the older bound retained wherever stronger (https://hexagonmath.org/pdf/2612.00329v1, Theorem 2).", "status_before": "open_problem", "scope": "partial"}, "precedence": "first_known", "format": "S199 approved research article (LuaLaTeX)"}
+    ...{"importance_tier": "B", "importance_reason": "Fulek and Pach use the established name Conway’s thrackle conjecture for the exact assertion that every ordinary plane thrackle has at most as many edges as vertices (https://arxiv.org/pdf/1002.3904v1#page=1). The ordinary plane-thrackle bound lowers Song’s Theorem 2 leading coefficient from 87/70 to 1991/1602, with additive corrections 2058/1602 for n >= 6 and 4116/1602 for bipartite n >= 11 and the older bound retained wherever stronger (https://hexagonmath.org/pdf/2612.00329v1, Theorem 2).", "tier_reason": "Fulek and Pach use the established name Conway’s thrackle conjecture for the exact assertion that every ordinary plane thrackle has at most as many edges as vertices (https://arxiv.org/pdf/1002.3904v1#page=1). The ordinary plane-thrackle bound lowers Song’s Theorem 2 leading coefficient from 87/70 to 1991/1602, with additive corrections 2058/1602 for n >= 6 and 4116/1602 for bipartite n >= 11 and the older bound retained wherever stronger (https://hexagonmath.org/pdf/2612.00329v1, Theorem 2).", "status_before": "open_problem", "scope": "partial", "classification": {"importance_tier": "B", "importance_reason": "Fulek and Pach use the established name Conway’s thrackle conjecture for the exact assertion that every ordinary plane thrackle has at most as many edges as vertices (https://arxiv.org/pdf/1002.3904v1#page=1). The ordinary plane-thrackle bound lowers Song’s Theorem 2 leading coefficient from 87/70 to 1991/1602, with additive corrections 2058/1602 for n >= 6 and 4116/1602 for bipartite n >= 11 and the older bound retained wherever stronger (https://hexagonmath.org/pdf/2612.00329v1, Theorem 2).", "tier_reason": "Fulek and Pach use the established name Conway’s thrackle conjecture for the exact assertion that every ordinary plane thrackle has at most as many edges as vertices (https://arxiv.org/pdf/1002.3904v1#page=1). The ordinary plane-thrackle bound lowers Song’s Theorem 2 leading coefficient from 87/70 to 1991/1602, with additive corrections 2058/1602 for n >= 6 and 4116/1602 for bipartite n >= 11 and the older bound retained wherever stronger (https://hexagonmath.org/pdf/2612.00329v1, Theorem 2).", "status_before": "open_problem", "scope": "partial"}, "precedence": "first_known", "format": "S199 approved research article (LuaLaTeX)"}
   },
   {
     "slug": "odd-conjugacy-class-counts-through-100000001",
@@ -11646,7 +12239,7 @@ const papers: ResearchPaper[] = [
         "url": "https://zenodo.org/records/24876493/files/erdos-largest-term-1949-sources.tar.gz?download=1"
       }
     ],
-    ...{"importance_tier": "B", "importance_reason": "Partial result of a Tier A problem under §2. Guy, Unsolved Problems in Number Theory, D7, asks whether infinitely many integer pairs satisfy (K) and (M), equivalent to the two strict largest-term inequalities by finite geometric domination. Exactly 398 ordered pairs meet both strict largest-term inequalities for 3 ≤ m < 10^3000 and n ≥ 1, extending Mehdi-Nezhad–Rahimi, arXiv:2611.28637v1, Theorem 9, from 10^399 and carrying the multiplier correction in Theorem 2.", "tier_reason": "Partial result of a Tier A problem under §2. Guy, Unsolved Problems in Number Theory, D7, asks whether infinitely many integer pairs satisfy (K) and (M), equivalent to the two strict largest-term inequalities by finite geometric domination. Exactly 398 ordered pairs meet both strict largest-term inequalities for 3 ≤ m < 10^3000 and n ≥ 1, extending Mehdi-Nezhad–Rahimi, arXiv:2611.28637v1, Theorem 9, from 10^399 and carrying the multiplier correction in Theorem 2.", "status_before": "open_problem", "scope": "partial", "version_of": "10.5281/zenodo.24875798", "precedence": "first_known"}
+    ...{"importance_tier": "B", "importance_reason": "Guy, Unsolved Problems in Number Theory, D7, asks whether infinitely many integer pairs satisfy (K) and (M), equivalent to the two strict largest-term inequalities by finite geometric domination. Exactly 398 ordered pairs meet both strict largest-term inequalities for 3 ≤ m < 10^3000 and n ≥ 1, extending Mehdi-Nezhad–Rahimi, arXiv:2611.28637v1, Theorem 9, from 10^399 and carrying the multiplier correction in Theorem 2.", "tier_reason": "Guy, Unsolved Problems in Number Theory, D7, asks whether infinitely many integer pairs satisfy (K) and (M), equivalent to the two strict largest-term inequalities by finite geometric domination. Exactly 398 ordered pairs meet both strict largest-term inequalities for 3 ≤ m < 10^3000 and n ≥ 1, extending Mehdi-Nezhad–Rahimi, arXiv:2611.28637v1, Theorem 9, from 10^399 and carrying the multiplier correction in Theorem 2.", "status_before": "open_problem", "scope": "partial", "version_of": "10.5281/zenodo.24875798", "precedence": "first_known"}
   },
   {
     "slug": "moore-57-order-275-matched-rows",
@@ -12361,11 +12954,11 @@ const papers: ResearchPaper[] = [
     ],
     "certificateSha256": "8735941256014161801b4f6510338f2d50d2cf93e77eb215afa52f71e6d82cf8",
     "importance_tier": "D",
-    "importance_reason": "Known result (Tier D). The answers to Kourovka Notebook 21.42 and Berlatto–Santos Problem 1 follow from the positive-grading theorem of Karel Dekimpe, Paul Igodt and Hannes Pouseele (2003) and Olivier Mathieu’s criterion (2021, Theorem 3). The paper supplies an explicit verification with exact computer checks of the grading calculations.",
+    "importance_reason": "Known result. The answers to Kourovka Notebook 21.42 and Berlatto–Santos Problem 1 follow from the positive-grading theorem of Karel Dekimpe, Paul Igodt and Hannes Pouseele (2003) and Olivier Mathieu’s criterion (2021, Theorem 3). The paper supplies an explicit verification with exact computer checks of the grading calculations.",
     "status_before": "known_result",
     "scope": "full",
     "previousDoi": "10.5281/zenodo.24869669",
-    ...{"tier_reason": "Known result (Tier D). The answers to Kourovka Notebook 21.42 and Berlatto–Santos Problem 1 follow from the positive-grading theorem of Karel Dekimpe, Paul Igodt and Hannes Pouseele (2003) and Olivier Mathieu’s criterion (2021, Theorem 3). The paper supplies an explicit verification with exact computer checks of the grading calculations.", "proofSource": "paper/faithful-self-similarity-three-generator-class-three.tex", "classification": {"importance_tier": "D", "importance_reason": "Known result (Tier D). The answers to Kourovka Notebook 21.42 and Berlatto–Santos Problem 1 follow from the positive-grading theorem of Karel Dekimpe, Paul Igodt and Hannes Pouseele (2003) and Olivier Mathieu’s criterion (2021, Theorem 3). The paper supplies an explicit verification with exact computer checks of the grading calculations.", "tier_reason": "Known result (Tier D). The answers to Kourovka Notebook 21.42 and Berlatto–Santos Problem 1 follow from the positive-grading theorem of Karel Dekimpe, Paul Igodt and Hannes Pouseele (2003) and Olivier Mathieu’s criterion (2021, Theorem 3). The paper supplies an explicit verification with exact computer checks of the grading calculations.", "status_before": "known_result", "scope": "full"}, "format": "S199 approved research article (LuaLaTeX)"}
+    ...{"tier_reason": "Known result. The answers to Kourovka Notebook 21.42 and Berlatto–Santos Problem 1 follow from the positive-grading theorem of Karel Dekimpe, Paul Igodt and Hannes Pouseele (2003) and Olivier Mathieu’s criterion (2021, Theorem 3). The paper supplies an explicit verification with exact computer checks of the grading calculations.", "proofSource": "paper/faithful-self-similarity-three-generator-class-three.tex", "classification": {"importance_tier": "D", "importance_reason": "Known result. The answers to Kourovka Notebook 21.42 and Berlatto–Santos Problem 1 follow from the positive-grading theorem of Karel Dekimpe, Paul Igodt and Hannes Pouseele (2003) and Olivier Mathieu’s criterion (2021, Theorem 3). The paper supplies an explicit verification with exact computer checks of the grading calculations.", "tier_reason": "Known result. The answers to Kourovka Notebook 21.42 and Berlatto–Santos Problem 1 follow from the positive-grading theorem of Karel Dekimpe, Paul Igodt and Hannes Pouseele (2003) and Olivier Mathieu’s criterion (2021, Theorem 3). The paper supplies an explicit verification with exact computer checks of the grading calculations.", "status_before": "known_result", "scope": "full"}, "format": "S199 approved research article (LuaLaTeX)"}
   },
   {
     "slug": "no-adjacent-connectors-80-ordinary-cut-classes",
@@ -12863,7 +13456,7 @@ const papers: ResearchPaper[] = [
     "doi": "10.5281/zenodo.24870855",
     "summary": "For a finite group with metacyclic Sylow 2-subgroups or wreathed Sylow 2-subgroups C_(2^n) ≀ C_2 (n ≥ 2), the principal 2-block satisfies Huang and Li’s dimension-decreasing bijection in Conjecture 1.2. The local dimension lists and the dihedral PSL₂ corollary are included.",
     "short_description": "Known weight counts and fusion classifications give a dimension-decreasing bijection for principal 2-blocks with metacyclic or wreathed Sylow 2-subgroups.",
-    "theorem": "Let $k=\\overline{\\mathbb F}_2$, let $G$ be finite, and let $b_0$ be the principal block idempotent of $kG$. For a 2-subgroup $P$, write $\\bar b_{0,P}$ for the image of $\\operatorname{Br}_P(b_0)$ in $k[N_G(P)/P]$. Following Xin Huang and Hanxiao Li [Huang and Li, Conjecture 1.2](https://arxiv.org/abs/2611.05271v2), let $W(b_0)$ be the disjoint union, over $G$-conjugacy classes of $P$, of the isomorphism classes of projective simple modules of $k[N_G(P)/P]\\bar b_{0,P}$.\n\n**Theorem 1 (metacyclic Sylow).** Suppose a Sylow 2-subgroup $S$ has a cyclic normal subgroup with cyclic quotient. Then there is a bijection $f:\\operatorname{IBr}(G,b_0)\\to W(b_0)$ with $\\dim_k f([V])\\leq\\dim_k V$ for every $[V]$. The sorted local dimensions are given by the following table; $2^m$ in the list column means **$m$ entries equal to 2**, not a degree $2^m$.\n\n| Sylow type | Sorted local dimensions | Parameter |\n|---|---|---|\n| Nonabelian dihedral | $1,2^{3-c}$ | $c$ is the number of $G$-classes of involutions |\n| Semidihedral of order at least 16 | $1,2^{4-c_2-c_4}$ | $c_i$ is the number of $G$-classes of elements of order exactly $i$ |\n| Generalized quaternion of order at least 16 | $1,2^{3-d}$ | $d$ is the number of classes of involutions in $(G/O_{2'}(G))/Z(G/O_{2'}(G))$ |\n| $Q_8$ or $C_{2^a}\\times C_{2^a}$, $a\\ge 1$ | $e$ entries equal to $1$ | $e=|N_G(S):S C_G(S)|\\in\\{1,3\\}$ |\n| Other metacyclic $S$ (including cyclic) | $1$ | — |\n\nIn the semidihedral row, $c_2,c_4\\in\\{1,2\\}$. All the 2's come from the respective unique classes of Klein fours ($c_2=1$) and quaternion-eights ($c_4=1$). The Sylow class is the source of the 1.\n\n**Corollary 2 (dihedral PSL₂; carried forward).** For every odd prime power $q\\equiv\\pm1\\pmod8$, the principal block of $\\operatorname{PSL}_2(q)$ has sorted global degrees $(1,(q-1)/2,(q-1)/2)$ and local dimensions $(1,2,2)$. The trivial module matches the Sylow weight; either assignment of the two nontrivial global modules to the two Klein-four weights works.\n\n**Theorem 3 (wreathed Sylow).** Suppose $S\\cong C_{2^n}\\wr C_2$ with $n\\ge2$, where the last factor swaps the two cyclic base factors. With $r=\\dim_{\\mathbb F_2}\\operatorname{Hom}(G,C_2)$, the sorted local dimensions in $W(b_0)$ are **one 1 and $2-r$ copies of 2**. The Sylow class contributes the 1. The only possible additional classes are the base $A\\cong C_{2^n}\\times C_{2^n}$ and the central product $R\\cong C_{2^n}*Q_8$ of the Sylow center with an embedded quaternion eight, identifying their central involutions. Each is a single Sylow-conjugacy type, and each contributes exactly one dimension 2 if $N_G(P)/(P C_G(P))\\cong S_3$, and nothing otherwise. In particular $r\\in\\{0,1,2\\}$ and there is a bijection $f:\\operatorname{IBr}(G,b_0)\\to W(b_0)$ with $\\dim_k f([V])\\le\\dim_k V$ for every $[V]$. The $n=1$ case is the dihedral order-eight row of Theorem 1, not a part of the wreathed formula.",
+    "theorem": "Let $k=\\overline{\\mathbb F}_2$, let $G$ be finite, and let $b_0$ be the principal block idempotent of $kG$. For a 2-subgroup $P$, write $\\bar b_{0,P}$ for the image of $\\operatorname{Br}_P(b_0)$ in $k[N_G(P)/P]$. Following Xin Huang and Hanxiao Li [Huang and Li, Conjecture 1.2](https://arxiv.org/abs/2611.05271v2), let $W(b_0)$ be the disjoint union, over $G$-conjugacy classes of $P$, of the isomorphism classes of projective simple modules of $k[N_G(P)/P]\\bar b_{0,P}$.\n\n**Theorem 1 (metacyclic Sylow).** Suppose a Sylow 2-subgroup $S$ has a cyclic normal subgroup with cyclic quotient. Then there is a bijection $f:\\operatorname{IBr}(G,b_0)\\to W(b_0)$ with $\\dim_k f([V])\\leq\\dim_k V$ for every $[V]$. The sorted local dimensions are given by the following table; $2^m$ in the list column means **$m$ entries equal to 2**, not a degree $2^m$.\n\n| Sylow type | Sorted local dimensions | Parameter |\n|---|---|---|\n| Nonabelian dihedral | $1,2^{3-c}$ | $c$ is the number of $G$-classes of involutions |\n| Semidihedral of order at least 16 | $1,2^{4-c_2-c_4}$ | $c_i$ is the number of $G$-classes of elements of order exactly $i$ |\n| Generalized quaternion of order at least 16 | $1,2^{3-d}$ | $d$ is the number of classes of involutions in $(G/O_{2'}(G))/Z(G/O_{2'}(G))$ |\n| $Q_8$ or $C_{2^a}\\times C_{2^a}$, $a\\ge 1$ | $e$ entries equal to $1$ | $e=|N_G(S):S C_G(S)|\\in\\{1,3\\}$ |\n| Other metacyclic $S$ (including cyclic) | $1$ | - |\n\nIn the semidihedral row, $c_2,c_4\\in\\{1,2\\}$. All the 2's come from the respective unique classes of Klein fours ($c_2=1$) and quaternion-eights ($c_4=1$). The Sylow class is the source of the 1.\n\n**Corollary 2 (dihedral PSL₂; carried forward).** For every odd prime power $q\\equiv\\pm1\\pmod8$, the principal block of $\\operatorname{PSL}_2(q)$ has sorted global degrees $(1,(q-1)/2,(q-1)/2)$ and local dimensions $(1,2,2)$. The trivial module matches the Sylow weight; either assignment of the two nontrivial global modules to the two Klein-four weights works.\n\n**Theorem 3 (wreathed Sylow).** Suppose $S\\cong C_{2^n}\\wr C_2$ with $n\\ge2$, where the last factor swaps the two cyclic base factors. With $r=\\dim_{\\mathbb F_2}\\operatorname{Hom}(G,C_2)$, the sorted local dimensions in $W(b_0)$ are **one 1 and $2-r$ copies of 2**. The Sylow class contributes the 1. The only possible additional classes are the base $A\\cong C_{2^n}\\times C_{2^n}$ and the central product $R\\cong C_{2^n}*Q_8$ of the Sylow center with an embedded quaternion eight, identifying their central involutions. Each is a single Sylow-conjugacy type, and each contributes exactly one dimension 2 if $N_G(P)/(P C_G(P))\\cong S_3$, and nothing otherwise. In particular $r\\in\\{0,1,2\\}$ and there is a bijection $f:\\operatorname{IBr}(G,b_0)\\to W(b_0)$ with $\\dim_k f([V])\\le\\dim_k V$ for every $[V]$. The $n=1$ case is the dihedral order-eight row of Theorem 1, not a part of the wreathed formula.",
     "claim_note": "The metacyclic case follows from Benjamin Sambale’s numerical Alperin weight result (Corollary 8.2) and David A. Craven and Adam Glesser’s fusion classification (Theorems 1.1 and 5.3) by a short degree argument. The wreathed extension in version 3 follows by the same degree argument using Craven and Glesser’s wreathed fusion cases and the principal-block counts of Shigeo Koshitani, Caroline Lassueur and Benjamin Sambale (Theorems 3.2–3.3). The contribution is an explicit verification against Xin Huang and Hanxiao Li’s projected Brauer-idempotent formulation in Conjecture 1.2. The detailed written verification and the finite supporting calculations from version 3 are retained. The mathematical proof received independent AI review.",
     "aiUse": "OpenAI Responses API (gpt-6.2-sol high) was used on 5 December 2026 for proof development, literature checks, sample code, and exposition. Independent OpenAI Codex sessions reviewed the written proofs and checked finite cases. OpenAI Codex (GPT-6 family) prepared this edition. OpenAI Codex prepared the attribution correction. The author takes responsibility for the content as published.",
     "repository": "https://github.com/Toolbloxindex/solved-problems/tree/85c4277c48c8d578ec74010d1c9c6dfa73f11eda/research/principal-dihedral-block-weight-dimensions/v3",
@@ -13879,7 +14472,7 @@ const papers: ResearchPaper[] = [
       }
     ],
     "certificateSha256": "2faf32ede3c8cefd01eafc1eaf71331dcdf45799428849d5877251d62954f5b8",
-    ...{"importance_tier": "B", "importance_reason": "The proof establishes the strict volume–determinant inequality for the ten-twist range from 140 crossings onwards and the inherited nine-twist family, directly advancing Champanerkar–Kofman–Purcell Conjecture 1.10.", "tier_reason": "The proof establishes the strict volume–determinant inequality for the ten-twist range from 140 crossings onwards and the inherited nine-twist family, directly advancing Champanerkar–Kofman–Purcell Conjecture 1.10.", "status_before": "conjecture", "scope": "partial", "version_of": "10.5281/zenodo.24869528", "classification": {"importance_tier": "B", "importance_reason": "Partial result of a Tier A problem under §2. Champanerkar–Kofman–Purcell Conjecture 1.10 (arXiv:1411.7915v4) asks for the strict volume–determinant inequality for all alternating hyperbolic links with no crossing or twist bound. For the strict CKP volume–determinant inequality the sufficient crossing cutoff falls from 156119 (Egorov–Vesnin, Theorem 1, (10), arXiv:2411.11711v2) to 140 for reduced prime twist-reduced alternating ten-twist hyperbolic-link diagrams, and 140 suffices for a reduced prime alternating witness with at most ten twists.", "tier_reason": "Partial result of a Tier A problem under §2. Champanerkar–Kofman–Purcell Conjecture 1.10 (arXiv:1411.7915v4) asks for the strict volume–determinant inequality for all alternating hyperbolic links with no crossing or twist bound. For the strict CKP volume–determinant inequality the sufficient crossing cutoff falls from 156119 (Egorov–Vesnin, Theorem 1, (10), arXiv:2411.11711v2) to 140 for reduced prime twist-reduced alternating ten-twist hyperbolic-link diagrams, and 140 suffices for a reduced prime alternating witness with at most ten twists.", "status_before": "conjecture", "scope": "partial", "version_of": "10.5281/zenodo.24869528"}, "precedence": "no earlier external proof of an entire exact claim located"}
+    ...{"importance_tier": "B", "importance_reason": "The proof establishes the strict volume–determinant inequality for the ten-twist range from 140 crossings onwards and the inherited nine-twist family, directly advancing Champanerkar–Kofman–Purcell Conjecture 1.10.", "tier_reason": "The proof establishes the strict volume–determinant inequality for the ten-twist range from 140 crossings onwards and the inherited nine-twist family, directly advancing Champanerkar–Kofman–Purcell Conjecture 1.10.", "status_before": "conjecture", "scope": "partial", "version_of": "10.5281/zenodo.24869528", "classification": {"importance_tier": "B", "importance_reason": "Champanerkar–Kofman–Purcell Conjecture 1.10 (arXiv:1411.7915v4) asks for the strict volume–determinant inequality for all alternating hyperbolic links with no crossing or twist bound. For the strict CKP volume–determinant inequality the sufficient crossing cutoff falls from 156119 (Egorov–Vesnin, Theorem 1, (10), arXiv:2411.11711v2) to 140 for reduced prime twist-reduced alternating ten-twist hyperbolic-link diagrams, and 140 suffices for a reduced prime alternating witness with at most ten twists.", "tier_reason": "Champanerkar–Kofman–Purcell Conjecture 1.10 (arXiv:1411.7915v4) asks for the strict volume–determinant inequality for all alternating hyperbolic links with no crossing or twist bound. For the strict CKP volume–determinant inequality the sufficient crossing cutoff falls from 156119 (Egorov–Vesnin, Theorem 1, (10), arXiv:2411.11711v2) to 140 for reduced prime twist-reduced alternating ten-twist hyperbolic-link diagrams, and 140 suffices for a reduced prime alternating witness with at most ten twists.", "status_before": "conjecture", "scope": "partial", "version_of": "10.5281/zenodo.24869528"}, "precedence": "no earlier external proof of an entire exact claim located"}
   },
   {
     "slug": "order-10-mols-primitive-nonsolvable-columns",
@@ -14424,7 +15017,7 @@ const papers: ResearchPaper[] = [
       }
     ],
     "certificateSha256": "108d603ec447cdd0ff48e166e42ddd4e11b767689fa77af9fd82f6c5027527b9",
-    ...{"importance_tier": "C", "importance_reason": "Partial result of a Tier B problem under §2. Michiel de Bondt, arXiv:1902.05331v1, §3 p. 12, proposes that 359 is the largest basic alphabet of a six-state DFA at reset threshold 13 and supplies the attaining construction. The formal statement is narrower than its source. For basic synchronizing DFAs with reset threshold 3n−5 and maximum pair reset distance at most three, the alphabet is contained in a conjugate of de Bondt’s construction (sharp 359 and unique at six states); at six states and threshold 13 the p=4/minimum-rank-four maximum is 125, the not-strongly-connected bound is 133, and the sink maximum is 37 (profile maxima 29, 37, 34), answering restricted cases of Michiel de Bondt’s proposal in arXiv:1902.05331v1, §3 p. 12.", "tier_reason": "Partial result of a Tier B problem under §2. Michiel de Bondt, arXiv:1902.05331v1, §3 p. 12, proposes that 359 is the largest basic alphabet of a six-state DFA at reset threshold 13 and supplies the attaining construction. The formal statement is narrower than its source. For basic synchronizing DFAs with reset threshold 3n−5 and maximum pair reset distance at most three, the alphabet is contained in a conjugate of de Bondt’s construction (sharp 359 and unique at six states); at six states and threshold 13 the p=4/minimum-rank-four maximum is 125, the not-strongly-connected bound is 133, and the sink maximum is 37 (profile maxima 29, 37, 34), answering restricted cases of Michiel de Bondt’s proposal in arXiv:1902.05331v1, §3 p. 12.", "status_before": "conjecture", "scope": "partial", "classification": {"importance_tier": "C", "importance_reason": "Partial result of a Tier B problem under §2. Michiel de Bondt, arXiv:1902.05331v1, §3 p. 12, proposes that 359 is the largest basic alphabet of a six-state DFA at reset threshold 13 and supplies the attaining construction. The formal statement is narrower than its source. For basic synchronizing DFAs with reset threshold 3n−5 and maximum pair reset distance at most three, the alphabet is contained in a conjugate of de Bondt’s construction (sharp 359 and unique at six states); at six states and threshold 13 the p=4/minimum-rank-four maximum is 125, the not-strongly-connected bound is 133, and the sink maximum is 37 (profile maxima 29, 37, 34), answering restricted cases of Michiel de Bondt’s proposal in arXiv:1902.05331v1, §3 p. 12.", "tier_reason": "Partial result of a Tier B problem under §2. Michiel de Bondt, arXiv:1902.05331v1, §3 p. 12, proposes that 359 is the largest basic alphabet of a six-state DFA at reset threshold 13 and supplies the attaining construction. The formal statement is narrower than its source. For basic synchronizing DFAs with reset threshold 3n−5 and maximum pair reset distance at most three, the alphabet is contained in a conjugate of de Bondt’s construction (sharp 359 and unique at six states); at six states and threshold 13 the p=4/minimum-rank-four maximum is 125, the not-strongly-connected bound is 133, and the sink maximum is 37 (profile maxima 29, 37, 34), answering restricted cases of Michiel de Bondt’s proposal in arXiv:1902.05331v1, §3 p. 12.", "status_before": "conjecture", "scope": "partial", "claim_note": "Does not handle strongly connected six-state threshold-13 DFAs with maximum pair reset distance four and minimum letter rank five, or maximum pair reset distance at least five; it does not prove the unrestricted 359-letter upper bound or its general-n analogue."}, "precedence": "first_known"}
+    ...{"importance_tier": "C", "importance_reason": "Michiel de Bondt, arXiv:1902.05331v1, §3 p. 12, proposes that 359 is the largest basic alphabet of a six-state DFA at reset threshold 13 and supplies the attaining construction. The formal statement is narrower than its source. For basic synchronizing DFAs with reset threshold 3n−5 and maximum pair reset distance at most three, the alphabet is contained in a conjugate of de Bondt’s construction (sharp 359 and unique at six states); at six states and threshold 13 the p=4/minimum-rank-four maximum is 125, the not-strongly-connected bound is 133, and the sink maximum is 37 (profile maxima 29, 37, 34), answering restricted cases of Michiel de Bondt’s proposal in arXiv:1902.05331v1, §3 p. 12.", "tier_reason": "Michiel de Bondt, arXiv:1902.05331v1, §3 p. 12, proposes that 359 is the largest basic alphabet of a six-state DFA at reset threshold 13 and supplies the attaining construction. The formal statement is narrower than its source. For basic synchronizing DFAs with reset threshold 3n−5 and maximum pair reset distance at most three, the alphabet is contained in a conjugate of de Bondt’s construction (sharp 359 and unique at six states); at six states and threshold 13 the p=4/minimum-rank-four maximum is 125, the not-strongly-connected bound is 133, and the sink maximum is 37 (profile maxima 29, 37, 34), answering restricted cases of Michiel de Bondt’s proposal in arXiv:1902.05331v1, §3 p. 12.", "status_before": "conjecture", "scope": "partial", "classification": {"importance_tier": "C", "importance_reason": "Michiel de Bondt, arXiv:1902.05331v1, §3 p. 12, proposes that 359 is the largest basic alphabet of a six-state DFA at reset threshold 13 and supplies the attaining construction. The formal statement is narrower than its source. For basic synchronizing DFAs with reset threshold 3n−5 and maximum pair reset distance at most three, the alphabet is contained in a conjugate of de Bondt’s construction (sharp 359 and unique at six states); at six states and threshold 13 the p=4/minimum-rank-four maximum is 125, the not-strongly-connected bound is 133, and the sink maximum is 37 (profile maxima 29, 37, 34), answering restricted cases of Michiel de Bondt’s proposal in arXiv:1902.05331v1, §3 p. 12.", "tier_reason": "Michiel de Bondt, arXiv:1902.05331v1, §3 p. 12, proposes that 359 is the largest basic alphabet of a six-state DFA at reset threshold 13 and supplies the attaining construction. The formal statement is narrower than its source. For basic synchronizing DFAs with reset threshold 3n−5 and maximum pair reset distance at most three, the alphabet is contained in a conjugate of de Bondt’s construction (sharp 359 and unique at six states); at six states and threshold 13 the p=4/minimum-rank-four maximum is 125, the not-strongly-connected bound is 133, and the sink maximum is 37 (profile maxima 29, 37, 34), answering restricted cases of Michiel de Bondt’s proposal in arXiv:1902.05331v1, §3 p. 12.", "status_before": "conjecture", "scope": "partial", "claim_note": "Does not handle strongly connected six-state threshold-13 DFAs with maximum pair reset distance four and minimum letter rank five, or maximum pair reset distance at least five; it does not prove the unrestricted 359-letter upper bound or its general-n analogue."}, "precedence": "first_known"}
   },
   {
     "slug": "cycle-five-flow-positivity-cutoff",
@@ -15189,7 +15782,7 @@ const papers: ResearchPaper[] = [
         "url": "https://zenodo.org/records/24853026/files/geodetic-blocks-diameter-three-order-31-sources.tar.gz?download=1"
       }
     ],
-    ...{"importance_tier": "C", "importance_reason": "Partial result of a Tier B problem under §2. Etgar and Linial ask whether a geodetic block of diameter exactly three and minimum degree at least three exists at any order (Problem 1, doi:10.1016/j.ejc.2023.103886). There are zero finite simple 2-connected geodetic graphs on 31 vertices with diameter exactly three and minimum degree at least three, extending the published order-30 census (doi:10.5281/zenodo.24852047) for Etgar–Linial Problem 1 (doi:10.1016/j.ejc.2023.103886).", "tier_reason": "Partial result of a Tier B problem under §2. Etgar and Linial ask whether a geodetic block of diameter exactly three and minimum degree at least three exists at any order (Problem 1, doi:10.1016/j.ejc.2023.103886). There are zero finite simple 2-connected geodetic graphs on 31 vertices with diameter exactly three and minimum degree at least three, extending the published order-30 census (doi:10.5281/zenodo.24852047) for Etgar–Linial Problem 1 (doi:10.1016/j.ejc.2023.103886).", "status_before": "open_problem", "scope": "partial", "precedence": "first_known"}
+    ...{"importance_tier": "C", "importance_reason": "Etgar and Linial ask whether a geodetic block of diameter exactly three and minimum degree at least three exists at any order (Problem 1, doi:10.1016/j.ejc.2023.103886). There are zero finite simple 2-connected geodetic graphs on 31 vertices with diameter exactly three and minimum degree at least three, extending the published order-30 census (doi:10.5281/zenodo.24852047) for Etgar–Linial Problem 1 (doi:10.1016/j.ejc.2023.103886).", "tier_reason": "Etgar and Linial ask whether a geodetic block of diameter exactly three and minimum degree at least three exists at any order (Problem 1, doi:10.1016/j.ejc.2023.103886). There are zero finite simple 2-connected geodetic graphs on 31 vertices with diameter exactly three and minimum degree at least three, extending the published order-30 census (doi:10.5281/zenodo.24852047) for Etgar–Linial Problem 1 (doi:10.1016/j.ejc.2023.103886).", "status_before": "open_problem", "scope": "partial", "precedence": "first_known"}
   },
   {
     "slug": "clay-lu-positive-surgery-bound",
@@ -15241,7 +15834,7 @@ const papers: ResearchPaper[] = [
         "url": "https://zenodo.org/records/24852328/files/clay-lu-positive-surgery-bound-sources.zip?download=1"
       }
     ],
-    ...{"importance_tier": "C", "importance_reason": "Partial result of a Tier B problem under §2. The full positive-slope prediction for this family asks for non-left-orderability at every finite rational r1≥2n+1 and r2≥1 for n≥1, as stated in Clay–Lu §1 (https://arxiv.org/html/2505.01564v1#S1) and Lu Remark 6.1.8 (https://mspace.lib.umanitoba.ca/server/api/core/bitstreams/8aca54a0-cf6b-480e-a034-f5670c7ae88b/content#page=96). For each n≥1 the result extends the non-left-orderability bound for finite rational fillings on Clay–Lu’s Figure 1 link from r1>2n+2 and r2>2 in Clay–Lu Theorem 1.1 (https://arxiv.org/html/2505.01564v1#S1) and Lu Theorem 6.1.7 (https://mspace.lib.umanitoba.ca/server/api/core/bitstreams/8aca54a0-cf6b-480e-a034-f5670c7ae88b/content#page=95) to r1≥2n+1 and r2≥2 in torus-knot-first coordinates.", "tier_reason": "Partial result of a Tier B problem under §2. The full positive-slope prediction for this family asks for non-left-orderability at every finite rational r1≥2n+1 and r2≥1 for n≥1, as stated in Clay–Lu §1 (https://arxiv.org/html/2505.01564v1#S1) and Lu Remark 6.1.8 (https://mspace.lib.umanitoba.ca/server/api/core/bitstreams/8aca54a0-cf6b-480e-a034-f5670c7ae88b/content#page=96). For each n≥1 the result extends the non-left-orderability bound for finite rational fillings on Clay–Lu’s Figure 1 link from r1>2n+2 and r2>2 in Clay–Lu Theorem 1.1 (https://arxiv.org/html/2505.01564v1#S1) and Lu Theorem 6.1.7 (https://mspace.lib.umanitoba.ca/server/api/core/bitstreams/8aca54a0-cf6b-480e-a034-f5670c7ae88b/content#page=95) to r1≥2n+1 and r2≥2 in torus-knot-first coordinates.", "status_before": "conjecture", "scope": "partial"}
+    ...{"importance_tier": "C", "importance_reason": "The full positive-slope prediction for this family asks for non-left-orderability at every finite rational r1≥2n+1 and r2≥1 for n≥1, as stated in Clay–Lu §1 (https://arxiv.org/html/2505.01564v1#S1) and Lu Remark 6.1.8 (https://mspace.lib.umanitoba.ca/server/api/core/bitstreams/8aca54a0-cf6b-480e-a034-f5670c7ae88b/content#page=96). For each n≥1 the result extends the non-left-orderability bound for finite rational fillings on Clay–Lu’s Figure 1 link from r1>2n+2 and r2>2 in Clay–Lu Theorem 1.1 (https://arxiv.org/html/2505.01564v1#S1) and Lu Theorem 6.1.7 (https://mspace.lib.umanitoba.ca/server/api/core/bitstreams/8aca54a0-cf6b-480e-a034-f5670c7ae88b/content#page=95) to r1≥2n+1 and r2≥2 in torus-knot-first coordinates.", "tier_reason": "The full positive-slope prediction for this family asks for non-left-orderability at every finite rational r1≥2n+1 and r2≥1 for n≥1, as stated in Clay–Lu §1 (https://arxiv.org/html/2505.01564v1#S1) and Lu Remark 6.1.8 (https://mspace.lib.umanitoba.ca/server/api/core/bitstreams/8aca54a0-cf6b-480e-a034-f5670c7ae88b/content#page=96). For each n≥1 the result extends the non-left-orderability bound for finite rational fillings on Clay–Lu’s Figure 1 link from r1>2n+2 and r2>2 in Clay–Lu Theorem 1.1 (https://arxiv.org/html/2505.01564v1#S1) and Lu Theorem 6.1.7 (https://mspace.lib.umanitoba.ca/server/api/core/bitstreams/8aca54a0-cf6b-480e-a034-f5670c7ae88b/content#page=95) to r1≥2n+1 and r2≥2 in torus-knot-first coordinates.", "status_before": "conjecture", "scope": "partial"}
   },
   {
     "slug": "geodetic-blocks-diameter-three-order-30",
@@ -15297,7 +15890,7 @@ const papers: ResearchPaper[] = [
         "url": "https://zenodo.org/records/24852047/files/geodetic-blocks-diameter-three-order-30-sources.tar.gz?download=1"
       }
     ],
-    ...{"importance_tier": "C", "importance_reason": "Partial result of a Tier B problem under §2. Etgar and Linial ask whether a geodetic block of diameter exactly three and minimum degree at least three exists at any order (Problem 1, doi:10.1016/j.ejc.2023.103886). There are zero finite simple 2-connected geodetic graphs on 30 vertices with diameter exactly three and minimum degree at least three, extending the published census (doi:10.5281/zenodo.24845422) for Etgar–Linial Problem 1 (doi:10.1016/j.ejc.2023.103886).", "tier_reason": "Partial result of a Tier B problem under §2. Etgar and Linial ask whether a geodetic block of diameter exactly three and minimum degree at least three exists at any order (Problem 1, doi:10.1016/j.ejc.2023.103886). There are zero finite simple 2-connected geodetic graphs on 30 vertices with diameter exactly three and minimum degree at least three, extending the published census (doi:10.5281/zenodo.24845422) for Etgar–Linial Problem 1 (doi:10.1016/j.ejc.2023.103886).", "status_before": "open_problem", "scope": "partial"}
+    ...{"importance_tier": "C", "importance_reason": "Etgar and Linial ask whether a geodetic block of diameter exactly three and minimum degree at least three exists at any order (Problem 1, doi:10.1016/j.ejc.2023.103886). There are zero finite simple 2-connected geodetic graphs on 30 vertices with diameter exactly three and minimum degree at least three, extending the published census (doi:10.5281/zenodo.24845422) for Etgar–Linial Problem 1 (doi:10.1016/j.ejc.2023.103886).", "tier_reason": "Etgar and Linial ask whether a geodetic block of diameter exactly three and minimum degree at least three exists at any order (Problem 1, doi:10.1016/j.ejc.2023.103886). There are zero finite simple 2-connected geodetic graphs on 30 vertices with diameter exactly three and minimum degree at least three, extending the published census (doi:10.5281/zenodo.24845422) for Etgar–Linial Problem 1 (doi:10.1016/j.ejc.2023.103886).", "status_before": "open_problem", "scope": "partial"}
   },
   {
     "slug": "geodetic-blocks-diameter-three",
@@ -15336,7 +15929,7 @@ const papers: ResearchPaper[] = [
       }
     ],
     "theorem": "At each of orders 26, 27, 28, and 29, there are zero isomorphism classes of finite simple 2-connected geodetic graphs of diameter exactly three and minimum degree at least three. In combination with the prior census, any such graph has at least 30 vertices.",
-    "importance_reason": "Partial result of a Tier B problem under §2. The source asks whether such a minimum-degree-three diameter-three block exists. The exact census extends Stober and Weiß (10.1016/j.ejc.2023.103886) through order 29 for the stated graph class."
+    "importance_reason": "The source asks whether such a minimum-degree-three diameter-three block exists. The exact census extends Stober and Weiß (10.1016/j.ejc.2023.103886) through order 29 for the stated graph class."
   },
   {
     "slug": "negami-fold14",
@@ -15415,7 +16008,7 @@ const papers: ResearchPaper[] = [
     edition: "1.0",
     doi: "10.5281/zenodo.24842952",
     importance_tier: "C",
-    importance_reason: "Partial result of a Tier B problem under §2. Altman’s conjecture asks for the formula at all exponents of 2 and 3. Two exact computations extend Altman’s all-b result from a ≤ 48 to a ≤ 52 (arXiv:1606.03635v2, Theorem 1.6).",
+    importance_reason: "Altman’s conjecture asks for the formula at all exponents of 2 and 3. Two exact computations extend Altman’s all-b result from a ≤ 48 to a ≤ 52 (arXiv:1606.03635v2, Theorem 1.6).",
     status_before: "conjecture",
     source: "arxiv",
     source_url: "https://arxiv.org/abs/1606.03635v2",

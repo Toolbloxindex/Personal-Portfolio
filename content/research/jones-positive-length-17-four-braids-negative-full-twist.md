@@ -18,4 +18,4 @@ The length-29 theorem and its crossing-number-27, braid-index-four witness are c
 
 ### Earlier edition
 
-[The length-17 edition](https://doi.org/10.5281/zenodo.24862208) is Tier C as an observed resolution. Korzun, Lanina and Sleptsov explicitly leave the one-negative-full-twist writhe-five search open in §4.5. All knot closures of a positive length-17 four-braid times one negative full twist shorten to 23 crossings and are nontrivial by Morton (1986, Corollaries 1 and 4), so Tuzun–Sikora (2021, Theorem 1) excludes unit Jones on the exact whole family.
+[The length-17 edition](https://doi.org/10.5281/zenodo.24862208) is classified as a Note (observed resolution). Korzun, Lanina and Sleptsov explicitly leave the one-negative-full-twist writhe-five search open in §4.5. All knot closures of a positive length-17 four-braid times one negative full twist shorten to 23 crossings and are nontrivial by Morton (1986, Corollaries 1 and 4), so Tuzun–Sikora (2021, Theorem 1) excludes unit Jones on the exact whole family.

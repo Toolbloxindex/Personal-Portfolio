@@ -4,7 +4,7 @@ import { BackLink } from "../BackLink";
 export const metadata = pageMetadata(
   "/research/categories",
   "How we categorize",
-  "How research results are organized by impact, outcome, and verification level.",
+  "How research results are organized by domain, selected highlights, impact, outcome, and verification level.",
 );
 
 export default function CategoriesPage() {
@@ -15,25 +15,27 @@ export default function CategoriesPage() {
         <h1 className="page-title">How we categorize</h1>
       </header>
       <div className="prose proof-text">
-        <p>Every research entry can be browsed by <strong>Domain</strong> (Mathematics, Physics, Biology, and Computer Science) using the top bar, and filtered along three independent, composable axes: <strong>Impact</strong>, <strong>Outcome</strong>, and <strong>Verification</strong>. Separating research impact from outcome scope and verification strength keeps landmark proofs and disproofs easy to discover while staying transparent about what is settled and how it was checked.</p>
+        <p>Every research entry can be browsed by <strong>Domain</strong> (Mathematics, Physics, Biology, and Computer Science), filtered to <strong>Selected Highlights</strong> in one click, and refined along three independent, composable axes: <strong>Impact</strong>, <strong>Outcome</strong>, and <strong>Verification</strong>. Separating research impact from outcome scope and verification strength keeps marquee breakthroughs easy to discover while staying transparent about what is settled and how it was checked.</p>
 
         <h2>Domains</h2>
         <ul>
           <li><strong>Mathematics:</strong> Combinatorics, algebra, algebraic geometry, number theory, group and representation theory, topology, discrete geometry, analysis, and probability.</li>
-          <li><strong>Physics:</strong> Mathematical and statistical physics, integrable spin chains, quantum centralizer algebras, and random matrix kernels.</li>
-          <li><strong>Biology:</strong> Mathematical biology and chemical reaction network theory (multistationarity, steady-state bounds, and stability).</li>
+          <li><strong>Physics:</strong> Mathematical and statistical physics, quantum channels and nonlocality, integrable spin chains, quantum centralizer algebras, and random matrix kernels.</li>
+          <li><strong>Biology:</strong> Mathematical biology, evolutionary graph theory, and chemical reaction network theory (fixation asymptotics, multistationarity, steady-state bounds, and stability).</li>
           <li><strong>Computer Science:</strong> Theoretical computer science, circuit complexity, quantum circuit complexity, information theory, coding theory, and automata theory.</li>
         </ul>
 
-        <h2>1. Impact</h2>
+        <h2>1. Selected Highlights &amp; Impact</h2>
+        <h3>Selected Highlight</h3>
+        <p>Curated marker applied to our top marquee field-wide landmarks. Under default impact sorting, Selected Highlights rank strictly above all non-highlighted entries and can be isolated with a single click using the <strong>Selected Highlights</strong> filter toggle.</p>
         <h3>Major Breakthrough</h3>
-        <p>Reserved for our most significant results: full resolutions or major refutations of longstanding, influential open conjectures across pure mathematics, mathematical physics, mathematical biology, information theory, and theoretical computer science, especially those backed by complete Lean 4 formalizations or tri-family independent audits.</p>
+        <p>Strictly reserved for top marquee field-wide landmarks: major barrier-breaking theorems, disproofs of longstanding conjectures, or sharp asymptotic resolutions backed by complete Lean 4 formalizations or exact zero-float verification.</p>
         <h3>Flagship</h3>
-        <p>High-impact standalone results: full resolutions of recognized published conjectures, sharp infinite-family disproofs, and landmark partial breakthroughs on well-known multi-year open problems.</p>
+        <p>Strong named open-problem resolutions, sharp infinite-family disproofs, and landmark partial breakthroughs across mathematics, physics, biology, and theoretical computer science.</p>
         <h3>Standard</h3>
-        <p>Substantive standalone research papers: genuine structural theorems, sharp special-case resolutions, or narrower full resolutions that merit an independent Zenodo preprint and reproducible archive.</p>
+        <p>Focused standalone specialist conjecture resolutions, structural theorems, and certified record bounds that merit an independent Zenodo preprint and reproducible archive.</p>
         <h3>Note</h3>
-        <p>Compendium technical notes, finite range extensions, observed deductions from existing theorems, superseded earlier standalone editions, and smaller formalization records. Kept searchable and archived for transparency without crowding flagship work.</p>
+        <p>Compendium technical notes, finite range extensions, superseded earlier stepping stones, and smaller formalization records. Kept searchable and archived for transparency without crowding flagship work.</p>
 
         <h2>2. Outcome</h2>
         <ul>
