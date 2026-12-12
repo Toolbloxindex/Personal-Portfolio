@@ -141,7 +141,7 @@ export const projects: Project[] = [
       {
         heading: "Building the lab",
         paragraphs: [
-          "I took a leap and decided to build my own autonomous research lab, starting with a custom harness for GPT-6.2 Astra and expanding across mathematics, mathematical physics, mathematical biology, and theoretical computer science. I’m refining the workflow to get better results while keeping model usage in check. That means deciding which problems to pursue, how much time to spend on each one, which model to use, how many agents to assign, and how those agents should collaborate and log their work.",
+          "I took a leap and decided to build my own autonomous research lab, starting with a custom multi-agent harness and expanding across mathematics, mathematical physics, mathematical biology, and theoretical computer science. I’m refining the workflow to get better results while keeping model usage in check. That means deciding which problems to pursue, how much time to spend on each one, which model to use, how many agents to assign, and how those agents should collaborate and log their work.",
           "It’s far more intricate than I imagined. The project is still in progress, and I’ll share updates as it develops.",
         ],
       },
