@@ -1,0 +1,20 @@
+/images/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/videos/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/research/*.pdf
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/proof-pdfs/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/research-catalog.json
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/research-search.json
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/research-statements.json
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400

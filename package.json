@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/copy-proof-pdfs.mjs && next build",
+    "build": "node scripts/copy-proof-pdfs.mjs && next build && node scripts/prune-r2-videos.mjs",
     "start": "next start",
     "lint": "eslint"
   },
