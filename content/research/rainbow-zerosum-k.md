@@ -1,0 +1,5 @@
+## Proof
+
+We study column-injective families of $k$-color zero-sum rows in $\mathbb{F}_p^n$ avoiding rainbow zero-sum solutions (solutions using $k$ distinct row indices). Proving a forced-pair slice-rank deletion inequality valid over arbitrary coefficient fields, we first resolve the four-color problem completely for every prime $p$: $R_4(n) \le 25\,\Gamma_{p,4}^n$, which matches the Lovasz-Sauermann lower construction and determines the exact exponential growth rate $\lim_{n\to\infty} R_4(n)^{1/n} = \Gamma_{p,4}$.
+
+For every $k > 4$, we introduce unequal polynomial degree cutoffs $a(b) = (1 - (k-4)b)/4$ on the first four colors versus $b$ on the remaining $k - 4$ colors, obtaining the optimized upper base $\Lambda_{p,k} = \min_{0 \le b \le 1/k} \max\{H_p(a(b)), \sqrt{p H_p(b)}\}$. We prove that $\Lambda_{p,k}$ lies strictly below $\min\{\Gamma_{p,4}, \sqrt{p \Gamma_{p,k}}\}$, strictly improving Sauermann's Theorem 5.1 for all primes $p \ge 5$ as well as the corresponding $p \in \{2, 3\}$ benchmark. All exact rational bounds, finite tensor checks, deletion costs, and small-family obstructions are verified by `verify_rainbow_zerosum.py`.

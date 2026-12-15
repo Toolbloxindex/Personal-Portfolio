@@ -1,0 +1,5 @@
+## Proof
+
+We resolve two discrete fair-division problems for four additive agents. First, when up to four agents have additive valuations with singleton item values in $c_i\{1, 2, 3\}$ ($c_i > 0$), we give an explicit polynomial-time algorithm producing a complete EFX allocation for any number $m$ of indivisible goods, combining a finite selection lemma with envy-cycle resolution and value-class normalization.
+
+Second, for four agents on at most $11$ indivisible goods with at most two additive valuation types up to positive row scaling, we prove that the optimal universal maximin share (MMS) guarantee is exactly $20/21$: the $4+0$ and $3+1$ type splits admit exact MMS, while in the $2+2$ split an exact branching proof over real valuation rows establishes the lower bound $20/21$, matching the impossibility example of Ezra and Garbuz (arXiv:2609.15085v2). The entire branching tree is certified and replayed in exact rational arithmetic via $1{,}770$ Farkas certificates by `verify_fair_div.py`.

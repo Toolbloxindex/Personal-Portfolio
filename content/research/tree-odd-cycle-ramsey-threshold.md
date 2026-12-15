@@ -1,5 +1,9 @@
 For a fixed odd $m\ge5$, define $f(m)$ to be the least $n_0$ such that $R(T_n,C_m)=2n-1$ for every $n\ge n_0$ and every $n$-vertex tree $T_n$. The matching lower bound at each exact threshold follows from the path–cycle Ramsey formula of Faudree, Lawrence, Parsons and Schelp. [Path-cycle Ramsey numbers, pp. 269–277](https://doi.org/10.1016/0012-365X(74)90122-8)
 
+### Resolution update (December 2026)
+
+Subsequent to this December 7, 2026 partial-bounds note, Ting Huang, Yanbo Zhang, and Yaojun Chen published a complete resolution of Conjecture 1 in [All Ramsey numbers for trees versus odd cycles (arXiv:2612.19879, December 2026)](https://arxiv.org/abs/2612.19879), proving $R(T, C_m) = \max\{2n - 1, m + \sigma(T) - 1\}$ for every tree $T$ on $n \ge 2$ vertices and every odd integer $m \ge 3$, and establishing the exact sharp threshold $n \ge \lceil (2m - 1)/3 \rceil$ for all odd $m \ge 5$. Readers seeking the complete theorem should consult their paper directly.
+
 ### Uniform bounds
 
 The block argument starts with a coloring of $K_{2n-1}$ with no red $T_n$. The Erdős–Sós theorem bounds the red edge count. Brandt’s short-cycle theorem forces a putative blue counterexample to concentrate its edges in a large nonbipartite block. The comparison with the long-cycle stability templates shows that their red complements admit the required red embeddings in the stated range. This gives the block criterion and the uniform bound $\lceil(2+\sqrt2)m/4\rceil$. A separate proof combines the red edge margin for nonstar trees with the odd-cycle extremal classification to give the square-root bound. [Brandt, author's preprint, Theorem 2](https://ftp.mi.fu-berlin.de/pub/math/publ/pre/1995/pr-a-95-24.ps) · [Füredi, Kostochka, Luo and Verstraëte, Theorem 2.2](https://arxiv.org/pdf/1704.02866v1#page=3) · [Füredi and Gunderson, Theorem 1](https://arxiv.org/pdf/1310.6766#page=3)

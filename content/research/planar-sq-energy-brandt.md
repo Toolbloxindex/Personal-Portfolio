@@ -1,0 +1,5 @@
+## Proof
+
+First, for arbitrary (possibly irregular) triangle-free graphs on $n \ge 1$ vertices, we prove $\lambda_1 + \lambda_n < 0.15821 n < 4n/25$. Sampling from the principal Perron eigenvector transfers the extreme-eigenvalue sum to a six-vertex flag-algebraic functional over the $38$ triangle-free isomorphism classes on six positions, where six explicit exact integer positive semidefinite matrices certify the upper bound without floating-point rounding.
+
+Second, for maximal planar graphs of order $n$ and maximum degree $\Delta$, we give partial resolutions of Elphick-Linz Question 3 and AKMPZ Conjecture 9.5(i): $s^+(G) > 3(n - 2)$ for all $n \le 25$ or $\Delta \le 19$, and $s^+(G) > 3n$ for $10 \le n \le 14$ as well as all $n \ge 10$ with $\Delta \le 10$. Furthermore, isolating $k \ge 2$ hub vertices and $t$ non-hub vertices with other than two hub neighbors yields $s^+(G) \ge 3n + 2\sqrt{2n} - 111k - 16t$, whose $2\sqrt{2}$ leading coefficient is matched asymptotically by bipyramids. All six integer PSD matrices, 38 six-vertex types, degree bounds, and triangulation enumerations through $n = 14$ are verified by `verify_planar_brandt.py`.

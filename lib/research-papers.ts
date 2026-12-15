@@ -33,6 +33,1216 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "depolarizing-coherent-info-additivity",
+    "title": "Weak additivity of coherent information for depolarizing channels in dimensions 2, 3 and 4",
+    "date": "2026-12-15",
+    "published_at": "2026-12-15T17:35:32.274708Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25248926",
+    "pdfUrl": "https://zenodo.org/records/25248926/files/depolarizing-coherent-info-additivity.pdf?download=1",
+    "domain": "physics",
+    "impact": "flagship",
+    "summary": "Proves that the maximally mixed state maximizes coherent information at every block length and the unassisted quantum capacity equals the hashing rate for depolarizing channels in dimensions d = 2, 3, and 4 up to nonidentity Weyl error probabilities 0.054303918779, 0.051524139572, and 0.051744696258 respectively, strictly extending Mao and Fang (arXiv:2612.20522v1) across all three dimensions.",
+    "short_description": "Extends exact weak additivity of coherent information and single-letter hashing quantum capacity for depolarizing channels in dimensions 2, 3, and 4 beyond Mao and Fang.",
+    "theorem": "For the $d$-dimensional depolarizing channel $\\mathcal{D}_{p, d}$ with $d \\in \\{2, 3, 4\\}$ and total nonidentity Weyl error probability $q \\in [0, q_d]$, where $q_2 = 22968867/422968867 > 0.054303918779$, $q_3 > 0.051524139572$, and $q_4 > 0.051744696258$: for every block length $m \\ge 1$ and every joint input state $\\rho$, $I_c(\\rho, \\mathcal{D}_{p,d}^{\\otimes m}) \\le Q^{(1)}(\\mathcal{D}_{p,d}^{\\otimes m}) = m Q^{(1)}(\\mathcal{D}_{p,d}) = m h_d(q)$, uniquely attained by the maximally mixed state $\\pi^{\\otimes m}$ for $q < q_d$. Consequently, the unassisted quantum capacity equals the single-letter hashing rate $h_d(q)$ throughout each certified interval, strictly improving the thresholds of Mao and Fang (arXiv:2612.20522v1) in all three dimensions.",
+    "claim_note": "Two-family audited proof paired with standalone exact-rational PSD verifier verify_qinfo_breakthrough.py certifying the qubit rational matrix inequalities, higher-dimensional spectral comparison constants, and endpoint comparisons with Mao and Fang (arXiv:2612.20522v1). Independent human specialist peer review and Lean 4 formalization remain pending.",
+    "aiUse": "AI-assisted mathematical reasoning with independent cross-model audit and standalone exact Python verification. Independent human specialist peer review and formalization in a proof assistant remain pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/depolarizing-coherent-info-additivity",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/2612.20522",
+    "sourceCredit": "H. Mao and K. Fang, arXiv:2612.20522v1 (December 2026); F. Leditzky, D. Leung, and G. Smith, Phys. Rev. Lett. 120 (2018), 160503; S. Bhalerao et al., arXiv:2612.22841v1 (December 2026)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "81 Quantum theory",
+    "subject": "Quantum Shannon theory and channel capacity",
+    "importance_reason": "Strictly extends the certified single-letter quantum capacity and weak additivity threshold of depolarizing channels in all three dimensions d = 2, 3, and 4 using exact rational PSD certificates and a sharp spectral quadratic comparison.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Extending exact weak additivity up to the full hashing threshold or identifying the exact onset of superadditivity of coherent information for depolarizing channels remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "quantum information theory, depolarizing channel, weak additivity, coherent information, quantum capacity, hashing rate, exact arithmetic",
+    "references": [
+      {
+        "label": "Mao and Fang (2026), The quantum capacity of depolarizing channels: an exact solution in the low-noise regime",
+        "url": "https://arxiv.org/abs/2612.20522"
+      },
+      {
+        "label": "Bhalerao, Lami, Leditzky, Leung, Mele, Smith, and Tomamichel (2026), Single-letter quantum capacity of low-noise channels",
+        "url": "https://arxiv.org/abs/2612.22841"
+      },
+      {
+        "label": "Leditzky, Leung, and Smith (2018), Quantum and private capacities of low-noise channels, PRL 120, 160503",
+        "url": "https://arxiv.org/abs/1705.04335"
+      },
+      {
+        "label": "Devetak (2005), The private classical capacity and quantum capacity of a quantum channel, IEEE Trans. Inform. Theory 51, 44-55",
+        "url": "https://arxiv.org/abs/quant-ph/0304127"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25248926/files/depolarizing-coherent-info-additivity-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25248926/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "weaver-ksr-partition-constant",
+    "title": "Two sharp coefficients in Weaver's r-partition problem",
+    "date": "2026-12-15",
+    "published_at": "2026-12-15T16:54:53.609234Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25247531",
+    "pdfUrl": "https://zenodo.org/records/25247531/files/weaver-ksr-partition-constant.pdf?download=1",
+    "domain": "math",
+    "impact": "flagship",
+    "summary": "Proves that for every r >= 3, Weaver's worst optimal largest part norm W_r(a) for finite Parseval frames with squared norms at most a satisfies W_r(a) <= 1/r + (2 sqrt(r-1)/r) sqrt(a) + ((r-2)/r) a, matching an asymptotic real random-frame lower bound up to O_r(a^(3/2)) and establishing an optimal rank-one variance partition bound with sharp coefficients.",
+    "short_description": "Determines the sharp two-term asymptotic expansion beyond 1/r for Weaver's r-partition problem and proves an optimal rank-one variance partition bound.",
+    "theorem": "For every integer $r \\ge 3$ and $0 < a \\le 1$, let $W_r(a)$ be the worst-case minimum over $r$-partitions of the largest part operator norm among finite Parseval frames $\\sum_i u_i u_i^* = I_d$ with $\\|u_i\\|^2 \\le a$. (1) $W_r(a) \\le \\frac{1}{r} + \\frac{2\\sqrt{r-1}}{r}\\sqrt{a} + \\frac{r-2}{r} a$, matching the asymptotic Wachter-edge lower bound from real random frames to give the sharp two-term expansion $W_r(a) = \\frac{1}{r} + \\frac{2\\sqrt{r-1}}{r}\\sqrt{a} + \\frac{r-2}{r} a + O_r(a^{3/2})$ as $a \\downarrow 0$. (2) More generally, for any finite family of rank-one operators $A_i = u_i u_i^*$ with $A = \\sum_i A_i$, $a = \\max \\|A_i\\|$, and $\\sigma = \\|\\sum_i A_i^2\\|^{1/2}$, there exists an $r$-partition satisfying $\\sum_{i \\in S_j} A_i \\preceq \\frac{A}{r} + (\\frac{2\\sqrt{r-1}}{r}\\sigma + \\frac{r-2}{r} a) I$ for every $j$, where neither coefficient can be decreased with the other held fixed.",
+    "claim_note": "Two-family audited proof paired with standalone exact Python verifier verify_algcomb.py checking polynomial identities, exterior signs and mixed-determinant signatures, moment counts, and matrix inequalities near the largest root for r = 2, 3, 4, and 5. Independent human specialist peer review and Lean 4 formalization remain pending.",
+    "aiUse": "AI-assisted mathematical reasoning with independent cross-model audit and standalone exact Python verification. Independent human specialist peer review and formalization in a proof assistant remain pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/weaver-ksr-partition-constant",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/1609.04195",
+    "sourceCredit": "N. Weaver, Discrete Math. 278 (2004), 227-239; A. W. Marcus, D. A. Spielman, and N. Srivastava, Ann. of Math. 182 (2015), 327-350; J. Leake and M. Ravichandran, arXiv:1609.04195v2 (Conjecture 3.11); Z. Song and S. Yue, arXiv:2612.14795v1 (2026)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics",
+    "subject": "Matrix discrepancy and hyperbolic polynomials",
+    "importance_reason": "Pins down both leading coefficients of Weaver's r-partition function W_r(a) beyond 1/r for every r >= 3 via hyperbolic mixed-determinant inverse gradient inequalities and establishes a sharp general rank-one variance partition theorem.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "Proving the exact fixed-diagonal curve of Leake and Ravichandran's Conjecture 3.11 (retaining the sqrt(1-a) cross-term factor across all a in (0,1]) for r >= 3 remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "Weaver's partition problem, Kadison-Singer problem, Parseval frames, matrix discrepancy, mixed characteristic polynomials, hyperbolic polynomials, free compression",
+    "references": [
+      {
+        "label": "Leake and Ravichandran (2016), Mixed determinants and the Kadison-Singer problem (Conjecture 3.11)",
+        "url": "https://arxiv.org/abs/1609.04195"
+      },
+      {
+        "label": "Marcus, Spielman, and Srivastava (2015), Interlacing families II: Mixed characteristic polynomials and the Kadison-Singer problem, Ann. of Math. 182",
+        "url": "https://arxiv.org/abs/1306.3969"
+      },
+      {
+        "label": "Song and Yue (2026), The optimal constant for the Kadison-Singer problem",
+        "url": "https://arxiv.org/abs/2612.14795"
+      },
+      {
+        "label": "Weaver (2004), The Kadison-Singer problem in discrepancy theory, Discrete Math. 278, 227-239",
+        "url": "https://arxiv.org/abs/math/0209078"
+      },
+      {
+        "label": "Borcea and Branden (2010), Multivariate Polya-Schur classification problems in the Weyl algebra, Proc. LMS 101",
+        "url": "https://doi.org/10.1112/plms/pdp049"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25247531/files/weaver-ksr-partition-constant-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25247531/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "spectral-square-energy-zhang-bn",
+    "title": "Positive square energy, spectral asymmetry and the spectral clique bound",
+    "date": "2026-12-15",
+    "published_at": "2026-12-15T16:51:11.866937Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25247471",
+    "pdfUrl": "https://zenodo.org/records/25247471/files/spectral-square-energy-zhang-bn.pdf?download=1",
+    "domain": "math",
+    "impact": "flagship",
+    "summary": "Settles Zhang's Conjecture 7.5 by proving s^+(G) >= (2m/3)^(6/7) for every simple graph with m edges, sharpens the asymptotic constant to c_0 > 1.9796 (matched up to constant 2 by affine polar graphs), determines max(s^-/s^+) = (1/2 + o(1)) n^(1/4) with structural stability, and proves the Elphick-Linz-Wocjan violation threshold satisfies k_* <= 735,587,265.",
+    "short_description": "Settles Zhang's Conjecture 7.5 with positive square energy at least (2m/3)^(6/7), proves exact spectral asymmetry (1/2 + o(1)) n^(1/4), and bounds the Elphick-Linz-Wocjan rank threshold.",
+    "theorem": "(1) For every finite simple graph $G$ with $m$ edges, $s^+(G) \\ge (2m/3)^{6/7}$, settling Zhang's Conjecture 7.5 (2024); asymptotically as $m \\to \\infty$, $s^+(G) \\ge (c_0 - o(1))(2m)^{6/7}$ with $c_0 = (7^7/(4^4 3^3))^{1/7} \\in (1.9796, 1.9797)$, while affine polar graphs give an upper constant of $2$. (2) Over all $n$-vertex simple graphs with $m > 0$, $\\max s^-(G)/s^+(G) = (1/2 + o(1)) n^{1/4}$, with explicit asymptotic degree, spectral, and triangle stability along extremal sequences. (3) Adapting Hu's construction yields connected graphs with $\\omega(G) = r$, $p(G) \\ge k$, and $S_k(G) > 2m(1 - 1/(r + 18u))$, showing that the least positive-eigenvalue count $k_*$ sufficient to violate the spectral clique bound of Elphick, Linz, and Wocjan satisfies $k_* \\le 735{,}587{,}265$.",
+    "claim_note": "Two-family audited proof paired with standalone exact-arithmetic Python verifier verify_spectral_bn.py checking outward-rounded probability and residual bounds, small strongly regular graphs, and all labelled graphs with an edge through six vertices. Independent human specialist peer review and Lean 4 formalization remain pending.",
+    "aiUse": "AI-assisted mathematical reasoning with independent cross-model audit and standalone exact Python verification. Independent human specialist peer review and formalization in a proof assistant remain pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/spectral-square-energy-zhang-bn",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/2409.15504",
+    "sourceCredit": "S. Zhang, arXiv:2409.15504 (2024), Conjecture 7.5; C. Elphick and W. Linz, Electron. J. Linear Algebra 40 (2024), 418-432; C. Elphick, W. Linz, and P. Wocjan, Linear Algebra Appl. 684 (2024), 23-36",
+    "result_type": "proof_of_conjecture",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics",
+    "subject": "Spectral graph theory",
+    "importance_reason": "Completely settles Zhang's Conjecture 7.5 on positive square energy versus edge count, pins down the sharp asymptotic ratio max(s^-/s^+) = (1/2 + o(1)) n^(1/4) with stability, and establishes an explicit finite rank threshold violating the Elphick-Linz-Wocjan spectral clique conjecture.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "Zhang's Conjecture 7.5 and the leading order of max(s^-/s^+) are fully settled. Closing the narrow constant gap between c_0 > 1.9796 and 2 in the (2m)^(6/7) bound and minimizing the violation threshold k_* remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "spectral graph theory, positive square energy, negative square energy, Zhang's Conjecture 7.5, affine polar graphs, spectral clique bounds, Bollobás-Nikiforov conjecture, Elphick-Linz-Wocjan conjecture",
+    "references": [
+      {
+        "label": "Zhang (2024), Extremal values for the square energies of graphs",
+        "url": "https://arxiv.org/abs/2409.15504"
+      },
+      {
+        "label": "Elphick and Linz (2024), Symmetry and asymmetry between positive and negative square energies of graphs, ELA 40, 418-432",
+        "url": "https://arxiv.org/abs/2311.11530"
+      },
+      {
+        "label": "Elphick, Linz, and Wocjan (2024), Two conjectured strengthenings of Turan's theorem, LAA 684, 23-36",
+        "url": "https://arxiv.org/abs/2101.05229"
+      },
+      {
+        "label": "Bollobas and Nikiforov (2007), Cliques and the spectral radius, JCTB 97, 859-865",
+        "url": "https://doi.org/10.1016/j.jctb.2006.12.002"
+      },
+      {
+        "label": "Hu (2026), Counterexamples to a spectral clique conjecture of Elphick, Linz and Wocjan",
+        "url": "https://zenodo.org/records/25141902"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25247471/files/spectral-square-energy-zhang-bn-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25247471/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "quantum-spin-chain-gap-threshold",
+    "title": "Finite-size gap thresholds for frustration-free spin chains and the sharp five-site criterion",
+    "date": "2026-12-15",
+    "published_at": "2026-12-15T16:35:53.080703Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25246911",
+    "pdfUrl": "https://zenodo.org/records/25246911/files/quantum-spin-chain-gap-threshold.pdf?download=1",
+    "domain": "physics",
+    "impact": "flagship",
+    "summary": "Proves that for cyclic sums of nearest-neighbor orthogonal projections, the sharp uniform periodic gap bound at n = 4 and n = 5 sites is max{0, 1 - (1 - g)/cos(pi/n)} (giving exact five-site threshold (3 - sqrt(5))/4), and proves that a patch gap of at least 5.964/[n(n+1)] on open patches of n >= 4 sites guarantees a uniform positive thermodynamic gap on rings of at least 2n sites.",
+    "short_description": "Derives the sharp five-site spectral gap threshold (3 - sqrt(5))/4 for frustration-free quantum spin rings and improves the uniform all-patch threshold to 5.964/[n(n+1)].",
+    "theorem": "Let $H$ be a cyclic sum of orthogonal projections commuting at distance at least two on a ring of $m$ sites, with common open-$n$-site patch gap at least $g \\in [0, 1]$. (1) For $n \\in \\{4, 5\\}$ and $m \\ge 2n - 3$, $H^2 \\succeq \\max\\{0, 1 - (1 - g)/\\cos(\\pi/n)\\}\\,H$, and this coefficient is sharp for every $g \\in [0, 1]$ even on translation-invariant frustration-free qubit rings; in particular, the sharp five-site threshold is $1 - \\cos(\\pi/5) = (3 - \\sqrt{5})/4$. (2) For every $n \\ge 4$ and $m \\ge 2n$, a patch gap $g \\ge 5.964/[n(n+1)]$ guarantees a uniform positive periodic gap (with explicit cubic bounds for $5 \\le n - 1 \\le 57$ and $\\ge 10^{-5}/(n-1)^2$ for $n - 1 \\ge 58$).",
+    "claim_note": "Two-family audited proof paired with standalone exact Python verifier verify_mathphys.py checking exact polynomial certificates, all 53 intermediate thresholds (k = 5..57), long-patch estimates, and invariant-sector matrix inequalities on noncommuting 12-site qubit and qutrit rings. Independent human specialist peer review and Lean 4 formalization remain pending.",
+    "aiUse": "AI-assisted mathematical reasoning with independent cross-model audit and standalone exact Python verification. Independent human specialist peer review and formalization in a proof assistant remain pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/quantum-spin-chain-gap-threshold",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/1512.00088",
+    "sourceCredit": "S. Knabe, J. Stat. Phys. 52 (1988), 627-638; D. Gosset and E. Mozgunov, J. Math. Phys. 57 (2016), 091901; T. B. Hughes, Zenodo 10.5281/zenodo.25095391 (2026)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "82 Statistical mechanics, structure of matter",
+    "subject": "Frustration-free quantum spin chains",
+    "importance_reason": "Determines the exact optimal five-site finite-size gap threshold (3 - sqrt(5))/4 and optimal gap curve for all g in [0,1] on frustration-free spin rings while tightening the uniform all-n threshold below 5.964/[n(n+1)].",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Determining the sharp optimal threshold curve for general patch length n >= 6 and characterizing the exact optimal asymptotic coefficient below 5.964/n^2 remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "frustration-free Hamiltonians, quantum spin chains, spectral gap, finite-size criteria, orthogonal projections, XXZ chain, thermodynamic limit",
+    "references": [
+      {
+        "label": "Gosset and Mozgunov (2016), Local gap threshold for frustration-free spin systems, J. Math. Phys. 57, 091901",
+        "url": "https://arxiv.org/abs/1512.00088"
+      },
+      {
+        "label": "Knabe (1988), Energy gaps and elementary excitations for certain VBS-quantum antiferromagnets, J. Stat. Phys. 52, 627-638",
+        "url": "https://doi.org/10.1007/BF01019721"
+      },
+      {
+        "label": "Koma and Nachtergaele (1997), The spectral gap of the ferromagnetic XXZ chain, Lett. Math. Phys. 40, 1-16",
+        "url": "https://arxiv.org/abs/cond-mat/9512120"
+      },
+      {
+        "label": "Hughes (2026), Optimal four-site spectral gap threshold for frustration-free spin rings and non-regular lattice bounds",
+        "url": "https://doi.org/10.5281/zenodo.25095391"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25246911/files/quantum-spin-chain-gap-threshold-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25246911/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "caccetta-haggkvist-4-5-cycles",
+    "title": "Short directed cycles from expansion inside out-balls",
+    "date": "2026-12-15",
+    "published_at": "2026-12-15T16:34:38.966456Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25246854",
+    "pdfUrl": "https://zenodo.org/records/25246854/files/caccetta-haggkvist-4-5-cycles.pdf?download=1",
+    "domain": "math",
+    "impact": "major",
+    "selectedHighlight": true,
+    "summary": "Proves improved Caccetta-Haggkvist out-degree thresholds forcing a directed 4-cycle (r >= 0.28282386330880 n) and directed 5-cycle (r >= 0.23053863573987 n) by counting reachable pairs inside induced out-balls, and establishes uniform directed girth bounds g(G) <= min{ceil(1.1582 n/r), max{40, ceil(1.136 n/r)}}, strictly improving Shen's floor(n/r) + 73 throughout n/r < 461.",
+    "short_description": "Improves Caccetta-Haggkvist out-degree thresholds for directed 4-cycles and 5-cycles to 0.282824 and 0.230539 and sharpens uniform directed girth bounds across all cutoffs.",
+    "theorem": "(1) Let $c_4 \\in (0.28282386330879, 0.28282386330880)$ and $c_5 \\in (0.23053863573986, 0.23053863573987)$ be the unique real roots in those intervals of $P_4(c) = -2 + 8c - 3c^2 - c^3$ and $P_5(c) = -5 + 32c - 53c^2 + 39c^3 - 14c^4 + 2c^5$. Every finite simple loopless $n$-vertex digraph with minimum out-degree $r \\ge c_m n$ contains a directed cycle of length at most $m$ for $m \\in \\{4, 5\\}$. (2) For every integer $m \\ge 2$, minimum out-degree at least $1.1582\\,n/m$ forces a directed cycle of length at most $m$ ($1.15\\,n/m$ for $m \\ge 9$, $1.136\\,n/m$ for $m \\ge 40$). Hence the directed girth satisfies $g(G) \\le \\min\\{\\lceil 1.1582 x \\rceil, \\max\\{40, \\lceil 1.136 x \\rceil\\}\\}$ for $x = n/r$, strictly beating Shen's $\\lfloor x \\rfloor + 73$ throughout $n/r < 461$.",
+    "claim_note": "Two-family audited proof paired with standalone exact-arithmetic Python verifier verify_extcomb.py checking both polynomial root isolations, 3,843 quadratic inequalities (with optional --replay reconstruction), and the graph-power transfer constant. Independent human specialist peer review and Lean 4 formalization remain pending.",
+    "aiUse": "AI-assisted mathematical reasoning with independent cross-model audit and standalone exact Python verification. Independent human specialist peer review and formalization in a proof assistant remain pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/caccetta-haggkvist-4-5-cycles",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2008.09171",
+    "sourceCredit": "L. Caccetta and R. Haggkvist, Congressus Numerantium 21 (1978), 181-187; J. Shen, Graphs Combin. 18 (2002), 645-654; D. Ismailescu, J. Lee, and A. Yang, arXiv:2008.09171",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics",
+    "subject": "Extremal digraph theory",
+    "importance_reason": "Sharpens the Caccetta-Haggkvist out-degree thresholds for directed 4-cycles and 5-cycles via out-ball reachable-pair expansion and establishes uniform multiplicative girth thresholds strictly beating Shen's classic n/r + 73 bound throughout n/r < 461.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The full Caccetta-Haggkvist conjecture (threshold n/m for every directed girth cutoff m >= 3) remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "Caccetta-Häggkvist conjecture, directed girth, minimum outdegree, short directed cycles, directed 4-cycles, directed 5-cycles, out-balls",
+    "references": [
+      {
+        "label": "Ismailescu, Lee, and Yang (2020), Outdegree conditions forcing short cycles in digraphs",
+        "url": "https://arxiv.org/abs/2008.09171"
+      },
+      {
+        "label": "Hladky, Kral, and Norin (2017), Counting flags in triangle-free digraphs, Combinatorica 37, 49-76",
+        "url": "https://arxiv.org/abs/0908.2791"
+      },
+      {
+        "label": "Shen (2002), On the Caccetta-Haggkvist conjecture, Graphs and Combinatorics 18, 645-654",
+        "url": "https://doi.org/10.1007/s003730200048"
+      },
+      {
+        "label": "Kizilkaya, Kalayci, Kempe, and Micha (2026), The percentile distortion of asymmetric maximal lotteries and equivalence to Caccetta-Haggkvist",
+        "url": "https://arxiv.org/abs/2612.20914"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25246854/files/caccetta-haggkvist-4-5-cycles-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25246854/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "oriented-percolation-vector-tomaszewski",
+    "title": "A universal 1/16 bound for the vector Tomaszewski problem in Hilbert space and lower bounds for oriented percolation",
+    "date": "2026-12-15",
+    "published_at": "2026-12-15T16:19:21.463855Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25246296",
+    "pdfUrl": "https://zenodo.org/records/25246296/files/oriented-percolation-vector-tomaszewski.pdf?download=1",
+    "domain": "math",
+    "impact": "major",
+    "selectedHighlight": true,
+    "summary": "Proves that every nonzero real symmetric zero-diagonal Rademacher quadratic form has strict positive and strict negative sign probabilities greater than 1/16 (doubling Veraar's 0.030940 bound) and establishes the universal 1/16 closed-ball lower bound for the vector Tomaszewski problem in arbitrary Hilbert spaces, alongside integer-certified lower bounds p_c^{bond} >= 5440000/8499343 > 0.64004947 and p_c^{site} >= 40228125/57468037 > 0.70000868 for 2D oriented percolation.",
+    "short_description": "Proves a universal 1/16 lower bound for the Hilbert-space vector Tomaszewski problem and Rademacher quadratic forms, plus integer-certified 2D oriented percolation bounds above 0.640049 and 0.700008.",
+    "theorem": "(1) For independent uniform signs $\\varepsilon_i \\in \\{\\pm 1\\}$ and any nonzero finite real symmetric matrix $A$ with zero diagonal, $\\Pr(\\varepsilon^T A \\varepsilon > 0) > 1/16$ and $\\Pr(\\varepsilon^T A \\varepsilon < 0) > 1/16$, extending to all nonconstant centered degree-$\\le 2$ polynomials on $\\{\\pm 1\\}^n$. Consequently, for any unit-variance sequence of vectors $v_i$ in an arbitrary real or complex Hilbert space, $\\Pr(\\|\\sum_i \\varepsilon_i v_i\\| \\le 1) \\ge 1/16$ (with a rank-four upper example at $3/16$). (2) For two-dimensional oriented percolation on $\\mathbb{Z}^2$ with steps $(1,0)$ and $(0,1)$, the critical probabilities satisfy $p_c^{\\mathrm{bond}}(\\mathbb{Z}^2) \\ge 5440000/8499343 > 0.64004947$ and $p_c^{\\mathrm{site}}(\\mathbb{Z}^2) \\ge 40228125/57468037 > 0.70000868$, certified by exact integer matrix inequalities over all $2^{36}$ configurations per model.",
+    "claim_note": "Two-family audited proof paired with standalone exact-arithmetic Python verifier verify_prob.py containing both embedded percolation witnesses and checking spectral rational subdivisions plus exact integer matrix comparisons covering all 2^36 rows per model. Independent human specialist peer review and Lean 4 formalization remain pending.",
+    "aiUse": "AI-assisted mathematical reasoning with independent cross-model audit and standalone exact Python verification. Independent human specialist peer review and formalization in a proof assistant remain pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/oriented-percolation-vector-tomaszewski",
+    "source": "literature",
+    "source_url": "https://doi.org/10.1007/s10955-025-03466-1",
+    "sourceCredit": "M. Veraar, Colloq. Math. 113 (2008), 231-240; N. Keller and O. Klein, Adv. Math. 407 (2022), 108558; O. Couronne, J. Stat. Phys. 192 (2025), article 84",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "60 Probability theory and stochastic processes",
+    "subject": "Rademacher chaos and percolation theory",
+    "importance_reason": "More than doubles Veraar's universal lower bound for Rademacher quadratic chaos to 1/16 and resolves the universal Hilbert-space vector Tomaszewski lower bound at 1/16, while breaking 0.64 and 0.70 for 2D oriented bond and site percolation critical probabilities via exact 2^36-row integer certificates.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Closing the gap between 1/16 and 3/16 for the Hilbert-space vector Tomaszewski constant and determining exact critical probabilities for 2D oriented bond and site percolation remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "Rademacher chaos, vector Tomaszewski problem, Hilbert spaces, oriented percolation, critical probability, matrix products, computer-assisted proof",
+    "references": [
+      {
+        "label": "Veraar (2008), A note on optimal probability lower bounds for centered random variables, Colloq. Math. 113, 231-240",
+        "url": "https://doi.org/10.4064/cm113-2-5"
+      },
+      {
+        "label": "Keller and Klein (2022), Proof of Tomaszewski's conjecture on randomly signed sums, Adv. Math. 407, 108558",
+        "url": "https://doi.org/10.1016/j.aim.2022.108558"
+      },
+      {
+        "label": "Couronne (2025), An update on lower bounds for the critical values of oriented percolation models, J. Stat. Phys. 192, 84",
+        "url": "https://doi.org/10.1007/s10955-025-03466-1"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25246296/files/oriented-percolation-vector-tomaszewski-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25246296/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "chromatic-zeros-below-4delta",
+    "title": "Chromatic zeros below 3.97(Delta - 1) by component centering",
+    "date": "2026-12-15",
+    "published_at": "2026-12-15T16:15:16.492593Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25246251",
+    "pdfUrl": "https://zenodo.org/records/25246251/files/chromatic-zeros-below-4delta.pdf?download=1",
+    "domain": "math",
+    "impact": "major",
+    "selectedHighlight": true,
+    "summary": "Proves that every chromatic root of a finite simple graph with maximum degree Delta >= 2 has modulus strictly less than 4(Delta - 1)/log(63/23) < 3.97(Delta - 1), breaking the 4(Delta - 1) barrier, with coefficient 3.9 for triangle-free graphs, an asymptotic lower bound above 1.5989603 n for K(n,n), and the sharp centered zero-free polydisk for independence polynomials of claw-free graphs.",
+    "short_description": "Component centering proves every chromatic root of a graph with maximum degree Delta at least two has modulus below 3.97 times Delta minus one and yields sharp claw-free independence radii.",
+    "theorem": "For every finite simple graph $G$ of maximum degree $\\Delta \\ge 2$ and real antiferromagnetic Potts weights $-1 \\le w_e \\le 0$, the partition function $Z_G(q, \\mathbf{w})$ is nonzero whenever $|q| \\ge \\frac{4}{\\log(63/23)}(\\Delta - 1) < 3.97(\\Delta - 1)$, so every chromatic root of $G$ satisfies $|q| < 3.97(\\Delta - 1)$. For triangle-free graphs the coefficient improves to $3.9$, and for complex weights $|1 + w_e| \\le 1$ nonvanishing holds for $|q| > 3(\\Delta - 1)/\\log 2$. For $\\Delta \\le 3$ and $\\Delta \\le 4$, all chromatic roots satisfy $|q| < 32/5$ and $|q| < 52/5$ respectively, and for graphs with maximum codegree $o(\\Delta)$ or diverging girth the asymptotic coefficient is at most $1/W(1/e)$. For $K_{n,n}$ with sufficiently large $n$, a positive fraction of chromatic roots have modulus exceeding $1.5989603\\,n$. For every $h \\ge 2$ and every claw-free graph of maximum degree at most $h$, $I_G(\\mathbf{z}) \\ne 0$ on the sharp polydisk $|z_v| \\le 1/(h + 2\\sqrt{\\lfloor h^2/4 \\rfloor})$.",
+    "claim_note": "Two-family audited analytic proof paired with standalone exact-rational Python verifier verify_potts_zeros.py (Python 3.10+ standard library, rational enclosures and exact finite graph checks). Independent human specialist peer review and Lean 4 formalization remain pending.",
+    "aiUse": "AI-assisted mathematical reasoning with independent cross-model audit and standalone exact Python verification. Independent human specialist peer review and formalization in a proof assistant remain pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/chromatic-zeros-below-4delta",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/2505.04366",
+    "sourceCredit": "F. Bencs and G. Regts, Combinatorial Theory 6(3) (2026), arXiv:2505.04366; B. Jackson, A. Procacci, and A. D. Sokal, J. Combin. Theory Ser. B 103 (2013), 21-45; M. Jerrum and V. Patel, arXiv:2510.01466",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics",
+    "subject": "Chromatic polynomials and graph theory",
+    "importance_reason": "Breaks the 4(Delta - 1) chromatic-root barrier for general bounded-degree graphs via component centering, establishes an asymptotic positive-fraction root modulus bound above 1.5989603 n for complete bipartite graphs, and proves the sharp centered zero-free polydisk for independence polynomials of bounded-degree claw-free graphs.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Determining the exact optimal asymptotic leading constant for chromatic roots of general graphs of maximum degree Delta and closing the gap between 1.5989603 and the full limiting locus for K(n,n) remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "chromatic polynomial, chromatic roots, Potts model, zero-free regions, complete bipartite graphs, claw-free graphs, independence polynomial",
+    "references": [
+      {
+        "label": "Bencs and Regts (2026), Improved bounds on the zeros of the chromatic polynomial of graphs and claw-free graphs, Combinatorial Theory 6(3)",
+        "url": "https://arxiv.org/abs/2505.04366"
+      },
+      {
+        "label": "Jackson, Procacci, and Sokal (2013), Complex zero-free regions at large |q| for multivariate Tutte polynomials, JCTB 103, 21-45",
+        "url": "https://doi.org/10.1016/j.jctb.2012.08.002"
+      },
+      {
+        "label": "Fialho and Procacci (2025), On the independent set polynomial of graphs and claw-free graphs",
+        "url": "https://arxiv.org/abs/2505.22766"
+      },
+      {
+        "label": "Jerrum and Patel (2025), Zero-free regions for the independence polynomial on restricted graph classes",
+        "url": "https://arxiv.org/abs/2510.01466"
+      },
+      {
+        "label": "Royle and Sokal (2015), Linear bound in terms of maxmaxflow for the chromatic roots of series-parallel graphs, SIAM J. Discrete Math. 29",
+        "url": "https://doi.org/10.1137/130930133"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25246251/files/chromatic-zeros-below-4delta-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25246251/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "rainbow-zerosum-k",
+    "title": "Rainbow-free zero sums in prime fields with four or more colors",
+    "date": "2026-12-15",
+    "published_at": "2026-12-15T13:45:25.754126Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25241224",
+    "pdfUrl": "https://zenodo.org/records/25241224/files/rainbow-zerosum-k.pdf?download=1",
+    "domain": "math",
+    "impact": "flagship",
+    "summary": "Proves that column-injective families of four-color zero-sum rows in F_p^n without rainbow solutions have maximum size at most 25 Gamma_(p,4)^n and exact exponential rate Gamma_(p,4) for every prime p, and establishes unequal-degree slice-rank upper bases Lambda_(p,k) strictly below sqrt(p Gamma_(p,k)) for every k > 4.",
+    "short_description": "Determines the exact exponential growth rate Gamma_(p, 4) for four-color rainbow-free zero sums in F_p^n and strictly improves Sauermann's upper base for all k greater than four.",
+    "theorem": "Let $R_k(n)$ be the maximum size of a column-injective family of $k$-tuples in $\\mathbb{F}_p^n$ summing to zero with no rainbow zero-sum solution using $k$ distinct row indices. (1) For $k = 4$ and every prime $p$, $R_4(n) \\le 25\\,\\Gamma_{p,4}^n$ and $\\lim_{n\\to\\infty} R_4(n)^{1/n} = \\Gamma_{p,4}$ exactly. (2) For every $k > 4$ and every prime $p$, defining $a(b) = (1 - (k-4)b)/4$ and $\\Lambda_{p,k} = \\min_{0 \\le b \\le 1/k} \\max\\{H_p(a(b)), \\sqrt{p H_p(b)}\\}$, one has $R_k(n) \\le C_k \\Lambda_{p,k}^n$ with strict improvement $\\max\\{\\sqrt{p}, \\Gamma_{p,k}\\} < \\Lambda_{p,k} < \\min\\{\\Gamma_{p,4}, \\sqrt{p\\Gamma_{p,k}}\\}$, strictly sharpening Sauermann's Theorem 5.1 ($p \\ge 5$) and the analogous $p \\in \\{2, 3\\}$ benchmark. (3) A forced-pair slice-rank cost inequality holds over arbitrary coefficient fields and finite abelian groups.",
+    "claim_note": "Two-family audited proof paired with standalone exact-arithmetic Python verifier verify_rainbow_zerosum.py checking exact rational bounds, finite tensors, deletion costs, small families, and obstructions to a universal standard rate. Independent human specialist peer review and Lean 4 formalization remain pending.",
+    "aiUse": "AI-assisted mathematical reasoning with independent cross-model audit and standalone exact Python verification. Independent human specialist peer review and formalization in a proof assistant remain pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/rainbow-zerosum-k",
+    "source": "literature",
+    "source_url": "https://doi.org/10.1007/s11856-021-2145-x",
+    "sourceCredit": "L. Sauermann, Israel J. Math. 243 (2021), 63-79 (Theorem 5.1); L. M. Lovasz and L. Sauermann, arXiv:1804.08837; T. Tao and W. Sawin (2016)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics",
+    "subject": "Additive combinatorics and polynomial method",
+    "importance_reason": "Pins down the exact four-color rainbow-free zero-sum exponential rate Gamma_(p,4) for every prime p and strictly improves Sauermann's benchmark upper base for every k >= 5 via an asymmetric-degree forced-pair slice-rank method.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "The exact k = 4 rate is completely settled for all primes p. Determining the exact exponential rate rho_(p,k) between max(sqrt(p), Gamma_(p,k)) and Lambda_(p,k) for k >= 5 remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "additive combinatorics, rainbow zero sums, slice rank, finite fields, colored sum-free sets, exponential growth",
+    "references": [
+      {
+        "label": "Sauermann (2021), On the size of subsets of F_p^n without p distinct elements summing to zero, Israel J. Math. 243, 63-79",
+        "url": "https://doi.org/10.1007/s11856-021-2145-x"
+      },
+      {
+        "label": "Lovasz and Sauermann (2018), A lower bound for the k-multicolored sum-free problem in Z_m^n",
+        "url": "https://arxiv.org/abs/1804.08837"
+      },
+      {
+        "label": "Tao and Sawin (2016), Notes on the slice rank of tensors",
+        "url": "https://terrytao.wordpress.com/2016/08/24/notes-on-the-slice-rank-of-tensors/"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25241224/files/rainbow-zerosum-k-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25241224/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "matroid-merino-welsh-counterexample",
+    "title": "Binary counterexamples to the Merino–Welsh inequalities and sharp growth of the Tutte quotient",
+    "date": "2026-12-15",
+    "published_at": "2026-12-15T13:45:05.998594Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25241205",
+    "pdfUrl": "https://zenodo.org/records/25241205/files/matroid-merino-welsh-counterexample.pdf?download=1",
+    "domain": "math",
+    "impact": "flagship",
+    "summary": "Exhibits an explicit connected rank-80 binary matroid on 160 elements violating all three Merino-Welsh inequalities, proves the existence of self-dual binary counterexamples of arbitrarily high Tutte connectivity k (with girth and cogirth k and complementary bases), and determines the exact asymptotic order Theta((9/8)^(N/2)/N) by size N and Theta((2/(sqrt(8)-1))^(2H)/H) by cyclic-flat chain height H over both general and binary matroids.",
+    "short_description": "Constructs explicit and arbitrarily highly Tutte-connected self-dual binary matroid counterexamples to all Merino-Welsh inequalities and determines the sharp asymptotic growth of the Tutte quotient.",
+    "theorem": "(1) There exists an explicit connected binary matroid $M$ of rank $80$ on $160$ elements with two complementary bases and a Fano minor satisfying $T_M(1,1) > \\max(T_M(2,0), T_M(0,2))$, refuting all three Merino-Welsh inequalities. (2) For every fixed connectivity parameter $k \\ge 2$ and all sufficiently large $n$, there exists a self-dual Tutte $k$-connected binary matroid of rank $kn$ on $2kn$ elements with girth and cogirth exactly $k$, complementary bases, and $\\max(T(2,0), T(0,2))/T(1,1) \\le 8((k-1)n + 1)(1 - 1/(2^k - 1)^2)^n \\to 0$. (3) Over all loopless coloopless matroids, and equally over binary ones, the Tutte quotient $\\Phi_2(M) = T(1,1)^2/(T(2,0)T(0,2))$ satisfies $\\sup_{|E|=N} \\Phi_2(M) = \\Theta((9/8)^{N/2}/N)$ and $\\sup_{h+1 \\le H} \\Phi_2(M) = \\Theta((2/(\\sqrt{8}-1))^{2H}/H)$.",
+    "claim_note": "Two-family audited proof paired with standalone exact-arithmetic Python verifier verify_matroid_ehrhart.py computing exact Tutte evaluations of the rank-80 binary witness, checking connectivity, complementary bases, Fano minor, and finite counting bounds. Independent human specialist peer review and Lean 4 formalization remain pending.",
+    "aiUse": "AI-assisted mathematical reasoning with independent cross-model audit and standalone exact Python verification. Independent human specialist peer review and formalization in a proof assistant remain pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/matroid-merino-welsh-counterexample",
+    "source": "literature",
+    "source_url": "https://doi.org/10.1016/j.aim.2024.109674",
+    "sourceCredit": "C. Beke, G. K. Csaji, P. Csikvari, and S. Pituk, Adv. Math. 446 (2024), 109674; K. Knauer, L. Martinez-Sandoval, and C. Merino, arXiv:2609.38047; J. Chen and J. Xie, arXiv:2610.06589",
+    "result_type": "disproof_counterexample",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics",
+    "subject": "Matroid theory and Tutte polynomials",
+    "importance_reason": "Refutes all three Merino-Welsh inequalities simultaneously on self-dual binary matroids of arbitrarily high Tutte connectivity (and an explicit rank-80 witness) while pinning down the sharp exponential growth of the Tutte quotient in both size and cyclic-flat chain height.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "The binary, self-dual, high-connectivity refutations and sharp asymptotic Tutte-quotient growth orders are fully resolved. The graphic Merino-Welsh conjecture (for graphs and regular matroids) remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "binary matroids, Merino-Welsh inequalities, Tutte polynomial, matroid connectivity, self-duality, cyclic flats, extremal asymptotics",
+    "references": [
+      {
+        "label": "Beke, Csaji, Csikvari, and Pituk (2024), The Merino-Welsh conjecture is false for matroids, Adv. Math. 446, 109674",
+        "url": "https://doi.org/10.1016/j.aim.2024.109674"
+      },
+      {
+        "label": "Knauer, Martinez-Sandoval, and Merino (2026), Merino-Welsh inequalities for matroids with controlled lattices of cyclic flats",
+        "url": "https://arxiv.org/abs/2609.38047"
+      },
+      {
+        "label": "Chen and Xie (2026), A direct inductive proof of the sharp Merino-Welsh threshold for matroids",
+        "url": "https://arxiv.org/abs/2610.06589"
+      },
+      {
+        "label": "Liu (2026), The sharp threshold for the multiplicative Merino-Welsh inequality on matroids",
+        "url": "https://doi.org/10.5281/zenodo.22911905"
+      },
+      {
+        "label": "Divoux, Larson, Lowen, and Wang (2026), Matroid flat counts can have many peaks",
+        "url": "https://arxiv.org/abs/2608.07342"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25241205/files/matroid-merino-welsh-counterexample-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25241205/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "planar-sq-energy-brandt",
+    "title": "Extreme adjacency eigenvalues of triangle-free graphs and the square energy of triangulations",
+    "date": "2026-12-15",
+    "published_at": "2026-12-15T13:44:49.204793Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25241193",
+    "pdfUrl": "https://zenodo.org/records/25241193/files/planar-sq-energy-brandt.pdf?download=1",
+    "domain": "math",
+    "impact": "flagship",
+    "summary": "Proves lambda_1 + lambda_n < 0.15821 n < 4n/25 for every triangle-free graph (regular or irregular) on n >= 1 vertices using Perron sampling and six exact integer PSD matrices, and establishes maximal planar positive square energy bounds s^+ > 3(n - 2) for n <= 25 or Delta <= 19, s^+ > 3n for 10 <= n <= 14 or Delta <= 10, and s^+ >= 3n + 2 sqrt(2n) - 111k - 16t with sharp 2 sqrt(2) hub coefficient.",
+    "short_description": "Proves that the sum of extreme adjacency eigenvalues of any triangle-free graph is below 0.15821 n and proves positive square energy bounds for maximal planar graphs.",
+    "theorem": "(1) For every finite simple triangle-free graph $G$ of order $n \\ge 1$ (regular or irregular), the sum of its largest and least adjacency eigenvalues satisfies $\\lambda_1(G) + \\lambda_n(G) < \\frac{15821}{100000} n < \\frac{4n}{25}$. (2) For every maximal planar graph $G$ of order $n \\ge 3$ and maximum degree $\\Delta$: $s^+(G) > 3(n - 2)$ whenever $n \\le 25$ or $\\Delta \\le 19$; $s^+(G) > 3n$ whenever $10 \\le n \\le 14$ or ($n \\ge 10$ and $\\Delta \\le 10$); and for any choice of $k \\ge 2$ hub vertices with $t$ outside vertices not having exactly two hub neighbors, $s^+(G) \\ge 3n + 2\\sqrt{2n} - 111k - 16t$, where the coefficient $2\\sqrt{2}$ is sharp on bipyramids when $k + t = o(\\sqrt{n})$.",
+    "claim_note": "Two-family audited proof paired with standalone exact-arithmetic Python verifier verify_planar_brandt.py containing all six integer PSD matrices, checking all 38 triangle-free isomorphism classes on 6 positions, certifying degree estimates, and enumerating triangulations through order 14. Independent human specialist peer review and Lean 4 formalization remain pending.",
+    "aiUse": "AI-assisted mathematical reasoning with independent cross-model audit and standalone exact Python verification. Independent human specialist peer review and formalization in a proof assistant remain pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/planar-sq-energy-brandt",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/2204.00093",
+    "sourceCredit": "J. Balogh et al., arXiv:2204.00093; C. Elphick and W. Linz, ELA 40 (2024), Question 3; S. Akbari et al., arXiv:2506.07264, Conjecture 9.5(i); D. Cai, Z. Chen, and X.-D. Zhang, arXiv:2610.14503",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics",
+    "subject": "Spectral graph theory",
+    "importance_reason": "Establishes the strongest all-orders irregular Brandt eigenvalue sum bound below 4n/25 for triangle-free graphs via six exact integer PSD matrices and resolves broad regimes of maximal planar positive square energy conjectures with an optimal square-root hub coefficient.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "Closing the irregular triangle-free bound from 0.15821 n down to the regular optimal 7n/50 and proving the unrestricted maximal planar bounds s^+ > 3(n - 2) and s^+ > 3n (n >= 10) for arbitrary maximum degree remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "spectral graph theory, triangle-free graphs, adjacency eigenvalues, Brandt's conjecture, positive square energy, maximal planar graphs, semidefinite certificates",
+    "references": [
+      {
+        "label": "Balogh, Clemen, Lidicky, Norin, and Volec (2022), The spectrum of triangle-free graphs",
+        "url": "https://arxiv.org/abs/2204.00093"
+      },
+      {
+        "label": "Cai, Chen, and Zhang (2026), A sharp bound for the least signless Laplacian eigenvalue of triangle-free graphs",
+        "url": "https://arxiv.org/abs/2610.14503"
+      },
+      {
+        "label": "Elphick and Linz (2024), Symmetry and asymmetry between positive and negative square energies of graphs, ELA 40",
+        "url": "https://arxiv.org/abs/2311.11530"
+      },
+      {
+        "label": "Akbari, Kumar, Mohar, Pragada, and Zhang (2025), Refinement of a conjecture on positive square energy of graphs",
+        "url": "https://arxiv.org/abs/2506.07264"
+      },
+      {
+        "label": "Abiad, Kumar, and Pragada (2026), Localization of the Caro-Wei bound and its applications to bipartiteness",
+        "url": "https://arxiv.org/abs/2609.00210"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25241193/files/planar-sq-energy-brandt-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25241193/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "zero-error-shannon-haemers",
+    "title": "Zero-error codes, two theta numbers and rigidity of fractional Haemers bounds",
+    "date": "2026-12-15",
+    "published_at": "2026-12-15T13:30:19.001345Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25240450",
+    "pdfUrl": "https://zenodo.org/records/25240450/files/zero-error-shannon-haemers.pdf?download=1",
+    "domain": "cs",
+    "impact": "flagship",
+    "summary": "Determines exact Shannon capacities and closed-form Schrijver and Lovasz theta numbers for even-alphabet parity Cayley graphs (e.g., 48 vertices with Theta = 8 < theta^- = 60/7 < theta = 21/2) and reciprocal trace circulants, achieves nearly linear theta^-/Theta separations on squarefree circulants via Hamming schemes, and proves box-decomposition classification and field-uniform strict increase on arbitrary edge deletion for fractional Haemers bounds of reduced circular products.",
+    "short_description": "Constructs exact Shannon capacity graphs strictly separating capacity from Schrijver and Lovasz theta numbers and proves box-decomposition and edge-deletion rigidity of fractional Haemers bounds.",
+    "theorem": "(1) For even-alphabet parity Cayley graphs $G_{s,m}$ on $2\\cdot 4^s m$ vertices ($s \\ge 1$, even $m \\ge 4$), $\\Theta(G_{s,m}) = 2s + m$, $\\vartheta^-(G_{s,m}) = m + m^2(2^s - 1)/(3m - 4)$, and $\\vartheta(G_{s,m}) = \\max\\{2^{s+1}(3 - 4/m), m(m - 4 + 2^s m)/(2(m-2))\\}$, giving strict separation $\\Theta = 8 < \\vartheta^- = 60/7 < \\vartheta = 21/2$ on $48$ vertices and $\\Theta = \\vartheta^- = 6 < \\vartheta = 15/2$ on a $30$-vertex vertex-transitive graph. (2) Explicit reciprocal trace circulants of order $(4^r - 1)/3$ ($r = 3^j \\ge 9$) satisfy $\\alpha = \\Theta = \\mathcal{H}_f = \\mathcal{H} = r < \\vartheta^-$, and Hamming distance schemes yield nearly linear $\\vartheta^-/\\Theta$ separations on squarefree circulants. (3) For strong products of reduced circular graphs, every optimal fractional Haemers block fit over any field $F$ decomposes as a box representation up to basis change, and deleting any single edge strictly increases $\\mathcal{H}_{f, F}$ uniformly over all fields.",
+    "claim_note": "Two-family audited proof paired with standalone exact-arithmetic Python verifier verify_zero_error_shannon.py checking finite codes, exact theta SDP certificates, Fourier estimates, Hamming systems, and interval incidence calculations. Independent human specialist peer review and Lean 4 formalization remain pending.",
+    "aiUse": "AI-assisted mathematical reasoning with independent cross-model audit and standalone exact Python verification. Independent human specialist peer review and formalization in a proof assistant remain pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/zero-error-shannon-haemers",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/1802.00476",
+    "sourceCredit": "L. Lovasz, IEEE Trans. Inform. Theory 25 (1979), 1-7; W. H. Haemers, IEEE Trans. Inform. Theory 25 (1979), 231-232; B. Bukh and C. Cox, arXiv:1802.00476; I. Sason, arXiv:2505.07778",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "94 Information and communication theory, circuits",
+    "subject": "Zero-error information theory and Shannon capacity",
+    "importance_reason": "Provides exact closed-form families separating Shannon capacity from both Schrijver and Lovasz theta numbers (including cyclic and squarefree circulants) and establishes structural box rigidity and field-uniform edge-deletion sensitivity for fractional Haemers bounds.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Determining exact Shannon capacities of odd cycles C_k for k >= 7 and characterizing optimal separations between Shannon capacity and fractional Haemers bounds on unrestricted graphs remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "Shannon capacity, zero-error information theory, fractional Haemers bound, Lovasz theta, Schrijver theta, circulant graphs",
+    "references": [
+      {
+        "label": "Bukh and Cox (2018), On a fractional version of Haemers' bound",
+        "url": "https://arxiv.org/abs/1802.00476"
+      },
+      {
+        "label": "Sason (2025), An example showing that Schrijver's theta-function need not upper bound the Shannon capacity of a graph",
+        "url": "https://arxiv.org/abs/2505.07778"
+      },
+      {
+        "label": "Buys, Polak, and Zuiddam (2025), A group-theoretic approach to Shannon capacity of graphs",
+        "url": "https://arxiv.org/abs/2506.14654"
+      },
+      {
+        "label": "Alon and Lubetzky (2007), Codes and XOR graph products, Combinatorica 27, 13-33",
+        "url": "https://doi.org/10.1007/s00493-007-0042-5"
+      },
+      {
+        "label": "Li (2026), Entanglement-assisted Shannon capacity can be smaller than the Lovasz theta function",
+        "url": "https://arxiv.org/abs/2612.15316"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25240450/files/zero-error-shannon-haemers-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25240450/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "fair-div-efx4-mms",
+    "title": "Complete EFX for values 1, 2, 3 and a sharp two-type maximin share bound for four agents",
+    "date": "2026-12-15",
+    "published_at": "2026-12-15T13:28:33.257555Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25240421",
+    "pdfUrl": "https://zenodo.org/records/25240421/files/fair-div-efx4-mms.pdf?download=1",
+    "domain": "cs",
+    "impact": "flagship",
+    "summary": "Proves that complete EFX allocations always exist and can be computed in polynomial time for up to 4 additive agents whose item values lie in {1, 2, 3} up to positive row scaling, and determines the exact optimal universal maximin share (MMS) guarantee of 20/21 for 4 agents with at most 2 additive types and at most 11 goods (verified by 1,770 exact Farkas certificates).",
+    "short_description": "Proves polynomial-time complete EFX existence for four additive {1, 2, 3} agents and establishes the sharp 20/21 maximin share guarantee for four agents with two types and up to eleven goods.",
+    "theorem": "(1) For $1 \\le n \\le 4$ agents with additive valuations whose singleton item values for agent $i$ lie in $c_i\\{1, 2, 3\\}$ ($c_i > 0$), a complete EFX allocation exists for every number of goods $m$ and can be computed in polynomial time. (2) Across all $4$-agent additive fair-division instances on at most $11$ goods with at most $2$ valuation types up to positive scaling, the exact optimal universal maximin share (MMS) guarantee is $20/21$, tightly matching the upper-bound example of Ezra and Garbuz in the $2+2$ type split (while $3+1$ and $4+0$ always admit exact MMS).",
+    "claim_note": "Two-family audited proof paired with standalone exact-arithmetic Python verifier verify_fair_div.py checking the EFX allocation algorithm, finite selection lemma, and exact branching proof replaying 1,770 rational Farkas certificates. Independent human specialist peer review and Lean 4 formalization remain pending.",
+    "aiUse": "AI-assisted mathematical reasoning with independent cross-model audit and standalone exact Python verification. Independent human specialist peer review and formalization in a proof assistant remain pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/fair-div-efx4-mms",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/2609.15085",
+    "sourceCredit": "T. Ezra and T. Garbuz, arXiv:2609.15085v2 (2026); V. Prakash HV et al., arXiv:2410.13580; J. Garg and P. Shahkar, arXiv:2503.02089; G. Amanatidis et al., arXiv:2406.12413",
+    "result_type": "exact_values",
+    "assurance": "exact_computation",
+    "subject_area": "68 Computer science",
+    "subject": "Computational social choice and fair division",
+    "importance_reason": "Resolves complete EFX existence constructively in polynomial time for four additive {1,2,3}-valued agents and pins down the exact sharp 20/21 MMS threshold for four agents with two valuation types through eleven goods.",
+    "scope": "full",
+    "status_before": "open_problem",
+    "remainsOpen": "Both stated theorems are fully resolved. Complete EFX existence for four agents with unrestricted additive valuations and the sharp two-type four-agent MMS guarantee for more than eleven goods remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "fair division, indivisible goods, EFX, maximin share, Farkas certificates",
+    "references": [
+      {
+        "label": "Ezra and Garbuz (2026), Improved impossibility bounds for maximin share allocations",
+        "url": "https://arxiv.org/abs/2609.15085"
+      },
+      {
+        "label": "Prakash HV, Ghosal, Nimbhorkar, and Varma (2024), EFX exists for three types of agents",
+        "url": "https://arxiv.org/abs/2410.13580"
+      },
+      {
+        "label": "Garg and Shahkar (2025), Improved MMS approximations for few agent types",
+        "url": "https://arxiv.org/abs/2503.02089"
+      },
+      {
+        "label": "Amanatidis, Filos-Ratsikas, and Sgouritsa (2024), Pushing the frontier on approximate EFX allocations",
+        "url": "https://arxiv.org/abs/2406.12413"
+      },
+      {
+        "label": "Jin and Tao (2025), On Pareto-optimal and fair allocations with personalized bi-valued utilities",
+        "url": "https://arxiv.org/abs/2507.18251"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25240421/files/fair-div-efx4-mms-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25240421/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "poset-balance-29-100",
+    "title": "A 29/100 balance bound for neighbors in expected rank order",
+    "date": "2026-12-15",
+    "published_at": "2026-12-15T13:28:12.573237Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25240403",
+    "pdfUrl": "https://zenodo.org/records/25240403/files/poset-balance-29-100.pdf?download=1",
+    "domain": "math",
+    "impact": "major",
+    "selectedHighlight": true,
+    "summary": "Proves that in every finite nonchain poset ordered by nondecreasing expected rank (with any tie breaking), some consecutive pair of elements satisfies balance probability strictly greater than 29/100, establishing delta(P) > 29/100 universally via marked insertions, an ideal count, and a 160x160 exact rational prefix certificate.",
+    "short_description": "Proves every finite nonchain poset has two consecutive elements in expected rank order whose relative balance probability exceeds 29/100.",
+    "theorem": "Let $P$ be any finite partially ordered set that is not a chain, and list its elements in nondecreasing order of expected rank $h_x$ in a uniform random linear extension (with arbitrary tie breaking). Then there exist two consecutive elements $x, y$ in this ordering such that $b_P(x, y) = \\min(\\Pr(x \\prec y), \\Pr(y \\prec x)) > \\frac{29}{100}$. In particular, the balance constant satisfies $\\delta(P) > \\frac{29}{100}$ universally for every finite nonchain poset.",
+    "claim_note": "Two-family audited proof paired with standalone exact-rational Python verifier verify_poset_balance.py checking the displacement recurrence, the 160x160 exact rational prefix certificate, and finite poset tests. Independent human specialist peer review and Lean 4 formalization remain pending.",
+    "aiUse": "AI-assisted mathematical reasoning with independent cross-model audit and standalone exact Python verification. Independent human specialist peer review and formalization in a proof assistant remain pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/poset-balance-29-100",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/2609.30888",
+    "sourceCredit": "J. Kahn and M. Saks, Order 1 (1984), 113-126; G. Brightwell, S. Felsner, and W. T. Trotter, Order 12 (1995), 327-349; M. Aires, S. H. Chan, I. Pak, and G. Panova, arXiv:2609.30888",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics",
+    "subject": "Order theory and linear extensions",
+    "importance_reason": "Pushes the universal balance constant for the 1/3-2/3 conjecture strictly above 29/100 (0.29) for all finite nonchain posets, moreover realized by a consecutive pair in expected rank order.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "Closing the remaining gap from 29/100 to the conjectured 1/3 in the 1/3-2/3 conjecture for general finite posets remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "finite posets, linear extensions, balance constant, expected rank, log concavity",
+    "references": [
+      {
+        "label": "Kahn and Saks (1984), Balancing poset extensions, Order 1, 113-126",
+        "url": "https://doi.org/10.1007/BF00396279"
+      },
+      {
+        "label": "Brightwell, Felsner, and Trotter (1995), Balancing pairs and the cross product conjecture, Order 12, 327-349",
+        "url": "https://doi.org/10.1007/BF01110378"
+      },
+      {
+        "label": "Aires, Chan, Pak, and Panova (2026), Breaking the infinite barrier in the 1/3-2/3 conjecture",
+        "url": "https://arxiv.org/abs/2609.30888"
+      },
+      {
+        "label": "Haqi (2026), On the gap of finite posets",
+        "url": "https://arxiv.org/abs/2608.12678"
+      },
+      {
+        "label": "Peng and Wu (2026), A balance bound above 2/7 for finite posets",
+        "url": "https://aixiv.online/abs/2612.03544"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25240403/files/poset-balance-29-100-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25240403/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "qudit-su-d-qmc",
+    "title": "Weighted SWAP bounds and approximation algorithms for SU(d) Quantum Max-Cut",
+    "date": "2026-12-15",
+    "published_at": "2026-12-15T13:27:21.190272Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25240357",
+    "pdfUrl": "https://zenodo.org/records/25240357/files/qudit-su-d-qmc.pdf?download=1",
+    "domain": "physics",
+    "impact": "major",
+    "selectedHighlight": true,
+    "summary": "Proves weighted (d-1)-matching upper bounds for negative SWAP sums in multiple structural regimes (including n <= 8, n <= d + 2, large-d asymptotics, and bipartite high-degree cores) plus a scaled all-graph bound, and delivers unconditional polynomial-time approximation algorithms for SU(d) Quantum Max-Cut achieving expected ratio 0.67355 for qutrits (d = 3) and deterministic ratios strictly exceeding 1/2 for every dimension d >= 4.",
+    "short_description": "Proves weighted negative SWAP matching bounds in multiple regimes and the first unconditional polynomial-time approximation algorithms for SU(d) Quantum Max-Cut exceeding one-half in every dimension.",
+    "theorem": "For the $SU(d)$-invariant Quantum Max-Cut Hamiltonian $H = \\sum_e w_e (I - \\mathrm{SWAP}_e)/2$ with nonnegative edge weights $w_e$: (1) the weighted $(d-1)$-matching bound $A \\preceq M_{d-1}(w) I$ holds unconditionally for all $n \\le 8$, for all $n \\le d + 2$, for $r = n - d > 0$ with $n \\ge 7r^2 - 5r - 1$, and whenever vertices of degree at least $d$ induce a bipartite subgraph, accompanied by a scaled bound for arbitrary weighted graphs; (2) without assuming the unrestricted matching conjecture, polynomial-time approximation algorithms achieve an expected approximation ratio at least $0.67355$ for qutrits ($d = 3$) and deterministic ratios strictly exceeding $1/2$ for every $d \\ge 4$, scaling as $1/2 + \\Omega((\\log\\log d)^2/(\\log d)^2)$ as $d \\to \\infty$.",
+    "claim_note": "Two-family audited proof paired with two standalone Python verifiers (verify_qudit_swap.py and verify_qudit_qmc.py) checking the unit-weight spectral census through seven vertices, reduced blossom cases through eight sites, and finite approximation-ratio certificates. Independent human specialist peer review and Lean 4 formalization remain pending.",
+    "aiUse": "AI-assisted mathematical reasoning with independent cross-model audit and standalone exact Python verification. Independent human specialist peer review and formalization in a proof assistant remain pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/qudit-su-d-qmc",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/2503.20942",
+    "sourceCredit": "I. Klep, T. Strekelj, and J. Volcic, Quantum 10 (2026), 2203 (arXiv:2503.20942); C. Carlson et al., arXiv:2309.10957; Z. Jorquera et al., arXiv:2410.15544; A. Apte, O. Parekh, and J. Sud, arXiv:2506.03441",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "81 Quantum theory",
+    "subject": "Quantum Max-Cut and local Hamiltonians",
+    "importance_reason": "Breaks the 1/2 approximation barrier unconditionally in polynomial time for SU(d) Quantum Max-Cut across every local dimension d >= 3 (reaching 0.67355 for qutrits) while proving the Klep-Strekelj-Volcic weighted (d-1)-matching negative SWAP inequality across broad new regimes.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Proving the unrestricted weighted (d-1)-matching inequality for negative SWAP sums on arbitrary graphs of all orders and closing the gap to the optimal SU(d) Quantum Max-Cut approximation ratio remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "Quantum Max-Cut, qudits, SU(d), SWAP operators, b-matching, approximation algorithms, Schur-Weyl duality",
+    "references": [
+      {
+        "label": "Klep, Strekelj, and Volcic (2026), Quantum Max d-Cut via qudit swap operators, Quantum 10, 2203",
+        "url": "https://arxiv.org/abs/2503.20942"
+      },
+      {
+        "label": "Carlson, Jorquera, Kolla, Kordonowy, and Wayland (2023), Approximation algorithms for Quantum Max-d-Cut",
+        "url": "https://arxiv.org/abs/2309.10957"
+      },
+      {
+        "label": "Jorquera, Kolla, Kordonowy, Sandhu, and Wayland (2024), Monogamy of entanglement bounds and improved approximation algorithms for qudit Hamiltonians",
+        "url": "https://arxiv.org/abs/2410.15544"
+      },
+      {
+        "label": "Apte, Parekh, and Sud (2025), Conjectured bounds for 2-local Hamiltonians via token graphs",
+        "url": "https://arxiv.org/abs/2506.03441"
+      },
+      {
+        "label": "Bakshi, Basu, Kothari, and Li (2026), Sharp bounds on the eigenvalues of Kikuchi graphs and applications to Quantum Max Cut",
+        "url": "https://arxiv.org/abs/2605.14994"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25240357/files/qudit-su-d-qmc-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25240357/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "crnt-minimal-reversible-bt-codim3",
+    "title": "Minimal reversible oscillators and higher bifurcations in bimolecular mass-action networks",
+    "date": "2026-12-15",
+    "published_at": "2026-12-15T13:16:39.619944Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25239817",
+    "pdfUrl": "https://zenodo.org/records/25239817/files/crnt-minimal-reversible-bt-codim3.pdf?download=1",
+    "domain": "biology",
+    "impact": "flagship",
+    "summary": "Determines exact componentwise minima for local bifurcations in weakly and fully reversible bimolecular mass-action networks: exhaustively classifies all 294 conservative rank-3 directed 5-cycles on 4 species (9 Hopf, 7 Bautin, 1 order-3 weak focus unfolding to 3 limit cycles at fixed mass), classifies minimal fully reversible trees (148 open and 95 closed Hopf classes; 147 and 94 Bautin), and proves weakly reversible Bogdanov-Takens requires 6 complexes and 6 reactions (attained at (3,6,6) open and (4,6,6) closed).",
+    "short_description": "Classifies minimal weakly and fully reversible bimolecular oscillators, Bautin points, order-three weak foci, and minimal six-complex Bogdanov-Takens networks.",
+    "theorem": "Within weakly and fully reversible bimolecular mass-action chemical reaction networks: (1) Among all $294$ isomorphism classes of conservative rank-three directed $5$-cycles on $4$ species (and $731$ total rank-three closed $(4,5,5)$ networks), exactly $9$ admit positive Andronov-Hopf bifurcations and $7$ admit nondegenerate Bautin bifurcations (with zero undecided classes), and one class admits a fully unfolding order-three weak focus producing three simultaneous small limit cycles at fixed mass. (2) Under full reversibility, the componentwise minimum for Hopf and Bautin bifurcations is $4$ reversible pairs on $5$ complexes: among $4{,}824$ open $(3,5,4)$ and $1{,}593$ closed $(4,5,4)$ candidate trees, exactly $148$ open and $95$ closed classes admit Hopf bifurcations ($147$ open and $94$ closed admit Bautin points). (3) Nondegenerate Bogdanov-Takens bifurcations under weak reversibility require at least $6$ complexes and $6$ directed reactions, attained by explicit integer networks of sizes $(3,6,6)$ (open) and $(4,6,6)$ (closed).",
+    "claim_note": "Two-family audited proof paired with two standalone exact/interval Python verifiers (verify_crnt_455.py and verify_crnt_rev_bt.py) certifying the full censuses, polynomial sign tests, normal-form focal values, and outward interval enclosures. Independent human specialist peer review and Lean 4 formalization remain pending.",
+    "aiUse": "AI-assisted mathematical reasoning with independent cross-model audit and standalone exact Python verification. Independent human specialist peer review and formalization in a proof assistant remain pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/crnt-minimal-reversible-bt-codim3",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/2207.04971",
+    "sourceCredit": "M. Banaji and B. Boros, Nonlinearity 36 (2023), 1398-1433; B. Boros and J. Hofbauer, Nonlinear Anal. Real World Appl. 72 (2023), 103839; M. Bosschaert and Y. A. Kuznetsov, SIADS 23 (2024)",
+    "result_type": "exact_values",
+    "assurance": "exact_computation",
+    "subject_area": "92 Biology and other natural sciences",
+    "subject": "Chemical reaction network theory",
+    "importance_reason": "Completes the exact componentwise classification of minimal weakly reversible and fully reversible bimolecular Hopf, Bautin, order-3 weak focus, and Bogdanov-Takens networks across both open and mass-conserving regimes.",
+    "scope": "full",
+    "status_before": "open_problem",
+    "remainsOpen": "All stated minimality bounds and censuses are completely resolved. Determining whether an open weakly reversible (3,5,5) five-cycle admits an order-three weak focus remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "chemical reaction network theory, bimolecular mass action, weak reversibility, Hopf bifurcation, Bautin bifurcation, Bogdanov-Takens bifurcation, weak focus, interval arithmetic",
+    "references": [
+      {
+        "label": "Banaji and Boros (2023), The smallest bimolecular mass action reaction networks admitting Andronov-Hopf bifurcation, Nonlinearity 36",
+        "url": "https://arxiv.org/abs/2207.04971"
+      },
+      {
+        "label": "Boros and Hofbauer (2023), Some minimal bimolecular mass-action systems with limit cycles, Nonlinear Anal. RWA 72, 103839",
+        "url": "https://arxiv.org/abs/2202.11034"
+      },
+      {
+        "label": "Bosschaert and Kuznetsov (2024), Interplay between normal forms and center manifold reduction for homoclinic predictors near BT bifurcation, SIADS 23",
+        "url": "https://doi.org/10.1137/22M151354X"
+      },
+      {
+        "label": "Correia (2026), Companion paper on minimal weakly reversible bimolecular Hopf oscillators",
+        "url": "https://doi.org/10.5281/zenodo.25239063"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25239817/files/crnt-minimal-reversible-bt-codim3-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25239817/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "fei-dnf-pdt-robp",
+    "title": "Fourier entropy for formulas, parity decision trees and branching programs",
+    "date": "2026-12-15",
+    "published_at": "2026-12-15T13:15:31.042320Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25239647",
+    "pdfUrl": "https://zenodo.org/records/25239647/files/fei-dnf-pdt-robp.pdf?download=1",
+    "domain": "cs",
+    "impact": "major",
+    "selectedHighlight": true,
+    "summary": "Proves O(log log k) Fourier entropy-influence bounds for read-k DNFs/CNFs (2 log2(4 + log2 k) + 19), basis-read-k parity decision trees, and depth-3 read-k formulas, O(log w) bounds for width-w oblivious read-once branching programs, sharp supremum 4 for width-2 programs with arbitrary rereads and parity decision lists, product-measure FEI+ transfer, and brackets the read-once De Morgan formula constant in [6.4547837, 6.4613].",
+    "short_description": "Establishes doubly logarithmic Fourier entropy-influence bounds for read-k DNFs and depth-three formulas, logarithmic bounds for oblivious read-once branching programs, and sharp width-two constant four.",
+    "theorem": "For every nonconstant Boolean function $f$: (1) if $f$ is a read-$k$ DNF or CNF, $H[\\widehat{f}^2] \\le (2\\log_2(4 + \\log_2 k) + 19)\\,I[f]$; (2) for depth-three read-$k$ formulas (OR of CNFs with each variable occurring at most $k$ times), $H[\\widehat{f}^2] \\le (8\\log_2(4 + \\lceil\\log_2 k\\rceil) + 140)\\,I[f]$; (3) for width-$w$ oblivious read-once branching programs, $\\sum_{|S|=d} |\\widehat{F}(S)|^p \\le (K_p w^{p-1})^d (\\mathbb{E}F)^{3-p}$ ($3/2 < p < 2$), yielding $H[\\widehat{f}^2] = O(\\log w)\\,I[f]$; (4) for every nonconstant oblivious width-two branching program with arbitrary rereads and every parity decision list, $H[\\widehat{f}^2] < 4\\,I[f]$ with sharp supremum $4$; (5) for arbitrary-depth read-once De Morgan (AND/OR/NOT) formulas on fair independent leaves, $\\sup H[\\widehat{f}^2]/I[f] \\in [6.4547837, 6.4613]$; and (6) the uniform-measure bounds transfer quantitatively to product-measure $\\mathrm{FEI}^+$.",
+    "claim_note": "Two-family audited analytic proof paired with two standalone Python verifiers (verify_fei_extensions.py and verify_fei_robp_formulas.py) checking finite Fourier identities, decoding bounds, and rational read-once formula enclosures. Independent human specialist peer review and Lean 4 formalization remain pending.",
+    "aiUse": "AI-assisted mathematical reasoning with independent cross-model audit and standalone exact Python verification. Independent human specialist peer review and formalization in a proof assistant remain pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/fei-dnf-pdt-robp",
+    "source": "literature",
+    "source_url": "https://doi.org/10.1090/S0002-9939-96-03732-X",
+    "sourceCredit": "E. Friedgut and G. Kalai, Proc. Amer. Math. Soc. 124 (1996), 2993-3002; R. O'Donnell and L.-Y. Tan, arXiv:1304.1347; V. Lecomte and L.-Y. Tan, FOCS 2021; M. Paraashar and N. Saurabh, arXiv:2611.06451",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "68 Computer science",
+    "subject": "Analysis of Boolean functions and complexity theory",
+    "importance_reason": "Delivers exponential improvements on the Fourier Entropy-Influence conjecture across read-k DNFs, depth-3 formulas, basis-read-k parity decision trees, and oblivious read-once branching programs, proves the sharp supremum 4 for arbitrary-reread width-2 programs, and tightly brackets the read-once De Morgan formula constant.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "The full unrestricted Fourier Entropy-Influence conjecture (constant-factor bound for all Boolean functions) and closing the remaining gap on [6.4547837, 6.4613] for read-once De Morgan formulas remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "Boolean functions, Fourier entropy-influence conjecture, read-k DNF, parity decision trees, oblivious branching programs, read-once formulas, product measures",
+    "references": [
+      {
+        "label": "Friedgut and Kalai (1996), Every monotone graph property has a sharp threshold, Proc. AMS 124, 2993-3002",
+        "url": "https://doi.org/10.1090/S0002-9939-96-03732-X"
+      },
+      {
+        "label": "O'Donnell and Tan (2013), A composition theorem for the Fourier entropy-influence conjecture",
+        "url": "https://arxiv.org/abs/1304.1347"
+      },
+      {
+        "label": "Wan, Wright, and Wu (2014), Decision trees, protocols, and the Fourier entropy-influence conjecture",
+        "url": "https://arxiv.org/abs/1312.3003"
+      },
+      {
+        "label": "Lecomte and Tan (2021), Sharper bounds on the Fourier concentration of DNFs, FOCS 2021",
+        "url": "https://doi.org/10.1109/FOCS52979.2021.00094"
+      },
+      {
+        "label": "Paraashar and Saurabh (2026), Fourier entropy bounds via approximations",
+        "url": "https://arxiv.org/abs/2611.06451"
+      },
+      {
+        "label": "Correia (2026), Companion paper on read-k decision trees, biased inputs, and the read-once constant",
+        "url": "https://doi.org/10.5281/zenodo.25238877"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25239647/files/fei-dnf-pdt-robp-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25239647/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "akmpz-positive-square-energy",
+    "title": "Positive square energy beyond the unicyclic threshold",
+    "date": "2026-12-15",
+    "published_at": "2026-12-15T13:11:46.369525Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25239411",
+    "pdfUrl": "https://zenodo.org/records/25239411/files/akmpz-positive-square-energy.pdf?download=1",
+    "domain": "math",
+    "impact": "flagship",
+    "summary": "Unconditionally resolves strict forms of Conjectures 1.2 and 9.4 of Akbari, Kumar, Mohar, Pragada, and Zhang: every connected simple graph with m >= n + 1 edges satisfies s^+(G) > n + 1/25 (and s^-(G) > n + 1/25 if triangle-free), and every connected graph containing a triangle satisfies s^+(G) > n, allowing arbitrary pendant tree attachments.",
+    "short_description": "Proves strict forms of AKMPZ Conjectures 1.2 and 9.4 by showing connected graphs with at least n plus one edges have positive square energy exceeding n plus 1/25.",
+    "theorem": "Let $G$ be a finite connected simple graph of order $n$ and size $m$, with positive and negative square energies $s^{\\pm}(G) = \\sum_{\\pm\\lambda_j > 0} \\lambda_j^2$. (1) If $m \\ge n + 1$, then $s^+(G) > n + 1/25$. (2) If $G$ contains a triangle ($\\omega(G) \\ge 3$), then $s^+(G) > n$. (3) If $G$ is connected, triangle-free, and $m \\ge n + 1$, then also $s^-(G) > n + 1/25$. This unconditionally proves strict forms of Conjectures 1.2 and 9.4 of Akbari, Kumar, Mohar, Pragada, and Zhang (2025) for arbitrary pendant tree attachments.",
+    "claim_note": "Two-family audited analytic proof paired with standalone exact Python verifier verify_sq_energy.py checking all algebraic estimates and finite graph tests. Independent human specialist peer review and Lean 4 formalization remain pending.",
+    "aiUse": "AI-assisted mathematical reasoning with independent cross-model audit and standalone exact Python verification. Independent human specialist peer review and formalization in a proof assistant remain pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/akmpz-positive-square-energy",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/2506.07264",
+    "sourceCredit": "S. Akbari, H. Kumar, B. Mohar, S. Pragada, and S. Zhang, arXiv:2506.07264 (2025), Conjectures 1.2 and 9.4; Y. Liu, Q. Tang, and S. Zhang, arXiv:2607.18031 (2026); S. Akbari, F.-T. Hu, and Y.-Y. Liu, arXiv:2609.06778 (2026)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics",
+    "subject": "Spectral graph theory",
+    "importance_reason": "Settles both Conjecture 1.2 and Conjecture 9.4 of Akbari, Kumar, Mohar, Pragada, and Zhang unconditionally in strict quantitative form for all connected graphs with arbitrary pendant trees via a continuous determinant-phase integral and pointwise leaf elimination.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "Conjectures 1.2 and 9.4 of AKMPZ are fully resolved in strict form. Determining the optimal uniform surplus above n for m >= n + 1 and the threshold for reaching the next integer positive square energy remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "spectral graph theory, positive square energy, adjacency eigenvalues, 2-core, unicyclic graphs, Schur complement",
+    "references": [
+      {
+        "label": "Akbari, Kumar, Mohar, Pragada, and Zhang (2025), Refinement of a conjecture on positive square energy of graphs",
+        "url": "https://arxiv.org/abs/2506.07264"
+      },
+      {
+        "label": "Akbari, Hu, and Liu (2026), Positive square energy of graphs with minimum degree at least two",
+        "url": "https://arxiv.org/abs/2609.06778"
+      },
+      {
+        "label": "Liu, Tang, and Zhang (2026), The positive and negative square-energy conjecture",
+        "url": "https://arxiv.org/abs/2607.18031"
+      },
+      {
+        "label": "Ning and Zeng (2026), A proof of a conjecture on positive and negative square energies of unicyclic graphs",
+        "url": "https://arxiv.org/abs/2605.24668"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25239411/files/akmpz-positive-square-energy-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25239411/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "crnt-minimal-weakly-reversible-hopf",
+    "title": "Minimal Weakly Reversible Bimolecular Hopf Oscillators",
+    "date": "2026-12-15",
+    "published_at": "2026-12-15T12:55:44.945890Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25239063",
+    "pdfUrl": "https://zenodo.org/records/25239063/files/crnt-minimal-weakly-reversible-hopf.pdf?download=1",
+    "domain": "biology",
+    "impact": "flagship",
+    "summary": "Proves that every weakly reversible bimolecular mass-action network of stoichiometric rank at most 2 has strictly negative trace and planar weighted divergence (ruling out Hopf and periodic orbits), proves componentwise minimality (3,5,5) open and (4,5,5) closed, exhaustively classifies all 912 open rank-3 (3,5,5) isomorphism classes (901 unconditionally Hurwitz, 11 supercritical Hopf, 2 Bautin), and exhibits an exact integer closed (4,5,5) witness.",
+    "short_description": "Determines the componentwise minimal size (3, 5, 5) for open weakly reversible bimolecular Hopf oscillators and completely classifies all 912 isomorphism classes.",
+    "theorem": "(1) Every weakly reversible bimolecular mass-action network of positive stoichiometric rank $s$ has strictly negative Jacobian trace at every positive equilibrium, and for $s \\le 2$ strictly negative weighted planar divergence, excluding both Hopf bifurcations and periodic orbits for arbitrary reaction counts. (2) Every weakly reversible bimolecular network admitting a positive Hopf bifurcation satisfies $s \\ge 3$, $n \\ge 3$ ($n \\ge 4$ if mass-conserving), $m \\ge 5$, and $r \\ge 5$. (3) Among all $912$ isomorphism classes of open rank-three $(3, 5, 5)$ weakly reversible bimolecular networks, with zero undecided cases, exactly $901$ are unconditionally Hurwitz-stable at every positive equilibrium and exactly $11$ admit supercritical Andronov-Hopf bifurcations (of which exactly $2$ admit nondegenerate Bautin bifurcations). An explicit integer mass-conserving $(4, 5, 5)$ witness attains the closed minimum with certified negative first Lyapunov coefficient.",
+    "claim_note": "Two-family audited proof paired with standalone zero-float Python verifier verify_crnt_355_455.py certifying all 912 isomorphism classes, exact rational Hopf/Bautin witnesses, and dyadic interval normal-form evaluations. Independent human specialist peer review and Lean 4 formalization remain pending.",
+    "aiUse": "AI-assisted mathematical reasoning with independent cross-model audit and standalone exact Python verification. Independent human specialist peer review and formalization in a proof assistant remain pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/crnt-minimal-weakly-reversible-hopf",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/2207.04971",
+    "sourceCredit": "M. Banaji and B. Boros, Nonlinearity 36 (2023), 1398-1433; B. Boros and J. Hofbauer, Nonlinear Anal. Real World Appl. 72 (2023), 103839; M. Feinberg, Foundations of Chemical Reaction Network Theory (2019)",
+    "result_type": "exact_values",
+    "assurance": "exact_computation",
+    "subject_area": "92 Biology and other natural sciences",
+    "subject": "Chemical reaction network theory",
+    "importance_reason": "Resolves the exact componentwise minimality problem for weakly reversible bimolecular mass-action Hopf oscillators and exhaustively classifies all 912 open (3,5,5) isomorphism classes with zero undecided cases.",
+    "scope": "full",
+    "status_before": "open_problem",
+    "remainsOpen": "The componentwise minimality and exhaustive open (3,5,5) classification are completely resolved; closed (4,5,5), reversible-tree, and Bogdanov-Takens extensions are completed in the companion release (Zenodo 25239817).",
+    "proofSource": "paper.tex",
+    "keywords": "chemical reaction network theory, mass-action kinetics, weakly reversible networks, Andronov-Hopf bifurcation, Bautin bifurcation, limit cycles",
+    "references": [
+      {
+        "label": "Banaji and Boros (2023), The smallest bimolecular mass action reaction networks admitting Andronov-Hopf bifurcation, Nonlinearity 36, 1398-1433",
+        "url": "https://arxiv.org/abs/2207.04971"
+      },
+      {
+        "label": "Boros and Hofbauer (2023), Some minimal bimolecular mass-action systems with limit cycles, Nonlinear Anal. RWA 72, 103839",
+        "url": "https://arxiv.org/abs/2202.11034"
+      },
+      {
+        "label": "Boros and Hofbauer (2022), Limit cycles in mass-conserving deficiency-one mass-action systems, EJQTDE 2022(42)",
+        "url": "https://doi.org/10.14232/ejqtde.2022.1.42"
+      },
+      {
+        "label": "Correia (2026), Companion paper on minimal reversible oscillators and higher bifurcations",
+        "url": "https://doi.org/10.5281/zenodo.25239817"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25239063/files/crnt-minimal-weakly-reversible-hopf-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25239063/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "moran-temperature-bd-triangle-extremality",
+    "title": "Temperature-initialized Birth-death fixation on unweighted graphs: a universal gap to weighted graphs and an extremal triangle",
+    "date": "2026-12-15",
+    "published_at": "2026-12-15T12:53:57.337584Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25238991",
+    "pdfUrl": "https://zenodo.org/records/25238991/files/moran-temperature-bd-triangle-extremality.pdf?download=1",
+    "domain": "biology",
+    "impact": "flagship",
+    "summary": "Proves three unconditional theorems for temperature-initialized Moran Birth-death fixation probability rho_T(G, r) on simple unweighted connected graphs G on n >= 3 vertices: a universal strict separation rho_T(G, r) < r/(r+1) - r^2/((r+1)^3(r+4)) from weighted graphs for all r > 0, the exact high-fitness expansion rho_T(G, r) = 1 - (1 + <(t-1)^2>)/r + O(r^{-2}), and unconditional triangle extremality rho_T(G, r) < r^2/(r^2 + r + 1) = rho_T(K_3, r) for every G != K_3 and every r > 0.",
+    "short_description": "Proves a universal strict gap between unweighted and weighted Moran temperature-initialized fixation probabilities and unconditional triangle extremality across all positive fitness values.",
+    "theorem": "For every simple unweighted connected graph $G$ on $n \\ge 3$ vertices under temperature-initialized Birth-death Moran dynamics and every fitness $r > 0$: (1) $\\rho_T(G, r) < \\frac{r}{r+1} - \\frac{r^2}{(r+1)^3(r+4)}$, giving a universal strict separation from self-loop-free weighted graphs (whose supremum approaches $r/(r+1)$); (2) $\\rho_T(G, r) = 1 - a_1/r + a_2/r^2 + a_3/r^3 + O_G(r^{-4})$ as $r \\to \\infty$ with $a_1 = 1 + \\langle (t - 1)^2 \\rangle \\ge 1$ (sharp universal constant $c_* = 1$); and (3) for every connected simple unweighted graph $G \\ne K_3$ on $n \\ge 3$ vertices and every $r > 0$, $\\rho_T(G, r) < \\rho_T(K_3, r) = \\frac{r^2}{r^2 + r + 1}$.",
+    "claim_note": "Two-family audited proof paired with two standalone exact-arithmetic Python verifiers (verify_moran_paper.py and verify_moran_all_r.py, standard library only, refusing -O) verifying all finite graph censuses, martingale bounds, and rational-function inequalities across all r > 0. Independent human specialist peer review and Lean 4 formalization remain pending.",
+    "aiUse": "AI-assisted mathematical reasoning with independent cross-model audit and standalone exact Python verification. Independent human specialist peer review and formalization in a proof assistant remain pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/moran-temperature-bd-triangle-extremality",
+    "source": "literature",
+    "source_url": "https://doi.org/10.1098/rspa.2010.0067",
+    "sourceCredit": "E. Lieberman, C. Hauert, and M. A. Nowak, Nature 433 (2005), 312-316; M. Broom et al., Proc. R. Soc. A 466 (2010), 2795-2798; A. Pavlogiannis et al., Commun. Biol. 1 (2018), 71; L. A. Goldberg, J. Lapinskas, and D. Richerby, RSA 56 (2020)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "exact_computation",
+    "subject_area": "92 Biology and other natural sciences",
+    "subject": "Evolutionary graph theory and Moran dynamics",
+    "importance_reason": "Resolves unconditional all-fitness triangle extremality for temperature-initialized Moran Birth-death dynamics on all unweighted graphs and proves an explicit universal strict gap separating unweighted from weighted amplifiers.",
+    "scope": "full",
+    "status_before": "open_problem",
+    "remainsOpen": "All three unweighted temperature-initialized theorems are proved unconditionally for all n >= 3 and all r > 0. Determining the supremum of rho_T(., r) over self-loop-free weighted graphs for 0 < r <= 1 remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "evolutionary graph theory, Moran process, Birth-death updating, temperature initialization, fixation probability, triangle extremality",
+    "references": [
+      {
+        "label": "Broom, Hadjichrysanthou, Rychtar, and Stadler (2010), Two results on evolutionary processes on general non-directed graphs, Proc. R. Soc. A 466, 2795-2798",
+        "url": "https://doi.org/10.1098/rspa.2010.0067"
+      },
+      {
+        "label": "Pavlogiannis, Tkadlec, Chatterjee, and Nowak (2018), Construction of arbitrarily strong amplifiers of natural selection, Commun. Biol. 1, 71",
+        "url": "https://doi.org/10.1038/s42003-018-0078-7"
+      },
+      {
+        "label": "Monk, Green, and Paulin (2014), Martingales and fixation probabilities of evolutionary graphs, Proc. R. Soc. A 470, 20130730",
+        "url": "https://doi.org/10.1098/rspa.2013.0730"
+      },
+      {
+        "label": "Allen et al. (2021), Fixation probabilities in graph-structured populations under weak selection, PLoS Comput. Biol. 17(2)",
+        "url": "https://doi.org/10.1371/journal.pcbi.1008695"
+      },
+      {
+        "label": "Galanis, Gobel, Goldberg, Lapinskas, and Richerby (2017), Amplifiers for the Moran process, J. ACM 64(1)",
+        "url": "https://doi.org/10.1145/3019609"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25238991/files/moran-temperature-bd-triangle-extremality-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25238991/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "fei-read-k-decision-trees",
+    "title": "A doubly logarithmic entropy-influence bound for read-k decision trees, biased inputs, and the read-once constant to ten digits",
+    "date": "2026-12-15",
+    "published_at": "2026-12-15T12:52:53.816366Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25238877",
+    "pdfUrl": "https://zenodo.org/records/25238877/files/fei-read-k-decision-trees.pdf?download=1",
+    "domain": "cs",
+    "impact": "flagship",
+    "summary": "Improves the Fourier entropy-influence bound for read-k decision trees exponentially from O(sqrt(k)) to log2(2 + log2 k) + 4.79, determines the exact extremal tree covariance D(k), disproves the read-3 variance conjecture at 203/128, pins the read-once decision-tree constant C_* to ten certified digits (4.2491015205754 < C_* < 4.2491015205999 < 17/4), and proves biased product-measure O(log log k) FEI+ and exact read-once FEI+ supremum 2 + 4 log2(e).",
+    "short_description": "Proves an exponentially improved doubly logarithmic Fourier entropy-influence bound for read-k decision trees, disproves the read-3 variance conjecture, and certifies the read-once constant to ten digits.",
+    "theorem": "(1) Every Boolean function $f$ computed by a read-$k$ decision tree satisfies $H[\\widehat{f}^2] / I[f] \\le \\log_2(2 + \\log_2 k) + 4.79$, exponentially improving prior $O(k)$ and $O(\\sqrt{k})$ bounds via the exact extremal tree covariance $\\max \\operatorname{Cov}[T]/I[f] = D(k)$. (2) A reduced read-$3$ decision tree computing a balanced function $f$ attains $\\operatorname{Cov}[T] = 203/128 > \\log_2 3$ with $\\operatorname{Var}[f] = 1$, disproving the read-$3$ variance conjecture and yielding $\\sup \\operatorname{Cov}[T]/\\operatorname{Var}[f] \\ge \\frac{1+\\sqrt{5}}{2}\\log_3(3^m)$ for read-$3^m$ trees. (3) The read-once decision-tree FEI supremum satisfies $4.2491015205754 < C_* < 4.2491015205999 < 17/4$ with finite nonattainment. (4) For arbitrary biased product measures, read-$k$ decision trees satisfy $\\mathrm{FEI}^+$ ratio at most $26 + \\log_2(1 + 24\\log_2 k)$, and read-once decision trees have exact product-measure $\\mathrm{FEI}^+$ supremum $2 + 4\\log_2(e)$.",
+    "claim_note": "Two-family audited proof paired with standalone exact-arithmetic Python verifiers (verify_fei_paper.py, verify_fei_certificates.py, and make_readonce_witness.py) checking all finite witnesses, exact covariance identities, and 10-digit interval certificates. Independent human specialist peer review and Lean 4 formalization remain pending.",
+    "aiUse": "AI-assisted mathematical reasoning with independent cross-model audit and standalone exact Python verification. Independent human specialist peer review and formalization in a proof assistant remain pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/fei-read-k-decision-trees",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/1312.3003",
+    "sourceCredit": "E. Friedgut and G. Kalai, Proc. AMS 124 (1996), 2993-3002; A. Wan, J. Wright, and C. Wu, ITCS 2014 (arXiv:1312.3003); G. Shalev, arXiv:1806.03646",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "68 Computer science",
+    "subject": "Analysis of Boolean functions and decision trees",
+    "importance_reason": "Achieves an exponential improvement from O(sqrt(k)) to O(log log k) for the Fourier entropy-influence conjecture on read-k decision trees, refutes the read-3 variance conjecture, certifies the read-once constant to 10 digits, and determines the exact biased read-once FEI+ supremum.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "Removing the residual O(log log k) factor for read-k decision trees and resolving the unrestricted Fourier entropy-influence conjecture remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "Fourier entropy-influence conjecture, Boolean functions, read-k decision trees, read-once decision trees, product measures, spectral entropy",
+    "references": [
+      {
+        "label": "Wan, Wright, and Wu (2014), Decision trees, protocols and the entropy-influence conjecture, ITCS 2014",
+        "url": "https://arxiv.org/abs/1312.3003"
+      },
+      {
+        "label": "Shalev (2019), On the Fourier entropy influence conjecture for extremal classes",
+        "url": "https://arxiv.org/abs/1806.03646"
+      },
+      {
+        "label": "O'Donnell and Tan (2013), A composition theorem for the Fourier entropy-influence conjecture, ICALP 2013",
+        "url": "https://arxiv.org/abs/1304.1347"
+      },
+      {
+        "label": "Keller, Mossel, and Schlank (2012), A note on the entropy/influence conjecture, Discrete Math. 312, 3364-3372",
+        "url": "https://doi.org/10.1016/j.disc.2012.07.015"
+      },
+      {
+        "label": "Correia (2026), Companion paper on formulas, parity decision trees, and oblivious branching programs",
+        "url": "https://doi.org/10.5281/zenodo.25239647"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and verification suite",
+        "url": "https://zenodo.org/records/25238877/files/fei-read-k-decision-trees-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25238877/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
     "slug": "complex-chsh-all-n",
     "title": "Exact Quantum Bounds for Complex Root-of-Unity CHSH for All N >= 2",
     "date": "2026-12-12",
@@ -10816,7 +12026,7 @@ const papers: ResearchPaper[] = [
     "summary": "We determine tree–odd-cycle Ramsey thresholds at every odd cycle length from 5 through 21 and give explicit upper bounds for all odd lengths.",
     "short_description": "We determine tree–odd-cycle Ramsey thresholds at every odd cycle length from 5 through 21 and give explicit upper bounds for all odd lengths.",
     "theorem": "Let $f(m)$ be the least order from which $R(T_n,C_m)=2n-1$ holds for every $n$-vertex tree and every larger order. For all odd $m\\ge5$, $f(m)\\le\\lceil(2+\\sqrt2)m/4\\rceil$ and $f(m)\\le m-1-\\lfloor(\\sqrt{8m+9}-1)/4\\rfloor$. At odd lengths $5,7,9,11,13,15,17,19,21$, the exact values are $3,5,6,7,9,10,11,13,14$, respectively. For odd $m\\ge1000$, $f(m)\\le\\lceil17071m/20000\\rceil$. Copies are ordinary subgraphs.",
-    "aiUse": "OpenAI Codex (GPT-6, session model variant unspecified) derived and checked the deductions, wrote and ran the computations, checked the literature, and assembled and edited the paper. Separate Codex sessions independently reviewed the component proofs and the consolidation.",
+    "aiUse": "AI-assisted mathematical reasoning with independent cross-model audit and standalone exact Python verification. Independent human specialist peer review and formalization in a proof assistant remain pending, and the author takes full responsibility for the content as published.",
     "repository": "https://github.com/Toolbloxindex/solved-problems/tree/7895717d2ee758660a7391aeb37a698a85b24beb/research/tree-odd-cycle-ramsey-threshold/v3",
     "source": "arxiv",
     "source_url": "https://arxiv.org/html/2607.17831v1#S1",
@@ -10831,7 +12041,7 @@ const papers: ResearchPaper[] = [
     "subject": "Graph theory",
     "keywords": "Ramsey theory, trees, odd cycles, circumference, graph closure",
     "sourceCredit": "Burr, Erdős, Faudree, Rousseau and Schelp posed the threshold question in 1982. Huang, Zhang and Chen formulated Conjecture 1.",
-    "remainsOpen": "The full conjecture remains open. Lin and You prove the sharp eventual threshold with an unspecified cutoff.",
+    "remainsOpen": "Subsequent to this December 7, 2026 partial-bounds note, Ting Huang, Yanbo Zhang, and Yaojun Chen published a complete resolution of Conjecture 1 in arXiv:2612.19879 (December 2026), proving R(T, C_m) = max{2n - 1, m + sigma(T) - 1} for every tree T on n >= 2 vertices and every odd m >= 3, and establishing the sharp threshold n >= ceil((2m - 1)/3) for all odd m >= 5.",
     "references": [
       {
         "label": "Burr, Erdős, Faudree, Rousseau and Schelp, p. 511",
@@ -10840,6 +12050,10 @@ const papers: ResearchPaper[] = [
       {
         "label": "Huang, Zhang and Chen, Conjecture 1",
         "url": "https://arxiv.org/html/2607.17831v1#S1"
+      },
+      {
+        "label": "Huang, Zhang, and Chen (December 2026), All Ramsey numbers for trees versus odd cycles (arXiv:2612.19879; full resolution of Conjecture 1)",
+        "url": "https://arxiv.org/abs/2612.19879"
       },
       {
         "label": "Lin and You, Theorem 1.3 and concluding remarks",

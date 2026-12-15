@@ -58,6 +58,13 @@ export const SELECTED_HIGHLIGHT_ORDER = [
   "bunkbed-exact-counterexamples-54v",
   "evo-moran-sharp-asymptotics",
   "sendov-critical-gap-world-record",
+  // Dec 15 Selected Highlights
+  "chromatic-zeros-below-4delta",
+  "fei-dnf-pdt-robp",
+  "oriented-percolation-vector-tomaszewski",
+  "qudit-su-d-qmc",
+  "poset-balance-29-100",
+  "caccetta-haggkvist-4-5-cycles",
 ] as const;
 
 export const SELECTED_HIGHLIGHT_SLUGS = new Set<string>(SELECTED_HIGHLIGHT_ORDER);
@@ -82,6 +89,13 @@ export const MAJOR_SLUGS = new Set<string>([
   "bunkbed-exact-counterexamples-54v",
   "evo-moran-sharp-asymptotics",
   "sendov-critical-gap-world-record",
+  // Dec 15 Selected Highlights
+  "chromatic-zeros-below-4delta",
+  "fei-dnf-pdt-robp",
+  "oriented-percolation-vector-tomaszewski",
+  "qudit-su-d-qmc",
+  "poset-balance-29-100",
+  "caccetta-haggkvist-4-5-cycles",
 ]);
 
 /**
@@ -90,6 +104,21 @@ export const MAJOR_SLUGS = new Set<string>([
  * biology, and theoretical computer science.
  */
 export const FLAGSHIP_SLUGS = new Set<string>([
+  // Dec 15 Flagship
+  "akmpz-positive-square-energy",
+  "spectral-square-energy-zhang-bn",
+  "quantum-spin-chain-gap-threshold",
+  "depolarizing-coherent-info-additivity",
+  "crnt-minimal-reversible-bt-codim3",
+  "crnt-minimal-weakly-reversible-hopf",
+  "moran-temperature-bd-triangle-extremality",
+  "fei-read-k-decision-trees",
+  "fair-div-efx4-mms",
+  "zero-error-shannon-haemers",
+  "planar-sq-energy-brandt",
+  "matroid-merino-welsh-counterexample",
+  "rainbow-zerosum-k",
+  "weaver-ksr-partition-constant",
   // Dec 12 Flagship
   "complex-chsh-all-n",
   // Strong named open-problem resolutions & structural theorems
@@ -294,6 +323,9 @@ export const TRI_FAMILY_AUDITED_SLUGS = new Set<string>([
 
 /** Curated scientific domain assignments (with automatic MSC fallback below). */
 export const PHYSICS_SLUGS = new Set<string>([
+  "qudit-su-d-qmc",
+  "quantum-spin-chain-gap-threshold",
+  "depolarizing-coherent-info-additivity",
   "ppt2-ipt2-dim10-single-channel",
   "pptk-unbounded-eb-index",
   "complex-chsh-all-n",
@@ -318,6 +350,9 @@ export const PHYSICS_SLUGS = new Set<string>([
 ]);
 
 export const BIOLOGY_SLUGS = new Set<string>([
+  "crnt-minimal-reversible-bt-codim3",
+  "crnt-minimal-weakly-reversible-hopf",
+  "moran-temperature-bd-triangle-extremality",
   "evo-moran-sharp-asymptotics",
   "conradi-obatake-shiu-tang-erk-three-steady-states",
   "feliu-helmer-fewnomial-crnt-three",
@@ -333,6 +368,10 @@ export const BIOLOGY_SLUGS = new Set<string>([
 ]);
 
 export const CS_SLUGS = new Set<string>([
+  "fei-dnf-pdt-robp",
+  "fei-read-k-decision-trees",
+  "fair-div-efx4-mms",
+  "zero-error-shannon-haemers",
   "amarilli-paperman-constrained-shuffle-finite-star",
   "constantinescu-wattenhofer-k-crossing-recognition",
   "wooltorton-brown-colbeck-mabk-randomness",

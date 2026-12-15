@@ -1,0 +1,5 @@
+## Proof
+
+Counting reachable vertex pairs inside induced out-balls of a simple loopless digraph with minimum out-degree $r = cn$, we derive explicit algebraic thresholds for short directed cycles. For $m = 4$ and $m = 5$, expansion inside the out-ball forces a directed cycle of length at most $m$ whenever $c \ge c_m$, where $c_4 \in (0.28282386330879, 0.28282386330880)$ is the root of $-2 + 8c - 3c^2 - c^3 = 0$ and $c_5 \in (0.23053863573986, 0.23053863573987)$ is the root of $-5 + 32c - 53c^2 + 39c^3 - 14c^4 + 2c^5 = 0$.
+
+Combining these short-cycle thresholds with an exact finite calculation of $3{,}843$ quadratic inequalities and a directed graph-power transfer construction, we obtain uniform thresholds $1.1582/m$ for all $m \ge 2$, $1.15/m$ for $m \ge 9$, and $1.136/m$ for $m \ge 40$. For $x = n/r$, this yields $g(G) \le \min\{\lceil 1.1582 x \rceil, \max\{40, \lceil 1.136 x \rceil\}\}$, strictly improving Shen's $\lfloor x \rfloor + 73$ for every $n/r < 461$. All polynomial isolations, $3{,}843$ quadratics, and the transfer constant are certified in exact arithmetic by `verify_extcomb.py`.
