@@ -33,6 +33,89 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "parking-polytopes-3param-magic",
+    "title": "Signed Pseudoforest Generating Functions and Unshifted Magic Positivity for Three-Parameter Parking-Function Polytopes",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T13:29:10.795937Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25293504",
+    "pdfUrl": "https://zenodo.org/records/25293504/files/parking-polytopes-3param-magic.pdf?download=1",
+    "domain": "math",
+    "impact": "flagship",
+    "summary": "Establishes an exact closed-form labelled-pseudoforest generating function for the magic transform M_n(y; a, b, c) = (1 - y)^n E_n(y / (1 - y)) of the three-parameter generalized parking-function polytope X_n(a, b, ..., b, c) (n >= 3, a, b >= 1, c >= 0), retaining the tree-component count m to cover arbitrary signed full-support weights w_n = c - b including the negative-weight regime 0 <= c < b (extending Hill-Luo-Trinh-Vindas-Melendez arXiv:2607.15503 for c = b and Schubr Zenodo 25136128 for c >= b). Combining reverse Lagrange extraction, a ten-step rational forest-ratio bootstrap, exact D = 3 Laurent certificates (19 residual pairs, 10 Abel-summation convex blocks, 2 boundary series), and two Vandermonde factorizations at r = 0, proves an unshifted full-support strengthening for all n >= 4: every monomial x^j z^k c^p with j + k + p <= i appears in [y^i] M_n(y; 1 + x, 1 + z, c) with strictly positive coefficient, giving strict magic positivity for all real a, b >= 1, c >= 0. Also proves the exact n = 3 classification (at c = 0, magic positive iff 18(a - 1) + 16(b - 1) >= 2, with 6 M_3(y; 1, 1, 0) = 6 - 2y + y^2), deduces strict ordinary Ehrhart positivity and strictly negative real-rootedness, ultra-log-concavity, and unimodality of h*(z) via self-contained proofs, and independently reproduces Edwin Chan's two dimension-14 counterexamples (aiXiv:2611.03093) outside the family.",
+    "short_description": "Proves a signed pseudoforest formula, unshifted full-support magic positivity, and h*-real-rootedness for 3-parameter parking-function polytopes for all n >= 4 and 0 <= c < b.",
+    "theorem": "For $X_n(a, b, \\dots, b, c)$ ($n \\ge 3$, $a, b \\ge 1$, $c \\ge 0$) with $A_m(y; w) = \\frac{1}{m!}\\prod_{j=1}^m (j(1 - y) + w y)$: (1) $M_n(y; a, b, c) = n! [Z^n]\\sqrt{1 - b y Z}\\,\\exp\\!\\bigl((n b + a - 1 - b/2) y Z + \\frac{b}{4} y(1 - y) Z^2\\bigr) \\sum_{m=0}^n \\frac{A_m(y; c - b)}{m!} Z^m (1 - b y Z / 2)^m$; (2) for every $n \\ge 4$ and $0 \\le i \\le n$, $[y^i] M_n(y; 1 + x, 1 + z, c)$ has strictly positive coefficient on every monomial $x^j z^k c^p$ with $j + k + p \\le i$ (and zero above), so $M_n$ is strictly magic positive for all real $a, b \\ge 1, c \\ge 0$; at $n = 3$, real $a, b, c \\ge 1$ give strict positivity except $(1, 1, 1)$, $a \\ge 2, b \\ge 1, c \\ge 0$ give strict positivity, and at $c = 0$ magic positivity holds iff $18(a - 1) + 16(b - 1) \\ge 2$ ($6 M_3(y; 1, 1, 0) = 6 - 2y + y^2$); and (3) for integral parameters in each magic-positive range, $[t^k] E_n(t) > 0$ for all $0 \\le k \\le n$ and $h^*(z)$ has only strictly negative real roots (hence is ultra-log-concave and unimodal).",
+    "claim_note": "Extends magic positivity and real-rootedness of generalized parking-function polytopes from the two-parameter case c = b (Hill-Luo-Trinh-Vindas-Melendez, arXiv:2607.15503) and the unsigned three-parameter range c >= b (Schubr, Zenodo 25136128) across the entire signed regime 0 <= c < b in all dimensions n >= 4, with unshifted full monomial support in (a - 1, b - 1, c) and exact n = 3 classification. Unrestricted magic positivity for arbitrary positive vectors b is false starting at n = 14 (Edwin Chan, aiXiv:2611.03093; Schubr, Zenodo 25136128), and both n = 14 counterexamples are independently reproduced by verify_parking3.py. Every finite rational bootstrap step, 53 direct pairs, 19 residual pairs, 10 convex blocks, 2 boundary series, 736 independent slice-interpolated monomials (n = 4..7), 83 lattice counts, and 85 exact Sturm real-rootedness tests (n <= 20) are verified without floats, true-divisions, or assert statements by verify_parking3.py (SHA-256 d3156ef8ceb6dea524b3514bbca9fe0b97037372b8c7462a54c6c19f5fcdb7e2), replayed under prlimit --as=235000000:235000000 in normal (4.61s, 24,224 KiB) and -O (4.29s, 24,332 KiB) modes with byte-identical output (SHA-256 da1496797278367c3067c99d558d4e2a7d199c145065fc8f33fb07c20645a530). Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent two-family adversarial auditing, exposition, and exact verification scripting. Every finite rational bootstrap step, D = 3 certificate, monomial interpolation check, Sturm test, and dimension-14 counterexample reproduction is certified without floating-point arithmetic by verify_parking3.py (0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/parking-polytopes-3param-magic",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2607.15503",
+    "sourceCredit": "C. Hill, A. Luo, V. Trinh, and A. R. Vindas-Melendez (arXiv:2607.15503, Jul 2026); S. Schubr (Zenodo 25136128, Dec 2026); E. Chan (aiXiv:2611.03093, Nov 2026); K. Abdelli (Zenodo 25154714, Dec 2026); F. Liu and W. Thawinrak (arXiv:2512.14199); F. Liu and Z. Zhang (arXiv:2607.03854); A. Postnikov (IMRN 2009, arXiv:math/0507163); P. Branden (TAMS 2006, arXiv:math/0403364); L. Ferroni and A. Higashitani (arXiv:2307.10852)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics",
+    "subject": "Ehrhart theory and algebraic combinatorics",
+    "importance_reason": "Resolves magic positivity, strict Ehrhart positivity, and h*-real-rootedness for three-parameter generalized parking-function polytopes across the entire signed full-support weight regime 0 <= c < b in all dimensions n >= 4 (beyond all nonnegative-weight frameworks), with an unshifted full-support monomial strengthening and sharp n = 3 classification.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Characterizing magic positivity and h*-real-rootedness for four-parameter or nonconstant-interior generalized parking-function polytopes (especially in dimensions n >= 14 where unrestricted magic positivity fails) remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "Ehrhart theory, parking-function polytopes, magic positivity, real-rootedness, pseudoforests, generalized permutohedra",
+    "references": [
+      {
+        "label": "Hill, Luo, Trinh, and Vindas-Melendez (Jul 2026), Lattice slices, Ehrhart polynomials, and magic positivity of generalized parking-function polytopes, arXiv:2607.15503",
+        "url": "https://arxiv.org/abs/2607.15503"
+      },
+      {
+        "label": "Schubr (12 Dec 2026), Magic positivity of generalized parking-function polytopes: the first failing dimension and a coordinate-simplex criterion, Zenodo 25136128",
+        "url": "https://doi.org/10.5281/zenodo.25136128"
+      },
+      {
+        "label": "Chan (Nov 2026), Counterexamples to magic positivity and Ehrhart positivity of generalized parking-function polytopes, aiXiv:2611.03093",
+        "url": "https://aixiv.online/abs/2611.03093"
+      },
+      {
+        "label": "Abdelli (Dec 2026), Magic positivity and real-rootedness of generalized b-parking-function polytopes in dimensions n <= 6, Zenodo 25154714",
+        "url": "https://doi.org/10.5281/zenodo.25154714"
+      },
+      {
+        "label": "Postnikov (IMRN 2009), Permutohedra, associahedra, and beyond, arXiv:math/0507163",
+        "url": "https://arxiv.org/abs/math/0507163"
+      },
+      {
+        "label": "Branden (TAMS 2006), On linear transformations preserving the Polya frequency property, arXiv:math/0403364",
+        "url": "https://arxiv.org/abs/math/0403364"
+      },
+      {
+        "label": "Ferroni and Higashitani (2024), Examples and counterexamples in Ehrhart theory, arXiv:2307.10852",
+        "url": "https://arxiv.org/abs/2307.10852"
+      },
+      {
+        "label": "Liu and Zhang (Jul 2026), Magic positivity for the Ehrhart polynomials of partial permutohedra, arXiv:2607.03854",
+        "url": "https://arxiv.org/abs/2607.03854"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25293504/files/parking-polytopes-3param-magic.pdf?download=1"
+      },
+      {
+        "label": "Source & Verifier Archive (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25293504/files/parking-polytopes-3param-magic-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/parking-polytopes-3param-magic"
+      },
+      {
+        "label": "Standalone Python Verifier",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/parking-polytopes-3param-magic/verify_parking3.py"
+      }
+    ],
+    "certificateSha256": "d3156ef8ceb6dea524b3514bbca9fe0b97037372b8c7462a54c6c19f5fcdb7e2"
+  },
+  {
     "slug": "mms4-22-27-additive",
     "title": "A 22/27 Maximin Share Guarantee for Four Additive Agents",
     "date": "2026-12-16",
