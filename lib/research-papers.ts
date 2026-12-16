@@ -33,6 +33,81 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "quantum-sdpi-kappa-alpha-threshold",
+    "title": "A Universal Tensorization Interval and Four-Level Counterexample for Fixed-Reference Quantum Chi-Square SDPI",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T14:28:47.730328Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25295620",
+    "pdfUrl": "https://zenodo.org/records/25295620/files/quantum-sdpi-kappa-alpha-threshold.pdf?download=1",
+    "domain": "physics",
+    "impact": "flagship",
+    "summary": "Resolves the central fixed-reference quantum chi-square strong data processing inequality (SDPI) tensorization dichotomy posed by Yu Cao (arXiv:2608.13204v2, Section 4) for the mean-alpha kernel family kappa_alpha(z) = (z^{-alpha} + z^{alpha - 1})/2 (0 <= alpha <= 1/2), proving 107667/1000000 < alpha_* <= 1/3 for the supremal failure parameter alpha_*. In arbitrary finite dimensions, an elementary harmonic-mean recovery identity P_alpha^2 / W = 2(P_alpha^{-1} + P_{3alpha - 1}^{-1})^{-1} paired with quadratic operator interpolation proves universal fixed-reference tensorization for all alpha in [1/3, 1/2] (proving the geometric kernel alpha = 1/2 of Cao and Lu is not unique), while a multi-site interpolation bound shows that any finite-product violation on (0, 1/3) already occurs on a subproduct of size strictly below (1 - alpha)/alpha (pairs suffice on [1/4, 1/3)). Conversely, an explicit four-to-three-dimensional channel violates tensorization throughout [0, 107667/1000000] (> 10x above Cao's 0.01 lower bound), certified across 157 exact dyadic rational intervals with uniform gap exceeding 10^{-14} and extending to unequal channels and all tensor powers. Also determines the exact sharp transition alpha_sep approx 0.076257 for spectral-ratio-separating channels (including diagonal-reference qubit amplitude damping), establishes two fixed-product-reference Bogoliubov-Kubo-Mori (BKM) tensorization theorems (including a convex-order and exponential quantile-transport proof covering multi-ratio output coherences and the four-level counterexample), and proves that optimizing over correlated references yields exact contraction 1 - 2^{-k} versus 1/2 for k half-erasure channels across every mean-alpha, BKM, and Wigner-Yanase kernel.",
+    "short_description": "Resolves the quantum chi-square SDPI tensorization dichotomy by proving 107667/1000000 < alpha_* <= 1/3 (universal tensorization on [1/3, 1/2], certified 4-level counterexample), plus multi-ratio BKM tensorization.",
+    "theorem": "For the fixed-reference mean-$\\alpha$ quantum chi-square contraction coefficient $\\eta_\\alpha(E, S)$ ($0 \\le \\alpha \\le 1/2$), the supremal failure parameter satisfies $107667/1000000 < \\alpha_* \\le 1/3$: (1) universal fixed-reference tensorization $\\eta_\\alpha(\\bigotimes_i E_i, \\bigotimes_i S_i) = \\max_i \\eta_\\alpha(E_i, S_i)$ holds for every $\\alpha \\in [1/3, 1/2]$ in arbitrary finite dimensions, and on $(0, 1/3)$ any violation already occurs on a subproduct of size $< (1-\\alpha)/\\alpha$; (2) an explicit $4 \\to 3$ CPTP map satisfies $\\eta_\\alpha(E^{\\otimes 2}, S^{\\otimes 2}) > \\eta_\\alpha(E, S) + 10^{-14}$ for all $\\alpha \\in [0, 107667/1000000]$ (extending to unequal pairs and all powers $k \\ge 2$); (3) for spectral-ratio-separating channels, tensorization holds iff $\\alpha \\in [\\alpha_{\\mathrm{sep}}, 1/2]$ ($\\alpha_{\\mathrm{sep}} \\approx 0.0762567$) and BKM tensorizes unconditionally; (4) fixed-product-reference BKM tensorization holds under output spectral-sector pullback orthogonality (covering the $4$-level channel); and (5) for $k$ half-erasure channels, $\\sup_{S > 0} \\eta_\\kappa(\\mathcal{E}^{\\otimes k}, S) = 1 - 2^{-k}$ versus $1/2$ on product states for every mean-$\\alpha$, BKM, and Wigner-Yanase kernel.",
+    "claim_note": "Resolves Yu Cao's (arXiv:2608.13204v2, Section 4) central qualitative dichotomy by proving universal fixed-reference tensorization across the entire nontrivial interval [1/3, 1/2] in arbitrary finite dimensions while pushing the certified failure lower bound more than 10x above Cao's 0.01 to 107667/1000000, leaving the exact threshold inside (107667/1000000, 1/3] and unrestricted general-channel fixed-reference BKM tensorization open. Transparently credits Gokhan Mergen (13-14 Dec 2026, Theorem 4) for prior failure of fixed-reference Wigner-Yanase tensorization (providing only an independent check not claimed as new). Every finite dyadic interval bound for the four-to-three-dimensional counterexample (157 intervals, max depth 26, uniform gap > 10^{-14}) and auxiliary checks are verified without floating-point arithmetic, true-divisions, or assert statements by verify_quantum_sdpi.py (171 lines, SHA-256 c1c107ba5e4a0aa104ce8e63c4cdb83c010650693c80d99ef46428a0baa32e9f), replayed under prlimit --as=235000000:235000000 in normal (0.37s, 12,380 KiB) and -O (0.39s, 12,412 KiB) modes with byte-identical output (SHA-256 02197f3eed61792f74d88aa27b7c23ab0f6f9c11e2e7ae644eee656ce95fbed6), corroborated by independent 15D full-matrix generalized-eigenvalue NumPy checks. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent two-family adversarial auditing, exposition, and exact verification scripting. Every finite dyadic interval inequality for the four-level counterexample and auxiliary rational check is certified without floating-point arithmetic by verify_quantum_sdpi.py (0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/quantum-sdpi-kappa-alpha-threshold",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2608.13204",
+    "sourceCredit": "Y. Cao (arXiv:2608.13204v2, 28 Oct 2026, Section 4); Y. Cao and J. Lu (arXiv:1904.06562v2, 2019); I. George and M. Tomamichel (arXiv:2505.15281v3, 2026); C. Hirche, C. Rouze, and D. Stilck Franca (Quantum 6, 2022, 862); C. Hirche, I. George, T. Nuradha, and M. M. Wilde (arXiv:2608.27171v1, 2026); G. Mergen (13-14 Dec 2026, Theorem 4)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "81 Quantum Theory",
+    "subject": "Quantum strong data processing inequalities, operator interpolation, and monotone metrics",
+    "importance_reason": "Resolves Yu Cao's (arXiv:2608.13204v2) central fixed-reference quantum chi-square SDPI dichotomy by proving universal tensorization holds across the full nontrivial interval [1/3, 1/2] in arbitrary finite dimensions via a new harmonic-mean recovery identity, while raising the certified failure lower bound more than 10x to 107667/1000000 and establishing multi-ratio fixed-reference BKM tensorization via convex-order and exponential quantile transport.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Determining the exact critical threshold alpha_* inside (107667/1000000, 1/3] (and whether the failure set is an interval [0, alpha_*)) and settling fixed-product-reference BKM tensorization for general channels violating output spectral-sector pullback orthogonality remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "quantum SDPI, contraction coefficient, tensorization, operator interpolation, BKM metric",
+    "references": [
+      {
+        "label": "Cao (28 Oct 2026), Counterexamples to the tensorization property of strong data processing inequalities for quantum divergences, arXiv:2608.13204v2",
+        "url": "https://arxiv.org/abs/2608.13204"
+      },
+      {
+        "label": "Cao and Lu (2019), Tensorization of the strong data processing inequality for quantum chi-square divergences, arXiv:1904.06562v2",
+        "url": "https://arxiv.org/abs/1904.06562"
+      },
+      {
+        "label": "George and Tomamichel (2026), A unified approach to quantum contraction and correlation coefficients, arXiv:2505.15281v3",
+        "url": "https://arxiv.org/abs/2505.15281"
+      },
+      {
+        "label": "Hirche, Rouze, and Stilck Franca (Quantum 6, 2022, 862), On contraction coefficients, partial orders and approximation of capacities for quantum channels",
+        "url": "https://doi.org/10.22331/q-2022-11-28-862"
+      },
+      {
+        "label": "Hirche, George, Nuradha, and Wilde (2026), Conditional contraction coefficients and their applications to quantum networks, arXiv:2608.27171v1",
+        "url": "https://arxiv.org/abs/2608.27171"
+      },
+      {
+        "label": "Mergen (13-14 Dec 2026), Product bounds, noncommutative repetition, and Petz chi-squared tensorization boundaries for quantum strong data-processing inequalities",
+        "url": "https://www.gokhanmergen.com/agentic-information-theory/papers/quantum-sdpi-product-boundaries.html"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25295620/files/quantum-sdpi-kappa-alpha-threshold.pdf?download=1"
+      },
+      {
+        "label": "Source & Verifier Archive (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25295620/files/quantum-sdpi-kappa-alpha-threshold-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/quantum-sdpi-kappa-alpha-threshold"
+      },
+      {
+        "label": "Standalone Python Verifier",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/quantum-sdpi-kappa-alpha-threshold/verify_quantum_sdpi.py"
+      }
+    ],
+    "certificateSha256": "c1c107ba5e4a0aa104ce8e63c4cdb83c010650693c80d99ef46428a0baa32e9f"
+  },
+  {
     "slug": "rainbow-cycle-number-27-10",
     "title": "A 27/10 Linear Bound on the Rainbow Cycle Number, Approximate EFX Charity, and Exact Small Path Degrees",
     "date": "2026-12-16",
