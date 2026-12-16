@@ -33,6 +33,81 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "max-nae-sat-gaps-moments",
+    "title": "Mixed MAX NAE-SAT: Basic SDP Integrality Gaps, Higher Gaussian Moment Non-Convexity, and Unconditional Rounding",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T15:19:33.334698Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25297424",
+    "pdfUrl": "https://zenodo.org/records/25297424/files/max-nae-sat-gaps-moments.pdf?download=1",
+    "domain": "cs",
+    "impact": "major",
+    "summary": "Advances mixed-arity MAX NAE-SAT and higher Gaussian moment analysis on three fronts relative to Brakensiek, Huang, Potechin, and Zwick (SIAM J. Comput. 2024; arXiv:2009.10677v2) and their Nov 2026 MAX 9-SAT hardness transfer (ECCC TR26-356; arXiv:2611.38240). First, matching absolute pair correlation across two clause arities cancels the quadratic term in their Gaussian rounding objective, and a self-contained Gaussian isoperimetric concentration lemma yields unconditional Basic SDP integrality gaps (and UG-hardness via Raghavendra's theorem) strictly below 83929/100000 for general weighted signed MAX NAE-{2,14}-SAT (slashing 0.87386 and 0.8734 by more than 0.034, ruling out 0.84 under UGC) and strictly below 87177/100000 for almost-satisfiable signed MAX NAE-{3,6}-SAT (slashing 3(sqrt(21)-4)/2 approx 0.8738635 by more than 0.00209). Second, settles Section 6's open convexity question for higher equicorrelated Gaussian moments F_{2l}(t) = E[(T_{sqrt(t)} f(Z))^{2l}] in the negative for every even exponent p = 2l >= 4, even for one-dimensional odd nondecreasing and strictly increasing bounded functions, with an explicit certified interior witness F_4''(1 - 2^(-8192)) < 0. Third, proves an unconditional randomized polynomial-time expected 0.86303-approximation for almost-satisfiable MAX NAE-{3,5}-SAT (V >= 1 - 10^(-6)) via outward rotation beta = 704/1000, conditional four-Gaussian interpolation, derivative pruning, and a 307,419-box exact integer certificate (ideal 86305/100000), alongside a partial unconditional 0.774 deletion guarantee for unrestricted MAX NAE-SAT.",
+    "short_description": "Proves MAX NAE-SAT SDP/UG gaps < 0.83929 (general) and < 0.87177 (almost-sat), disproves higher Gaussian moment convexity for all even p >= 4, and certifies 0.86303 rounding for NAE-{3,5}-SAT.",
+    "theorem": "For weighted signed mixed \\textup{MAX NAE-SAT}: (1) the Basic SDP integrality gap satisfies $\\inf V/B < 83929/100000$ for \\textup{MAX NAE-$\\{2,14\\}$-SAT} and $V/B < 87177/100000$ with $B \\to 1$ for \\textup{MAX NAE-$\\{3,6\\}$-SAT}, implying corresponding UG-hardness thresholds (ruling out $0.84$ for general weighted signed \\textup{MAX NAE-SAT} under UGC and $\\mathsf{P} \\neq \\mathsf{NP}$); (2) for every even integer $p \\ge 4$, there exists a bounded odd nondecreasing (and also strictly increasing) function $f \\in C^1(\\mathbb{R})$ such that $F_p(t) = \\mathbb{E}[(T_{\\sqrt{t}} f(Z))^p]$ is not convex on $[0, 1]$, with an explicit witness certifying $F_4''(1 - 2^{-8192}) < 0$; and (3) outward Gaussian rotation ($\\beta = 704/1000$) yields an unconditional randomized polynomial-time expected $0.86303$-approximation for almost-satisfiable \\textup{MAX NAE-$\\{3,5\\}$-SAT} ($V \\ge 1 - 10^{-6}$, ideal $86305/100000$), while singleton-cut deletion gives a partial unconditional $0.774$ ratio for unrestricted instances.",
+    "claim_note": "Strictly improves Brakensiek, Huang, Potechin, and Zwick's (SIAM J. Comput. 2024; arXiv:2009.10677v2) 0.8738635 Basic SDP integrality gap and UG-hardness bound to < 0.87177 for almost-satisfiable signed MAX NAE-{3,6}-SAT and slashes both 0.87386 and the Nov 2026 MAX 9-SAT transfer 0.8734 (ECCC TR26-356; arXiv:2611.38240) to < 0.83929 for general weighted signed MAX NAE-{2,14}-SAT (ruling out 0.84 under UGC). Completely disproves their Section 6 higher Gaussian moment convexity question for every even p = 2l >= 4 even for 1D odd monotone functions, and unconditionally certifies Zwick's 0.863 benchmark at 0.86303 for almost-satisfiable MAX NAE-{3,5}-SAT. Transparently notes that the new gaps use signed literals (not monotone/unsigned), that the partial general deletion algorithm (0.774) leaves an unconditional general algorithm above 0.7977 or 0.8279 open, and that the interval [0.8279, 0.83929) remains open for general weighted signed MAX NAE-SAT. All rational Taylor integrals, symbolic curvature identities, explicit p = 4 bounds, 307,419-box outward-rotation search, and arity 3..15 deletion certificates are verified without floating-point arithmetic, true-divisions, or asserts by verify_max_nae_sat.py (482 lines, SHA-256 1bf425039450fb74a21d740d93fdce4296e126020b337e024e4dded3a2d30391), replayed under prlimit --as=235000000:235000000 in normal (127.95s, 16,304 KiB) and -O (127.84s, 16,176 KiB) modes with byte-identical stdout (SHA-256 6bfa6fd28fdc33a20eaf8951600bf1e5ea3d6b43ce78f628c3c47abd2ac59f34), corroborated by independent SciPy quadrature, direct finite-difference curvature verification, and exhaustive/randomized interval checks. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent two-family adversarial auditing, exposition, and exact verification scripting. Every finite rational integral, curvature inequality, 307,419-box interval search, and deletion certificate is certified without floating-point arithmetic by verify_max_nae_sat.py (0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/max-nae-sat-gaps-moments",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2009.10677v2",
+    "sourceCredit": "J. Brakensiek, N. Huang, A. Potechin, and U. Zwick (SIAM J. Comput. 53, 2024, arXiv:2009.10677v2; ECCC TR26-356 / arXiv:2611.38240, Nov 2026); A. Avidor, I. Berkovitch, and U. Zwick (WAOA 2005); U. Zwick (STOC 1999); P. Raghavendra (STOC 2008); S. G. Bobkov (Ann. Probab. 1997); D. Bakry and M. Ledoux (Invent. Math. 1996)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "68 Computer Science / 60 Probability Theory",
+    "subject": "Approximation algorithms, semidefinite programming integrality gaps, and Gaussian isoperimetry",
+    "importance_reason": "Slashes the general weighted MAX NAE-SAT Basic SDP and UG-hardness upper bound by more than 0.034 down to < 0.83929 (ruling out 0.84 under UGC) and the almost-satisfiable bound from 0.87386 down to < 0.87177, completely disproves Brakensiek et al.'s Section 6 higher Gaussian moment convexity question for every even exponent p >= 4 even for 1D odd monotone functions, and proves an unconditional 0.86303-approximation for almost-satisfiable MAX NAE-{3,5}-SAT via a 307,419-box exact integer certificate.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Closing the remaining general weighted signed MAX NAE-SAT gap between Avidor-Berkovitch-Zwick's conjectured 0.8279 and our < 0.83929 UG-hardness bound (including finding an unconditional general algorithm above 0.7977 or 0.8279), extending the new gaps to monotone (unsigned) MAX NAE-SAT, and narrowing almost-satisfiable MAX NAE-SAT between 0.86303 (arity {3,5}) and < 0.87177 remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "MAX NAE-SAT, semidefinite programming, Unique Games Conjecture, Gaussian isoperimetry, higher Gaussian moments",
+    "references": [
+      {
+        "label": "Brakensiek, Huang, Potechin, and Zwick (SIAM J. Comput. 53, 2024, 1785-1835), On the mysteries of MAX NAE-SAT, arXiv:2009.10677v2",
+        "url": "https://arxiv.org/abs/2009.10677v2"
+      },
+      {
+        "label": "Brakensiek, Huang, Potechin, and Zwick (27 Nov 2026), No polynomial-time 7/8-approximation algorithm for MAX SAT, assuming UGC and P != NP, ECCC TR26-356 / arXiv:2611.38240",
+        "url": "https://arxiv.org/abs/2611.38240"
+      },
+      {
+        "label": "Avidor, Berkovitch, and Zwick (WAOA 2005, LNCS 3879, 27-40), Improved approximation algorithms for MAX NAE-SAT and MAX SAT",
+        "url": "https://doi.org/10.1007/11671411_3"
+      },
+      {
+        "label": "Raghavendra (STOC 2008, 245-254), Optimal algorithms and inapproximability results for every CSP?",
+        "url": "https://doi.org/10.1145/1374376.1374414"
+      },
+      {
+        "label": "Zwick (STOC 1999, 679-687), Outward rotations: a tool for rounding solutions of semidefinite programming relaxations",
+        "url": "https://doi.org/10.1145/301250.301431"
+      },
+      {
+        "label": "Bobkov (Ann. Probab. 25, 1997, 206-214), An isoperimetric inequality on the discrete cube, and an elementary proof of the isoperimetric inequality in Gauss space",
+        "url": "https://doi.org/10.1214/aop/1024404285"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25297424/files/max-nae-sat-gaps-moments.pdf?download=1"
+      },
+      {
+        "label": "Source & Verifier Archive (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25297424/files/max-nae-sat-gaps-moments-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/max-nae-sat-gaps-moments"
+      },
+      {
+        "label": "Standalone Python Verifier",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/max-nae-sat-gaps-moments/verify_max_nae_sat.py"
+      }
+    ],
+    "certificateSha256": "1bf425039450fb74a21d740d93fdce4296e126020b337e024e4dded3a2d30391"
+  },
+  {
     "slug": "superactivation-onset-thresholds",
     "title": "Finite-Blocklength Superactivation Thresholds: Routed Side Channels, Cloning Converses, and a Signed Qubit Code",
     "date": "2026-12-16",

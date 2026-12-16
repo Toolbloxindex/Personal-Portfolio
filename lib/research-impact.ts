@@ -121,6 +121,7 @@ export const MAJOR_SLUGS = new Set<string>([
   "xor-protocol-fourier-growth",
   "mms4-22-27-additive",
   "rainbow-cycle-number-27-10",
+  "max-nae-sat-gaps-moments",
 ]);
 
 /**
