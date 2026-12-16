@@ -68,6 +68,7 @@ export const SELECTED_HIGHLIGHT_ORDER = [
   // Dec 15-16 Selected Highlights
   "evo-moran-db-weak-selection",
   "stationary-general-graph-ocrs",
+  "caccetta-haggkvist-triangles-033837",
 ] as const;
 
 export const SELECTED_HIGHLIGHT_SLUGS = new Set<string>(SELECTED_HIGHLIGHT_ORDER);
@@ -102,6 +103,7 @@ export const MAJOR_SLUGS = new Set<string>([
   // Dec 15-16 Selected Highlights
   "evo-moran-db-weak-selection",
   "stationary-general-graph-ocrs",
+  "caccetta-haggkvist-triangles-033837",
 ]);
 
 /**

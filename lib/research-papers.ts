@@ -33,6 +33,69 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "caccetta-haggkvist-triangles-033837",
+    "title": "Directed Triangles Below 0.33837, Short Directed Cycles, and Minimum-Outdegree Second Neighborhoods",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T00:36:36.756952Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25261975",
+    "pdfUrl": "https://zenodo.org/records/25261975/files/caccetta-haggkvist-triangles-033837.pdf?download=1",
+    "domain": "math",
+    "impact": "major",
+    "selectedHighlight": true,
+    "summary": "Proves that every finite simple loopless directed graph on n vertices with no directed cycle of length at most 3 satisfies delta^+(G)/n < 33837/100000 = 0.33837, beating both Hladky-Kral'-Norin (0.3465) and Xiang's order-6 flag-algebra certificate (0.3385) via an elementary Farkas-duality weighted missing-pair inequality and 43 Bareiss-certified integer Gram blocks; tightens short-cycle thresholds to 0.282521 (m=4), 0.22957 (m=5), 0.18662 (m=6), 0.163652 (m=7), and 0.143652 (m=8) with uniform girth multiplier 1.14941; and determines exact minimum-outdegree second-neighborhood factors 1/2 and 1 - rho > 0.66163.",
+    "short_description": "Proves a directed-triangle Caccetta-Haggkvist threshold below 0.33837 via an elementary weighted missing-pair lemma and exact order-6 flag algebras, and lowers the uniform directed-girth multiplier to 1.14941.",
+    "theorem": "Let $G$ be a finite simple loopless digraph on $n$ vertices with minimum outdegree $r = \\delta^+(G)$ and let $\\rho$ be the supremum of $\\delta^+(H)/|V(H)|$ over finite triangle-free oriented graphs. (1) Every weighted triangle-free oriented graph with positive vertex weights $w$ and $d = \\min_i (Aw)_i$ satisfies the self-contained missing-pair inequality $d^2 \\le \\frac{\\rho}{1-\\rho}\\,w^\\top M w$. (2) Combining this inequality with exact sampling with replacement and $43$ Bareiss-certified order-$6$ flag-algebra Gram matrices proves $\\rho < 33837/100000 = 0.33837$, yielding $\\delta^+(G) < 0.33837(n - 1)$ for all $n > 1$ (improving Hladky-Kral'-Norin $0.3465$ and Xiang $0.3385$). (3) Out-ball expansion with indegree variance, internal-arc overlap excess, and nested step-$3$ bounds gives cycle thresholds $0.282521$ ($m=4$), $0.22957$ ($m=5$), $0.18662$ ($m=6$), $0.163652$ ($m=7$), and $0.143652$ ($m=8$), and uniform girth bound $g(G) \\le \\lceil 1.14941\\, n/r \\rceil$ across all $r > 0$ (and $1.136$ for $m \\ge 40$). (4) At prescribed minimum-outdegree vertices, the sharp universal second-neighborhood factor is $1/2$ for general oriented graphs and $1 - \\rho > 0.66163$ for triangle-free oriented graphs.",
+    "claim_note": "Self-contained proof of the Farkas-duality Missing-Pair Lemma, short-cycle out-ball reductions, and minimum-outdegree second-neighborhood theorems, coupled with standalone exact standard-library verifier verify_caccetta_triangle_seymour.py executing 181,529 exact integer/rational checks with 0 failures (43 Bareiss-certified Gram blocks, 242 quadratic cones, all 6,583 six-vertex classes / 4,168,935 labeled graphs, 3,842 ball steps; peak RSS 70,908 KiB under 235 MB RLIMIT_AS). Small-flag basis indexing adapted from Chucheng Xiang (Zenodo 24792731, CC BY 4.0). Two-family independently audited. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof discovery, independent two-family adversarial auditing, exposition, and exact verification scripting. Every finite matrix positivity check, six-vertex flag expansion, and rational ball-step inequality is independently verified with zero floating-point arithmetic by verify_caccetta_triangle_seymour.py (181,529 checks, 0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/caccetta-haggkvist-triangles-033837",
+    "source": "literature",
+    "source_url": "https://doi.org/10.1007/s00493-015-2662-5",
+    "sourceCredit": "L. Caccetta and R. Haggkvist (1978); J. Hladky, D. Kral', and S. Norin, Combinatorica 37 (2017), 49-76; C. Xiang, Zenodo 24792731 (2026, CC BY 4.0); R. Bourneuf, P. Charbit, S. Coulomb, and S. Thomasse, arXiv:2611.32872 (2026)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics",
+    "subject": "Extremal directed graph theory and flag algebras",
+    "importance_reason": "Breaks below both Hladky-Kral'-Norin's 0.3465 and Xiang's 0.3385 directed-triangle Caccetta-Haggkvist records to 0.33837 using an elementary Farkas-duality missing-pair inequality, and lowers the uniform directed-girth multiplier below 1.15 to 1.14941 alongside sharpened 4- and 5-cycle thresholds.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Closing the remaining gap from 0.33837 down to the conjectured Caccetta-Haggkvist threshold 1/3 for directed triangles and from 1.14941 down to 1 for the uniform directed-girth multiplier remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "Caccetta-Haggkvist conjecture, directed triangles, flag algebras, missing-pair inequality, directed girth, short directed cycles, Seymour second neighborhood conjecture",
+    "references": [
+      {
+        "label": "Caccetta and Haggkvist (1978), On minimal digraphs with given girth, Congr. Numer. 21, 181-187",
+        "url": "https://doi.org/10.1007/s00493-015-2662-5"
+      },
+      {
+        "label": "Hladky, Kral', and Norin (2017), Counting flags in triangle-free digraphs, Combinatorica 37(1), 49-76",
+        "url": "https://doi.org/10.1007/s00493-015-2662-5"
+      },
+      {
+        "label": "Xiang (2026), Improved out-degree density thresholds for the Caccetta-Haggkvist conjecture via exact-rational order-6 flag algebra certificates (CC BY 4.0)",
+        "url": "https://doi.org/10.5281/zenodo.24792731"
+      },
+      {
+        "label": "Correia (2026), Short directed cycles from expansion inside out-balls",
+        "url": "https://doi.org/10.5281/zenodo.25246853"
+      },
+      {
+        "label": "Bourneuf, Charbit, Coulomb, and Thomasse (2026), A short proof of Seymour's Second Neighborhood Conjecture",
+        "url": "https://arxiv.org/abs/2611.32872"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and exact flag-algebra verifier",
+        "url": "https://zenodo.org/records/25261975/files/caccetta-haggkvist-triangles-033837-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25261975/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
     "slug": "evo-moran-db-weak-selection",
     "title": "Selection and Absorption in the Death-Birth Moran Process",
     "date": "2026-12-16",
