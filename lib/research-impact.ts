@@ -78,6 +78,8 @@ export const SELECTED_HIGHLIGHT_ORDER = [
   "quantum-maxcut-qubit-06305",
   "inducibility-p4-p5-lower-bounds",
   "hardcore-zeros-polygons-18735",
+  "codegree-turan-k43-c53",
+  "qudit-qmc-entangled-asymptotics",
 ] as const;
 
 export const SELECTED_HIGHLIGHT_SLUGS = new Set<string>(SELECTED_HIGHLIGHT_ORDER);
@@ -122,6 +124,8 @@ export const MAJOR_SLUGS = new Set<string>([
   "quantum-maxcut-qubit-06305",
   "inducibility-p4-p5-lower-bounds",
   "hardcore-zeros-polygons-18735",
+  "codegree-turan-k43-c53",
+  "qudit-qmc-entangled-asymptotics",
 ]);
 
 /**

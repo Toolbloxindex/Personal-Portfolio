@@ -33,6 +33,126 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "qudit-qmc-entangled-asymptotics",
+    "title": "Path-Joined Invariant States and Short-Walk Partitions for SU(d) Quantum Max-Cut",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T04:31:46.257523Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25267686",
+    "pdfUrl": "https://zenodo.org/records/25267686/files/qudit-qmc-entangled-asymptotics.pdf?download=1",
+    "domain": "physics",
+    "impact": "major",
+    "selectedHighlight": true,
+    "summary": "Establishes substantially stronger finite-dimension and asymptotic polynomial-time approximation ratios for SU(d) Quantum Max-Cut (maximizing a nonnegative weighted sum of antisymmetric two-site projectors (I - S_ij)/2 on n qudits of local dimension d >= 3). Joining independent SU(d)-invariant path blocks via the normalized nonunitary positive filter (I - t S_ac)(rho_A x rho_D)(I - t S_ac)/Z at t = 1/2, paired with short-cycle subset-kernel witnesses and a high-edge rounding branch above threshold (d+2)/(d+3), yields deterministic general-graph ratios 633/940 > 0.67340 (d = 4, +0.01561), 6537/10315 > 0.63373 (d = 5, +0.01484), and 472427/776490 > 0.60841 (d = 6, +0.01266), deterministic explicit bipartite ratios 51/74 > 0.68918, 61/95 > 0.64210, and 19373/31590 > 0.61326, and improvements across 7 <= d <= 50. For large d, transferring the Caputo-Liggett-Richthammer octopus inequality to the sign-twisted permutation representation yields stationary short-walk loss bounds paired with capped-support height-sliced deterministic ticket partitioning, proving an asymptotic ratio of 1/2 + Omega((log log d)/(log d)) across general, triangle-free, and bipartite graphs and quadratically widening the surplus over prior Omega(((log log d)/(log d))^2) guarantees (plus a self-contained forward-backward Hilbert-martingale proof). For qutrits (d = 3), dual-endpoint commuting transverse rotations and high-edge P_4-free rounding prove deterministic explicit bipartite ratio 361/500 = 0.722 (+0.00771 over 5/7), randomized triangle-free 33697/50000 = 0.67394, and general 33683/50000 = 0.67366, alongside an exact limitation ruling out 0.677 under the current affine comparison.",
+    "short_description": "Raises deterministic SU(d) Quantum Max-Cut ratios to 0.67340, 0.63373, 0.60841 (d = 4..6) and 0.722 bipartite qutrits, and widens the large-d surplus to Omega((log log d)/log d).",
+    "theorem": "There exist polynomial-time algorithms for $\\mathrm{SU}(d)$ Quantum Max-Cut outputting succinct normalized state descriptions with exact classically computable pair energies attaining deterministic approximation ratios $633/940 > 0.67340$, $6537/10315 > 0.63373$, and $472427/776490 > 0.60841$ on general graphs for $d = 4, 5, 6$, deterministic explicit bipartite ratios $361/500 = 0.722$, $51/74 > 0.68918$, $61/95 > 0.64210$, and $19373/31590 > 0.61326$ for $d = 3, 4, 5, 6$, randomized qutrit ratios $33683/50000$ (general) and $33697/50000$ (triangle-free), and deterministic asymptotic ratio $\\alpha_d \\ge \\frac{1}{2} + \\Omega((\\log\\log d)/\\log d)$ as $d \\to \\infty$ across all three graph classes.",
+    "claim_note": "All fourteen finite verification suites (generator completeness through d = 6, exact qutrit word-space spectra including the 81-dimensional P_4 bound, Cartan and transverse commuting-circuit statevector checks, 64-subset local checks, stationary walk and octopus operator inequalities through 5 sites, alternating-ensemble filter gain checks at d = 4..6, fraction-free Schur elimination on all 325 height-3 qutrit blossom forms across 124 reduced graphs, short-cycle integer arrays and long-cycle residue inequalities, Machin pi and Hermite bounds, all 3,225 qutrit interval boxes plus the 0.677 affine limitation, exact metric enclosures, and walk power comparisons) are verified without floating-point arithmetic by verify_qudit_qmc.py (SHA-256 dd1e8a6c72edb68815dbc478a8222d77b0331cfa4d906459d5191ff78459702e), independently replayed under prlimit --as=235000000:235000000 (normal and -O) in 6.02s with 289,898 exact checks, 0 failures, and 21,344 KiB peak RSS. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent adversarial auditing, exposition, and exact verification scripting. Every finite algebraic identity, symmetric-group blossom form, cycle witness, interval-box certificate, metric enclosure, and walk power comparison is independently verified without floating-point arithmetic by verify_qudit_qmc.py (289,898 checks, 0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/qudit-qmc-entangled-asymptotics",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2309.10957",
+    "sourceCredit": "C. Carlson, Z. Jorquera, A. Kolla, S. Kordonowy, and S. Wayland (2023); I. Klep, T. Strekelj, and J. Volcic (Quantum 2026); P. Caputo, T. M. Liggett, and T. Richthammer (JAMS 2010); T. Correia (Zenodo 25260472, 2026)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "81 Quantum Theory",
+    "subject": "SU(d) Quantum Max-Cut, invariant quantum states, and short random-walk partitioning",
+    "importance_reason": "Raises deterministic SU(d) Quantum Max-Cut guarantees by +0.0126 to +0.0156 at d = 4, 5, 6 and to 0.722 on bipartite qutrits via nonunitary path-joining filters and high-edge rounding, and quadratically widens the large-d surplus from Omega(((log log d)/(log d))^2) to Omega((log log d)/(log d)) via the octopus inequality and correlated ticket partitions.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Achieving a substantial improvement above 0.674 for unrestricted and triangle-free qutrits, characterizing the unsupplemented level-2 star region in higher dimensions, exploiting simultaneous all-level commuting phases beyond two-level subspaces, and determining the tight large-d algorithmic ratio remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "Quantum Max-Cut, SU(d) Heisenberg model, SWAP operator, approximation algorithms, short random walks, octopus inequality, commuting circuits",
+    "references": [
+      {
+        "label": "Correia (2026), Weighted SWAP bounds and approximation algorithms for SU(d) Quantum Max-Cut, Zenodo 25260472",
+        "url": "https://doi.org/10.5281/zenodo.25260472"
+      },
+      {
+        "label": "Caputo, Liggett, and Richthammer (2010), Proof of Aldous' spectral gap conjecture, J. Amer. Math. Soc. 23",
+        "url": "https://arxiv.org/abs/0906.1238"
+      },
+      {
+        "label": "Klep, Strekelj, and Volcic (2026), Quantum Max d-Cut via qudit swap operators, Quantum 10, 2203",
+        "url": "https://arxiv.org/abs/2503.20942"
+      },
+      {
+        "label": "Carlson, Jorquera, Kolla, Kordonowy, and Wayland (2023), Approximation algorithms for Quantum Max-d-Cut",
+        "url": "https://arxiv.org/abs/2309.10957"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and standalone zero-float verifier",
+        "url": "https://zenodo.org/records/25267686/files/qudit-qmc-entangled-asymptotics-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25267686/files/metadata.json?download=1"
+      }
+    ],
+    "certificateSha256": "dd1e8a6c72edb68815dbc478a8222d77b0331cfa4d906459d5191ff78459702e"
+  },
+  {
+    "slug": "codegree-turan-k43-c53",
+    "title": "Seven-Vertex Codegree-Weighted Flag-Algebra Bounds for the Tetrahedron and Tight Five-Cycle",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T04:25:02.860668Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25267510",
+    "pdfUrl": "https://zenodo.org/records/25267510/files/codegree-turan-k43-c53.pdf?download=1",
+    "domain": "math",
+    "impact": "major",
+    "selectedHighlight": true,
+    "summary": "Establishes two exact, zero-float seven-vertex codegree-weighted flag-algebra upper bounds for the minimum-codegree Turan densities of the 3-uniform tetrahedron K_4^(3) and the tight 5-cycle C_5^(3). For the Czygrinow-Nagle conjecture gamma(K_4^(3)) = 1/2, proves 1/2 <= gamma(K_4^(3)) <= 4197828327025049 / 8178470552215120 = 0.5132779167... < 0.513278, closing 54.21% of the remaining gap from Balogh, Clemen, and Lidicky's 0.529 to 1/2 via 38 exact integer L^T D L positive semidefinite blocks (including 10 codegree-weighted blocks of type sizes 3, 4, 5) evaluated over all 1,295,600 unlabelled seven-vertex K_4^(3)-free 3-graphs (6,328,684,392 labelled graphs). For the tight 5-cycle C_5^(3) (conjectured 1/3), proves 1/3 <= gamma(C_5^(3)) <= 674050423146576 / 1859625033914899 = 0.3624657717... < 0.362466, closing 55.83% of the remaining gap from 0.3993 to 1/3 via 35 exact integer PSD blocks across all 497,783 unlabelled seven-vertex C_5^(3)-free 3-graphs (2,342,442,087 labelled graphs).",
+    "short_description": "Proves exact seven-vertex codegree Turan bounds gamma(K_4^(3)) < 0.513278 and gamma(C_5^(3)) < 0.362466, closing over 54% of the remaining gaps to 1/2 and 1/3.",
+    "theorem": "The minimum-codegree Tur\\'an densities of the $3$-uniform tetrahedron $K_4^{(3)}$ and tight $5$-cycle $C_5^{(3)}$ satisfy $\\frac{1}{2} \\le \\gamma(K_4^{(3)}) \\le \\frac{4197828327025049}{8178470552215120} < 0.513278$ and $\\frac{1}{3} \\le \\gamma(C_5^{(3)}) \\le \\frac{674050423146576}{1859625033914899} < 0.362466$.",
+    "claim_note": "Both seven-vertex codegree-weighted flag-algebra certificates (complete canonical enumeration and exact Burnside orbit-sum completeness across all 1,295,600 unlabelled K_4^(3)-free 3-graphs / 6,328,684,392 labelled graphs and 497,783 unlabelled C_5^(3)-free 3-graphs / 2,342,442,087 labelled graphs, exact integer L^T D L positive semidefinite verification of all 38 + 35 ordinary and codegree-weighted flag blocks, and exact rational quotient verification on every seven-vertex host graph) are independently verified with zero floating-point arithmetic by verify_codegree_k43.py (SHA-256 427f41de9d05369938db6128dc58ba9a4e016d31be6d549678c1ad108a2593e0), independently replayed under prlimit --as=235000000:235000000 (normal and -O) in 1m56s with 30,602,063 exact checks, 0 failures, and 164 MiB peak RSS, plus independent extremal host verification. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof discovery, independent two-family adversarial auditing, exposition, and exact verification scripting. Every canonical seven-vertex enumeration, Burnside orbit sum, integer L^T D L flag-algebra PSD block, and per-host codegree-weighted rational inequality is independently verified with zero floating-point arithmetic by verify_codegree_k43.py (30,602,063 checks, 0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/codegree-turan-k43-c53",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2103.00523",
+    "sourceCredit": "A. Czygrinow and B. Nagle (2001); D. Mubayi and Y. Zhao (2007); V. Falgas-Ravry, O. Pikhurko, E. Vaughan, and J. Volec (2015); J. Balogh, F. C. Clemen, and B. Lidicky (2022)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics",
+    "subject": "Extremal hypergraph theory, codegree Turan densities, and flag algebras",
+    "importance_reason": "Closes 54.21% of the remaining gap to the Czygrinow-Nagle conjecture gamma(K_4^(3)) = 1/2 (from 0.529 down to < 0.513278) and 55.83% of the remaining gap to gamma(C_5^(3)) = 1/3 (from 0.3993 down to < 0.362466) with zero-float exact seven-vertex codegree-weighted flag-algebra certificates.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Closing the remaining gaps 0.013278 for gamma(K_4^(3)) = 1/2 and 0.029133 for gamma(C_5^(3)) = 1/3 (potentially via higher-order flag relaxations, exact stability, or tournament-structure reductions) remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "codegree Turan density, hypergraph Turan problem, tetrahedron, tight five-cycle, flag algebras, computer-assisted proof",
+    "references": [
+      {
+        "label": "Czygrinow and Nagle (2001), A note on codegree problems for hypergraphs, Bull. Inst. Combin. Appl. 32",
+        "url": "https://www.combinatorics.org/"
+      },
+      {
+        "label": "Balogh, Clemen, and Lidicky (2022), Hypergraph Turan problems in l_2-norm and codegree Turan densities",
+        "url": "https://arxiv.org/abs/2103.00523"
+      },
+      {
+        "label": "Razborov (2007), Flag algebras, J. Symbolic Logic 72(4), 1239-1282",
+        "url": "https://doi.org/10.2178/jsl/1203350785"
+      },
+      {
+        "label": "Correia (2026), An exact seven-vertex upper bound below 0.557305 for Turan's tetrahedron problem, Zenodo 25262954",
+        "url": "https://doi.org/10.5281/zenodo.25262954"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and standalone zero-float verifier",
+        "url": "https://zenodo.org/records/25267510/files/codegree-turan-k43-c53-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25267510/files/metadata.json?download=1"
+      }
+    ],
+    "certificateSha256": "427f41de9d05369938db6128dc58ba9a4e016d31be6d549678c1ad108a2593e0"
+  },
+  {
     "slug": "hardcore-zeros-polygons-18735",
     "title": "Sharp Complex Zero-Free Regions and Finite Orbit Obstructions for the Bounded-Degree Hard-Core Model",
     "date": "2026-12-16",
