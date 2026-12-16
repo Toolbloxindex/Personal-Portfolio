@@ -33,6 +33,77 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "transposition-diamond-norm-133-200",
+    "title": "A Uniform 133/200 Transposition Bound for Trace-Annihilating Quantum Perturbations",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T13:55:30.968083Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25294622",
+    "pdfUrl": "https://zenodo.org/records/25294622/files/transposition-diamond-norm-133-200.pdf?download=1",
+    "domain": "physics",
+    "impact": "flagship",
+    "summary": "Proves the improved universal diamond-norm transposition submultiplicativity bound 2/pi <= alpha_*^ch <= alpha_*^HPTA <= 133/200 = 0.665 < 2/3 for all quantum channel differences id - T (T CPTP) and all Hermiticity-preserving trace-annihilating (HPTA) maps on M_d(C) (d >= 2), slashing Cha and Lee's 1/sqrt(2) (~0.70711, arXiv:2602.17748v3) and Zixuan He's sqrt(899/1800) (~0.70671, Zenodo 24666457) by more than 0.0417 and closing over 59.7% of the remaining gap to 2/pi. Combines an exact common-marginal matrix reduction, a sharp contraction-commutator partial-transpose bound ||[V, |q><p|]^Gamma||_1 <= 2 d c_d ||p|| ||q|| via the discrete Hilbert matrix (giving the exact unitary-channel constant c_d = d^{-1} cot(pi/(2d))), a Sylvester-Lyapunov optimal matching contraction V = U_P L(I) U_Q^* simultaneously maximizing leading-vector overlap and controlling cross terms by s/2, and exact rational Bernstein quartic certificates. Also determines the exact qubit constant alpha_2^ch = alpha_2^HPTA = 1/2, proves the qutrit bound alpha_3^HPTA <= 7/11 < 2/pi, sharpens dimensions d = 4, 5, 6 to 1299/2000, 131/200, and 329/500, enlarges the triangle-inequality transposition converse threshold to eps < 100/133 (transparently distinguished from the stronger eps < 1 Holevo-Werner converse), and improves negativity continuity for states sharing a marginal (with an explicit 1/sqrt(2) witness without a shared marginal).",
+    "short_description": "Proves the uniform transposition bound 2/pi <= alpha_*^ch <= alpha_*^HPTA <= 133/200 (closing > 59.7% of the gap to 2/pi), exact unitary constant cot(pi/(2d))/d, exact qubit 1/2, and qutrit 7/11 < 2/pi.",
+    "theorem": "For every dimension $d \\ge 2$ with $c_d = d^{-1}\\cot(\\pi / (2 d))$: (1) $c_d \\le \\alpha_d^{\\mathrm{ch}} \\le \\alpha_d^{\\mathrm{HPTA}} \\le 133/200$ and $2/\\pi \\le \\alpha_*^{\\mathrm{ch}} \\le \\alpha_*^{\\mathrm{HPTA}} \\le 133/200 = 0.665 < 2/3$; (2) restricted to unitary channels $T = \\mathrm{Ad}_U$, the exact constant is $c_d$; (3) $\\alpha_2^{\\mathrm{ch}} = \\alpha_2^{\\mathrm{HPTA}} = 1/2$, $\\alpha_3^{\\mathrm{HPTA}} \\le 7/11 < 2/\\pi$, $\\alpha_4^{\\mathrm{HPTA}} \\le 1299/2000$, $\\alpha_5^{\\mathrm{HPTA}} \\le 131/200$, and $\\alpha_6^{\\mathrm{HPTA}} \\le 329/500$; and (4) the triangle-inequality transposition converse holds for $\\varepsilon < 100/133$, while states $\\rho, \\sigma$ on $\\mathbb{C}^d \\otimes \\mathbb{C}^d$ sharing a marginal obey $\\|(\\rho - \\sigma)^\\Gamma\\|_1 \\le \\min\\{C d, \\sqrt{r/2}\\} \\|\\rho - \\sigma\\|_1$.",
+    "claim_note": "Strictly narrows the universal transposition diamond-norm submultiplicativity interval from [2/pi, sqrt(899/1800)] (Cha and Lee arXiv:2602.17748v3; Zixuan He Zenodo 24666457, Nov 30, 2026) to [2/pi, 133/200], closing over 59.7% of the remaining gap while leaving the exact universal constants alpha_*^ch and alpha_*^HPTA (and their possible separation) open inside [2/pi, 133/200]. Transparently notes that the asymptotic Holevo-Werner converse itself already holds for all eps < 1 (Muller-Hermes, Reeb, and Wolf, 2016), so Corollary 1.1 sharpens the triangle-inequality mechanism of Cha and Lee. All rational arctangent bounds for pi, 31 discrete Hilbert phase-eigenvector identities (d = 2..32), and 40-coefficient Bernstein quartic certificates are verified without floating-point arithmetic, true-divisions, or assert statements by verify_transposition_diamond.py (160 lines, SHA-256 5fead0869630f60ef1634546e9f34d17935b6a2845621ede2ff848bfe80c2718), replayed under prlimit --as=235000000:235000000 in normal (0.03s, 12,204 KiB) and -O (0.04s, 12,168 KiB) modes with byte-identical output (SHA-256 a463620057ca42140eaf476b13a8731849872e95fb9fdeda1806f66296b09abd), supplemented by 600 independent adversarial NumPy matrix tests (0 failures). Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent two-family adversarial auditing, exposition, and exact verification scripting. Every finite rational arctangent bound, discrete Hilbert eigenvector identity, and Bernstein quartic certificate is certified without floating-point arithmetic by verify_transposition_diamond.py (0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/transposition-diamond-norm-133-200",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2602.17748",
+    "sourceCredit": "H. Cha and J. Lee (arXiv:2602.17748v3, Sep 2026, Problem 1); Z. He (Zenodo 24666457, Nov 30, 2026); H.-C. Cheng and P.-C. Liu (arXiv:2606.06246, Jun 2026); A. S. Holevo and R. F. Werner (Phys. Rev. A 63, 2001); A. Muller-Hermes, D. Reeb, and M. M. Wolf (J. Math. Phys. 57, 2016); IQOQI Vienna Open Quantum Problem 37",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "81 Quantum Theory",
+    "subject": "Quantum information, diamond norms, and positive maps",
+    "importance_reason": "Closes over 59.7% of the remaining gap to 2/pi in Cha-Lee Problem 1 / IQOQI Problem 37 (pushing the universal transposition submultiplicativity constant from 1/sqrt(2) and sqrt(899/1800) down to 133/200 = 0.665) via a new Sylvester-Lyapunov optimal matching contraction and discrete Hilbert commutator bound, while settling exact unitary and qubit constants and proving qutrit < 7/11 < 2/pi.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Determining the exact universal constants alpha_*^ch and alpha_*^HPTA inside [2/pi, 133/200] (in particular whether alpha_*^ch = alpha_*^HPTA = 2/pi, and whether mixed parts can beat c_d in any finite dimension d >= 3) remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "quantum information, diamond norm, transposition map, partial transpose, trace-annihilating maps, Holevo-Werner converse, negativity",
+    "references": [
+      {
+        "label": "Cha and Lee (v3, Sep 2026), Refining transposition bounds from traceless quantum perturbations, arXiv:2602.17748",
+        "url": "https://arxiv.org/abs/2602.17748"
+      },
+      {
+        "label": "He (30 Nov 2026), A dimension-uniform gap for transposed channel perturbations, Zenodo 10.5281/zenodo.24666457",
+        "url": "https://doi.org/10.5281/zenodo.24666457"
+      },
+      {
+        "label": "Cheng and Liu (Jun 2026), Multiple quantum hypothesis testing: one-shot pairwise bounds and sharp asymptotics, arXiv:2606.06246",
+        "url": "https://arxiv.org/abs/2606.06246"
+      },
+      {
+        "label": "Holevo and Werner (Phys. Rev. A 63, 2001), Evaluating capacities of bosonic Gaussian channels, arXiv:quant-ph/9912067",
+        "url": "https://arxiv.org/abs/quant-ph/9912067"
+      },
+      {
+        "label": "Muller-Hermes, Reeb, and Wolf (J. Math. Phys. 57, 2016), Positivity of linear maps under tensor powers, arXiv:1502.05630",
+        "url": "https://arxiv.org/abs/1502.05630"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25294622/files/transposition-diamond-norm-133-200.pdf?download=1"
+      },
+      {
+        "label": "Source & Verifier Archive (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25294622/files/transposition-diamond-norm-133-200-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/transposition-diamond-norm-133-200"
+      },
+      {
+        "label": "Standalone Python Verifier",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/transposition-diamond-norm-133-200/verify_transposition_diamond.py"
+      }
+    ],
+    "certificateSha256": "5fead0869630f60ef1634546e9f34d17935b6a2845621ede2ff848bfe80c2718"
+  },
+  {
     "slug": "parking-polytopes-3param-magic",
     "title": "Signed Pseudoforest Generating Functions and Unshifted Magic Positivity for Three-Parameter Parking-Function Polytopes",
     "date": "2026-12-16",
