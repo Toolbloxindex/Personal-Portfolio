@@ -33,6 +33,73 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "moran-bd-temperature-adversarial-time",
+    "title": "Temperature Amplification, Worst Starting Sites, and Conditional Fixation Time in the Moran Birth-Death Process",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T11:48:53.436510Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25288343",
+    "pdfUrl": "https://zenodo.org/records/25288343/files/moran-bd-temperature-adversarial-time.pdf?download=1",
+    "domain": "biology",
+    "impact": "major",
+    "summary": "Resolves Open Problems 1, 2, and 3 from Josef Tkadlec's Ph.D. thesis (IST Austria, 2020, Section 1.5) and the conditional fixation-time lower-bound question of Tkadlec, Pavlogiannis, Chatterjee, and Nowak (Commun. Biol. 2, 2019) for the Moran Birth-death process at beneficial fitness r > 1 on strongly connected weighted directed graphs. First, via a reproductive-value product submartingale M(S) = prod_{i in S} (1 + (r - 1) v_i)^{-1}, proves min_i p({i}) <= q_N = rho_r(K_N) for every strongly connected weighted digraph (even with self-loops), with equality if and only if the graph is isothermal, ruling out adversarial every-node amplifiers. Second, via coalescing-branching intersection duality and a relative-entropy flux identity against nu(A) = (r - 1)^{|A|}, proves rho^{temp} <= rho^{unif} universally for all r > 1 (even with self-loops), with equality if and only if isothermal. Third, resolves loop-free temperature amplification positively: two copies of K_4 joined by a bridge give an unweighted, undirected, loop-free 8-vertex temperature amplifier on a unique fitness interval containing r = 3/2 (with a second 8-vertex unweighted witness); four is the minimum possible order even with arbitrary real directed weights, attained for every prescribed r > 1 by a symmetric 4-vertex path; and the limiting supremum over loop-free weighted (even symmetric) graphs equals r/(r + 1) pointwise for every r > 1. Fourth, proves a universal lower bound liminf tau_r^{unif}/(N log N) >= 2/r individual steps across all strongly connected weighted digraphs including arbitrarily strong suppressors and self-loops. Also separates loop-free K_N and looped K_N^o benchmarks via the 4-vertex diamond for all r > 1 and certifies exact all-fitness exclusions at N = 3 (all real weights), N = 4 (all 83 unweighted digraphs), and N = 5 (all 21 unweighted undirected graphs).",
+    "short_description": "Resolves Tkadlec (2020) Open Problems 1-3 (no adversarial amplifiers, uniform dominance, unweighted loop-free temperature amplifier & sharp r/(r+1) supremum) and proves universal (2/r) N log N conditional fixation time.",
+    "theorem": "For every strongly connected weighted digraph $W$ on $N \\ge 2$ vertices (allowing self-loops) and every $r > 1$: (1) $\\min_i p(\\{i\\}) \\le q_N = \\rho_r(K_N)$ and $\\rho^{\\mathrm{temp}} \\le \\rho^{\\mathrm{unif}}$, each with equality if and only if $W$ is isothermal; (2) loop-free temperature amplifiers exist in unweighted undirected graphs ($K_4 + K_4$ with a bridge on a unique interval containing $r = 3/2$), have minimum order $N = 4$ even over real directed weights (attained for every prescribed $r > 1$ by the symmetric 4-vertex path with conductances $(1 - t, t, 1 - t)$, $t = (r - 1)/(3r^2)$), and attain the sharp asymptotic supremum $\\lim_{N \\to \\infty} M_N(r) = r/(r + 1)$ even over symmetric conductances; and (3) $\\liminf_{N \\to \\infty} \\tau_r^{\\mathrm{unif}}/(N \\log N) \\ge 2/r$ across all strongly connected weighted digraphs including arbitrarily strong suppressors.",
+    "claim_note": "The universal theorems (Theorem 1(a)-(b), Theorem 2(c), and Theorem 3) are completely self-contained analytic proofs. Every finite exact linear solve (with unscaled integer zero-residual verification), Descartes sign-change interval certificate, bivariate path polynomial certificate, 5-variable order-3 determinant expansion, and exhaustive all-fitness small-graph exclusion is certified without floating-point arithmetic, true-divisions, or assert statements by verify_moran_amplifiers.py (517 lines; SHA-256 66cb7adb2180f524bfa2125b9e842e202c33881bea758dda0a0ccd4b2d64c28d), independently replayed under prlimit --as=235000000:235000000 in normal (4.12s, 19.5 MiB) and -O (4.59s, 19.6 MiB) modes with byte-identical output (SHA-256 4bda9bbe085f28c0f6f18370c49d9ad7da6f38b5b01956fa5915f940f4f56545), corroborated by independent un-lumped 254-state dense solves and 60 randomized weighted-digraph stress tests (half with self-loops). Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent two-family adversarial auditing, exposition, and exact verification scripting. Every finite linear solve, polynomial sign certificate, order-3 multivariate expansion, and small-graph exclusion is certified without floating-point arithmetic by verify_moran_amplifiers.py (0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/moran-bd-temperature-adversarial-time",
+    "source": "literature",
+    "source_url": "https://research-explorer.ista.ac.at/record/7196",
+    "sourceCredit": "J. Tkadlec (Ph.D. thesis, IST Austria 2020, Section 1.5, Open Problems 1-3); J. Tkadlec, A. Pavlogiannis, K. Chatterjee, and M. A. Nowak (Commun. Biol. 2, 2019); A. Pavlogiannis, J. Tkadlec, K. Chatterjee, and M. A. Nowak (Commun. Biol. 1, 2018, arXiv:1802.02509); B. Adlam, K. Chatterjee, and M. A. Nowak (Proc. R. Soc. A 471, 2015); E. Lieberman, C. Hauert, and M. A. Nowak (Nature 433, 2005)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "exact_computation",
+    "subject_area": "92 Biology and other natural sciences",
+    "subject": "Evolutionary graph theory and Birth-death Moran dynamics",
+    "importance_reason": "Completely resolves Tkadlec (2020) Open Problems 1, 2, and 3 (impossibility of adversarial every-node amplifiers, universal uniform dominance over temperature placement, unweighted 8-vertex and minimum-order 4-vertex loop-free temperature amplifiers, and sharp r/(r+1) asymptotic supremum) plus the universal (2/r) N log N conditional fixation-time lower bound across all strongly connected weighted digraphs.",
+    "scope": "full",
+    "status_before": "open_problem",
+    "remainsOpen": "Tkadlec Open Problems 1, 2, and 3 and the conditional fixation-time lower bound (Problem C2) are completely resolved. Two problems remain open: whether any loop-free graph (weighted or unweighted, N >= 4) simultaneously satisfies rho^{unif}(G) > q_N and tau^{unif}(G) < tau(K_N) against loop-free K_N, and determining the asymptotic supremum of rho^{temp} restricted to unweighted loop-free graphs.",
+    "proofSource": "paper.tex",
+    "keywords": "evolutionary graph theory, Moran Birth-death process, temperature initialization, adversarial amplifiers, conditional fixation time, coalescing-branching duality, Tkadlec open problems",
+    "references": [
+      {
+        "label": "Tkadlec (2020), Evolutionary dynamics on graphs, Ph.D. thesis, IST Austria (Open Problems 1-3)",
+        "url": "https://research-explorer.ista.ac.at/record/7196"
+      },
+      {
+        "label": "Tkadlec, Pavlogiannis, Chatterjee, and Nowak (Commun. Biol. 2019), Population structure determines the tradeoff between fixation probability and fixation time",
+        "url": "https://doi.org/10.1038/s42003-019-0373-y"
+      },
+      {
+        "label": "Pavlogiannis, Tkadlec, Chatterjee, and Nowak (Commun. Biol. 2018), Construction of arbitrarily strong amplifiers of natural selection using evolutionary graph theory, arXiv:1802.02509",
+        "url": "https://arxiv.org/abs/1802.02509"
+      },
+      {
+        "label": "Adlam, Chatterjee, and Nowak (Proc. R. Soc. A 2015), Amplifiers of selection",
+        "url": "https://doi.org/10.1098/rspa.2015.0114"
+      },
+      {
+        "label": "Lieberman, Hauert, and Nowak (Nature 2005), Evolutionary dynamics on graphs",
+        "url": "https://doi.org/10.1038/nature03204"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25288343/files/moran-bd-temperature-adversarial-time.pdf?download=1"
+      },
+      {
+        "label": "Sources & Verifier Archive (Zenodo)",
+        "url": "https://zenodo.org/records/25288343/files/moran-bd-temperature-adversarial-time-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/moran-bd-temperature-adversarial-time"
+      }
+    ],
+    "certificateSha256": "66cb7adb2180f524bfa2125b9e842e202c33881bea758dda0a0ccd4b2d64c28d"
+  },
+  {
     "slug": "positive-p-energy-path-minimality",
     "title": "Path-Minimality of Positive Adjacency Energy for All Connected Graphs and All Real Exponents at Least Two",
     "date": "2026-12-16",
