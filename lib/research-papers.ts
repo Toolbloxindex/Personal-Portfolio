@@ -33,6 +33,126 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "max-bisection-08781",
+    "title": "A Certified 0.8781 Approximation Algorithm for Weighted Max-Bisection via Zero-Sum Nonlinear Bias Interpolation",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T05:31:36.365580Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25270356",
+    "pdfUrl": "https://zenodo.org/records/25270356/files/max-bisection-08781.pdf?download=1",
+    "domain": "cs",
+    "impact": "major",
+    "selectedHighlight": true,
+    "summary": "Establishes a randomized polynomial-time approximation algorithm for weighted Max-Bisection achieving expected cut weight at least (8781/10000) OPT = 0.8781 OPT on every finite undirected even-order graph with nonnegative edge weights. This breaks the thirteen-year-old 0.8776 record of Austrin, Benabbas, and Georgiou (SODA 2013 / TALG 2016) by +0.0005, closing more than 51.69% of the remaining gap to the Goemans-Williamson constant alpha_GW approx 0.8785672 while respecting the Brakensiek-Huang-Potechin-Zwick (SODA 2026) decorrelated basic-SDP integrality gap below 0.87853. A single instance-wide interpolation parameter lambda in [0, 1] mixes two asymmetric piecewise-linear bias maps F(u) = (399/500) u + h(u) and -F(-u) so that the rounded Gaussian means sum to zero identically; using one common lambda makes disagreement probability concave in lambda for nonpositive correlations (reducing that regime to endpoints across 2,825 certified boxes), while nonnegative opposite-sign correlations are certified via log-concavity of exp(-a(z)^2/2) and quadratic Bernstein envelopes (17,373 certified boxes), all independently replayed in unscaled exact Fraction arithmetic at pointwise edge factor 1756201/2000000 = 0.8781005. Also includes a self-contained polynomial-time rational Sherali-Adams/PSD conditioning solver, deterministic minimum-crossing-degree repair, a finite-random-bits dyadic implementation, and an Ornstein-Uhlenbeck Borell semigroup proof showing no common-linear-mean mixture can achieve 0.87385.",
+    "short_description": "Breaks the 13-year-old 0.8776 Max-Bisection approximation record at 0.8781 via zero-sum nonlinear bias interpolation, closing over 51.69% of the gap to Goemans-Williamson.",
+    "theorem": "For every finite undirected even-order graph $G = (V, E)$ with nonnegative rational edge weights, there is a randomized polynomial-time algorithm outputting an exact bisection of expected cut weight at least $(8781/10000)\\,\\mathrm{OPT} = 0.8781\\,\\mathrm{OPT}$ (via simultaneous pointwise edge factor $A = 1756201/2000000 = 0.8781005$ over all feasible triples and all $\\lambda \\in [0, 1]$). Conversely, no mixture of local Gaussian rounding schemes enforcing common linear conditional means $\\mathbb{E}[Y_i] = c' x_i$ can guarantee a uniform per-configuration ratio of $0.87385$.",
+    "claim_note": "All 17,373 positive correlation leaves and 2,825 negative correlation leaves (independently replayed in unscaled exact Fraction arithmetic), Hermite-series error radii up to order 340, Goemans-Williamson critical angle and constant enclosures, 64-panel Plackett quadrature cross-checks, tight-configuration upper check (< 0.878103), and common-linear-mean obstruction (< 0.87385) are independently verified without floating-point arithmetic by verify_max_bisection.py (SHA-256 71f8cfc567d741f20965c0a8c85d3523510f9d894dd6a4322df1fc154225bcd7), independently replayed under prlimit --as=235000000:235000000 (normal and -O) in 3.72s with 165,381 exact checks, 0 failures, and 17.0 MiB peak RSS, plus an independent 20,000-triple numerical stress test (minimum observed ratio 0.878102565). Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent adversarial auditing, exposition, and exact verification scripting. Every bivariate Gaussian box certificate, unscaled rational leaf replay, Hermite error radius, Goemans-Williamson angle enclosure, Plackett quadrature cross-check, and linear-mean obstruction is independently verified without floating-point arithmetic by verify_max_bisection.py (165,381 checks, 0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/max-bisection-08781",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/1205.0458",
+    "sourceCredit": "P. Raghavendra and N. Tan (SODA 2012); P. Austrin, S. Benabbas, and K. Georgiou (SODA 2013 / TALG 2016); J. Brakensiek, N. Huang, A. Potechin, and U. Zwick (SODA 2026)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "68 Computer Science",
+    "subject": "Semidefinite programming approximation algorithms for weighted Max-Bisection",
+    "importance_reason": "Breaks the thirteen-year-old Austrin-Benabbas-Georgiou (0.8776) weighted Max-Bisection approximation record at 0.8781 via a single graph-wide zero-sum nonlinear bias interpolation parameter, closing more than half (51.69%) of the remaining gap to Goemans-Williamson.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Closing the remaining gap between 0.8781 and the SODA 2026 decorrelated basic-SDP ceiling 0.87853 (and determining whether higher hierarchy levels can reach Goemans-Williamson alpha_GW approx 0.8785672 or whether Max-Bisection is strictly harder than Max-Cut under UGC) remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "Max-Bisection, semidefinite programming, global correlation rounding, Gaussian threshold rounding, Borell noise stability, exact rational verification",
+    "references": [
+      {
+        "label": "Austrin, Benabbas, and Georgiou (2016), Better balance by being biased: a 0.8776-approximation for Max Bisection, ACM Trans. Algorithms 13(1)",
+        "url": "https://arxiv.org/abs/1205.0458"
+      },
+      {
+        "label": "Brakensiek, Huang, Potechin, and Zwick (SODA 2026), On the integrality gap of Max-Bisection, arXiv:2512.04951",
+        "url": "https://arxiv.org/abs/2512.04951"
+      },
+      {
+        "label": "Raghavendra and Tan (SODA 2012), Approximating CSPs with global cardinality constraints using SDP hierarchies",
+        "url": "https://arxiv.org/abs/1110.1064"
+      },
+      {
+        "label": "Goemans and Williamson (JACM 1995), Improved approximation algorithms for maximum cut and satisfiability problems using semidefinite programming",
+        "url": "https://doi.org/10.1145/227683.227684"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and standalone zero-float verifier",
+        "url": "https://zenodo.org/records/25270356/files/max-bisection-08781-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25270356/files/metadata.json?download=1"
+      }
+    ],
+    "certificateSha256": "71f8cfc567d741f20965c0a8c85d3523510f9d894dd6a4322df1fc154225bcd7"
+  },
+  {
+    "slug": "prophet-secretary-0708",
+    "title": "A Certified 0.708 Competitive Ratio for the Prophet Secretary Problem via Coupled Arrival-Time Clocks",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T05:31:03.127978Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25270329",
+    "pdfUrl": "https://zenodo.org/records/25270329/files/prophet-secretary-0708.pdf?download=1",
+    "domain": "cs",
+    "impact": "major",
+    "selectedHighlight": true,
+    "summary": "Proves that the universal competitive ratio C_PS of the Prophet Secretary problem satisfies C_PS >= 177/250 = 0.708: for every finite collection of independent nonnegative random variables X_1, ..., X_n with arbitrary known distributions (allowing atoms, ties, and non-vanishing winning probabilities) arriving in uniformly random order with identities revealed upon arrival, the optimal online stopping reward is at least (177/250) E[max_i X_i]. This advances the prior general lower bound (0.7000149, Li, 13 December 2026) by +0.0079851, closing more than 35% of the remaining gap to the upper bound 0.722637. For finite supports, a coupled backward arrival-time clock system selects each item i conditional on every supported value v with probability exactly (177/250) Pr(i wins offline | X_i = v), avoiding Poisson approximations altogether. Combining an exact offline-win measure identity with a single-item schedule response bootstrap and a complete integer box cover (312 empty, 76 direct, 71 longest-path DAG potential leaves) over concave aggregate curves certifies total clock length T <= 0.999731 < 1. Also provides independent zero-float certificates enclosing the recent 250,001-item upper-bound instance in (0.7226367132, 0.7226367133), the classical i.i.d. Hill-Kertz constant Gamma_* in (0.74544033, 0.74544034), and the Correa-Saona-Ziliotto two-test blind optimum B_* in (0.675006, 0.675007).",
+    "short_description": "Proves a universal 177/250 = 0.708 Prophet Secretary competitive ratio for arbitrary distributions via coupled arrival-time clocks, closing over 35% of the gap to 0.722637.",
+    "theorem": "For every $n \\ge 1$ and all independent nonnegative random variables $X_1, \\dots, X_n$ with $0 < \\mathbb{E}[\\max_i X_i] < \\infty$ arriving in uniformly random order, the optimal Prophet Secretary reward satisfies $R(X_1, \\dots, X_n) \\ge (177/250)\\,\\mathbb{E}[\\max_i X_i]$, so $C_{\\mathrm{PS}} \\ge 0.708$. On finite supports, coupled arrival-time clocks select each item $i$ conditional on every supported value $v$ with probability exactly $(177/250)\\,\\Pr(i\\text{ wins offline} \\mid X_i = v)$.",
+    "claim_note": "All concave-envelope enclosures, nine-term moment recurrences, longest-path integer DAG potentials across the complete box cover (312 empty, 76 direct, 71 potential, 19 refined; max clock bound 1274056706697150694841636611/1274400000000000000000000000 < 1), exact small-instance finite DP cross-checks, monotone outward-rounded DP enclosures of the 250,001-item upper-bound instance in (0.7226367132, 0.7226367133), and outward-rounded Simpson quadratures for Gamma_* in (0.74544033, 0.74544034) and blind B_* in (0.675006, 0.675007) are independently verified without floating-point arithmetic by verify_prophet_bounds.py (SHA-256 d3dfe592382afc5fe50525cf5a8eda41ef48ccacd759ad93c05907ad84313851), independently replayed under prlimit --as=235000000:235000000 (normal and -O) in 33.54s with 6,639,788 exact checks, 0 failures, and 25.9 MiB peak RSS, plus independent Picard-iteration fixed-point tests on discrete instances with atoms, ties, and rare jackpots. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent adversarial auditing, exposition, and exact verification scripting. Every concave envelope, longest-path DAG potential, finite-instance DP enclosure, Simpson quadrature, and exact small-instance cross-check is independently verified without floating-point arithmetic by verify_prophet_bounds.py (6,639,788 checks, 0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/prophet-secretary-0708",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2611.40741",
+    "sourceCredit": "H. Esfandiari, M. Hajiaghayi, V. Liaghat, and M. Monemizadeh (SIAM J. Discrete Math. 2017); J. Correa, R. Saona, and B. Ziliotto (Math. Program. 2021); Y. Chen, Z. Huang, E. Li, and Z. G. Tang (SODA 2025); D. Li (arXiv:2611.40741v2, Dec 2026)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "68 Computer Science / 60 Probability Theory",
+    "subject": "Prophet Secretary problem and random-order optimal stopping",
+    "importance_reason": "Pushes the universal Prophet Secretary competitive ratio for arbitrary independent distributions from 0.7000149 to 177/250 = 0.708 (+0.0079851, closing 35.3% of the remaining gap to 0.722637) via coupled backward arrival-time clocks with exact value-conditional selection probabilities.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Closing the remaining gap [0.708, 0.722637) for the universal Prophet Secretary competitive ratio and constructing polynomial-time algorithms matching 0.708 on large arbitrary instances remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "prophet secretary problem, prophet inequality, optimal stopping, random arrival order, online algorithms, exact rational verification",
+    "references": [
+      {
+        "label": "Li (Dec 2026), Breaking 0.70 in prophet secretary using only the mean, arXiv:2611.40741v2",
+        "url": "https://arxiv.org/abs/2611.40741"
+      },
+      {
+        "label": "Chen, Huang, Li, and Tang (SODA 2025), Prophet secretary beyond 0.688, arXiv:2411.01191",
+        "url": "https://arxiv.org/abs/2411.01191"
+      },
+      {
+        "label": "Correa, Saona, and Ziliotto (Math. Program. 2021), Prophet secretary through blind strategies",
+        "url": "https://doi.org/10.1007/s10107-020-01551-9"
+      },
+      {
+        "label": "Evidence Press (Dec 2026), Prophet secretary upper bound, Zenodo 10.5281/zenodo.25213527",
+        "url": "https://doi.org/10.5281/zenodo.25213527"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and standalone zero-float verifier",
+        "url": "https://zenodo.org/records/25270329/files/prophet-secretary-0708-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25270329/files/metadata.json?download=1"
+      }
+    ],
+    "certificateSha256": "d3dfe592382afc5fe50525cf5a8eda41ef48ccacd759ad93c05907ad84313851"
+  },
+  {
     "slug": "potts-list-coloring-zeros-1607",
     "title": "Zero-Free Tubes for List Antiferromagnetic Potts Models Beyond 1.607 Delta and 1.42 Delta via the First-Matching-Neighbor Identity",
     "date": "2026-12-16",
