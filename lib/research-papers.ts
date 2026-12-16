@@ -33,6 +33,69 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "turan-tetrahedron-0557305",
+    "title": "An Exact Seven-Vertex Upper Bound Below 0.557305 for Turán's Tetrahedron Problem",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T01:09:38.820665Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25262954",
+    "pdfUrl": "https://zenodo.org/records/25262954/files/turan-tetrahedron-0557305.pdf?download=1",
+    "domain": "math",
+    "impact": "major",
+    "selectedHighlight": true,
+    "summary": "Proves the exact rational upper bound pi(K_4^(3)) <= 13712639322115603/24605275456776000 < 0.557305 for Turan's 1941 tetrahedron problem (and for the Lagrangian of every finite K_4^(3)-free 3-graph), strictly improving Razborov (0.561666), Baber (0.5615), Jeong et al. (0.557789), Lidicky and Volec (0.557522), and the 0.55733 private-communication benchmark via exact sampling with replacement on seven slots, 26 explicit integer Gram factor blocks (2,431 columns), and a signed Lagrangian degree-stationarity identity certified across all 1,295,600 seven-vertex K_4^(3)-free classes (6,328,684,392 labelled graphs).",
+    "short_description": "Proves an exact rational upper bound below 0.557305 for Turan's tetrahedron density using seven-vertex integer Gram factors and a signed Lagrangian degree-stationarity identity.",
+    "theorem": "Let $K_4^{(3)}$ be the complete $3$-uniform hypergraph on four vertices. Then its ordinary Tur\\'an density satisfies $\\frac{5}{9} \\le \\pi(K_4^{(3)}) \\le B := \\frac{13712639322115603}{24605275456776000} < 0.557305$, and the same upper bound $B$ holds for the edge probability under three independent draws from any probability distribution on the vertex set of a finite $K_4^{(3)}$-free $3$-graph (with repeated vertices counted as nonedges). The certificate combines $26$ explicit integer Gram factor blocks ($15{,}527$ flag coordinates, $2{,}431$ columns, $1{,}491{,}675$ scalar entries) across one-, three-, and five-root seven-slot flag products with a signed five-vertex distinguished-vertex Lagrangian degree-stationarity functional, verified exhaustively over all $1{,}295{,}600$ seven-vertex $K_4^{(3)}$-free isomorphism classes ($6{,}328{,}684{,}392$ labelled graphs).",
+    "claim_note": "Self-contained proofs of collision-free seven-slot sampling, Lagrangian degree stationarity, exact Gram factor nonnegativity, signed slope division, and the 5/9 and 2/7 lower constructions, coupled with standalone zero-float exact Python verifier verify_turan_3graph.py (SHA-256 c4e2dc052ed164534e452db3b2f7a31483b38b657ed83ee34eed92f75f51dec1) independently replayed in 109.2s with exit code 0, zero failures, and peak RSS 147,660 KiB under 235 MB RLIMIT_AS (all 1,295,600 seven-vertex classes, exact labelled double count 6,328,684,392, 88 independent S_7 permutation expansions, full-stream SHA-256 27c18f23cba4b10f409f60cff0a7265079cf5e1de21c4720153f677dfe0da817). Numerical optimization started from Lidicky and Volec's public K_4 certificate (arXiv:2610.33850) combined with Jeong et al.'s degree-stationarity method (arXiv:2609.27495v2). Two-family independently audited. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with certificate optimization, independent two-family adversarial auditing, exposition, and exact verification scripting. Every finite graph enumeration, exact integer Gram factorization, signed degree identity, and rational bound is independently verified without floating-point arithmetic by verify_turan_3graph.py (1,295,600 classes, 88 independent S_7 cross-checks, zero failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/turan-tetrahedron-0557305",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2610.33850",
+    "sourceCredit": "P. Turan (1941); A. A. Razborov, SIAM J. Discrete Math. 24 (2010), 946-963; G. Jeong, S. Park, D. Im, H. Lee, and S. Yang, arXiv:2609.27495v2 (2026); B. Lidicky and J. Volec, arXiv:2610.33850 (2026)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics",
+    "subject": "Extremal hypergraph theory and flag algebras",
+    "importance_reason": "Establishes a new exact-rational upper bound below 0.557305 for Paul Turan's 1941 tetrahedron conjecture, strictly improving Razborov (0.561666), Jeong et al. (0.557789), Lidicky and Volec (0.557522), and the 0.55733 private benchmark via integer Gram factors and a signed Lagrangian degree-stationarity identity.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Closing the remaining gap from 0.55730485 down to Turan's conjectured value 5/9 = 0.555555... for K_4^(3) remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "Turan density, tetrahedron hypergraph, 3-uniform hypergraphs, flag algebras, degree stationarity, exact integer certificates, extremal combinatorics",
+    "references": [
+      {
+        "label": "Turan (1941), On an extremal problem in graph theory, Mat. Fiz. Lapok 48, 436-452",
+        "url": "https://arxiv.org/abs/2610.33850"
+      },
+      {
+        "label": "Razborov (2010), On 3-hypergraphs with forbidden 4-vertex configurations, SIAM J. Discrete Math. 24, 946-963",
+        "url": "https://arxiv.org/abs/2610.33850"
+      },
+      {
+        "label": "Jeong, Park, Im, Lee, and Yang (2026), A new upper bound for the Turan density of the tetrahedron",
+        "url": "https://arxiv.org/abs/2609.27495v2"
+      },
+      {
+        "label": "Lidicky and Volec (2026), Solving large SDPs from flag algebra problems",
+        "url": "https://arxiv.org/abs/2610.33850"
+      },
+      {
+        "label": "James, Lidicky, and Mubayi (2026), Turan density problems for 3-graphs",
+        "url": "https://arxiv.org/abs/2610.39085"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and exact seven-vertex verifier",
+        "url": "https://zenodo.org/records/25262954/files/turan-tetrahedron-0557305-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25262954/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
     "slug": "vector-tomaszewski-r2-hilbert",
     "title": "Improved Bounds and Exact Small-Size Thresholds for Quadratic Sign Probabilities and the Vector Tomaszewski Problem",
     "date": "2026-12-16",

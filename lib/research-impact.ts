@@ -70,6 +70,7 @@ export const SELECTED_HIGHLIGHT_ORDER = [
   "stationary-general-graph-ocrs",
   "caccetta-haggkvist-triangles-033837",
   "vector-tomaszewski-r2-hilbert",
+  "turan-tetrahedron-0557305",
 ] as const;
 
 export const SELECTED_HIGHLIGHT_SLUGS = new Set<string>(SELECTED_HIGHLIGHT_ORDER);
@@ -106,6 +107,7 @@ export const MAJOR_SLUGS = new Set<string>([
   "stationary-general-graph-ocrs",
   "caccetta-haggkvist-triangles-033837",
   "vector-tomaszewski-r2-hilbert",
+  "turan-tetrahedron-0557305",
 ]);
 
 /**
