@@ -33,6 +33,65 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "pfr-shear-polarization-bounded-torsion",
+    "title": "Polarizing the Shear in Bounded-Torsion PFR: Sharp Logarithmic Exponents, Ternary Bounds, and a Weighted-Triangle U^3 Inverse Theorem",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T02:38:19.863730Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25265333",
+    "pdfUrl": "https://zenodo.org/records/25265333/files/pfr-shear-polarization-bounded-torsion.pdf?download=1",
+    "domain": "math",
+    "impact": "major",
+    "selectedHighlight": true,
+    "summary": "Introduces shear polarization, ten-coordinate shared-information-loss comparisons, Walsh-Hadamard matrix telescoping masks, and a weighted-triangle symplectic Fourier method to slash universal bounded-torsion PFR penalties from 188L - 73 down to 44L for all m >= 2, min(44L, 16L + 120, 12L + 300, 10L + 1500) for m >= 5, and (27/5)L = 5.4L asymptotically (35x reduction, L = ceil(log_2 m)); doubles the universal lower bound to log_2 m - 8 - o(1) (pinning the optimal ratio in [1, 5.4]); improves the ternary F_3^n record to 133/10 = 13.3 (covering 3 K^14.3) and m = 4 to 17; proves exact type-class equality c_KL(m) = max(B(m), B_+(m)); and collapses the direct U^3(F_3^n) inverse exponent 91.8x from 30,761.8 to 1676/5 = 335.2 (noting stronger external December 2026 binary covering bounds below 5).",
+    "short_description": "Slashes bounded-torsion PFR penalties to 44L uniformly and 5.4L asymptotically, lowers F_3^n to 13.3, doubles the lower bound to log_2 m - 8, and cuts the ternary U^3 inverse exponent 92x to 335.2.",
+    "theorem": "For every integer $m \\ge 2$ with $L = \\lceil \\log_2 m \\rceil$, the universal bounded-torsion PFR constants satisfy $B(m), B_+(m), c_{\\mathrm{KL}}(m) \\le 44L$ for all $m \\ge 2$, $\\min(44L, 16L + 120, 12L + 300, 10L + 1500)$ for $m \\ge 5$, and asymptotically $(27/5)L = 5.4L$ (whenever $(27/5)L \\ge 2^{2060}$), alongside $b(3) = 133/10 = 13.3$ (covering $3K^{14.3}$ over $\\mathbb{F}_3^n$), $b(4) = 17$ (covering $2K^{18}$), and self-contained $b(2) = 11/2$. Conversely, $B(m), B_+(m), c_{\\mathrm{KL}}(m) \\ge \\log_2 m - 8 - o(1)$, pinning the asymptotic ratio inside $[1, 27/5]$, and type-class equality yields $c_{\\mathrm{KL}}(m) = \\max\\{B(m), B_+(m)\\}$. For every prime $p$ and bounded $f : \\mathbb{F}_p^n \\to \\mathbb{C}$ with $\\|f\\|_{U^3} \\ge \\eta$, correlation with a classical quadratic phase is at least $2^{-\\mathbf{1}_{p=2}/2}\\eta^{16 + 24 b(p)}$ (exponent $1676/5 = 335.2$ at $p = 3$, and $1269/10$ for $\\eta \\le 1/2$ at $p = 2$).",
+    "claim_note": "Self-contained analytic proofs (iterated endpoint composition, shear polarization, ten-coordinate shared-information-loss, Walsh-Hadamard matrix telescoping masks, modulus-4 factorization, type-class equality, weighted-triangle symplectic Fourier U^3 inverse theorem, and modular binomial lower bound) combined with standalone zero-float exact Python verifier verify_pfr_f2.py (SHA-256 ab96d50aeafccdcb1bfb7194d61fe133b7e6998f80ae579bc52af630e4925191) independently replayed under prlimit --as=235000000:235000000 (both normal and -O) in 11.93s with 2,879,530 exact integer/Fraction checks, 0 failures, and peak RSS 81,076 KiB. Explicitly credits stronger external December 2026 binary covering records below 5 by Iqbal and Uyar; imports no external certificate into its unconditional bounds. Two-family independently audited. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof discovery, independent two-family adversarial auditing, exposition, and exact verification scripting. Every finite rational Shannon-inequality identity, four-copy relaxation obstruction, polarization interval recursion, Walsh-Hadamard bound, exact logarithmic lower bound, and adversarial finite-law check is independently verified with zero floating-point arithmetic by verify_pfr_f2.py (2,879,530 checks, 0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/pfr-shear-polarization-bounded-torsion",
+    "source": "literature",
+    "source_url": "https://doi.org/10.5281/zenodo.25110264",
+    "sourceCredit": "W. T. Gowers, B. Green, F. Manners, and T. Tao, arXiv:2311.05762 & arXiv:2404.02244; J.-J. Liao, arXiv:2404.09639; Y. Song and H. Yue, arXiv:2608.30336v2; A. Uyar, Zenodo 24866019; A. R. Iqbal (Dec 2026); S. Arunachalam, S. Bravyi, and A. Dutt, arXiv:2410.22220; J. Briet et al., arXiv:2612.18993; T. Correia, Zenodo 25110264 (2026)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "11 Number theory",
+    "subject": "Additive combinatorics, Polynomial Freiman-Ruzsa conjecture, and higher-order Fourier analysis",
+    "importance_reason": "Slashes universal bounded-torsion PFR penalties from 188L - 73 down to 44L everywhere and 5.4L asymptotically (35x), doubles the universal lower bound to pin the optimal logarithmic ratio in [1, 5.4], advances the F_3^n world record to 13.3, and collapses the direct ternary U^3 inverse exponent 92x to 335.2.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Determining the exact optimal asymptotic ratio lim_{m -> infinity} B(m)/log_2 m inside [1, 27/5] and closing the remaining gaps for small moduli (including F_3^n below 13.3) remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "Polynomial Freiman-Ruzsa conjecture, Marton conjecture, bounded torsion, shear polarization, Walsh-Hadamard masks, Gowers U^3 inverse theorem, additive combinatorics",
+    "references": [
+      {
+        "label": "Gowers, Green, Manners, and Tao (2024), Marton's conjecture in abelian groups with bounded torsion",
+        "url": "https://arxiv.org/abs/2404.02244"
+      },
+      {
+        "label": "Correia (2026), Optimal logarithmic exponents for bounded-torsion PFR, the U^3(F_p^n) inverse theorem, and a six-variable ternary bound",
+        "url": "https://doi.org/10.5281/zenodo.25110264"
+      },
+      {
+        "label": "Briet, Castro-Silva, Dutt, and Gur (2026), Quantum-inspired proofs of the U^3 inverse theorem",
+        "url": "https://arxiv.org/abs/2612.18993"
+      },
+      {
+        "label": "Uyar (2026), Marton-PFR exponent below 5",
+        "url": "https://doi.org/10.5281/zenodo.24866019"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and standalone zero-float verifier",
+        "url": "https://zenodo.org/records/25265333/files/pfr-shear-polarization-bounded-torsion-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25265333/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
     "slug": "chromatic-zeros-below-367-cubic-594",
     "title": "Chromatic and Antiferromagnetic Potts Zeros Below 3.67(Delta - 1) and Below 5.94 for Subcubic Graphs",
     "date": "2026-12-16",
