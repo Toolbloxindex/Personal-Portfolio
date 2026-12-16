@@ -33,6 +33,81 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "cross-product-conjecture-bft",
+    "title": "Two Upper Boundary Steps and Forest Incomparability Graphs for the Cross-Product Inequality",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T12:39:11.329238Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25291312",
+    "pdfUrl": "https://zenodo.org/records/25291312/files/cross-product-conjecture-bft.pdf?download=1",
+    "domain": "math",
+    "impact": "flagship",
+    "summary": "Establishes three unconditional partial advances on the 1995 Brightwell-Felsner-Trotter cross-product conjecture for linear extensions of finite posets of arbitrary width (while unrestricted CPC and general width-three CPC remain open). First, across the two topmost gap layers k >= K - 2 or l >= L - 2, proves exact CPC with sharp constant 1 via an exact nonnegative weighted decomposition of the first two filter layers, upgrading equations (1.2) and (1.3) of Chan-Pak-Panova (Canad. J. Math. 77, 2025, Theorem 1.2) from constants strictly below 1 to exact constant 1 and covering an adjacent strictly positive interior layer. Second, proves exact CPC whenever every connected component of the incomparability graph on R = {v : v || y} is a tree or uniform relative to D and U (with arbitrary width on D and U), immediately resolving exact CPC with constant 1 for all posets that are 3-thin relative to {x, y, z} (upgrading Chan-Pak-Panova Theorem 1.3 at t = 3 from 1/2 + 1/3072 to 1). Third, proves a general reflected chain-plus-block sum inequality for arbitrary incomparable extra blocks E via an explicit two-diagonal rational mass transport and a fixed-rank ambient-poset Markov exchange coupling. Overlapping tools and special cases in Virtanen (2026), Zhang (2026), and Nanjie Ma's December 2026 Zenodo deposits are explicitly credited in Section 8.",
+    "short_description": "Proves exact cross-product inequalities across the top two gap layers at arbitrary width and for all forest or uniform incomparability graphs on R, resolving all relative 3-thin posets.",
+    "theorem": "After adding $x < y < z$ and taking transitive closure, partition the remaining elements into $D = \\{v < y\\}$, $U = \\{v > y\\}$, and $R = \\{v \\parallel y\\}$, with maximum gap parameters $K = |D| + |R| - |\\{v < x\\}|$ and $L = |U| + |R| - |\\{v > z\\}|$. Then: (1) $\\mathcal{D}(k, \\ell) = F(k+1, \\ell) F(k, \\ell+1) - F(k, \\ell) F(k+1, \\ell+1) \\ge 0$ for arbitrary poset width whenever $k \\ge K - 2$ or $\\ell \\ge L - 2$ (in particular whenever $F(k+2, \\ell) = 0$ or $F(k, \\ell+2) = 0$); (2) $\\mathcal{D}(k, \\ell) \\ge 0$ for all $k, \\ell \\ge 1$ whenever every connected component of the incomparability graph on $R$ is a tree or uniform relative to $D$ and $U$, which holds for every poset that is $3$-thin relative to $\\{x, y, z\\}$; and (3) for a descending minimal chain $a_1 > \\dots > a_p$ on a base $H$ and an arbitrary incomparable extra block $E$ with no element of $H$ below $E$, $\\sum_{i=0}^p f_{p-i} j_i \\ge \\sum_{i=0}^p g_{p-i} h_i$.",
+    "claim_note": "Unrestricted CPC and general width-three CPC remain open, and two disjoint long chains inside R need not satisfy Theorem 2. Overlapping ingredients in Virtanen (arXiv:2610.25227), Zhang (Zenodo 24360160), and Nanjie Ma (Zenodo 24726617, 24759238, 24813001, 24814932, 24861347) are explicitly attributed in Section 8. Every finite identity, coupled Markov generator row (291,033 rows), upper-boundary decomposition (94,652 expansions), two-diagonal rational mass transport (443,281 strip tests, 325,697 extra-block tests), Abel-sum rectangle (58,017), 9 larger examples (chain span up to 7), and 20 signed GCPC counterexamples are verified without floats, true-divisions, or assert statements by verify_cross_product.py (837 lines; SHA-256 fd3476c8b3c80008365aafaea513a7bd88272b5e7b630b91b4ba4bcc3bbc8cd6), replayed under prlimit --as=235000000:235000000 in normal (65.90s, 33,144 KiB) and -O (66.09s, 33,136 KiB) modes with byte-identical output. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent two-family adversarial auditing, exposition, and exact verification scripting. Every finite identity, coupled generator, rational transport, and signed counterexample control is certified without floating-point arithmetic by verify_cross_product.py (0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/cross-product-conjecture-bft",
+    "source": "literature",
+    "source_url": "https://doi.org/10.4153/S0008414X24000087",
+    "sourceCredit": "G. R. Brightwell, S. Felsner, and W. T. Trotter (Order 12, 1995, Conj. 3.1); S. H. Chan, I. Pak, and G. Panova (Combinatorial Theory 3, 2023; Canad. J. Math. 77, 2025, Theorems 1.2 and 1.3); J. Virtanen (arXiv:2610.25227, Oct 2026); Y. Zhang (Zenodo 24360160, Nov 2026); N. Ma (Zenodo 24726617, 24759238, 24813001, 24814932, 24861347, Dec 2026)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics",
+    "subject": "Order theory and linear extensions",
+    "importance_reason": "Upgrades Chan-Pak-Panova single-vanishing bounds and relative 3-thin bounds from constants near 1/2 to the sharp constant 1, extends arbitrary-width CPC across the top two gap layers via a weighted filter-layer decomposition, and proves exact CPC for all forest/uniform incomparability graphs on R.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "The unrestricted Brightwell-Felsner-Trotter cross-product conjecture at arbitrary width, general width-three CPC (including components of R containing two disjoint chains of length at least two), and interior layers k <= K - 3, l <= L - 3 remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "cross-product conjecture, linear extensions, finite posets, Markov exchange coupling, mass transport, 3-thin posets, order theory",
+    "references": [
+      {
+        "label": "Brightwell, Felsner, and Trotter (1995), Balancing pairs and the cross product conjecture, Order 12, 327-349",
+        "url": "https://doi.org/10.1007/BF01110378"
+      },
+      {
+        "label": "Chan, Pak, and Panova (2023), Extensions of the Kahn-Saks inequality for posets of width two, Combinatorial Theory 3, arXiv:2104.09009",
+        "url": "https://arxiv.org/abs/2104.09009"
+      },
+      {
+        "label": "Chan, Pak, and Panova (2025), On the cross-product conjecture for the number of linear extensions, Canad. J. Math. 77, 211-248, arXiv:2306.09240",
+        "url": "https://doi.org/10.4153/S0008414X24000087"
+      },
+      {
+        "label": "Virtanen (Oct 2026), A proof of the Chan-Pak conjecture, arXiv:2610.25227",
+        "url": "https://arxiv.org/abs/2610.25227"
+      },
+      {
+        "label": "Zhang (Nov 2026), The anchored cross-product inequality for linear extensions, Zenodo 24360160",
+        "url": "https://doi.org/10.5281/zenodo.24360160"
+      },
+      {
+        "label": "Ma (Dec 2026), Five Zenodo preprints on CPC couplings, y-fiber factorization, and block classes (24726617, 24759238, 24813001, 24814932, 24861347)",
+        "url": "https://doi.org/10.5281/zenodo.24861347"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25291312/files/cross-product-conjecture-bft.pdf?download=1"
+      },
+      {
+        "label": "Source & Verifier Archive (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25291312/files/cross-product-conjecture-bft-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/cross-product-conjecture-bft"
+      },
+      {
+        "label": "Standalone Python Verifier",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/cross-product-conjecture-bft/verify_cross_product.py"
+      }
+    ],
+    "certificateSha256": "fd3476c8b3c80008365aafaea513a7bd88272b5e7b630b91b4ba4bcc3bbc8cd6"
+  },
+  {
     "slug": "fourier-growth-f2-polynomials",
     "title": "Sharp Bias-Sensitive Level-One Bounds, Improved Cubic Bases, and Multi-Block Symmetry for Fourier Growth of Binary Polynomial Phases",
     "date": "2026-12-16",

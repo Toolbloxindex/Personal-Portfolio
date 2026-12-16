@@ -126,6 +126,7 @@ export const MAJOR_SLUGS = new Set<string>([
  */
 export const FLAGSHIP_SLUGS = new Set<string>([
   // Recalibrated Flagship Records & Historical Predecessors (Dec 16)
+  "cross-product-conjecture-bft",
   "fourier-growth-f2-polynomials",
   "signed-rectangle-rank-bounds",
   "boolean-degree-block-sensitivity-b6",
