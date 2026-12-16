@@ -33,6 +33,73 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "boolean-degree-block-sensitivity-b6",
+    "title": "Sharp Bounds for Block Sensitivity versus Exact and Approximate Degree of Boolean Functions",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T10:54:39.776880Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25285613",
+    "pdfUrl": "https://zenodo.org/records/25285613/files/boolean-degree-block-sensitivity-b6.pdf?download=1",
+    "domain": "cs",
+    "impact": "flagship",
+    "summary": "Proves five exact, self-contained results on block sensitivity, real multilinear degree, and 1/3-approximate degree of total Boolean functions without floating-point arithmetic. First, excludes n = 20 at degree 6 unconditionally, establishing 18 <= B_6 <= 19 (improving Wellens 21 and Wei 20) via an exact Fourier energy-loss identity forcing vanishing odd Walsh coefficients and quadruple excess X <= 30, contradicted by an explicit 34-row integer 3-uniform hypergraph flag-algebra sum-of-squares certificate verified across all 2^20 = 1,048,576 labelled six-vertex 3-graphs (2,136 orbits, minimum slack 874,912) forcing X >= 63049904113/1562500000 > 40. Second, proves uniform quadratic bounds bs(f) <= (3/5)(deg(f)^2 + 1) for all f (with bs(f) <= (3/5) deg(f)^2 for deg(f) >= 4) and bs(f) <= (317/100) adeg_{1/3}(f)^2 (sharpening Nisan-Szegedy 6, Wellens 5, Proskurin sqrt(101/6) approx. 4.103, and Eriksson's unreviewed Dec 2026 3.175 working paper) via 251 exact rational interpolation duals for d <= 127 and a shifted Chebyshev comparison aligned at an exact integer extremum for all d >= 128. Third, a perturbed Chebyshev polynomial proves limsup adeg_{1/3}(OR_n)^2 / n <= 1083/2500 = 0.4332, bracketing the extremal ratio adeg_{1/3}^2 / bs in [100/317, 1083/2500]. Fourth, collapses the open 14-bit degree-5 frontier (13 <= B_5 <= 14) from 29 Parseval profiles to 10 explicit profiles via a binary-field 3/2-support gap and exact Fourier alignment. Fifth, constructs an explicit rank-75 basis of the entire homogeneous integer lattice (index 2^48) for the (10, 4) system alongside Amano's obstruction establishing B_4 = 9.",
+    "short_description": "Excludes (20, 6) via flag algebras (18 <= B_6 <= 19), proves bs <= (3/5)deg^2 (d >= 4) and bs <= 3.17 adeg^2, and trims (14, 5) to 10 profiles.",
+    "theorem": "For every total Boolean function $f : \\{0,1\\}^n \\to \\{0,1\\}$: (1) if $\\deg(f) \\le 6$ then $\\operatorname{bs}(f) \\le 19$ ($18 \\le B_6 \\le 19$); (2) $\\operatorname{bs}(f) \\le \\frac{3}{5}(\\deg(f)^2 + 1)$ for all $f$ (and $\\operatorname{bs}(f) \\le \\frac{3}{5}\\deg(f)^2$ for $\\deg(f) \\ge 4$) and $\\operatorname{bs}(f) \\le \\frac{317}{100}\\,\\widetilde{\\deg}_{1/3}(f)^2$; (3) $\\limsup_{n \\to \\infty} \\widetilde{\\deg}_{1/3}(\\mathrm{OR}_n)^2 / n \\le 1083/2500$; (4) every normalized fully sensitive $(14, 5)$ Boolean function realizes one of $10$ explicit layer profiles; and (5) for $(10, 4)$, $B_4 = 9$ and the $75$-dimensional complement-invariant rational kernel has an explicit rank-$75$ homogeneous integer lattice basis of triple-projection index $2^{48}$.",
+    "claim_note": "All (10, 4) ranks (311 and 585) and 75 integer lattice directions, exhaustive Mobius reconstructions of the (6, 3), (9, 4), and (13, 5) witnesses, the (14, 5) reduction from 29 to 10 profiles, the (20, 6) spectral identities and 34-row flag-algebra certificate across all 2,136 orbits covering 2^20 hypergraphs (minimum margin 874,912, independently cross-checked without orbit reduction in C over all 1,048,576 labelled six-vertex 3-graphs), all 251 rational interpolation duals for d <= 127, all 16 interval subdivisions for d >= 128, and the OR_n limit enclosures are verified without floating-point arithmetic or assert statements by verify_proskurin_deg_bs.py (597 lines; SHA-256 f2138c381a49a994017b3c0408ea97b849749e5a6489d09290db2e19d7a9d834), independently replayed under prlimit --as=235000000:235000000 in normal (3.90s, 72,116 KiB) and -O (4.13s, 71,956 KiB) modes with byte-identical PASS output. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent adversarial auditing, exposition, and exact verification scripting. Every finite identity, hypergraph sum-of-squares inequality, rational interpolation dual, and Chebyshev interval enclosure is verified without floating-point arithmetic by verify_proskurin_deg_bs.py (PASS), corroborated by independent exhaustive C brute-force verification of all 1,048,576 six-vertex 3-graphs. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/boolean-degree-block-sensitivity-b6",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2101.08600",
+    "sourceCredit": "N. Nisan and M. Szegedy (1994); N. Nisan and A. Wigderson (1995); K. Amano (Bull. EATCS 101, 2010); A. Tal (ITCS 2013); A. Proskurin (arXiv:2101.08600v2, 2021); J. Wellens (Discrete Analysis 2022:19, arXiv:2005.00566v2); Z. Wei (Lean 4 degree-sensitivity formalization, 2026); L. Eriksson (unreviewed Dec 2026 working papers)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "68 Computer Science",
+    "subject": "Boolean function analysis and query complexity",
+    "importance_reason": "Proves the new degree-6 upper bound B_6 <= 19 via a 34-row integer 3-graph flag-algebra SOS certificate over all 2^20 six-vertex 3-graphs, improves the universal 1/3-approximate degree constant to 3.17 and exact-degree bound to (3/5)deg^2 (d >= 4), brackets the asymptotic OR_n constant at <= 1083/2500, and trims the open (14, 5) frontier from 29 to 10 profiles.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Deciding whether B_5 equals 13 or 14 and whether B_6 equals 18 or 19, surpassing Kushilevitz's exponent log_3 6 for block sensitivity versus degree, and closing the asymptotic approximate-degree gap [100/317, 1083/2500] remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "Boolean functions, block sensitivity, sensitivity, real polynomial degree, approximate degree, flag algebras, Chebyshev interpolation, Walsh-Fourier analysis",
+    "references": [
+      {
+        "label": "Wellens (Discrete Analysis 2022:19), Relationships between the number of inputs and other complexity measures of Boolean functions",
+        "url": "https://arxiv.org/abs/2005.00566"
+      },
+      {
+        "label": "Proskurin (2021), Boolean functions of low degree with high block sensitivity, arXiv:2101.08600v2",
+        "url": "https://arxiv.org/abs/2101.08600"
+      },
+      {
+        "label": "Amano (Bull. EATCS 101, 2010), On the relationship between degree and sensitivity of Boolean functions",
+        "url": "https://www.uni-ulm.de/fileadmin/website_uni_ulm/iui.inst.190/Mitarbeiter/toran/beatcs/column101.pdf"
+      },
+      {
+        "label": "Wei (2026), Formalization of degree-sensitivity bounds in Lean 4",
+        "url": "https://github.com/exusiaiwei/degree-sensitivity-lean"
+      },
+      {
+        "label": "Nisan and Szegedy (Comput. Complexity 1994), On the degree of Boolean functions as real polynomials",
+        "url": "https://doi.org/10.1007/BF01263419"
+      },
+      {
+        "label": "Tal (ITCS 2013), Properties and applications of Boolean function composition",
+        "url": "https://doi.org/10.1145/2422436.2422485"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and standalone zero-float verifier",
+        "url": "https://zenodo.org/records/25285613/files/boolean-degree-block-sensitivity-b6-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25285613/files/metadata.json?download=1"
+      }
+    ],
+    "certificateSha256": "f2138c381a49a994017b3c0408ea97b849749e5a6489d09290db2e19d7a9d834"
+  },
+  {
     "slug": "egz-below-4-product-codes",
     "title": "Reduced-Nilpotency Group-Ring Bounds Below Base 4 for Erdős-Ginzburg-Ziv Constants, Product-Code Hollow Bounds, and Weighted Zero-Sum Variants",
     "date": "2026-12-16",

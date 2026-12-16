@@ -123,6 +123,7 @@ export const MAJOR_SLUGS = new Set<string>([
  */
 export const FLAGSHIP_SLUGS = new Set<string>([
   // Recalibrated Flagship Records & Historical Predecessors (Dec 16)
+  "boolean-degree-block-sensitivity-b6",
   "related-machines-online-makespan-barriers",
   "binary-adder-multiuser-udcp",
   "poset-balance-29-100",
