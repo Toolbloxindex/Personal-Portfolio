@@ -33,6 +33,77 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "superactivation-onset-thresholds",
+    "title": "Finite-Blocklength Superactivation Thresholds: Routed Side Channels, Cloning Converses, and a Signed Qubit Code",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T15:00:47.153465Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25296654",
+    "pdfUrl": "https://zenodo.org/records/25296654/files/superactivation-onset-thresholds.pdf?download=1",
+    "domain": "physics",
+    "impact": "flagship",
+    "summary": "Determines sharp finite-blocklength thresholds for the superactivation of quantum capacity in the channel-fidelity framework of Parentin, Bergh, Datta, and Wilde (arXiv:2604.27042v2). First, proves that 1-shot superactivation (n_* = 1, with joint fidelity arbitrarily close to 1) exists for PPT plus antidegradable channels in every target dimension d >= 2 via a uniform two-register routed side channel (already achieving sqrt(10)/(1 + sqrt(10)) > 3/4 for qubits at shield s = 10). Second, for PPT plus a single 50% quantum erasure channel E_q, establishes the exact individual supremum sup_m F_c(E_q^m, d) = (1 + 1/d)/2 (adapting Castro-Landolt, Ahmed, and Smith arXiv:2611.30902v2) and universal 1-shot impossibility <= (1 + 1/d)/2, proving the exact minimum threshold over PPT partners is n_* = 2 for every d >= 2; for qubits, exact 4x4 SDP duality determines the optimal CPTP-decoder fidelity for a two-angle encoder family and certifies exact minimum Fourier shield dimension s = 20 (P_20 x E_40 has n_* = 2). Third, an unrestricted weak-measurement cloning converse proves F_n(p_2) < 3/4 for 1 <= n <= 4 (n_*(N_eff) >= 5) and F_2(p_s) < 3/4 for s <= 10 without symmetry assumptions, while an explicit asymmetric 2-Kraus signed code and 120 integer-specified CPTP decoders certify F_16(sqrt(2) - 1) > 75000963/10^8 > 3/4, lowering the fixed Smith-Yard upper bound from 17 to 16 uses (2 <= n_* <= 16 overall, 5 <= n_* <= 16 effective). Finally, proves F_n(p) are continuous strictly decreasing (n/2)-Lipschitz semialgebraic curves with unique algebraic crossings pi_n increasing to 1/2.",
+    "short_description": "Proves 1-shot superactivation for PPT + antidegradable channels, exact minimum n_* = 2 for PPT + half-erasure (shield s = 20), unrestricted 4-use converse, and a 16-use signed code beating n_* <= 17.",
+    "theorem": "For finite-blocklength channel-fidelity superactivation (Parentin et al., arXiv:2604.27042v2, eq. (6)): (1) for every $d \\ge 2$, there exist a PPT channel $\\mathcal{P}$ and an antidegradable channel $\\mathcal{A}$ with $n_* = 1$ and $F_c(\\mathcal{P} \\otimes \\mathcal{A}, d)$ arbitrarily close to $1$ (for $d = 2$, $s = 10$ gives $> 3/4$); (2) for every $q, d \\ge 2$, $\\sup_m F_c(\\mathcal{E}_q^{\\otimes m}, d) = (1 + 1/d)/2$ and the exact minimum threshold for PPT plus $\\mathcal{E}_q$ is $n_* = 2$, with exact minimum Fourier shield $s = 20$ in the two-angle qubit family with unrestricted CPTP decoding ($\\mathcal{P}_{20} \\otimes \\mathcal{E}_{40}$ has $n_* = 2$); (3) an unrestricted weak-measurement cloning converse yields $F_n(p_2) < 3/4$ for $1 \\le n \\le 4$ and $F_2(p_s) < 3/4$ for $1 \\le s \\le 10$; (4) an explicit asymmetric $2$-Kraus signed code certifies $F_{16}(\\sqrt{2} - 1) > 75000963/10^8 > 3/4$, giving $2 \\le n_* \\le 16$ for the fixed Smith-Yard pair ($5 \\le n_* \\le 16$ effective); and (5) $F_n(p)$ is continuous, strictly decreasing, $(n/2)$-Lipschitz, and semialgebraic on $[0, 1/2]$ with unique algebraic crossings $\\pi_n \\nearrow 1/2$.",
+    "claim_note": "Strictly improves Parentin, Bergh, Datta, and Wilde's (arXiv:2604.27042v2, May 2026) 17-use upper bound for the fixed Smith-Yard pair to 16 uses via an explicit asymmetric 2-Kraus signed code, establishes exact 1-shot and 2-shot minima across PPT + antidegradable and PPT + half-erasure classes in every dimension d >= 2, proves unrestricted 4-use and s <= 10 weak-measurement converses, and pins exact shield s = 20 in the two-angle qubit family. Transparently notes that the exact threshold inside [2, 16] (direct) / [5, 16] (effective) and unrestricted two-use minimum shield inside [11, 20] (effective) / [2, 20] (direct) remain open. All Fourier PPT twists (s=1..22), multi-dimensional shares, cloning converses, 4,225-point two-angle grid + quadratic-extension Schur duals, and 120 integer-specified CPTP decoders for L_16 are certified without floating-point arithmetic, true-divisions, or asserts by verify_superactivation_onset.py (432 lines, SHA-256 18c7f586a881f4fb8c38562d1b9a303f25656f1c9e269122b6ea8342435103f7), replayed under prlimit --as=235000000:235000000 in normal (3.85s, 14,740 KiB) and -O (3.86s, 14,768 KiB) modes with byte-identical stdout (SHA-256 69b90530008c6bd3b3ae4536c5b96dd46fdec8122008cd80db9a27b1045cf710), corroborated by independent full complex Choi PPT/TP checks, full-state 2-shot simulation at s = 20 (diff 2.81e-14), and brute-force 2^6 Hilbert-space verification of eqs. (14)-(17) (diff 1.04e-17). Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent two-family adversarial auditing, exposition, and exact verification scripting. Every finite matrix, Schur-complement, weak-measurement converse, two-angle grid, and 16-use signed-code certificate is certified without floating-point arithmetic by verify_superactivation_onset.py (0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/superactivation-onset-thresholds",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2604.27042",
+    "sourceCredit": "M. Parentin, B. Bergh, N. Datta, and M. M. Wilde (arXiv:2604.27042v2, 4 May 2026); G. Smith and J. Yard (Science 321, 2008, arXiv:0807.4935); K. Horodecki, L. Pankowski, M. Horodecki, and P. Horodecki (IEEE Trans. Inform. Theory 54, 2008, arXiv:quant-ph/0506203); C. Castro-Landolt, R. G. Ahmed, and G. Smith (arXiv:2611.30902v2, 27 Nov 2026); R. G. Ahmed and G. Smith (arXiv:2607.08591v2, 22 Jul 2026)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "81 Quantum Theory",
+    "subject": "Quantum Shannon theory, superactivation of quantum capacity, and finite-blocklength coding",
+    "importance_reason": "Resolves the exact minimum finite-blocklength superactivation thresholds across channel classes (proving 1-shot superactivation exists for PPT + antidegradable channels with fidelity -> 1, and exact minimum n_* = 2 for PPT + single half-erasure in all dimensions with exact two-angle shield s = 20), proves an unrestricted 4-use weak-measurement cloning converse, and improves Parentin et al.'s fixed Smith-Yard bound from 17 to 16 uses via an exact-integer asymmetric signed qubit code.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Determining the exact threshold of the fixed Smith-Yard pair inside [2, 16] (direct) and [5, 16] (effective), and pinning the unrestricted two-use minimum shield dimension inside [11, 20] (effective) or [2, 20] (direct), remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "quantum capacity, superactivation, finite blocklength, channel fidelity, PPT channels",
+    "references": [
+      {
+        "label": "Parentin, Bergh, Datta, and Wilde (4 May 2026), Onset of superactivation of quantum capacity, arXiv:2604.27042v2",
+        "url": "https://arxiv.org/abs/2604.27042"
+      },
+      {
+        "label": "Smith and Yard (Science 321, 2008, 1812-1815), Quantum communication with zero-capacity channels, arXiv:0807.4935",
+        "url": "https://arxiv.org/abs/0807.4935"
+      },
+      {
+        "label": "Horodecki, Pankowski, Horodecki, and Horodecki (IEEE Trans. Inform. Theory 54, 2008, 2621-2625), Low-dimensional bound entanglement with one-way distillable cryptographic key, arXiv:quant-ph/0506203",
+        "url": "https://arxiv.org/abs/quant-ph/0506203"
+      },
+      {
+        "label": "Castro-Landolt, Ahmed, and Smith (27 Nov 2026), Optimal fidelity over zero-capacity erasure channels, arXiv:2611.30902v2",
+        "url": "https://arxiv.org/abs/2611.30902"
+      },
+      {
+        "label": "Ahmed and Smith (22 Jul 2026), Distributed monogamy of entanglement limits quantum channel simulation, arXiv:2607.08591v2",
+        "url": "https://arxiv.org/abs/2607.08591"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25296654/files/superactivation-onset-thresholds.pdf?download=1"
+      },
+      {
+        "label": "Source & Verifier Archive (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25296654/files/superactivation-onset-thresholds-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/superactivation-onset-thresholds"
+      },
+      {
+        "label": "Standalone Python Verifier",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/superactivation-onset-thresholds/verify_superactivation_onset.py"
+      }
+    ],
+    "certificateSha256": "18c7f586a881f4fb8c38562d1b9a303f25656f1c9e269122b6ea8342435103f7"
+  },
+  {
     "slug": "quantum-sdpi-kappa-alpha-threshold",
     "title": "A Universal Tensorization Interval and Four-Level Counterexample for Fixed-Reference Quantum Chi-Square SDPI",
     "date": "2026-12-16",
