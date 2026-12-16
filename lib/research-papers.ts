@@ -33,6 +33,130 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "pcst-17-10-approximation",
+    "title": "A Deterministic 17/10-Approximation for Prize-Collecting Steiner Tree",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T08:46:34.927087Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25277850",
+    "pdfUrl": "https://zenodo.org/records/25277850/files/pcst-17-10-approximation.pdf?download=1",
+    "domain": "cs",
+    "impact": "major",
+    "selectedHighlight": true,
+    "summary": "Presents a deterministic polynomial-time 17/10 = 1.7000-approximation algorithm for rooted and unrooted prize-collecting Steiner tree (PCST) with nonnegative rational edge costs and vertex penalties, and more generally a deterministic polynomial-time (1699/1000 + epsilon)-approximation for every fixed rational epsilon > 0. Surpasses the strongest previously published PCST approximation factor of 1.7994 (Ahmadi, Gholami, Hajiaghayi, Jabbarzade, and Mahdavi, STOC 2024, arXiv:2405.03792v1) by 0.0994 using solely classical published Steiner tree primitives (Goemans-Williamson primal-dual growth, Borchers-Du bounded pieces, Byrka-Grandoni-Rothvoss-Sanita harmonic witnesses, and Traub-Zenklusen local search) with zero unrefereed dependencies. Combines nine prioritized GW runs, simultaneous subset-valid Steiner terminal prices (ell . o <= c(O_U) for every rooted tree O), a fixed 512-cell piecewise-constant threshold mixture b(theta) = p*a/t_j preserving polynomial bit complexity, the single-crossing moat charging inequality Y_i(o) + Y_{i,theta}^-(o) + J_theta(o) <= 2 c(O), an exact affine majorization certificate D_z <= F_z(z) and F_z(o) <= (1699/1000) f(O), and projected subgradient descent over 4*10^8 n^4 + 1 rounds. Also proves integrality gap <= 1699/1000 for a strengthened projected-component LP relaxation (<= 17/10 for a polynomial-size variant) alongside the exact undirected cut-LP gap of 2.",
+    "short_description": "Deterministic poly-time 17/10-approximation (1699/1000 + eps) for Prize-Collecting Steiner Tree, beating STOC 2024 1.7994 by 0.0994 via classical primitives.",
+    "theorem": "There is a deterministic polynomial-time $17/10$-approximation algorithm for rooted and unrooted Prize-Collecting Steiner Tree with nonnegative rational edge costs and vertex penalties, and for every fixed rational $\\varepsilon > 0$ a deterministic polynomial-time $(1699/1000 + \\varepsilon)$-approximation. Moreover, a strengthened projected-component LP relaxation has integrality gap at most $1699/1000$ (at most $17/10$ for a polynomial-size variant on the preprocessed instance), whereas the standard undirected cut LP has exact integrality gap $2$.",
+    "claim_note": "All exact rational envelopes for ln 4 and alpha_{ln 4}, all nine-run parameter and affine low-score inequalities, step-size and norm identities, primal/dual cut LP certificates, and full GW, local-search pricing, attachment, single-crossing, affine-certificate, and projected-step checks across seven canonical graphs and all rooted subtrees are independently verified without floating-point arithmetic or assert statements by verify_pcst.py (SHA-256 3e9059a9cb2ad4364f1332e587f5f121beae526b8a1190aff6bc4dd110ede75e), independently replayed under prlimit --as=235000000:235000000 in normal (3.30s, 14,304 KiB) and -O (3.38s, 14,516 KiB) modes with 162,223 checks and 0 failures, plus 12 independent random 5-vertex weighted PCST graphs tested at 3 mixed score queries each across all rooted subtrees. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent adversarial auditing, exposition, and exact verification scripting. Every rational envelope, nine-run charging inequality, affine majorization bound, cut-LP certificate, and graph-level lemma replay is independently verified without floating-point arithmetic by verify_pcst.py (162,223 checks, 0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/pcst-17-10-approximation",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2405.03792",
+    "sourceCredit": "M. X. Goemans and D. P. Williamson (SICOMP 1995); A. Archer, M. Bateni, M. Hajiaghayi, and H. Karloff (SICOMP 2011); J. Byrka, F. Grandoni, T. Rothvoss, and L. Sanita (JACM 2013); V. Traub and R. Zenklusen (STOC 2022 / FOCS 2022); S. Ahmadi, I. Gholami, M. Hajiaghayi, P. Jabbarzade, and M. Mahdavi (STOC 2024, arXiv:2405.03792)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "68 Computer Science",
+    "subject": "Network design and approximation algorithms",
+    "importance_reason": "Deterministic polynomial-time 17/10-approximation (and 1699/1000 + eps) for Prize-Collecting Steiner Tree, slashing Ahmadi et al. STOC 2024 (1.7994) by 0.0994 via classical primitives, nine prioritized GW runs, subset-valid Steiner prices, and single-crossing moat charging.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Closing the gap between the 1699/1000 + eps deterministic PCST approximation ratio and the Steiner tree frontier (or proving sharper lower bounds on the projected-component relaxation) remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "prize-collecting Steiner tree, approximation algorithms, Goemans-Williamson primal-dual, local search, projected subgradient descent, integrality gap",
+    "references": [
+      {
+        "label": "Ahmadi, Gholami, Hajiaghayi, Jabbarzade, and Mahdavi (STOC 2024), 1.7994-Approximation for Prize-Collecting Steiner Tree, arXiv:2405.03792",
+        "url": "https://arxiv.org/abs/2405.03792"
+      },
+      {
+        "label": "Goemans and Williamson (SICOMP 1995), A general approximation technique for constrained forest problems",
+        "url": "https://doi.org/10.1137/S0097539793242618"
+      },
+      {
+        "label": "Byrka, Grandoni, Rothvoss, and Sanita (JACM 2013), Steiner tree approximation via iterative randomized rounding",
+        "url": "https://doi.org/10.1145/2432622.2432628"
+      },
+      {
+        "label": "Traub and Zenklusen (STOC 2022), Local search for weighted tree augmentation and Steiner tree",
+        "url": "https://doi.org/10.1145/3519935.3520022"
+      },
+      {
+        "label": "Archer, Bateni, Hajiaghayi, and Karloff (SICOMP 2011), Improved approximation algorithms for prize-collecting Steiner tree and TSP",
+        "url": "https://doi.org/10.1137/090771429"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and standalone zero-float verifier",
+        "url": "https://zenodo.org/records/25277850/files/pcst-17-10-approximation-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25277850/files/metadata.json?download=1"
+      }
+    ],
+    "certificateSha256": "3e9059a9cb2ad4364f1332e587f5f121beae526b8a1190aff6bc4dd110ede75e"
+  },
+  {
+    "slug": "randomized-online-makespan-1913",
+    "title": "A 1.913-Competitive Randomized Online Algorithm for Makespan Minimization on Identical Machines",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T08:34:08.258645Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25277658",
+    "pdfUrl": "https://zenodo.org/records/25277658/files/randomized-online-makespan-1913.pdf?download=1",
+    "domain": "cs",
+    "impact": "major",
+    "selectedHighlight": true,
+    "summary": "Breaks Susanne Albers's 24-year-old STOC 2002 upper bound (1.916) for non-preemptive randomized online makespan minimization on m identical parallel machines against an oblivious adversary, proving R_m <= 1913/1000 = 1.913 for every m >= 10,000 (-0.003, nearly doubling the randomization gain over Fleischer-Wahl 1.9201 and crossing Albers's noted 1.915 simple-bias barrier). The algorithm mixes two deterministic virtual schedules A (probability 11/20, rank fraction k = floor(0.30m)/m, cap 1.805v) and B (probability 9/20, rank fraction l = floor(0.39m)/m), coupling B's load cap to the top (1 - k)m load sum lambda of updated schedule A via cap_B = min(Cv, max(Dv, D*lambda/(1 - kX))). Monotonicity of lambda protects earlier higher-rank placements in B even when OPT subsequently grows. Analyzed via a variable-omitted-excess potential F_j, synchronized critical-crossing charging of jobs crossing in A without crossing in B, and a zero-float adaptive ODE interval cover (188 direct + 88 joint outer intervals, 6,299 inner boxes). Also provides an explicit finite-rounding refinement of Jianan Lin's November 2026 branching construction (arXiv:2611.38209v1, valid for m >= 10^8), certifying R_m >= 9896104151/6250000000 - 1/m = 1.58337666416 - 1/m for every m >= 10,000.",
+    "short_description": "Breaks Albers's 24-year 1.916 randomized online makespan bound to 1.913 for all m >= 10,000 via coupled-cap mixtures, plus finite lower bound >= 1.583376.",
+    "theorem": "For non-preemptive randomized online makespan minimization on $m$ identical parallel machines against an oblivious adversary, every $m \\ge 10{,}000$ satisfies $R_m \\le 1913/1000 = 1.913$ (improving Albers, STOC 2002, $1.916$) and $R_m \\ge 9896104151/6250000000 - 1/m = 1.58337666416 - 1/m$ (explicit finite-rounding refinement of Lin, arXiv:2611.38209v1).",
+    "claim_note": "All parameter inequalities, the complete 276-interval zero-float ODE cover (188 direct + 88 joint outer intervals, 6,299 inner boxes at scale 10^-13), the finite-rounding lower-bound box certificate, 740 exact integer offline packings and online collision checks for m in {53, 128, 255, 256}, exhaustive potential-step checks on small sorted vectors, and exact online simulations at m in {10000, 10003} are independently verified without floating-point arithmetic or assert statements by verify_randomized_makespan.py (SHA-256 99cc0e98aaf8649b301cc6544553a39c4282ed2425d15e67971998852cc9c3a5), independently replayed under prlimit --as=235000000:235000000 in normal (6.27s, 14,016 KiB) and -O (6.32s, 14,036 KiB) modes with 203,515 checks and 0 failures, plus six adversarial OPT = 1000 stress tests at m = 10,000. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent adversarial auditing, exposition, and exact verification scripting. Every parameter check, ODE interval enclosure, offline packing check, and online simulation is independently verified without floating-point arithmetic by verify_randomized_makespan.py (203,515 checks, 0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/randomized-online-makespan-1913",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2611.38209",
+    "sourceCredit": "S. Albers (STOC 2002 / J. Algorithms 2002); R. Fleischer and M. Wahl (J. Scheduling 2000); B. Chen, A. van Vliet, and G. J. Woeginger (ORL 1994); T. Sgall (STACS 1997); J. Lin (arXiv:2611.38209v1, 27 Nov 2026)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "68 Computer Science",
+    "subject": "Online scheduling and makespan minimization",
+    "importance_reason": "Breaks Susanne Albers's 24-year-old STOC 2002 randomized online makespan upper bound (1.916) down to 1.913 for all m >= 10,000 via coupled-cap mixtures and zero-float ODE covers, plus a finite-rounding lower bound >= 1.58337666416 - 1/m.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Closing the large-m randomized online makespan gap [1.58337666416, 1.913] (via multi-schedule mixtures beyond two coupled virtual schedules or deeper randomized branching adversaries) and tightening small-m bounds below m = 10,000 remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "online scheduling, makespan minimization, randomized online algorithms, competitive ratio, coupled load caps, oblivious adversary",
+    "references": [
+      {
+        "label": "Albers (STOC 2002 / J. Algorithms 2002), On randomized online scheduling",
+        "url": "https://doi.org/10.1145/509907.509931"
+      },
+      {
+        "label": "Lin (27 Nov 2026), Breaking the e/(e - 1) barrier for randomized online scheduling, arXiv:2611.38209",
+        "url": "https://arxiv.org/abs/2611.38209"
+      },
+      {
+        "label": "Fleischer and Wahl (J. Scheduling 2000), Online scheduling revisited",
+        "url": "https://doi.org/10.1002/1099-1425(200011/12)3:6<343::AID-JOS53>3.0.CO;2-3"
+      },
+      {
+        "label": "Chen, van Vliet, and Woeginger (ORL 1994), A lower bound for randomized on-line scheduling algorithms",
+        "url": "https://doi.org/10.1016/0167-6377(94)90049-3"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and standalone zero-float verifier",
+        "url": "https://zenodo.org/records/25277658/files/randomized-online-makespan-1913-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25277658/files/metadata.json?download=1"
+      }
+    ],
+    "certificateSha256": "99cc0e98aaf8649b301cc6544553a39c4282ed2425d15e67971998852cc9c3a5"
+  },
+  {
     "slug": "online-allocation-barriers-adwords",
     "title": "Structural Ceilings for Correlated-Score Online Matching and a 0.631896 Upper Bound for General-Bid AdWords",
     "date": "2026-12-16",
