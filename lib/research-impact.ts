@@ -119,6 +119,7 @@ export const MAJOR_SLUGS = new Set<string>([
   "evo-moran-db-weak-selection",
   "sierksma-tverberg-4-2-planar",
   "xor-protocol-fourier-growth",
+  "mms4-22-27-additive",
 ]);
 
 /**

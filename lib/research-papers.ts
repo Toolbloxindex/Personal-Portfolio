@@ -33,6 +33,89 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "mms4-22-27-additive",
+    "title": "A 22/27 Maximin Share Guarantee for Four Additive Agents",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T13:13:33.852686Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25292879",
+    "pdfUrl": "https://zenodo.org/records/25292879/files/mms4-22-27-additive.pdf?download=1",
+    "domain": "cs",
+    "impact": "major",
+    "summary": "Proves unconditionally that for any four agents with arbitrary nonnegative real additive valuations over any finite set of indivisible goods, there exists a complete allocation granting every agent at least 22/27 of her maximin share (MMS). This surpasses Ghodsi et al.'s 2018 4/5 barrier by 2/135 and surpasses Correia's Dec 13, 2026 strongly polynomial 13/16 guarantee (Zenodo 25166317) by 1/432. Combining ordering and zero-padding, exact k-item reductions (k = 1, 2, 3, 4), maximal late pair and triple reductions preserving at least 8/9 of each remaining agent's original four-agent MMS in the residual three-agent instance, a completely self-contained pure-integer proof of the three-agent 11/12 grid lemma (518 excluded prefixes and 36 three-set covering checks, requiring no external MILP solver), and a four-bag filling round, the proof certifies all 4,080 four-agent Farkas dual bounds (154 pairs, 446 direct triples, and 3,480 witness-partition triples across all 73,728 labelled placements and 10,434 count tuples / 2,235 survivors) in exact integer arithmetic. Also exhibits an exact tight relaxation witness showing that 22/27 is the sharp ceiling of this LP framework under the 11/12 three-agent reduction, while noting that the proof establishes existence via finite search rather than polynomial running time.",
+    "short_description": "Proves unconditional existence of a 22/27-MMS allocation for four additive agents (beating 4/5 by 2/135 and 13/16 by 1/432), with a self-contained 3-agent 11/12 proof and 4,080 + 518 exact integer LP certificates.",
+    "theorem": "For any finite set $M$ of indivisible goods and any four nonnegative real additive valuations $v_1, v_2, v_3, v_4 : 2^M \\to \\mathbb{R}_{\\ge 0}$, there exists a complete partition $(A_1, A_2, A_3, A_4)$ of $M$ satisfying $v_i(A_i) \\ge \\frac{22}{27}\\mu_4(v_i, M)$ for every $i \\in [4]$. Moreover, the point $(v_1, \\dots, v_{13}, P, z) = (19, 11, 11, 11, 11, 3, \\dots, 3, 45, 24)$ certifies that $22/27$ is tight for the current linear relaxation under the $11/12$ three-agent reduction.",
+    "claim_note": "Establishes unconditional existence of a complete 22/27-MMS allocation for four arbitrary nonnegative real additive valuations, surpassing both Ghodsi et al.'s 4/5 guarantee (+2/135) and Correia's Dec 13, 2026 strongly polynomial 13/16 guarantee (Zenodo 25166317, +1/432). The construction proves existence via finite search and makes no polynomial running-time claim (Zenodo 25166317 remains the strongest strongly polynomial algorithm at 13/16). Every finite step is independently checked without floating-point arithmetic, true-divisions, or assert statements by verify_mms4_22_27.py (484 lines, stdlib itertools only; SHA-256 c4bb182072c44138718fffd3bf407d6d5cbf5f8806b9625fcc68d04334f8c499), replayed under prlimit --as=235000000:235000000 in normal (15.82s, 12,668 KiB) and -O (15.73s, 12,700 KiB) modes with byte-identical output (SHA-256 2fb068e26a61adc269d13d18878344ab0167a92f30876513bbab0cf336c2d817), supplemented by 10,144 four-agent and 1,200 three-agent adversarial integer tests (0 failures). Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent two-family adversarial auditing, exposition, and exact verification scripting. All 518 three-agent grid exclusions, 36 covering checks, 73,728 labelled placement cross-checks, and 4,080 four-agent Farkas dual certificates are verified in pure integer arithmetic by verify_mms4_22_27.py (0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/mms4-22-27-additive",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/1704.00222",
+    "sourceCredit": "M. Ghodsi, M. Hajiaghayi, M. Seddighin, S. Seddighin, and H. Yami (EC 2018 / AIJ 2021, arXiv:1704.00222, Theorem A.6); U. Feige and A. Norkin (arXiv:2205.05363, 2022); T. Correia (Zenodo 10.5281/zenodo.25166317, 13 Dec 2026); T. Ezra and T. Garbuz (arXiv:2609.15085, Sep 2026); J. Garg and S. Taki (arXiv:1903.00029); H. Akrami and J. Garg (SODA 2024, arXiv:2307.07304); X. Huang and S. Zhou (arXiv:2511.13056, Nov 2025)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "68 Computer Science",
+    "subject": "Fair division and algorithmic game theory",
+    "importance_reason": "Raises the unconditional four-agent additive maximin share existence guarantee to 22/27, strictly beating both the classical 2018 4/5 barrier (+2/135) and the strongly polynomial 13/16 threshold (+1/432), with a completely self-contained exact-integer proof of the three-agent 11/12 lemma and an exact relaxation tightness obstruction.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Closing the remaining four-agent additive MMS gap in [22/27, 20/21] (where 20/21 is the Ezra-Garbuz 11-good impossibility bound) and matching or surpassing 22/27 with a strongly polynomial-time algorithm remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "fair division, maximin share, additive valuations, indivisible goods, four agents, exact linear programming",
+    "references": [
+      {
+        "label": "Ghodsi, Hajiaghayi, Seddighin, Seddighin, and Yami (EC 2018 / AIJ 2021), Fair allocation of indivisible goods: improvement and generalization, arXiv:1704.00222",
+        "url": "https://arxiv.org/abs/1704.00222"
+      },
+      {
+        "label": "Correia (13 Dec 2026), Strongly polynomial-time 13/16-MMS allocation for four additive agents, Zenodo 10.5281/zenodo.25166317",
+        "url": "https://doi.org/10.5281/zenodo.25166317"
+      },
+      {
+        "label": "Feige and Norkin (2022), Improved maximin fair allocation of indivisible items to three agents, arXiv:2205.05363",
+        "url": "https://arxiv.org/abs/2205.05363"
+      },
+      {
+        "label": "Ezra and Garbuz (Sep 2026), Improved impossibility bounds for maximin share allocations, arXiv:2609.15085",
+        "url": "https://arxiv.org/abs/2609.15085"
+      },
+      {
+        "label": "Feige, Sapir, and Tauber (WINE 2021), A tight negative example for MMS fair allocations, arXiv:2104.04977",
+        "url": "https://arxiv.org/abs/2104.04977"
+      },
+      {
+        "label": "Garg and Taki (AIJ 2021), An improved approximation algorithm for maximin shares, arXiv:1903.00029",
+        "url": "https://arxiv.org/abs/1903.00029"
+      },
+      {
+        "label": "Akrami and Garg (SODA 2024), Breaking the 3/4 barrier for approximate maximin share, arXiv:2307.07304",
+        "url": "https://arxiv.org/abs/2307.07304"
+      },
+      {
+        "label": "Huang and Zhou (Nov 2025), A strongly polynomial-time 7/9-approximation algorithm for maximin share allocations, arXiv:2511.13056",
+        "url": "https://arxiv.org/abs/2511.13056"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25292879/files/mms4-22-27-additive.pdf?download=1"
+      },
+      {
+        "label": "Source & Verifier Archive (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25292879/files/mms4-22-27-additive-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/mms4-22-27-additive"
+      },
+      {
+        "label": "Standalone Python Verifier",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/mms4-22-27-additive/verify_mms4_22_27.py"
+      }
+    ],
+    "certificateSha256": "c4bb182072c44138718fffd3bf407d6d5cbf5f8806b9625fcc68d04334f8c499"
+  },
+  {
     "slug": "xor-protocol-fourier-growth",
     "title": "Centered Moments and Fourier Growth of XOR Fibers of Communication Protocols",
     "date": "2026-12-16",
