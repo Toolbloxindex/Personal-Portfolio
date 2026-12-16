@@ -76,6 +76,8 @@ export const SELECTED_HIGHLIGHT_ORDER = [
   "chromatic-zeros-below-367-cubic-594",
   "pfr-shear-polarization-bounded-torsion",
   "quantum-maxcut-qubit-06305",
+  "inducibility-p4-p5-lower-bounds",
+  "hardcore-zeros-polygons-18735",
 ] as const;
 
 export const SELECTED_HIGHLIGHT_SLUGS = new Set<string>(SELECTED_HIGHLIGHT_ORDER);
@@ -118,6 +120,8 @@ export const MAJOR_SLUGS = new Set<string>([
   "chromatic-zeros-below-367-cubic-594",
   "pfr-shear-polarization-bounded-torsion",
   "quantum-maxcut-qubit-06305",
+  "inducibility-p4-p5-lower-bounds",
+  "hardcore-zeros-polygons-18735",
 ]);
 
 /**

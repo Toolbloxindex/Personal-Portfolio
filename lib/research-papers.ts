@@ -33,6 +33,124 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "hardcore-zeros-polygons-18735",
+    "title": "Sharp Complex Zero-Free Regions and Finite Orbit Obstructions for the Bounded-Degree Hard-Core Model",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T03:45:51.726262Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25266733",
+    "pdfUrl": "https://zenodo.org/records/25266733/files/hardcore-zeros-polygons-18735.pdf?download=1",
+    "domain": "math",
+    "impact": "major",
+    "selectedHighlight": true,
+    "summary": "Establishes sharp complex zero-free regions and matching finite-orbit obstructions for the independence polynomial (hard-core lattice gas partition function) of finite simple graphs of maximum degree at most Delta >= 3 in the scaled fugacity Lambda = (Delta - 1) * lambda. Multi-directional convex log polygons combined with a polygonal flow-transfer theorem for z' = -z^2 prove that the closed right-half-plane semidisk |Lambda| <= 3747/2000 = 1.8735 is zero-free for every Delta >= 3 (+14.23% over Zenodo 25094688 1.64 and +22.3% over BCSV 1.5318), while an explicit 22-step exact orbit obstruction at 1873509/1000000 pins the supremal universal semidisk, limiting semidisk, and limiting imaginary intercept simultaneously inside [1.873500, 1.873509]. For Delta = 3, 4, 5, 6, certifies raw closed RHP and imaginary radii 447/200 = 2.235 (+35.45%), 77/75 (+26.23%), 83/125 = 0.664 (+24.11%), and 49/100 = 0.49 (+22.50%), plus global polar regions strictly dominating prior envelopes across all angles. Analytically proves a linear-width complex sector d|lambda| <= C_d exp(-5t/6) up to every finite critical point lambda_c(Delta), uniform finite-degree attainability of the Bencs-Buys-Peters limiting curve G(t) on [0, pi/18], an exact limiting boundary arc R_inf(t) = B(t) on [105 deg, 108 deg] via a repelling three-cycle, and tree universality proving worst-case zero sets coincide for general, triangle-free, and bipartite graphs.",
+    "short_description": "Pins the universal hard-core right-half-plane zero-free semidisk inside [1.873500, 1.873509], boosts Delta = 3..6 radii by 22.5% to 35.5%, and proves linear critical width.",
+    "theorem": "For every $d = \\Delta - 1 \\ge 2$ and every finite simple graph $G$ of maximum degree at most $\\Delta$, $Z_G(\\lambda) \\neq 0$ throughout the universal closed right-half-plane semidisk $|d\\lambda| \\le 3747/2000 = 1.8735$, $\\operatorname{Re}\\lambda \\ge 0$ (and for $\\Delta = 3,4,5,6$ up to raw RHP and imaginary radii $447/200$, $77/75$, $83/125$, $49/100$), across certified global polar tables dominating prior envelopes, and inside the linear critical sector $d|\\lambda| \\le C_d e^{-5|\\arg\\lambda|/6}$ ($|\\arg\\lambda| \\le 9/50$) and universal BBP arc $G(t)$ on $[0, \\pi/18]$. Conversely, an exact $22$-step orbit obstruction at $1873509/1000000$ pins the supremal universal semidisk, limiting semidisk, and imaginary intercept inside $[1.873500, 1.873509]$, and a repelling three-cycle proves $R_\\infty(t) = B(t)$ identically on $[105^\\circ, 108^\\circ]$.",
+    "claim_note": "All 5 theorems (341 convex log-polygon certificates including polygonal ODE flow transfer z' = -z^2, 15 finite orbit obstructions at 80- and 225-digit exact fixed-point precision, exact [105, 108] degree repelling three-cycle arc, linear critical sector up to lambda_c(Delta), uniform finite-degree attainability of the BBP curve G(t) on [0, pi/18], tightened left-half-plane analytic bound N_d(delta), BCSV and single-disk dominance proofs, and 108 Rouche-certified actual roots across 12 test graphs) are verified with zero floating-point operations by verify_hardcore_zeros.py (SHA-256 1a911cd64609afb927084e586e600cd8303fc77dc5e9a184713636983b71785b), independently replayed under prlimit --as=235000000:235000000 (normal and -O) in 12.1s with 810,840 exact integer checks, 0 failures, and 23,832 KiB peak RSS, plus independent high-precision cross-checks of the 22-step obstruction, repelling 3-cycle, and BBP curve. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof discovery, independent two-family adversarial auditing, exposition, and exact verification scripting. Every convex log-polygon invariance certificate, polygonal flow-transfer check, finite orbit obstruction, comparison bound, and Rouche root isolation is independently verified with zero floating-point arithmetic by verify_hardcore_zeros.py (810,840 checks, 0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/hardcore-zeros-polygons-18735",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2204.04868",
+    "sourceCredit": "J. B. Shearer (1985); A. D. Scott and A. D. Sokal (2005); H. Peters and G. Regts (2019); F. Bencs, P. Csikvari, P. Srivastava, and J. Vondrak (SODA 2023); F. Bencs, P. Buys, and H. Peters (Michigan Math. J. 2025)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics",
+    "subject": "Independence polynomials, hard-core lattice gas, and complex zero-free regions",
+    "importance_reason": "Pushes the universal right-half-plane hard-core zero-free semidisk from 1.64 to 1.8735 (+14.23%) and pins the exact supremal universal and limiting threshold within width 9e-6 at [1.873500, 1.873509], boosts Delta = 3..6 radii by 22.5% to 35.5%, achieves linear angular width to criticality, and identifies an exact limiting boundary arc on [105 deg, 108 deg].",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Closing the residual 9e-6 gap in [1.873500, 1.873509], determining the exact finite-degree imaginary intercepts for Delta = 3, 4, 5, 6, and finding a closed elementary global formula for the limiting boundary R_inf(t) outside [0, pi/18] and [105 deg, 108 deg] remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "independence polynomial, hard-core lattice gas, zero-free regions, convex log polygons, exponential map, bounded-degree graphs",
+    "references": [
+      {
+        "label": "Bencs, Csikvari, Srivastava, and Vondrak (SODA 2023), On complex roots of the independence polynomial",
+        "url": "https://arxiv.org/abs/2204.04868"
+      },
+      {
+        "label": "Bencs, Buys, and Peters (2025), The limit of the zero-free region of the hard-core model, Michigan Math. J. 75",
+        "url": "https://arxiv.org/abs/2111.06451"
+      },
+      {
+        "label": "Peters and Regts (2019), On a conjecture of Sokal concerning roots of the independence polynomial",
+        "url": "https://arxiv.org/abs/1701.08049"
+      },
+      {
+        "label": "Correia (2026), Quantitative complex zero-free regions via Stieltjes-Cauchy transfer, Zenodo 25094688",
+        "url": "https://doi.org/10.5281/zenodo.25094688"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and standalone zero-float verifier",
+        "url": "https://zenodo.org/records/25266733/files/hardcore-zeros-polygons-18735-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25266733/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "inducibility-p4-p5-lower-bounds",
+    "title": "Improved Lower Bounds, Extension Rigidity, and an Order-Eight Obstruction for Path Inducibility",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T03:35:25.000000Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25266580",
+    "pdfUrl": "https://zenodo.org/records/25266580/files/inducibility-p4-p5-lower-bounds.pdf?download=1",
+    "domain": "math",
+    "impact": "major",
+    "selectedHighlight": true,
+    "summary": "Establishes five exact, zero-float results for the classical Pippenger-Golumbic graph inducibility problem on P_4 (the sole unresolved four-vertex graph since 1975) and P_5 / house: an iterated weighted 44-vertex template yields I(P_4) >= 25190456036574818404698 / 124998361255281426918637 = 0.2015262903... (+1.041e-4 over Kielak 2023 6600/32767, with both a 2-weight 29:22 specialization and a non-iterated empty-diagonal step graphon already clearing +1e-4); a short hand count in the iterated Johnson graph J(6,3) proves I(P_5) = I(house) >= 720/7619 = 0.0945005906... (+7.63e-4 over Even-Zohar and Linial 1968/20995); an exhaustive 2^32 scan proves single-vertex extension rigidity of Kielak's 32-vertex graph (maximum 1100 induced P_4 copies attained uniquely by the 64 clone neighbourhoods); and an exact order-eight flag-algebra upper certificate at 5117/25000 = 0.20468 paired with a primal integer Schur-complement obstruction at 4087/20000 = 0.20435 across all 6178 complement orbits proves this order-eight relaxation cannot reach published nine-vertex upper bounds.",
+    "short_description": "Raises I(P_4) >= 0.20152629 (+1.041e-4 over Kielak) and I(P_5) = I(house) >= 720/7619 (+7.63e-4), proves 2^32 extension rigidity of Kielak's graph, and certifies an order-8 flag-algebra obstruction at 0.20435.",
+    "theorem": "Iterated weighted substitution on an explicit $44$-vertex template yields $I(P_4) \\ge 25190456036574818404698 / 124998361255281426918637 \\approx 0.2015262903$ (beating Kielak's $6600/32767$ by more than $1.041 \\times 10^{-4}$), and balanced iteration of the Johnson graph $J(6,3)$ yields $I(P_5) = I(\\mathrm{house}) \\ge 720/7619 \\approx 0.0945005906$ (beating $1968/20995$ by $6432/8418995$). Moreover, across all $2^{32}$ single-vertex extensions of Kielak's $32$-vertex graph, every extension lies in at most $1100$ induced $P_4$ copies with equality uniquely at the $64$ clone neighbourhoods, and the full order-$8$ flag-algebra relaxation with one-root stationarity and edge-flip positivity admits an exact primal obstruction at $4087/20000 = 0.20435$ alongside a dual certificate at $5117/25000 = 0.20468$.",
+    "claim_note": "All five theorems (44-vertex weighted blow-up, two-weight and empty-diagonal specializations, J(6,3) hand count for P_5 and house, exhaustive 2^32 single-vertex extension rigidity of Kielak's 32-vertex graph, exact order-8 upper certificate 5117/25000, and exact feasible probability law on all 6178 eight-vertex complement orbits at 4087/20000 with 86 flag-algebra PSD matrices, 46 stationarity equations, 572 edge-flip inequalities, and 33 edge-flip-weighted PSD matrices certified via exact integer Schur complements) are verified without floating-point arithmetic by verify_inducibility_p4.py (SHA-256 5ace73135dfc11592a281db419a0418fa3454e1d59c09da4e69bb41ac882d7a9), independently replayed under prlimit --as=235000000:235000000 (both normal and -O) with 64,643 exact checks, 0 failures, ~31s runtime, and 75 MiB peak RSS, plus independent brute-force reconstruction of H_44 and J(6,3). Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof discovery, independent two-family adversarial auditing, exposition, and exact verification scripting. Every combinatorial count, rational substitution bound, exhaustive 2^32 extension scan, and exact integer flag-algebra certificate is independently verified with zero floating-point arithmetic by verify_inducibility_p4.py (64,643 checks, 0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/inducibility-p4-p5-lower-bounds",
+    "source": "literature",
+    "source_url": "https://doi.org/10.1016/0095-8956(75)90084-2",
+    "sourceCredit": "N. Pippenger and M. C. Golumbic (1975); J. Hirst (2014); C. Even-Zohar and N. Linial (2015); B. Kielak (2023); B. Lidicky and J. Volec (2026); A. Uyar (2026)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics",
+    "subject": "Graph inducibility, iterated blow-ups, and flag algebras",
+    "importance_reason": "Substantially improves the lower bound on the inducibility of P_4 (the sole unresolved four-vertex graph since 1975) by over 1e-4, improves I(P_5) = I(house) via a clean Johnson-graph hand count, explains local stalling around Kielak's 32-vertex graph by an exact 2^32 scan, and pins down the exact order-8 flag-algebra barrier.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Determining the exact values of I(P_4) (now bracketed between 0.20152629 and published nine-/ten-vertex upper bounds near 0.20332375) and I(P_5) = I(house) remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "graph inducibility, four-vertex path, five-vertex path, iterated blow-up, flag algebras, Johnson graph",
+    "references": [
+      {
+        "label": "Pippenger and Golumbic (1975), The inducibility of graphs, JCTB 19",
+        "url": "https://doi.org/10.1016/0095-8956(75)90084-2"
+      },
+      {
+        "label": "Even-Zohar and Linial (2015), A note on the inducibility of 4-vertex graphs, Graphs Combin. 31",
+        "url": "https://arxiv.org/abs/1312.1205"
+      },
+      {
+        "label": "Kielak (2023), Generalizations of Turan-type problems, Ph.D. thesis",
+        "url": "https://ruj.uj.edu.pl/server/api/core/bitstreams/7b9e5258-9164-4e7b-bd7c-e5cfce31db9d/content"
+      },
+      {
+        "label": "Lidicky and Volec (2026), Solving large SDPs from flag algebra problems",
+        "url": "https://arxiv.org/abs/2610.33850"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and standalone zero-float verifier",
+        "url": "https://zenodo.org/records/25266580/files/inducibility-p4-p5-lower-bounds-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25266580/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
     "slug": "quantum-maxcut-qubit-06305",
     "title": "Entangling Rotations Chosen by Both Endpoints: Classical Approximation Ratios 0.6305, 0.6315, and 0.8535 for Qubit Quantum Max-Cut",
     "date": "2026-12-16",
