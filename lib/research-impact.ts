@@ -86,6 +86,7 @@ export const SELECTED_HIGHLIGHT_ORDER = [
   "prophet-secretary-0708",
   "max-bisection-08781",
   "oblivious-ranking-matching-upper-bounds",
+  "online-makespan-17-9",
 ] as const;
 
 export const SELECTED_HIGHLIGHT_SLUGS = new Set<string>(SELECTED_HIGHLIGHT_ORDER);
@@ -138,6 +139,7 @@ export const MAJOR_SLUGS = new Set<string>([
   "prophet-secretary-0708",
   "max-bisection-08781",
   "oblivious-ranking-matching-upper-bounds",
+  "online-makespan-17-9",
 ]);
 
 /**

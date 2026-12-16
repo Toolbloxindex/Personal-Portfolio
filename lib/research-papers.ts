@@ -33,6 +33,66 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "online-makespan-17-9",
+    "title": "A Deterministic 17/9 Lower Bound for Online Makespan Scheduling",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T06:35:24.611057Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25273497",
+    "pdfUrl": "https://zenodo.org/records/25273497/files/online-makespan-17-9.pdf?download=1",
+    "domain": "cs",
+    "impact": "major",
+    "selectedHighlight": true,
+    "summary": "Proves that every deterministic online algorithm for makespan minimization on m identical parallel machines has competitive ratio at least 17/9 = 1.8888... for every m >= 231,532, as well as for every positive integer linear combination of {4600, 5001, 5013, 8192}, including m = 8192. More explicitly, for every integer N >= 24 and every such m, there exists a prescribed list of at most (7N + 7)m + 1 positive rational jobs such that every deterministic online algorithm attains makespan at least (17/9 - 1/N^2) times the offline optimum on some nonempty prefix (and allowing any fixed additive constant does not reduce the multiplicative ratio below 17/9). This surpasses the previous strongest deterministic lower bound (1.887111 at m = 8192, Xiao and Tan, arXiv:2611.32565, 24 November 2026) by 16001/9000000 > 0.001777 and Rudin's 1.880 by 2/225, and upgrades a single-machine-count limsup bound to an unconditional liminf bound liminf_{m -> infty} D_m >= 17/9. The proof certifies a single reusable regular phase pattern against a geometric history envelope covering arbitrarily many prior phases, drives the normalized minimum load past a double-root quadratic recurrence bottleneck at y = 4/3, finishes with four fixed suffix phases and one terminal job, and composes four generator blocks sharing identical grids and multipliers.",
+    "short_description": "Proves an exact 17/9 deterministic lower bound for online makespan scheduling for all m >= 231,532 and m = 8192 (+0.001778 over Xiao and Tan Nov 2026).",
+    "theorem": "Let $\\mathcal{B} = \\{4600, 5001, 5013, 8192\\}$. For every $m$ expressible as a positive sum of elements of $\\mathcal{B}$ (including $m = 8192$ and every integer $m \\ge 231{,}532$) and every integer $N \\ge 24$, there exists a prescribed list of at most $(7N + 7)m + 1$ positive rational jobs such that every deterministic online algorithm on $m$ identical machines attains makespan at least $(17/9 - 1/N^2)\\,\\mathrm{OPT}$ on some nonempty prefix. In particular, $D_m \\ge 17/9$ for all such $m$ and $\\liminf_{m \\to \\infty} D_m \\ge 17/9$.",
+    "claim_note": "All 2,996 exact integer bin-packing certificates across generator blocks m in {4600, 5001, 5013, 8192} (714 + 727 + 734 + 821), exact Frobenius coverage verifying 231,531 unrepresentable and 231,532..236,131 representable, exact double-root recurrence identities and finite trajectories (N = 24, 50, 100, 300), and exhaustive small-machine state-space replays (m = 2, 3, 6) are independently verified without floating-point arithmetic by verify_makespan.py (SHA-256 d3c7b2281e281f29e71c469c94230fdd9fd34776904903e7149bbf3a0331f549), independently replayed under prlimit --as=235000000:235000000 (normal and -O) in 14.5s with 23,807,593 exact checks, 0 failures, and 17.1 MiB peak RSS, plus an independent literal bin-by-bin FFD cross-check. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent adversarial auditing, exposition, and exact verification scripting. Every finite integer packing certificate (2,996 packings), Frobenius coverage check, recurrence identity, and small-machine state-space replay is independently verified without floating-point arithmetic by verify_makespan.py (23,807,593 checks, 0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/online-makespan-17-9",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2611.32565",
+    "sourceCredit": "R. L. Graham (SIAM J. Appl. Math. 1969); R. Fleischer and M. Wahl (J. Sched. 2000); J. F. Rudin III (Ph.D. thesis 2001); J. Xiao and Z. Tan (arXiv:2611.32565, 24 Nov 2026)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "68 Computer Science",
+    "subject": "Online makespan scheduling on identical parallel machines",
+    "importance_reason": "Raises the deterministic online makespan scheduling lower bound to the exact rational 17/9 = 1.8888..., surpassing Xiao and Tan (Nov 2026, 1.887111 at m = 8192) and establishing an unconditional liminf bound for all m >= 231,532.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Narrowing the remaining large-m deterministic gap [17/9, 1.9201] (Fleischer and Wahl 2000), lowering the machine-count threshold below 231,532, and improving the randomized oblivious-adversary gap [1.5833766, 1.916] remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "online scheduling, makespan minimization, identical machines, competitive ratio lower bound, offline bin packing, exact integer verification",
+    "references": [
+      {
+        "label": "Xiao and Tan (24 Nov 2026), Improved lower bounds for online parallel machine scheduling, arXiv:2611.32565",
+        "url": "https://arxiv.org/abs/2611.32565"
+      },
+      {
+        "label": "Fleischer and Wahl (J. Sched. 2000), Online scheduling revisited",
+        "url": "https://doi.org/10.1002/1099-1425(200011/12)3:6<343::AID-JOS54>3.0.CO;2-K"
+      },
+      {
+        "label": "Rudin and Chandrasekaran (SICOMP 2003), Improved bounds for the online scheduling problem",
+        "url": "https://doi.org/10.1137/S0097539702403438"
+      },
+      {
+        "label": "Lin (27 Nov 2026), An improved lower bound for randomized online scheduling, arXiv:2611.38209",
+        "url": "https://arxiv.org/abs/2611.38209"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and standalone zero-float verifier",
+        "url": "https://zenodo.org/records/25273497/files/online-makespan-17-9-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25273497/files/metadata.json?download=1"
+      }
+    ],
+    "certificateSha256": "d3c7b2281e281f29e71c469c94230fdd9fd34776904903e7149bbf3a0331f549"
+  },
+  {
     "slug": "oblivious-ranking-matching-upper-bounds",
     "title": "Sharp 3/4 Fixed-Order Oblivious Matching and Sub-0.72355 Random-Order Ranking Upper Bounds",
     "date": "2026-12-16",
