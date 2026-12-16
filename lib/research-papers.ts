@@ -33,6 +33,69 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "signed-rectangle-rank-bounds",
+    "title": "Signed Rectangle Rank: Coupled Lattice Bounds, Linear Separation, Exact Small-Rank Classification, and Cartesian Power Dichotomy",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T11:55:56.115700Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25288703",
+    "pdfUrl": "https://zenodo.org/records/25288703/files/signed-rectangle-rank-bounds.pdf?download=1",
+    "domain": "cs",
+    "impact": "flagship",
+    "summary": "Establishes quantitative lower bounds, coupled-lattice upper bounds, exact small-rank classifications, and structural thresholds for the signed rectangle rank srr(M) of Boolean matrices of real rank r, advancing Question 1.5 of Hambardzumyan, Lovett, and Shirley (CCC 2026, arXiv:2510.02583v3), which remains open in general. Proves (1 + 1/3047) r - O(1) <= F(r) <= (1/2) r log_2 r + r log_2 log_2 r + O(r) for F(r) = max_{r(M) = r} srr(M). The constant-factor separation arises from Cartesian row powers of a 386-point hyperplane gadget (11k + ceil(k/277) <= s(P_k) <= 12k) via an inverse concentration lemma and two-prime modular obstructions; more generally, we prove an exact integer-generation dichotomy characterizing when Cartesian row powers A^{[k]} of a fixed zero-row Boolean table have sublinear excess O_A(k^{3/4} sqrt(log(2k))) versus linear excess Theta_A(k). The upper bound couples row and column integer lattices through differential entropy (4^d <= (2 pi e / 3)^r binom(d, r) D / G), proving srr(M) = O(r) whenever D/G <= C^r and O(r log(2 + w)) for row/column weight <= w; we also prove that the leading constant 1/2 is sharp for the two-sided maximal dissociated-set procedure via tagged Lindstrom detecting blocks. Finally, we determine (F(0), ..., F(5)) = (0, 1, 2, 4, 6, 7) with full rank-3 and rank-4 extremizer classification, prove tight s(E_k) = k + Theta((k^2 log k)^{1/3}) for the complementary-literal table (vs partitioning number 2k), and refine unequal-mode tensor and adjacent cross-intersecting set-system bounds.",
+    "short_description": "Proves (1 + 1/3047) r - O(1) <= F(r) <= (1/2) r log_2 r + r log_2 log_2 r + O(r), two-sided HLS sharpness 1/2, exact F(0..5) = (0,1,2,4,6,7), and Cartesian power dichotomy.",
+    "theorem": "For $F(r) := \\max_{r(M) = r} \\operatorname{srr}(M)$ over Boolean matrices of real rank $r$, $(1 + 1/3047) r - O(1) \\le F(r) \\le \\frac{1}{2} r \\log_2 r + r \\log_2 \\log_2 r + O(r)$, via $4^d \\le (2\\pi e / 3)^r \\binom{d}{r} (D / G)$ (whose leading $1/2$ is sharp for the two-sided maximal dissociated-set procedure). Moreover, $(F(0), \\ldots, F(5)) = (0, 1, 2, 4, 6, 7)$, $s(E_k) = k + \\Theta((k^2 \\log k)^{1/3})$ (vs $p(E_k) = 2k$), and for any fixed nonzero zero-row Boolean table $A$ of rank $d$, $s(A^{[k]}) = d k + o(k)$ if and only if some $d$ nonzero Boolean vectors in the real column span of $A$ generate every column of $A$ over $\\mathbb{Z}$.",
+    "claim_note": "Question 1.5 of Hambardzumyan, Lovett, and Shirley (whether srr(M) <= O(r(M))) remains explicitly open in general. All analytic proofs are self-contained modulo Spencer's discrepancy theorem (1985). All finite checks (386-point gadget and 12 local forms, dictionary exclusions and closed-table censuses through rank 5, Lindstrom detecting matrices through h = 5, benchmark full-rank matrices, odd-parity tensors through order 8, and sample partition-identity grids) are certified without floating-point operations, true-divisions, or assert statements by verify_srr.py (502 lines; SHA-256 776de80076d8e18ee6b7a74b1afdd65cebc644521ee4370f8ae27bb05a2bf93e), independently replayed under prlimit --as=235000000:235000000 in normal (7.12s, 18.1 MiB) and -O (7.16s, 18.5 MiB) modes with byte-identical output (SHA-256 de05b5bc4ce603ac681e7b2337433ea0ab1054c01f7662a65b98ae10975915b6). Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent two-family adversarial auditing, exposition, and exact verification scripting. Every finite configuration census, dictionary exclusion, local gadget check, detecting-matrix test, and partition identity is certified without floating-point arithmetic by verify_srr.py (0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/signed-rectangle-rank-bounds",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2510.02583",
+    "sourceCredit": "L. Hambardzumyan, S. Lovett, and M. Shirley (CCC 2026, LIPIcs 383, arXiv:2510.02583v3, Question 1.5); B. Lindstrom (Canad. Math. Bull. 1965); J. Spencer (Trans. AMS 1985); S. Fiorini, M. Macchia, and K. Pashkovich (arXiv:1806.06011)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "68 Computer Science",
+    "subject": "Communication complexity and Boolean matrix factorizations",
+    "importance_reason": "Establishes the first constant-factor linear separation F(r) >= (1 + 1/3047) r - O(1), halves the general HLS upper bound to (1/2) r log_2 r + r log_2 log_2 r + O(r) with matching two-sided procedural sharpness 1/2, computes exact F(0..5) = (0,1,2,4,6,7), determines exact s(E_k) = k + Theta((k^2 log k)^{1/3}), and proves a complete integer-generation dichotomy for Cartesian row powers.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Question 1.5 of Hambardzumyan, Lovett, and Shirley (whether srr(M) <= O(r(M)) universally or F(r)/r is unbounded) and the fixed-order tensor Question 4.7 remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "signed rectangle rank, log-rank conjecture, Boolean matrices, dissociated sets, lattice minors, Spencer discrepancy, communication complexity",
+    "references": [
+      {
+        "label": "Hambardzumyan, Lovett, and Shirley (CCC 2026), The log-rank conjecture: new equivalent formulations, arXiv:2510.02583v3",
+        "url": "https://arxiv.org/abs/2510.02583"
+      },
+      {
+        "label": "Lindstrom (Canad. Math. Bull. 1965), On a combinatorial problem in number theory",
+        "url": "https://doi.org/10.4153/CMB-1965-034-2"
+      },
+      {
+        "label": "Spencer (Trans. AMS 1985), Six standard deviations suffice",
+        "url": "https://doi.org/10.1090/S0002-9947-1985-0784009-0"
+      },
+      {
+        "label": "Fiorini, Macchia, and Pashkovich (2018), Extension complexity of low-dimensional polytopes, arXiv:1806.06011",
+        "url": "https://arxiv.org/abs/1806.06011"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25288703/files/signed-rectangle-rank-bounds.pdf?download=1"
+      },
+      {
+        "label": "Sources & Verifier Archive (Zenodo)",
+        "url": "https://zenodo.org/records/25288703/files/signed-rectangle-rank-bounds-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/signed-rectangle-rank-bounds"
+      }
+    ],
+    "certificateSha256": "776de80076d8e18ee6b7a74b1afdd65cebc644521ee4370f8ae27bb05a2bf93e"
+  },
+  {
     "slug": "moran-bd-temperature-adversarial-time",
     "title": "Temperature Amplification, Worst Starting Sites, and Conditional Fixation Time in the Moran Birth-Death Process",
     "date": "2026-12-16",
