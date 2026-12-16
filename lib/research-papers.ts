@@ -33,6 +33,81 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "xor-protocol-fourier-growth",
+    "title": "Centered Moments and Fourier Growth of XOR Fibers of Communication Protocols",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T12:57:44.649810Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25292332",
+    "pdfUrl": "https://zenodo.org/records/25292332/files/xor-protocol-fourier-growth.pdf?download=1",
+    "domain": "cs",
+    "impact": "major",
+    "summary": "Proves an unconditional upper bound on the level-k absolute Fourier weight L_{1,k}(h) of the XOR fiber h(z) = E[C(x,y) | x * y = z] of any deterministic or randomized interactive communication protocol C of worst-case cost d on n-bit inputs: writing ell = ceil(log_2(2n)), L_{1,k}(h) <= 2^{50+22k} (k ell)^{3k+3} d^{k-1} for all 2 <= k <= n. At level two this gives L_{1,2}(h) <= 2^{103} d ell^9, improving the FOCS 2023 O(d^{3/2} log^3 n) bound of Girish, Sinha, Tal, and Wu (arXiv:2307.13926) to the conjectured sharp linear exponent in d (matched up to polylogarithmic factors by two-block XOR majority) and saving a full power of d at every fixed higher level. Working directly on the discrete hypercube without truncated Gaussian box estimates, the proof separates conditional mean products from centered cross-covariances, absorbs centered martingale drift unconditionally via an operator-norm-clipped convex potential, refines each communication turn via merged finite-precision cleanliness splits keeping J <= 4B pointwise, and controls signed mean projections through a dyadic time-interval martingale decomposition. Combining the level-two bound with a self-contained Gaussian interpolation argument lifts the randomized communication complexity lower bound for XOR-lifted Forrelation from Omega~(n^{1/3}) to Omega(sqrt(n) / log^8 n) (d >= 2^{-103} sqrt(N) ln N / ell^9), closing the quantum-versus-classical separation up to polylogarithmic factors.",
+    "short_description": "Proves L_{1,2} <= 2^{103} d ell^9 and O_k(ell^{3k+3} d^{k-1}) for d-bit XOR communication protocols, breaking FOCS 2023 d^{3/2} to sharp linear d and lifting Forr o XOR to Omega(sqrt(n)/log^8 n).",
+    "theorem": "For every deterministic or randomized interactive communication protocol $C$ of worst-case cost $d$ on $n$-bit inputs with XOR fiber $h(z) = \\mathbb{E}[C(x, y) \\mid x \\odot y = z]$ and $\\ell = \\lceil \\log_2(2n) \\rceil$: (1) $L_{1, k}(h) \\le 2^{50 + 22k} (k \\ell)^{3k + 3} d^{k - 1}$ for all $2 \\le k \\le n$ (in particular $L_{1, 2}(h) \\le 2^{103} d \\ell^9$); and (2) for the $\\mathrm{Forr} \\circ \\mathrm{XOR}$ promise on $n = 2N$ bits ($N \\ge 2^{40}$ a power of two), every randomized protocol with error at most $1/3$ has cost $d \\ge 2^{-103} \\sqrt{N} \\ln N / \\ell^9 = \\Omega(\\sqrt{n} / \\log^8 n)$.",
+    "claim_note": "Resolves the conjectured sharp linear dependence on communication cost d at Fourier level 2 (up to polylogarithmic factors) and improves the d-exponent by 1 at every fixed higher level k >= 2, lifting Forr o XOR randomized communication from Omega~(n^{1/3}) to Omega(sqrt(n)/log^8 n). The conjectured exponent d^{k/2} for k >= 3 and removing polylogarithmic factors remain open. The general dimension-independent analytic bounds are proved mathematically in the manuscript; all 7 parameter polynomial inequalities, 33,152 hypercontractivity coefficient checks, 18,150 clipped binary-split checks (22,620 clipped edges), 8,190 dyadic prefix partitions, 2,032 adaptive signed trees (489,248 edges), 65,536 n=2 matrices, and 325,159 exact small-budget recurrence states are verified without floats, true-divisions, or assert statements by verify_xor_fourier_growth.py (442 lines; SHA-256 06eea597d8227a322456c23ee4d51390a3a247199ff50548799433186cfaeb9f), replayed under prlimit --as=235000000:235000000 in normal (6.65s, 31,972 KiB) and -O (5.86s, 32,228 KiB) modes with byte-identical output. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent two-family adversarial auditing, exposition, and exact verification scripting. All finite constant inequalities, clipped-potential split checks, dyadic partitions, adaptive signed trees, and exact small-budget optima are certified without floating-point arithmetic by verify_xor_fourier_growth.py (0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/xor-protocol-fourier-growth",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2307.13926",
+    "sourceCredit": "U. Girish, M. Sinha, A. Tal, and K. Wu (FOCS 2023, arXiv:2307.13926, Theorems 1.2-1.3 and Conjecture 1.8); U. Girish, A. Tal, and K. Wu (CCC 2021, arXiv:2103.11604); U. Girish, R. Raz, and A. Tal (STOC 2021, arXiv:1911.02218); K. Wu (UC Berkeley Ph.D. thesis UCB/EECS-2025-39, 2025); Y. Dahiya et al. (arXiv:2611.32837, Nov 2026); S. Garg, J. Sundaresan, and S. Velusamy (arXiv:2611.04353, Nov 2026)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "68 Computer Science",
+    "subject": "Communication complexity and Boolean function analysis",
+    "importance_reason": "Breaks the FOCS 2023 O(d^{3/2} log^3 n) level-two Fourier growth bound for interactive XOR communication protocols down to the conjectured sharp linear exponent O(d log^9 n), saves a full power of d at every level k >= 2, and lifts the randomized communication complexity of XOR-lifted Forrelation from Omega~(n^{1/3}) to near-optimal Omega(sqrt(n)/log^8 n).",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Proving the conjectured O(sqrt(d log n))^k exponent d^{k/2} for higher levels k >= 3, shaving the polylogarithmic factors at level two, and closing the remaining polylogarithmic gap in Forr o XOR remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "Fourier growth, randomized communication complexity, XOR fibers, Forrelation, martingale inequalities, convex potential, Gaussian interpolation",
+    "references": [
+      {
+        "label": "Girish, Sinha, Tal, and Wu (FOCS 2023), Fourier growth of communication protocols for XOR functions, arXiv:2307.13926",
+        "url": "https://arxiv.org/abs/2307.13926"
+      },
+      {
+        "label": "Girish, Tal, and Wu (CCC 2021), Fourier growth of parity decision trees, arXiv:2103.11604",
+        "url": "https://arxiv.org/abs/2103.11604"
+      },
+      {
+        "label": "Girish, Raz, and Tal (STOC 2021), Quantum versus randomized communication complexity, with efficient players, arXiv:1911.02218",
+        "url": "https://arxiv.org/abs/1911.02218"
+      },
+      {
+        "label": "Wu (2025), Pseudorandomness and Complexity of Structured Boolean Functions, UC Berkeley Ph.D. Thesis UCB/EECS-2025-39",
+        "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2025/Archive/EECS-2025-39.pdf"
+      },
+      {
+        "label": "Dahiya, Goos, Harms, Hatami, Hatami, Lovett, and Yuan (Nov 2026), Communication complexity of disambiguations of Gap Hamming Distance, arXiv:2611.32837",
+        "url": "https://arxiv.org/abs/2611.32837"
+      },
+      {
+        "label": "Garg, Sundaresan, and Velusamy (Nov 2026), XOR-functions and beyond in the random query model, arXiv:2611.04353",
+        "url": "https://arxiv.org/abs/2611.04353"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25292332/files/xor-protocol-fourier-growth.pdf?download=1"
+      },
+      {
+        "label": "Source & Verifier Archive (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25292332/files/xor-protocol-fourier-growth-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/xor-protocol-fourier-growth"
+      },
+      {
+        "label": "Standalone Python Verifier",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/xor-protocol-fourier-growth/verify_xor_fourier_growth.py"
+      }
+    ],
+    "certificateSha256": "06eea597d8227a322456c23ee4d51390a3a247199ff50548799433186cfaeb9f"
+  },
+  {
     "slug": "sierksma-tverberg-4-2-planar",
     "title": "Four-Part Tverberg Partitions in the Plane and in Higher Dimensions",
     "date": "2026-12-16",
