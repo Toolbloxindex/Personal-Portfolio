@@ -33,6 +33,77 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "positive-p-energy-path-minimality",
+    "title": "Path-Minimality of Positive Adjacency Energy for All Connected Graphs and All Real Exponents at Least Two",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T11:24:19.108911Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25287117",
+    "pdfUrl": "https://zenodo.org/records/25287117/files/positive-p-energy-path-minimality.pdf?download=1",
+    "domain": "math",
+    "impact": "major",
+    "summary": "Completely and unconditionally resolves Conjecture 4.6 of Tang, Liu, and Wang (Discrete Applied Mathematics 388, 2026; arXiv:2410.09830v4) for every finite simple connected graph G on n >= 1 vertices and every real exponent p >= 2: S_p(G) := sum_{lambda_i(G) > 0} lambda_i(G)^p >= S_p(P_n), with equality if and only if G is a tree when p = 2, and if and only if G is isomorphic to P_n when p > 2. Previously this inequality was known only for bipartite graphs, line graphs, odd integers p >= 3, p = 2, and p = 4, leaving all even integers p >= 6 and all non-integer real exponents p > 2 open on general connected graphs. For the critical window 2 <= p <= 3, we introduce the square-energy-subtracted functional F_h(G) = (S_{2+h}(G) - C(1-h) S_2(G))/(h C) admitting a single exponent-independent logarithmic vertex-jump lower bound L_v, certified by 22 explicit dual integral rows for 2 <= d <= 319, a spectral-radius pinching bound for d >= 320, and a 32/25 surplus induction on components with maximum degree at least 16 (yielding F_h(G) - F_h(P_n) >= 1/100 for every cyclic connected graph). Combined with self-contained p = 2 folding and matching-polynomial tree proofs, all-order cycle squared-eigenvalue prefix majorization, odd closed-walk lifts, bathtub and repeated-squaring bounds, infinite-tree root walks, and Poisson-summation Fourier path-cost envelopes for p >= 3, this closes the full conjecture without external graph-energy theorems, and classifies the exact non-bipartite minimizers across p in [2, 3] for all 3 <= n <= 9.",
+    "short_description": "Completely resolves Tang-Liu-Wang Conjecture 4.6 for all connected graphs and all real exponents p >= 2, with full equality characterization and exact non-bipartite minimizers through n = 9.",
+    "theorem": "For every finite simple connected graph $G$ on $n \\ge 1$ vertices and every real number $p \\ge 2$, the positive adjacency $p$-energy satisfies $S_p(G) := \\sum_{\\lambda_i(G) > 0} \\lambda_i(G)^p \\ge S_p(P_n) = \\sum_{j=1}^{\\lfloor n/2 \\rfloor} (2\\cos(j\\pi/(n+1)))^p$, with equality if and only if $G$ is a tree when $p = 2$, and if and only if $G \\cong P_n$ when $p > 2$. Moreover, for all $h = p - 2 \\in [0, 1]$ and $C = (1 + h/2)e^{3h/10}$, $F_h(G) := (S_{2+h}(G) - C(1-h)S_2(G))/(hC)$ satisfies $F_h(G) - F_h(P_n) \\ge 1/100$ whenever $G$ has a cycle and $\\ge 32/25$ whenever $\\Delta(G) \\ge 16$.",
+    "claim_note": "The proof is completely self-contained and relies on no external bipartite or square-energy theorems. Every finite inequality, dual integral quadrature (22 rows, min margin > 0.0579), Maclaurin path-cost envelope, p >= 3 regime comparison, cycle check through n = 64, 2,113 adversarial deletions, exhaustive 27,476-graph n <= 6 census, and exact small-order Sturm classification through n = 9 is certified without floating-point arithmetic, true-divisions, or assert statements by verify_positive_p_energy.py (812 lines; SHA-256 2bdfbf2a9ab4d8e17ad8dfb16b9520f9e6c4056c915f087b8149450f096399a3), independently replayed under prlimit --as=235000000:235000000 in normal (8.54s, 17.9 MiB) and -O (11.76s, 17.4 MiB) modes with byte-identical PASS output. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent two-family adversarial auditing, exposition, and exact verification scripting. Every finite inequality, dual integral quadrature, spectral-shift regime comparison, and Sturm root certificate is certified without floating-point arithmetic by verify_positive_p_energy.py (0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/positive-p-energy-path-minimality",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2410.09830",
+    "sourceCredit": "Q. Tang, Y. Liu, and W. Wang (Discrete Appl. Math. 388, 2026, arXiv:2410.09830v4, Conjecture 4.6); Y. Liu and Q. Tang (arXiv:2605.22730v3, arXiv:2606.30996v1); Y. Liu, Q. Tang, and H. Zhang (arXiv:2607.18031v1); X. Hu, Y. Liu, and W. Wang (arXiv:2608.17329v1); K. Afrasyab (arXiv:2609.13476v1)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics",
+    "subject": "Spectral graph theory and graph energy",
+    "importance_reason": "Completely and unconditionally resolves Tang-Liu-Wang Conjecture 4.6 for all connected graphs and every real exponent p >= 2 (closing all even integers p >= 6 and all non-integer real exponents p > 2) via a uniform subtracted logarithmic functional and self-contained spectral-shift analysis.",
+    "scope": "full",
+    "status_before": "open_problem",
+    "remainsOpen": "Tang-Liu-Wang Conjecture 4.6 for all real p >= 2 is completely resolved together with its full equality characterization. Determining the exact non-bipartite minimizers for large n >= 10 across p > 2 and characterizing extremal behavior for 0 < p < 2 remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "positive p-energy, adjacency eigenvalues, path-minimality, spectral graph theory, matching polynomials, square energy, Tang-Liu-Wang conjecture",
+    "references": [
+      {
+        "label": "Tang, Liu, and Wang (Discrete Appl. Math. 388, 2026), On the positive and negative p-energies of graphs under edge addition, arXiv:2410.09830v4",
+        "url": "https://arxiv.org/abs/2410.09830"
+      },
+      {
+        "label": "Liu and Tang (2026), Path-minimality of p-energy for connected graphs, arXiv:2605.22730v3",
+        "url": "https://arxiv.org/abs/2605.22730"
+      },
+      {
+        "label": "Liu and Tang (2026), Path-minimality for positive p-energies, Laplacian-type spectra, and line graphs, arXiv:2606.30996v1",
+        "url": "https://arxiv.org/abs/2606.30996"
+      },
+      {
+        "label": "Liu, Tang, and Zhang (2026), Positive square energy of graphs via doubly nonnegative relaxations, arXiv:2607.18031v1",
+        "url": "https://arxiv.org/abs/2607.18031"
+      },
+      {
+        "label": "Hu, Liu, and Wang (2026), Equality characterization for positive square energy of connected graphs, arXiv:2608.17329v1",
+        "url": "https://arxiv.org/abs/2608.17329"
+      },
+      {
+        "label": "Afrasyab (2026), Edge-addition monotonicity of positive p-energy fails for every p >= 1, arXiv:2609.13476v1",
+        "url": "https://arxiv.org/abs/2609.13476"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25287117/files/positive-p-energy-path-minimality.pdf?download=1"
+      },
+      {
+        "label": "Sources & Verifier Archive (Zenodo)",
+        "url": "https://zenodo.org/records/25287117/files/positive-p-energy-path-minimality-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/positive-p-energy-path-minimality"
+      }
+    ],
+    "certificateSha256": "2bdfbf2a9ab4d8e17ad8dfb16b9520f9e6c4056c915f087b8149450f096399a3"
+  },
+  {
     "slug": "delta-matroid-ultra-log-concavity",
     "title": "Ultra-Log-Concavity of Independent Sets of Delta-Matroids and Multimatroids via Sign-Averaged Lorentzian Polynomials",
     "date": "2026-12-16",

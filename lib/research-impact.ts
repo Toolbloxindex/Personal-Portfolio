@@ -101,7 +101,8 @@ export const MAJOR_SLUGS = new Set<string>([
   "poset-neighbors-above-0311",
   "pfr-shear-polarization-bounded-torsion",
   "caccetta-haggkvist-triangles-033837",
-  // Additional Non-Superseded Major Breakthroughs (13)
+  // Additional Non-Superseded Major Breakthroughs (14)
+  "positive-p-energy-path-minimality",
   "delta-matroid-ultra-log-concavity",
   "egz-below-4-product-codes",
   "tetrahedron-packing-499999-500000",
