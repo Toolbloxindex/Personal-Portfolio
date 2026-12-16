@@ -117,6 +117,7 @@ export const MAJOR_SLUGS = new Set<string>([
   "quantum-maxcut-qubit-06305",
   "matching-ocrs-rcrs-bounds",
   "evo-moran-db-weak-selection",
+  "sierksma-tverberg-4-2-planar",
 ]);
 
 /**

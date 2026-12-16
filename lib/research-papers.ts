@@ -33,6 +33,85 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "sierksma-tverberg-4-2-planar",
+    "title": "Four-Part Tverberg Partitions in the Plane and in Higher Dimensions",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T12:47:27.934909Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25291829",
+    "pdfUrl": "https://zenodo.org/records/25291829/files/sierksma-tverberg-4-2-planar.pdf?download=1",
+    "domain": "math",
+    "impact": "major",
+    "summary": "Proves two independent self-contained theorems on unordered four-part Tverberg partitions of labelled point sets in Euclidean spaces without external topological machinery. First, completely resolves Sierksma's 1979 conjecture in the planar four-part case (r, d) = (4, 2): every configuration of 10 labelled points in R^2 admits at least 36 unordered four-part Tverberg partitions, establishing Tv_4(2) = 36 (matching the sharp simplex-and-barycenter example). The proof tracks an 8-bit angular word as a viewpoint moves along each of the 45 segments of a generic drawing, constructs two 24-row integer potential tables satisfying an exact segment-cancellation identity, verifies local inequalities across all 960 binary word cases (512 point words and 448 cut crossing words), excludes all even totals below 36 via integer floor rounding (9T + 16 floor(T/12) >= 340), and removes genericity by perturbation and compactness. Second, for every dimension d >= 1 (m = d + 1), constructs a perturbation-invariant symmetric bilinear form over F_4 on the kernel of a square-zero translation operator L = (tau_omega + I) + omega(tau_1 + I) and computes its exact homology rank via alternating-form reduction and degree-by-degree elimination in F_4[u_1, ..., u_m]/(u_i^2), proving 6T >= 2^{m + ceil(m/2)} and liminf Tv_4(d)^{1/d} >= sqrt(8) ~ 2.8284, strictly improving all prior explicit exponential bases for r = 4 (Vucic-Zivaljevic/Hell, Blagojevic-Blagojevic Oct 2026, Lopez-Soberon Dec 14 2026 Prop. 2, and shifted paths).",
+    "short_description": "Resolves Sierksma's 1979 conjecture at (4, 2) by proving every 10 planar points have at least 36 four-part Tverberg partitions, and proves base sqrt(8) in all dimensions via an F_4 homology invariant.",
+    "theorem": "(1) Every configuration of $10$ labelled points in $\\mathbb{R}^2$ admits at least $36$ unordered four-part Tverberg partitions, so $\\mathrm{Tv}_4(2) = 36$. (2) For every dimension $d \\ge 1$ ($m = d + 1$) and every configuration of $3m + 1$ labelled points in $\\mathbb{R}^d$, the number $T$ of unordered four-part Tverberg partitions satisfies $6T \\ge 2^{m + \\lceil m/2 \\rceil}$, whence $\\liminf_{d \\to \\infty} \\mathrm{Tv}_4(d)^{1/d} \\ge \\sqrt{8}$.",
+    "claim_note": "Fully resolves Sierksma's 1979 conjecture at (r, d) = (4, 2) and establishes the strongest known explicit exponential base sqrt(8) at r = 4 for all dimensions d >= 1; higher exact cases (such as (4, 3), (5, 2), and closing sqrt(8) to the conjectured base 6) and Barany-Larman colorful (8, 3) remain open. The entire 960-case local certificate, all 18 excluded even totals below 36, all 256 F_4 triple-translation and affine-orbit identities, operator ranks for m = 1..8, and 3 explicit 10-point geometric configurations (Cloud=36, Na=50, Na moved=48, including all 45 per-segment cancellations and identical rank-32 restricted 48x48 F_4-matrices) are verified without floats, true-divisions, or assert statements by verify_tverberg_sierksma.py (409 lines; SHA-256 59d87ab79b81f897148a9d8af07773217893a0ea53d1734c43f34d047bce5e3a), replayed under prlimit --as=235000000:235000000 in normal (0.18s, 13,028 KiB) and -O (0.18s, 13,272 KiB) modes with byte-identical output. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent two-family adversarial auditing, exposition, and exact verification scripting. The complete 960-case planar potential certificate, F_4 operator checks, and independent geometric replays are certified without floating-point arithmetic by verify_tverberg_sierksma.py (0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/sierksma-tverberg-4-2-planar",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2610.32086",
+    "sourceCredit": "G. Sierksma (1979, Compositio Math. 42, 1980/81); A. Vucic and R. T. Zivaljevic (DCG 9, 1993); S. Hell (JCTA 115, 2008); P. Soberon (arXiv:2604.18485, Apr 2026; arXiv:2609.37876, Sep 2026); S. Na (Zenodo 22582215 and 23200113, Oct 2026); M. Blagojevic and P. V. M. Blagojevic (arXiv:2610.32086, Oct 2026; arXiv:2611.41670, Dec 2026); A. Lopez and P. Soberon (arXiv:2612.22686, Dec 2026)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics",
+    "subject": "Discrete and combinatorial geometry",
+    "importance_reason": "Resolves Sierksma's 47-year-old Dutch Cheese Conjecture in the open planar four-part case (r, d) = (4, 2) (Tv_4(2) = 36) via an elementary 960-case segment-cancellation proof, and proves an all-dimensional F_4 homology lower bound with base sqrt(8) beating every prior explicit r = 4 exponential bound.",
+    "scope": "full",
+    "status_before": "open_problem",
+    "remainsOpen": "Sierksma's conjecture for higher parameters such as (4, 3) and (5, 2), improving the r = 4 exponential base from sqrt(8) ~ 2.8284 toward the conjectured base 6, and Barany-Larman colorful Tverberg at (8, 3) remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "Sierksma conjecture, Tverberg partitions, discrete geometry, moving viewpoint potential, finite field bilinear form, homology",
+    "references": [
+      {
+        "label": "Sierksma (1980/81), Convexity on unions of sets, Compositio Math. 42, 391-400 (conjecture posed 1979)",
+        "url": "https://eudml.org/doc/89485"
+      },
+      {
+        "label": "Vucic and Zivaljevic (1993), Note on a conjecture of Sierksma, Discrete Comput. Geom. 9, 339-349",
+        "url": "https://doi.org/10.1007/BF02189327"
+      },
+      {
+        "label": "Hell (2008), Tverberg's theorem with constraints, J. Combin. Theory Ser. A 115, 1402-1416",
+        "url": "https://doi.org/10.1016/j.jcta.2008.02.007"
+      },
+      {
+        "label": "Soberon (Apr 2026), An elementary proof of Sierksma's conjecture for seven points in the plane, arXiv:2604.18485",
+        "url": "https://arxiv.org/abs/2604.18485"
+      },
+      {
+        "label": "Na (Oct 2026), Sierksma's conjecture for nine points in R^3, Zenodo 23200113",
+        "url": "https://zenodo.org/records/23200113"
+      },
+      {
+        "label": "Blagojevic and Blagojevic (Oct 2026), Counting Tverberg partitions via matching constraints, arXiv:2610.32086",
+        "url": "https://arxiv.org/abs/2610.32086"
+      },
+      {
+        "label": "Lopez and Soberon (Dec 2026), Asymptotically sharp bounds for the number of Tverberg partitions, arXiv:2612.22686",
+        "url": "https://arxiv.org/abs/2612.22686"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25291829/files/sierksma-tverberg-4-2-planar.pdf?download=1"
+      },
+      {
+        "label": "Source & Verifier Archive (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25291829/files/sierksma-tverberg-4-2-planar-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/sierksma-tverberg-4-2-planar"
+      },
+      {
+        "label": "Standalone Python Verifier",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/sierksma-tverberg-4-2-planar/verify_tverberg_sierksma.py"
+      }
+    ],
+    "certificateSha256": "59d87ab79b81f897148a9d8af07773217893a0ea53d1734c43f34d047bce5e3a"
+  },
+  {
     "slug": "cross-product-conjecture-bft",
     "title": "Two Upper Boundary Steps and Forest Incomparability Graphs for the Cross-Product Inequality",
     "date": "2026-12-16",
