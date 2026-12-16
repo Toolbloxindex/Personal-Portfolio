@@ -33,6 +33,65 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "vector-tomaszewski-r2-hilbert",
+    "title": "Improved Bounds and Exact Small-Size Thresholds for Quadratic Sign Probabilities and the Vector Tomaszewski Problem",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T00:54:47.159221Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25262578",
+    "pdfUrl": "https://zenodo.org/records/25262578/files/vector-tomaszewski-r2-hilbert.pdf?download=1",
+    "domain": "math",
+    "impact": "major",
+    "selectedHighlight": true,
+    "summary": "Lifts the universal lower bound for quadratic sign probabilities and the vector Tomaszewski problem strictly above 1/16 to > 3/44 (~0.06818) for all nonzero hollow quadratic forms, degree-2 centered polynomials, and Hilbert-space sums, and to > 77/1000 (0.077) for planar sums via multi-harmonic complex tilts (C_1, C_3, C_5), additive positive-eigenvector row costs, and a planar leverage bound R >= (3/10) lambda^4; settles sharp small-size minima through n <= 8 (1/4 planar for n <= 6, 3/16 Hilbert for 5 <= n <= 8 with a rank-3 realization, 1/8 strict for 4 <= n <= 8) and classifies rank-2 hollow forms (1/8 and next level 5/32).",
+    "short_description": "Raises the universal lower bound for the vector Tomaszewski problem above 1/16 to 3/44 in Hilbert space and 77/1000 in the plane, and settles exact small-size minima through eight signs.",
+    "theorem": "Let $\\varepsilon = (\\varepsilon_1, \\dots, \\varepsilon_n)$ be independent uniform Rademacher signs, $Q_A(\\varepsilon) = \\varepsilon^{\\mathsf{T}} A \\varepsilon$ for a real symmetric hollow matrix $A$, $S = \\sum_i \\varepsilon_i v_i$, and $L^2 = \\sum_i \\|v_i\\|^2$. (1) For every finite nonzero hollow matrix $A$ (and every nonconstant centered real polynomial of degree at most $2$), both $\\Pr(Q_A > 0) > 3/44$ and $\\Pr(Q_A < 0) > 3/44$. (2) For every finite family in $\\mathbb{R}^2$ (or $\\mathbb{C}^1$), every positive eigenvalue $\\lambda$ of $D - G$ satisfies $R \\ge (3/10)\\lambda^4$, yielding $\\Pr(\\|S\\| \\le L) > 77/1000$ (and $\\Pr(\\|S\\| < L) > 77/1000$ when $\\|S\\|$ is nonconstant). (3) Both closed and nonconstant strict Hilbert ball probabilities exceed $3/44$ for finite sums, with weak bounds ($\\ge 3/44$ and $\\ge 77/1000$) extending to all square-summable countable series. (4) Exact attained minima through $n \\le 8$: sharp $1/4$ for the planar closed ball for $3 \\le n \\le 6$; sharp $3/16$ for the Hilbert and $\\mathbb{R}^3$ closed balls for $5 \\le n \\le 8$ with a rank-$3$ realization of Eriksson's five-sign form; sharp $1/8$ for strict signs for $4 \\le n \\le 8$; and complete rank-$2$ hollow classification showing minimum $1/8$ and next attainable value $5/32$.",
+    "claim_note": "Self-contained analytic proofs of the fourth-moment replacement formula, additive positive-eigenvector row costs, planar leverage bound, countable zero-atom extension, planar 6-vector obstruction, and rank-2 classification, coupled with standalone zero-float exact Python verifier verify_tomaszewski_r2_hilbert.py executing 327,445 explicit checks with 0 failures (peak RSS 106,132 KiB under 235 MB RLIMIT_AS; SHA-256 a2c1a498a482c3b042415c37c5238e62a654d074eac5f5fc0b7a477386b12fa4). Two-family independently audited. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof discovery, independent two-family adversarial auditing, exposition, and exact verification scripting. Every polynomial nonnegativity proof, outward-rounded spectral cover, and finite design exhaustion is independently verified without floating-point arithmetic by verify_tomaszewski_r2_hilbert.py (327,445 checks, 0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/vector-tomaszewski-r2-hilbert",
+    "source": "literature",
+    "source_url": "https://doi.org/10.5281/zenodo.25246295",
+    "sourceCredit": "N. Keller and O. Klein, Adv. Math. 407 (2022), 108558; M. Veraar, Colloq. Math. 113 (2008), 231-240; T. Correia, Zenodo 25246295 (2026); L. Eriksson, ARR-2026-13BSDJ3CF78W0926 (2026)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "60 Probability Theory",
+    "subject": "Rademacher sums, quadratic chaos, and combinatorial probability",
+    "importance_reason": "Substantially improves our 1/16 Hilbert-space vector Tomaszewski benchmark to > 3/44 in full generality and > 77/1000 in the plane using multi-harmonic complex tilts and a planar leverage theorem, while settling exact small-size minima through n <= 8 and finding a rank-3 realization of 3/16.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Closing the remaining gaps to the conjectured all-size sharp constants (1/4 in the plane, 3/16 in Hilbert space, and 1/8 for strict hollow signs) remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "Rademacher sums, vector Tomaszewski problem, hollow quadratic forms, complex tilts, planar leverage, orthogonal designs, combinatorial probability",
+    "references": [
+      {
+        "label": "Correia (2026), A universal 1/16 bound for the vector Tomaszewski problem in Hilbert space and lower bounds for oriented percolation",
+        "url": "https://doi.org/10.5281/zenodo.25246295"
+      },
+      {
+        "label": "Keller and Klein (2022), Proof of Tomaszewski's conjecture on randomly signed sums, Adv. Math. 407, 108558",
+        "url": "https://arxiv.org/abs/2006.16834"
+      },
+      {
+        "label": "Veraar (2008), A note on optimal probability lower bounds for centered random variables, Colloq. Math. 113, 231-240",
+        "url": "https://arxiv.org/abs/0803.0727"
+      },
+      {
+        "label": "Eriksson (2026), Working paper on the vector Tomaszewski problem and hollow quadratic sign probabilities, v1",
+        "url": "https://airr.science/papers/ARR-2026-13BSDJ3CF78W0926/versions/v1/"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and exact Python verifier",
+        "url": "https://zenodo.org/records/25262578/files/vector-tomaszewski-r2-hilbert-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25262578/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
     "slug": "caccetta-haggkvist-triangles-033837",
     "title": "Directed Triangles Below 0.33837, Short Directed Cycles, and Minimum-Outdegree Second Neighborhoods",
     "date": "2026-12-16",
