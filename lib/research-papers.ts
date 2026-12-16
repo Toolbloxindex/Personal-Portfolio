@@ -33,6 +33,69 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "related-machines-online-makespan-barriers",
+    "title": "Breaking the Berman-Charikar-Karpinski and Golden-Exponential Barriers for Online Makespan on Uniformly Related Machines",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T10:05:08.585650Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25282992",
+    "pdfUrl": "https://zenodo.org/records/25282992/files/related-machines-online-makespan-barriers.pdf?download=1",
+    "domain": "cs",
+    "impact": "flagship",
+    "summary": "Establishes two strict qualitative competitive-ratio upper-bound improvements refuting the tightness of both analytical benchmarks for nonpreemptive online makespan minimization on uniformly related parallel machines (Q | online | C_max). First, against an oblivious adversary, a randomized algorithm sampling 50 fair random bits once at startup achieves expected makespan at most 4.3110704070008 OPT on every nonempty prefix, strictly breaking the 26-year Berman-Charikar-Karpinski (WADS 1997 / J. Algorithms 2000) phase minimum min_{b>1} (2b - 1)/ln b = 2b_* in (4.3110704070010050, 4.3110704070010052) by more than 2 x 10^{-13} via two-price early/late thresholds, an eight-round forced-job extraction, and two-step fractional routing exposing uncounted earlier jobs. Second, a deterministic speed-banded 4000-machine modulo-10 guard-block algorithm achieves competitive ratio at most floor(10^715 alpha)/10^715 - 10^{-711}, strictly breaking the concurrent late-2026 fractional-integration barrier alpha = (2 + t_*)e^{t_*} (approx. 4.857178136, t_* = (sqrt(5) - 1)/2) of Chen-Xiao (arXiv:2611.38415v1) and Karia-Stein (arXiv:2612.17199v1) by at least 10^{-711} by forcing two disjoint waves of large jobs per regular block. Both gains are intentionally small and qualitative: neither crosses the rounded thresholds 4.311 or 4.857178, and no lower bound above e is obtained.",
+    "short_description": "Breaks both 26-year BCK randomized (2b_* = 4.311070407001) and late-2026 golden-exponential deterministic (4.857178) barriers on related machines.",
+    "theorem": "For nonpreemptive online makespan minimization on uniformly related parallel machines ($Q \\mid \\mathrm{online} \\mid C_{\\max}$): (1) a randomized algorithm using $50$ fair bits sampled once achieves $\\mathbb{E}[\\max_i L_i] \\le 4.3110704070008\\,\\mathrm{OPT} < \\min_{b>1}((2b-1)/\\ln b)\\,\\mathrm{OPT}$ against an oblivious adversary; and (2) a deterministic online algorithm achieves competitive ratio at most $\\lfloor 10^{715}\\alpha\\rfloor / 10^{715} - 10^{-711} \\le \\alpha - 10^{-711}$, where $\\alpha = (2 + t_*)e^{t_*}$ and $t_* = (\\sqrt{5} - 1)/2$.",
+    "claim_note": "All exact rational logarithm and directed-rounding exponential brackets (750-digit sqrt(5) and 745-digit e^{t_*}), Berman-Charikar-Karpinski 2b_* and Ebenlendr-Sgall R^* enclosures, two forced-job preload experiments, and end-to-end exact rational simulations across 88 machine-speed and job-stream profiles (596 exact subset-DP prefixes, 46 large-profile prefixes, and 1,336 constant-decision randomized mesh intervals covering all 2^50 seeds / 99,079,191,802,150,912 seed-input pairs) are verified without floating-point arithmetic or assert statements by verify_related_makespan.py (SHA-256 240eb91c004246c46b3e8f0fc1d3f442725accc5b7d2c33a64a20fd713cc4a6e), independently replayed under prlimit --as=235000000:235000000 in normal (5.71s, 18,372 KiB) and -O (5.57s, 18,444 KiB) modes with 93,535 checks and 0 failures. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent adversarial auditing, exposition, and exact verification scripting. Every analytic inequality, parameter ceiling, and exact rational simulation check is independently verified without floating-point arithmetic by verify_related_makespan.py (93,535 checks, 0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/related-machines-online-makespan-barriers",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2611.38415",
+    "sourceCredit": "P. Berman, M. Charikar, and M. Karpinski (WADS 1997 / J. Algorithms 2000); L. Epstein and J. Sgall (ORL 2000); T. Ebenlendr and J. Sgall (WAOA 2011 / TOCS 2015); Y. Chen and M. Xiao (arXiv:2611.38415v1, Nov 2026); N. Karia and C. Stein (arXiv:2612.17199v1, Dec 2026)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "68 Computer Science",
+    "subject": "Online algorithms and scheduling",
+    "importance_reason": "Establishes strict qualitative competitive-ratio improvements refuting the tightness of both the 26-year Berman-Charikar-Karpinski randomized phase minimum 2b_* (4.3110704070008 < 2b_*) and the late-2026 golden-exponential deterministic barrier (2 + t_*)e^{t_*} on uniformly related machines via forced-job routing and modulo-10 guard blocks.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Obtaining substantial quantitative reductions well below 4.311 randomized and 4.857 deterministic, as well as closing the gap down to the lower bound e (approx. 2.71828), remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "online scheduling, uniformly related machines, makespan minimization, competitive ratio, randomized algorithms, exact rational certificate",
+    "references": [
+      {
+        "label": "Berman, Charikar, and Karpinski (WADS 1997 / J. Algorithms 2000), On-line load balancing for related machines",
+        "url": "https://eccc.weizmann.ac.il/report/2000/001/download/"
+      },
+      {
+        "label": "Chen and Xiao (28 Nov 2026), Online makespan minimization on uniformly related machines, arXiv:2611.38415v1",
+        "url": "https://arxiv.org/abs/2611.38415"
+      },
+      {
+        "label": "Karia and Stein (10 Dec 2026), Improved bounds for online scheduling on uniformly related machines, arXiv:2612.17199v1",
+        "url": "https://arxiv.org/abs/2612.17199"
+      },
+      {
+        "label": "Ebenlendr and Sgall (TOCS 2015), A lower bound on deterministic online scheduling on related machines",
+        "url": "https://iuuk.mff.cuni.cz/~sgall/ps/rellbdet.pdf"
+      },
+      {
+        "label": "Epstein and Sgall (ORL 2000), A lower bound for on-line scheduling on uniformly related machines",
+        "url": "https://www.sciencedirect.com/science/article/abs/pii/S0167637799000620"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and standalone zero-float verifier",
+        "url": "https://zenodo.org/records/25282992/files/related-machines-online-makespan-barriers-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25282992/files/metadata.json?download=1"
+      }
+    ],
+    "certificateSha256": "240eb91c004246c46b3e8f0fc1d3f442725accc5b7d2c33a64a20fd713cc4a6e"
+  },
+  {
     "slug": "tetrahedron-packing-499999-500000",
     "title": "An Edge-Integral Upper Bound of 499999/500000 for Congruent Packings of Regular Tetrahedra",
     "date": "2026-12-16",
