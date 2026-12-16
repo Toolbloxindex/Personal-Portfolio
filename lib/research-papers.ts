@@ -33,6 +33,77 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "minimum-latency-routing-bounds",
+    "title": "Improved Approximation Algorithms and a 2.98 Path-Configuration Integrality Gap for Metric Minimum Latency",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T18:03:11.506679Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25302559",
+    "pdfUrl": "https://zenodo.org/records/25302559/files/minimum-latency-routing-bounds.pdf?download=1",
+    "domain": "cs",
+    "impact": "major",
+    "summary": "Establishes four unconditional improvements for the symmetric metric Minimum Latency Problem (Traveling Repairman Problem) on arbitrary finite undirected metric spaces. First, breaks the 23-year-old FOCS 2003 single-vehicle polynomial-time benchmark mu_* = 3.5911214766... (Chaudhuri, Godfrey, Rao, and Talwar 2003; Post and Swamy 2015) with a deterministic polynomial-time 35911/10000 = 3.5911-approximation (certified <= 3.5910997279, no additive epsilon), combining a hard-budget bounded-tree path oracle with an augmented snapshot LP comparing far open-spine traversals against discounted difference draws and stage skipping. Second, gives a completely independent deterministic polynomial-time 14363/2000 = 7.1815-approximation (<= 7.1814078428) for common-depot k-vehicle MLP, breaking Post and Swamy's 11-year-old 2 mu_* = 7.18224295... via outer-annulus length surcharging and uniform random cyclic cuts of a doubled prize-collecting out-tree. Third, gives a deterministic polynomial-time 2041/250 = 8.164-approximation (<= 8.1629485297) for arbitrary-depot k-vehicle MLP, smashing Post and Swamy's 8.4965 by more than 0.333 via independent per-vehicle logarithmic phase offsets, Chebyshev positive association, and weighted AM-GM. Fourth, lowers the existential single-vehicle path configuration LP (LP2P) integrality gap from above 3.033956 (Archer and Blasiak, SODA 2010) across the barrier 3 to 149/50 = 2.98 (<= 2.9795867093) via backwards non-nesting suffix trimming/retention and a four-branch stationary traversal law.",
+    "short_description": "Breaks all four general-metric Minimum Latency records: deterministic poly-time 3.5911 (1-veh), 7.1815 (common depot), 8.164 (multi-depot), and 2.98 (< 3) LP2P integrality gap.",
+    "theorem": "On every finite symmetric nonnegative metric space: deterministic polynomial-time algorithms achieve latency at most $(35911/10000)\\,\\mathrm{OPT} = 3.5911\\,\\mathrm{OPT}$ for one vehicle (below $\\mu_* \\approx 3.59112148$), $(14363/2000)\\,\\mathrm{OPT} = 7.1815\\,\\mathrm{OPT}$ for $k$ vehicles at a common depot (below $2\\mu_*$), and $(2041/250)\\,\\mathrm{OPT} = 8.164\\,\\mathrm{OPT}$ for $k$ vehicles at arbitrary depots (below $8.4965$), with no additive $\\varepsilon > 0$; existentially, the single-vehicle path configuration LP satisfies $\\mathrm{OPT} \\le (149/50)\\,\\mathrm{OPT}_{\\mathrm{LP2P}} = 2.98\\,\\mathrm{OPT}_{\\mathrm{LP2P}} < 3\\,\\mathrm{OPT}_{\\mathrm{LP2P}}$.",
+    "claim_note": "Breaks all four standing general-metric symmetric Minimum Latency bounds: single-vehicle 3.5911 vs 23-year-old mu_* ~ 3.59112148 (Chaudhuri et al., FOCS 2003), common-depot k-vehicle 7.1815 vs 11-year-old 2 mu_* ~ 7.18224295 (Post and Swamy, SODA 2015), arbitrary-depot k-vehicle 8.164 vs 11-year-old 8.4965 (Post and Swamy, SODA 2015; > 0.333 reduction), and single-vehicle (LP2P) integrality gap 2.98 vs 16-year-old ~3.033956 (Archer and Blasiak, SODA 2010; crossing 3). Transparently notes that no practical runtime is claimed for the bounded-tree oracle in Sections 2-4 and 6 (which uses a fixed constant anchor enumeration exponent independent of accuracy), whereas Section 5 (7.1815 common-depot) is completely independent with ordinary polynomial time, and Section 7 (2.98) is existential and leaves multi-depot (LP2P) gap below mu_* open. Every logarithm enclosure, dual cancellation, mixture case, traversal coefficient, and finite metric test is certified without floating-point arithmetic, raw-integer true divisions, or asserts by verify_min_latency.py (548 lines, SHA-256 9b49c41583f48b6e2083e428b5658d1c3b450f4a1dc702260a4d996132a997e3), replayed standalone under prlimit --as=235000000:235000000 in normal (0.30s, 18,892 KiB) and -O (0.28s, 18,972 KiB) modes with byte-identical stdout (SHA-256 9441a0ba4c04fb6e95ef0e2a9b363f9fe9d069736514992d82fd57b69844522a), corroborated by independent SciPy root checks and 650 random-metric stress tests. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent two-family adversarial auditing, exposition, and exact verification scripting. Every rational constant enclosure, dual cancellation, and finite metric test is certified without floating-point arithmetic by verify_min_latency.py (0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/minimum-latency-routing-bounds",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/1411.4573v1",
+    "sourceCredit": "K. Chaudhuri, B. Godfrey, S. Rao, and K. Talwar (FOCS 2003); A. Archer and A. Blasiak (SODA 2010); I. Post and C. Swamy (SODA 2015, arXiv:1411.4573v1); M. Dezfuli, Z. Friggstad, I. Post, and C. Swamy (arXiv:2111.07414v1); M. Gholami, M. Hajiaghayi, P. Jabbarzade, M. Mahdavi, and C. Yun (arXiv:2612.22839v1, 14 Dec 2026)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "68W25 Approximation algorithms",
+    "subject": "Approximation algorithms, vehicle routing, minimum latency, and linear programming relaxations",
+    "importance_reason": "Breaks the 23-year-old 3.59112 general-metric single-vehicle Minimum Latency barrier (3.5911), both 11-year-old multi-vehicle barriers (7.1815 common-depot and 8.164 arbitrary-depot, smashing 8.4965 by > 0.333), and lowers the 16-year-old 3.0339 single-vehicle path configuration LP integrality gap across 3 to 2.98.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Closing the remaining gap between polynomial-time single-vehicle Minimum Latency (3.5911) and the 2.98 path-configuration LP integrality gap, achieving practical low-degree polynomial time below mu_*, and improving the multi-depot (LP2P) integrality gap below mu_* remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "minimum latency problem, traveling repairman problem, multi-vehicle routing, configuration LP, integrality gap, approximation algorithms",
+    "references": [
+      {
+        "label": "Chaudhuri, Godfrey, Rao, and Talwar (FOCS 2003), Paths, trees, and minimum latency tours",
+        "url": "https://doi.org/10.1109/SFCS.2003.1238179"
+      },
+      {
+        "label": "Post and Swamy (SODA 2015), Linear-programming based approximation algorithms for multi-vehicle minimum latency problems, arXiv:1411.4573v1",
+        "url": "https://arxiv.org/abs/1411.4573v1"
+      },
+      {
+        "label": "Archer and Blasiak (SODA 2010), Improved approximation algorithms for the minimum latency problem via prize-collecting strolls",
+        "url": "https://doi.org/10.1137/1.9781611973075.36"
+      },
+      {
+        "label": "Dezfuli, Friggstad, Post, and Swamy (2021), Combinatorial algorithms for rooted prize-collecting walks and applications to orienteering and minimum-latency problems, arXiv:2111.07414v1",
+        "url": "https://arxiv.org/abs/2111.07414v1"
+      },
+      {
+        "label": "Gholami, Hajiaghayi, Jabbarzade, Mahdavi, and Yun (14 Dec 2026), A 1.94281-approximation for k-MST, arXiv:2612.22839v1",
+        "url": "https://arxiv.org/abs/2612.22839v1"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25302559/files/minimum-latency-routing-bounds.pdf?download=1"
+      },
+      {
+        "label": "Source & Verifier Archive (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25302559/files/minimum-latency-routing-bounds-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/minimum-latency-routing-bounds"
+      },
+      {
+        "label": "Standalone Python Verifier",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/minimum-latency-routing-bounds/verify_min_latency.py"
+      }
+    ],
+    "certificateSha256": "9b49c41583f48b6e2083e428b5658d1c3b450f4a1dc702260a4d996132a997e3"
+  },
+  {
     "slug": "ocec-reset-clocks-online-allocation",
     "title": "Bernoulli Reset Clocks and History-Dependent Machine Prices for Online Resource Allocation",
     "date": "2026-12-16",

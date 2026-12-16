@@ -124,6 +124,7 @@ export const MAJOR_SLUGS = new Set<string>([
   "max-nae-sat-gaps-moments",
   "santa-claus-clp-gap-13-4",
   "chowla-cosine-quarter-log",
+  "minimum-latency-routing-bounds",
 ]);
 
 /**
