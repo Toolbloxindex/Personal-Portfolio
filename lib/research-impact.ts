@@ -123,6 +123,7 @@ export const MAJOR_SLUGS = new Set<string>([
   "rainbow-cycle-number-27-10",
   "max-nae-sat-gaps-moments",
   "santa-claus-clp-gap-13-4",
+  "chowla-cosine-quarter-log",
 ]);
 
 /**

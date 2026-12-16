@@ -33,6 +33,77 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "chowla-cosine-quarter-log",
+    "title": "A Log-Free Quarter-Power Lower Bound and Quantitative Logarithmic Upper Bound for Chowla's Cosine Problem",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T16:13:06.481064Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25299082",
+    "pdfUrl": "https://zenodo.org/records/25299082/files/chowla-cosine-quarter-log.pdf?download=1",
+    "domain": "math",
+    "impact": "major",
+    "summary": "Establishes two unconditional quantitative theorems for Chowla's 1965 cosine problem lambda(n) = inf_{|S|=n}(-min_t sum_{s in S} cos(st)). First, proves the completely self-contained, log-free, explicit quarter-power lower bound lambda(n) >= (2n)^{1/4}/2048 for every positive integer n >= 1, removing the (log(2n))^{1/4} loss from Shankar (arXiv:2611.11144v1, Nov 2026) with an explicit constant. Building on Shankar's reversible phase kernel, the proof draws two conditionally independent splittings of the same point and applies a symmetrized threshold test to both the original and reflected draws, controlling both tails of the height ratio with a constant grid of 2^{24} thresholds independent of n and deriving a contradiction from reflection symmetry and connectedness of the circle, using no graph theory, spectral lemmas, density estimates, or doubling hypotheses. Second, quantifying the Nov 26, 2026 qualitative prime-square counterexample (Zhang repository / aiXiv:2611.03101, transparently credited for the qualitative o(sqrt(n)) disproof), proves lambda(n) <= sqrt(n)/(log_2 n)^{2^{-35}} for all sufficiently large integers n by compressing the auxiliary lift onto O(log T) circles with polynomially many Fourier modes via weighted binary truncation, grid-average primitive-mode projection, explicit prime exclusions for prime-square character phases, discrepancy rounding, and geometric dilation padding, alongside a finite specification and a 4,608-coefficient Bernstein certificate for {1,2,4,6,7,8}.",
+    "short_description": "Proves the log-free explicit quarter-power lower bound lambda(n) >= (2n)^{1/4}/2048 for Chowla's cosine problem and a quantitative logarithmic upper bound lambda(n) <= sqrt(n)/(log_2 n)^{2^{-35}}.",
+    "theorem": "For Chowla's cosine problem $\\lambda(n) = \\inf_{|S|=n}(-\\min_{t \\in \\mathbb{R}} \\sum_{s \\in S} \\cos(st))$: (1) for every integer $n \\ge 1$, $\\lambda(n) \\ge (2n)^{1/4}/2048$; and (2) for every sufficiently large integer $n$ (explicitly $n \\ge 2^{2^{6144 \\cdot 2^{30}}}$), $\\lambda(n) \\le \\sqrt{n}/(\\log_2 n)^{2^{-35}}$.",
+    "claim_note": "Establishes the first unconditional log-free explicit quarter-power lower bound lambda(n) >= (2n)^{1/4}/2048 for every positive integer n (removing the (log(2n))^{1/4} loss from Shankar, arXiv:2611.11144v1, 8 Nov 2026, via a self-contained two-splitting threshold and circle-connectedness proof) and establishes the quantitative logarithmic saving lambda(n) <= sqrt(n)/(log_2 n)^{2^{-35}} for all sufficiently large n. Transparently credits the Nov 26, 2026 prime-square manuscript in Shengtong Zhang's repository (commit 23b05e1a / aiXiv:2611.03101) for the qualitative counterexample lambda(n) = o(sqrt(n)) (no priority is claimed for the qualitative limit), and explicitly notes that the logarithmic exponent 2^{-35} is small, the threshold is huge, and obtaining a power saving below sqrt(n) or pushing the lower exponent strictly past 1/4 remains open. Every symbolic identity, exact rational constant bound, finite Haar path-law model, prime-square Gauss-sum fixture, discrepancy/rounding margin, template obstruction, and 4,608-coefficient Bernstein certificate for {1,2,4,6,7,8} is certified without floating-point arithmetic, true-divisions, slash characters, or asserts by verify_chowla_cosine.py (583 lines, SHA-256 2f2b50e52d48b06449afe700b2d205e00968f051d381f54a3be7288547c4bbab), replayed under prlimit --as=235000000:235000000 in normal (5.76s, 20,844 KiB) and -O (5.73s, 20,948 KiB) modes with byte-identical stdout (SHA-256 e52b0531d1317a28215f676cc70a552d500d60b18ccab127bf4372faf8b1eedb), corroborated by independent SciPy Mellin-transform, FFT kernel, and numerical checks. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent two-family adversarial auditing, exposition, and exact verification scripting. Every finite symbolic identity, rational constant margin, character-sum fixture, and Bernstein certificate is certified without floating-point arithmetic by verify_chowla_cosine.py (0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/chowla-cosine-quarter-log",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2611.11144v1",
+    "sourceCredit": "A. Shankar (arXiv:2611.11144v1, 8 Nov 2026); B. Bu, F. Khan, H. Yi, J. Barreto, A. Jha, I. Chandupatla, and M. Nagpal (arXiv:2610.17160v4, 2 Dec 2026); S. Zhang repository prime-square counterexample (commit 23b05e1a, 26 Nov 2026; aiXiv:2611.03101); B. Bedert (arXiv:2509.05260v3, 2025); I. Z. Ruzsa (Acta Arith. 111, 2004)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "42 Harmonic analysis",
+    "subject": "Harmonic analysis, additive number theory, and extremal cosine sums",
+    "importance_reason": "Removes the logarithmic loss from Shankar's Nov 2026 quarter-power lower bound on Chowla's 1965 cosine problem via a completely elementary self-contained circle-connectedness proof yielding lambda(n) >= (2n)^{1/4}/2048 for every integer n >= 1, and quantifies the Nov 2026 prime-square counterexample to yield an explicit logarithmic saving lambda(n) <= sqrt(n)/(log_2 n)^{2^{-35}} across all sufficiently large cardinalities.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Determining the true asymptotic order of lambda(n) between Omega(n^{1/4}) and sqrt(n)/(log_2 n)^{2^{-35}} (in particular pushing the universal lower exponent strictly above 1/4 or proving a power saving lambda(n) = O(n^{1/2 - delta})) remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "Chowla cosine problem, cosine sums, phase kernel, prime-square phases, discrepancy rounding",
+    "references": [
+      {
+        "label": "Shankar (8 Nov 2026), A quarter-power bound for Chowla's cosine problem, arXiv:2611.11144v1",
+        "url": "https://arxiv.org/abs/2611.11144v1"
+      },
+      {
+        "label": "Bu, Khan, Yi, Barreto, Jha, Chandupatla, and Nagpal (2 Dec 2026), A half-constant upper bound for Chowla's cosine problem, arXiv:2610.17160v4",
+        "url": "https://arxiv.org/abs/2610.17160v4"
+      },
+      {
+        "label": "Zhang repository (26 Nov 2026), A prime-square counterexample to Chowla's cosine conjecture, GitHub commit 23b05e1a / aiXiv:2611.03101",
+        "url": "https://aixiv.online/abs/2611.03101"
+      },
+      {
+        "label": "Bedert (2025), Polynomial bounds for the Chowla cosine problem, arXiv:2509.05260v3",
+        "url": "https://arxiv.org/abs/2509.05260v3"
+      },
+      {
+        "label": "Ruzsa (Acta Arith. 111, 2004, 179-186), Negative values of cosine sums",
+        "url": "https://doi.org/10.4064/aa111-2-6"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25299082/files/chowla-cosine-quarter-log.pdf?download=1"
+      },
+      {
+        "label": "Source & Verifier Archive (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25299082/files/chowla-cosine-quarter-log-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/chowla-cosine-quarter-log"
+      },
+      {
+        "label": "Standalone Python Verifier",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/chowla-cosine-quarter-log/verify_chowla_cosine.py"
+      }
+    ],
+    "certificateSha256": "2f2b50e52d48b06449afe700b2d205e00968f051d381f54a3be7288547c4bbab"
+  },
+  {
     "slug": "santa-claus-clp-gap-13-4",
     "title": "A Configuration LP Integrality Gap of 13/4 for the Santa Claus Problem",
     "date": "2026-12-16",
