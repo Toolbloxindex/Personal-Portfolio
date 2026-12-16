@@ -33,6 +33,126 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "potts-list-coloring-zeros-1607",
+    "title": "Zero-Free Tubes for List Antiferromagnetic Potts Models Beyond 1.607 Delta and 1.42 Delta via the First-Matching-Neighbor Identity",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T05:04:01.548624Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25269340",
+    "pdfUrl": "https://zenodo.org/records/25269340/files/potts-list-coloring-zeros-1607.pdf?download=1",
+    "domain": "math",
+    "impact": "major",
+    "selectedHighlight": true,
+    "summary": "Proves graph-uniform multivariate complex zero-free tubes containing the entire antiferromagnetic interval [0, 1] for the list Potts partition function Z_G(w) = sum_{sigma in prod_v L_v} prod_{uv in E : sigma_u = sigma_v} w_{uv} on all finite simple graphs of maximum degree at most Delta >= 3 with arbitrary vertex lists |L_v| >= q and independent complex edge activities w_e in C. On general bounded-degree graphs, zero-freeness holds whenever q > Delta + (Delta - 1)/sqrt(e) approx 1.606531 Delta (with explicit rational tubes at q >= Delta + 0.607(Delta - 1) and q >= Delta + 0.606531(Delta - 1) and tube width Omega(Delta^-1)), advancing Liu-Sinclair-Srivastava (2 Delta), Bencs-Berrekkal-Regts (TheoretiCS Jan 2026, 1.998 Delta), Vigoda ((11/6) Delta), Chen-Feng-Guo-Zhang-Zou (FOCS 2025, 1.809 Delta), and Shao-Shi (Oct 2026, (11/6) Delta and 1.809 Delta for Delta >= 125) by more than 0.20 Delta. On triangle-free (including bipartite) graphs, exterior-coloring conditioning boosts the normalizer exponentially and a 1,096-box exact rational 2D cover certifies q >= 71 Delta / 50 = 1.42 Delta, breaking the 1.763 Delta barrier by 0.343 Delta. For small maximum degrees Delta = 3, 4, 5, 6, 7, 8, exact 3D rational box covers certify q >= 4, 6, 7, 9, 11, 12 on general graphs (and q >= 10, 11 at Delta = 7, 8 on triangle-free graphs), attaining the sharp optimal uniform threshold q = 4 for subcubic graphs. By Barvinok-Patel-Regts interpolation, every regime yields a deterministic FPTAS across [0, 1] even with unbounded explicit list sizes, driven by an exact first-matching-neighbor normalizer identity W = L - sum_j t_j T_j paired with real-loss charging and a Hoeffding exponential-moment bound.",
+    "short_description": "Proves multivariate antiferromagnetic list-Potts zero-free tubes and FPTAS down to 1.607 Delta general, 1.42 Delta triangle-free, and optimal q = 4 on subcubic graphs.",
+    "theorem": "For every finite simple graph $G$ of maximum degree at most $\\Delta \\ge 3$ with arbitrary vertex lists $|L_v| \\ge q$, the multivariate list Potts partition function $Z_G(\\mathbf{w})$ is nonvanishing throughout $\\operatorname{dist}(w_e, [0, 1]) \\le \\frac{1}{\\Delta}(\\gamma/4000)^2$ whenever: (i) $q > \\Delta + (\\Delta - 1)/\\sqrt{e} \\approx 1.606531\\Delta$ on general graphs (with explicit rational tubes at $q \\ge \\Delta + 0.607(\\Delta - 1)$ and $q \\ge \\Delta + 0.606531(\\Delta - 1)$), (ii) $q \\ge 71\\Delta/50 = 1.42\\Delta$ on triangle-free (including bipartite) graphs, or (iii) $q \\ge 4, 6, 7, 9, 11, 12$ (general) and $q \\ge 10, 11$ (triangle-free at $\\Delta = 7, 8$) for $\\Delta = 3, \\dots, 8$. In every regime, Barvinok-Patel-Regts interpolation yields a deterministic FPTAS across $[0, 1]$ allowing unbounded explicit list sizes.",
+    "claim_note": "All finite perturbation inequalities, alternating Taylor enclosures, 100-subinterval general-graph quadratic checks, 1,096-box triangle-free 2D rational covers on [0, 1] x [0, 1/8], small-degree 3D rational box covers (117, 54, 604, 111, 60, 340 general boxes and 79, 753 triangle-free boxes), and exact small-graph partition-function and recursion identities across K_4, K_{3,3}, the Petersen graph, C_4, and C_5 are independently verified without floating-point arithmetic by verify_potts_counting.py (SHA-256 235486d07736e35ca735c91b0190d5fe3b1b3c057b171314a5e4b05252648559), independently replayed under prlimit --as=235000000:235000000 (normal and -O) in 2.97s with 11,866 exact checks, 0 failures, and 13.3 MiB peak RSS, plus independent complex perturbation and Durand-Kerner root-isolation cross-checks. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent adversarial auditing, exposition, and exact verification scripting. Every finite perturbation inequality, Taylor enclosure, general-graph interval test, triangle-free 2D box cover, small-degree 3D box cover, and exact small-graph recursion identity is independently verified without floating-point arithmetic by verify_potts_counting.py (11,866 checks, 0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/potts-list-coloring-zeros-1607",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2610.12456",
+    "sourceCredit": "J. Liu, A. Sinclair, and P. Srivastava (FOCS 2019 / SICOMP 2025); F. Bencs, E. Davies, V. Patel, and G. Regts (AIHP D 2021); X. Chen, W. Feng, H. Guo, X. Zhang, and Z. Zou (FOCS 2025); F. Bencs, K. Berrekkal, and G. Regts (TheoretiCS 2026); S. Shao and K. Shi (arXiv:2610.12456, Oct 2026)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "82 Statistical Mechanics / 05 Combinatorics",
+    "subject": "Complex zero-free regions and deterministic approximate counting for list antiferromagnetic Potts models",
+    "importance_reason": "Shatters the 2 Delta, 1.998 Delta, 11/6 Delta, and 1.809 Delta zero-free tube thresholds down to 1.606531 Delta on general graphs, breaks the 1.763 Delta triangle-free barrier down to 1.42 Delta, and achieves the sharp uniform optimum q = 4 on subcubic graphs via an exact first-matching-neighbor identity and deterministic FPTAS.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Closing the remaining gaps between 1.606531 Delta (general) or 1.42 Delta (triangle-free) and the conjectural uniqueness/zero-freeness threshold Delta + 1 (or Delta + 2 for proper colorings), and extending uniform zero-free tubes to sharp small-degree thresholds at Delta >= 4 remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "antiferromagnetic Potts model, list coloring, complex zero-free regions, Fisher zeros, Barvinok interpolation, deterministic FPTAS, bounded-degree graphs",
+    "references": [
+      {
+        "label": "Shao and Shi (Oct 2026), Coupling independence implies zero-freeness, arXiv:2610.12456",
+        "url": "https://arxiv.org/abs/2610.12456"
+      },
+      {
+        "label": "Bencs, Berrekkal, and Regts (Jan 2026), Deterministic approximate counting of colorings with fewer than 2 Delta colors via absence of zeros, TheoretiCS 5",
+        "url": "https://arxiv.org/abs/2408.04727"
+      },
+      {
+        "label": "Chen, Feng, Guo, Zhang, and Zou (FOCS 2025), Deterministic counting from coupling independence, arXiv:2410.23225",
+        "url": "https://arxiv.org/abs/2410.23225"
+      },
+      {
+        "label": "Liu, Sinclair, and Srivastava (SICOMP 2025), A deterministic algorithm for counting colorings with 2 Delta colors, arXiv:1906.01228",
+        "url": "https://arxiv.org/abs/1906.01228"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and standalone zero-float verifier",
+        "url": "https://zenodo.org/records/25269340/files/potts-list-coloring-zeros-1607-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25269340/files/metadata.json?download=1"
+      }
+    ],
+    "certificateSha256": "235486d07736e35ca735c91b0190d5fe3b1b3c057b171314a5e4b05252648559"
+  },
+  {
+    "slug": "large-girth-regular-indep-maxcut",
+    "title": "Certified Local Algorithms for Independent Sets and Max-Cut in Large-Girth Regular Graphs",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T05:02:37.452045Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25269244",
+    "pdfUrl": "https://zenodo.org/records/25269244/files/large-girth-regular-indep-maxcut.pdf?download=1",
+    "domain": "math",
+    "impact": "major",
+    "selectedHighlight": true,
+    "summary": "Establishes six rigorously certified, zero-floating-point world records on the independence ratio i_infty(d) and the Max-Cut edge fraction c_infty(d) of every finite simple d-regular graph of sufficiently large girth via explicit finite-radius local algorithms. For independent sets, a finite-radius reverse one-sided edge-permission fold-unfolding algorithm certified via exact integer ODE Euler discretizations with explicit truncation budgets proves i_infty(3) >= 0.445464 (+0.000137 over Csoka's uncertified 0.445327, explicit girth 2^413242 + 2), i_infty(5) >= 0.365276 (+0.005976 over 0.35930, closing 30.1% of the gap to Harangi's RSB ceiling 0.379170, girth 2^75954 + 2), and i_infty(6) >= 0.336039 (+0.003079 over 0.33296, closing 15.4% of the gap to 0.352899, girth 2^101138 + 2), alongside certified i_infty(4) >= 0.400880 (explicitly noting Csoka's uncertified 0.404073). For Max-Cut, a finite-radius truncated Gaussian wave (N = 10^98, girth 2*10^98 + 82) paired with deterministic two-pass alternating-path cleanup (d = 3) and priority-charged local flips (d = 4, 5), certified via exact integer quadrature of low-dimensional centered Gaussian orthant probabilities, proves c_infty(3) >= 0.912920 (beating 0.9068-0.912 and statistical estimate 0.9127), c_infty(4) >= 0.844349 (+0.011016 over 5/6, closing 31.9% of the gap to Harangi 0.867901), and c_infty(5) >= 0.812440 (+0.011035 over Csoka-Fekete-Nagy-Szemeredi 2025 0.801405, closing 33.2% of the gap to 0.834638), alongside independent exact integer enclosures of Harangi's 2022 and 2025 RSB upper formulas.",
+    "short_description": "Certifies six zero-float local-algorithm records on large-girth regular graphs: independence ratios at d = 3, 5, 6 and Max-Cut fractions at d = 3, 4, 5.",
+    "theorem": "Every finite simple $d$-regular graph of sufficiently large girth admits an explicit finite-radius local algorithm certifying independence ratios $i_\\infty(3) \\ge 0.445464$, $i_\\infty(4) \\ge 0.400880$, $i_\\infty(5) \\ge 0.365276$, and $i_\\infty(6) \\ge 0.336039$, and Max-Cut edge fractions $c_\\infty(3) \\ge 0.912920$, $c_\\infty(4) \\ge 0.844349$, and $c_\\infty(5) \\ge 0.812440$ (all verified without floating-point arithmetic alongside independent exact integer enclosures of Harangi's 2022/2025 RSB upper formulas).",
+    "claim_note": "All explicit reverse one-sided edge-permission ODE Euler steps, truncation budgets, finite-radius Gaussian wave truncation bounds (N = 10^98), low-dimensional Gaussian orthant probability quadratures, deterministic local cleanup gain formulas, and Harangi 2022/2025 RSB upper-bound enclosures are verified without floating-point arithmetic by verify_large_girth_indep.py (SHA-256 327b936a17254c18866aaf9680eb4e611b9c288440c479140872b02917699682), independently replayed under prlimit --as=235000000:235000000 (normal and -O) in 67.3s with 2,253,836 exact checks, 0 failures, and 46.4 MiB peak RSS, plus independent 400,000-sample Monte Carlo and Schur-complement cross-checks. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent adversarial auditing, exposition, and exact verification scripting. Every finite-radius ODE step, Gaussian orthant quadrature, local cleanup gain, and RSB upper enclosure is independently verified without floating-point arithmetic by verify_large_girth_indep.py (2,253,836 checks, 0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/large-girth-regular-indep-maxcut",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2509.08531",
+    "sourceCredit": "E. Csoka (2016); V. Harangi (2022 / arXiv:2506.21296); E. Csoka, B. Fekete, Z. L. Nagy, and M. Szemeredi (arXiv:2509.08531, 2025); B. Gerencser and V. Harangi (arXiv:2510.12600, 2025); F. Morone, R. Rawat, and D. Sels (arXiv:2610.17236, 2026)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics / 60 Probability Theory",
+    "subject": "Local algorithms, independent sets, and Max-Cut on large-girth regular graphs",
+    "importance_reason": "Sets six simultaneous rigorously certified zero-float records on large-girth regular graphs, advancing independence ratios at d = 3, 5, 6 (closing 30.1% of the d = 5 gap) and Max-Cut fractions at d = 3, 4, 5 (closing 31.9% to 33.2% of the d = 4, 5 gaps) via reverse edge-permission unfolding and finite-radius Gaussian waves.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Closing the remaining gaps between certified local lower bounds and the replica-symmetry-breaking upper ceilings for i_infty(d) and c_infty(d), certifying an independence ratio above Csoka's uncertified 0.404073 at d = 4, and determining whether the exact infimum i_infty(d) equals the random d-regular limit remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "large-girth regular graphs, independence ratio, Max-Cut, local algorithms, invariant Gaussian processes, reverse edge permissions, exact integer verification",
+    "references": [
+      {
+        "label": "Csoka, Fekete, Nagy, and Szemeredi (2025), Local algorithms for Max-Cut in large-girth regular graphs, arXiv:2509.08531",
+        "url": "https://arxiv.org/abs/2509.08531"
+      },
+      {
+        "label": "Harangi (2025), Improved upper bounds on the independence ratio and Max-Cut of large-girth regular graphs, arXiv:2506.21296",
+        "url": "https://arxiv.org/abs/2506.21296"
+      },
+      {
+        "label": "Gerencser and Harangi (2025), Invariant Gaussian processes on regular trees, arXiv:2510.12600",
+        "url": "https://arxiv.org/abs/2510.12600"
+      },
+      {
+        "label": "Morone, Rawat, and Sels (Oct 2026), arXiv:2610.17236",
+        "url": "https://arxiv.org/abs/2610.17236"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and standalone zero-float verifier",
+        "url": "https://zenodo.org/records/25269244/files/large-girth-regular-indep-maxcut-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25269244/files/metadata.json?download=1"
+      }
+    ],
+    "certificateSha256": "327b936a17254c18866aaf9680eb4e611b9c288440c479140872b02917699682"
+  },
+  {
     "slug": "matching-ocrs-rcrs-bounds",
     "title": "Edge-Arrival Contention Resolution for Matchings: Random-Order Bounds 0.486 and 0.492, Stationary 0.379, and an Adversarial Ceiling Below 0.386",
     "date": "2026-12-16",

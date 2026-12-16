@@ -81,6 +81,8 @@ export const SELECTED_HIGHLIGHT_ORDER = [
   "codegree-turan-k43-c53",
   "qudit-qmc-entangled-asymptotics",
   "matching-ocrs-rcrs-bounds",
+  "large-girth-regular-indep-maxcut",
+  "potts-list-coloring-zeros-1607",
 ] as const;
 
 export const SELECTED_HIGHLIGHT_SLUGS = new Set<string>(SELECTED_HIGHLIGHT_ORDER);
@@ -128,6 +130,8 @@ export const MAJOR_SLUGS = new Set<string>([
   "codegree-turan-k43-c53",
   "qudit-qmc-entangled-asymptotics",
   "matching-ocrs-rcrs-bounds",
+  "large-girth-regular-indep-maxcut",
+  "potts-list-coloring-zeros-1607",
 ]);
 
 /**
