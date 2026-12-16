@@ -33,6 +33,126 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "correlation-clustering-cluster-lp-13485",
+    "title": "A 1.3485 Cluster LP Rounding and Approximation Algorithm for Correlation Clustering",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T07:12:39.611117Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25275015",
+    "pdfUrl": "https://zenodo.org/records/25275015/files/correlation-clustering-cluster-lp-13485.pdf?download=1",
+    "domain": "cs",
+    "impact": "major",
+    "selectedHighlight": true,
+    "summary": "Proves a deterministic Cluster LP rounding guarantee of 2697/2000 = 1.3485 for complete unweighted minimum-disagreement correlation clustering, yielding a deterministic polynomial-time (1.3485 + epsilon)-approximation algorithm for every fixed epsilon > 0 and narrowing the Cluster LP integrality gap to [4/3, 2697/2000] (remaining width 91/6000 approx 0.01517). This surpasses the strongest previous rounding and approximation factor (2773/2000 = 1.3865, Garcia-Soriano and Schohn, arXiv:2607.27829v3, 3 November 2026) by 19/500 = 0.038, closing over 71% of the remaining gap to 4/3. The rounding outputs the cheaper of deterministic first-hit cluster sampling and a new shared-threshold pivot procedure that applies a single uniform random threshold U in [0, 1) simultaneously across all positive spokes of a pivot while drawing conditionally independent coins on negative spokes, aggregated via a three-dimensional variance certificate. Exact rational polytope subdivision, triangulation, and adaptive bisection certify 2,414,940 nonnegative terminal coefficients on 14,636 degree-eight homogeneous integer polynomial leaves across all eight triangle sign configurations. Also provides a self-contained deterministic polynomial-size auxiliary LP solver and proves exact finite optima OPT(L(K_n)) = 2 C(n, 3) - 5 and CL(L(K_n)) = (3/2) C(n, 3) (n >= 5).",
+    "short_description": "Proves a deterministic 1.3485 Cluster LP rounding and (1.3485 + eps)-approximation for correlation clustering (-0.038 over Nov 2026 1.3865, closing >71% of gap to 4/3).",
+    "theorem": "Given any feasible Cluster LP solution of cost $L$ for complete unweighted correlation clustering, one can deterministically construct (in polynomial time for an explicit rational support list) a partition of cost at most $\\frac{2697}{2000} L = 1.3485\\,L$. Consequently, for every fixed $\\varepsilon > 0$ there is a deterministic polynomial-time $(1.3485 + \\varepsilon)$-approximation algorithm, and the Cluster LP integrality gap lies in $[4/3, 2697/2000]$.",
+    "claim_note": "All parameter, probability, and budget identities, exact polytope hyperplane splitting and volume conservation (1/4 per root tetrahedron), all 7,267 initial tetrahedra and 14,636 accepted degree-eight homogeneous integer polynomial leaves (max depth 6, 2,414,940 nonnegative terminal coefficients), and deterministic rounding plus exact subset-DP optima and uniform dual witnesses across nine benchmark instances are independently verified without floating-point arithmetic by verify_correlation_clustering.py (SHA-256 e41a88df586e73ee76dcc175f97c71adc205f8b2b4af194e2af1f700a7e0dfac), independently replayed under prlimit --as=235000000:235000000 (normal and -O) in 17.0s with 111,298 grouped checks, 0 failures, and 18.0 MiB peak RSS, plus 9,600 independent exact-rational triangle checks and 4 random n=9 fractional Cluster LP rounding tests. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent adversarial auditing, exposition, and exact verification scripting. Every finite probability check, exact polytope subdivision and volume identity, all 2,414,940 degree-eight polynomial coefficients, and nine finite-graph rounding and exact-optimum replays are independently verified without floating-point arithmetic by verify_correlation_clustering.py (111,298 grouped checks, 0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/correlation-clustering-cluster-lp-13485",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2607.27829",
+    "sourceCredit": "N. Bansal, A. Blum, and S. Chawla (Mach. Learn. 2004); N. Cao, V. Cohen-Addad, E. Lee, S. Li, A. Newman, and L. Vogl (STOC 2024 / arXiv:2404.17509v3); D. Garcia-Soriano and A. Schohn (arXiv:2607.27829v3, 3 Nov 2026)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "68 Computer Science",
+    "subject": "Correlation clustering and Cluster LP rounding",
+    "importance_reason": "Lowers the Cluster LP rounding and deterministic approximation factor for correlation clustering from 1.3865 (Nov 2026) to 1.3485 (-0.038), closing over 71% of the remaining integrality gap down to 4/3 via a shared-threshold pivot and 3D variance certificate.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Closing the remaining 91/6000 approx 0.01517 Cluster LP integrality gap [4/3, 2697/2000] (either proving a 4/3 rounding or finding an instance strictly exceeding 4/3) and closing the gap to NP-hardness remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "correlation clustering, Cluster LP, approximation algorithm, integrality gap, shared-threshold pivot rounding, exact polynomial verification",
+    "references": [
+      {
+        "label": "Garcia-Soriano and Schohn (3 Nov 2026), Approximate dual separation for the Cluster LP: a 1.387-approximation for correlation clustering, arXiv:2607.27829v3",
+        "url": "https://arxiv.org/abs/2607.27829"
+      },
+      {
+        "label": "Cao, Cohen-Addad, Lee, Li, Newman, and Vogl (STOC 2024 / rev. Oct 2025), Understanding the Cluster LP for correlation clustering, arXiv:2404.17509v3",
+        "url": "https://arxiv.org/abs/2404.17509"
+      },
+      {
+        "label": "Bansal, Blum, and Chawla (Mach. Learn. 2004), Correlation clustering",
+        "url": "https://doi.org/10.1023/B:MACH.0000033116.57574.95"
+      },
+      {
+        "label": "Adriaens and Tatti (May 2026), Simple algorithms for bad triangle transversals with applications to correlation clustering, arXiv:2602.04463v2",
+        "url": "https://arxiv.org/abs/2602.04463"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and standalone zero-float verifier",
+        "url": "https://zenodo.org/records/25275015/files/correlation-clustering-cluster-lp-13485-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25275015/files/metadata.json?download=1"
+      }
+    ],
+    "certificateSha256": "e41a88df586e73ee76dcc175f97c71adc205f8b2b4af194e2af1f700a7e0dfac"
+  },
+  {
+    "slug": "deterministic-submodular-matroid-4-9",
+    "title": "A Deterministic (4/9 - epsilon)-Approximation for Non-Monotone Submodular Maximization under a Matroid Constraint",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T07:06:21.883785Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25274803",
+    "pdfUrl": "https://zenodo.org/records/25274803/files/deterministic-submodular-matroid-4-9.pdf?download=1",
+    "domain": "cs",
+    "impact": "major",
+    "selectedHighlight": true,
+    "summary": "Designs a deterministic polynomial-time (4/9 - epsilon)-approximation algorithm for maximizing an arbitrary nonnegative, not necessarily monotone, submodular set function subject to an arbitrary matroid independence constraint (including cardinality constraints) in the exact value and independence oracle model. For every integer q >= 3, the algorithm deterministically returns an independent set achieving at least (4/9)(1 - 1/q)(1 - 2/q) of the optimum in time 2^{O(q^6)} poly(n, q) with polynomial bit complexity for each fixed q; setting q = 30,000 yields an explicit ratio exceeding 1111/2500 = 0.4444. This improves the previous strongest deterministic matroid guarantee (0.401, Chen, Lin, Sun, and Zhang, arXiv:2610.16785v1, 12 October 2026) by more than 0.0434, closing over 68% of the remaining gap to the strongest randomized guarantee (2 sqrt(3) - 3 approx 0.4641016, Aggarwal and Du, November 2026). The algorithm eliminates multilinear extension sampling by packing ground elements into O(q^6) shared fixed-count slot blocks so that slot averages yield exact pointwise activation probabilities on every outcome, enabling capacity-constrained greedy charging on small coordinates and an observable lower/upper chain 4/9 comparison on large coordinates, followed by fixed-count to independent Bernoulli coupling, Harris-decoupled extended pipage rounding with a self-contained integer submodular minimizer, and deterministic Frank-Wolfe projection.",
+    "short_description": "Designs a deterministic polynomial-time (4/9 - eps)-approximation for matroid-constrained non-monotone submodular maximization (+0.0434 over Oct 2026 0.401).",
+    "theorem": "For every integer $q \\ge 3$, there is a deterministic algorithm in the exact value and independence oracle model that, for any nonnegative non-monotone submodular function $f : 2^N \\to \\mathbb{R}_{\\ge 0}$ and any matroid $\\mathcal{M} = (N, \\mathcal{I})$ on $n = |N|$ elements, returns $I \\in \\mathcal{I}$ with $f(I) \\ge \\frac{4}{9}(1 - 1/q)(1 - 2/q) \\max_{J \\in \\mathcal{I}} f(J)$ in time $2^{O(q^6)}\\operatorname{poly}(n, q)$ (polynomial bit complexity for fixed $q$).",
+    "claim_note": "All exact algebraic polynomial identities over Q[x], parameter and regret budgets, exact q=3 binomial coupling checks, 256 integer submodular minimization brute-force comparisons, 94 end-to-end matroid comparison and extended pipage rounding replays across uniform/partition/binary matroids, a 288-round projected trajectory replay, and exact rational enclosures of the October-November 2026 randomized (2 sqrt(3) - 3) and hardness (B approx 0.47043868, 8/17) frontier constants are independently verified without floating-point arithmetic by verify_submodular.py (SHA-256 cd6682481854e9a9810e93a5168e0801d9f32d7847377d0fd48e6b0243de1b68), independently replayed under prlimit --as=235000000:235000000 (normal and -O) in 1.7s with 173,064 exact checks, 0 failures, and 14.6 MiB peak RSS, plus 4 independent n=6 K4 graphic-matroid non-monotone stress tests. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent adversarial auditing, exposition, and exact verification scripting. Every algebraic identity, coupling bound, integer submodular minimization test, finite matroid comparison and rounding replay, projected trajectory replay, and frontier hardness enclosure is independently verified without floating-point arithmetic by verify_submodular.py (173,064 exact checks, 0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/deterministic-submodular-matroid-4-9",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2610.16785",
+    "sourceCredit": "N. Buchbinder and M. Feldman (STOC 2024, STOC 2025); S. Chen, K. Lin, X. Sun, and J. Zhang (arXiv:2610.16785v1, 12 Oct 2026); V. Aggarwal and Y. Lu (arXiv:2610.00545v3, Oct 2026); V. Aggarwal and D. Du (arXiv:2610.21072v3, Nov 2026)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "68 Computer Science",
+    "subject": "Deterministic non-monotone submodular maximization under matroid constraints",
+    "importance_reason": "Raises the deterministic polynomial-time approximation ratio for matroid-constrained non-monotone submodular maximization from 0.401 (Oct 2026) to 4/9 - epsilon (> 0.4444), closing over 68% of the remaining gap to randomized algorithms via fixed-count shared-slot derandomization.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Derandomizing the randomized 2 sqrt(3) - 3 approx 0.4641016 guarantee in the discrete set value-oracle model, reducing the precision dependence in 1/epsilon, and closing the remaining [0.4641016, 0.4704387] gap remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "submodular maximization, non-monotone submodular functions, matroid constraint, deterministic approximation algorithm, extended multilinear rounding, exact rational verification",
+    "references": [
+      {
+        "label": "Chen, Lin, Sun, and Zhang (12 Oct 2026), A deterministic 0.401-approximation for non-monotone submodular maximization under matroid constraints, arXiv:2610.16785v1",
+        "url": "https://arxiv.org/abs/2610.16785"
+      },
+      {
+        "label": "Aggarwal and Du (23 Nov 2026), A (2 sqrt(3) - 3)-approximation for online and offline non-monotone DR-submodular maximization, arXiv:2610.21072v3",
+        "url": "https://arxiv.org/abs/2610.21072"
+      },
+      {
+        "label": "Aggarwal and Lu (24 Oct 2026), Geometry-dependent online and offline approximation for non-monotone DR-submodular maximization, arXiv:2610.00545v3",
+        "url": "https://arxiv.org/abs/2610.00545"
+      },
+      {
+        "label": "Buchbinder and Feldman (STOC 2025), Extending the extension: deterministic algorithm for non-monotone submodular maximization, arXiv:2409.14325",
+        "url": "https://arxiv.org/abs/2409.14325"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and standalone zero-float verifier",
+        "url": "https://zenodo.org/records/25274803/files/deterministic-submodular-matroid-4-9-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25274803/files/metadata.json?download=1"
+      }
+    ],
+    "certificateSha256": "cd6682481854e9a9810e93a5168e0801d9f32d7847377d0fd48e6b0243de1b68"
+  },
+  {
     "slug": "online-makespan-17-9",
     "title": "A Deterministic 17/9 Lower Bound for Online Makespan Scheduling",
     "date": "2026-12-16",
