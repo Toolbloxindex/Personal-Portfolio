@@ -33,6 +33,132 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "steiner-forest-39-20-approximation",
+    "title": "A Deterministic 39/20-Approximation for Undirected Steiner Forest",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T09:25:05.569600Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25280586",
+    "pdfUrl": "https://zenodo.org/records/25280586/files/steiner-forest-39-20-approximation.pdf?download=1",
+    "domain": "cs",
+    "impact": "major",
+    "summary": "Presents a self-contained deterministic polynomial-time 39/20 = 1.95-approximation algorithm for the undirected Steiner Forest problem with nonnegative rational edge costs relative to an integral optimal forest. Improves the 1.994-approximation of Gupta and Traub (arXiv:2511.18460v1, November 2025) by 11/250 = 0.044 (more than 8.3x deeper below 2) and the (2 - 10^{-11})-approximation of Ahmadi, Gholami, Hajiaghayi, Jabbarzade, and Mahdavi (FOCS 2025, arXiv:2504.11398v1) by 0.05. Replaces uniform extended moat growth with an adaptive closed-moat stopping test controlled by the weighted sum of two history-local profits: a greedy bounded-size Steiner-tree profit (K = 2^{190} + 1, self-contained Borchers-Du path splitting with overhead 96/95 retaining growing closed moats in the rank function) paired with tight-edge replay and reverse deletion, and a chronological local-ratio packing of unions of demand-graph blocks spanning up to 29 separating moats (1/floor(r/2) guarantee) paired with one recursive quotient call and exact subpath deletion repair. For uncrossed closed growth (k_U = 0), passing to inclusion-maximal live terminal sets yields pairwise disjoint optimal-tree families even across nested absorptions of earlier inactive regions and exact separating telescoping (k_U - j_U) + (j_U - 1) = k_U - 1, giving excess coefficients 1.926 D, 1.9425 Z, and 0.5425 R <= 39/20 with polynomial binary bit complexity (denominators dividing 4000^j). No integrality-gap bound for the standard undirected cut LP is claimed, and the constant polynomial exponent n^{O(K)} is theoretical.",
+    "short_description": "Deterministic poly-time 39/20 = 1.95-approximation for undirected Steiner Forest, beating Gupta-Traub (1.994) by 0.044 via adaptive moats and block packing.",
+    "theorem": "For any finite undirected graph $G = (V, E)$ with nonnegative rational edge costs and any demand list $\\mathcal{D}$, there is a deterministic polynomial-time algorithm that detects infeasibility or outputs a feasible Steiner forest of cost at most $(39/20)\\,\\mathrm{OPT} = 1.95\\,\\mathrm{OPT}$ relative to an integral optimum $\\mathrm{OPT}$.",
+    "claim_note": "All exact rational constants, Taylor bounds, exact extrema of the 28-weight profile certificate (q = 2..812 plus positive affine tail slope), final excess coefficients (1.926, 1.9425, 0.5425 <= 1.95), and full algorithmic and analytical lemma audits across 517 small-instance graphs (479 feasible, 38 infeasible, 489 recursive calls, 555 forced tree splits, zero/parallel edges, limit-merger ties, crossed/uncrossed extensions, and nested absorptions) are verified without floating-point arithmetic or assert statements by verify_steiner_forest.py (SHA-256 a79e774a2563fb536edf7ab532e745d0188fb7a64c3bad40ec6e5ff11ba196dc), independently replayed under prlimit --as=235000000:235000000 in normal (6.68s, 17,340 KiB) and -O (6.49s, 17,512 KiB) modes with 205,456 checks across 90 categories and 0 failures, plus independent verification of eq. (11) through q = 2000 and 5 extra hostile multi-tree and nested-absorption graphs (6,703 extra checks, 0 failures). Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent adversarial auditing, exposition, and exact verification scripting. Every rational parameter inequality, profile margin, and small-instance algorithmic/analytical lemma check is independently verified without floating-point arithmetic by verify_steiner_forest.py (205,456 checks, 0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/steiner-forest-39-20-approximation",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2511.18460",
+    "sourceCredit": "A. Agrawal, P. Klein, and R. Ravi (SICOMP 1995); M. X. Goemans and D. P. Williamson (SICOMP 1995); A. Borchers and D.-Z. Du (SICOMP 1997); S. Ahmadi, I. Gholami, M. Hajiaghayi, P. Jabbarzade, and M. Mahdavi (FOCS 2025, arXiv:2504.11398); A. Gupta and V. Traub (arXiv:2511.18460, Nov 2025)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "68 Computer Science",
+    "subject": "Network design and approximation algorithms",
+    "importance_reason": "Self-contained deterministic polynomial-time 39/20 = 1.95-approximation for undirected Steiner Forest, beating Gupta and Traub (1.994, Nov 2025) by 0.044 (> 8.3x deeper below 2) and Ahmadi et al. (FOCS 2025, 2 - 10^{-11}) by 0.05 via adaptive closed-moat tests, bounded-piece replay, chronological multi-block packing, and disjoint maximal-live-set optimal-tree charging.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Improving the Steiner Forest approximation ratio further below 39/20, reducing the theoretical constant exponent n^{O(K)} to a practical polynomial, and establishing a better-than-2 integrality gap for a strengthened polynomial-size Steiner Forest LP remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "Steiner forest, approximation algorithms, primal-dual moat growing, Borchers-Du decomposition, local ratio packing, network design",
+    "references": [
+      {
+        "label": "Gupta and Traub (Nov 2025), Steiner forest: a simplified better-than-2 approximation, arXiv:2511.18460",
+        "url": "https://arxiv.org/abs/2511.18460"
+      },
+      {
+        "label": "Ahmadi, Gholami, Hajiaghayi, Jabbarzade, and Mahdavi (FOCS 2025), Breaking a long-standing barrier: (2 - eps)-approximation for Steiner forest, arXiv:2504.11398",
+        "url": "https://arxiv.org/abs/2504.11398"
+      },
+      {
+        "label": "Agrawal, Klein, and Ravi (SICOMP 1995), When trees collide: an approximation algorithm for the generalized Steiner problem on networks",
+        "url": "https://doi.org/10.1137/S0097539792236237"
+      },
+      {
+        "label": "Goemans and Williamson (SICOMP 1995), A general approximation technique for constrained forest problems",
+        "url": "https://doi.org/10.1137/S0097539793242618"
+      },
+      {
+        "label": "Borchers and Du (SICOMP 1997), The k-Steiner ratio in graphs",
+        "url": "https://doi.org/10.1137/S0097539795281086"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and standalone zero-float verifier",
+        "url": "https://zenodo.org/records/25280586/files/steiner-forest-39-20-approximation-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25280586/files/metadata.json?download=1"
+      }
+    ],
+    "certificateSha256": "a79e774a2563fb536edf7ab532e745d0188fb7a64c3bad40ec6e5ff11ba196dc"
+  },
+  {
+    "slug": "binary-adder-multiuser-udcp",
+    "title": "Improved Multi-User Uniquely Decodable Codes for the Binary Adder Channel",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T09:23:45.255867Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25280508",
+    "pdfUrl": "https://zenodo.org/records/25280508/files/binary-adder-multiuser-udcp.pdf?download=1",
+    "domain": "cs",
+    "impact": "flagship",
+    "summary": "Establishes six simultaneous zero-error sum-rate lower-bound records for uniquely decodable codes on the T-user binary adder channel for every T in {3, 4, 5, 6, 7, 8}, improving the strongest previously published bounds of Balogh, Nguyen, Ostergard, White, and Wigal (arXiv:2312.11723v2, November 2025) at every user count. For three users, parity-based directional tag routing paired with two-layer nested weight restrictions at length 180 achieves C_3 > 1.563536615838 (exceeding 1.539572454928 by more than 0.023964 bits per coordinate and closing 8.8% of the remaining gap to the entropy ceiling 3 - (3/4) log_2 3 < 1.811278124460); even a short length-12 instance with 425,000 exhaustively checked output tuples achieves 1.558091942973, and cyclic symmetrization yields equal-rate capacity C_{sym,3} > 0.521178871946 at length 540. For four users, an exact local score-drop switching invariant (s + 2t) at length 404 gives C_4 > 1.751420077286 (+0.000830). For five through eight users, an orthogonal four-column Hadamard modulo-4 tag-splitting lemma yields C_5 > 1.897897517473 (length 1200, +0.000888), C_6 > 2.017416717564 (length 384, +0.012152), and the general composition bound C_{3+p+q+r} >= R_6 + (C_p + C_q + C_r - 3)/4, giving C_7 > 2.096870492381 (+0.019390) and C_8 > 2.176324267198 (+0.007996) at length 384 from classical Mattas-Ostergard six-bit seeds, and C_7 > 2.09734628912 (+0.019866) and C_8 > 2.17727586069 (+0.008947) via composition with a self-contained length-150,552 two-user interval construction. Also provides a self-contained zero-float audit of the two-user frontier 1.319718286257 < C_2 < 1.480063425539 and an exact binary-hashing refinement of Wiman's unit-rate corner (R_2 > 0.256399614088 as R_1 -> 1).",
+    "short_description": "Six new multi-user binary adder channel sum-rate lower bounds (T = 3..8, C_3 > 1.563536, +0.023964) via parity routing, score switching, and Hadamard tags.",
+    "theorem": "For the $T$-user zero-error binary adder channel, explicit finite uniquely decodable constructions certify $C_3 > 1.563536615838$ ($n = 180$; $C_{\\mathrm{sym}, 3} > 0.521178871946$), $C_4 > 1.751420077286$ ($n = 404$), $C_5 > 1.897897517473$ ($n = 1200$), $C_6 \\ge R_6 > 2.017416717564$ ($n = 384$), and the general Hadamard composition $C_{3+p+q+r} \\ge R_6 + (C_p + C_q + C_r - 3)/4$, yielding $C_7 > 2.096870492381$ and $C_8 > 2.176324267198$ ($n = 384$) and $C_7 > 2.09734628912$ and $C_8 > 2.17727586069$ ($n = 2{,}408{,}832$).",
+    "claim_note": "All historical seed exhaustions, local parity/switching/Hadamard identities, the complete 425,000-tuple length-12 exhaustion, all generating-function counts, 60-bit dyadic logarithm brackets, the length-150,552 two-user interval reproduction, Wiman's asymmetric corner digits, and the polynomial-residual enclosure of Yu's two-user converse (C_2 < 1.480063425539) and three-user entropy ceiling are independently verified without floating-point arithmetic or assert statements by verify_bac_udcp.py (SHA-256 152b613344322ca4be9e0a5c9269e055f04305b4e100b2bdce9398a9e047238d), independently replayed under prlimit --as=235000000:235000000 in normal (3.83s, 58,944 KiB) and -O (3.88s, 59,064 KiB) modes with 553,369 checks and 0 failures, plus 1,900 independent randomized end-to-end encode-and-decode trials across T = 3, 4, 5, 7 with 0 errors. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent adversarial auditing, exposition, and exact verification scripting. Every combinatorial exhaustion, generating-function count, dyadic logarithm bracket, and converse enclosure is independently verified without floating-point arithmetic by verify_bac_udcp.py (553,369 checks, 0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/binary-adder-multiuser-udcp",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2312.11723",
+    "sourceCredit": "B. Lindstrom (JCT 1969); T. Kasami and S. Lin (IEEE TIT 1976); M. Mattas and P. R. J. Ostergard (IEEE TIT 2005); L. Kiviluoto and P. R. J. Ostergard (IEEE TIT 2007); G. H. Khachatrian and S. S. Martirossian (IEEE TIT 1987); J. Balogh, T. Nguyen, P. R. J. Ostergard, E. P. White, and M. Wigal (arXiv:2312.11723v2, Nov 2025); L. Yu (arXiv:2609.33625, Sep 2026)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "94 Information and Communication",
+    "subject": "Zero-error multiple-access coding and binary adder channels",
+    "importance_reason": "Establishes six simultaneous multi-user zero-error binary adder channel sum-rate lower bounds (T = 3..8, notably C_3 > 1.5635366, +0.023964; C_6 > 2.0174167; C_7 > 2.097346; C_8 > 2.177275) via parity routing, score-drop switching, and an orthogonal Hadamard composition theorem.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Closing the remaining gaps between multi-user lower bounds and universal entropy/projection converses (including C_3 in (1.563536, 1.811278) and C_2 in (1.319718, 1.480063)) and constructing sharper multi-user converses below the single-letter binomial entropy bound remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "binary adder channel, uniquely decodable codes, zero-error capacity, multiple-access channel, Hadamard orthogonal matrices, nested weight restrictions",
+    "references": [
+      {
+        "label": "Balogh, Nguyen, Ostergard, White, and Wigal (Nov 2025), Improving uniquely decodable codes in binary adder channels, arXiv:2312.11723v2",
+        "url": "https://arxiv.org/abs/2312.11723"
+      },
+      {
+        "label": "Yu (Sep 2026), A continuous projection converse and a weighted construction for uniquely decodable code pairs, arXiv:2609.33625",
+        "url": "https://arxiv.org/abs/2609.33625"
+      },
+      {
+        "label": "Zhang (Aug 2026), Improved upper bound for Lindstrom's unique-sum problem, arXiv:2608.05762",
+        "url": "https://arxiv.org/abs/2608.05762"
+      },
+      {
+        "label": "Mattas and Ostergard (IEEE TIT 2005), A new bound for the zero-error capacity region of the two-user binary adder channel",
+        "url": "https://doi.org/10.1109/TIT.2005.853309"
+      },
+      {
+        "label": "Agentic Information Theory Collaboration (Dec 2026), Zero-error binary adder MAC public research log",
+        "url": "https://github.com/gokhanmergen/agentic-information-theory"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and standalone zero-float verifier",
+        "url": "https://zenodo.org/records/25280508/files/binary-adder-multiuser-udcp-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25280508/files/metadata.json?download=1"
+      }
+    ],
+    "certificateSha256": "152b613344322ca4be9e0a5c9269e055f04305b4e100b2bdce9398a9e047238d"
+  },
+  {
     "slug": "pcst-17-10-approximation",
     "title": "A Deterministic 17/10-Approximation for Prize-Collecting Steiner Tree",
     "date": "2026-12-16",

@@ -101,7 +101,8 @@ export const MAJOR_SLUGS = new Set<string>([
   "poset-neighbors-above-0311",
   "pfr-shear-polarization-bounded-torsion",
   "caccetta-haggkvist-triangles-033837",
-  // Additional Non-Superseded Major Breakthroughs (9)
+  // Additional Non-Superseded Major Breakthroughs (10)
+  "steiner-forest-39-20-approximation",
   "potts-list-coloring-zeros-1607",
   "hardcore-zeros-polygons-18735",
   "codegree-turan-k43-c53",
@@ -120,6 +121,7 @@ export const MAJOR_SLUGS = new Set<string>([
  */
 export const FLAGSHIP_SLUGS = new Set<string>([
   // Recalibrated Flagship Records & Historical Predecessors (Dec 16)
+  "binary-adder-multiuser-udcp",
   "poset-balance-29-100",
   "chromatic-zeros-below-4delta",
   "oriented-percolation-vector-tomaszewski",
