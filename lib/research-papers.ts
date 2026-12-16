@@ -33,6 +33,65 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "chromatic-zeros-below-367-cubic-594",
+    "title": "Chromatic and Antiferromagnetic Potts Zeros Below 3.67(Delta - 1) and Below 5.94 for Subcubic Graphs",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T02:01:26.203410Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25264265",
+    "pdfUrl": "https://zenodo.org/records/25264265/files/chromatic-zeros-below-367-cubic-594.pdf?download=1",
+    "domain": "math",
+    "impact": "major",
+    "selectedHighlight": true,
+    "summary": "Proves new complex zero-free regions for the chromatic polynomial and the multivariate real antiferromagnetic Potts partition function (w_e in [-1, 0]) on finite simple graphs of maximum degree Delta: |q| < 3.67(Delta - 1) general (3.67 D weighted), |q| < 3.65(Delta - 1) triangle-free (3.65 max(D, 6 p_*) weighted), |q| < 5.94 for subcubic graphs (Delta <= 3, clearing the |q| = 6 threshold), |q| < 9.63 (Delta <= 4), |q| < 13.32 (Delta <= 5), and |q| < 16.99 (Delta <= 6). Introduces a single distinguished-color external field with an exact second-order multiaffine recursion retaining pairwise interaction factors beta_ij, coupled with 32- to 64-direction support-function polygons and an overlap-saving large-field extension.",
+    "short_description": "Proves complex chromatic and antiferromagnetic Potts zero-free bounds |q| < 3.67(Delta - 1) general, 3.65(Delta - 1) triangle-free, and 5.94 < 6 for subcubic graphs.",
+    "theorem": "For every finite simple graph $G = (V, E)$ with real antiferromagnetic Potts edge weights $w_e = -p_e \\in [-1, 0]$ and maximum degree $\\Delta \\ge 3$, every complex zero of $Z_G(q)$ satisfies $|q| < 3.67(\\Delta - 1)$ (and $Z_G(q) \\neq 0$ whenever $|q| \\ge 3.67\\,D$ in terms of the weighted remaining-degree parameter $D$), and $|q| < 3.65(\\Delta - 1)$ if $G$ is triangle-free (and $Z_G(q) \\neq 0$ whenever $|q| \\ge 3.65\\max(D, 6p_*)$). For small maximum degrees, all complex zeros satisfy $|q| < 5.94$ ($\\Delta \\le 3$, clearing $|q| = 6$ for all subcubic graphs), $|q| < 9.63$ ($\\Delta \\le 4$), $|q| < 13.32$ ($\\Delta \\le 5$), and $|q| < 16.99$ ($\\Delta \\le 6$).",
+    "claim_note": "Self-contained analytic proofs (distinguished-color field identities, continuous and discrete overlap-saving large-field extension, exact second-order multiaffine recursion retaining beta_ij, directional support-function polygons, independent-activation lower curvature bound, simultaneous induction, and discrete Argument Principle exterior extension) certified by standalone 349-line zero-float Python script verify_chromatic_zeros_new.py (SHA-256 e46476cb97a0f3680181ba22169cbe3c814284cd9e252ad339031da240356f83) independently replayed under prlimit --as=235000000:235000000 (both normal and -O) in 16.33s with 8,138 exact checks across 216 contiguous phase intervals, 0 failures, and peak RSS 14,624 KiB. Two-family independently audited (including machine-precision algebraic stress tests < 5e-15 on K_3, K_4, diamonds, and random weighted graphs). Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof discovery, independent two-family adversarial auditing, exposition, and exact verification scripting. Every finite interval enclosure, trigonometric bound, polygon recursion step, and final acceptance inequality is independently verified with zero floating-point arithmetic by verify_chromatic_zeros_new.py (8,138 exact checks, 0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/chromatic-zeros-below-367-cubic-594",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2505.04366",
+    "sourceCredit": "A. D. Sokal, Combin. Probab. Comput. 10 (2001), 41-77; M. Jenssen, V. Patel, and G. Regts, J. Combin. Theory Ser. B 169 (2024), 233-252; F. Bencs and G. Regts, Comb. Theory 5 (2025), Paper No. 8 (arXiv:2505.04366); T. Correia, Zenodo 25260609 (2026)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics",
+    "subject": "Chromatic polynomials, Potts model, and complex zero-free regions",
+    "importance_reason": "Lowers the universal complex zero-free bound for chromatic and real antiferromagnetic Potts partition functions to 3.67(Delta - 1) general and 3.65(Delta - 1) triangle-free, and shatters the |q| = 6 barrier for all subcubic graphs at 5.94 via a distinguished-color field and second-order polygonal recursion.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Determining the sharp asymptotic chromatic zero-free constant (conjectured near the complete-bipartite barrier) and the exact subcubic zero modulus supremum M_3 in [3, 5.94] remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "chromatic polynomial, Potts model, zero-free region, maximum degree, subcubic graphs, support functions, computer-assisted proof",
+    "references": [
+      {
+        "label": "Sokal (2001), Bounds on the complex zeros of (di)chromatic polynomials and Potts-model partition functions",
+        "url": "https://arxiv.org/abs/cond-mat/9904146"
+      },
+      {
+        "label": "Jenssen, Patel, and Regts (2024), Improved bounds for the zeros of the chromatic polynomial via Whitney's broken circuit theorem",
+        "url": "https://arxiv.org/abs/2309.10928"
+      },
+      {
+        "label": "Bencs and Regts (2025), Improved bounds on the zeros of the chromatic polynomial of graphs and claw-free graphs",
+        "url": "https://arxiv.org/abs/2505.04366"
+      },
+      {
+        "label": "Correia (2026), Chromatic zeros below 3.84(Delta - 1) and degree four below 10 (v2.0)",
+        "url": "https://doi.org/10.5281/zenodo.25260609"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and 349-line standalone zero-float verifier",
+        "url": "https://zenodo.org/records/25264265/files/chromatic-zeros-below-367-cubic-594-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25264265/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
     "slug": "poset-neighbors-above-0311",
     "title": "A Strict 311/1000 Balance Bound for Neighbors in Expected Rank Order",
     "date": "2026-12-16",

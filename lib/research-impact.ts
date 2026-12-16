@@ -73,6 +73,7 @@ export const SELECTED_HIGHLIGHT_ORDER = [
   "turan-tetrahedron-0557305",
   "oriented-percolation-d234-exact",
   "poset-neighbors-above-0311",
+  "chromatic-zeros-below-367-cubic-594",
 ] as const;
 
 export const SELECTED_HIGHLIGHT_SLUGS = new Set<string>(SELECTED_HIGHLIGHT_ORDER);
@@ -112,6 +113,7 @@ export const MAJOR_SLUGS = new Set<string>([
   "turan-tetrahedron-0557305",
   "oriented-percolation-d234-exact",
   "poset-neighbors-above-0311",
+  "chromatic-zeros-below-367-cubic-594",
 ]);
 
 /**
