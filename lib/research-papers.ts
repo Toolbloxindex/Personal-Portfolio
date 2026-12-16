@@ -33,6 +33,65 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "tetrahedron-packing-499999-500000",
+    "title": "An Edge-Integral Upper Bound of 499999/500000 for Congruent Packings of Regular Tetrahedra",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T09:52:47.995740Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25282260",
+    "pdfUrl": "https://zenodo.org/records/25282260/files/tetrahedron-packing-499999-500000.pdf?download=1",
+    "domain": "math",
+    "impact": "major",
+    "summary": "Proves that every congruent packing of regular tetrahedra in three-dimensional Euclidean space, periodic or nonperiodic, has upper packing density at most 499999/500000 = 1 - 2 x 10^{-6}, establishing 4000/4671 <= phi_cong(T) <= 499999/500000 alongside a first-principles exact integer verification of the Chen-Engel-Glotzer double-dimer crystal. The certified empty-space fraction 2 x 10^{-6} improves Gravel, Elser, and Kallus (2011, 2.6 x 10^{-25}) by more than 7.6 x 10^{18}x, Chucheng Xiang (hexagon:2612.01282v1, 12 December 2026, 8.42091720 x 10^{-10}) by more than 2375x, and Yutong Zhang and Yaoran Yang (hexagon:2612.02294v1, 15 December 2026, 5 x 10^{-8}) by 40x. Building on the constant-chord radial projection kernel K_r(y) = (pi^2 sqrt(r^2 - |y|^2))^{-1} and exact four-regime dihedral disk areas, the proof combines three new ingredients: (1) a single common five-radius local deficit inequality 985 D(.12) + 660 D(.18) + 1000 D(.30) + 970 D(.75) + 660 D(.90) >= 1 certified uniformly across all local piece counts via 99 three-piece and 279 four-piece signed branch-and-bound leaves sharing one positive allowance with bilinear curvature interpolation; (2) a continuously varying vertex-avoiding radius b(p) = k min(R, min_w |p - w|) along trimmed edges guaranteeing a pure two-plane reduction inside B(p, b(p)), whose squared integral sum_J int_J b(p)^2 dp > 0.001944 n is charged against one common sphere of radius S = 0.117 per vertex; and (3) a global concavity argument proving int_J K_{t b(p)}(y - p) dp <= (pi sqrt(1 - k^2 t^2))^{-1} with multiplicity bounds M_t = (5, 5, 5, 7, 7) and total weighted cost < 25700.",
+    "short_description": "Proves congruent regular tetrahedron packing density <= 499999/500000 (empty fraction >= 2e-6), beating Zhang-Yang (15 Dec 2026) by 40x and Xiang by 2375x.",
+    "theorem": "For every congruent packing of regular tetrahedra in $\\mathbb{R}^3$, periodic or nonperiodic, the upper packing density satisfies $4000/4671 \\le \\phi_{\\mathrm{cong}}(T) \\le 499999/500000 = 1 - 2 \\times 10^{-6}$.",
+    "claim_note": "All Machin pi and arccos(1/3) enclosures, half-angle arctangent primitive error budgets, Case 1 (two) and Case 4 (many) bisections, all 99 three-piece and 279 four-piece tree leaves (TREE3, TREE4), all 2000 vertex-loss subintervals, multiplicity and cost bounds (global_bounds), the exact 4000/4671 Chen-Engel-Glotzer crystal, 558 physical edge placement tests across four exact configurations (including a 20-cell icosahedral cluster in exact Q(sqrt(2), sqrt(5)) arithmetic), and 375 eight-body compression trials are verified without floating-point arithmetic or assert statements by verify_tetra_packing.py (SHA-256 141e1c8f2263cfb1c9bd4f09c64c57c206032fc59b8f011716e3e2ed934d0891), independently replayed under prlimit --as=235000000:235000000 in normal (5.68s, 27,288 KiB) and -O (5.90s, 27,352 KiB) modes with 194,601 checks and 0 failures. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent adversarial auditing, exposition, and exact verification scripting. Every numerical, trigonometric, branch-and-bound, and physical placement inequality is independently verified without floating-point arithmetic by verify_tetra_packing.py (194,601 checks, 0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/tetrahedron-packing-499999-500000",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/1008.2830",
+    "sourceCredit": "E. R. Chen, M. Engel, and S. C. Glotzer (DCG 2010, arXiv:1001.0586); S. Gravel, V. Elser, and Y. Kallus (DCG 2011, arXiv:1008.2830); C. Xiang (hexagon:2612.01282v1, 12 Dec 2026); Y. Zhang and Y. Yang (hexagon:2612.02294v1, 15 Dec 2026)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "52 Convex and Discrete Geometry",
+    "subject": "Sphere and polytope packings",
+    "importance_reason": "Proves congruent regular tetrahedron packing density <= 499999/500000 (certified empty fraction 2e-6), beating Gravel-Elser-Kallus (2011) by > 7.6e18x, Xiang (12 Dec 2026) by > 2375x, and Zhang-Yang (15 Dec 2026) by 40x via a common five-radius signed disk certificate, continuously varying vertex-avoiding radius with common-sphere charging, and exact variable-chord concavity.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Closing the remaining gap between the Chen-Engel-Glotzer lower bound 4000/4671 (approx. 0.856348) and the upper bound 499999/500000, and determining the exact supremal packing density phi_cong(T) of congruent regular tetrahedra in R^3, remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "regular tetrahedron packing, Hilbert 18th problem, packing density upper bound, constant-chord kernel, integer certificate, discrete geometry",
+    "references": [
+      {
+        "label": "Chen, Engel, and Glotzer (DCG 2010), Dense crystalline dimer packings of regular tetrahedra, arXiv:1001.0586",
+        "url": "https://arxiv.org/abs/1001.0586"
+      },
+      {
+        "label": "Gravel, Elser, and Kallus (DCG 2011), Upper bound on the packing density of regular tetrahedra and octahedra, arXiv:1008.2830",
+        "url": "https://arxiv.org/abs/1008.2830"
+      },
+      {
+        "label": "Xiang (12 Dec 2026), Certified upper bounds for congruent packings of regular octahedra and regular tetrahedra in R^3, hexagon:2612.01282v1",
+        "url": "https://hexagonmath.org/pdf/2612.01282v1"
+      },
+      {
+        "label": "Zhang and Yang (15 Dec 2026), A rational series and an upper bound for regular tetrahedron packings, hexagon:2612.02294v1",
+        "url": "https://hexagonmath.org/pdf/2612.02294v1"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and standalone zero-float verifier",
+        "url": "https://zenodo.org/records/25282260/files/tetrahedron-packing-499999-500000-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25282260/files/metadata.json?download=1"
+      }
+    ],
+    "certificateSha256": "141e1c8f2263cfb1c9bd4f09c64c57c206032fc59b8f011716e3e2ed934d0891"
+  },
+  {
     "slug": "steiner-forest-39-20-approximation",
     "title": "A Deterministic 39/20-Approximation for Undirected Steiner Forest",
     "date": "2026-12-16",
