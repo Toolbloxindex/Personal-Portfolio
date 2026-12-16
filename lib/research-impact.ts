@@ -65,6 +65,9 @@ export const SELECTED_HIGHLIGHT_ORDER = [
   "qudit-su-d-qmc",
   "poset-balance-29-100",
   "caccetta-haggkvist-4-5-cycles",
+  // Dec 15-16 Selected Highlights
+  "evo-moran-db-weak-selection",
+  "stationary-general-graph-ocrs",
 ] as const;
 
 export const SELECTED_HIGHLIGHT_SLUGS = new Set<string>(SELECTED_HIGHLIGHT_ORDER);
@@ -96,6 +99,9 @@ export const MAJOR_SLUGS = new Set<string>([
   "qudit-su-d-qmc",
   "poset-balance-29-100",
   "caccetta-haggkvist-4-5-cycles",
+  // Dec 15-16 Selected Highlights
+  "evo-moran-db-weak-selection",
+  "stationary-general-graph-ocrs",
 ]);
 
 /**
@@ -119,6 +125,13 @@ export const FLAGSHIP_SLUGS = new Set<string>([
   "matroid-merino-welsh-counterexample",
   "rainbow-zerosum-k",
   "weaver-ksr-partition-constant",
+  "ternary-codes-a3-15-16-10",
+  "hadwiger-illumination-facet-lines",
+  "boninger-knot-symmetry-mconvex",
+  "abpng-list-dp-bipartite-coloring",
+  "notik-simplicial-sidon-bounds",
+  "deletion-packing-reverse-hypercontractivity",
+  "competitive-lv-15-cycles-discrete-rellich",
   // Dec 12 Flagship
   "complex-chsh-all-n",
   // Strong named open-problem resolutions & structural theorems
