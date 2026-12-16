@@ -85,6 +85,7 @@ export const SELECTED_HIGHLIGHT_ORDER = [
   "potts-list-coloring-zeros-1607",
   "prophet-secretary-0708",
   "max-bisection-08781",
+  "oblivious-ranking-matching-upper-bounds",
 ] as const;
 
 export const SELECTED_HIGHLIGHT_SLUGS = new Set<string>(SELECTED_HIGHLIGHT_ORDER);
@@ -136,6 +137,7 @@ export const MAJOR_SLUGS = new Set<string>([
   "potts-list-coloring-zeros-1607",
   "prophet-secretary-0708",
   "max-bisection-08781",
+  "oblivious-ranking-matching-upper-bounds",
 ]);
 
 /**

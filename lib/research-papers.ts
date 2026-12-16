@@ -33,6 +33,66 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "oblivious-ranking-matching-upper-bounds",
+    "title": "Sharp 3/4 Fixed-Order Oblivious Matching and Sub-0.72355 Random-Order Ranking Upper Bounds",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T06:00:23.382706Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25271692",
+    "pdfUrl": "https://zenodo.org/records/25271692/files/oblivious-ranking-matching-upper-bounds.pdf?download=1",
+    "domain": "cs",
+    "impact": "major",
+    "selectedHighlight": true,
+    "summary": "Proves two finite competitive-ratio upper bounds for randomized greedy matching without fluid-limit assumptions. First, every distribution over fixed edge probe orders for oblivious matching has worst-case competitive ratio at most 3/4 = 0.75 already on unweighted bipartite graphs with a perfect matching (and hence on edge-weighted bipartite and general graphs), with an explicit finite hidden-label bipartite bomb graph B_n (n = 20000^8 hubs per side) certifying expected ratio strictly below 7501/10000 via reserve-leaf conditioning, simultaneous Azuma-Hoeffding prefix concentration, and a 5-row rational LP dual. This improves the previous FOCS 2025 upper bounds applicable to fixed probe orders (0.7961 bipartite by 0.0461; 91/120 approx 0.758333 general by 1/120, noting that adaptive probing remains outside this proof). Moreover, Ranking attains 3/4 - O(n^{-1/8}) on B_n, proving that 3/4 is sharp on this hidden-label bomb family. Second, random-order online bipartite Ranking (as well as standard general-graph Ranking on bipartite inputs) has worst-case competitive ratio strictly below 14471/20000 = 0.72355 (exact certified bound 0.723549229...) on an explicit finite three-block graph (n = 3 * 10^98, middle ratio 5/3), established via exact transpose equivalence, finite prefix counts, uniform grid discrepancy, and a 100,000-knot integer sandwich comparison, improving the fifteen-year-old theoretical upper bound 0.727 of Karande, Mehta, and Tripathi and rigorously certifying below the 0.724 experimental benchmark.",
+    "short_description": "Proves a sharp 3/4 upper bound for fixed-order oblivious bipartite matching (-0.0461 over FOCS 2025) and a rigorous finite sub-0.72355 upper bound for random-order Ranking.",
+    "theorem": "Every distribution over fixed edge probe orders for oblivious matching has worst-case competitive ratio at most $3/4 = 0.75$ already on unweighted bipartite graphs (with an explicit finite hidden-label bomb $B_{20000^8}$ certifying ratio $< 7501/10000$, and Ranking attaining $3/4 - O(n^{-1/8})$ on $B_n$). Furthermore, on an explicit finite three-block bipartite graph ($n = 3 \\cdot 10^{98}$, $\\sigma = 5/3$), random-order Ranking (and general-graph Ranking on bipartite inputs) has expected ratio strictly below $14471/20000 = 0.72355$.",
+    "claim_note": "All finite first-moment and 5-row rational LP-dual certificates, uniform tail inequalities for m >= 1000, the 100,000-knot exact integer comparison certificate (< 14471/20000), exhaustive small-graph probe and permutation enumerations on B_1, B_2 and three-block sizes (1,1), (1,2), (2,1), exact subset DPs on B_1..B_4 (7/8, 121/144, 329/400, 6361/7840), and direct Ranking enumeration on H_6 (3869/4860) are independently verified without floating-point arithmetic by verify_online_matching.py (SHA-256 dbbd7846f09a37e9eb049b583fa9b0154e51dbaece0870e0f405853d84267808), independently replayed under prlimit --as=235000000:235000000 (normal and -O) in 7.10s with 1,891,817 exact checks, 0 failures, and 37.8 MiB peak RSS. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent adversarial auditing, exposition, and exact verification scripting. Every finite first-moment bound, rational LP dual, 100,000-knot integer barrier check, exhaustive small-graph simulation, and exact dynamic program is independently verified without floating-point arithmetic by verify_online_matching.py (1,891,817 checks, 0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/oblivious-ranking-matching-upper-bounds",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2507.19366",
+    "sourceCredit": "C. Karande, A. Mehta, and P. Tripathi (STOC 2011); T.-H. H. Chan, F. Chen, X. Wu, and Z. Zhao (SIDMA 2018); Z. Huang, E. Sun, X. Wu, and J. Zhao (FOCS 2025); B. Peng and Z. G. Tang (arXiv:2608.12176, Aug 2026)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "68 Computer Science",
+    "subject": "Oblivious matching and random-order online bipartite matching upper bounds",
+    "importance_reason": "Lowers the fixed-order oblivious bipartite matching upper bound by 0.0461 to 3/4 (sharp on the hidden-label bomb family) and breaks the fifteen-year-old 0.727 theoretical Ranking ROM upper bound at < 0.72355 via an exact finite zero-float certificate.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Closing the remaining gap [0.698015, 0.75] for fixed-order oblivious bipartite matching (and extending 3/4 to adaptive probing), narrowing [0.698015, 0.72355) for random-order bipartite Ranking, and closing the unrestricted ROM gap remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "oblivious matching, random-order online matching, Ranking algorithm, competitive ratio upper bounds, bipartite matching, exact rational verification",
+    "references": [
+      {
+        "label": "Huang, Sun, Wu, and Zhao (FOCS 2025), Edge-weighted matching in the dark, arXiv:2507.19366",
+        "url": "https://arxiv.org/abs/2507.19366"
+      },
+      {
+        "label": "Peng and Tang (Aug 2026), Harmonic Ranking for edge-weighted oblivious matching, arXiv:2608.12176",
+        "url": "https://arxiv.org/abs/2608.12176"
+      },
+      {
+        "label": "Karande, Mehta, and Tripathi (STOC 2011), Online bipartite matching with unknown distributions",
+        "url": "https://doi.org/10.1145/1993636.1993715"
+      },
+      {
+        "label": "Chan, Chen, Wu, and Zhao (SIDMA 2018), Ranking on arbitrary graphs: remixed, arXiv:1307.2696",
+        "url": "https://arxiv.org/abs/1307.2696"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and standalone zero-float verifier",
+        "url": "https://zenodo.org/records/25271692/files/oblivious-ranking-matching-upper-bounds-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25271692/files/metadata.json?download=1"
+      }
+    ],
+    "certificateSha256": "dbbd7846f09a37e9eb049b583fa9b0154e51dbaece0870e0f405853d84267808"
+  },
+  {
     "slug": "max-bisection-08781",
     "title": "A Certified 0.8781 Approximation Algorithm for Weighted Max-Bisection via Zero-Sum Nonlinear Bias Interpolation",
     "date": "2026-12-16",
