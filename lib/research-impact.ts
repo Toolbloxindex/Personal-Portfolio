@@ -75,6 +75,7 @@ export const SELECTED_HIGHLIGHT_ORDER = [
   "poset-neighbors-above-0311",
   "chromatic-zeros-below-367-cubic-594",
   "pfr-shear-polarization-bounded-torsion",
+  "quantum-maxcut-qubit-06305",
 ] as const;
 
 export const SELECTED_HIGHLIGHT_SLUGS = new Set<string>(SELECTED_HIGHLIGHT_ORDER);
@@ -116,6 +117,7 @@ export const MAJOR_SLUGS = new Set<string>([
   "poset-neighbors-above-0311",
   "chromatic-zeros-below-367-cubic-594",
   "pfr-shear-polarization-bounded-torsion",
+  "quantum-maxcut-qubit-06305",
 ]);
 
 /**

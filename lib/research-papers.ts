@@ -33,6 +33,65 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "quantum-maxcut-qubit-06305",
+    "title": "Entangling Rotations Chosen by Both Endpoints: Classical Approximation Ratios 0.6305, 0.6315, and 0.8535 for Qubit Quantum Max-Cut",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T03:06:58.123879Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25266013",
+    "pdfUrl": "https://zenodo.org/records/25266013/files/quantum-maxcut-qubit-06305.pdf?download=1",
+    "domain": "physics",
+    "impact": "major",
+    "selectedHighlight": true,
+    "summary": "Establishes three unconditional classical polynomial-time approximation ratios from the bare level-2 Pauli moment SDP relaxation for qubit Quantum Max-Cut (outputting succinct descriptions of pure quantum states with classically computable energy): 1261/2000 = 0.6305 on general weighted graphs (ideal 0.63052, improving ESA 2025 0.611 and Dec 2026 AIRR 0.62156), 1263/2000 = 0.6315 on triangle-free weighted graphs (ideal 0.63152), and a deterministic explicit state construction achieving 1707/2000 = 0.8535 on bipartite weighted graphs (ideal 0.85352, improving Apte et al. ESA 2026 0.839511, while noting Chen and Liu's FPRAS for bipartite value estimation). Uses an exact level-2 scalar star-budget characterization, commuting rotations exp(i phi_ij X_i X_j / 2) chosen by a dual-endpoint minimum proposal rule, vertex-adaptive local transverse Gaussian frames, and a closed-form meridional correlation kernel.",
+    "short_description": "Proves classical polynomial-time bare level-2 SDP approximation ratios 0.6305 (general), 0.6315 (triangle-free), and deterministic 0.8535 (bipartite explicit state) for qubit Quantum Max-Cut.",
+    "theorem": "From the bare level-$2$ Pauli moment semidefinite relaxation $S_2 \\ge \\mathrm{OPT}$ of weighted qubit Quantum Max-Cut $H = \\sum_{ij \\in E} w_{ij} \\frac{1}{4}(I - X_i X_j - Y_i Y_j - Z_i Z_j)$ ($w_{ij} \\ge 0$), a classical polynomial-time algorithm outputs a succinct pure quantum state $|\\Psi\\rangle$ with classically computable exact energy satisfying $\\mathbb{E}\\langle \\Psi | H | \\Psi \\rangle \\ge \\alpha S_2 \\ge \\alpha \\mathrm{OPT}$, with $\\alpha = 1261/2000 = 0.6305$ on general weighted graphs (ideal $0.63052$), $\\alpha = 1263/2000 = 0.6315$ on triangle-free weighted graphs (ideal $0.63152$), and deterministic $\\alpha = 1707/2000 = 0.8535$ on bipartite weighted graphs (ideal $0.85352$).",
+    "claim_note": "Self-contained analytic proofs (level-2 triangle and two-variable pencil SOS identities, exact scalar star-budget characterization Lemma 2.1, dual-endpoint proposal rule and triangle exclusion Lemma 3.1, exact local two-qubit Pauli tensor Lemma 3.2, closed-form Euler/Kampe de Feriet spherical and meridional kernels with Hermite positivity Lemma 4.1, and finite bit-model polynomial-time implementation) certified by standalone zero-float exact Python verifier verify_quantum_maxcut.py (SHA-256 7c99ce639b9387082f574f1d256fb33e5667736f37af49f73cb0d07269478907) independently replayed under prlimit --as=235000000:235000000 (both normal and -O) in 1.68s with 235,846 exact checks across 58,647 interval boxes and small-Hamiltonian simulations, 0 failures, and peak RSS 16,600 KiB. Explicitly distinguishes explicit bipartite state construction from Chen and Liu's FPRAS for bipartite value estimation. Two-family independently audited (including 200,000-sample 3D Gaussian Monte Carlo kernel cross-check). Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof discovery, independent two-family adversarial auditing, exposition, and exact verification scripting. Every level-2 sum-of-squares matrix identity, small-Hamiltonian exact spectrum and circuit simulation, closed-form spherical and meridional kernel coefficient, and all 58,647 rational interval boxes are independently verified with zero floating-point arithmetic by verify_quantum_maxcut.py (235,846 checks, 0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/quantum-maxcut-qubit-06305",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2504.15276",
+    "sourceCredit": "S. Gharibian and O. Parekh (2019); O. Parekh and K. Thompson (2021, 2022); E. Lee and O. Parekh (2024); S. Gribling, L. Sinjorgo, and R. Sotirov (2025); A. Apte et al., ESA 2025 & ESA 2026; A. Bakshi et al. (2026); E. Eriksson (Dec 2026)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "81 Quantum theory",
+    "subject": "Quantum Max-Cut, semidefinite programming, and quantum approximation algorithms",
+    "importance_reason": "Pushes classical polynomial-time qubit Quantum Max-Cut rounding past 0.63 (to 0.6305 general, 0.6315 triangle-free, and deterministic 0.8535 explicit bipartite state) directly from the bare level-2 Pauli moment SDP via dual-endpoint commuting rotations and vertex-adaptive Gaussian frames.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Closing the remaining gap to the true level-2 / optimal classical polynomial-time approximation ratio for general and triangle-free Quantum Max-Cut (and explicit bipartite state construction above 0.8535) remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "Quantum Max-Cut, Heisenberg model, semidefinite programming, Lasserre hierarchy, approximation algorithms, commuting quantum circuits, computer-assisted proof",
+    "references": [
+      {
+        "label": "Apte, Lee, Marwaha, Parekh, and Sud (2025), Improved algorithms for Quantum MaxCut via partially entangled matchings",
+        "url": "https://arxiv.org/abs/2504.15276"
+      },
+      {
+        "label": "Apte, Lee, Marwaha, Parekh, Sinjorgo, and Sud (2026), Nonlinear star inequalities and bipartite Quantum Max-Cut",
+        "url": "https://arxiv.org/abs/2512.09896"
+      },
+      {
+        "label": "Eriksson (Dec 2026), Gaussian tangent-frame rounding for Quantum Max-Cut",
+        "url": "https://airr.science/papers/ARR-2026-3WBG0NNYEG9FT9TJ/versions/v2/"
+      },
+      {
+        "label": "Chen and Liu (2026), An FPRAS for the bipartite antiferromagnetic Heisenberg model",
+        "url": "https://arxiv.org/abs/2610.06724"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and standalone zero-float verifier",
+        "url": "https://zenodo.org/records/25266013/files/quantum-maxcut-qubit-06305-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25266013/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
     "slug": "pfr-shear-polarization-bounded-torsion",
     "title": "Polarizing the Shear in Bounded-Torsion PFR: Sharp Logarithmic Exponents, Ternary Bounds, and a Weighted-Triangle U^3 Inverse Theorem",
     "date": "2026-12-16",
