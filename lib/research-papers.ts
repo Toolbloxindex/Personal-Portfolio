@@ -33,6 +33,77 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "fourier-growth-f2-polynomials",
+    "title": "Sharp Bias-Sensitive Level-One Bounds, Improved Cubic Bases, and Multi-Block Symmetry for Fourier Growth of Binary Polynomial Phases",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T12:23:27.418859Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25290317",
+    "pdfUrl": "https://zenodo.org/records/25290317/files/fourier-growth-f2-polynomials.pdf?download=1",
+    "domain": "cs",
+    "impact": "flagship",
+    "summary": "Establishes three quantitative advances on the level-k absolute Fourier weight L_k(f) of binary polynomial phases f = (-1)^p : F_2^n -> {-1, 1} of multilinear degree at most d >= 1 (while the general O(d^2) level-two and (C d)^k all-levels conjectures remain open). First, via an orthogonal-subspace filtration for F_2-polynomial matrices, proves sum_i |hat r({i})| <= d E r for r(x) = rank_{F_2}(A(x)), yielding the sharp bias-sensitive universal first-level bound L_1(f) <= d(1 - |E f|) attained by AND_d for every d >= 1 (and extending to arbitrary linearly independent frequency families). Second, separates high-marginal coordinates in the derivative-intersection recurrence via marginal-preserving product type classes to beat the Oct 2026 Lee-Lovett-Nareddy-Viola (ECCC TR26-251) + Becker-Slote-Volberg-Zhang (arXiv:2412.10842) cubic base 3 + 2 sqrt(2) down to 5731/1000 = 5.731, giving Z_f(1/B_d) <= 1 and L_k(f) <= (1 - |E f|) B_d^k with B_d = (6731/1000) 2^{d-3} - 1 for all d >= 3, and proves L_2(f) < 53/5 = 10.6 for cubics using a self-contained quadratic level-4 bound (715/64) that avoids a small-dimension caveat in BSVZ24 Lemma 5. Third, for polynomials invariant under independent permutations within m blocks of sizes at least N >= 1, dyadic conditional pairing and multi-scale Krawtchouk telescoping prove L_k(f) <= (1032 d)^k exp(min(k, m)^2 d^2 / N), yielding L_2(f) <= (9288 d)^2 uniformly in m whenever N >= d^2 (matched up to constants by a shifted-step witness achieving (d/16)^k).",
+    "short_description": "Proves sharp bias-sensitive L_1 <= d(1 - |E f|) via polynomial-matrix rank, lowers cubic Fourier growth base below 3 + 2 sqrt(2) to 5.731 (L_2 < 10.6), and proves O(d^2) for large-block multi-block symmetric polynomials.",
+    "theorem": "For every degree-$d$ binary polynomial phase $f = (-1)^p : \\mathbb{F}_2^n \\to \\{-1, 1\}$ with $\\mu = |\\mathbb{E} f|$: (1) $L_1(f) \\le d(1 - \\mu)$ (attained by $\\mathrm{AND}_d$), derived from $\\sum_i |\\widehat{r}(\\{i\\})| \\le d\\,\\mathbb{E} r$ for $\\mathbb{F}_2$-polynomial matrices; (2) with $B_d = \\frac{6731}{1000} 2^{d - 3} - 1$ ($d \\ge 3$), $Z_f(1/B_d) \\le 1$ and $L_k(f) \\le (1 - \\mu) B_d^k$ (in particular $B_3 = 5.731 < 3 + 2\\sqrt{2}$ and $L_2 < 53/5$ for cubics); and (3) if $p$ is invariant under permutations within $m$ blocks of sizes $\\ge N$, then $L_k(f) \\le (1032 d)^k \\exp(\\min(k, m)^2 d^2 / N)$.",
+    "claim_note": "The general O(d^2) level-two and (C d)^k all-levels conjectures remain explicitly open. All analytic proofs are self-contained and avoid a small-dimension caveat in BSVZ24 Lemma 5. Every rational threshold, Newton-basis polynomial tail bound, affine 2x2 rank check (65,536 matrices), 4-bit cubic phase enumeration (32,768 phases), 2-block size-3 enumeration (512 representatives), 3-bit restricted derivative check (55,296), six-triple witness spectrum (262,144 entries), and residue check (11,090 cells through n = 40) is certified without floating-point arithmetic, true-divisions, or assert statements by verify_fourier_growth_f2.py (405 lines; SHA-256 ea5a733ba31b4965ccffe6e094552ffe5a81c24c824a471ccf639c59c76c825c), replayed under prlimit --as=235000000:235000000 in normal (3.41s, 22.1 MiB) and -O (3.34s, 22.0 MiB) modes with byte-identical output. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent two-family adversarial auditing, exposition, and exact verification scripting. Every rational threshold, polynomial identity, finite enumeration, and block-spectrum check is certified without floating-point arithmetic by verify_fourier_growth_f2.py (0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/fourier-growth-f2-polynomials",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2609.28839",
+    "sourceCredit": "E. Chattopadhyay, P. Hatami, C. H. Lee, S. Lovett, A. Tal, and E. Viola (arXiv:2609.28839v2, Oct 2026, Section 5); C. H. Lee, S. Lovett, T. Nareddy, and E. Viola (ECCC TR26-251, Oct 2026); J. Blasiok, P. Ivanov, Y. Jin, C. H. Lee, R. A. Servedio, and E. Viola (arXiv:2107.10797v2); L. Becker, J. Slote, A. Volberg, and H. Zhang (arXiv:2412.10842v2); E. Chattopadhyay, P. Hatami, S. Lovett, and A. Tal (ITCS 2019)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "68 Computer Science",
+    "subject": "Boolean function analysis and Fourier growth",
+    "importance_reason": "Proves the exact polynomial-matrix rank inequality yielding sharp bias-sensitive L_1 <= d(1 - |E f|), improves the universal cubic and higher-degree Fourier growth bases beyond Lee-Lovett-Nareddy-Viola (Oct 2026) + BSVZ24, and proves L_k <= (1032 d)^k exp(min(k,m)^2 d^2 / N) uniformly in the number of blocks m.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "The general O(d^2) level-two conjecture (CHLT19), the universal (C d)^k all-levels conjecture (BIJLSV21), determining the exact optimal cubic base inside [(2^{1/3} - 1)^{-1}, 5.731], and removing the block-size lower bound N >= k d^2 remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "Fourier growth, binary polynomial phases, Walsh spectrum, block-symmetric polynomials, polynomial matrix rank, Boolean function analysis",
+    "references": [
+      {
+        "label": "Chattopadhyay, Hatami, Lee, Lovett, Tal, and Viola (Oct 2026), Exponential correlation bounds for polynomials, arXiv:2609.28839v2",
+        "url": "https://arxiv.org/abs/2609.28839"
+      },
+      {
+        "label": "Lee, Lovett, Nareddy, and Viola (Oct 2026), Pseudorandom bits for low-degree modular polynomials, ECCC TR26-251",
+        "url": "https://eccc.weizmann.ac.il/report/2026/251/"
+      },
+      {
+        "label": "Blasiok, Ivanov, Jin, Lee, Servedio, and Viola (2024), Fourier growth of structured F_2-polynomials and applications, arXiv:2107.10797v2",
+        "url": "https://arxiv.org/abs/2107.10797"
+      },
+      {
+        "label": "Becker, Slote, Volberg, and Zhang (2024), Fourier growth of degree-2 F_2-polynomials, arXiv:2412.10842v2",
+        "url": "https://arxiv.org/abs/2412.10842"
+      },
+      {
+        "label": "Chattopadhyay, Hatami, Lovett, and Tal (ITCS 2019), Pseudorandom generators from the second Fourier level",
+        "url": "https://doi.org/10.4230/LIPIcs.ITCS.2019.22"
+      },
+      {
+        "label": "Chattopadhyay, Hatami, Hosseini, and Lovett (Theory of Computing 2019), Pseudorandom generators from polarizing random walks",
+        "url": "https://doi.org/10.4086/toc.2019.v015a010"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25290317/files/fourier-growth-f2-polynomials.pdf?download=1"
+      },
+      {
+        "label": "Sources & Verifier Archive (Zenodo)",
+        "url": "https://zenodo.org/records/25290317/files/fourier-growth-f2-polynomials-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/fourier-growth-f2-polynomials"
+      }
+    ],
+    "certificateSha256": "ea5a733ba31b4965ccffe6e094552ffe5a81c24c824a471ccf639c59c76c825c"
+  },
+  {
     "slug": "signed-rectangle-rank-bounds",
     "title": "Signed Rectangle Rank: Coupled Lattice Bounds, Linear Separation, Exact Small-Rank Classification, and Cartesian Power Dichotomy",
     "date": "2026-12-16",
