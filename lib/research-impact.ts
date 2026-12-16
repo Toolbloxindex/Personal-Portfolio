@@ -127,6 +127,7 @@ export const MAJOR_SLUGS = new Set<string>([
   "minimum-latency-routing-bounds",
   "pcsf-below-two-approximation",
   "cvrp-carp-mdcvrp-bounds",
+  "reed-local-density-vu-coloring",
 ]);
 
 /**

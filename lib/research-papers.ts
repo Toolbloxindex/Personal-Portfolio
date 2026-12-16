@@ -33,6 +33,69 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "reed-local-density-vu-coloring",
+    "title": "Priority Witnesses, Neighborhood Matchings, and Improved Bounds for Locally Sparse Coloring, Reed's Conjecture, and Vu's Conjecture",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T20:38:16.373478Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25306287",
+    "pdfUrl": "https://zenodo.org/records/25306287/files/reed-local-density-vu-coloring.pdf?download=1",
+    "domain": "math",
+    "impact": "major",
+    "summary": "Unconditionally and self-containedly advances all three major local-sparsity graph coloring benchmarks of Hurley, de Joannis de Verclos, and Kang (Adv. Combin. 2022:7, arXiv:2007.07874v3) using two disjoint random-priority reuse witnesses (after splitting outside blockers into private copies) and a weighted complement-matching obstruction for critical subgraphs. First, if every neighborhood induces at most (1-s) binom(Delta, 2) edges, proves chi(G) <= (1 - max{A(s), P(s)} + iota)*Delta uniformly in s in [0, 1], strictly improving s/2 - s^(3/2)/6 on all 0 < s <= 1, eliminating the negative s^(3/2) term near s = 0 via A_1(s) = s/2 - s^2/8 - 7*s^(5/2)/16, reaching A(1) = 13/36 from the priority witnesses alone, and approaching full saving P(s) -> 1 (P(1) = 1) via an independent hard-core Gibbs proof; also proves unrestricted list-coloring saving max{L(s), P(s)} with L(s) = s(315 - 82s)/1000 and the full ordinary curves for list assignments of exp(o(Delta)) color-component multiplicity. Second, requiring only adjacent-pair codegrees |N(u) cap N(v)| <= (1-h)*Delta (Vu's conjecture regime), proves chi(G) <= (1 - max{C(h), A(h), P(h)} + iota)*Delta with C(h) = h/(1+2h) + h^2*(2h-1)_+/36, completely removing the previous (2h)^(3/2) penalty so C(h) > h/2 throughout 0 < h < 1/2. Third, proves completely unconditionally and self-containedly (without any unpublished criticality theorem or external large-clique threshold) that chi(G) <= ceil((1-z)*(Delta+1) + z*omega(G)) with z = 3661/25000 = 0.14644 for all sufficiently large Delta (surpassing the conditional 0.119 and unconditional 0.113 bounds of HJK 2022), together with the unrounded half bound chi(G) <= (Delta+1) - ceil((Delta+1-omega(G))/2) whenever Delta+1-omega(G) <= (Delta+1)/400000 (including omega >= (1 - 1/500000)*Delta).",
+    "short_description": "Proves Reed's conjecture unconditionally at z = 3661/25000 = 0.14644 with a self-contained large-clique half bound, and sharpens s-sparse and Vu codegree coloring by removing their leading error penalties.",
+    "theorem": "For sufficiently large maximum degree Delta: (1) every s-sparse graph satisfies chi(G) <= (1 - max{A_0(s), A_1(s), P(s)} + iota)*Delta and chi_l(G) <= (1 - max{L(s), P(s)} + iota)*Delta uniformly in s in [0, 1], with A_1(s) = s/2 - s^2/8 - 7*s^(5/2)/16, A(1) = 13/36, and P(1) = 1 (and ordinary curves hold for exp(o(Delta)) component-multiplicity lists); (2) every graph with adjacent-pair codegree at most (1-h)*Delta satisfies chi(G) <= (1 - max{C(h), A(h), P(h)} + iota)*Delta with C(h) = h/(1+2h) + h^2*(2h-1)_+/36; and (3) every graph satisfies chi(G) <= ceil((1 - 3661/25000)*(Delta+1) + (3661/25000)*omega(G)), and chi(G) <= (Delta+1) - ceil((Delta+1-omega(G))/2) whenever Delta+1-omega(G) <= (Delta+1)/400000.",
+    "claim_note": "Unconditional asymptotic proofs for all sufficiently large Delta (zero external unpublished criticality or large-clique assumptions). Every rational identity, Bernstein polynomial positivity certificate, Taylor enclosure, matching potential identity, proposal-tail exponent, clique local lemma product (19.9134848 < 19.9988), and exhaustive finite model check (3,297 labeled neighborhoods, 85 two-class models through 10^18, 33,867 labeled graphs / 90 critical, 3,304 clusters, 45 forcing events, 7,593 pendant cliques) is certified without floating-point arithmetic, ast.Div, or asserts by verify_reed_local_density.py (623 lines, SHA-256 58af1ede50a8913754de5d03a9df05f04c6ad2511dd9c7a554f1affcdc01855b), replayed standalone under prlimit --as=235000000:235000000 in normal (2.94s, 14,468 KiB) and -O (2.95s, 14,444 KiB) modes with byte-identical stdout (SHA-256 fac7536e62adf56eab8d2e7d7bb557e4c35f6ef383f1cac69f00c86d8caa08a0). Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent two-family adversarial auditing, exposition, and exact verification scripting. Every finite rational, polynomial, and combinatorial certificate is verified without floating-point arithmetic by verify_reed_local_density.py. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/reed-local-density-vu-coloring",
+    "source": "literature",
+    "source_url": "https://doi.org/10.19086/aic.2022.7",
+    "sourceCredit": "B. Reed (J. Graph Theory 1998); M. Molloy and B. Reed (JCTB 1997); V. H. Vu (CPC 2002); H. Bruhn and F. Joos (CPC 2018); T. Kelly and L. Postle (JCTB 2020); M. Bonamy, T. Perrett, and L. Postle (JCTB 2022); E. Hurley, R. de Joannis de Verclos, and R. J. Kang (Adv. Combin. 2022:7, arXiv:2007.07874v3)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "05C15 Coloring of graphs and hypergraphs",
+    "subject": "Graph coloring, locally sparse graphs, Reed's conjecture, Vu's conjecture, random priority coloring, and the Lovasz local lemma",
+    "importance_reason": "Simultaneously and unconditionally advances all three flagship local-sparsity coloring benchmarks of Hurley-de Joannis de Verclos-Kang (Adv. Combin. 2022:7): raises the unconditional Reed conjecture convex-combination coefficient from 0.113 (0.119 conditional) to 3661/25000 = 0.14644 with a self-contained large-clique half bound, removes the s^(3/2) loss in s-sparse coloring, and removes the (2h)^(3/2) penalty in Vu's adjacent-pair codegree regime.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Full Reed's conjecture (z = 1/2 for all graphs), full Vu's conjecture (saving h - o(1) across all h in (0, 1)), determining the optimal second-order term as s -> 0 in s-sparse coloring, and extending the full ordinary curves A(s) and C(h) to unrestricted list coloring remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "graph coloring, locally sparse graphs, Reed's conjecture, Vu's conjecture, random priority coloring, Lovasz local lemma",
+    "references": [
+      {
+        "label": "Hurley, de Joannis de Verclos, and Kang (Adv. Combin. 2022:7), An Improved Procedure for Colouring Graphs of Bounded Local Density",
+        "url": "https://doi.org/10.19086/aic.2022.7"
+      },
+      {
+        "label": "Hurley, de Joannis de Verclos, and Kang (arXiv:2007.07874v3), An Improved Procedure for Colouring Graphs of Bounded Local Density",
+        "url": "https://arxiv.org/abs/2007.07874"
+      },
+      {
+        "label": "Kelly and Postle (J. Combin. Theory Ser. B 141, 2020), A Local Epsilon Version of Reed's Conjecture",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0095895619300784"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25306287/files/reed-local-density-vu-coloring.pdf?download=1"
+      },
+      {
+        "label": "Source & Verifier Archive (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25306287/files/reed-local-density-vu-coloring-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/reed-local-density-vu-coloring"
+      },
+      {
+        "label": "Standalone Python Verifier",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/reed-local-density-vu-coloring/verify_reed_local_density.py"
+      }
+    ],
+    "certificateSha256": "58af1ede50a8913754de5d03a9df05f04c6ad2511dd9c7a554f1affcdc01855b"
+  },
+  {
     "slug": "cvrp-carp-mdcvrp-bounds",
     "title": "Improved Deterministic Approximation Algorithms for Unsplittable, Arc, and Multi-Depot Capacitated Vehicle Routing",
     "date": "2026-12-16",
