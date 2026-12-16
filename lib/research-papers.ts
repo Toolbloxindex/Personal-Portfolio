@@ -33,6 +33,70 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "online-allocation-barriers-adwords",
+    "title": "Structural Ceilings for Correlated-Score Online Matching and a 0.631896 Upper Bound for General-Bid AdWords",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T08:08:26.489797Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25277037",
+    "pdfUrl": "https://zenodo.org/records/25277037/files/online-allocation-barriers-adwords.pdf?download=1",
+    "domain": "cs",
+    "impact": "major",
+    "selectedHighlight": true,
+    "summary": "Establishes exact zero-float certified structural impossibility ceilings for the two November 2026 edge-weighted online bipartite matching paradigms (Farhadi and Hajiaghayi, arXiv:2611.06896, 0.556195; Huang, Patton, Yang, and Zhao, arXiv:2611.11133, 0.5562978... via Online Correlated Exponential Clocks), together with scalar OCS and Yao-adversary obstructions and a sharper universal upper bound for general-bid AdWords. Via opponent decoupling, a two-horizon discounted surrogate coverage inequality, and a forced-alive exponential-lifetime martingale pricing identity (requiring no within-vertex temporal independence), proves on unit-weight upper-triangular graphs that every independent per-vertex diffuse score algorithm (including all OCEC generators regardless of private-state dimension or memory) has competitive ratio strictly below 578437631/10^9 < 0.578438, and every uniform fixed-size m-candidate sampled tournament with equal singleton laws is strictly below 581/1000 = 0.581 for all m >= 2 (and < 579017/10^6 at m = 1000). Proves < 61531/100000 = 0.61531 for Blanc-Charikar total-mass scalar OCS conversions, proves exact 1 - 1/e best-response obstructions ruling out two-stage mixed-block and arbitrary-weight nested/splitting-support Yao adversaries, and refines Panigrahi and Zhang (arXiv:2610.41136, 30 October 2026) with a three-slope piecewise-linear potential to certify a universal general-bid AdWords upper bound strictly below 78987/125000 = 0.631896 (more than 2.64x deeper below 1 - 1/e than 1/(4320e)) and an explicit finite witness at N = 2,900,000 advertisers strictly below 0.6319.",
+    "short_description": "Zero-float ceilings < 0.578438 (OCEC / independent scores) and < 0.581 (sampled tournaments), scalar OCS / Yao barriers, and universal AdWords bound < 0.631896.",
+    "theorem": "On unit-weight upper-triangular graphs, every independent per-vertex diffuse score algorithm (including all OCEC generators) satisfies $\\limsup \\mathbb{E}[\\mathrm{ALG}]/n < 578437631/10^9 < 0.578438$, and every uniform fixed-size $m$-candidate sampled tournament with equal singleton laws satisfies $< 581/1000$ for all $m \\ge 2$ ($< 579017/10^6$ at $m = 1000$). Every Blanc-Charikar total-mass scalar OCS conversion satisfies $1 - \\int_0^\\infty e^{-x}f(x)\\,dx < 61531/100000$, while two-stage mixed-block and nested/splitting-support free-disposal instances admit $(1 - 1/e)$ best responses. For general-bid AdWords, every randomized algorithm has competitive ratio strictly below $78987/125000 = 0.631896$ (and $< 6319/10000$ at $N = 2{,}900{,}000$).",
+    "claim_note": "All directed fixed-point series and integration bounds at scale 10^20, all 239 finite-m tournament checks, the scalar OCS recurrence, the 20-digit HPYZ potential bracket, exact Bellman dynamic programs across all 3^n schedules (1 <= n <= 6), exhaustive three-label nested-support Ranking law equality, 196 mixed two-stage games (minimum ratio 143/162), and all general-bid AdWords potential and rational logarithm inequalities are independently verified without floating-point arithmetic or assert statements by verify_edge_weighted_matching.py (SHA-256 49ad144ddf54b974debbbec3877d2736271dc3c649b4f6b87d708b4357a3cae4), independently replayed under prlimit --as=235000000:235000000 in normal (4.00s, 16,528 KiB) and -O (4.17s, 16,424 KiB) modes with 356,194 checks and 0 failures, plus independent quadrature verification of D(P_a) and D(R_{a,b}) to < 1e-10. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent adversarial auditing, exposition, and exact verification scripting. Every directed fixed-point enclosure, exact rational integral bound, dynamic program, finite game replay, and AdWords potential check is independently verified without floating-point arithmetic by verify_edge_weighted_matching.py (356,194 checks, 0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/online-allocation-barriers-adwords",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2611.11133",
+    "sourceCredit": "J. Feldman, N. Korula, V. Mirrokni, S. Muthukrishnan, and M. Pal (WINE 2009); G. Blanc and M. Charikar (FOCS 2021); D. Panigrahi and I. Zhang (arXiv:2610.41136, 30 Oct 2026); A. Farhadi and M. Hajiaghayi (arXiv:2611.06896, 4 Nov 2026); Z. Huang, K. Patton, P. Yang, and J. Zhao (arXiv:2611.11133, 8 Nov 2026)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "68 Computer Science",
+    "subject": "Online matching, correlated selection, and AdWords",
+    "importance_reason": "Proves the first structural walls (< 0.578438 and < 0.581) on both November 2026 online edge-weighted matching paradigms (OCEC and sampled tournaments), scalar OCS and Yao barriers, and sharpens the universal general-bid AdWords upper bound 2.64x deeper below 1 - 1/e to < 0.631896.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Closing the unrestricted edge-weighted online bipartite matching with free disposal gap [0.556298, 1 - 1/e] (via cross-label feedback or adaptive algorithms outside the independent-score/sampled-tournament walls, or via a non-nested multi-scale adversary) and narrowing the general-bid AdWords gap [0.530, 0.631896) remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "online bipartite matching, free disposal, online correlated selection, online correlated exponential clocks, AdWords, competitive ratio",
+    "references": [
+      {
+        "label": "Huang, Patton, Yang, and Zhao (8 Nov 2026), Online correlated exponential clocks, arXiv:2611.11133",
+        "url": "https://arxiv.org/abs/2611.11133"
+      },
+      {
+        "label": "Farhadi and Hajiaghayi (4 Nov 2026), Online edge-weighted matching beyond 0.55, arXiv:2611.06896",
+        "url": "https://arxiv.org/abs/2611.06896"
+      },
+      {
+        "label": "Panigrahi and Zhang (30 Oct 2026), The competitive ratio of online budgeted allocation is strictly smaller than 1 - 1/e, arXiv:2610.41136",
+        "url": "https://arxiv.org/abs/2610.41136"
+      },
+      {
+        "label": "Blanc and Charikar (FOCS 2021), Multiway online correlated selection, arXiv:2106.05579",
+        "url": "https://arxiv.org/abs/2106.05579"
+      },
+      {
+        "label": "Fahrbach, Huang, Tao, and Zadimoghaddam (JACM 2022 / FOCS 2020), Edge-weighted online bipartite matching, arXiv:2005.01929",
+        "url": "https://arxiv.org/abs/2005.01929"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and standalone zero-float verifier",
+        "url": "https://zenodo.org/records/25277037/files/online-allocation-barriers-adwords-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25277037/files/metadata.json?download=1"
+      }
+    ],
+    "certificateSha256": "49ad144ddf54b974debbbec3877d2736271dc3c649b4f6b87d708b4357a3cae4"
+  },
+  {
     "slug": "codegree-turan-k53-k54",
     "title": "Seven-Vertex Codegree Turán Bounds for Five-Cliques in 3-Graphs and 4-Graphs",
     "date": "2026-12-16",
