@@ -33,6 +33,70 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "codegree-turan-k53-k54",
+    "title": "Seven-Vertex Codegree Turán Bounds for Five-Cliques in 3-Graphs and 4-Graphs",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T07:48:31.864117Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25276366",
+    "pdfUrl": "https://zenodo.org/records/25276366/files/codegree-turan-k53-k54.pdf?download=1",
+    "domain": "math",
+    "impact": "major",
+    "selectedHighlight": true,
+    "summary": "Proves two exact zero-float seven-vertex minimum-codegree Turan upper bounds for complete five-cliques in 3-graphs and 4-graphs: gamma(K_5^(3)) <= 1467/2000 = 0.7335 (improving Balogh, Clemen, and Lidicky's 0.74 by 13/2000 = 0.0065) and gamma(K_5^(4)) <= 429/625 = 0.6864 (improving the ordinary averaging implication from Correa, Zenodo 23605788, 79844220976433/115448720916480 < 0.691600, by more than 0.005199). Subtracting from Giraud's 4-graph construction (pi(K_5^(4)) >= 11/16 = 0.6875) proves the strict separation gamma(K_5^(4)) <= 0.6864 < 11/16 <= pi(K_5^(4)) (gap >= 11/10000) for the first time, alongside pi(K_5^(3)) - gamma(K_5^(3)) >= 33/2000. Both asymptotic bounds follow from explicit finite-size bounds delta_{r-1}(G) <= floor(t_r (n - 6) + c_r) valid for all n >= 7 with exact c_3 = 1617973134090253/294712504400932 <= 11/2 and c_4 = 34716968720301/8500669561448 <= 41/10, certified via positive six-vertex marked weights, rank-at-most-eight symmetrized integer Gram factorizations on five roots computed in exact base-2^64 arithmetic, edge-complement 4-graph encoding, and exhaustive coverage of all 6,870,284 K_5^(3)-free and 3,908,438 K_5^(4)-free seven-vertex classes. Also certifies six exact rational primal moment obstructions across 40 exact PSD matrices, including sharp order-six 4-graph optima (3/4, 3/4, 1/2), order-six 3-graph bounds (96/125, 739/1000), and a seven-vertex stationary distribution for pi(K_5^(4)) at 69159/100000 = 0.69159.",
+    "short_description": "Seven-vertex flag-algebra bounds gamma(K_5^(3)) <= 0.7335 and gamma(K_5^(4)) <= 0.6864 (< 11/16 <= pi(K_5^(4))), finite n >= 7 bounds, and primal obstructions.",
+    "theorem": "For $r \\in \\{3, 4\\}$, every $K_5^{(r)}$-free $r$-graph $G$ on $n \\ge 7$ vertices satisfies $\\delta_{r-1}(G) \\le \\lfloor t_r(n - 6) + c_r \\rfloor$, where $(t_3, c_3) = (1467/2000,\\, 1617973134090253/294712504400932)$ and $(t_4, c_4) = (429/625,\\, 34716968720301/8500669561448)$ (with $c_3 \\le 11/2$ and $c_4 \\le 41/10$). Consequently, $\\gamma(K_5^{(3)}) \\le 1467/2000 = 0.7335$, $\\gamma(K_5^{(4)}) \\le 429/625 = 0.6864 < 11/16 \\le \\pi(K_5^{(4)})$, and six explicit rational primal distributions certify order-six and order-seven relaxation obstructions including $\\pi(K_5^{(4)}) \\ge_{\\mathrm{rel}} 69159/100000$ at order $7$.",
+    "claim_note": "All five lower constructions, three independent seven-vertex Burnside orbit censuses (6,870,284 / 3,908,438 / 360,127 classes), 40 exact PSD moment matrices via fraction-free Bareiss elimination, exact finite corrections c_3 and c_4, and exhaustive seven-vertex host evaluations (6,910,744 extensions for r=3 and 3,929,620 extensions for r=4) are independently verified without floating-point operations, division operators, or assert statements by verify_turan_k5.py (SHA-256 c21787ef32aa9812d501777e06b34adbaba2a12f69dfad3fe20cdb9269e452a3), independently replayed under prlimit --as=235000000:235000000 in both normal (86.64s, 164,272 KiB RSS) and -O (80.53s, 164,568 KiB RSS) modes with 11,465,888 checks and 0 failures, plus 10/10 exact 17-digit integer matches against a naive 7!-permutation Gram evaluator. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent adversarial auditing, exposition, and exact verification scripting. Every Burnside census, host evaluation, Gram product, finite-size constant, and exact PSD moment matrix is independently verified without floating-point arithmetic by verify_turan_k5.py (11,465,888 checks, 0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/codegree-turan-k53-k54",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2108.10406",
+    "sourceCredit": "D. Mubayi and Y. Zhao (JCTA 2007); A. Lo and K. Markstrom (SIDMA 2014); V. Falgas-Ravry (EJC 2013); J. Balogh, F. C. Clemen, and B. Lidicky (Surveys in Combinatorics 2022 / arXiv:2108.10406); B. Merola Correa (Zenodo 23605788, 23 Oct 2026); B. Lidicky and J. Volec (arXiv:2610.33850, 24 Oct 2026)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics",
+    "subject": "Hypergraph Turan problems and flag algebras",
+    "importance_reason": "Proves exact seven-vertex codegree Turan records gamma(K_5^(3)) <= 0.7335 (-0.0065) and gamma(K_5^(4)) <= 0.6864 (> 0.005199 improvement, first proof that gamma(K_5^(4)) < pi(K_5^(4))), with explicit finite n >= 7 bounds and six primal relaxation obstructions.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Settling the conjectured codegree Turan densities gamma(K_5^(3)) = 2/3 and gamma(K_5^(4)) = 1/2, as well as closing the remaining gaps for pi(K_5^(3)) and pi(K_5^(4)), remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "codegree Turan density, hypergraph Turan problem, complete hypergraphs, flag algebras, finite-size extremal bounds, computer-assisted proof",
+    "references": [
+      {
+        "label": "Balogh, Clemen, and Lidicky (Surveys in Combinatorics 2022), Hypergraph Turan problems in l2-norm, arXiv:2108.10406",
+        "url": "https://arxiv.org/abs/2108.10406"
+      },
+      {
+        "label": "Merola Correa (23 Oct 2026), Turan densities of complete 4-graphs: certificates, checkers and preprint, Zenodo 23605788",
+        "url": "https://doi.org/10.5281/zenodo.23605788"
+      },
+      {
+        "label": "Lidicky and Volec (24 Oct 2026), Solving large SDPs from flag algebra problems, arXiv:2610.33850",
+        "url": "https://arxiv.org/abs/2610.33850"
+      },
+      {
+        "label": "Lo and Markstrom (SIDMA 2014), l-degree Turan density, arXiv:1210.5726",
+        "url": "https://arxiv.org/abs/1210.5726"
+      },
+      {
+        "label": "Falgas-Ravry (EJC 2013), On the codegree density of complete 3-graphs and related problems, arXiv:1307.3395",
+        "url": "https://arxiv.org/abs/1307.3395"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and standalone zero-float verifier",
+        "url": "https://zenodo.org/records/25276366/files/codegree-turan-k53-k54-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25276366/files/metadata.json?download=1"
+      }
+    ],
+    "certificateSha256": "c21787ef32aa9812d501777e06b34adbaba2a12f69dfad3fe20cdb9269e452a3"
+  },
+  {
     "slug": "correlation-clustering-cluster-lp-13485",
     "title": "A 1.3485 Cluster LP Rounding and Approximation Algorithm for Correlation Clustering",
     "date": "2026-12-16",

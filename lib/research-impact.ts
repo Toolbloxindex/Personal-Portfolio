@@ -89,6 +89,7 @@ export const SELECTED_HIGHLIGHT_ORDER = [
   "online-makespan-17-9",
   "deterministic-submodular-matroid-4-9",
   "correlation-clustering-cluster-lp-13485",
+  "codegree-turan-k53-k54",
 ] as const;
 
 export const SELECTED_HIGHLIGHT_SLUGS = new Set<string>(SELECTED_HIGHLIGHT_ORDER);
@@ -144,6 +145,7 @@ export const MAJOR_SLUGS = new Set<string>([
   "online-makespan-17-9",
   "deterministic-submodular-matroid-4-9",
   "correlation-clustering-cluster-lp-13485",
+  "codegree-turan-k53-k54",
 ]);
 
 /**
