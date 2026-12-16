@@ -33,6 +33,77 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "pcsf-below-two-approximation",
+    "title": "A Deterministic 19999/10000-Approximation for Prize-Collecting Steiner Forest",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T18:48:50.425756Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25303652",
+    "pdfUrl": "https://zenodo.org/records/25303652/files/pcsf-below-two-approximation.pdf?download=1",
+    "domain": "cs",
+    "impact": "major",
+    "summary": "Establishes the first deterministic polynomial-time constant-factor approximation strictly below 2 for the undirected Prize-Collecting Steiner Forest (PCSF) problem with arbitrary nonnegative rational edge costs and penalties, achieving ratio 19999/10000 = 1.9999 with no additive error term. Surpasses the 2 - 1/|V| record of Ahmadi, Gholami, Hajiaghayi, Jabbarzade, and Mahdavi (SODA 2024, arXiv:2309.05172v2) on a problem whose natural cut LP has integrality gap at least 9/4 (Konemann et al., 2017). Pairs an adaptive Steiner forest subroutine on upper score thresholds [497/500, 1] achieving factor r = 85/43 together with linear missing-demand charges e_d of mass at most (9/5)C valid simultaneously for every partial comparison forest (via bounded-size greedy trees K = 2^232 + 1, exact chronological local-ratio packing of two- and three-part blocks, and a five-witness historical containment rule) with highest-score priority moat growth on lower thresholds [99989/199989, 497/500) obeying a root-free single-crossing inequality whose reciprocal integral yields a strictly positive Fubini density of exact mass 1 - 2873383/214976350000 < 1, followed by rounded projected gradient updates on the resulting affine surrogate.",
+    "short_description": "First deterministic polynomial-time constant-factor approximation below 2 for Prize-Collecting Steiner Forest: ratio 19999/10000 with no additive loss, bypassing the 9/4 LP gap.",
+    "theorem": "For every finite undirected graph $G = (V, E)$ with nonnegative rational edge costs $c_e$ and demand penalties $\\pi_d$, there is a deterministic polynomial-time algorithm (in binary time $n^{O(K)}\\operatorname{poly}(|E|, |\\mathcal{D}|, \\text{input bits})$ with $K = 2^{232} + 1$) returning a forest $F \\subseteq E$ of total edge-plus-penalty cost at most $(19999/10000)\\,\\mathrm{OPT}$, with no additive approximation loss.",
+    "claim_note": "First deterministic polynomial-time constant-factor approximation strictly below 2 for general undirected Prize-Collecting Steiner Forest (19999/10000 vs standing 2 - 1/|V| of Ahmadi et al., SODA 2024, arXiv:2309.05172v2), strictly generalizing Steiner Forest and bypassing the >= 9/4 natural cut LP integrality gap of Konemann et al. (2017) by comparing directly to integral forests throughout. Transparently notes that because the bounded-size tree oracle enumerates up to K = 2^232 + 1 marks, the fixed polynomial exponent is very large and the algorithm is purely theoretical with no practical runtime claimed. Every rational parameter identity, tree-splitting check, single-crossing bound, Fubini density mass, and complete execution across 1,256 finite PCSF instances (1,089,546 exact checks across 113 categories, 0 failures) is certified without floating-point arithmetic, raw-integer true divisions, or asserts by verify_pcsf_below2.py (1,261 lines, SHA-256 4d34bd9ca8618362cee2ea3e9eee9f5cf266b2c667f00e6006c2f757509f7d85), replayed standalone under prlimit --as=235000000:235000000 in normal (36.75s, 88,044 KiB) and -O (36.41s, 88,012 KiB) modes with byte-identical stdout (SHA-256 a93ac62be285b39e8c72aa729ea41744d655fbef9f95ad740b1513231a66b8a5), corroborated by independent Fubini quadrature and 25 additional hostile edge-case graphs. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent two-family adversarial auditing, exposition, and exact verification scripting. Every rational parameter identity and 1,256 finite PCSF instances (1,089,546 checks, 0 failures) are certified without floating-point arithmetic by verify_pcsf_below2.py. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/pcsf-below-two-approximation",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2309.05172v2",
+    "sourceCredit": "A. Agrawal, P. Klein, and R. Ravi (SIAM J. Comput. 1995); M. X. Goemans and D. P. Williamson (SIAM J. Comput. 1995); M. T. Hajiaghayi and K. Jain (SODA 2006); J. Konemann, N. Olver, K. Pashkovich, R. Ravi, C. Swamy, and J. Vygen (arXiv:1706.06565v1); A. Ahmadi, I. Gholami, M. Hajiaghayi, P. Jabbarzade, and M. Mahdavi (SODA 2024, arXiv:2309.05172v2; FOCS 2025); A. Gupta and V. Traub (arXiv:2511.18460v1)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "68W25 Approximation algorithms",
+    "subject": "Approximation algorithms, prize-collecting Steiner forest, network design, and primal-dual moat growing",
+    "importance_reason": "Breaks the 30-year factor-2 barrier for general undirected Prize-Collecting Steiner Forest (19999/10000 deterministic poly-time) for the first time in history, surpassing the 2 - 1/|V| record of Ahmadi et al. (SODA 2024) on a problem whose natural cut LP has integrality gap at least 9/4.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Tightening the missing-demand coefficient mass (9/5)C to push the PCSF approximation factor further below 2, designing a practical low-degree polynomial-time better-than-2 algorithm, and determining whether stronger LP or SDP relaxations for PCSF have integrality gap strictly below 2 remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "prize-collecting Steiner forest, approximation algorithms, primal-dual moat growing, nested threshold averaging, network design, combinatorial optimization",
+    "references": [
+      {
+        "label": "Ahmadi, Gholami, Hajiaghayi, Jabbarzade, and Mahdavi (SODA 2024), 2-Approximation for Prize-Collecting Steiner Forest, arXiv:2309.05172v2",
+        "url": "https://arxiv.org/abs/2309.05172v2"
+      },
+      {
+        "label": "Konemann, Olver, Pashkovich, Ravi, Swamy, and Vygen (2017), On the Integrality Gap of the Prize-Collecting Steiner Forest LP, arXiv:1706.06565v1",
+        "url": "https://arxiv.org/abs/1706.06565v1"
+      },
+      {
+        "label": "Gupta and Traub (2025), Steiner Forest: A Simplified Better-Than-2 Approximation, arXiv:2511.18460v1",
+        "url": "https://arxiv.org/abs/2511.18460v1"
+      },
+      {
+        "label": "Correia (2026), A Deterministic 39/20-Approximation for Undirected Steiner Forest, Zenodo 25280586",
+        "url": "https://doi.org/10.5281/zenodo.25280586"
+      },
+      {
+        "label": "Correia (2026), A Deterministic 17/10-Approximation for Prize-Collecting Steiner Tree, Zenodo 25277850",
+        "url": "https://doi.org/10.5281/zenodo.25277850"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25303652/files/pcsf-below-two-approximation.pdf?download=1"
+      },
+      {
+        "label": "Source & Verifier Archive (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25303652/files/pcsf-below-two-approximation-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/pcsf-below-two-approximation"
+      },
+      {
+        "label": "Standalone Python Verifier",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/pcsf-below-two-approximation/verify_pcsf_below2.py"
+      }
+    ],
+    "certificateSha256": "4d34bd9ca8618362cee2ea3e9eee9f5cf266b2c667f00e6006c2f757509f7d85"
+  },
+  {
     "slug": "minimum-latency-routing-bounds",
     "title": "Improved Approximation Algorithms and a 2.98 Path-Configuration Integrality Gap for Metric Minimum Latency",
     "date": "2026-12-16",
