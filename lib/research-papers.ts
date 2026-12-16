@@ -33,6 +33,128 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "poset-neighbors-above-0311",
+    "title": "A Strict 311/1000 Balance Bound for Neighbors in Expected Rank Order",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T01:29:20.554324Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25263498",
+    "pdfUrl": "https://zenodo.org/records/25263498/files/poset-neighbors-above-0311.pdf?download=1",
+    "domain": "math",
+    "impact": "major",
+    "selectedHighlight": true,
+    "summary": "Proves that in any nondecreasing expected-rank ordering of any finite nonchain poset, some consecutive pair occurs in each relative order with probability strictly greater than 311/1000 = 0.311, crossing the 3/10 barrier and improving our earlier 29/100 neighbor bound via a half-integer piecewise-linear two-sided waiting-time gap bound, a shifted ideal-weight displacement recurrence capping |i - h_i| <= 0.967967, and 63 exact multivariate binomial-orthant prefix certificates. Also proves the exact sharp threshold 1/3 for all nonchains of width 2, height <= 2, and size n <= 9 (162,245 reduced nonchains), pinning the universal expected-rank neighbor infimum inside [311/1000, 1/3].",
+    "short_description": "Proves that consecutive pairs in expected-rank order achieve balance strictly above 311/1000 in every finite nonchain, and sharp 1/3 for width 2, height <= 2, and n <= 9.",
+    "theorem": "For every finite nonchain poset $P$ and every ordering $\\sigma = (x_1, \\dots, x_n)$ with nondecreasing expected ranks $h_{x_1} \\le \\cdots \\le h_{x_n}$, the neighbor balance $N(P, \\sigma) = \\max_{1 \\le i < n} \\min\\{\\Pr(x_i \\triangleleft x_{i+1}), \\Pr(x_{i+1} \\triangleleft x_i)\\}$ satisfies $N(P, \\sigma) > 311/1000 = 0.311$. Moreover, $N(P, \\sigma) \\ge 1/3$ holds for every finite nonchain of width two, height at most two, or size $n \\le 9$, with equality attained in all three classes and at every size $n \\ge 3$, pinning the universal expected-rank neighbor infimum inside $[311/1000, 1/3]$.",
+    "claim_note": "Self-contained analytic proofs (exponential spacings, half-integer piecewise-linear two-sided waiting-time gap inequality, tau = 1/4 shifted ideal-weight displacement recurrence, delayed-gap bounds, width-2 and height-2 proofs) combined with standalone zero-float exact Python verifier verify_poset_neighbors_030.py (SHA-256 808be14b2fde501b518ffc697f614c121f663be4e59c83c212a67026aea7d6a4) independently replayed under prlimit --as=235000000:235000000 in 19.90s with 7,878,433 exact integer/Fraction checks, 0 failures, and peak RSS 14,796 KiB (63 multivariate binomial-orthant prefix certificates over 1,549 deadline orders / 3,565 positive leaves, plus exhaustive n <= 9 census of 162,245 reduced nonchains). No computer-assisted result from external preprints is assumed. Two-family independently audited. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof discovery, independent two-family adversarial auditing, exposition, and exact verification scripting. Every finite rational grid, displacement recurrence, 63-row multivariate binomial-orthant certificate, and complete census through nine elements is independently verified in exact integer and rational arithmetic by verify_poset_neighbors_030.py (7,878,433 checks, 0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/poset-neighbors-above-0311",
+    "source": "literature",
+    "source_url": "https://doi.org/10.5281/zenodo.25260430",
+    "sourceCredit": "J. Kahn and M. Saks, Order 1 (1984), 113-126; G. Brightwell, S. Felsner, and W. T. Trotter, Order 12 (1995), 327-349; A. Haqi, arXiv:2608.12678 (2026); M. Bai and S. H. Chan, Hexagon 2612.01981v2 (2026); S. Heilman, Hexagon 2612.02085v2 (2026); T. Correia, Zenodo 25260430 (2026)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "06 Order, lattices, ordered algebraic structures",
+    "subject": "Order theory, linear extensions, and the 1/3-2/3 conjecture",
+    "importance_reason": "Crosses the 3/10 barrier all the way to 311/1000 for the strictly stronger consecutive expected-rank neighbor balance constant N(P, sigma) across all finite nonchains, and settles exact 1/3 for width 2, height <= 2, and all n <= 9.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Closing the remaining interval [311/1000, 1/3] to determine whether the universal expected-rank neighbor infimum equals 1/3 across all finite nonchains remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "finite posets, linear extensions, 1/3-2/3 conjecture, balance constant, expected rank, log-concavity, computer-assisted proof",
+    "references": [
+      {
+        "label": "Kahn and Saks (1984), Balancing poset extensions, Order 1, 113-126",
+        "url": "https://doi.org/10.1007/BF00396279"
+      },
+      {
+        "label": "Brightwell, Felsner, and Trotter (1995), Balancing pairs and the cross product conjecture, Order 12, 327-349",
+        "url": "https://doi.org/10.1007/BF01110378"
+      },
+      {
+        "label": "Aires, Chan, Pak, and Panova (2026), Breaking the infinite barrier in the 1/3-2/3 conjecture",
+        "url": "https://arxiv.org/abs/2609.30888"
+      },
+      {
+        "label": "Correia (2026), A 29/100 balance bound for neighbors in expected rank order (v2.0)",
+        "url": "https://doi.org/10.5281/zenodo.25260430"
+      },
+      {
+        "label": "Heilman (2026), The 1/3-2/3 conjecture by early prefixes and conditional insertion",
+        "url": "https://hexagonmath.org/pdf/2612.02085v2"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and standalone zero-float verifier",
+        "url": "https://zenodo.org/records/25263498/files/poset-neighbors-above-0311-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25263498/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
+    "slug": "oriented-percolation-d234-exact",
+    "title": "Six Exact-Integer Certified Lower Bounds for Oriented Percolation in Dimensions Two, Three, and Four",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T01:28:27.165742Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25263476",
+    "pdfUrl": "https://zenodo.org/records/25263476/files/oriented-percolation-d234-exact.pdf?download=1",
+    "domain": "math",
+    "impact": "major",
+    "selectedHighlight": true,
+    "summary": "Establishes six simultaneous exact-integer lower bounds for the critical probabilities of oriented bond and site percolation on L^d in dimensions d = 2, 3, 4: p_c^(bond)(L^2) >= 16800000/26199083 > 0.64124381 (2^60 states), p_c^(site)(L^2) >= 68000000/96997769 > 0.70104705 (2^56 states), p_c^(bond)(L^3) >= 806410375/2169397123 > 0.37172095 (2^21 states), p_c^(site)(L^3) >= 1055702179/2512727509 > 0.42014192 (2^21 states), p_c^(bond)(L^4) >= 615747836/2344545589 > 0.26262992 (2^18 states), and p_c^(site)(L^4) >= 15810755/54068513 > 0.29242074 (2^18 states). Combines a general d-dimensional competing-parent operator and thinning theorem with joint adaptive prefix-tree MPS+PSD backward chains in 2D and a universally acyclic in-place topological DAG factorization with monotone integer-ceiling sweeps in 3D and 4D.",
+    "short_description": "Establishes six exact-integer lower bounds for oriented bond and site percolation in dimensions 2, 3, and 4 using prefix-tree MPS+PSD chains and in-place topological DAG sweeps.",
+    "theorem": "For oriented bond and site percolation on the positive hypercubic lattices $\\mathbb{L}^d$ ($d = 2, 3, 4$), the critical probabilities satisfy $p_c^{\\mathrm{bond}}(\\mathbb{L}^2) \\ge \\frac{16800000}{26199083} > 0.64124381$, $p_c^{\\mathrm{site}}(\\mathbb{L}^2) \\ge \\frac{68000000}{96997769} > 0.70104705$, $p_c^{\\mathrm{bond}}(\\mathbb{L}^3) \\ge \\frac{806410375}{2169397123} > 0.37172095$, $p_c^{\\mathrm{site}}(\\mathbb{L}^3) \\ge \\frac{1055702179}{2512727509} > 0.42014192$, $p_c^{\\mathrm{bond}}(\\mathbb{L}^4) \\ge \\frac{615747836}{2344545589} > 0.26262992$, and $p_c^{\\mathrm{site}}(\\mathbb{L}^4) \\ge \\frac{15810755}{54068513} > 0.29242074$.",
+    "claim_note": "Self-contained proofs of the general d-dimensional competing-parent operator dominance and thinning theorem, exact shifted-seminorm bound, joint adaptive prefix-tree MPS+PSD theorem (2^60 bond / 2^56 site states), and universal acyclicity plus monotone integer-ceiling DAG recursion (2^21 states in 3D, 2^18 states in 4D), verified by standalone exact-integer Python script verify_oriented_percolation_d234.py (SHA-256 20945569eb5679674a42e9d2efb96c25d2713e861f03c11189f9cae14c434b6a) replayed end-to-end in 412.5s with 0 failures, VmPeak 111,788 kB, and peak RSS 102,208 kB under RLIMIT_AS = 240,000,000 bytes. Cross-family audited with 7,680 dense matrix checks, an independent C++ 3D/4D ceiling-DAG reimplementation, 25,600 pathwise checks, and interval-adjacency tree coverage. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with numerical witness search, theorem exposition, independent cross-family adversarial auditing, and exact verification scripting. Every witness SHA-256 digest, positive-definiteness Schur complement check, prefix-tree leaf inequality, and 3D/4D topological DAG integer-ceiling sweep is independently verified without floating-point assumptions in the final proof by verify_oriented_percolation_d234.py. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/oriented-percolation-d234-exact",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2308.11259",
+    "sourceCredit": "J. T. Cox and R. Durrett, Math. Proc. Cambridge Philos. Soc. 93 (1983), 151-162; L. Turban, cond-mat/0302181 (2003); J. Wang et al., Phys. Rev. E 88 (2013), 042102; O. Couronne, J. Stat. Phys. 192 (2025), Article 84; T. Correia, Zenodo 25260415 (2026)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "60 Probability theory and stochastic processes",
+    "subject": "Oriented percolation and statistical mechanics",
+    "importance_reason": "Simultaneously advances rigorous exact-integer critical-probability lower bounds across all six canonical oriented percolation lattices in d = 2, 3, 4 (bond and site), certifying 2^60 and 2^56 states in 2D via adaptive prefix-tree MPS+PSD chains and closing over half the remaining rigorous gap in 3D bond percolation.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Closing the remaining distance from these certified lower bounds to the numerical Monte Carlo critical points across d = 2, 3, 4 (and determining exact critical thresholds) remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "oriented percolation, critical probability, competing-parent operator, matrix product states, positive semidefinite certificates, topological DAG factorization, computer-assisted proof",
+    "references": [
+      {
+        "label": "Couronne (2025), Lower bounds for oriented percolation critical points, J. Stat. Phys. 192, Article 84",
+        "url": "https://arxiv.org/abs/2308.11259"
+      },
+      {
+        "label": "Wang, Zhou, Liu, Garoni, and Deng (2013), High-precision Monte Carlo study of directed percolation in (d+1) dimensions, Phys. Rev. E 88, 042102",
+        "url": "https://arxiv.org/abs/1201.3006"
+      },
+      {
+        "label": "Turban (2003), Anisotropic directed percolation on the square lattice",
+        "url": "https://arxiv.org/abs/cond-mat/0302181"
+      },
+      {
+        "label": "Correia (2026), Universal 1/16 vector Tomaszewski bound and 2D oriented percolation lower bounds (v2.0)",
+        "url": "https://doi.org/10.5281/zenodo.25260415"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and standalone 6-certificate exact verifier",
+        "url": "https://zenodo.org/records/25263476/files/oriented-percolation-d234-exact-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25263476/files/metadata.json?download=1"
+      }
+    ]
+  },
+  {
     "slug": "turan-tetrahedron-0557305",
     "title": "An Exact Seven-Vertex Upper Bound Below 0.557305 for Turán's Tetrahedron Problem",
     "date": "2026-12-16",

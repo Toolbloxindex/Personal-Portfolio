@@ -71,6 +71,8 @@ export const SELECTED_HIGHLIGHT_ORDER = [
   "caccetta-haggkvist-triangles-033837",
   "vector-tomaszewski-r2-hilbert",
   "turan-tetrahedron-0557305",
+  "oriented-percolation-d234-exact",
+  "poset-neighbors-above-0311",
 ] as const;
 
 export const SELECTED_HIGHLIGHT_SLUGS = new Set<string>(SELECTED_HIGHLIGHT_ORDER);
@@ -108,6 +110,8 @@ export const MAJOR_SLUGS = new Set<string>([
   "caccetta-haggkvist-triangles-033837",
   "vector-tomaszewski-r2-hilbert",
   "turan-tetrahedron-0557305",
+  "oriented-percolation-d234-exact",
+  "poset-neighbors-above-0311",
 ]);
 
 /**
