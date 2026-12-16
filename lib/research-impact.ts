@@ -250,6 +250,7 @@ export const FLAGSHIP_SLUGS = new Set<string>([
   "bunkbed-w4-minor-free-planar-records",
   "hard-core-complex-zero-free-records",
   "one-third-two-thirds-height3-thresholds",
+  "ocec-reset-clocks-online-allocation",
 ]);
 
 /** Clean focused single-paper specialist conjectures kept in Standard. */

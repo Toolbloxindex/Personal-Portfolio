@@ -33,6 +33,77 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "ocec-reset-clocks-online-allocation",
+    "title": "Bernoulli Reset Clocks and History-Dependent Machine Prices for Online Resource Allocation",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T17:11:20.989835Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25300780",
+    "pdfUrl": "https://zenodo.org/records/25300780/files/ocec-reset-clocks-online-allocation.pdf?download=1",
+    "domain": "cs",
+    "impact": "flagship",
+    "summary": "Simultaneously improves all three November 8, 2026 Online Correlated Exponential Clocks (OCEC) competitive guarantees of Huang, Patton, Yang, and Zhao (arXiv:2611.11133v1) against an oblivious adversary within a self-contained, exact-arithmetic framework. First, lowers unrelated-machine online squared-load balancing from 4.69 (and prior 4.9843 / 5 bounds) down to 457/100 = 4.57 (-0.12) relative to both the integral optimum and convex relaxation, using an exact two-interval covariance separation, three job-to-price correlation thresholds (X in {0.06, 0.12, 0.18}), exponentially discounted history machine pricing, and an explicit switching-mass discontinuity certificate proved from -K' >= (7/2)K => C >= 5R. Second, improves general-bid AdWords (with no small-bid assumption) from 0.530 to 13291/25000 = 0.53164 relative to the LP, introducing a request-level Bernoulli reset clock generator proved negatively associated from a self-contained Reimer/BKR disjoint-occurrence proof, a cumulative surviving-state invariant P_{nu_0}(z) <= z^{7/10} nu_0(1), a degree-8 Bernstein knot potential, and a discrete dual integration certificate across 46 cubic mass panels. Third, refines Display Ads edge-weighted matching with free disposal from 0.5562978... (and 0.556195) to 55630187/10^8 = 0.55630187 via the tuned Bernoulli reset clock at rate 114/25, while proving via an O(x^2) coupling that switching first age to largest or total age at fixed Poisson rate leaves first-order comparison kernels unchanged.",
+    "short_description": "Improves all three Nov 2026 OCEC benchmarks: 4.57 for unrelated squared-load balancing (-0.12), 0.53164 for general-bid AdWords, and 0.55630187 for Display Ads.",
+    "theorem": "Against every oblivious finite input sequence: (i) expected sum of squared loads on unrelated machines is at most $(457/100)\\,\\mathrm{OPT} = 4.57\\,\\mathrm{OPT}$ (and relative to the convex relaxation); (ii) expected capped revenue for general-bid AdWords is at least $(13291/25000)\\,\\mathrm{LP}_{\\mathrm{AW}} = 0.53164\\,\\mathrm{LP}_{\\mathrm{AW}}$; and (iii) expected retained value for edge-weighted online bipartite matching with free disposal (Display Ads) is at least $(55630187/10^8)\\,\\mathrm{LP}_{\\mathrm{M}} = 0.55630187\\,\\mathrm{LP}_{\\mathrm{M}}$.",
+    "claim_note": "Simultaneously improves all three November 8, 2026 OCEC benchmarks of Huang, Patton, Yang, and Zhao (arXiv:2611.11133v1) in the ideal real-valued online model (exact sampling and exact optimization of explicit continuous objectives over compact simplices; no finite-precision online runtime guarantee is claimed). The largest quantitative drop is 0.12 for unrelated-machine squared-load balancing (4.69 to 4.57), followed by +0.00164 for general-bid AdWords (0.530 to 0.53164); Display Ads (55630187/10^8 vs 0.5562978...) is transparently framed as a tight +4.0e-6 refinement via a cleaner Bernoulli reset clock at rate 114/25 (operating cleanly below the OCEC ceiling < 0.578438 and universal AdWords upper bound < 0.631896 of Zenodo 25277037). Every finite certificate and 1,636 exact finite diagnostics are verified without floating-point arithmetic, raw-integer true divisions, or asserts by verify_ocec_bounds.py (558 lines, SHA-256 ae146bb9ea71be46d391aba87bf3c4bdb18e3049928eb84bc7c7186a3b8e6a86; patched during independent audit so transform checks all j-th Bernstein differences across all 23 rows), replayed under prlimit --as=235000000:235000000 in normal (49.78s, 76,624 KiB) and -O (50.46s, 76,356 KiB) modes with byte-identical stdout (SHA-256 0f06022d40cf19286fb5cc84ca8be82ff46321a995c7a8f607074e2bdcc8c469), corroborated by independent quadrature, complex-boundary, 300k-sample Monte Carlo covariance, and finite-difference checks. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent two-family adversarial auditing, exposition, and exact verification scripting. Every finite algebraic, polynomial, grid, and finite-model certificate is verified without floating-point arithmetic by verify_ocec_bounds.py (0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/ocec-reset-clocks-online-allocation",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2611.11133v1",
+    "sourceCredit": "Z. Huang, K. Patton, P. Yang, and J. Zhao (arXiv:2611.11133v1, 8 Nov 2026); A. Farhadi and M. Hajiaghayi (arXiv:2611.06896v1, 4 Nov 2026); S. Borst and D. Kashaev (SODA 2027, arXiv:2511.03345); Z. Chen, Z. Huang, and E. Sun (FOCS 2024); G. Blanc and M. Charikar (FOCS 2021); T. Correia (Zenodo 25277037, 16 Dec 2026)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "68W27 Online algorithms",
+    "subject": "Online algorithms, dependent randomized rounding, load balancing, and ad allocation",
+    "importance_reason": "Simultaneously advances all three flagship benchmarks of the November 2026 Online Correlated Exponential Clocks framework: cutting unrelated-machine online squared-load balancing by 0.12 from 4.69 to 4.57, raising general-bid AdWords from 0.530 to 0.53164 via a new negatively associated Bernoulli reset clock generator and cumulative z^{7/10} invariant, and refining Display Ads free-disposal matching to 0.55630187.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Closing the remaining gaps toward optimal competitive ratios (including breaking the 0.578438 independent-resource OCEC ceiling for Display Ads via cross-resource correlation, pushing general-bid AdWords further toward 0.631896, and further reducing unrelated-machine squared-load balancing below 4.57) remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "online resource allocation, online correlated exponential clocks, squared-load balancing, AdWords, edge-weighted online matching, negative association",
+    "references": [
+      {
+        "label": "Huang, Patton, Yang, and Zhao (8 Nov 2026), Online Correlated Exponential Clocks, arXiv:2611.11133v1",
+        "url": "https://arxiv.org/abs/2611.11133v1"
+      },
+      {
+        "label": "Farhadi and Hajiaghayi (4 Nov 2026), Online Edge-Weighted Matching Beyond 0.55, arXiv:2611.06896v1",
+        "url": "https://arxiv.org/abs/2611.06896v1"
+      },
+      {
+        "label": "Borst and Kashaev (SODA 2027), Improved Online Load Balancing in the Two-Norm, arXiv:2511.03345",
+        "url": "https://arxiv.org/abs/2511.03345"
+      },
+      {
+        "label": "Correia (16 Dec 2026), Structural Ceilings for Correlated-Score Online Matching and a 0.631896 Upper Bound for General-Bid AdWords, Zenodo 25277037",
+        "url": "https://doi.org/10.5281/zenodo.25277037"
+      },
+      {
+        "label": "Chen, Huang, and Sun (FOCS 2024), Stochastic Online Correlated Selection",
+        "url": "https://doi.org/10.1109/FOCS61266.2024.00133"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25300780/files/ocec-reset-clocks-online-allocation.pdf?download=1"
+      },
+      {
+        "label": "Source & Verifier Archive (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25300780/files/ocec-reset-clocks-online-allocation-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/ocec-reset-clocks-online-allocation"
+      },
+      {
+        "label": "Standalone Python Verifier",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/ocec-reset-clocks-online-allocation/verify_ocec_bounds.py"
+      }
+    ],
+    "certificateSha256": "ae146bb9ea71be46d391aba87bf3c4bdb18e3049928eb84bc7c7186a3b8e6a86"
+  },
+  {
     "slug": "chowla-cosine-quarter-log",
     "title": "A Log-Free Quarter-Power Lower Bound and Quantitative Logarithmic Upper Bound for Chowla's Cosine Problem",
     "date": "2026-12-16",
