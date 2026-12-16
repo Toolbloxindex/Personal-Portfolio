@@ -33,6 +33,85 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "rainbow-cycle-number-27-10",
+    "title": "A 27/10 Linear Bound on the Rainbow Cycle Number, Approximate EFX Charity, and Exact Small Path Degrees",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T14:09:02.155262Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25295044",
+    "pdfUrl": "https://zenodo.org/records/25295044/files/rainbow-cycle-number-27-10.pdf?download=1",
+    "domain": "math",
+    "impact": "major",
+    "summary": "Breaks Sivashankar's (arXiv:2607.27455v1, Jul 2026) Euler-constant linear barrier R(d) < e d for the rainbow cycle number down to d <= R(d) < (27/10) d = 2.7 d for every positive integer d, with no asymptotic error term. More generally, any rainbow-cycle-free directed k-partite graph with positive class sizes n_1, ..., n_k and total size S = sum_i n_i in which every vertex has an in-neighbor in every other class satisfies k^2 < (27/10) S, and whenever k^2 >= (27/10) S a simple random path trial finds a rainbow cycle in at most 11 expected trials. The proof couples a uniform product transversal sequentially with a uniform Hamiltonian-path transversal, combines a deterministic sink-successor inequality with dual Hoeffding and tangent-logarithm Donsker-Varadhan relative entropy estimates, converts the coordinate sum into an explicit integral bound D >= k J(s) - 2 t with J(e^{-27/10}) > 68/10000, and controls arbitrary nonuniform class sizes via uniform padding for k >= 132. Consequences include the sharpened rainbow path degree lower bound H(ell) > (10/27)(ell - 1)^2 for all ell >= 2 and an expected polynomial-time partial (1 - eps)-EFX allocation leaving fewer than sqrt((27/10) n (ceil(1/eps) - 1)) <= sqrt(27/10) sqrt(n/eps) unallocated charity goods (nearly 3x tighter constant than 2 sqrt(2 e) sqrt(n/eps)) by keeping all unallocated goods in a single group champion graph. Independently, exhaustive exact integer rooted-table certificates establish H(5) = 12, H_p(5) = 13, H(6) >= 18, 5 <= R(5) <= 6, and 6 <= R(6) <= 7, refuting Conjectures 6.1 and 6.2 and correcting two experimental table entries in Chashm Jahan et al. (IJCAI 2023 / arXiv:2212.09482v4).",
+    "short_description": "Breaks the e*d barrier for the rainbow cycle number with d <= R(d) < (27/10)d and k^2 < (27/10)S, slashes approximate EFX charity nearly 3x to sqrt((27/10)n/eps), and proves H(5)=12, H_p(5)=13, and H(6)>=18.",
+    "theorem": "Let $G$ be a directed $k$-partite graph with nonempty classes of sizes $n_1, \\dots, n_k$ ($S = \\sum_{i=1}^k n_i$) such that every vertex has an in-neighbor in every other class. (1) If $G$ has no rainbow cycle, then $k^2 < (27/10) S$; in particular $d \\le R(d) < (27/10) d$ for every integer $d \\ge 1$, and whenever $k^2 \\ge (27/10) S$ the random path trial finds a rainbow cycle in at most $11$ expected trials. (2) For every $\\ell \\ge 2$, the rainbow path degree satisfies $H(\\ell) > (10/27)(\\ell - 1)^2$. (3) For $n \\ge 1$ agents with nonnegative additive valuations and $0 < \\varepsilon \\le 1/2$, an expected polynomial-time partial $(1 - \\varepsilon)$-EFX allocation leaves $|P| < \\sqrt{(27/10) n (\\lceil 1/\\varepsilon \\rceil - 1)} \\le \\sqrt{27/10}\\sqrt{n/\\varepsilon}$ unallocated goods. (4) Independently, $H(5) = 12$, $H_p(5) = 13$, $H(6) \\ge 18$, $5 \\le R(5) \\le 6$, and $6 \\le R(6) \\le 7$, refuting Conjectures 6.1 and 6.2 of Chashm Jahan et al.",
+    "claim_note": "Strictly breaks the universal linear constant e in Sivashankar (arXiv:2607.27455v1, Jul 2026) down to 27/10 = 2.7 for all d >= 1 (and all nonuniform class sizes via k^2 < (27/10) S), cuts the expected polynomial-time (1 - eps)-EFX charity constant from 2 sqrt(2 e) (~4.663) to sqrt(27/10) (~1.643), and refutes Conjectures 6.1 and 6.2 and two experimental Table 1 entries (H(5) = 11, H(6) <= 17) of Chashm Jahan et al. (IJCAI 2023 / arXiv:2212.09482v4) via independent exhaustive integer rooted-table certificates (transparently crediting N. Umaru, Zenodo 24852984, Dec 5, 2026, for the universal-word upper bound H(5) <= 12 and bipartition inequality, and noting that the group zero-sum corollary n(Gamma) < (27/10) d + 1 is weaker than the known permutation bound 2 d - 3). All exact rational Taylor inequalities, integral lower bound 18406390447/2700000000000 > 68/10000, failed-trial injection on 4,096 map systems, and rooted-table/overlap enumerations are checked without floats, true-divisions, or asserts by verify_rainbow_cycle.py (317 lines, SHA-256 4c97a2ce713f1cdb768f5b39fc3493f2176b41387e1f0b4d5fda56523ac5da9d), replayed under prlimit --as=235000000:235000000 in normal (2.59s, 13,128 KiB) and -O (2.66s, 13,164 KiB) modes with byte-identical output (SHA-256 ccd76b7b5102cc6105333a2189b17fd8919d84f79e1d779823d78a2264d50839), supplemented by 100 exact small-graph tests of the coupling-entropy inequality (100/100 passed). Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent two-family adversarial auditing, exposition, and exact verification scripting. Every finite rational bound and exhaustive rooted-table certificate is checked without floating-point arithmetic by verify_rainbow_cycle.py (0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/rainbow-cycle-number-27-10",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2607.27455",
+    "sourceCredit": "V. Sivashankar (arXiv:2607.27455v1, Jul 2026); B. R. Chaudhury, J. Garg, K. Mehlhorn, R. Mehta, and P. Misra (EC 2021 / Math. Oper. Res. 49, 2024, arXiv:2103.01628); B. A. Berendsohn, S. Boyadzhiyska, and L. Kozma (arXiv:2201.08753, 2022); S. Chashm Jahan, M. Seddighin, S.-M. Seyed-Javadi, and M. Sharifi (IJCAI 2023, arXiv:2212.09482v4); H. Akrami, N. Alon, B. R. Chaudhury, J. Garg, K. Mehlhorn, and R. Mehta (EC 2023 / Oper. Res. 73, 2025); M. Kirchweger and S. Szeider (CP 2024, LIPIcs 307); N. Umaru (efx-goods-lean v1.0.0, Zenodo 24852984, Dec 5, 2026)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "05 Combinatorics",
+    "subject": "Extremal digraphs, rainbow cycles, and fair division (EFX)",
+    "importance_reason": "First breakthrough strictly below the Euler-constant barrier R(d) < e d for the rainbow cycle number (achieving R(d) < (27/10) d and nonuniform k^2 < (27/10) S via sequential maximal coupling and dual Donsker-Varadhan entropy estimates), slashing the expected polynomial-time (1 - eps)-EFX charity constant nearly 3x to sqrt(27/10) sqrt(n/eps) while settling H(5) = 12, H_p(5) = 13, H(6) >= 18, R(5) <= 6, and R(6) <= 7 and refuting Conjectures 6.1 and 6.2 of Chashm Jahan et al.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Closing the remaining constant gap in d <= R(d) < (27/10) d (in particular whether R(d) = d + o(d) or R(d) = d for all d), deciding whether R(5) = 5 or 6 and R(6) = 6 or 7, and determining the exact quadratic constant of H(ell) remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "rainbow cycle number, rainbow path degree, approximate EFX, fair division, sequential coupling, relative entropy",
+    "references": [
+      {
+        "label": "Sivashankar (Jul 2026), A linear bound on the rainbow cycle number and approximate EFX, arXiv:2607.27455v1",
+        "url": "https://arxiv.org/abs/2607.27455"
+      },
+      {
+        "label": "Chaudhury, Garg, Mehlhorn, Mehta, and Misra (EC 2021 / Math. Oper. Res. 49, 2024), Improving envy freeness up to any good guarantees through rainbow cycle number, arXiv:2103.01628",
+        "url": "https://arxiv.org/abs/2103.01628"
+      },
+      {
+        "label": "Chashm Jahan, Seddighin, Seyed-Javadi, and Sharifi (IJCAI 2023), Rainbow cycle number and EFX allocations: (almost) closing the gap, arXiv:2212.09482v4",
+        "url": "https://arxiv.org/abs/2212.09482"
+      },
+      {
+        "label": "Berendsohn, Boyadzhiyska, and Kozma (2022), Fixed-point cycles and EFX allocations, arXiv:2201.08753",
+        "url": "https://arxiv.org/abs/2201.08753"
+      },
+      {
+        "label": "Akrami, Alon, Chaudhury, Garg, Mehlhorn, and Mehta (EC 2023 / Oper. Res. 73, 2025), EFX: A simpler approach and an (almost) optimal guarantee via rainbow cycle number",
+        "url": "https://doi.org/10.1287/opre.2023.0433"
+      },
+      {
+        "label": "Kirchweger and Szeider (CP 2024, LIPIcs 307), Computing small rainbow cycle numbers with SAT modulo symmetries",
+        "url": "https://doi.org/10.4230/LIPIcs.CP.2024.37"
+      },
+      {
+        "label": "Umaru (5 Dec 2026), efx-goods-lean v1.0.0, Zenodo 10.5281/zenodo.24852984",
+        "url": "https://doi.org/10.5281/zenodo.24852984"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25295044/files/rainbow-cycle-number-27-10.pdf?download=1"
+      },
+      {
+        "label": "Source & Verifier Archive (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25295044/files/rainbow-cycle-number-27-10-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/rainbow-cycle-number-27-10"
+      },
+      {
+        "label": "Standalone Python Verifier",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/rainbow-cycle-number-27-10/verify_rainbow_cycle.py"
+      }
+    ],
+    "certificateSha256": "4c97a2ce713f1cdb768f5b39fc3493f2176b41387e1f0b4d5fda56523ac5da9d"
+  },
+  {
     "slug": "transposition-diamond-norm-133-200",
     "title": "A Uniform 133/200 Transposition Bound for Trace-Annihilating Quantum Perturbations",
     "date": "2026-12-16",

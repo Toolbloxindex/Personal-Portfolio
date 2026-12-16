@@ -120,6 +120,7 @@ export const MAJOR_SLUGS = new Set<string>([
   "sierksma-tverberg-4-2-planar",
   "xor-protocol-fourier-growth",
   "mms4-22-27-additive",
+  "rainbow-cycle-number-27-10",
 ]);
 
 /**
