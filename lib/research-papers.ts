@@ -33,6 +33,66 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "matching-ocrs-rcrs-bounds",
+    "title": "Edge-Arrival Contention Resolution for Matchings: Random-Order Bounds 0.486 and 0.492, Stationary 0.379, and an Adversarial Ceiling Below 0.386",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T04:39:34.799975Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25268086",
+    "pdfUrl": "https://zenodo.org/records/25268086/files/matching-ocrs-rcrs-bounds.pdf?download=1",
+    "domain": "cs",
+    "impact": "major",
+    "selectedHighlight": true,
+    "summary": "Establishes four universal edge-arrival contention resolution bounds for matching polytopes of finite simple graphs without vanishing-coordinate assumptions. In the random-order model (RCRS), independent polynomial edge-attenuation coins, exact finite 1-regularization, a deletion identity avoiding independence assumptions on the residual graph, and exact integer tensor Bernstein certificates at degrees (30, 40, 85) and (0, 120, 110) prove selectability 243/500 = 0.486 on all finite simple graphs (+0.011964 over MacRury-Ma-Grammel 0.474035, closing 46.0% of the gap to 1/2) and 123/250 = 0.492 on all triangle-free and bipartite graphs (+0.013017 over 0.478982, closing 61.9% of the gap to 1/2 while removing the C_5-free requirement), under fractional degree constraints alone. In the adversarial-order model (OCRS), a two-stage bootstrap of common-partner correlations in all induced subgraphs of the maximum-entropy Gibbs matching law yields a stationary 379/1000 = 0.379-selectable scheme on triangle-free graphs against oblivious and nonanticipating online adversaries, strictly exceeding the general-graph stationary ceiling 0.374515 and improving prior triangle-free bounds (0.349 to 0.3665). Finally, an explicit finite simple bipartite instance in the full matching polytope with K + 2 layers (K = 1000003 prime) and a deterministic, fully disclosed F_K-affine round schedule, certified by a 31-box exact de Casteljau Bernstein potential, proves every unrestricted adversarial-order OCRS (without stationarity or concentration assumptions) has selectability strictly below 193/500 = 0.386, improving prior unrestricted ceilings (0.389538 general, 0.392935 bipartite) and narrowing the unrestricted bipartite adversarial gap to [(3 - sqrt(5))/2, 0.386).",
+    "short_description": "Proves finite-graph matching RCRS ratios 0.486 general and 0.492 triangle-free, stationary triangle-free OCRS 0.379, and an unconditional finite bipartite ceiling below 0.386.",
+    "theorem": "Under fractional degree constraints alone on every finite simple graph, random-order matching contention resolution achieves selectability $243/500 = 0.486$ (general) and $123/250 = 0.492$ (triangle-free and bipartite), and stationary adversarial-order contention resolution achieves $379/1000 = 0.379$ on triangle-free graphs against oblivious and nonanticipating online adversaries. Conversely, there exists an explicit finite simple bipartite instance in the full matching polytope with a deterministic disclosed arrival order on which every adversarial-order OCRS has selectability strictly below $193/500 = 0.386$.",
+    "claim_note": "All finite polynomial certificates (univariate Bernstein checks, tensor Bernstein certificates at degrees (30, 40, 85) and (0, 120, 110), two-stage triangle-free Gibbs bootstrap at 379/1000, 31-box exact integer de Casteljau Bernstein potential certificate and prime K = 1000003 finite-error check below 193/500, rational Taylor enclosures for literature constants C_G, C_B, beta, gamma, and exact discrete/continuous-time dynamic program agreement plus Gibbs coordinate-update invariance across 8 small graphs P_3, P_4, K_3, C_4, K_4, K_{2,2}, K_{2,3}, K_2) are independently verified without floating-point arithmetic by verify_matching_ocrs.py (SHA-256 92b82856bc74484ddebd3a509b014252402f03a8a8268bab832fc8b1912b92cc), independently replayed under prlimit --as=235000000:235000000 (normal and -O) in 4.94s with 150,717 exact checks, 0 failures, and 17.5 MiB peak RSS, plus independent dense numerical cross-checks. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent adversarial auditing, exposition, and exact verification scripting. Every finite Bernstein polynomial nonnegativity certificate, de Casteljau box subdivision, Taylor enclosure, Gibbs coordinate-update check, and exact small-graph state-space dynamic program is independently verified without floating-point arithmetic by verify_matching_ocrs.py (150,717 checks, 0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/matching-ocrs-rcrs-bounds",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2209.07520",
+    "sourceCredit": "M. Feldman, O. Svensson, and R. Zenklusen (SODA 2016); T. Ezra, M. Feldman, N. Gravin, and Z. G. Tang (MOR 2022); C. MacRury, W. Ma, and N. Grammel (Oper. Res. 2025); W. Ma, C. MacRury, and P. Nuti (EC 2024 / 2026); M. R. Aminian, R. Niazadeh, and P. Nuti (EC 2026)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "68 Computer Science",
+    "subject": "Online and random-order contention resolution schemes for matching polytopes",
+    "importance_reason": "Advances four major open benchmarks in edge-arrival matching contention resolution simultaneously: closes 46% and 62% of the remaining finite-graph random-order gaps to 1/2 (at 0.486 general and 0.492 triangle-free), separates stationary triangle-free OCRS (0.379) above the general stationary ceiling (0.374515), and lowers the unconditional adversarial-order ceiling below 0.386 on an explicit finite bipartite instance.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Closing the remaining random-order gaps [0.486, 1/2] (general) and [0.492, 1/2] (triangle-free/bipartite), determining the exact unrestricted adversarial-order selectability in [0.3665, 0.386) (general), [0.379, 0.386) (triangle-free), and [(3 - sqrt(5))/2, 0.386) (bipartite), and designing polynomial-time samplers for the stationary triangle-free Gibbs law remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "online contention resolution schemes, random-order contention resolution, stochastic matching, Gibbs distribution, Bernstein polynomials, impossibility bounds",
+    "references": [
+      {
+        "label": "MacRury, Ma, and Grammel (2025), On (random-order) online contention resolution schemes for the matching polytope of (bipartite) graphs, Oper. Res. 73(2)",
+        "url": "https://arxiv.org/abs/2209.07520"
+      },
+      {
+        "label": "Ma, MacRury, and Nuti (2026), Online matching and contention resolution for edge arrivals with vanishing probabilities, EC 2024 / arXiv:2406.14506v3",
+        "url": "https://arxiv.org/abs/2406.14506"
+      },
+      {
+        "label": "Aminian, Niazadeh, and Nuti (2026), Stationary online contention resolution schemes, EC 2026 / arXiv:2603.21532v3",
+        "url": "https://arxiv.org/abs/2603.21532"
+      },
+      {
+        "label": "Correia (2026), Stationary online matching beyond the maximum-entropy bound, Zenodo 25260771",
+        "url": "https://doi.org/10.5281/zenodo.25260771"
+      }
+    ],
+    "files": [
+      {
+        "label": "LaTeX sources and standalone zero-float verifier",
+        "url": "https://zenodo.org/records/25268086/files/matching-ocrs-rcrs-bounds-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25268086/files/metadata.json?download=1"
+      }
+    ],
+    "certificateSha256": "92b82856bc74484ddebd3a509b014252402f03a8a8268bab832fc8b1912b92cc"
+  },
+  {
     "slug": "qudit-qmc-entangled-asymptotics",
     "title": "Path-Joined Invariant States and Short-Walk Partitions for SU(d) Quantum Max-Cut",
     "date": "2026-12-16",
