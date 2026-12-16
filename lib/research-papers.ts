@@ -33,6 +33,77 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "cvrp-carp-mdcvrp-bounds",
+    "title": "Improved Deterministic Approximation Algorithms for Unsplittable, Arc, and Multi-Depot Capacitated Vehicle Routing",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T19:44:58.689978Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25305021",
+    "pdfUrl": "https://zenodo.org/records/25305021/files/cvrp-carp-mdcvrp-bounds.pdf?download=1",
+    "domain": "cs",
+    "impact": "major",
+    "summary": "Establishes three unconditional deterministic polynomial-time approximation improvements for general-metric capacitated routing problems with nonnegative rational distances and demands. First, proves a deterministic (5/2 - 10^-19)-approximation for both single-depot Unsplittable CVRP and general-demand undirected CARP, breaking the 5/2 record of Wang (arXiv:2610.28501v2, Nov 2026) via a self-contained approximate quota-tree oracle, strict-slack squared-weight local search and single-item recovery, three-leg pair-and-small packing for high-radius two-item routes (class M), and ten-round deterministic continuous-greedy selection of reserved-capacity walks using an exact Chu-Liu/Edmonds directed prize out-tree oracle for near-balanced two-item routes (class E). Second, proves a deterministic 11/3-approximation for fixed-destination Multi-Depot Unsplittable CVRP, smashing the 3.792 record of Zhao and Xiao (arXiv:2610.16802v1, Oct 2026) by more than 0.125 by pairing a multi-depot tree partition (2 OPT + 2 H_*) with the multi-depot baseline (4.5 OPT - H_*). Third, proves a deterministic (10/3 - 10^-46)-approximation for fixed-destination Multi-Depot Splittable and Unit-Demand CVRP (strictly below Zhao and Xiao's 10/3) via Toeplitz pairwise-independent clustered marker discounting on 2n+1 colocated copies in weighted graphic matroid parity plus rich/poor walk partitioning and maximum-weight bipartite matching of poor centers to good outside blocks. Also documents explicit obstructions preventing spanning-tree discounts, single-traversal mark omission, and the unstrengthened route-covering LP from breaking factor 2 for single-depot splittable/unit CVRP.",
+    "short_description": "Breaks three general-metric CVRP/CARP barriers deterministically: 5/2 - 10^{-19} (unsplittable CVRP & CARP), 11/3 (multi-depot UCVRP, -0.125 vs 3.792), and 10/3 - 10^{-46} (split MD-CVRP).",
+    "theorem": "On arbitrary finite symmetric nonnegative rational metric spaces, deterministic polynomial-time algorithms achieve approximation ratios $5/2 - 10^{-19}$ for single-depot Unsplittable CVRP and general-demand undirected CARP, $11/3$ for fixed-destination Multi-Depot Unsplittable CVRP, and $10/3 - 10^{-46}$ for fixed-destination Multi-Depot Splittable and Unit-Demand CVRP.",
+    "claim_note": "Breaks three standing general-metric capacitated routing records simultaneously: first deterministic sub-5/2 bound (5/2 - 10^-19) for Unsplittable CVRP and general-demand CARP (vs Wang, arXiv:2610.28501v2, Nov 2026, 5/2), deterministic 11/3 for fixed-destination Multi-Depot Unsplittable CVRP (-0.1253 vs Zhao and Xiao, arXiv:2610.16802v1, Oct 2026, 3.792), and deterministic 10/3 - 10^-46 for fixed-destination Multi-Depot Splittable and Unit-Demand CVRP (vs Zhao and Xiao 10/3). Explicitly documents three obstructions showing why these ingredients do not break factor 2 for single-depot splittable/unit CVRP. Transparently notes that the quota-tree pin enumeration uses a large fixed constant exponent (and the ordinary polynomial-time split multi-depot saving 10^-46 is tiny), making these guarantees theoretical; small-instance verifier tests use exhaustive subset DP on small legs rather than materializing 10^6-label graphs. Every rational identity, 110 quota transitions (84 interpolations), 32,869 directed prize calls, and 1,076 finite CVRP/CARP instances are certified without floating-point arithmetic, ast.Div, or asserts by verify_cvrp_bounds.py (1,333 lines, SHA-256 0b889ebffc8f37499c9e52c8758cb5d139b857f1434afb8de54644b8dc0992f4), replayed standalone under prlimit --as=235000000:235000000 in normal (49.94s, 23,556 KiB) and -O (50.22s, 23,508 KiB) modes with byte-identical stdout (SHA-256 f35dfefcc9dfa3bac4086b05d61b9e742fb7a80e6a00f8aa0867b180d89a45bc). Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent two-family adversarial auditing, exposition, and exact verification scripting. Every rational identity and 1,076 finite CVRP/CARP instances (32,869 directed prize calls, 0 failures) are certified without floating-point arithmetic by verify_cvrp_bounds.py. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/cvrp-carp-mdcvrp-bounds",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2610.28501v2",
+    "sourceCredit": "M. Haimovich and A. H. G. Rinnooy Kan (Math. Oper. Res. 1985); K. Altinkemer and B. Gavish (Oper. Res. Lett. 1987); J. Blauth, V. Traub, and J. Vygen (Math. Program. 2023, arXiv:2011.05235v1); Z. Friggstad, R. Mousavi, M. Rahgoshay, and M. R. Salavatipour (IPCO 2022, arXiv:2111.08138v1); S. Iwata and Y. Kobayashi (SIAM J. Comput. 2022); J. Zhao and M. Xiao (arXiv:2610.16802v1, 12 Oct 2026); Z. Wang (arXiv:2610.28501v2, 2 Nov 2026)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "68W25 Approximation algorithms",
+    "subject": "Approximation algorithms, capacitated vehicle routing, capacitated arc routing, multi-depot routing, and matroid parity",
+    "importance_reason": "Breaks three standing general-metric capacitated routing barriers simultaneously: first deterministic sub-5/2 bound (5/2 - 10^-19) for Unsplittable CVRP and general-demand CARP, deterministic 11/3 for Multi-Depot Unsplittable CVRP (beating 3.792 by > 0.125), and deterministic 10/3 - 10^-46 for Multi-Depot Splittable and Unit-Demand CVRP.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Breaking factor 2 for general-metric single-depot splittable/unit-demand CVRP and unit CARP, breaking 3 for multi-depot splittable CVRP, and achieving practical low-degree polynomial runtimes below 5/2 for unsplittable CVRP remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "capacitated vehicle routing, capacitated arc routing, multi-depot vehicle routing, weighted graphic matroid parity, approximation algorithms, combinatorial optimization",
+    "references": [
+      {
+        "label": "Wang (2 Nov 2026), Improved Approximation for Unsplittable Capacitated Vehicle Routing Using Quota Trees, arXiv:2610.28501v2",
+        "url": "https://arxiv.org/abs/2610.28501v2"
+      },
+      {
+        "label": "Zhao and Xiao (12 Oct 2026), Tight Approximations for Fixed-Order Vehicle Routing with Stochastic Demands, arXiv:2610.16802v1",
+        "url": "https://arxiv.org/abs/2610.16802v1"
+      },
+      {
+        "label": "Blauth, Traub, and Vygen (Math. Program. 2023), Improving the Approximation Ratio for Capacitated Vehicle Routing, arXiv:2011.05235v1",
+        "url": "https://arxiv.org/abs/2011.05235v1"
+      },
+      {
+        "label": "Friggstad, Mousavi, Rahgoshay, and Salavatipour (IPCO 2022), Improved Approximations for CVRP with Unsplittable Demands, arXiv:2111.08138v1",
+        "url": "https://arxiv.org/abs/2111.08138v1"
+      },
+      {
+        "label": "Iwata and Kobayashi (SIAM J. Comput. 2022), A Weighted Linear Matroid Parity Algorithm",
+        "url": "https://doi.org/10.1137/19M1271499"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25305021/files/cvrp-carp-mdcvrp-bounds.pdf?download=1"
+      },
+      {
+        "label": "Source & Verifier Archive (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25305021/files/cvrp-carp-mdcvrp-bounds-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/cvrp-carp-mdcvrp-bounds"
+      },
+      {
+        "label": "Standalone Python Verifier",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/cvrp-carp-mdcvrp-bounds/verify_cvrp_bounds.py"
+      }
+    ],
+    "certificateSha256": "0b889ebffc8f37499c9e52c8758cb5d139b857f1434afb8de54644b8dc0992f4"
+  },
+  {
     "slug": "pcsf-below-two-approximation",
     "title": "A Deterministic 19999/10000-Approximation for Prize-Collecting Steiner Forest",
     "date": "2026-12-16",
