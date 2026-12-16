@@ -33,6 +33,81 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "santa-claus-clp-gap-13-4",
+    "title": "A Configuration LP Integrality Gap of 13/4 for the Santa Claus Problem",
+    "date": "2026-12-16",
+    "published_at": "2026-12-16T15:31:37.498500Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25297811",
+    "pdfUrl": "https://zenodo.org/records/25297811/files/santa-claus-clp-gap-13-4.pdf?download=1",
+    "domain": "cs",
+    "impact": "major",
+    "summary": "Proves that the Configuration Linear Program (CLP) for restricted max-min fair allocation (the Santa Claus problem) has integrality gap at most 13/4 = 3.25: whenever a threshold T > 0 is CLP-feasible, there exist pairwise disjoint desired allocations A_p subseteq R_p of value at least 4T/13 for every player p. This improves Boehmer and Huang's (arXiv:2611.15392v1, Nov 2026) 17/5 = 3.4 record by 3/20 = 0.15. Building on Haxell and Szabo's (FOCS 2023) topological conflict-graph explosion framework and Boehmer and Huang's early-stopping and incidence-vector method, the proof proves all homological ingredients from scratch (including a weighted Hodge-Laplacian proof of the Aharoni-Berger-Meshulam incidence bound) and introduces three key advances: (1) two early discounted pricing phases (including a sub-threshold Phase A cap at x <= 7/8) allowing short two-explosion sequences to pay for interfering large items; (2) a Cartesian Product Lemma proving that at the final stopping graph minimal bundles inside any player's remaining item set of value in [1, 2] form a product H_1 x ... x H_k of disjoint groups with v(Y minus H_i) < 1 and v(Y_p) <= 2, letting a fractional incidence cover pay for all but a free subset of value < 1 without exploding down to pairs; and (3) a single unified price calculation whose tight six-row factor-revealing LP has an exact Farkas dual proving 13/4 is optimal within this pricing template. Existential result; polynomial-time constructivity and lower bounds above 2 remain open.",
+    "short_description": "Proves the Santa Claus Configuration LP integrality gap is at most 13/4 = 3.25 (improving Boehmer and Huang's 3.4 by 0.15) via discounted phases, a residual Product Lemma, and Farkas-tight pricing.",
+    "theorem": "For every finite restricted max-min fair allocation instance $(P, R, v, \\{R_p\\})$ and every Configuration LP feasible threshold $T > 0$, there exist pairwise disjoint subsets $A_p \\subseteq R_p$ ($p \\in P$) satisfying $v(A_p) \\ge \\frac{4}{13} T$ for every $p \\in P$. Consequently, the Configuration LP integrality gap for the Santa Claus problem is at most $13/4 = 3.25$, strictly improving $17/5 = 3.4$ by $3/20 = 0.15$, and $13/4$ is certified exact for the six-row pricing template via the Farkas dual $(3/8, 3/8, 1/4, 1/2, 1/2, 1)$.",
+    "claim_note": "Strictly improves Boehmer and Huang's (arXiv:2611.15392v1, 11 Nov 2026) 17/5 = 3.4 Configuration LP integrality gap upper bound for the Santa Claus problem down to 13/4 = 3.25 (a 3/20 = 0.15 improvement), with fully self-contained proofs of the topological transversal criterion, Meshulam's edge inequality, and the weighted Hodge-Laplacian Aharoni-Berger-Meshulam incidence bound, plus a new Cartesian Product Lemma for residual bundles and Farkas optimality for the six-row pricing template. Transparently notes that the theorem is purely existential (using real augmented homology and a topological transversal criterion, so it gives no polynomial-time algorithm improving Cheng and Mao's 4 + delta) and gives no lower bound above 2. Every piecewise-affine pricing inequality (21 intervals), 17 explosion/residual budgets, all 6 cap-pair cases, 6-row LP primal/Farkas dual, and finite structural sanity checks (1,100 labeled graphs, 256 repeated-label incidence graphs, 838 thin profiles, 64 gap-2 allocations, 17,952 3-player instances) are certified without floating-point arithmetic, true-divisions, or asserts by verify_santa_claus_gap.py (401 lines, SHA-256 f52a2b2672af2277086ec90d10bc6fabc9e557f4a81c5c9d9bbe05bfec21bcc5), replayed under prlimit --as=235000000:235000000 in normal (0.19s, 13,440 KiB) and -O (0.15s, 13,468 KiB) modes with byte-identical stdout (SHA-256 dc83f4bd2fa1c97811925257fab92b80f10e01f4c7590a80e3fe6dcfeeaafeeb), corroborated by independent dense rational stress checks and 100 random 6-vertex weighted Hodge Laplacian checks. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent two-family adversarial auditing, exposition, and exact verification scripting. Every finite rational pricing inequality, Farkas duality identity, and small-graph structural sanity check is certified without floating-point arithmetic by verify_santa_claus_gap.py (0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/santa-claus-clp-gap-13-4",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2611.15392v1",
+    "sourceCredit": "K. Boehmer and C.-C. Huang (arXiv:2611.15392v1, 11 Nov 2026); P. Haxell and T. Szabo (FOCS 2023, arXiv:2202.01143v3); S.-W. Cheng and Y. Mao (ICALP 2019, arXiv:1905.06084); K. Jansen and L. Rohwedder (ITCS 2017); A. Asadpour, U. Feige, and A. Saberi (ACM TALG 2012); U. Feige (SODA 2008); N. Bansal and M. Sviridenko (STOC 2006); R. Aharoni, E. Berger, and R. Meshulam (GAFA 2005); R. Meshulam (Combinatorica 2001)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "68 Computer Science",
+    "subject": "Approximation algorithms, Configuration LP integrality gaps, and topological combinatorics",
+    "importance_reason": "Breaks Boehmer and Huang's (Nov 2026) 3.4 Configuration LP integrality gap record for the classic Santa Claus problem (restricted max-min fair allocation) down to 13/4 = 3.25, a 0.15 reduction achieved via two early discounted pricing phases, a new Cartesian Product Lemma characterizing residual bundles, and a self-contained weighted Hodge-Laplacian topological proof.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Narrowing the Santa Claus Configuration LP integrality gap further inside [2, 13/4], turning the topological existence proof into a polynomial-time rounding algorithm below Cheng and Mao's 4 + delta, and extending the method to non-additive valuations remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "Santa Claus problem, restricted max-min allocation, Configuration LP, integrality gap, independence complex",
+    "references": [
+      {
+        "label": "Boehmer and Huang (11 Nov 2026), Integrality gap of 3.4 for Santa Claus: a topology-based analysis, arXiv:2611.15392v1",
+        "url": "https://arxiv.org/abs/2611.15392v1"
+      },
+      {
+        "label": "Haxell and Szabo (FOCS 2023, 2252-2270), Improved integrality gap in max-min allocation: or topology at the North Pole, arXiv:2202.01143v3",
+        "url": "https://arxiv.org/abs/2202.01143v3"
+      },
+      {
+        "label": "Cheng and Mao (ICALP 2019, Art. 38), Restricted max-min allocation: approximation and integrality gap, arXiv:1905.06084",
+        "url": "https://arxiv.org/abs/1905.06084"
+      },
+      {
+        "label": "Bansal and Sviridenko (STOC 2006, 31-40), The Santa Claus problem",
+        "url": "https://doi.org/10.1145/1132516.1132522"
+      },
+      {
+        "label": "Aharoni, Berger, and Meshulam (GAFA 15, 2005, 555-566), Eigenvalues and homology of flag complexes and vector representations of graphs",
+        "url": "https://doi.org/10.1007/s00039-005-0516-9"
+      },
+      {
+        "label": "Meshulam (Combinatorica 21, 2001, 89-94), The clique complex and hypergraph matching",
+        "url": "https://doi.org/10.1007/s004930170006"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25297811/files/santa-claus-clp-gap-13-4.pdf?download=1"
+      },
+      {
+        "label": "Source & Verifier Archive (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25297811/files/santa-claus-clp-gap-13-4-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/santa-claus-clp-gap-13-4"
+      },
+      {
+        "label": "Standalone Python Verifier",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/santa-claus-clp-gap-13-4/verify_santa_claus_gap.py"
+      }
+    ],
+    "certificateSha256": "f52a2b2672af2277086ec90d10bc6fabc9e557f4a81c5c9d9bbe05bfec21bcc5"
+  },
+  {
     "slug": "max-nae-sat-gaps-moments",
     "title": "Mixed MAX NAE-SAT: Basic SDP Integrality Gaps, Higher Gaussian Moment Non-Convexity, and Unconditional Rounding",
     "date": "2026-12-16",
