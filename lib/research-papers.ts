@@ -33,6 +33,73 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "refined-bmv-lower-bound-three-letters-44",
+    "title": "The Refined Bessis-Moussa-Villani Lower Bound for All Three-Letter Bidegrees and Bidegree (4,4) in Every Dimension",
+    "date": "2026-12-17",
+    "published_at": "2026-12-17T20:39:23.471325Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25344301",
+    "pdfUrl": "https://zenodo.org/records/25344301/files/refined-bmv-lower-bound-three-letters-44.pdf?download=1",
+    "domain": "physics",
+    "impact": "major",
+    "summary": "Proves the lower bound of the refined Bessis-Moussa-Villani conjecture (IQOQI Open Quantum Problem 40), its stronger matrix trace inequality A_{n,m}(A, B) >= Tr((A^{n/m} B)^m), and the complete equality characterization (AB = BA for m >= 2; alpha beta = beta alpha in the exponential form) in EVERY finite complex dimension d >= 1 whenever min(n, m) <= 3 or (n, m) = (4, 4). Covers every positive bidegree of total degree at most 8 and resolves all open three-letter and (4, 4) cases highlighted by Hagele (arXiv:2611.00129v1 Remark 7(ii)-(iii)). Also establishes as an automatic corollary that A_{4,4}(A, B) >= Tr((AB)^4) holds for positive semidefinite A and arbitrary Hermitian B. Bypasses triangle-pairing edge-sharing obstructions via positive semidefinite kernel decompositions: a three-line Cauchy kernel at (3, 3), an explicit 5x5 positive definite Gram kernel at (4, 4) (leading principal minors [6, 23, 204, 364, 264]), and an anchor-separated divided-difference splitting for all n >= 4 certified by a repeated kernel integration rule and an exact degree-12 Taylor chart certificate.",
+    "short_description": "Proves the refined BMV lower bound (IQOQI Open Quantum Problem 40), its matrix trace form, and complete equality characterization in every dimension for all min(n, m) <= 3 and (4, 4).",
+    "theorem": "For every finite complex dimension $d \\ge 1$ and all positive integers $n, m \\ge 1$ with $\\min(n, m) \\le 3$ or $(n, m) = (4, 4)$: (i) for all $A, B \\succeq 0$, $\\mathcal{A}_{n,m}(A, B) \\ge \\operatorname{Tr}((A^{n/m} B)^m)$, with equality for $m \\ge 2$ iff $AB = BA$ (while $m = 1$ is an identity); (ii) for all Hermitian $\\alpha, \\beta$, $\\mathcal{A}_{n,m}(e^\\alpha, e^\\beta) \\ge \\operatorname{Tr}(e^{n\\alpha + m\\beta})$, with equality iff $\\alpha\\beta = \\beta\\alpha$. In particular, both inequalities hold for every positive bidegree of total degree $n + m \\le 8$ in every dimension $d \\ge 1$. Moreover, at bidegree $(4, 4)$, $\\mathcal{A}_{4,4}(A, B) \\ge \\operatorname{Tr}((AB)^4)$ holds for every $A \\succeq 0$ and every Hermitian $B = B^*$, with equality iff $AB = BA$.",
+    "claim_note": "Tri-family independently audited proof (three distinct AI families) with standalone exact-arithmetic verification. Resolves all open three-letter (min(n, m) <= 3) and (4, 4) cases of the refined BMV lower bound (IQOQI Open Quantum Problem 40 / Hagele arXiv:2611.00129v1 Remark 7(ii)-(iii)) in every finite complex dimension d >= 1, together with complete equality characterizations and an arbitrary-Hermitian-B corollary at (4, 4). Every formal Laurent identity in (p, s, s^{p/5}, t, t^{p/5}), 5x5 Gram minor calculation, 84-monomial quartic expansion, degree-12 Taylor chart certificate (minima [0, 3253916228700, 136963123500]), and 112 supplementary exact rational checks is certified without floating-point arithmetic, ast.Div, or asserts by verify_bmv_lower.py (SHA-256 6cf6bccd90425df31bcc5ff5e0982a6cdd87b726fdd7ab6a2a585db1a08a0933), replayed standalone under prlimit --as=235000000:235000000 in normal and -O modes with byte-identical 16-line, 961-byte stdout (SHA-256 a03f1f9ae253349e451a3eb3a49f631d035ac1a8a625615737be85e841162f10). Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, kernel construction, independent tri-family adversarial auditing, exposition, and exact verification scripting. Every finite algebraic and rational certificate is verified without floating-point arithmetic by verify_bmv_lower.py. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/refined-bmv-lower-bound-three-letters-44",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2611.00129",
+    "sourceCredit": "D. Hagele (arXiv:2611.00129v1, Oct 2026; IQOQI Open Quantum Problem 40); H. Cha and J. Lee (arXiv:2603.19927v6, Sep 2026); H. R. Stahl (Acta Math. 211, 2013); H. Araki (Lett. Math. Phys. 19, 1990); E. H. Lieb and W. E. Thirring (1976)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "exact_computation",
+    "subject_area": "15A45 Miscellaneous inequalities involving matrices",
+    "subject": "Bessis-Moussa-Villani conjecture, Golden-Thompson inequality, Araki-Lieb-Thirring inequality, matrix trace inequalities, positive semidefinite kernels, quantum statistical mechanics",
+    "importance_reason": "Resolves the refined Bessis-Moussa-Villani lower bound (IQOQI Open Quantum Problem 40) and its complete equality characterization in every finite dimension for all three-letter bidegrees and bidegree (4, 4) (every positive bidegree of total degree at most 8), overcoming the dimension-four triangle-edge-sharing obstruction via positive semidefinite anchor kernels and also proving (4, 4) for arbitrary Hermitian B.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "The higher bidegrees satisfying min(n, m) >= 4 with max(n, m) >= 5 (starting at (5, 4)) remain open for both the matrix trace form (E_{n,m}) and the exponential form (L_{n,m}).",
+    "proofSource": "paper.tex",
+    "keywords": "Bessis-Moussa-Villani conjecture, Golden-Thompson inequality, Araki-Lieb-Thirring inequality, matrix trace inequalities, positive semidefinite kernels, quantum statistical mechanics, IQOQI Open Quantum Problem 40",
+    "references": [
+      {
+        "label": "Hagele (29 Oct 2026), On the lower bound of the refined Bessis-Moussa-Villani conjecture: proof of the cases S_{6,3} and S_{7,3} for 3x3 matrices, arXiv:2611.00129",
+        "url": "https://arxiv.org/abs/2611.00129"
+      },
+      {
+        "label": "Cha and Lee (5 Sep 2026), One-parameter counterexamples to the refined Bessis-Moussa-Villani conjecture, arXiv:2603.19927",
+        "url": "https://arxiv.org/abs/2603.19927"
+      },
+      {
+        "label": "Stahl (Acta Math. 211, 2013), Proof of the BMV conjecture",
+        "url": "https://doi.org/10.1007/s11511-013-0104-z"
+      },
+      {
+        "label": "Araki (Lett. Math. Phys. 19, 1990), On an inequality of Lieb and Thirring",
+        "url": "https://doi.org/10.1007/BF01045887"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25344301/files/refined-bmv-lower-bound-three-letters-44.pdf?download=1"
+      },
+      {
+        "label": "Source & Verifier Archive (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25344301/files/refined-bmv-lower-bound-three-letters-44-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/refined-bmv-lower-bound-three-letters-44"
+      },
+      {
+        "label": "Standalone Python Verifier",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/refined-bmv-lower-bound-three-letters-44/verify_bmv_lower.py"
+      }
+    ],
+    "certificateSha256": "6cf6bccd90425df31bcc5ff5e0982a6cdd87b726fdd7ab6a2a585db1a08a0933"
+  },
+  {
     "slug": "width2-shifted-cylindric-order-positivity",
     "title": "Order Polynomial Positivity for Width-Two Posets, Shifted Skew Shapes, and Periodic Skew Diagrams",
     "date": "2026-12-17",
@@ -953,37 +1020,42 @@ const papers: ResearchPaper[] = [
   },
   {
     "slug": "transposition-diamond-norm-133-200",
-    "title": "A Uniform 133/200 Transposition Bound for Trace-Annihilating Quantum Perturbations",
-    "date": "2026-12-16",
-    "published_at": "2026-12-16T13:55:30.968083Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25294622",
-    "pdfUrl": "https://zenodo.org/records/25294622/files/transposition-diamond-norm-133-200.pdf?download=1",
+    "title": "A Uniform 0.6578 Transposition Bound for Trace-Annihilating Quantum Perturbations and Unitary Maximizer Classification",
+    "date": "2026-12-17",
+    "published_at": "2026-12-17T20:52:43.794390Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25344657",
+    "previousDoi": "10.5281/zenodo.25294622",
+    "pdfUrl": "https://zenodo.org/records/25344657/files/transposition-diamond-norm-133-200.pdf?download=1",
     "domain": "physics",
-    "impact": "flagship",
-    "summary": "Proves the improved universal diamond-norm transposition submultiplicativity bound 2/pi <= alpha_*^ch <= alpha_*^HPTA <= 133/200 = 0.665 < 2/3 for all quantum channel differences id - T (T CPTP) and all Hermiticity-preserving trace-annihilating (HPTA) maps on M_d(C) (d >= 2), slashing Cha and Lee's 1/sqrt(2) (~0.70711, arXiv:2602.17748v3) and Zixuan He's sqrt(899/1800) (~0.70671, Zenodo 24666457) by more than 0.0417 and closing over 59.7% of the remaining gap to 2/pi. Combines an exact common-marginal matrix reduction, a sharp contraction-commutator partial-transpose bound ||[V, |q><p|]^Gamma||_1 <= 2 d c_d ||p|| ||q|| via the discrete Hilbert matrix (giving the exact unitary-channel constant c_d = d^{-1} cot(pi/(2d))), a Sylvester-Lyapunov optimal matching contraction V = U_P L(I) U_Q^* simultaneously maximizing leading-vector overlap and controlling cross terms by s/2, and exact rational Bernstein quartic certificates. Also determines the exact qubit constant alpha_2^ch = alpha_2^HPTA = 1/2, proves the qutrit bound alpha_3^HPTA <= 7/11 < 2/pi, sharpens dimensions d = 4, 5, 6 to 1299/2000, 131/200, and 329/500, enlarges the triangle-inequality transposition converse threshold to eps < 100/133 (transparently distinguished from the stronger eps < 1 Holevo-Werner converse), and improves negativity continuity for states sharing a marginal (with an explicit 1/sqrt(2) witness without a shared marginal).",
-    "short_description": "Proves the uniform transposition bound 2/pi <= alpha_*^ch <= alpha_*^HPTA <= 133/200 (closing > 59.7% of the gap to 2/pi), exact unitary constant cot(pi/(2d))/d, exact qubit 1/2, and qutrit 7/11 < 2/pi.",
-    "theorem": "For every dimension $d \\ge 2$ with $c_d = d^{-1}\\cot(\\pi / (2 d))$: (1) $c_d \\le \\alpha_d^{\\mathrm{ch}} \\le \\alpha_d^{\\mathrm{HPTA}} \\le 133/200$ and $2/\\pi \\le \\alpha_*^{\\mathrm{ch}} \\le \\alpha_*^{\\mathrm{HPTA}} \\le 133/200 = 0.665 < 2/3$; (2) restricted to unitary channels $T = \\mathrm{Ad}_U$, the exact constant is $c_d$; (3) $\\alpha_2^{\\mathrm{ch}} = \\alpha_2^{\\mathrm{HPTA}} = 1/2$, $\\alpha_3^{\\mathrm{HPTA}} \\le 7/11 < 2/\\pi$, $\\alpha_4^{\\mathrm{HPTA}} \\le 1299/2000$, $\\alpha_5^{\\mathrm{HPTA}} \\le 131/200$, and $\\alpha_6^{\\mathrm{HPTA}} \\le 329/500$; and (4) the triangle-inequality transposition converse holds for $\\varepsilon < 100/133$, while states $\\rho, \\sigma$ on $\\mathbb{C}^d \\otimes \\mathbb{C}^d$ sharing a marginal obey $\\|(\\rho - \\sigma)^\\Gamma\\|_1 \\le \\min\\{C d, \\sqrt{r/2}\\} \\|\\rho - \\sigma\\|_1$.",
-    "claim_note": "Strictly narrows the universal transposition diamond-norm submultiplicativity interval from [2/pi, sqrt(899/1800)] (Cha and Lee arXiv:2602.17748v3; Zixuan He Zenodo 24666457, Nov 30, 2026) to [2/pi, 133/200], closing over 59.7% of the remaining gap while leaving the exact universal constants alpha_*^ch and alpha_*^HPTA (and their possible separation) open inside [2/pi, 133/200]. Transparently notes that the asymptotic Holevo-Werner converse itself already holds for all eps < 1 (Muller-Hermes, Reeb, and Wolf, 2016), so Corollary 1.1 sharpens the triangle-inequality mechanism of Cha and Lee. All rational arctangent bounds for pi, 31 discrete Hilbert phase-eigenvector identities (d = 2..32), and 40-coefficient Bernstein quartic certificates are verified without floating-point arithmetic, true-divisions, or assert statements by verify_transposition_diamond.py (160 lines, SHA-256 5fead0869630f60ef1634546e9f34d17935b6a2845621ede2ff848bfe80c2718), replayed under prlimit --as=235000000:235000000 in normal (0.03s, 12,204 KiB) and -O (0.04s, 12,168 KiB) modes with byte-identical output (SHA-256 a463620057ca42140eaf476b13a8731849872e95fb9fdeda1806f66296b09abd), supplemented by 600 independent adversarial NumPy matrix tests (0 failures). Independent human specialist peer review remains pending.",
-    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent two-family adversarial auditing, exposition, and exact verification scripting. Every finite rational arctangent bound, discrete Hilbert eigenvector identity, and Bernstein quartic certificate is certified without floating-point arithmetic by verify_transposition_diamond.py (0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "impact": "major",
+    "summary": "Version 2.0 upgrade (superseding v1.0 Zenodo 25294622, 133/200 = 0.665): sharpens the universal diamond-norm transposition submultiplicativity constant for trace-annihilating quantum perturbations (IQOQI Open Quantum Problem 37 / Cha-Lee arXiv:2602.17748v3 Problem 1) to 2/pi <= alpha_CPTP^* <= alpha_HPTA^* <= 3289/5000 = 0.6578 < 2/3 < 1/sqrt(2), slashing Cha-Lee's 1/sqrt(2) (~0.70711) and Zixuan He's sqrt(899/1800) (~0.70671) by more than 0.0489 and closing over 69.95% of the gap to 2/pi. Establishes exact operator characterizations alpha_CPTP(d) = beta_1(d) and alpha_HPTA(d) = beta(d) including singular marginals, proves the exact unitary and rank-two ratio k_d = cot(pi/(2d))/d via the skew-Toeplitz sign matrix, derives exact diamond-norm formulas for individual unitary differences, and completely classifies all maximizing unitary channels for d >= 3 as precisely those whose implementing unitary has spectrum equal to a rotated regular d-gon. Combines a Hahn-Banach marginal identity, quadratic leading-vector discrepancy inequality, and weighted product-unitary second moment certified by two degree-8 rational Bernstein polynomials on [0, 0.1065] and [0.1065, 0.2]; tightens finite-dimensional bounds for d = 3, 4, 5, 6 to 0.63275 < 2/pi, 0.64568, 0.65122, and 0.65402 (with exact qubit constant 1/2); enlarges the triangle-inequality Holevo-Werner range to eps < 2500/3289 (transparently contrasted with the direct eps < 1 swap converse); and sharpens shared-marginal negativity continuity to C = 0.6578.",
+    "short_description": "Version 2.0 sharpens the universal transposition bound (IQOQI Problem 37) to 0.6578 (closing > 69.95% of the gap to 2/pi), improves d = 3..6 bounds, and classifies all maximizing unitary channels.",
+    "theorem": "For every dimension $d \\ge 2$ with $k_d = d^{-1}\\cot(\\pi/(2d))$: (1) $k_d = \\alpha_{\\mathrm{unitary}}(d) \\le \\alpha_{\\mathrm{CPTP}}(d) = \\beta_1(d) \\le \\alpha_{\\mathrm{HPTA}}(d) = \\beta(d) < 3289/5000 = 0.6578$, hence $2/\\pi \\le \\alpha_{\\mathrm{CPTP}}^* \\le \\alpha_{\\mathrm{HPTA}}^* \\le 0.6578 < 2/3 < 1/\\sqrt{2}$; (2) for $d \\ge 3$, a non-identity unitary channel $\\mathrm{Ad}_U$ attains $k_d$ iff $\\sigma(U)$ is a rotated regular $d$-gon, with exact individual norms $\\|\\Theta_d \\circ (\\mathrm{id} - \\mathrm{Ad}_U)\\|_\\diamond = 2\\lambda_{\\max}(\\Sigma_{\\sin})$ and $\\|\\mathrm{id} - \\mathrm{Ad}_U\\|_\\diamond = 2\\sqrt{1 - \\nu^2}$; (3) $\\beta(2) = 1/2$ (exact), $\\beta(3) < 0.63275 < 2/\\pi$, $\\beta(4) < 0.64568$, $\\beta(5) < 0.65122$, and $\\beta(6) < 0.65402$; and (4) the triangle-inequality Holevo-Werner converse holds for $\\varepsilon < 2500/3289$ (while the direct swap test gives $d(1-\\varepsilon) \\le g^n$ for all $\\varepsilon < 1$), and shared-marginal states obey $\\|(\\rho_1 - \\rho_2)^\\Gamma\\|_1 \\le \\min\\{C d, \\sqrt{r_\\Gamma/2}\\}\\|\\rho_1 - \\rho_2\\|_1$.",
+    "claim_note": "Version 2.0 tri-family independently audited upgrade (three distinct AI families; supersedes v1.0 Zenodo 25294622 under concept DOI 10.5281/zenodo.25294621). Tightens the universal transposition diamond-norm interval from [2/pi, 133/200] (v1.0) and [2/pi, sqrt(899/1800)] (He, Zenodo 24666457) to [2/pi, 0.6578], closing over 69.95% of the gap from 1/sqrt(2) to 2/pi while leaving the exact optimal constants alpha_CPTP^* and alpha_HPTA^* open inside [2/pi, 0.6578]. Every rational arctangent enclosure, exact cotangent comparison, free-word cyclic trace reduction, d^6-monomial tensor contraction check (d = 2..6), scalar quadratic certificate, adaptive finite-d interval cover, degree-8 rational Bernstein certificate (13-node exact Newton reconstruction), and cyclotomic modulo-Phi_{4d} fixed-witness SDP check is certified without floating-point arithmetic, ast.Div, or asserts by verify_transposition_alpha.py (619 lines, SHA-256 7496a284fa8a4d7f2a6029a6e30692e0efa1ab6ba071c89f38a7a68812e96bc3), replayed standalone under prlimit --as=235000000:235000000 in normal and -O modes with byte-identical 19-line, 1,092-byte stdout (SHA-256 dddf2a5e72e334458345f1e66c88bde8a1d64b43d19a894d8d09f3c7afaa6caf). Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent tri-family adversarial auditing, exposition, and exact verification scripting. Every finite rational enclosure, tensor identity, adaptive cover, cyclotomic SDP check, and degree-8 Bernstein certificate is certified without floating-point arithmetic by verify_transposition_alpha.py (0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
     "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/transposition-diamond-norm-133-200",
     "source": "literature",
     "source_url": "https://arxiv.org/abs/2602.17748",
-    "sourceCredit": "H. Cha and J. Lee (arXiv:2602.17748v3, Sep 2026, Problem 1); Z. He (Zenodo 24666457, Nov 30, 2026); H.-C. Cheng and P.-C. Liu (arXiv:2606.06246, Jun 2026); A. S. Holevo and R. F. Werner (Phys. Rev. A 63, 2001); A. Muller-Hermes, D. Reeb, and M. M. Wolf (J. Math. Phys. 57, 2016); IQOQI Vienna Open Quantum Problem 37",
+    "sourceCredit": "H. Cha and J. Lee (arXiv:2602.17748v3, Sep 2026; IQOQI Open Quantum Problem 37); Z. He (Zenodo 24666457, Nov 2026); H.-C. Cheng and P.-C. Liu (arXiv:2606.06246); A. S. Holevo and R. F. Werner (Phys. Rev. A 63, 2001); A. Muller-Hermes, D. Reeb, and M. M. Wolf (J. Math. Phys. 57, 2016)",
     "result_type": "bound",
     "assurance": "exact_computation",
-    "subject_area": "81 Quantum Theory",
-    "subject": "Quantum information, diamond norms, and positive maps",
-    "importance_reason": "Closes over 59.7% of the remaining gap to 2/pi in Cha-Lee Problem 1 / IQOQI Problem 37 (pushing the universal transposition submultiplicativity constant from 1/sqrt(2) and sqrt(899/1800) down to 133/200 = 0.665) via a new Sylvester-Lyapunov optimal matching contraction and discrete Hilbert commutator bound, while settling exact unitary and qubit constants and proving qutrit < 7/11 < 2/pi.",
+    "subject_area": "81P45 Quantum information, communication, networks",
+    "subject": "Diamond norm, transposition map, partial transpose, trace-annihilating maps, unitary channels, Holevo-Werner converse, negativity continuity",
+    "importance_reason": "Tightens the dimension-uniform transposition submultiplicativity constant for trace-annihilating quantum perturbations (IQOQI Open Quantum Problem 37) to 0.6578 (closing over 69.95% of the gap from 1/sqrt(2) to 2/pi via a weighted product-unitary second moment), improves finite-dimensional bounds for d = 3..6 including beta(3) < 0.63275 < 2/pi, and completely classifies all maximizing unitary channels for d >= 3 as rotated regular d-gons.",
     "scope": "partial",
     "status_before": "open_problem",
-    "remainsOpen": "Determining the exact universal constants alpha_*^ch and alpha_*^HPTA inside [2/pi, 133/200] (in particular whether alpha_*^ch = alpha_*^HPTA = 2/pi, and whether mixed parts can beat c_d in any finite dimension d >= 3) remains open.",
+    "remainsOpen": "Determining the exact universal constants alpha_CPTP^* and alpha_HPTA^* inside [2/pi, 0.6578] (in particular whether alpha_CPTP^* = alpha_HPTA^* = 2/pi and whether higher-rank perturbations can beat k_d in any finite dimension d >= 3) remains open.",
     "proofSource": "paper.tex",
-    "keywords": "quantum information, diamond norm, transposition map, partial transpose, trace-annihilating maps, Holevo-Werner converse, negativity",
+    "keywords": "quantum information, diamond norm, transposition map, partial transpose, trace-annihilating maps, Holevo-Werner converse, negativity, IQOQI Open Quantum Problem 37",
     "references": [
       {
         "label": "Cha and Lee (v3, Sep 2026), Refining transposition bounds from traceless quantum perturbations, arXiv:2602.17748",
         "url": "https://arxiv.org/abs/2602.17748"
+      },
+      {
+        "label": "Correia (16 Dec 2026), Version 1.0 (133/200 bound), Zenodo 10.5281/zenodo.25294622",
+        "url": "https://doi.org/10.5281/zenodo.25294622"
       },
       {
         "label": "He (30 Nov 2026), A dimension-uniform gap for transposed channel perturbations, Zenodo 10.5281/zenodo.24666457",
@@ -1004,23 +1076,23 @@ const papers: ResearchPaper[] = [
     ],
     "files": [
       {
-        "label": "Preprint PDF (v1.0, Zenodo)",
-        "url": "https://zenodo.org/records/25294622/files/transposition-diamond-norm-133-200.pdf?download=1"
+        "label": "Preprint PDF (v2.0, Zenodo)",
+        "url": "https://zenodo.org/records/25344657/files/transposition-diamond-norm-133-200.pdf?download=1"
       },
       {
-        "label": "Source & Verifier Archive (v1.0, Zenodo)",
-        "url": "https://zenodo.org/records/25294622/files/transposition-diamond-norm-133-200-sources.tar.gz?download=1"
+        "label": "Source & Verifier Archive (v2.0, Zenodo)",
+        "url": "https://zenodo.org/records/25344657/files/transposition-diamond-norm-133-200-sources.tar.gz?download=1"
       },
       {
         "label": "GitHub Release Directory",
         "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/transposition-diamond-norm-133-200"
       },
       {
-        "label": "Standalone Python Verifier",
-        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/transposition-diamond-norm-133-200/verify_transposition_diamond.py"
+        "label": "Standalone Python Verifier (v2.0)",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/transposition-diamond-norm-133-200/verify_transposition_alpha.py"
       }
     ],
-    "certificateSha256": "5fead0869630f60ef1634546e9f34d17935b6a2845621ede2ff848bfe80c2718"
+    "certificateSha256": "7496a284fa8a4d7f2a6029a6e30692e0efa1ab6ba071c89f38a7a68812e96bc3"
   },
   {
     "slug": "parking-polytopes-3param-magic",

@@ -130,6 +130,8 @@ export const MAJOR_SLUGS = new Set<string>([
   "reed-local-density-vu-coloring",
   "crnt-planar-hilbert-limit-cycles",
   "width2-shifted-cylindric-order-positivity",
+  "refined-bmv-lower-bound-three-letters-44",
+  "transposition-diamond-norm-133-200",
 ]);
 
 /**
@@ -141,7 +143,6 @@ export const FLAGSHIP_SLUGS = new Set<string>([
   // Recalibrated Flagship Records & Historical Predecessors (Dec 16)
   "superactivation-onset-thresholds",
   "quantum-sdpi-kappa-alpha-threshold",
-  "transposition-diamond-norm-133-200",
   "parking-polytopes-3param-magic",
   "cross-product-conjecture-bft",
   "fourier-growth-f2-polynomials",
@@ -388,6 +389,10 @@ export const TRI_FAMILY_AUDITED_SLUGS = new Set<string>([
   "hard-core-complex-zero-free-records",
   "one-third-two-thirds-height3-thresholds",
   "mub6-heron-rotation-positivstellensatz",
+  "crnt-planar-hilbert-limit-cycles",
+  "width2-shifted-cylindric-order-positivity",
+  "refined-bmv-lower-bound-three-letters-44",
+  "transposition-diamond-norm-133-200",
 ]);
 
 /** Curated scientific domain assignments (with automatic MSC fallback below). */
@@ -416,6 +421,8 @@ export const PHYSICS_SLUGS = new Set<string>([
   "chiribella-real-ipt-squared",
   "christandl-ppt2-d4-clifford",
   "serrano-ensastiga-martin",
+  "refined-bmv-lower-bound-three-letters-44",
+  "transposition-diamond-norm-133-200",
 ]);
 
 export const BIOLOGY_SLUGS = new Set<string>([
