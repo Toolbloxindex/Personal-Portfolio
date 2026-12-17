@@ -7118,9 +7118,10 @@ const papers: ResearchPaper[] = [
     "title": "Quantitative Resolution of the Crawford-Kahrl-Nerem-Cummins-Gedeon Conjecture on Expected Distinguishability under Vertex Duplication",
     "date": "2026-12-10",
     "published_at": "2026-12-10T15:01:05.618616Z",
-    "edition": "2.0",
-    "doi": "10.5281/zenodo.25066872",
-    "previousDoi": "10.5281/zenodo.25058802",
+    "edition": "2.1",
+    "doi": "10.5281/zenodo.25327555",
+    "pdfUrl": "https://zenodo.org/records/25327555/files/crawford-kahrl-gedeon-genetic-network-distinguishability.pdf?download=1",
+    "previousDoi": "10.5281/zenodo.25066872",
     "summary": "Counterexamples show variable empirical edge-label frequencies can collapse expected distinguishability, yet for n >= 74 an exponentially overwhelming fraction of all networks obey Conjecture 4.15 pointwise.",
     "short_description": "Counterexamples show variable empirical edge-label frequencies can collapse expected distinguishability, yet for n >= 74 an exponentially overwhelming fraction of all networks obey Conjecture 4.15 pointwise.",
     "theorem": "Let $\\mathtt{D}(G)$ denote the ancestral distinguishability of an $n$-vertex edge-labeled graph $G$ over a finite alphabet $L$ of size $q \\ge 2$, and let $\\langle \\mathtt{D}(G) \\rangle$ denote its expectation under empirical i.i.d. edge relabeling with label distribution $p_G$. First, unlike fixed-probability monotonicity (Lemma B.1), variable-$p_G$ monotonicity fails already on four-vertex undirected and directed paw graphs ($215/128 \\to 209/125$, drop $-123/16000$), fails from perfectly balanced binary label frequencies on $K_6 \\sqcup K_{1,45} \\sqcup 30 K_2$ ($84115/16384 > 2636516/531441$), and triggers both unbounded additive drops ($\\to -\\infty$) and multiplicative collapse ($\\to 0$) along the balanced bipartite family $K_{2^r, r} \\sqcup K_{1, r 2^r}$. Second, across all eight graph models (labeled and unlabeled, undirected and directed, loopless and looped) and every finite alphabet size $q \\ge 2$, for every $n \\ge 74$ the failing fractions obey $1 - |\\mathcal{U}_n|/|\\mathcal{G}_n| \\le B_{\\mathrm{lab}}(n, q) = O(n^2 e^{-c_q n})$ and $1 - |\\widetilde{\\mathcal{U}}_n|/|\\widetilde{\\mathcal{G}}_n| \\le B_{\\mathrm{lab}}(n, q) + 2 n^2 (q + 1)^{-(n-2)/2}$, with every graph in the certified $1 - O(n^2 e^{-c_q n})$ subset satisfying the stronger pointwise inequalities $\\langle \\mathtt{D}(D_d(G)) \\rangle > n \\ge \\langle \\mathtt{D}(G) \\rangle$ and $\\Delta(D_d(G)) < \\Delta(G)$ for every vertex $d \\in V$, resolving Conjecture 4.15 of Crawford-Kahrl, Nerem, Cummins, and Gedeon (2022).",
@@ -7173,12 +7174,12 @@ const papers: ResearchPaper[] = [
     ],
     "files": [
       {
-        "label": "Typeset paper (PDF)",
-        "url": "https://zenodo.org/records/25066872/files/crawford-kahrl-gedeon-genetic-network-distinguishability.pdf?download=1"
+        "label": "Typeset paper (PDF, v2.1)",
+        "url": "https://zenodo.org/records/25327555/files/crawford-kahrl-gedeon-genetic-network-distinguishability.pdf?download=1"
       },
       {
         "label": "LaTeX sources and verification suite",
-        "url": "https://zenodo.org/records/25066872/files/crawford-kahrl-gedeon-genetic-network-distinguishability-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25327555/files/crawford-kahrl-gedeon-genetic-network-distinguishability-sources.tar.gz?download=1"
       },
       {
         "label": "Lean 4 verification",
@@ -7190,7 +7191,7 @@ const papers: ResearchPaper[] = [
       },
       {
         "label": "Record metadata (JSON)",
-        "url": "https://zenodo.org/records/25066872/files/metadata.json?download=1"
+        "url": "https://zenodo.org/records/25327555/files/metadata.json?download=1"
       }
     ]
   },
