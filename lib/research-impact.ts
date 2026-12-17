@@ -258,6 +258,8 @@ export const FLAGSHIP_SLUGS = new Set<string>([
   "hard-core-complex-zero-free-records",
   "one-third-two-thirds-height3-thresholds",
   "ocec-reset-clocks-online-allocation",
+  "inverse-kl-first-turan-modular-y",
+  "metric-ufl-finite-gap-bounds",
 ]);
 
 /** Clean focused single-paper specialist conjectures kept in Standard. */
@@ -471,6 +473,7 @@ export const CS_SLUGS = new Set<string>([
   "log-rank-column-quadratic-boolean",
   "chen-zwicker-ef1-unbounded",
   "pernice-deletion-channel-symmetry",
+  "metric-ufl-finite-gap-bounds",
 ]);
 
 export type ImpactClassifiable = {

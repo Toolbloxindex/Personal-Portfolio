@@ -33,6 +33,140 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "metric-ufl-finite-gap-bounds",
+    "title": "Sharp Second-Order Integrality-Gap Bounds for Metric Facility Location, Optimal Range Sampling, and Profile-Game Obstructions",
+    "date": "2026-12-17",
+    "published_at": "2026-12-17T21:25:29.573791Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25345670",
+    "pdfUrl": "https://zenodo.org/records/25345670/files/metric-ufl-finite-gap-bounds.pdf?download=1",
+    "domain": "cs",
+    "impact": "flagship",
+    "summary": "Determines sharp second-order finite-size bounds on the standard LP integrality gap and deterministic polynomial-time approximability of metric uncapacitated facility location (UFL), collapsing the constant ratio between Hajiaghayi-Mahdian-Mirrokni (arXiv:2611.35229) bounds from over 21 million to under 2.44 on general metrics and closing it exactly on two natural infinite metric classes. Introducing an overlap-crediting probability-range sampler with a matching first-order obstruction under individual marginal caps, proves deterministic polynomial-time approximation (alpha - 0.18/(sqrt(m) + 7)) LP for every m >= 1 facilities and asymptotically (alpha - (c_1 + o(1))/sqrt(m)) LP with c_1 = u^2 sqrt(2 + u)/(1 + u) > 0.23000 (> 69,000x sharper upper constant, where alpha = 1 + u ~ 1.4630555 solves u = 2 e^{-1-u}). Determines the exact second-order expansion alpha - (c_0 + o(1))/sqrt(m) with c_0 = u sqrt(alpha) in (0.56009, 0.56010) for bounded-distance-range metrics (max_i d(i, j) <= 3 min_i d(i, j), matching {1, 2, 3}-metric witness at m = 4 x 10^8) and for instances admitting equal-assignment-distance LP optima. Independently proves exact zero-subdivision Bernstein minimax windows for Shi Li's continuous profile game with extra rows and cost scaling and exhibits three explicit 420-branch tree metrics certifying a strict 1.48608 barrier under every valid constant JMS Algorithm 2 bifactor pair.",
+    "short_description": "Collapses the finite-size metric UFL second-order constant ratio from 2.16e7 to < 2.44 (> 69,000x upper gain), closes bounded-range and equal-distance classes exactly, and certifies a 1.48608 JMS tree barrier.",
+    "theorem": "Let $\\alpha = 1 + u \\approx 1.4630555$ solve $u = 2 e^{-1-u}$, $c_0 := u\\sqrt{\\alpha} \\in (0.56009, 0.56010)$, and $c_1 := u^2\\sqrt{2+u}/(1+u) > 0.23000$. (1) For every rational metric UFL instance on $m \\ge 1$ facilities, a deterministic polynomial-time algorithm returns an integral solution $S$ with $\\operatorname{cost}(S) \\le (\\alpha - 0.18/(\\sqrt{m} + 7))\\,\\mathrm{LP}$ and asymptotically $(\\alpha - (c_1 + o(1))/\\sqrt{m})\\,\\mathrm{LP}$ uniformly in $n$ and the metric, yielding $\\alpha - (c_0 + o(1))/\\sqrt{m} \\le G(m) \\le \\alpha - (c_1 + o(1))/\\sqrt{m}$ ($c_0 / c_1 < 2.44$). (2) On bounded-range metrics ($\\max_i d(i, j) \\le 3\\min_i d(i, j)$) and on instances admitting equal-assignment-distance LP optima ($d(i, j) = r_j$ whenever $x_{ij} > 0$), the integrality gap equals $\\alpha - (c_0 + o(1))/\\sqrt{m}$ exactly, achieved deterministically in polynomial time and matched on $\\{1, 2, 3\\}$-metrics. (3) In Li's continuous profile game, exact Bernstein certificates lock the minimax values inside $(1.48790770, 1.48790771)$, $(1.48751088, 1.48751089)$, and $(1.48750168, 1.48750169)$ (with cost scaling), and three explicit $420$-branch tree metrics certify a strict $1.48608$ barrier even when every valid constant JMS Algorithm 2 bifactor pair is permitted.",
+    "claim_note": "Cross-family independently audited proof with standalone exact rational/integer verification. No priority is claimed for the threshold alpha, the alpha - Theta(1/sqrt(m)) order, or the one-facility potential of OpenAI (2026) and Hajiaghayi-Mahdian-Mirrokni (arXiv:2611.35229); the new results are the optimal probability-range sampler and matching obstruction, > 69,000x sharper general-metric constant and all-m deterministic bound, exact bounded-range and equal-distance expansions, and exact profile-game and JMS tree obstructions. Every Taylor enclosure, 59-leaf quadrivariate Bernstein box check, zero-subdivision profile-game certificate, 420-branch tree dual-optimality check, and m = 4e8 symmetric witness is verified without floats, ast.Div, or asserts by verify_ufl_bounds.py (SHA-256 b0de80d1f2cad00427267bd004631d21b72eb007f38f782976dae69782b18db3), replayed standalone under prlimit --as=235000000:235000000 in normal and -O modes with byte-identical 35-line, 1,419-byte stdout (SHA-256 f734b4c1048c24c8174a8bb81bf46992ffcfe603cebc3ccd57320f84a05c3e2b). Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent cross-family adversarial auditing, exposition, and exact verification scripting. Every finite algebraic, Bernstein, LP-dual, and combinatorial certificate is verified without floating-point arithmetic by verify_ufl_bounds.py. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/metric-ufl-finite-gap-bounds",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2611.35229",
+    "sourceCredit": "M. Hajiaghayi, M. Mahdian, and V. Mirrokni (arXiv:2611.35229v1, Nov 2026); OpenAI (Sep 2026); S. Li (Inform. and Comput. 222, 2013); K. Jain, M. Mahdian, E. Markakis, A. Saberi, and V. V. Vazirani (J. ACM 50, 2003); S. Guha and S. Khuller (J. Algorithms 31, 1999)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "exact_computation",
+    "subject_area": "68W25 Approximation algorithms",
+    "subject": "uncapacitated facility location, integrality gap, approximation algorithms, dependent rounding, minimax games, Bernstein certificates",
+    "importance_reason": "Collapses the finite-size second-order constant ratio for metric UFL from 2.16e7 to < 2.44 via an optimal overlap-crediting probability-range sampler, determines the exact second-order constant c_0 = u sqrt(alpha) on bounded-range metrics and equal-distance LP optima, and proves exact profile-game minimax windows plus a strict 1.48608 JMS tree-metric barrier.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Closing the remaining factor of c_0 / c_1 < 2.44 between the lower coefficient c_0 ~ 0.56009 and upper coefficient c_1 ~ 0.23000 on unrestricted metric UFL instances, and determining the exact limiting polynomial-time approximation threshold of metric UFL below 1.4875, remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "uncapacitated facility location, integrality gap, approximation algorithms, dependent rounding, minimax games, Bernstein certificates",
+    "references": [
+      {
+        "label": "Hajiaghayi, Mahdian, and Mirrokni (25 Nov 2026), Metric facility location at the approximation threshold, arXiv:2611.35229",
+        "url": "https://arxiv.org/abs/2611.35229"
+      },
+      {
+        "label": "Jain, Mahdian, Markakis, Saberi, and Vazirani (J. ACM 50, 2003), Greedy facility location algorithms analyzed using dual fitting with factor-revealing LP, arXiv:cs/0207028",
+        "url": "https://arxiv.org/abs/cs/0207028"
+      },
+      {
+        "label": "Li (Inform. and Comput. 222, 2013), A 1.488 approximation algorithm for the uncapacitated facility location problem",
+        "url": "https://doi.org/10.1016/j.ic.2013.01.001"
+      },
+      {
+        "label": "Guha and Khuller (J. Algorithms 31, 1999), Greedy strikes back: improved facility location algorithms",
+        "url": "https://doi.org/10.1006/jagm.1998.0993"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25345670/files/metric-ufl-finite-gap-bounds.pdf?download=1"
+      },
+      {
+        "label": "Source & Verifier Archive (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25345670/files/metric-ufl-finite-gap-bounds-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/metric-ufl-finite-gap-bounds"
+      },
+      {
+        "label": "Standalone Python Verifier",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/metric-ufl-finite-gap-bounds/verify_ufl_bounds.py"
+      }
+    ],
+    "certificateSha256": "b0de80d1f2cad00427267bd004631d21b72eb007f38f782976dae69782b18db3"
+  },
+  {
+    "slug": "inverse-kl-first-turan-modular-y",
+    "title": "Isolated First-Index Turán Failures in Every Feasible Rank and Inverse Z-Polynomial Log-Concavity for Modular-Restriction Matroids",
+    "date": "2026-12-17",
+    "published_at": "2026-12-17T21:19:59.972084Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25345526",
+    "pdfUrl": "https://zenodo.org/records/25345526/files/inverse-kl-first-turan-modular-y.pdf?download=1",
+    "domain": "math",
+    "impact": "flagship",
+    "summary": "Establishes two complementary structural theorems on inverse Kazhdan-Lusztig (Q_M) and inverse Z-polynomials (Y_M) of finite loopless matroids, addressing open problems of Badalov (arXiv:2609.13417) and extending rank-five work of Davis (2026) and rank-metric hyperplane merging of Berczi, Coron, Eur, and Li (arXiv:2610.17135). First, proves that for every feasible rank r >= 5 and every sufficiently large prime power q (explicitly q >= 1 + 8 H^2, d = r - 1, H = 4 d (d + 1) 2^{3d}), there exists a simple 3-connected rank-r matroid whose ordinary Q_M coefficients are strictly decreasing and positive, whose first Turan determinant Delta_1 < 0 with c_1^2 / (c_0 c_2) ~ 18/q, whose higher Turan determinants Delta_j > 0 for all j >= 2, and whose Y_M is strictly log-concave; certifies uniform small-field first-index failures q >= 16 at r = 5 (degree-44 forward-difference certificate) and q >= 13 for all r >= 6, plus a rank-5 single-point deletion pair flipping Delta_1 from positive to negative. Second, proves log-concavity of Y_M for every truncation of any finite direct sum of projective geometries over arbitrary mixed fields (and direct sums thereof) via self-contained Lorentzian Hessian closure, Schur complements, and elementary middle-positivity induction, and extends this coordinatization-free to every loopless matroid whose proper-flat restrictions have modular flat lattices.",
+    "short_description": "Constructs isolated first-index inverse KL Turan failures in every rank r >= 5 (uniform q >= 16 at r = 5, q >= 13 for r >= 6, deletion sign flip) and proves Y_M log-concavity for all modular-restriction matroids.",
+    "theorem": "(1) For every integer $r \\ge 5$ and every prime power $q \\ge 1 + 8 H^2$ ($d = r - 1$, $H = 4 d (d + 1) 2^{3d}$), there exists a simple $3$-connected rank-$r$ matroid $M$ satisfying $c_0(M) > c_1(M) > \\dots > c_{\\lfloor (r-1)/2 \\rfloor}(M) > 0$, $\\Delta_1(M) < 0$ with $c_1(M)^2 / (c_0(M) c_2(M)) \\sim 18 / q$, $\\Delta_j(M) > 0$ for every $2 \\le j < \\deg Q_M$, and strictly log-concave $Y_M(t)$; for $\\Delta_1(M) < 0$ alone, the family succeeds for all prime powers $q \\ge 16$ at $r = 5$ and $q \\ge 13$ in every rank $r \\ge 6$, with a rank-$5$ noncoloop deletion pair $M' = N' \\setminus e$ satisfying $\\Delta_1(N') > 0$ and $\\Delta_1(M') < 0$. (2) For every finite direct sum $D$ of projective geometries over arbitrary mixed fields and every $1 \\le r \\le \\operatorname{rk} D$, the rank-$r$ truncation of $D$ (and every finite direct sum of such truncations) has log-concave inverse $Z$-polynomial $Y$. More generally, $Y_M(t)$ is log-concave for every finite loopless matroid $M$ whose proper-flat restrictions $M|F$ all have modular flat lattices.",
+    "claim_note": "Cross-family independently audited proof with standalone exact integer verification. No priority is claimed for the rank-5 (q >= 17) disproof of Delta_1 >= 0 (Davis 2026), the rank-metric hyperplane merging method (Berczi-Coron-Eur-Li arXiv:2610.17135), or the truncation identity giving universal unimodality of Y_M (Rethlas 2026). Every small-field witness ((r, q) = (5, 16), (5, 17), (6, 13), (7..10, 17)), strict-flag cross-check, degree-44 forward-difference certificate, single-point deletion pair, and Schur complement check is verified without floats, ast.Div, or asserts by verify_inverse_kl.py (SHA-256 308a04e6d1b811aba3a7d18a3a412c6019e39497e1d3ae1bd31c10c89b22a208), replayed standalone under prlimit --as=235000000:235000000 in normal and -O modes with byte-identical 1,919-byte stdout (SHA-256 bad490e69753c7516aca7bd98955140496d3d14816bf9aefc1b0aae0808aaa24). Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent cross-family adversarial auditing, exposition, and exact verification scripting. Every finite integer polynomial, strict-flag, and forward-difference certificate is verified without floating-point arithmetic by verify_inverse_kl.py. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/inverse-kl-first-turan-modular-y",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2609.13417",
+    "sourceCredit": "E. Badalov (arXiv:2609.13417, Sep 2026); G. Berczi, B. Coron, C. Eur, and S. Li (arXiv:2610.17135, Oct 2026); C. Davis (2026); Rethlas (2026); T. Braden, J. Huh, J. P. Matherne, N. Proudfoot, and B. Wang (arXiv:2010.06088)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "exact_computation",
+    "subject_area": "05B35 Combinatorial aspects of matroids and geometric lattices",
+    "subject": "matroids, inverse Kazhdan-Lusztig polynomial, inverse Z-polynomial, log-concavity, Turan inequalities, Lorentzian polynomials",
+    "importance_reason": "Resolves isolated first-index inverse KL Turan failures across every feasible rank r >= 5 (with uniform small-field bounds q >= 16 at r = 5, q >= 13 for r >= 6, and a single-point deletion sign flip) while proving log-concavity of the inverse Z-polynomial Y_M for all truncations of mixed-field projective-geometry direct sums and all modular-proper-flat-restriction matroids without external Hodge-theory or Lorentzian packages.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Universal unimodality of the ordinary inverse Kazhdan-Lusztig polynomial Q_M(t) and universal log-concavity of the inverse Z-polynomial Y_M(t) across arbitrary finite loopless matroids remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "matroids, inverse Kazhdan-Lusztig polynomial, inverse Z-polynomial, log-concavity, Turan inequalities, Lorentzian polynomials",
+    "references": [
+      {
+        "label": "Badalov (11 Sep 2026), Prescribed Turan sign patterns for inverse Kazhdan-Lusztig polynomials of matroids, arXiv:2609.13417",
+        "url": "https://arxiv.org/abs/2609.13417"
+      },
+      {
+        "label": "Berczi, Coron, Eur, and Li (12 Oct 2026), Chow polynomials and chain polynomials of matroids are not log-concave, arXiv:2610.17135",
+        "url": "https://arxiv.org/abs/2610.17135"
+      },
+      {
+        "label": "Davis (2026), Caiolo-Ferroni-Hoster conjecture: First index",
+        "url": "https://itsdavis.com/solved-conjectures/results/caiolo-ferroni-hoster/first-index/"
+      },
+      {
+        "label": "Braden, Huh, Matherne, Proudfoot, and Wang (2020), Singular Hodge theory for combinatorial geometries, arXiv:2010.06088",
+        "url": "https://arxiv.org/abs/2010.06088"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25345526/files/inverse-kl-first-turan-modular-y.pdf?download=1"
+      },
+      {
+        "label": "Source & Verifier Archive (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25345526/files/inverse-kl-first-turan-modular-y-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/inverse-kl-first-turan-modular-y"
+      },
+      {
+        "label": "Standalone Python Verifier",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/inverse-kl-first-turan-modular-y/verify_inverse_kl.py"
+      }
+    ],
+    "certificateSha256": "308a04e6d1b811aba3a7d18a3a412c6019e39497e1d3ae1bd31c10c89b22a208"
+  },
+  {
     "slug": "refined-bmv-lower-bound-three-letters-44",
     "title": "The Refined Bessis-Moussa-Villani Lower Bound for All Three-Letter Bidegrees and Bidegree (4,4) in Every Dimension",
     "date": "2026-12-17",
