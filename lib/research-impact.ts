@@ -128,6 +128,8 @@ export const MAJOR_SLUGS = new Set<string>([
   "pcsf-below-two-approximation",
   "cvrp-carp-mdcvrp-bounds",
   "reed-local-density-vu-coloring",
+  "crnt-planar-hilbert-limit-cycles",
+  "width2-shifted-cylindric-order-positivity",
 ]);
 
 /**

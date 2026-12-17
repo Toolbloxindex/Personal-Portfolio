@@ -33,6 +33,132 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "width2-shifted-cylindric-order-positivity",
+    "title": "Order Polynomial Positivity for Width-Two Posets, Shifted Skew Shapes, and Periodic Skew Diagrams",
+    "date": "2026-12-17",
+    "published_at": "2026-12-17T20:18:51Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25343714",
+    "pdfUrl": "https://zenodo.org/records/25343714/files/width2-shifted-cylindric-order-positivity.pdf?download=1",
+    "summary": "Completely resolves all three parts of Ferroni-Morales-Panova Conjecture 1.5 (Conjectures 7.1, 7.9, and 7.10): disproves width-two order-polynomial positivity with a 43-element Ehrhart-positive counterexample (c_1 = -3005753/608359048206) and an infinite family (with exact two-generator minimality at 43 and unrestricted exclusion through size 17), proves Conjecture 7.10 unconditionally for all shifted skew shapes with the sharp staircase bound c_1 >= 2^(L-1) B(L, L), and proves positivity for all ordinary periodic skew diagrams while exhibiting 8-cell (c_1 = -1/840) and 16-cell (c_1 = -1/3003) counterexamples separating alternative boundary conventions in Conjecture 7.9.",
+    "short_description": "Resolves Ferroni-Morales-Panova Conjecture 1.5: disproves width-two order-polynomial positivity at 43 elements, proves shifted skew positivity with a sharp staircase bound, and settles periodic skew diagrams.",
+    "theorem": "(1) Disproof of Conjecture 7.1 (Width-Two Posets): The 43-element width-two poset P_43 on chains a_1 < ... < a_21 and b_1 < ... < b_22 with generating cross-comparisons b_1 < a_16 and b_15 < a_17 satisfies c_1(P_43) = -3005753/608359048206 < 0, has strictly positive coefficients in degrees 2 through 43, and has a strictly Ehrhart-positive order polytope O(P_43). For all h >= 1000, the 2h-element two-generator family Q_h (b_1 < a_{h-2}, b_10 < a_{h-1}) satisfies c_1(Q_h) < 0, and O(Q_h) is strictly Ehrhart positive for all h >= 50000. Size 43 is minimal among all width-two posets with at most two generating cross-comparisons, and every unrestricted width-two poset of size at most 17 has a nonnegative order polynomial (unrestricted minimum in [18, 43]). (2) Proof of Conjecture 7.10 (Shifted Skew Shapes): Every shifted skew shape lambda/mu has n! Omega(P, t) nonnegative (strictly positive from its component count through n); every connected shape meeting the main diagonal with first outer part L satisfies the sharp bound c_1 >= 2^(L-1) B(L, L), with equality iff the trimmed shape is the full shifted staircase (L, L-1, ..., 1). (3) Resolution of Conjecture 7.9 (Periodic Skew Diagrams): Every ordinary periodic skew diagram has nonnegative n! Omega(P, t) (strictly positive from its component count through n), whereas weakening periodicity to FMP eq. (7.1) alone yields an 8-cell counterexample with c_1 = -1/840 (and a contiguous-column dual) and the displayed cell relation after FMP Figure 7 yields a 16-cell counterexample with c_1 = -1/3003.",
+    "claim_note": "Tri-family independently audited proof (three distinct AI families) with standalone exact integer verification. Every finite counterexample, exact interpolation, two-generator enumeration (11,652,893 states through size 42), unrestricted width-two check through size 17 (25,243,785 connected boards at sizes 15-17 plus ordinal sums), and 3,119 supplementary shape/derivative cross-checks is certified without floating-point arithmetic, ast.Div, or asserts by verify_order_positivity.py (SHA-256 4842c1429e4b5c58cb87ab2b2a8b6282a9897bca58d6e4c1aecef87d8eeaaab7), replayed standalone under prlimit --as=235000000:235000000 in normal and -O modes with byte-identical stdout (SHA-256 6515223c932f8394d49cd3f927bdcf1425ae954af9f6d2ac17e21847072c2976). Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, counterexample discovery, independent tri-family adversarial auditing, exposition, and exact verification scripting. Every finite check is verified without floating-point arithmetic by verify_order_positivity.py. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/width2-shifted-cylindric-order-positivity",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2503.16403",
+    "sourceCredit": "L. Ferroni, A. H. Morales, and G. Panova (arXiv:2503.16403v3, Conjectures 1.5, 7.1, 7.9, 7.10); I. M. Gessel and C. Krattenthaler (Trans. AMS 1997); R. P. Stanley (DCG 1986)",
+    "result_type": "exact_values",
+    "assurance": "exact_computation",
+    "subject_area": "06A07 Combinatorics of partially ordered sets",
+    "subject": "Order polynomials, Ehrhart positivity, width-two posets, shifted skew shapes, periodic skew diagrams, cylindric partitions, and nonintersecting lattice paths",
+    "importance_reason": "Completely resolves all three parts of Ferroni-Morales-Panova Conjecture 1.5 (arXiv:2503.16403v3): disproves width-two order-polynomial positivity at 43 elements and on an infinite Ehrhart-positive family, proves shifted skew positivity unconditionally with the sharp staircase lower bound c_1 >= 2^(L-1) B(L, L), and proves ordinary periodic skew positivity while cleanly separating the alternative boundary conventions of Conjecture 7.9 with explicit 8-cell and 16-cell counterexamples.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "Determining the globally smallest unrestricted width-two counterexample in the range [18, 42] (with three or more generating cross-comparisons) and settling Ehrhart positivity for all width-two order polytopes remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "order polynomial, Ehrhart positivity, width-two posets, shifted skew shapes, periodic skew diagrams, cylindric partitions, nonintersecting lattice paths",
+    "references": [
+      {
+        "label": "Ferroni, Morales, and Panova (arXiv:2503.16403v3, 2026), Skew shapes, Ehrhart positivity and beyond",
+        "url": "https://arxiv.org/abs/2503.16403"
+      },
+      {
+        "label": "Gessel and Krattenthaler (Trans. Amer. Math. Soc. 349, 1997), Cylindric partitions",
+        "url": "https://doi.org/10.1090/S0002-9947-97-01791-1"
+      },
+      {
+        "label": "Stanley (Discrete Comput. Geom. 1, 1986), Two poset polytopes",
+        "url": "https://doi.org/10.1007/BF02187680"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25343714/files/width2-shifted-cylindric-order-positivity.pdf?download=1"
+      },
+      {
+        "label": "Source & Verifier Archive (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25343714/files/width2-shifted-cylindric-order-positivity-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/width2-shifted-cylindric-order-positivity"
+      },
+      {
+        "label": "Standalone Python Verifier",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/width2-shifted-cylindric-order-positivity/verify_order_positivity.py"
+      }
+    ],
+    "certificateSha256": "4842c1429e4b5c58cb87ab2b2a8b6282a9897bca58d6e4c1aecef87d8eeaaab7"
+  },
+  {
+    "slug": "crnt-planar-hilbert-limit-cycles",
+    "title": "Certified Limit Cycles in Planar Chemical Reaction Networks: Three-Reaction Systems, Deficiency-One Quadrangles, and Trimolecular Oscillations",
+    "date": "2026-12-17",
+    "published_at": "2026-12-17T20:08:00Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25343422",
+    "pdfUrl": "https://zenodo.org/records/25343422/files/crnt-planar-hilbert-limit-cycles.pdf?download=1",
+    "summary": "Proves three certified limit-cycle theorems in planar chemical reaction networks plus a local quadratic two-focus obstruction: proves the Boros-Hofbauer four-limit-cycle conjecture (arXiv:2103.00972 Section 5.1) unconditionally via 512-bit outward-rounded Krawczyk contraction (and certifies 5- and 6-cycle unfoldings plus 5-reaction integer lifts), constructs a rank-two deficiency-one integer directed quadrangle with 5 nested limit cycles (4 small hyperbolic plus 1 outer cycle via global convex Lyapunov trapping), and establishes the first positive lower bound W^a(3) >= 1 in the Craciun-Erban chemical Hilbert hierarchy via an attracting reversible trimolecular ellipse alongside an independent complete-graph reversible certification of W(3) >= 10, M(3) >= 10, S(3) >= 10.",
+    "short_description": "Proves the Boros-Hofbauer 4-limit-cycle conjecture (plus 5/6-cycle unfoldings), constructs a 5-cycle deficiency-one integer quadrangle, and proves W^a(3) >= 1 for reversible trimolecular algebraic cycles.",
+    "theorem": "(1) Boros-Hofbauer Conjecture and Higher Unfoldings: In the three-reaction system x' = x^c y^p - x^a y^b, y' = K(-(d-1) - x^c y^p + d x^a y^b) with (c, p) = (0, -1), exact 512-bit Krawczyk contraction certifies a unique isolated regular order-4 weak focus with negative fourth focal quantity inside the Boros-Hofbauer domain, and an explicit rational witness admits a unique asymptotically stable positive equilibrium surrounded by four nested hyperbolic limit cycles (repelling, attracting, repelling, attracting). Two wider subfamilies (B5, B6) admit 5 and 6 nested hyperbolic cycles, with 5-reaction nonnegative integer lifts. (2) Directed Quadrangles: There exist a rank-2, deficiency-1 directed 4-cycle on four nonnegative integer complexes and strictly positive rational rates admitting at least 5 nested limit cycles around its unique positive equilibrium (4 small hyperbolic cycles plus 1 outer cycle via global Lyapunov trapping and analytic isolation, Q3), plus Q2 (4 small cycles, stable equilibrium) and Q2R (5 small hyperbolic cycles, real exponents). (3) Trimolecular Chemical Hilbert Numbers: In Craciun-Erban's hierarchy, W^a(3) >= 1 (via an explicit attracting hyperbolic ellipse realized on the 90-rate complete reversible trimolecular graph) and W(3) >= 10, M(3) >= 10, S(3) >= 10 (independent complete-graph certification with 6 + 4 hyperbolic cycles at two foci; crediting Ivan Besevic hexagon:2612.01130 for ten cycles and Dave Goel hexagon:2612.01344 for the adapted quadratic index obstruction).",
+    "claim_note": "Tri-family independently audited proof (three distinct AI families) with standalone exact interval verification. Every 512-bit Krawczyk contraction, high-precision witness enclosure, 90-rate complete reversible graph realization, rectangle divergence check, uniform annulus bound (geometric ratio 256*eps), and exact quadratic polynomial identity is certified without floating-point arithmetic, ast.Div, or asserts by verify_crnt_hilbert_4cycles.py (SHA-256 e11ea900f313451e1a1f1915686743a2559331d9192bb2ac8b13bd84f0adfa2f), replayed standalone under prlimit --as=235000000:235000000 in normal and -O modes with byte-identical stdout (SHA-256 66f6f773a033e578f1cc09f3d56b100e9ba7a6ab90a8c3946dd323603ac25acf). Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, interval-certificate design, independent tri-family adversarial auditing, exposition, and exact verification scripting. Every finite interval and rational check is verified without floating-point arithmetic by verify_crnt_hilbert_4cycles.py. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/crnt-planar-hilbert-limit-cycles",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2103.00972",
+    "sourceCredit": "B. Boros and J. Hofbauer (arXiv:2103.00972, Section 5.1); G. Craciun and R. Erban (arXiv:2406.05057v2, Definitions 1-5 and Tables 1-2); I. Besevic (hexagon:2612.01130); D. Goel (hexagon:2612.01344v1)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "exact_computation",
+    "subject_area": "34C07 Limit cycles of ordinary differential equations",
+    "subject": "Chemical reaction network theory, mass-action kinetics, planar limit cycles, chemical Hilbert numbers, deficiency-one networks, and interval arithmetic",
+    "importance_reason": "Unconditionally proves the Boros-Hofbauer four-limit-cycle conjecture (arXiv:2103.00972 Section 5.1) with 5- and 6-cycle extensions, proves the first certified positive lower bound W^a(3) >= 1 for algebraic limit cycles in weakly reversible trimolecular networks (resolving Table 2 of Craciun-Erban arXiv:2406.05057v2), constructs a rank-2 deficiency-1 nonnegative integer directed quadrangle with 5 nested limit cycles, and independently certifies 10 hyperbolic cycles on the 90-rate complete reversible trimolecular graph.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "Determining whether S(2) >= 4 (four limit cycles in a planar quadratic mass-action network), reducing the molecularity of five-cycle integer quadrangles, and finding sharp upper bounds on W^a(3) and W(3) remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "chemical reaction network theory, mass-action kinetics, limit cycles, Hilbert sixteenth problem, deficiency one, weakly reversible networks, algebraic limit cycles, interval arithmetic",
+    "references": [
+      {
+        "label": "Boros and Hofbauer (arXiv:2103.00972, 2021), Oscillations in planar deficiency-one mass-action systems",
+        "url": "https://arxiv.org/abs/2103.00972"
+      },
+      {
+        "label": "Craciun and Erban (arXiv:2406.05057v2, 2025), Planar chemical reaction systems with algebraic and non-algebraic limit cycles",
+        "url": "https://arxiv.org/abs/2406.05057"
+      },
+      {
+        "label": "Besevic (Hexagon 2612.01130, 2026), Ten certified limit cycles in a globally dissipative strictly reversible trimolecular mass-action CRN",
+        "url": "https://hexagonmath.org/pdf/2612.01130"
+      },
+      {
+        "label": "Goel (Hexagon 2612.01344v1, 2026), Three or more positive limit cycles in a planar quadratic mass-action system surround the same equilibrium",
+        "url": "https://hexagonmath.org/pdf/2612.01344v1"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25343422/files/crnt-planar-hilbert-limit-cycles.pdf?download=1"
+      },
+      {
+        "label": "Source & Verifier Archive (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25343422/files/crnt-planar-hilbert-limit-cycles-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/crnt-planar-hilbert-limit-cycles"
+      },
+      {
+        "label": "Standalone Python Verifier",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/crnt-planar-hilbert-limit-cycles/verify_crnt_hilbert_4cycles.py"
+      }
+    ],
+    "certificateSha256": "e11ea900f313451e1a1f1915686743a2559331d9192bb2ac8b13bd84f0adfa2f"
+  },
+  {
     "slug": "reed-local-density-vu-coloring",
     "title": "Priority Witnesses, Neighborhood Matchings, and Improved Bounds for Locally Sparse Coloring, Reed's Conjecture, and Vu's Conjecture",
     "date": "2026-12-16",
