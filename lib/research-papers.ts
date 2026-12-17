@@ -33,6 +33,73 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "two-qudit-stabilizer-purity-stability",
+    "title": "Sharp Stabilizer Purity, Quantitative Stability, and Odd-Prime Structural Bounds for Two Prime-Dimensional Qudits",
+    "date": "2026-12-17",
+    "published_at": "2026-12-17T21:57:59.009714Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25349492",
+    "pdfUrl": "https://zenodo.org/records/25349492/files/two-qudit-stabilizer-purity-stability.pdf?download=1",
+    "domain": "physics",
+    "impact": "flagship",
+    "summary": "Establishes four exact results on stabilizer purity Pi_2 and stabilizer Renyi entropy M_alpha of two prime-dimensional qudits for odd primes under the product Weyl-Heisenberg group (OQP E28; transparently crediting prior Dec 14, 2026 OQP E28 draft FatManLean / Nasser for the bare two-qutrit value 17/81 and orbit count, Xiang Zenodo 25008375 for 40613/200000, and Donahue / TruReturing / Peng for qualitative larger-prime notes). First, gives an independent zero-float exact integer degree-20 SOS identity across all 10,328 Clifford orbits (446 positive squares, exact finite Fourier verification) proving quantitative infidelity stability Pi_2(z) - 17/81 >= (1 - max |<psi, z>|^2)/(50000 * 10^8)^2, complete classification of the unique 233,280-ray unitary Clifford minimizing orbit, and sharp max M_alpha = log(9^alpha/(9^{alpha-1}+8))/(alpha-1) for all real alpha >= 2. Second, proves explicit uniform projective local-minimality radii and Hessian constants for all odd primes p >= 5 (t^2/1000 for p = 5, t <= 1/16; t^2/(10 d) for p >= 7, t <= 1/(8p)). Third, proves the sharp global variance lower bound d^2 Pi_2(z) >= 2d - 1 + V for all p >= 5 across the full conditional-stabilizer / cubic-phase family with arbitrary complex row weights. Fourth, proves at p = 5 that every minimizing conditional-stabilizer state and every minimizing flat fifth-root phase state with an arbitrary phase function reduces to degree at most 3 and falls into exactly 2 Clifford orbits (x^3 + xy^2, x^3 + xy^2 + y^3), plus 3 cubic Clifford orbits at p = 7.",
+    "short_description": "Independent zero-float degree-20 certificate and quantitative stability for two-qutrit magic (17/81, all alpha >= 2), explicit local and conditional-stabilizer bounds for all p >= 5, and exact p = 5 classification.",
+    "theorem": "For odd primes $p$ and $d = p^2$ under the product Weyl-Heisenberg group: (1) At $p = 3$, $\\min \\Pi_2 = 17/81$ ($\\max M_2 = \\log(81/17)$), the global minimizing set $\\mathcal{E}$ is a single unitary Clifford orbit of $233{,}280$ rays (representative $\\frac{1}{3}\\exp(\\frac{2\\pi i}{9}(x^3 - 3xy^2))$), every unit vector satisfies $\\Pi_2(z) - 17/81 \\ge (1 - \\max_{\\psi \\in \\mathcal{E}}|\\langle\\psi, z\\rangle|^2)/(50000 \\cdot 10^8)^2$, and for every real $\\alpha \\ge 2$, $\\max M_\\alpha = (\\alpha - 1)^{-1}\\log(9^\\alpha/(9^{\\alpha-1} + 8))$ with the identical maximizers $\\mathcal{E}$. (2) For every odd prime $p \\ge 5$ and nonsquare $\\nu \\in \\mathbb{F}_p^\\times$, $\\phi_\\nu(x, y) = p^{-1}\\omega^{x^3 + 3\\nu x y^2}$ attains $(2d - 1)/d^2$ ($49/625$ at $p = 5$, $97/2401$ at $p = 7$) and is a strict projective local minimum satisfying $\\Pi_2(z) - (2d - 1)/d^2 \\ge t^2/1000$ ($p = 5, t \\le 1/16$) and $\\ge t^2/(10d)$ ($p \\ge 7, t \\le 1/(8p)$) for $z = (\\phi_\\nu + h)/\\sqrt{1 + t^2}$, $h \\perp \\phi_\\nu$, $\\|h\\| = t$. (3) For every $p \\ge 5$, every state $z(x, y) = p^{-1}g(x)\\omega^{\\kappa y^3 + A(x)y^2 + B(x)y}$ with $\\mathbb{E}|g|^2 = 1$ and $V = \\operatorname{Var}(|g|^2)$ satisfies $d^2 \\Pi_2(z) \\ge 2d - 1 + V$. (4) At $p = 5$, the states attaining $49/625$ in the conditional-stabilizer family and across all completely arbitrary flat fifth-root phases $\\omega^{f(x,y)}/5$ ($f: \\mathbb{F}_5^2 \\to \\mathbb{F}_5$) form exactly $2$ Clifford orbits ($x^3 + xy^2$, $x^3 + xy^2 + y^3$), and at $p = 7$ degree-$\\le 3$ phases form $3$ Clifford orbits ($c x^3 + xy^2$, $c = 1, 2, 4$).",
+    "claim_note": "Cross-family independently audited proof with standalone exact-integer verification. No priority is claimed for the bare two-qutrit value 17/81, bare orbit count 233,280 (separately claimed Dec 14, 2026 in OQP E28 draft FatManLean / Nasser 2026), or qualitative cubic-phase local optimality (Donahue / TruReturing / Peng). The self-contained contributions are the independent zero-float degree-20 integer SOS identity with equality-forcing terms and exact finite Fourier check, quantitative infidelity stability and all-orders alpha >= 2 theorem at p = 3, explicit uniform local-minimum stability radii/constants and global conditional-stabilizer variance bound for all p >= 5, and complete exact flat-phase and conditional-stabilizer equality classifications at p = 5 and p = 7. Replayed standalone under prlimit --as=235000000:235000000 in normal and -O modes via verify_qudit_magic.py (SHA-256 f5ac0035de685979f3473740b0e5769e7b2136f66960d56dd196348e75953b5e; byte-identical 847-byte stdout digest f5376efdcb90617f6dbc654e0b2d6821623d98316bbcc714b6cf3b1878a689a1; 0 floats/Div/assert). Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent cross-family adversarial auditing, exposition, and exact verification scripting. Every finite integer polynomial identity, Fourier contraction, orbit enumeration, and degree-reduction classification is verified without floating-point arithmetic by verify_qudit_magic.py. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/two-qudit-stabilizer-purity-stability",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2607.07197",
+    "sourceCredit": "M. Knipfer, A. Roman, K. Matcheva, and K. T. Matchev (arXiv:2607.07197, Jul 2026); C. Xiang (Zenodo 25008375, Dec 2026); Open Quantum Problems E28 (FatManLean Dec 14, 2026 draft / J. Nasser 2026); G. Cuffaro and C. A. Fuchs (arXiv:2412.21083); Z. Ye (Zenodo 24565157, 24566133)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "exact_computation",
+    "subject_area": "81P45 Quantum information, communication, networks",
+    "subject": "stabilizer Renyi entropy, nonstabilizerness, quantum magic, two qutrits, Weyl-Heisenberg group, sum-of-squares certificate, Clifford orbit classification",
+    "importance_reason": "Delivers an independent zero-float degree-20 exact integer SOS certificate, quantitative infidelity stability, and all-orders alpha >= 2 theorem for two-qutrit stabilizer magic (17/81), explicit uniform projective local-minimality and global conditional-stabilizer variance bounds for all odd primes p >= 5, and complete exact classification of arbitrary flat fifth-root minimizing phases at p = 5.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Determining the unrestricted global minimum of Pi_2 for two prime-dimensional qudits at p >= 5 (beginning with 49/625 at p = 5) and establishing a universal strict improvement over the SIC floor 2/(p^2 + 1) across all odd primes remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "stabilizer Renyi entropy, nonstabilizerness, quantum magic, two qutrits, Weyl-Heisenberg group, sum-of-squares certificate, Clifford orbit classification",
+    "references": [
+      {
+        "label": "Knipfer, Roman, Matcheva, and Matchev (8 Jul 2026), Analytical landscape of maximal magic for two-qutrit states and beyond, arXiv:2607.07197",
+        "url": "https://arxiv.org/abs/2607.07197"
+      },
+      {
+        "label": "Xiang (9 Dec 2026), Exact sum-of-squares bounds for two-qutrit stabilizer purity, Zenodo 25008375",
+        "url": "https://doi.org/10.5281/zenodo.25008375"
+      },
+      {
+        "label": "Open Quantum Problems E28: Maximal stabilizer Renyi entropy without a Weyl-Heisenberg SIC",
+        "url": "https://openquantumproblems.com/p/E28"
+      },
+      {
+        "label": "Cuffaro and Fuchs (2024), Quantum states with maximal magic, arXiv:2412.21083",
+        "url": "https://arxiv.org/abs/2412.21083"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25349492/files/two-qudit-stabilizer-purity-stability.pdf?download=1"
+      },
+      {
+        "label": "Source & Verifier Archive (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25349492/files/two-qudit-stabilizer-purity-stability-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/two-qudit-stabilizer-purity-stability"
+      },
+      {
+        "label": "Standalone Python Verifier",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/two-qudit-stabilizer-purity-stability/verify_qudit_magic.py"
+      }
+    ],
+    "certificateSha256": "f5ac0035de685979f3473740b0e5769e7b2136f66960d56dd196348e75953b5e"
+  },
+  {
     "slug": "metric-ufl-finite-gap-bounds",
     "title": "Sharp Second-Order Integrality-Gap Bounds for Metric Facility Location, Optimal Range Sampling, and Profile-Game Obstructions",
     "date": "2026-12-17",

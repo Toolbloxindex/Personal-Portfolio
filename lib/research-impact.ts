@@ -260,6 +260,7 @@ export const FLAGSHIP_SLUGS = new Set<string>([
   "ocec-reset-clocks-online-allocation",
   "inverse-kl-first-turan-modular-y",
   "metric-ufl-finite-gap-bounds",
+  "two-qudit-stabilizer-purity-stability",
 ]);
 
 /** Clean focused single-paper specialist conjectures kept in Standard. */
@@ -425,6 +426,7 @@ export const PHYSICS_SLUGS = new Set<string>([
   "serrano-ensastiga-martin",
   "refined-bmv-lower-bound-three-letters-44",
   "transposition-diamond-norm-133-200",
+  "two-qudit-stabilizer-purity-stability",
 ]);
 
 export const BIOLOGY_SLUGS = new Set<string>([
