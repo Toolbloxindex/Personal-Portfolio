@@ -132,6 +132,8 @@ export const MAJOR_SLUGS = new Set<string>([
   "width2-shifted-cylindric-order-positivity",
   "refined-bmv-lower-bound-three-letters-44",
   "transposition-diamond-norm-133-200",
+  "multibit-courtade-kumar-bounds",
+  "gmas-complex-balanced-stability",
 ]);
 
 /**
@@ -373,6 +375,7 @@ export const LEAN4_VERIFIED_SLUGS = new Set<string>([
   "constantinescu-elkind-scg-laminar-tilings",
   "sendov-critical-gap-world-record",
   "christandl-ppt2-d4-clifford",
+  "refined-bmv-lower-bound-three-letters-44",
 ]);
 
 /** Results independently audited across all three model families (OpenAI + Google + Anthropic). */
@@ -445,6 +448,7 @@ export const BIOLOGY_SLUGS = new Set<string>([
   "ahmed-shiu-directed-cycle-singular-locus",
   "crawford-kahrl-gedeon-genetic-network-distinguishability",
   "phylogenetic-arity-stability",
+  "gmas-complex-balanced-stability",
 ]);
 
 export const CS_SLUGS = new Set<string>([
@@ -476,6 +480,7 @@ export const CS_SLUGS = new Set<string>([
   "chen-zwicker-ef1-unbounded",
   "pernice-deletion-channel-symmetry",
   "metric-ufl-finite-gap-bounds",
+  "multibit-courtade-kumar-bounds",
 ]);
 
 export type ImpactClassifiable = {

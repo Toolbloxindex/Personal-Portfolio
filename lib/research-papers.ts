@@ -33,6 +33,136 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "gmas-complex-balanced-stability",
+    "title": "Structural Linear and Global Stability of Complex-Balanced Equilibria in Generalized Mass-Action Systems",
+    "date": "2026-12-17",
+    "published_at": "2026-12-17T23:01:33.565505Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25361541",
+    "pdfUrl": "https://zenodo.org/records/25361541/files/gmas-complex-balanced-stability.pdf?download=1",
+    "domain": "biology",
+    "impact": "major",
+    "summary": "Establishes four structural theorems resolving the linear stability frontier for arbitrary rank-2 generalized mass-action systems (GMAS), the sign-symmetry barrier in rank-3 GMAS, and the gap between universal diagonal stability and global asymptotic stability in planar deficiency-zero GMAS (building directly on Boros-Muller-Regensburger 2020 and Muller-Regensburger, SIAM J. Appl. Dyn. Syst. 23(1):325-350, 2024). First, proves a general Caratheodory pairwise conic reduction theorem for 2x2 P_0-matrices, yielding an exact, finite characterization of all-rates linear stability of complex-balanced equilibria (CBE) for every weakly reversible rank-2 GMAS of arbitrary species count n >= 2 and arbitrary deficiency delta >= 0 without sign-symmetry, together with an explicit 4-complex, 5-reaction, delta = delta_tilde = 1 planar saddle counterexample (det(-J) = -32 < 0 from two strict P-matrix cycles). Second, proves matrix-tree collapse for rank-2 delta = 0, a comonotone cut-crossing identity across all directed cycles, and via a 12-gon oriented-matroid arc proof proves that Muller-Regensburger Proposition 14 on 3-complex planar networks is logically equivalent to triangle-orientation agreement plus species-wise comparable comonotonicity, yielding a strict four-level hierarchy. Third, derives an exact rank-3 Routh-Hurwitz feedback-cycle decomposition certifying all-rates stability without sign-symmetry in arbitrary dimension n >= 3 (including an R^4 conserved cascade), and constructs an explicit 3-component, 6-complex, delta = delta_tilde = 0 polynomial GMAS satisfying Proposition 14 on all 26 nonzero open orthants that undergoes a supercritical Hopf bifurcation at gamma = 2 with exact first Lyapunov coefficient l_1 = -sqrt(3)/7 < 0 (transversality +1/2), proving sign-symmetry in Muller-Regensburger Theorem 15 cannot be dropped. Fourth, proves monomial Dulac exclusion of periodic orbits for all universally linearly stable 2-component planar S-systems, contrasted with a 3-complex, 3-reaction, delta = delta_tilde = 0 planar GMAS whose unique CBE is universally diagonally stable (-J a P-matrix for all k > 0) yet encircled by a hyperbolic unstable limit cycle via subcritical Hopf bifurcation with exact first Lyapunov coefficient l_1(0) = +sqrt(2)/24 > 0 (transversality -1, canonical radius 2 sqrt(eps) + O(eps)).",
+    "short_description": "Resolves rank-2 GMAS linear stability without sign-symmetry, characterizes Proposition 14 in 2D, exhibits a 3D Hopf bifurcation inside Proposition 14, and disproves planar global stability under diagonal stability.",
+    "theorem": "For weakly reversible generalized mass-action systems (GMAS): (1) In arbitrary rank-2 networks ($\\dim S = 2$, arbitrary $n \\ge 2$, arbitrary $\\delta \\ge 0$), all-rates linear stability of every positive CBE is equivalent to elementary-cycle diagonal nonnegativity, pairwise $2$-minor copositivity $Q^{(ij)}_{C,C'} \\ge 0$ or $(Q^{(ij)}_{C,C'})^2 \\le Q^{(ij)}_{C,C} Q^{(ij)}_{C',C'}$, and $\\ker(Q_{\\mathrm{tot}}) \\cap \\mathbb{R}_{>0}^{\\mathcal{C}(G)} = \\varnothing$, with an explicit $\\delta = \\tilde{\\delta} = 1$, $4$-complex saddle counterexample ($\\det(-J) = -32 < 0$). (2) For rank-2 $\\delta = 0$, matrix-tree collapse and comonotone cut-crossing yield an exact $12$-gon equivalence on $3$-complex planar networks between M\\\"uller--Regensburger Proposition~14 (over all $8$ nonzero open orthants) and $\\det(Y I_{\\mathcal{E}})\\det(\\tilde{Y} I_{\\mathcal{E}}) > 0$ plus species-wise comparable comonotonicity. (3) In rank $3$, an exact Routh--Hurwitz feedback-cycle decomposition certifies $D$-stability without sign-symmetry for all $n \\ge 3$, while the $3$-component $\\delta = \\tilde{\\delta} = 0$ polynomial GMAS $\\dot{x}_1 = k_1 x_1 x_2^\\gamma - k_2 x_1^2$, $\\dot{x}_2 = k_3 x_2 x_3^\\gamma - k_4 x_2^2$, $\\dot{x}_3 = k_5 x_3 - k_6 x_1^\\gamma x_3^2$ satisfies Proposition~14 on all $26$ nonzero open orthants for all $\\gamma > 0$ yet undergoes a supercritical Hopf bifurcation at $\\gamma = 2$ with $\\ell_1 = -\\sqrt{3}/7 < 0$ (unstable eigenvalues $+1 \\pm 2\\sqrt{3}\\,i$ at $\\gamma = 4$). (4) Monomial Dulac multipliers rule out periodic orbits for universally linearly stable planar S-systems, whereas $0 \\to X + 2Y \\to 2X + Y \\to 0$ with $\\tilde{Y}(\\varepsilon) = ((1, 3-\\varepsilon, 2); (3, 5+\\varepsilon, 1))$ has a universally diagonally stable unique CBE for all $\\varepsilon \\in (0, 2)$ and $k \\in \\mathbb{R}_{>0}^3$, yet undergoes a subcritical Hopf bifurcation at $\\varepsilon = 0$ with $\\ell_1(0) = +\\sqrt{2}/24 > 0$, creating a hyperbolic unstable limit cycle of canonical radius $2\\sqrt{\\varepsilon} + O(\\varepsilon)$.",
+    "claim_note": "Cross-family independently audited proof (blind referee audit across a separate AI family) with standalone exact rational-arithmetic verification. Every finite algebraic check, cycle enumeration, 760-triangle orthant equivalence sweep, symbolic 9-variable Routh-Hurwitz identity, direct characteristic polynomial factorization, transversality derivative, and exact Q(zeta) and Q(sqrt(2)) Hopf Lyapunov coefficient is verified without floats, ast.Div, or asserts by verify_gmas_stability.py (SHA-256 e39aa0191b59fb4252c6075847f70ef8e33c5218137e511977d0072008b49665), replayed standalone under prlimit --as=235000000:235000000 in normal and -O modes with byte-identical stdout (SHA-256 05d5b708a994dd3f5fee5ab64e9920c0c48d704cc1f32a60851d17012e92c236). Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, blind cross-family adversarial auditing, exposition, and exact verification scripting. All seven finite verification suites are checked without floating-point arithmetic by verify_gmas_stability.py. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/gmas-complex-balanced-stability",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2212.11039",
+    "sourceCredit": "S. Muller and G. Regensburger (SIAM J. Appl. Dyn. Syst. 23(1):325-350, 2024; arXiv:2212.11039); B. Boros, S. Muller, and G. Regensburger (Math. Biosci. Eng. 17(1):442-459, 2020); S. Muller, E. Feliu, G. Regensburger, C. Conradi, A. Shiu, and A. Dickenstein (Found. Comput. Math. 16:69-97, 2016); B. E. Cain (Linear Algebra Appl. 30, 1980)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "exact_computation",
+    "subject_area": "92C42 Systems biology, networks",
+    "subject": "generalized mass-action systems, complex-balanced equilibria, chemical reaction network theory, P-matrices, D-stability, Hopf bifurcation, Bendixson-Dulac theorem",
+    "importance_reason": "Resolves all-rates linear stability for arbitrary rank-2 generalized mass-action systems (eliminating sign-symmetry via a Caratheodory pairwise conic reduction), gives the exact oriented-matroid equivalence of Muller-Regensburger Proposition 14 in 2D, proves sign-symmetry cannot be dropped in rank 3 via an exact supercritical Hopf bifurcation (-sqrt(3)/7) inside Proposition 14, and disproves global asymptotic stability under universal planar diagonal stability via a subcritical Hopf unstable limit cycle (+sqrt(2)/24).",
+    "scope": "full",
+    "status_before": "open_problem",
+    "remainsOpen": "Whether Muller and Regensburger's Proposition 14 itself rules out periodic orbits in planar deficiency-zero GMAS (as opposed to universal diagonal stability alone, which fails by Theorem 4(b)), and exact finite decision criteria for all-rates linear stability in rank >= 4 with positive deficiency remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "generalized mass-action systems, complex-balanced equilibria, chemical reaction network theory, P-matrices, D-stability, Hopf bifurcation, Bendixson-Dulac theorem",
+    "references": [
+      {
+        "label": "Muller and Regensburger (SIAM J. Appl. Dyn. Syst. 23, 2024), Sufficient conditions for linear stability of complex-balanced equilibria in generalized mass-action systems, arXiv:2212.11039",
+        "url": "https://arxiv.org/abs/2212.11039"
+      },
+      {
+        "label": "Boros, Muller, and Regensburger (Math. Biosci. Eng. 17, 2020), Complex-balanced equilibria of generalized mass-action systems: Necessary conditions for linear stability",
+        "url": "https://doi.org/10.3934/mbe.2020024"
+      },
+      {
+        "label": "Muller, Feliu, Regensburger, Conradi, Shiu, and Dickenstein (Found. Comput. Math. 16, 2016), Sign conditions for injectivity of generalized polynomial maps",
+        "url": "https://doi.org/10.1007/s10208-014-9239-3"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25361541/files/gmas-complex-balanced-stability.pdf?download=1"
+      },
+      {
+        "label": "Source & Verifier Archive (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25361541/files/gmas-complex-balanced-stability-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/gmas-complex-balanced-stability"
+      },
+      {
+        "label": "Standalone Python Verifier",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/gmas-complex-balanced-stability/verify_gmas_stability.py"
+      }
+    ],
+    "certificateSha256": "e39aa0191b59fb4252c6075847f70ef8e33c5218137e511977d0072008b49665"
+  },
+  {
+    "slug": "multibit-courtade-kumar-bounds",
+    "title": "Four-Bit Quantization at High Noise and Fixed-Size Quantization at Low Noise",
+    "date": "2026-12-17",
+    "published_at": "2026-12-17T22:56:38.286752Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25361397",
+    "pdfUrl": "https://zenodo.org/records/25361397/files/multibit-courtade-kumar-bounds.pdf?download=1",
+    "domain": "cs",
+    "impact": "major",
+    "summary": "Establishes five theorems on the multibit Courtade-Kumar quantization problem over the binary symmetric channel without assuming balanced cells or full label usage (transparently crediting Chen et al. arXiv:2609.24931 and Mahdavifar-Beirami arXiv:2609.26444 for k = 1 and k >= 8 counterexamples, S. Dasari Nov 2026 for k = 7 counterexamples, Fang-Huang arXiv:2610.40486 and K. Henry Zenodo 25112641 for fixed-density level-one bounds, G. Mergen Dec 14, 2026 for k = 2, 3 high-noise, A. Colle for k = 2 chi-squared, and A. Mulgund arXiv:2607.14087 for smoothed Gaussian comparison). First, via an exact integer-certified trigonometric majorant on 23 parameter boxes (11 intervals, 12 rectangles, 505 frequency intervals) and a concentrated-moment rigidity estimate, proves the universal single-cell level-one Fourier inequality W_1(1_A) <= (12/5) a^2 + a/10 with quantitative stability (Delta < 1/20000 => Pr(A triangle B) <= 1/2000) and equality only at codimension-four subcubes, giving B(Q) <= 4 for all 16-label quantizers. Second, proves the sharp Shannon mutual information bound I(Q(X); Y) <= k C(p) for 2 <= k <= 4, all n >= k, and 0 <= rho <= 1/400 with exact subcube-tiling rigidity. Third, via clipped entropy dissipation, two-scale Fourier approximation, and a two-block rare-slice lower bound, proves I(Q(X); Y) <= k C(p) for EVERY fixed integer k >= 2 and EVERY dimension n >= k on an explicit dimension-independent low-noise interval 0 <= p <= 2^{-4P} with exact subcube-tiling rigidity. Fourth, proves that no measurable Gaussian partition into 32, 64, or 128 cells reaches the level-one benchmark (B < 47/10, 29/5, 349/50), implying via Lindeberg replacement that any five-, six-, or seven-bit Boolean counterexample to B(Q) <= k must have a coordinate influence above 2^{-60}. Fifth, proves sharp chi-squared information bounds 1 + I_{chi^2}(Q(X); Y) <= (1 + rho^2)^k for k = 3, 4 at rho <= 1/128 and for every fixed k >= 3 at low noise, and gives an exact radical series proving the proposed scalar one-step recursion strictly overshoots W_1 already at density 1/4.",
+    "short_description": "Proves 4-bit high-noise Courtade-Kumar (rho <= 1/400), dimension-independent low-noise optimality for every fixed k >= 2, Gaussian and diffuse-Boolean obstructions for k = 5, 6, 7, and chi-squared bounds.",
+    "theorem": "For uniform $X \\in \\{-1,1\\}^n$, noisy output $Y$ from independent flips of probability $p \\in [0, 1/2]$ ($\\rho = 1 - 2p$), and any deterministic quantizer $Q$ with at most $2^k$ labels: (1) Every nonempty set $A$ of mass $a = \\Pr(A)$ satisfies $W_1(\\mathbf{1}_A) \\le \\frac{12}{5}a^2 + \\frac{a}{10}$ with equality iff $A$ is a codimension-four subcube and quantitative stability $\\Delta < 1/20000 \\implies \\Pr(A \\triangle B) \\le 1/2000$, yielding $B(Q) \\le 4$ for all $16$-label quantizers. (2) For $2 \\le k \\le 4$, $n \\ge k$, and $0 \\le \\rho \\le 1/400$, $I(Q(X); Y) \\le k C(p)$, with equality for $\\rho > 0$ iff $Q$ partitions $\\{-1,1\\}^n$ into $2^k$ codimension-$k$ subcubes. (3) For every fixed integer $k \\ge 2$, every $n \\ge k$, and $0 \\le p \\le 2^{-4P}$ ($R = 2^{32768 k}$, $N = 2^{8R^2}$, $P = 2^{8N^4}$), $I(Q(X); Y) \\le k C(p)$ with the same equality characterization for $p > 0$. (4) Every measurable Gaussian partition into at most $2^k$ cells satisfies $B < b_k$ ($b_5 = 47/10$, $b_6 = 29/5$, $b_7 = 349/50$), and any Boolean quantizer with $\\max_j \\Pr(Q(X) \\ne Q(X^{(j)})) \\le 2^{-60}$ satisfies $B(Q) < b_k + 1/100 < k$. (5) $1 + I_{\\chi^2}(Q(X); Y) \\le (1 + \\rho^2)^k$ holds for $k \\in \\{3, 4\\}$, $0 \\le \\rho \\le 1/128$ and for every fixed $k \\ge 3$ on a dimension-independent low-noise interval $0 \\le p \\le p_*(k)$, while the scalar one-step recursion strictly overshoots $W_1$ at every dyadic density $2^{-k}$ ($k \\ge 2$).",
+    "claim_note": "Cross-family independently audited proof with standalone exact integer-arithmetic verification. Transparently credits prior late-2026 results for k = 1 and k >= 8 (Chen et al. arXiv:2609.24931; Mahdavifar-Beirami arXiv:2609.26444), k = 7 counterexamples (S. Dasari Nov 2026), fixed-density level-one bounds (Fang-Huang arXiv:2610.40486; K. Henry Zenodo 25112641), k = 2, 3 high-noise (G. Mergen Dec 14, 2026), k = 2 chi-squared (A. Colle), and Gaussian comparison (A. Mulgund arXiv:2607.14087). Delivers the first 4-bit high-noise proof (and > 10x wider 3-bit range), the first dimension-independent low-noise proof for every fixed k >= 2, the Gaussian and diffuse-Boolean obstructions for k = 5, 6, 7, high- and low-noise chi-squared theorems, and the exact radical-series obstruction for the one-step recursion. Every finite certificate, scalar inequality, and Gaussian integral bound is verified without floats, ast.Div, or asserts by verify_multibit_ck.py (SHA-256 7e92866e79ec089344660562b7bf903f658d28a90d7bb817ae8fb5294bc4a548), replayed standalone under prlimit --as=235000000:235000000 in normal and -O modes with byte-identical 317-byte stdout (SHA-256 e9b860588d2b6c34d185bd9528c66d521cf0fc04c40fddae9fa972f796362781). Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent cross-family adversarial auditing, exposition, and exact verification scripting. All finite trigonometric, interval-enclosure, Gaussian-integral, and scalar rational checks are verified without floating-point arithmetic by verify_multibit_ck.py. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/multibit-courtade-kumar-bounds",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2609.26444",
+    "sourceCredit": "H. Mahdavifar and A. Beirami (arXiv:2609.26444, Sep 2026); Z. Chen et al. (arXiv:2609.24931, Sep 2026); S. Dasari (Research Square 10.21203/rs.3.rs-11585538/v1, Nov 2026); Y. Fang and H. Huang (arXiv:2610.40486); K. Henry (Zenodo 25112641); G. Mergen (Dec 14, 2026); A. Colle (2026); A. Mulgund (arXiv:2607.14087); L. Yu (arXiv:2504.02593)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "exact_computation",
+    "subject_area": "94A17 Measures of information, entropy",
+    "subject": "Courtade-Kumar conjecture, multibit quantization, binary symmetric channel, level-one Fourier inequality, entropy dissipation, Gaussian comparison, chi-squared mutual information",
+    "importance_reason": "Proves the four-bit high-noise Courtade-Kumar conjecture (rho <= 1/400) via an exact integer-certified affine level-one envelope, resolves the low-noise regime unconditionally and dimension-independently for every fixed k >= 2, rules out all Gaussian and diffuse-Boolean counterexamples for k = 5, 6, 7, and establishes sharp chi-squared information bounds near both noise endpoints.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Determining whether I(Q(X); Y) <= k C(p) holds across all noise levels for k in {2, 3, 4} and deciding whether unrestricted Boolean counterexamples exist for k = 5 or k = 6 remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "Courtade-Kumar conjecture, multibit quantization, binary symmetric channel, level-one Fourier inequality, entropy dissipation, Gaussian comparison, chi-squared mutual information",
+    "references": [
+      {
+        "label": "Mahdavifar and Beirami (2026), The most informative bit and beyond: A proof of the Courtade-Kumar conjecture and multibit extensions, arXiv:2609.26444",
+        "url": "https://arxiv.org/abs/2609.26444"
+      },
+      {
+        "label": "Chen et al. (2026), A proof of the most informative Boolean function conjecture, arXiv:2609.24931",
+        "url": "https://arxiv.org/abs/2609.24931"
+      },
+      {
+        "label": "Dasari (Nov 2026), Seven-bit counterexamples to the multibit Courtade-Kumar conjecture, Research Square",
+        "url": "https://doi.org/10.21203/rs.3.rs-11585538/v1"
+      },
+      {
+        "label": "Mulgund (2026), Stochastic domination of Gaussian maxima: A resolution of the weak simplex conjecture, arXiv:2607.14087",
+        "url": "https://arxiv.org/abs/2607.14087"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25361397/files/multibit-courtade-kumar-bounds.pdf?download=1"
+      },
+      {
+        "label": "Source & Verifier Archive (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25361397/files/multibit-courtade-kumar-bounds-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/multibit-courtade-kumar-bounds"
+      },
+      {
+        "label": "Standalone Python Verifier",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/multibit-courtade-kumar-bounds/verify_multibit_ck.py"
+      }
+    ],
+    "certificateSha256": "7e92866e79ec089344660562b7bf903f658d28a90d7bb817ae8fb5294bc4a548"
+  },
+  {
     "slug": "two-qudit-stabilizer-purity-stability",
     "title": "Sharp Stabilizer Purity, Quantitative Stability, and Odd-Prime Structural Bounds for Two Prime-Dimensional Qudits",
     "date": "2026-12-17",
@@ -237,31 +367,32 @@ const papers: ResearchPaper[] = [
     "slug": "refined-bmv-lower-bound-three-letters-44",
     "title": "The Refined Bessis-Moussa-Villani Lower Bound for All Three-Letter Bidegrees and Bidegree (4,4) in Every Dimension",
     "date": "2026-12-17",
-    "published_at": "2026-12-17T20:39:23.471325Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25344301",
-    "pdfUrl": "https://zenodo.org/records/25344301/files/refined-bmv-lower-bound-three-letters-44.pdf?download=1",
+    "published_at": "2026-12-17T23:03:37.471864Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25361586",
+    "previousDoi": "10.5281/zenodo.25344301",
+    "pdfUrl": "https://zenodo.org/records/25361586/files/refined-bmv-lower-bound-three-letters-44.pdf?download=1",
     "domain": "physics",
     "impact": "major",
-    "summary": "Proves the lower bound of the refined Bessis-Moussa-Villani conjecture (IQOQI Open Quantum Problem 40), its stronger matrix trace inequality A_{n,m}(A, B) >= Tr((A^{n/m} B)^m), and the complete equality characterization (AB = BA for m >= 2; alpha beta = beta alpha in the exponential form) in EVERY finite complex dimension d >= 1 whenever min(n, m) <= 3 or (n, m) = (4, 4). Covers every positive bidegree of total degree at most 8 and resolves all open three-letter and (4, 4) cases highlighted by Hagele (arXiv:2611.00129v1 Remark 7(ii)-(iii)). Also establishes as an automatic corollary that A_{4,4}(A, B) >= Tr((AB)^4) holds for positive semidefinite A and arbitrary Hermitian B. Bypasses triangle-pairing edge-sharing obstructions via positive semidefinite kernel decompositions: a three-line Cauchy kernel at (3, 3), an explicit 5x5 positive definite Gram kernel at (4, 4) (leading principal minors [6, 23, 204, 364, 264]), and an anchor-separated divided-difference splitting for all n >= 4 certified by a repeated kernel integration rule and an exact degree-12 Taylor chart certificate.",
-    "short_description": "Proves the refined BMV lower bound (IQOQI Open Quantum Problem 40), its matrix trace form, and complete equality characterization in every dimension for all min(n, m) <= 3 and (4, 4).",
+    "summary": "Proves the lower bound of the refined Bessis-Moussa-Villani conjecture (IQOQI Open Quantum Problem 40), its stronger matrix trace inequality A_{n,m}(A, B) >= Tr((A^{n/m} B)^m), and the complete equality characterization (AB = BA for m >= 2; alpha beta = beta alpha in the exponential form) in EVERY finite complex dimension d >= 1 whenever min(n, m) <= 3 or (n, m) = (4, 4), now completely formalized end to end in Lean 4 (12,158 lines across 12 modules, 0 sorry, 0 warnings under -DwarningAsError=true, standard axioms [propext, Classical.choice, Quot.sound] only). Covers every positive bidegree of total degree at most 8 and resolves all open three-letter and (4, 4) cases highlighted by Hagele (arXiv:2611.00129v1 Remark 7(ii)-(iii)). Also establishes as an automatic corollary that A_{4,4}(A, B) >= Tr((AB)^4) holds for positive semidefinite A and arbitrary Hermitian B. Bypasses triangle-pairing edge-sharing obstructions via positive semidefinite kernel decompositions: a three-line Cauchy kernel at (3, 3), an explicit 5x5 positive definite Gram kernel at (4, 4) (leading principal minors [6, 23, 204, 364, 264]), and an anchor-separated divided-difference splitting for all n >= 4 certified by a repeated kernel integration rule and an exact degree-12 Taylor chart certificate.",
+    "short_description": "Machine-checked Lean 4 proof (12,158 lines, 0 sorry) of the refined BMV lower bound (IQOQI Problem 40), its matrix trace form, and equality characterization in every dimension for min(n, m) <= 3 and (4, 4).",
     "theorem": "For every finite complex dimension $d \\ge 1$ and all positive integers $n, m \\ge 1$ with $\\min(n, m) \\le 3$ or $(n, m) = (4, 4)$: (i) for all $A, B \\succeq 0$, $\\mathcal{A}_{n,m}(A, B) \\ge \\operatorname{Tr}((A^{n/m} B)^m)$, with equality for $m \\ge 2$ iff $AB = BA$ (while $m = 1$ is an identity); (ii) for all Hermitian $\\alpha, \\beta$, $\\mathcal{A}_{n,m}(e^\\alpha, e^\\beta) \\ge \\operatorname{Tr}(e^{n\\alpha + m\\beta})$, with equality iff $\\alpha\\beta = \\beta\\alpha$. In particular, both inequalities hold for every positive bidegree of total degree $n + m \\le 8$ in every dimension $d \\ge 1$. Moreover, at bidegree $(4, 4)$, $\\mathcal{A}_{4,4}(A, B) \\ge \\operatorname{Tr}((AB)^4)$ holds for every $A \\succeq 0$ and every Hermitian $B = B^*$, with equality iff $AB = BA$.",
-    "claim_note": "Tri-family independently audited proof (three distinct AI families) with standalone exact-arithmetic verification. Resolves all open three-letter (min(n, m) <= 3) and (4, 4) cases of the refined BMV lower bound (IQOQI Open Quantum Problem 40 / Hagele arXiv:2611.00129v1 Remark 7(ii)-(iii)) in every finite complex dimension d >= 1, together with complete equality characterizations and an arbitrary-Hermitian-B corollary at (4, 4). Every formal Laurent identity in (p, s, s^{p/5}, t, t^{p/5}), 5x5 Gram minor calculation, 84-monomial quartic expansion, degree-12 Taylor chart certificate (minima [0, 3253916228700, 136963123500]), and 112 supplementary exact rational checks is certified without floating-point arithmetic, ast.Div, or asserts by verify_bmv_lower.py (SHA-256 6cf6bccd90425df31bcc5ff5e0982a6cdd87b726fdd7ab6a2a585db1a08a0933), replayed standalone under prlimit --as=235000000:235000000 in normal and -O modes with byte-identical 16-line, 961-byte stdout (SHA-256 a03f1f9ae253349e451a3eb3a49f631d035ac1a8a625615737be85e841162f10). Independent human specialist peer review remains pending.",
-    "aiUse": "AI mathematical reasoning tools assisted with proof development, kernel construction, independent tri-family adversarial auditing, exposition, and exact verification scripting. Every finite algebraic and rational certificate is verified without floating-point arithmetic by verify_bmv_lower.py. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "claim_note": "Complete end-to-end machine-checked Lean 4 formalization (v2.0, Zenodo 25361586; 12,158 lines across 12 modules under leanprover/lean4:v4.37.0-rc1 + Mathlib, 0 sorry, 0 warnings under -DwarningAsError=true, all 26 checked theorems including refined_bmv_theorem1_part1, refined_bmv_theorem1_part2_normedSpace_exp, refined_bmv_total_degree_le_eight, refined_bmv_44_hermitian, and refined_bmv_33 depending exclusively on [propext, Classical.choice, Quot.sound]) plus tri-family independently audited proof and standalone exact-arithmetic Python replay via verify_bmv_lower.py (SHA-256 6cf6bccd90425df31bcc5ff5e0982a6cdd87b726fdd7ab6a2a585db1a08a0933; byte-identical 16-line, 961-byte stdout SHA-256 a03f1f9ae253349e451a3eb3a49f631d035ac1a8a625615737be85e841162f10 under prlimit --as=235000000:235000000 in normal and -O modes). Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, kernel construction, independent tri-family adversarial auditing, end-to-end Lean 4 formalization, exposition, and exact verification scripting. Every theorem, corollary, lemma, proposition, and equality characterization is machine-checked in Lean 4 (0 sorry, standard axioms only), and every finite algebraic certificate is independently verified without floating-point arithmetic by verify_bmv_lower.py. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
     "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/refined-bmv-lower-bound-three-letters-44",
     "source": "literature",
     "source_url": "https://arxiv.org/abs/2611.00129",
     "sourceCredit": "D. Hagele (arXiv:2611.00129v1, Oct 2026; IQOQI Open Quantum Problem 40); H. Cha and J. Lee (arXiv:2603.19927v6, Sep 2026); H. R. Stahl (Acta Math. 211, 2013); H. Araki (Lett. Math. Phys. 19, 1990); E. H. Lieb and W. E. Thirring (1976)",
     "result_type": "proof_of_conjecture",
-    "assurance": "exact_computation",
+    "assurance": "lean_full",
     "subject_area": "15A45 Miscellaneous inequalities involving matrices",
     "subject": "Bessis-Moussa-Villani conjecture, Golden-Thompson inequality, Araki-Lieb-Thirring inequality, matrix trace inequalities, positive semidefinite kernels, quantum statistical mechanics",
-    "importance_reason": "Resolves the refined Bessis-Moussa-Villani lower bound (IQOQI Open Quantum Problem 40) and its complete equality characterization in every finite dimension for all three-letter bidegrees and bidegree (4, 4) (every positive bidegree of total degree at most 8), overcoming the dimension-four triangle-edge-sharing obstruction via positive semidefinite anchor kernels and also proving (4, 4) for arbitrary Hermitian B.",
+    "importance_reason": "Machine-checked in Lean 4 (12,158 lines, 0 sorry, standard axioms only), resolves the refined Bessis-Moussa-Villani lower bound (IQOQI Open Quantum Problem 40) and its complete equality characterization in every finite dimension for all three-letter bidegrees and bidegree (4, 4) (every positive bidegree of total degree at most 8), overcoming the dimension-four triangle-edge-sharing obstruction via positive semidefinite anchor kernels and also proving (4, 4) for arbitrary Hermitian B.",
     "scope": "partial",
     "status_before": "open_problem",
     "remainsOpen": "The higher bidegrees satisfying min(n, m) >= 4 with max(n, m) >= 5 (starting at (5, 4)) remain open for both the matrix trace form (E_{n,m}) and the exponential form (L_{n,m}).",
     "proofSource": "paper.tex",
-    "keywords": "Bessis-Moussa-Villani conjecture, Golden-Thompson inequality, Araki-Lieb-Thirring inequality, matrix trace inequalities, positive semidefinite kernels, quantum statistical mechanics, IQOQI Open Quantum Problem 40",
+    "keywords": "Bessis-Moussa-Villani conjecture, Golden-Thompson inequality, Araki-Lieb-Thirring inequality, matrix trace inequalities, positive semidefinite kernels, quantum statistical mechanics, IQOQI Open Quantum Problem 40, Lean 4",
     "references": [
       {
         "label": "Hagele (29 Oct 2026), On the lower bound of the refined Bessis-Moussa-Villani conjecture: proof of the cases S_{6,3} and S_{7,3} for 3x3 matrices, arXiv:2611.00129",
@@ -282,12 +413,16 @@ const papers: ResearchPaper[] = [
     ],
     "files": [
       {
-        "label": "Preprint PDF (v1.0, Zenodo)",
-        "url": "https://zenodo.org/records/25344301/files/refined-bmv-lower-bound-three-letters-44.pdf?download=1"
+        "label": "Preprint PDF (v2.0, Zenodo)",
+        "url": "https://zenodo.org/records/25361586/files/refined-bmv-lower-bound-three-letters-44.pdf?download=1"
       },
       {
-        "label": "Source & Verifier Archive (v1.0, Zenodo)",
-        "url": "https://zenodo.org/records/25344301/files/refined-bmv-lower-bound-three-letters-44-sources.tar.gz?download=1"
+        "label": "Source & Verifier Archive (v2.0, Zenodo)",
+        "url": "https://zenodo.org/records/25361586/files/refined-bmv-lower-bound-three-letters-44-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Lean 4 Formalization (12,158 lines, 0 sorry)",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/refined-bmv-lower-bound-three-letters-44/verify/lean4"
       },
       {
         "label": "GitHub Release Directory",
