@@ -5420,7 +5420,7 @@ const papers: ResearchPaper[] = [
     "summary": "Unconditionally disproves complex and real PPT^3 and IPT^3 and constructs purely rational unital strictly positive definite IPT channels attaining exact entanglement-breaking index k + 1 for every k >= 3, verified end-to-end in Lean 4.",
     "short_description": "Pure-kernel Lean 4 proofs disprove the complex and real PPT-cubed conjectures and construct rational unital IPT channels with unbounded entanglement-breaking index k plus one.",
     "theorem": "We unconditionally disprove both the complex and real $\\mathrm{PPT}^3$ and $\\mathrm{IPT}^3$ conjectures and prove that no dimension-independent upper bound exists on the entanglement-breaking index of finite-dimensional IPT (and hence PPT) quantum channels. Specifically: (1) an explicit finite-dimensional trace-preserving IPT channel $\\Phi$ (and its $1280$-bit purely rational version $\\Phi'$ in the same dimension) satisfies $\\operatorname{Tr}(W J(\\Phi^3)) = -1$ against an explicit complex-block-positive Hermitian witness while $\\Phi^4$ collapses to a pure state (exact index $4$ over both $\\mathbb{C}$ and $\\mathbb{R}$); (2) for every integer $k \\ge 3$, a qubit-initialized purely rational induction constructs a single trace-preserving unital IPT channel $\\Theta_k$ with strictly positive definite Choi matrix $J(\\Theta_k) \\succ 0$ whose $k$-th power is entangled over both $\\mathbb{C}$ and $\\mathbb{R}$ and whose $(k+1)$-th power is entanglement breaking (exact entanglement-breaking index $k + 1$ over both fields); and (3) every real IPT channel in dimension $d \\ge 2$ satisfies the fixed-dimension upper bound $n_{\\mathrm{EB}}(\\Phi) \\le d - 1$, alongside range-criterion compression obstructions for the dimension-$10$ exterior-square seed.",
-    "claim_note": "Formally verified end-to-end in pure-kernel Lean 4.33.1 against Mathlib (PPTkUnbounded, 3,290 library lines across 32 files, zero sorry, zero native_decide, zero warnings under -DwarningAsError=true and autoImplicit = false, 14/14 audited declarations strictly [propext, Classical.choice, Quot.sound], commit 315c64f, with 43-line STATEMENT_CHECK.md): proves simultaneous_index, ppt3_disproved_real, ppt3_disproved_complex, pptk_unbounded_index_real, pptk_unbounded_index_complex, unital_posdef_unbounded_index, and no_uniform_eb_bound symbolically without generated tables. Also corroborated by standalone zero-float verifier verify_ppt3_deep.py (--dense checking all 100,000,000 two-slot superoperator entries). Independent human specialist peer review remains pending.",
+    "claim_note": "Formally verified end-to-end in pure-kernel Lean 4.33.1 against Mathlib (PPTkUnbounded, 3,290 library lines across 32 files, zero sorry, zero native_decide, zero warnings under -DwarningAsError=true and autoImplicit = false, 14/14 audited declarations strictly [propext, Classical.choice, Quot.sound], commit 315c64f, with 43-line STATEMENT_CHECK.md): proves simultaneous_index, ppt3_disproved_real, ppt3_disproved_complex, pptk_unbounded_index_real, pptk_unbounded_index_complex, unital_posdef_unbounded_index, and no_uniform_eb_bound symbolically without generated tables. Also corroborated by standalone zero-float verifier verify_ppt3_deep.py (--dense checking all 100,000,000 two-slot superoperator entries). A streamlined, strengthened joint paper with Islam Faisal establishing noise-robust disproofs for every k >= 2 (with optimal depolarizing dimension scaling p^{-k}) is live at arXiv:2612.27195. Independent human specialist peer review remains pending.",
     "aiUse": "AI mathematical reasoning tools assisted with construction discovery, inductive proof architecture, exposition, zero-float verification scripting, and complete end-to-end symbolic Lean 4.33.1 formalization (PPTkUnbounded, 3,290 library lines across 32 files, zero sorry, 14/14 standard axioms). Independent cross-family adversarial review, verify_ppt3_deep.py, and Lean 4 kernel checking verified every main theorem. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
     "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/pptk-unbounded-eb-index",
     "source": "literature",
@@ -5437,6 +5437,10 @@ const papers: ResearchPaper[] = [
     "proofSource": "paper.tex",
     "keywords": "PPT squared conjecture, PPT cubed conjecture, IPT channels, entanglement-breaking index, quantum channels, bound entanglement, Choi matrix, Lean 4",
     "references": [
+      {
+        "label": "Correia and Faisal (2026), Disproving the PPT^k Conjecture for Every k: No Fixed Power Breaks Entanglement for All PPT Channels, arXiv:2612.27195",
+        "url": "https://arxiv.org/abs/2612.27195"
+      },
       {
         "label": "Christandl, Muller-Hermes, and Wolf (2019), When do composed maps become entanglement breaking?, Ann. Henri Poincare 20, 2295-2322",
         "url": "https://doi.org/10.1007/s00023-019-00774-7"
@@ -5459,6 +5463,10 @@ const papers: ResearchPaper[] = [
       }
     ],
     "files": [
+      {
+        "label": "Joint arXiv paper (arXiv:2612.27195, with Islam Faisal)",
+        "url": "https://arxiv.org/abs/2612.27195"
+      },
       {
         "label": "LaTeX sources and verification suite",
         "url": "https://zenodo.org/records/25118710/files/pptk-unbounded-eb-index-sources.tar.gz?download=1"
