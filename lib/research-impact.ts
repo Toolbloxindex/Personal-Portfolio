@@ -382,6 +382,7 @@ export const LEAN4_VERIFIED_SLUGS = new Set<string>([
   "transposition-diamond-norm-133-200",
   "sierksma-tverberg-4-2-planar",
   "santa-claus-clp-gap-13-4",
+  "delta-matroid-ultra-log-concavity",
 ]);
 
 /** Results independently audited across all three model families (OpenAI + Google + Anthropic). */

@@ -2318,32 +2318,32 @@ const papers: ResearchPaper[] = [
   {
     "slug": "delta-matroid-ultra-log-concavity",
     "title": "Ultra-Log-Concavity of Independent Sets of Delta-Matroids and Multimatroids via Sign-Averaged Lorentzian Polynomials",
-    "date": "2026-12-16",
-    "published_at": "2026-12-16T11:15:32.941869Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25286627",
-    "pdfUrl": "https://zenodo.org/records/25286627/files/delta-matroid-ultra-log-concavity.pdf?download=1",
+    "date": "2026-12-18",
+    "published_at": "2026-12-18T15:08:14.424141Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25388541",
+    "pdfUrl": "https://zenodo.org/records/25388541/files/delta-matroid-ultra-log-concavity.pdf?download=1",
     "domain": "math",
     "impact": "major",
-    "summary": "Unconditionally resolves all three parts of Matt Larson's log-concavity conjecture for independent sets of arbitrary delta-matroids (arXiv:2305.01008v3 / Electron. J. Combin. 32(2) P2.4, Conjecture 5) and generalizes the result to arbitrary multimatroids, removing every hypothesis on enveloping matroids, sheltering matroids, parity, or representability. Proves the strongest Mason-type ultra-log-concavity inequality k(n - k) a_k^2 >= (k + 1)(n - k + 1) a_{k-1} a_{k+1} (1 <= k < n) via a degree-n weighted q-Lorentzian polynomial placing coordinate variables x_i on omitted pairs (valid for all q in [0, 1] and arbitrary nonnegative sign weights lambda_s >= 0), obtained by averaging dual-matroid homogenized Potts polynomials over random full transversals one coordinate at a time using a common nonzero isotropic Hessian row lemma and a self-contained Perron-Frobenius proof of directional-derivative preservation. Also proves variable placement on omitted pairs is strictly necessary by characterizing Lorentzianity of the fully signed polynomial F_D (exact Boolean cube faces) and constructing an explicit 10-element enveloped binary-matroid obstruction for the selected-pair polynomial P_D, and determines the exact envelope status of Morales's non-normal polytope (63-basis envelope) and Duchamp's four-element delta-matroid (non-sheltered).",
-    "short_description": "Unconditionally resolves all three parts of Larson's delta-matroid ultra-log-concavity conjecture (and multimatroids) via omitted-pair sign-averaged Lorentzian polynomials.",
+    "summary": "Unconditionally resolves all three parts of Matt Larson's log-concavity conjecture for independent sets of arbitrary delta-matroids (arXiv:2305.01008v3 / Electron. J. Combin. 32(2) P2.4, Conjecture 5) and generalizes the result to arbitrary multimatroids, removing every hypothesis on enveloping matroids, sheltering matroids, parity, or representability. Proves the strongest Mason-type ultra-log-concavity inequality k(n - k) a_k^2 >= (k + 1)(n - k + 1) a_{k-1} a_{k+1} (1 <= k < n) via a degree-n weighted q-Lorentzian polynomial placing coordinate variables x_i on omitted pairs (valid for all q in [0, 1] and arbitrary nonnegative sign weights lambda_s >= 0), obtained by averaging dual-matroid homogenized Potts polynomials over random full transversals one coordinate at a time using a common nonzero isotropic Hessian row lemma and a self-contained Perron-Frobenius proof of directional-derivative preservation. Also proves variable placement on omitted pairs is strictly necessary by characterizing Lorentzianity of the fully signed polynomial F_D (exact Boolean cube faces) and constructing an explicit 10-element enveloped binary-matroid obstruction for the selected-pair polynomial P_D, and determines the exact envelope status of Morales's non-normal polytope (63-basis envelope) and Duchamp's four-element delta-matroid (non-sheltered). Version 2.0 adds a complete end-to-end machine-checked Lean 4 formalization (DeltaMatroidULC, 11,220 lines across 9 files, 0 sorry, 0 native_decide, 56 audited declarations depending solely on standard axioms).",
+    "short_description": "Unconditionally resolves all three parts of Larson's delta-matroid ultra-log-concavity conjecture (and multimatroids) via omitted-pair sign-averaged Lorentzian polynomials, verified end-to-end in Lean 4.",
     "theorem": "For every delta-matroid $D$ on $n$ pairs (and more generally every multimatroid on $n$ nonempty skew classes), every fixed $q \\in [0, 1]$, and arbitrary weights $\\lambda_s \\ge 0$, the omitted-pair degree-$n$ homogeneous polynomial $G_{D, q, \\lambda}(z, \\mathbf{x}) = \\sum_{S \\in \\mathrm{AdS}_n} q^{\\nu(S)} (\\prod_{s \\in S} \\lambda_s) z^{|S|} \\prod_{i \\notin \\pi S} x_i$ is Lorentzian in $(z, x_1, \\ldots, x_n)$. In particular, the independent-set counts $a_k$ satisfy full Mason-type ultra-log-concavity $k(n - k) a_k^2 \\ge (k + 1)(n - k + 1) a_{k-1} a_{k+1}$ for all $1 \\le k < n$, resolving Larson's Conjecture 1.5(1), 1.5(2), and 1.5(3) unconditionally without enveloping, parity, or representability assumptions.",
-    "claim_note": "The universal proof in Sections 2-3 is completely self-contained (including a direct Schur/partition proof of dual-matroid Potts Lorentzianity and a Perron-Frobenius proof of directional-derivative preservation). Every finite corroboration and obstruction is certified without floating-point arithmetic, true-division, or assert statements by verify_delta_matroid_ulc.py (533 lines; SHA-256 d6d1014c3419ecd39527da1509fbf11967b82c5504afa4fbd495f792c27bf064), independently replayed under prlimit --as=235000000:235000000 in normal (6.78s, 93,524 KiB) and -O (6.93s, 93,756 KiB) modes with byte-identical PASS output across all 4,980,259 labelled delta-matroids through n = 5, 6,720 sampled trials through n = 10, 274 endpoint partition matrices, 37 fraction-free sign-averaging steps at q = 1/2, Morales's 63-basis envelope, and both Hessian obstructions. Independent human specialist peer review remains pending.",
-    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent adversarial auditing, exposition, and exact verification scripting. The main theorem is proved completely analytically and corroborated on all 4,980,259 labelled delta-matroids through n = 5 and 6,720 sampled trials through n = 10 by verify_delta_matroid_ulc.py (0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "claim_note": "Version 2.0 machine-checks the entire paper end-to-end in Lean 4 (DeltaMatroidULC, leanprover/lean4:v4.37.0-rc1 + Mathlib 31ce06ea, 11,220 lines across 9 files under -DwarningAsError=true and autoImplicit=false, 0 sorry, 0 admit, 0 custom axioms, 0 native_decide; all 56 audited declarations including DeltaMatroidULC.delta_matroid_ulc_master depend exclusively on [propext, Classical.choice, Quot.sound]). Independently, every finite corroboration and obstruction is certified without floating-point arithmetic, true-division, or assert statements by verify_delta_matroid_ulc.py (533 lines; SHA-256 d6d1014c3419ecd39527da1509fbf11967b82c5504afa4fbd495f792c27bf064), independently replayed under prlimit --as=235000000:235000000 in normal (6.78s, 93,524 KiB) and -O (6.93s, 93,756 KiB) modes with byte-identical PASS output across all 4,980,259 labelled delta-matroids through n = 5, 6,720 sampled trials through n = 10, 274 endpoint partition matrices, 37 fraction-free sign-averaging steps at q = 1/2, Morales's 63-basis envelope, and both Hessian obstructions. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent adversarial auditing, Lean 4 formalization, exposition, and exact verification scripting. Every main theorem, corollary, obstruction, and benchmark example is machine-checked end-to-end in Lean 4 (11,220 lines, 0 sorry, standard axioms only) and corroborated across all 4,980,259 labelled delta-matroids through n = 5 and 6,720 sampled trials through n = 10 by verify_delta_matroid_ulc.py (0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
     "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/delta-matroid-ultra-log-concavity",
     "source": "literature",
     "source_url": "https://arxiv.org/abs/2305.01008",
     "sourceCredit": "M. Larson (arXiv:2305.01008v3, Electron. J. Combin. 32(2) P2.4, 2025, Conjecture 1.5); P. Branden and J. Huh (Ann. of Math. 2020); N. Anari, K. Liu, S. Oveis Gharan, and C. Vinzant (PAMS 2021); C. Eur, A. Fink, M. Larson, and H. Spink (PLMS 2024, arXiv:2209.06752v4); A. Bouchet (SIAM J. Discrete Math. 1997); A. Schweitzer (arXiv:2608.23262v1, Aug 2026); S. Morales (arXiv:2609.02778v1, Sep 2026)",
     "result_type": "proof_of_conjecture",
-    "assurance": "exact_computation",
+    "assurance": "lean_full",
     "subject_area": "05 Combinatorics",
     "subject": "Matroid theory and Lorentzian polynomials",
-    "importance_reason": "Completely and unconditionally resolves all three parts of Matt Larson's delta-matroid independent-set ultra-log-concavity conjecture (and extends it to all multimatroids and weighted fixed-q rank-generating polynomials) via an elementary omitted-pair sign-averaging Lorentzian proof with no enveloping-matroid assumption.",
+    "importance_reason": "Completely and unconditionally resolves all three parts of Matt Larson's delta-matroid independent-set ultra-log-concavity conjecture (and extends it to all multimatroids and weighted fixed-q rank-generating polynomials) via an elementary omitted-pair sign-averaging Lorentzian proof with no enveloping-matroid assumption, now verified end-to-end in Lean 4.",
     "scope": "full",
     "status_before": "open_problem",
     "remainsOpen": "All three parts of Larson's Conjecture 1.5 (and their weighted fixed-q and multimatroid generalizations) are completely resolved. Characterizing exact equality cases for general delta-matroids and settling the broader transformed-polynomial Conjecture 1.5 of Eur-Fink-Larson-Spink (2024) remain open.",
     "proofSource": "paper.tex",
-    "keywords": "delta-matroids, multimatroids, ultra-log-concavity, Lorentzian polynomials, Mason conjecture, rank-generating function, enveloping matroids",
+    "keywords": "delta-matroids, multimatroids, ultra-log-concavity, Lorentzian polynomials, Mason conjecture, rank-generating function, enveloping matroids, Lean 4",
     "references": [
       {
         "label": "Larson (Electron. J. Combin. 2025), Rank functions and invariants of delta-matroids, arXiv:2305.01008v3",
@@ -2376,12 +2376,20 @@ const papers: ResearchPaper[] = [
     ],
     "files": [
       {
-        "label": "LaTeX sources and standalone zero-float verifier",
-        "url": "https://zenodo.org/records/25286627/files/delta-matroid-ultra-log-concavity-sources.tar.gz?download=1"
+        "label": "Preprint PDF (v2.0, Zenodo)",
+        "url": "https://zenodo.org/records/25388541/files/delta-matroid-ultra-log-concavity.pdf?download=1"
+      },
+      {
+        "label": "LaTeX sources, Lean 4 formalization, and zero-float verifier (Zenodo)",
+        "url": "https://zenodo.org/records/25388541/files/delta-matroid-ultra-log-concavity-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Lean 4 Formalization (GitHub)",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/delta-matroid-ultra-log-concavity/verify/lean4"
       },
       {
         "label": "Record metadata (JSON)",
-        "url": "https://zenodo.org/records/25286627/files/metadata.json?download=1"
+        "url": "https://zenodo.org/records/25388541/files/metadata.json?download=1"
       }
     ],
     "certificateSha256": "d6d1014c3419ecd39527da1509fbf11967b82c5504afa4fbd495f792c27bf064"
