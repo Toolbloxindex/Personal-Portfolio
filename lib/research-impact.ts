@@ -387,6 +387,7 @@ export const LEAN4_VERIFIED_SLUGS = new Set<string>([
   "delta-matroid-ultra-log-concavity",
   "egz-below-4-product-codes",
   "davenport-incidence-identities",
+  "pfr-shear-polarization-bounded-torsion",
 ]);
 
 /** Results independently audited across all three model families (OpenAI + Google + Anthropic). */
