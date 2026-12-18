@@ -2464,32 +2464,32 @@ const papers: ResearchPaper[] = [
   {
     "slug": "egz-below-4-product-codes",
     "title": "Reduced-Nilpotency Group-Ring Bounds Below Base 4 for Erdős-Ginzburg-Ziv Constants, Product-Code Hollow Bounds, and Weighted Zero-Sum Variants",
-    "date": "2026-12-16",
-    "published_at": "2026-12-16T10:17:04.750313Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25283554",
-    "pdfUrl": "https://zenodo.org/records/25283554/files/egz-below-4-product-codes.pdf?download=1",
+    "date": "2026-12-18",
+    "published_at": "2026-12-18T16:43:17.131443Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25391999",
+    "pdfUrl": "https://zenodo.org/records/25391999/files/egz-below-4-product-codes.pdf?download=1",
     "domain": "math",
     "impact": "major",
-    "summary": "Building on the nested affine-hull and group-ring elementary-symmetric framework of Han and Zhang (arXiv:2610.40095v1), establishes explicit exponential upper bounds strictly below 4^n for Erdos-Ginzburg-Ziv constants across every fixed prime modulus p >= 2 and composite modulus m >= 2 via sharp reduced nilpotency (J^d)^p = 0 at d = floor(n(p - 1)/p) + 1 in F_p[F_p^n], yielding s(F_p^n) <= 1 + 2(p - 1)Gamma_{p, p}^n and s(C_m^n) <= 1 + 2(m - 1)Gamma_{P, P}^n (P = P^+(m)) with Gamma_{p, p} <= 4 * 2^{-1/p}(1 - 2^{-p}) < 4 (first explicit bases below 4 for fixed primes p >= 5, such as 3.371186 for p = 5 and 3.585682 for p = 7). Further establishes four structural extensions: (1) unequal-subspace degree splitting, coordinate-capacity pruning, and decreasing-cost prime-layer sorting for mixed finite abelian groups (s(C_2^8 + C_64) <= 205 vs 637; s(C_2 + C_6 + C_12) <= 45 vs 221; exact s(F_2^n) = 2^n + 1); (2) a Mirandola-Zemor product-code bound for p-hollow sets strictly improving Petrov (arXiv:1606.03256) in all three ternary cap-set residue classes (29, 70, 191, 546, 1293, 3561, 10272, 24594, 67980 for n = 4..12); (3) an exact Lucas cancellation iff criterion (L = p^a only) and formal obstruction for every non-prime-power prescribed length L alongside composite allocations (s_36(C_6^n) base < 1.774); and (4) an exact truncated-logarithm Z-basis rank theorem for weighted zero-sum constants s_W(F_p^n) (s_{+-1}(F_5^4) <= 89 vs 281; s_{+-1}(F_7^4) <= 133 vs 421).",
-    "short_description": "Explicit EGZ bounds strictly below 4^n for every fixed prime and composite modulus, plus product-code cap-set improvements over Petrov and weighted Z-basis ranks.",
+    "summary": "Building on the nested affine-hull and group-ring elementary-symmetric framework of Han and Zhang (arXiv:2610.40095v1), establishes explicit exponential upper bounds strictly below 4^n for Erdos-Ginzburg-Ziv constants across every fixed prime modulus p >= 2 and composite modulus m >= 2 via sharp reduced nilpotency (J^d)^p = 0 at d = floor(n(p - 1)/p) + 1 in F_p[F_p^n], yielding s(F_p^n) <= 1 + 2(p - 1)Gamma_{p, p}^n and s(C_m^n) <= 1 + 2(m - 1)Gamma_{P, P}^n (P = P^+(m)) with Gamma_{p, p} <= 4 * 2^{-1/p}(1 - 2^{-p}) < 4 (first explicit bases below 4 for fixed primes p >= 5, such as 3.371186 for p = 5 and 3.585682 for p = 7). Further establishes four structural extensions: (1) unequal-subspace degree splitting, coordinate-capacity pruning, and decreasing-cost prime-layer sorting for mixed finite abelian groups (s(C_2^8 + C_64) <= 205 vs 637; s(C_2 + C_6 + C_12) <= 45 vs 221; exact s(F_2^n) = 2^n + 1); (2) a Mirandola-Zemor product-code bound for p-hollow sets strictly improving Petrov (arXiv:1606.03256) in all three ternary cap-set residue classes (29, 70, 191, 546, 1293, 3561, 10272, 24594, 67980 for n = 4..12); (3) an exact Lucas cancellation iff criterion (L = p^a only) and formal obstruction for every non-prime-power prescribed length L alongside composite allocations (s_36(C_6^n) base < 1.774); and (4) an exact truncated-logarithm Z-basis rank theorem for weighted zero-sum constants s_W(F_p^n) (s_{+-1}(F_5^4) <= 89 vs 281; s_{+-1}(F_7^4) <= 133 vs 421). Version 2.0 adds a complete end-to-end machine-checked Lean 4 formalization (EGZBelow4, 12,674 lines across 13 files, 0 sorry, 0 native_decide, 73 audited declarations depending solely on standard axioms).",
+    "short_description": "Explicit EGZ bounds strictly below 4^n for every fixed prime and composite modulus, product-code cap-set improvements over Petrov, and weighted Z-basis ranks, verified end-to-end in Lean 4.",
     "theorem": "For every prime $p \\ge 2$ and $n \\ge 1$, $s(\\mathbb{F}_p^n) \\le 1 + 2(p - 1)M_p(n, \\lfloor n(p - 1)/p \\rfloor) \\le 1 + 2(p - 1)\\Gamma_{p, p}^n$, and for every integer $m \\ge 2$ with largest prime factor $P = P^+(m)$, $s(C_m^n) \\le 1 + 2(m - 1)\\Gamma_{P, P}^n$, where $\\Gamma_{p, p} \\le 4 \\cdot 2^{-1/p}(1 - 2^{-p}) < 4$. Moreover, every $p$-hollow subset $A \\subseteq \\mathbb{F}_p^n$ satisfies the Mirandola--Z\\'emor product-code bound $|A| \\le b + \\lfloor (c + (p - 2)H)/(p - 1) \\rfloor$, strictly improving Petrov's ternary cap-set bound in all three residue classes of $n \\bmod 3$; elementary-symmetric cancellation holds for prescribed length $L$ if and only if $L = p^a$; and weighted constants $s_W(\\mathbb{F}_p^n)$ obey an exact truncated-logarithm $Z$-basis rank formula.",
-    "claim_note": "All exact rational Gamma_{p, L} base brackets, ternary cap-set product-code bounds for n = 1..12 against Petrov, Lucas cancellation iff tests and non-prime-power formal obstructions, hyperplane moment and sharp ternary witnesses, hollow-set and product-code component bounds, truncated-logarithm Z-basis identities, tiny-dimension thresholds, and constructive zero-sum extractions across finite fields, mixed p-groups, composite groups, weighted sequences, and prescribed lengths are verified without floating-point arithmetic, true-division, or assert statements by verify_egz_below4.py (1,139 lines; SHA-256 8cc45a682bf901d52eab56543a6f9904b56d6426d19d6f94c295d26ea670b8b9), independently replayed under prlimit --as=235000000:235000000 in normal (8.22s, 25,936 KiB) and -O (7.84s, 25,964 KiB) modes with byte-identical output and 0 failures. Independent human specialist peer review remains pending.",
-    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent two-family adversarial auditing, exposition, and exact verification scripting. Every finite combinatorial identity, exact rational base bracket, product-code test, and constructive zero-sum extraction is verified without floating-point arithmetic by verify_egz_below4.py (0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "claim_note": "Version 2.0 machine-checks every main theorem, lemma, asymptotic base limit, self-contained Mirandola-Zemor code Kneser inequality, product-code hollow bound, exact Lucas iff criterion, truncated-logarithm weighted rank theorem, and concrete witness end-to-end in Lean 4 (EGZBelow4, 12,674 lines across 13 files under Lean v4.37.0-rc1 + Mathlib 31ce06ea, 6,661 Lake jobs, 0 sorry, 0 native_decide, 73 audited declarations depending solely on [propext, Classical.choice, Quot.sound], master theorem egz_below_4_master). Alongside the Lean 4 formalization, all finite tables and constructive zero-sum extractions are verified without floating-point arithmetic, true-division, or assert statements by verify_egz_below4.py (1,139 lines; SHA-256 8cc45a682bf901d52eab56543a6f9904b56d6426d19d6f94c295d26ea670b8b9), independently replayed under prlimit --as=235000000:235000000 in normal (8.22s, 25,936 KiB) and -O (7.84s, 25,964 KiB) modes with byte-identical output and 0 failures. Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent two-family adversarial auditing, Lean 4 formalization, exposition, and exact verification scripting. Every main theorem, lemma, and concrete witness is machine-checked end-to-end in Lean 4 (EGZBelow4, 0 sorry, standard axioms only), alongside zero-float verification of all finite tables and constructive extractions by verify_egz_below4.py (0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
     "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/egz-below-4-product-codes",
     "source": "literature",
     "source_url": "https://arxiv.org/abs/2610.40095",
     "sourceCredit": "D. Han and H. Zhang (arXiv:2610.40095v1, Oct 2026; arXiv:2611.25050, Nov-Dec 2026); F. Petrov (arXiv:1606.03256); D. Mirandola and G. Zemor (IEEE TIT 2015, arXiv:1501.06419); E. Naslund (JCTA 2020, arXiv:1701.04942); J. Fox and L. Sauermann (EJC 2018); L. Sauermann (Israel J. Math. 2021); L. Sauermann and D. Zakharov (arXiv:2302.14737); Z. Jiang (arXiv:2103.06481); L. Lu (arXiv:2611.30110)",
     "result_type": "bound",
-    "assurance": "exact_computation",
+    "assurance": "lean_full",
     "subject_area": "11 Number Theory",
     "subject": "Additive combinatorics and zero-sum theory",
-    "importance_reason": "Breaks base 4 explicitly for Erdos-Ginzburg-Ziv constants across every fixed prime p >= 5 and every composite modulus m >= 2 via sharp reduced nilpotency in F_p[F_p^n], while proving a Mirandola-Zemor product-code bound strictly beating Petrov in all three ternary cap-set residue classes, an exact Lucas cancellation obstruction for non-prime-power lengths, and an exact truncated-logarithm Z-basis rank theorem for weighted zero-sum constants.",
+    "importance_reason": "Breaks base 4 explicitly for Erdos-Ginzburg-Ziv constants across every fixed prime p >= 5 and every composite modulus m >= 2 via sharp reduced nilpotency in F_p[F_p^n], while proving a Mirandola-Zemor product-code bound strictly beating Petrov in all three ternary cap-set residue classes, an exact Lucas cancellation obstruction for non-prime-power lengths, and an exact truncated-logarithm Z-basis rank theorem for weighted zero-sum constants, now verified end-to-end in Lean 4.",
     "scope": "partial",
     "status_before": "open_problem",
     "remainsOpen": "Establishing a single uniform exponential base strictly below 4 independent of the modulus m (matching Alon-Dubiner / Naslund / Sauermann-Zakharov regimes as p grows with n), improving the ternary cap-set exponential base below 2.755104, and determining exact EGZ constants for higher-rank prime-power groups remain open.",
     "proofSource": "paper.tex",
-    "keywords": "Erdos-Ginzburg-Ziv constant, zero-sum sequences, cap sets, p-hollow sets, group ring, product codes, weighted zero-sum, Lucas congruence",
+    "keywords": "Erdos-Ginzburg-Ziv constant, zero-sum sequences, cap sets, p-hollow sets, group ring, product codes, weighted zero-sum, Lucas congruence, Lean 4",
     "references": [
       {
         "label": "Han and Zhang (29 Oct 2026), On the Erdos-Ginzburg-Ziv problem for Z_n^r, arXiv:2610.40095v1",
@@ -2526,12 +2526,20 @@ const papers: ResearchPaper[] = [
     ],
     "files": [
       {
-        "label": "LaTeX sources and standalone zero-float verifier",
-        "url": "https://zenodo.org/records/25283554/files/egz-below-4-product-codes-sources.tar.gz?download=1"
+        "label": "Preprint PDF (v2.0, Zenodo)",
+        "url": "https://zenodo.org/records/25391999/files/egz-below-4-product-codes.pdf?download=1"
+      },
+      {
+        "label": "LaTeX sources, Lean 4 formalization, and zero-float verifier (Zenodo)",
+        "url": "https://zenodo.org/records/25391999/files/egz-below-4-product-codes-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Lean 4 Formalization (GitHub)",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/egz-below-4-product-codes/verify/lean4"
       },
       {
         "label": "Record metadata (JSON)",
-        "url": "https://zenodo.org/records/25283554/files/metadata.json?download=1"
+        "url": "https://zenodo.org/records/25391999/files/metadata.json?download=1"
       }
     ],
     "certificateSha256": "8cc45a682bf901d52eab56543a6f9904b56d6426d19d6f94c295d26ea670b8b9"
