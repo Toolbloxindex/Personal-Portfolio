@@ -33,6 +33,73 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "woodall-tau3-binary-paving-dijoins",
+    "title": "Woodall's Conjecture at Dicut Size Three: Binary Rigidity, All-Rank Paving Packing, and Finite-Field Prescriptions",
+    "date": "2026-12-18",
+    "published_at": "2026-12-18T21:24:44.116116Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25398625",
+    "pdfUrl": "https://zenodo.org/records/25398625/files/woodall-tau3-binary-paving-dijoins.pdf?download=1",
+    "domain": "math",
+    "impact": "major",
+    "summary": "Resolves Woodall's 1976 dijoin packing conjecture at the first open case tau(D) = 3 across major all-rank matroid classes in the standard reduced (3, 4)-bipartite digraph setting governed by the active matroid M = M_1(D). First, proves completely analytically (zero computers, zero Seymour 3-sums, zero cycle-cover conjectures) that every reduced digraph with a binary active matroid of arbitrary rank R >= 0 (graphic, cographic, regular, F_7-free, F_7*-free, or unrestricted binary) packs three disjoint dijoins, with every 3-connected binary terminal piece of size at least 4 forced to be the doubled-spoke wheel M(W_r). Second, proves unconditionally without SAT or floating-point solvers that every reduced digraph with a paving active matroid of arbitrary rank R >= 1 packs three disjoint dijoins (parity-basis exchange, 12 integer Farkas duals on 103,872 lists for 4 <= r <= 14, 48 joint duals for 15 <= r <= 62, exact integer bounds for 63 <= r <= 1999, and an analytic entropy tail for r >= 2000). Third, proves an all-rank mixed-class theorem uniting arbitrary 2-sum and chain-face combinations of binary, strongly base orderable (gammoid, transversal, bicircular), rank-or-corank <= 3, point-share phi(e) >= 2 (wheel alone without a field), tight-fundamental-hyperplane basis, arbitrary-leg spike, quantitative weighted paving and sparse paving, and exhaustive zero-float finite-field pieces over GF(3) (rank or corank <= 6, closing all ternary paving and all {U_{2,5}, U_{3,5}, M(K_4)}-free matroids in every rank), GF(4) (<= 5), and GF(5) (<= 4) (373,339 weight masks tested, 0 unresolved). Fourth, establishes sharpness via explicit infinite reduced digraph families realizing doubled-spoke wheels W_k, simple zero-inactive-source whirls D(W^k), and non-binary non-SBO non-paving ternary active matroids D(T_k) (k >= 4) plus quaternary U_{2,5}-minor D_{34a}, alongside a sharp Theta(log r) phase transition separating abstract from digraph-realizable weighted sparse paving prescriptions (unit-weight separation already at r = 26, m = 78).",
+    "short_description": "Resolves Woodall's tau = 3 dijoin conjecture for all binary matroids (analytic, zero computers), all paving matroids (zero SAT), mixed all-rank classes, and GF(3)/GF(4)/GF(5) censuses.",
+    "theorem": "Let $D$ be a $3$-edge-connected reduced $(3, 4)$-bipartite digraph with active matroid $M = M_1(D)$ of arbitrary rank $R \\ge 0$. (1) If $M$ is binary, then $\\nu(D) = \\tau(D) = 3$ and every $3$-connected binary terminal piece of size at least $4$ is the doubled-spoke wheel $M(W_r)$ (proved analytically without computers). (2) If $M$ is paving ($R \\ge 1$), then $\\nu(D) = \\tau(D) = 3$ (without SAT/DRAT). (3) $\\nu(D) = 3$ holds for arbitrary all-rank $2$-sum and chain-face mixtures of binary, strongly base orderable (gammoid, transversal, bicircular), rank-or-corank $\\le 3$, point-share $\\phi(e) \\ge 2$, tight-fundamental-hyperplane basis, arbitrary-leg spike, quantitative weighted paving and sparse paving, and $\\mathbb{F}_3$ ($r \\le 6$), $\\mathbb{F}_4$ ($r \\le 5$), and $\\mathbb{F}_5$ ($r \\le 4$) terminal pieces (capturing all ternary paving and all $\\{U_{2,5}, U_{3,5}, M(K_4)\\}$-free matroids in every rank). (4) Explicit infinite reduced digraph families realize $W_k$ ($k \\ge 3$), simple whirls $D(\\mathcal{W}^k)$ ($k \\ge 3$), and non-binary non-SBO non-paving ternary $D(T_k)$ ($k \\ge 4$), proving binary wheel rigidity is strictly sharp at $\\mathbb{F}_2$.",
+    "claim_note": "Cross-Family Checked (multi-family proof synthesis + hostile independent line-by-line audits across all 4 theorems + standalone zero-float exact verification suite verify/replay.sh). All 25 verification files contain zero floating-point operations, zero division operators, and zero external solver dependencies; bash verify/replay.sh exits 0 in ~2m 09s verifying all-rank paving (103,872 lists + 48 joint duals + entropy tail), rank-3 line systems (1,262,322 terminal lists), exhaustive GF(3)/GF(4)/GF(5) censuses (373,339 weight masks, 0 unresolved), all digraph realizations (W_k, simple D(W^k), D(T_k), D_{34a}), and big-integer Gilbert-Varshamov barriers. Independent human specialist peer review and proof-assistant formalization remain pending.",
+    "aiUse": "AI mathematical reasoning tools across multiple model families assisted with proof development, symbolic derivations, independent adversarial auditing, exposition, and verification scripting. Every finite algebraic, combinatorial, and numerical certificate is replayed without floating-point tolerances or external solvers by the bundled standalone suite in verify/. Independent human specialist peer review and proof-assistant formalization remain pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/woodall-tau3-binary-paving-dijoins",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2202.00392",
+    "sourceCredit": "D. R. Woodall (1978); A. Abdi, G. Cornuéjols, and M. Zlatin (SIAM J. Discrete Math. 2023, arXiv:2202.00392); Q. Peng and P. Wu (Zenodo 25138948, Dec 2026); G. Cornuéjols, S. Liu, and R. Ravi (Combinatorica 2025); A. Abdi, M. Dalirrooyfard, and M. Neuwohner (2025/2026); J. G. Oxley (JCTB 1987); P. D. Seymour (JCTB 1980)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "exact_computation",
+    "subject_area": "05C20 Directed graphs, 05B35 Combinatorial aspects of matroids",
+    "subject": "Woodall's conjecture, dijoin packing, directed cuts, active matroids, binary matroids, paving matroids, sparse paving matroids, wheel rigidity",
+    "importance_reason": "Resolves Woodall's 50-year-old dijoin packing conjecture at the first open case tau = 3 across all binary active matroids of every rank (completely analytically without computers or Seymour 3-sums), all paving active matroids of every rank (without SAT/DRAT), all {U_{2,5}, U_{3,5}, M(K_4)}-free and ternary paving matroids of every rank, and arbitrary all-rank mixtures with SBO/gammoid/bicircular, spike, weighted paving, and GF(3)/GF(4)/GF(5) finite-field pieces, while proving binary wheel rigidity is strictly sharp at GF(2) via explicit infinite ternary digraph realizations.",
+    "scope": "partial",
+    "status_before": "conjecture",
+    "remainsOpen": "Unrestricted Woodall's conjecture at tau = 3 remains open for arbitrary non-binary non-paving active matroids of rank >= 5 (and for ternary terminal pieces having both rank and corank >= 7, where explicit non-SBO non-paving realizations exist), as well as for general tau >= 4.",
+    "proofSource": "paper.tex",
+    "keywords": "Woodall's conjecture, dijoin packing, directed cuts, active matroids, binary matroids, paving matroids, sparse paving matroids, wheel rigidity",
+    "references": [
+      {
+        "label": "A. Abdi, G. Cornuéjols, and M. Zlatin, On packing dijoins in digraphs and weighted digraphs, SIAM J. Discrete Math. 37 (2023), 2417-2461",
+        "url": "https://arxiv.org/abs/2202.00392"
+      },
+      {
+        "label": "Q. Peng and P. Wu, A universal quarter bound for packing dijoins, Zenodo preprint (Dec 14, 2026)",
+        "url": "https://doi.org/10.5281/zenodo.25138948"
+      },
+      {
+        "label": "G. Cornuéjols, S. Liu, and R. Ravi, Approximately packing dijoins via nowhere-zero flows, Combinatorica 45 (2025)",
+        "url": "https://arxiv.org/abs/2311.04337"
+      },
+      {
+        "label": "A. Abdi, M. Dalirrooyfard, and M. Neuwohner, Cosigning crossing families and outer-planar gadgets (2026)",
+        "url": "https://arxiv.org/abs/2602.24124"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25398625/files/woodall-tau3-binary-paving-dijoins.pdf?download=1"
+      },
+      {
+        "label": "Source & Verifier Archive (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25398625/files/woodall-tau3-binary-paving-dijoins-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/woodall-tau3-binary-paving-dijoins"
+      },
+      {
+        "label": "Standalone Zero-Float Verifier Suite",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/woodall-tau3-binary-paving-dijoins/verify"
+      }
+    ],
+    "certificateSha256": "93b0cf930fbb6f60625731f210b10e1966cb51cf160c3925b8eff017790c6363"
+  },
+  {
     "slug": "matroid-prophet-four-rates-second-offer",
     "title": "Four Sampling Rates and a Second Exchange Offer for Matroid Prophets",
     "date": "2026-12-18",

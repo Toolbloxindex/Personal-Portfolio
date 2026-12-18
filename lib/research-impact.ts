@@ -137,6 +137,7 @@ export const MAJOR_SLUGS = new Set<string>([
   "as-appt-spectral-thresholds",
   "davenport-incidence-identities",
   "matroid-prophet-four-rates-second-offer",
+  "woodall-tau3-binary-paving-dijoins",
 ]);
 
 /**
