@@ -33,6 +33,73 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "ryser-5-partite-matching-two",
+    "title": "Ryser's Conjecture for Five-Partite Hypergraphs with Matching Number Two",
+    "date": "2026-12-18",
+    "published_at": "2026-12-18T22:10:43.355561Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25399625",
+    "pdfUrl": "https://zenodo.org/records/25399625/files/ryser-5-partite-matching-two.pdf?download=1",
+    "domain": "math",
+    "impact": "major",
+    "summary": "Completely resolves Ryser's 1967 conjecture at the five-partite, matching-number-two frontier (r, nu) = (5, 2): every five-partite, five-uniform hypergraph H with matching number nu(H) <= 2 satisfies tau(H) <= 8, and this bound is sharp (attained by two vertex-disjoint copies of the dual affine plane AG(2, 4) with 32 edges and 40 vertices). Building on Konig's theorem, Tuza's intersecting rank-five bound tau <= 4 (re-verified directly inside the bundle), and the projected-matching and disjoint-pair forcing paradigm of Patrick White (arXiv:2609.14281) and Ali Uyar ((4, 3) and (6, 1)), we develop an exact finite-alphabet trace framework for unbounded vertex sets and execute a strictly non-circular elimination of every projected nine-matching in a hypothetical counterexample: closing all 4,096 local six-row leaves via 512 symmetry representatives in 1,000,854 queries (proving 4 <= p_I(D(e)) <= 5 everywhere), enumerating all 34,658,543 nine-row labelings into 14,584 non-isomorphic roots, closing all ten-row extensions in 5,077 queries (proving p_I(H) = 9 for every pair I), eliminating an exceptional eight-symbol triple projection in 765 queries to isolate 310 bipartite nine-row patterns, and collapsing all 310 patterns to zero across nine self-bootstrapping universal-list rounds (310 -> 120 -> 84 -> 54 -> 38 -> 20 -> 5 -> 3 -> 1 -> 0) in 297,295 certified single and disjoint-pair queries (240,353 pair replies, maximum height 14).",
+    "short_description": "Resolves Ryser's 1967 conjecture at (r, nu) = (5, 2), proving every 5-partite 5-uniform hypergraph with nu(H) <= 2 satisfies tau(H) <= 8 (sharp via two disjoint AG(2, 4) copies).",
+    "theorem": "Every five-partite, five-uniform hypergraph $H$ with matching number $\\nu(H) \\le 2$ satisfies $\\tau(H) \\le 8$. Moreover, the bound $8$ is sharp: two vertex-disjoint copies of the dual affine plane $\\mathrm{AG}(2, 4)$ form a five-partite, five-uniform hypergraph with $32$ edges, $40$ vertices ($8$ per part), $\\nu(H) = 2$, and $\\tau(H) = 8$.",
+    "claim_note": "Cross-Family Checked (multi-family proof synthesis + dual independent hostile audits including two zero-shared-code clean-room C++17 re-verifiers, explicit Kuhn maximum bipartite matching cross-checks on 4,345/4,345 augmentation rejections, 62,000 single-row and 1,500 multi-row synthetic soundness fuzz checks plus 990,000 Kuhn checks with 0 false rejections, 8/8 negative mutation rejections, and ASan/UBSan checks with 0 findings). Standalone 4-stage zero-float replay bash verify/replay.sh (29 source files, 0 floats, 0 ast.Div, 0 external SAT/LP solvers) exits 0 in ~2m 01s. Independent human specialist peer review and proof-assistant formalization remain pending.",
+    "aiUse": "AI mathematical reasoning tools across multiple model families assisted with proof development, certificate search, independent adversarial auditing, exposition, and verification scripting. Every finite combinatorial enumeration, isomorphism check, and query-tree certificate is replayed from scratch without floating-point arithmetic or external solvers by two independent implementations in verify/. Independent human specialist peer review and proof-assistant formalization remain pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/ryser-5-partite-matching-two",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2609.14281",
+    "sourceCredit": "J. R. Henderson (1971) / H. J. Ryser; D. Konig (1931); A. Gyarfas (1977); Z. Tuza (1983/1984); R. Aharoni (Combinatorica 2001); P. Haxell and A. Scott (EJC 2012); P. White (arXiv:2609.14281, Sep 2026); A. Uyar (Lean 4 proofs of (4, 3) and (6, 1), aliuyar.dev); OpenAI (Sep 27, 2026 prime-order counterexamples)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "exact_computation",
+    "subject_area": "05C65 Hypergraphs, 05C70 Edge subsets with special properties",
+    "subject": "Ryser's conjecture, five-partite hypergraphs, vertex cover number, matching number, projected matchings, computer-assisted proof",
+    "importance_reason": "Completely settles the 59-year-old Ryser conjecture at the next wide-open two-matching frontier (r, nu) = (5, 2) (tau <= 8, sharp via 2 x AG(2, 4)), advancing directly past Patrick White's Sep 2026 proof of (4, 2) and Ali Uyar's Lean 4 proofs of (4, 3) and (6, 1) via a compact, strictly non-circular, zero-float, zero-SAT exact query-tree elimination (34.6M -> 14,584 -> 310 -> 0) cross-checked by two independent clean-room C++17 verifiers.",
+    "scope": "full",
+    "status_before": "conjecture",
+    "remainsOpen": "Classification of all extremal (5, 2) hypergraphs attaining tau = 8 and remaining open small-parameter cases of Ryser's conjecture such as (7, 1), (4, 4), (5, 3), and (6, 2) remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "Ryser's conjecture, five-partite hypergraphs, vertex cover number, matching number, projected matchings, computer-assisted proof",
+    "references": [
+      {
+        "label": "P. White, Tuza's Ryser-conjecture claim for four-partite hypergraphs with matching number two, arXiv:2609.14281 (Sep 2026)",
+        "url": "https://arxiv.org/abs/2609.14281"
+      },
+      {
+        "label": "A. Uyar, Ryser's conjecture for four-partite hypergraphs with matching number three (Lean 4)",
+        "url": "https://www.aliuyar.dev/math/ryser-conjecture-4-partite/"
+      },
+      {
+        "label": "A. Uyar, Ryser's conjecture in rank six (Lean 4)",
+        "url": "https://www.aliuyar.dev/math/ryser-conjecture-intersecting/"
+      },
+      {
+        "label": "OpenAI, Balanced counterexamples to Ryser's conjecture at prime orders (Sep 27, 2026)",
+        "url": "https://github.com/openai/math/tree/main/preprints/Balanced-Counterexamples-to-Rysers-Conjecture-at-Prime-Orders-September-27-2026"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25399625/files/ryser-5-partite-matching-two.pdf?download=1"
+      },
+      {
+        "label": "Source & Verifier Archive (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25399625/files/ryser-5-partite-matching-two-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/ryser-5-partite-matching-two"
+      },
+      {
+        "label": "Standalone Zero-Float Verifier Suite",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/ryser-5-partite-matching-two/verify"
+      }
+    ],
+    "certificateSha256": "af7eb7198c45715351b59b6a27383a47398eef6f82d64dd711ca87b267c79911"
+  },
+  {
     "slug": "woodall-tau3-binary-paving-dijoins",
     "title": "Woodall's Conjecture at Dicut Size Three: Binary Rigidity, All-Rank Paving Packing, and Finite-Field Prescriptions",
     "date": "2026-12-18",
