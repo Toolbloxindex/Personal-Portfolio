@@ -380,6 +380,7 @@ export const LEAN4_VERIFIED_SLUGS = new Set<string>([
   "christandl-ppt2-d4-clifford",
   "refined-bmv-lower-bound-three-letters-44",
   "transposition-diamond-norm-133-200",
+  "sierksma-tverberg-4-2-planar",
 ]);
 
 /** Results independently audited across all three model families (OpenAI + Google + Anthropic). */
