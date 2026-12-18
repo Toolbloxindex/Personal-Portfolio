@@ -33,6 +33,132 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "matroid-prophet-four-rates-second-offer",
+    "title": "Four Sampling Rates and a Second Exchange Offer for Matroid Prophets",
+    "date": "2026-12-18",
+    "published_at": "2026-12-18T01:02:40.322723Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25364274",
+    "pdfUrl": "https://zenodo.org/records/25364274/files/matroid-prophet-four-rates-second-offer.pdf?download=1",
+    "domain": "cs",
+    "impact": "major",
+    "summary": "Improves both matroid competitive guarantees of Esfandiari and Hajiaghayi (arXiv:2611.06891v2) for every finite matroid. First, for independent identically distributed nonnegative weights arriving in any fixed hidden order (or uniform random order), introduces a signed four-rate rank potential P_J(v) = sum_{j=1}^4 w_j R_J(t_j v) with negative intermediate weights controlled by biased edge-isoperimetric monotonicity and an integral-indicator representation across the quantile cutoff, reducing the band-by-band drift comparison to 35 exact polynomial inequalities certified in 44 rational Bernstein leaves and proving competitive ratio 125/183 (~0.683060) in the ideal model and 0.68306 in worst-case polynomial time (improving 0.676741 by +0.006319). Second, for arbitrary independent nonnegative weights arriving in uniform random order (matroid prophet secretary), augments the Brualdi virtual-basis exchange continuation with a second exchange offer on [1 - delta, 1] whose absent-label ODE cancels s_i(t) identically and directly monetizes overlap mass H linearly, yielding competitive ratio 0.632508 ideal and 0.632507 > 1 - 1/e + 3.864e-4 in worst-case polynomial time (>338x larger additive separation above 1 - 1/e than 1.14e-6).",
+    "short_description": "Improves i.i.d. matroid prophet inequality to 125/183 (~0.68306) via a signed 4-rate potential and general matroid prophet secretary to 0.632508 (>338x larger gain over 1-1/e) via a second exchange offer.",
+    "theorem": "For every finite matroid $M$ with independent nonnegative weights and finite expected offline optimum $F_0$: (1) Under identical laws in any hidden fixed order (or uniform random order), an order-oblivious policy achieves at least $\\frac{125}{183} F_0 \\approx 0.683060\\, F_0$ in the ideal model and $0.68306\\, F_0$ in worst-case polynomial time for explicit finite rational laws. (2) Under arbitrary independent laws in uniform random order, an online policy achieves at least $0.632508\\, F_0$ in the ideal model and $0.632507\\, F_0 > (1 - 1/e + 0.0003864)\\, F_0$ in worst-case polynomial time.",
+    "claim_note": "Cross-Family Checked (Codex proof + Hostile Independent Neon audit + independent numerical grid cross-check). Every scalar inequality, all 35 i.i.d. polynomial drift cases (44 Bernstein leaves), unbounded tail, hinge checks, 6 general-case Bernstein leaves, margins, and a supplementary K_4 Brualdi exchange diagnostic (256 ordered basis pairs) are certified without floats, ast.Div, or asserts by verify_matroid_prophet.py (SHA-256 99c22f73d6fc9d266602e997eb29e1a271c2f9ffb06e43fa76bca52037d56756), replayed standalone under prlimit --as=235000000 in normal and -O modes with byte-identical stdout (SHA-256 363c65866b085dbb837cc1961b4da04ad9046e2f4597a66ea14221b4a9b51b27). Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent cross-family adversarial auditing, exposition, and exact verification scripting. Every scalar inequality, Taylor bound, and Bernstein polynomial certificate is checked without floating-point arithmetic by verify_matroid_prophet.py. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/matroid-prophet-four-rates-second-offer",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2611.06891",
+    "sourceCredit": "H. Esfandiari and M. Hajiaghayi (arXiv:2611.06891v2, Nov 2026); S. Ehsani, M. Hajiaghayi, T. Kesselheim, and S. Singla (SODA 2018); R. Kleinberg and S. M. Weinberg (STOC 2012); D. Ellis, N. Keller, and N. Lifshitz (JCTA 2019); S. Dughmi, T. Roughgarden, and Q. Yan (STOC 2011); R. A. Brualdi (Bull. Austral. Math. Soc. 1969)",
+    "result_type": "bound",
+    "assurance": "exact_computation",
+    "subject_area": "68W27 Online algorithms",
+    "subject": "matroid prophet inequality, prophet secretary, online algorithms, optimal stopping, Brualdi exchange, Bernstein polynomials",
+    "importance_reason": "Advances both headline matroid online selection bounds of Esfandiari and Hajiaghayi (arXiv:2611.06891v2) across every finite matroid: i.i.d. matroid prophet inequality jumps +63 bps from 0.676741 to 125/183 (~0.683060) via a signed four-rate rank potential with negative weights, and general matroid prophet secretary increases the additive margin above 1 - 1/e by more than 338x (from 1.14e-6 to > 3.864e-4, ratio 0.632508 ideal / 0.632507 poly-time) via a second exchange offer.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "The exact optimal competitive ratios for both i.i.d. matroid prophet inequalities (between 125/183 and the single-choice upper bound ~0.7451) and general matroid prophet secretary (between 0.632508 and single-choice upper bounds) remain open, as does whether any matroid has strictly worse i.i.d. ratio than single-choice.",
+    "proofSource": "paper.tex",
+    "keywords": "matroid prophet inequality, prophet secretary, online algorithms, optimal stopping, Brualdi exchange, Bernstein polynomials",
+    "references": [
+      {
+        "label": "H. Esfandiari and M. Hajiaghayi, Prophet secretary for matroids and XOS valuations, arXiv:2611.06891v2 (2026)",
+        "url": "https://arxiv.org/abs/2611.06891"
+      },
+      {
+        "label": "S. Ehsani, M. Hajiaghayi, T. Kesselheim, and S. Singla, Prophet secretary for combinatorial auctions and matroids, SODA 2018",
+        "url": "https://arxiv.org/abs/1710.11213"
+      },
+      {
+        "label": "R. Kleinberg and S. M. Weinberg, Matroid prophet inequalities, STOC 2012",
+        "url": "https://arxiv.org/abs/1201.4764"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25364274/files/matroid-prophet-four-rates-second-offer.pdf?download=1"
+      },
+      {
+        "label": "Source & Verifier Archive (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25364274/files/matroid-prophet-four-rates-second-offer-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/matroid-prophet-four-rates-second-offer"
+      },
+      {
+        "label": "Standalone Python Verifier",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/matroid-prophet-four-rates-second-offer/verify_matroid_prophet.py"
+      }
+    ],
+    "certificateSha256": "99c22f73d6fc9d266602e997eb29e1a271c2f9ffb06e43fa76bca52037d56756"
+  },
+  {
+    "slug": "davenport-incidence-identities",
+    "title": "Coding-Theoretic Zero-Sum Incidence Identities, Characteristic-p Exactness, and Exact Thresholds for Elementary Abelian 2-Groups",
+    "date": "2026-12-18",
+    "published_at": "2026-12-18T00:53:52.827521Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25364066",
+    "pdfUrl": "https://zenodo.org/records/25364066/files/davenport-incidence-identities.pdf?download=1",
+    "domain": "math",
+    "impact": "major",
+    "summary": "Develops a computer-free algebraic and coding-theoretic framework for degree-t zero-sum incidence identities extending Pop, Rad, and Turcas (arXiv:2611.20197v1) in five directions: (1) iterated characteristic-p transfer kappa_s(Q + H; F_p) <= kappa_{s + D(H) - 1}(Q; F_p) for all s >= 0, exact evaluation kappa_t(H; F_p) = D(H) + t for every finite abelian p-group H and t >= 0, and non-homocyclic lower bound kappa_t(Q; K) >= m_r t + D*(Q) when char(K) does not divide m_r; (2) cyclotomic-Fourier criterion yielding explicit integral I_t-identities, a sphere-packing volume bound, a {+1,-1}-weighted binary covering-radius criterion, and the hyperplane-Fourier identity c_E = (-1)^{|E|+1}; (3) universal Hamming-simplex lower bound kappa_t(C_2^r; K) >= 2t + r + m - 1 (r >= 2^m - 1 - m, m >= 3, char(K) != 2) via an exact 4t x 4t integer determinant |det(M_{m,t})| = 2^{2t^2 + (m-3)t + 1}, determining exact kappa_1(C_2^r; K) = min{N >= 1 : 2^r(N+1) < 2^N} = r + m(r) + 1 for every r >= 1 (exponentially reducing the excess above r + 1 from Theta(r) in D_2(C_2^r) to floor(log_2 r) + O(1)); (4) complete computer-free evaluation of kappa_t(C_2^4; K) for every t >= 0 and every field K (5 at t=0; 2t+6 if char(K) != 2; t+5 if char(K) = 2), proving D(C_2^4 + H) <= 2D(H) + 4 for every nontrivial odd p-group H (strictly beating Freeze-Schmid's 2D(H) + 5 and giving D*(G) <= D(G) <= D*(G) + 1 whenever rank(H) <= 4); and (5) general rank-r integral hierarchy at length 2t + c_r with c_r <= ceil(sqrt((2 ln 2) r) 2^{r/2}), exponentially improving Freeze-Schmid's Omega(2^r) disjoint-blocks barrier.",
+    "short_description": "Proves kappa_t(H; F_p)=D(H)+t, exact kappa_1(C_2^r; K) for all r >= 1 via a 4t x 4t simplex determinant, complete kappa_t(C_2^4; K) giving D(C_2^4 + H) <= 2D(H) + 4, and O(sqrt(r) 2^{r/2}) higher-rank bounds.",
+    "theorem": "For finite abelian groups: (1) $\\kappa_s(Q \\oplus H; \\mathbb{F}_p) \\le \\kappa_{s+D(H)-1}(Q; \\mathbb{F}_p)$ and $\\kappa_t(H; \\mathbb{F}_p) = D(H) + t$ for every $p$-group $H$ and $t \\ge 0$. (2) For $r \\ge 2^m - 1 - m$, $m \\ge 3$, $t \\ge 1$, and $\\operatorname{char}(K) \\neq 2$, $\\kappa_t(C_2^r; K) \\ge 2t + r + m - 1$ via $|\\det(M_{m,t})| = 2^{2t^2+(m-3)t+1}$, giving $\\kappa_1(C_2^r; K) = \\min\\{N \\ge 1 : 2^r(N+1) < 2^N\\} = r + m(r) + 1$ for every $r \\ge 1$. (3) $\\kappa_0(C_2^4; K) = 5$, $\\kappa_t(C_2^4; K) = 2t + 6$ ($\\operatorname{char}(K) \\neq 2, t \\ge 1$), and $t + 5$ ($\\operatorname{char}(K) = 2$), whence $D(C_2^4 \\oplus H) \\le 2D(H) + 4$ for every nontrivial odd $p$-group $H$. (4) For every $r \\ge 2$, $D(C_2^r \\oplus H) \\le 2(D(H) - 1) + c_r$ with $c_r \\le \\lceil \\sqrt{(2\\ln 2)r}\\, 2^{r/2} \\rceil$.",
+    "claim_note": "Cross-Family Checked (Pure-Neon algebraic proof + Blind Anthropic Claude Opus Co-Lead audit returning PASS_WITH_MINOR_REVISIONS with all 15 revisions integrated + direct verification of Pop-Rad-Turcas, Freeze-Schmid, and Plagne-Schmid citations). Finite checks across all five theorems (4t x 4t determinants for 3 <= m <= 6, 1 <= t <= 5, direct group-sum separator verification on all 2^N subsets of U_{3,1}, U_{3,2}, U_{3,3}, U_{4,1}, exhaustive short-zero-free GL_4(F_2)-orbits, short-zero lifting, and exact c_r for 2 <= r <= 12) pass without floats, ast.Div, or asserts in verify_davenport_incidence.py (SHA-256 e276b866ab33570c506386a341e46210f3a82d7b5709318f7d932f44b9880aac) under prlimit --as=235000000 in normal and -O modes with byte-identical stdout (SHA-256 ee81950188f2f3c3bdbc58acc1d4d8d9a147a6636203e79dbb93938d63d8fc03). Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent cross-family adversarial auditing, exposition, and exact verification scripting. Finite algebraic checks, determinants, group-sum separator tests, orbit certificates, and exact c_r values are verified without floating-point arithmetic by verify_davenport_incidence.py. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/davenport-incidence-identities",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2611.20197",
+    "sourceCredit": "C. G. Pop, G. C. Rad, and G. C. Turcas (arXiv:2611.20197v1, Nov 2026); M. Freeze and W. A. Schmid (Discrete Math. 310, 2010); A. Plagne and W. A. Schmid (Des. Codes Cryptogr. 61, 2011); J. E. Olson (J. Number Theory 1, 1969)",
+    "result_type": "exact_values",
+    "assurance": "exact_computation",
+    "subject_area": "11B75 Other combinatorial number theory",
+    "subject": "Davenport constant, zero-sum incidence identity, elementary abelian 2-group, Hamming code, simplex code, covering radius",
+    "importance_reason": "Resolves exact degree-1 incidence thresholds kappa_1(C_2^r; K) for every rank r >= 1 and exact all-degree thresholds kappa_t(H; F_p) and kappa_t(C_2^4; K) completely without computer search, strictly beats Freeze-Schmid's exact disjoint-blocks bound for C_2^4 + H (pinning D(C_{2p^a}^4) to within 1 of D* uniformly), and exponentially lowers the higher-rank C_2^r + H additive barrier from Omega(2^r) to O(sqrt(r) 2^{r/2}).",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Closing the gap between 2t + r + m(r) - 1 and 2t + c_r for r >= 5 and t >= 2, deciding D(C_{2p^a}^4) between 8p^a - 3 and 8p^a - 2, and constructing integral hierarchies for composite rank-three quotients such as C_5^3 and C_6^3 remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "Davenport constant, zero-sum incidence identity, elementary abelian 2-group, Hamming code, simplex code, covering radius",
+    "references": [
+      {
+        "label": "C. G. Pop, G. C. Rad, and G. C. Turcas, Integral zero-sum incidence identities and Davenport constants in rank three, arXiv:2611.20197v1 (2026)",
+        "url": "https://arxiv.org/abs/2611.20197"
+      },
+      {
+        "label": "M. Freeze and W. A. Schmid, Remarks on a generalization of the Davenport constant, Discrete Math. 310 (2010), 3373-3389",
+        "url": "https://arxiv.org/abs/0905.4248"
+      },
+      {
+        "label": "A. Plagne and W. A. Schmid, An application of coding theory to estimating Davenport constants, Des. Codes Cryptogr. 61 (2011), 105-118",
+        "url": "https://arxiv.org/abs/1007.0259"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25364066/files/davenport-incidence-identities.pdf?download=1"
+      },
+      {
+        "label": "Source & Verifier Archive (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25364066/files/davenport-incidence-identities-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/davenport-incidence-identities"
+      },
+      {
+        "label": "Standalone Python Verifier",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/davenport-incidence-identities/verify_davenport_incidence.py"
+      }
+    ],
+    "certificateSha256": "e276b866ab33570c506386a341e46210f3a82d7b5709318f7d932f44b9880aac"
+  },
+  {
     "slug": "as-appt-spectral-thresholds",
     "title": "Spectral Thresholds, Absolute Separability, Maximal Witness Negativity, and Volumes of Absolutely PPT States",
     "date": "2026-12-17",

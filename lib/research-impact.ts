@@ -135,6 +135,8 @@ export const MAJOR_SLUGS = new Set<string>([
   "multibit-courtade-kumar-bounds",
   "gmas-complex-balanced-stability",
   "as-appt-spectral-thresholds",
+  "davenport-incidence-identities",
+  "matroid-prophet-four-rates-second-offer",
 ]);
 
 /**
@@ -484,6 +486,7 @@ export const CS_SLUGS = new Set<string>([
   "pernice-deletion-channel-symmetry",
   "metric-ufl-finite-gap-bounds",
   "multibit-courtade-kumar-bounds",
+  "matroid-prophet-four-rates-second-offer",
 ]);
 
 export type ImpactClassifiable = {
