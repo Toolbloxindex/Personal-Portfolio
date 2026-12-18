@@ -384,6 +384,7 @@ export const LEAN4_VERIFIED_SLUGS = new Set<string>([
   "santa-claus-clp-gap-13-4",
   "delta-matroid-ultra-log-concavity",
   "egz-below-4-product-codes",
+  "davenport-incidence-identities",
 ]);
 
 /** Results independently audited across all three model families (OpenAI + Google + Anthropic). */

@@ -99,31 +99,31 @@ const papers: ResearchPaper[] = [
     "slug": "davenport-incidence-identities",
     "title": "Coding-Theoretic Zero-Sum Incidence Identities, Characteristic-p Exactness, and Exact Thresholds for Elementary Abelian 2-Groups",
     "date": "2026-12-18",
-    "published_at": "2026-12-18T00:53:52.827521Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25364066",
-    "pdfUrl": "https://zenodo.org/records/25364066/files/davenport-incidence-identities.pdf?download=1",
+    "published_at": "2026-12-18T17:52:04.530689Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25393943",
+    "pdfUrl": "https://zenodo.org/records/25393943/files/davenport-incidence-identities.pdf?download=1",
     "domain": "math",
     "impact": "major",
-    "summary": "Develops a computer-free algebraic and coding-theoretic framework for degree-t zero-sum incidence identities extending Pop, Rad, and Turcas (arXiv:2611.20197v1) in five directions: (1) iterated characteristic-p transfer kappa_s(Q + H; F_p) <= kappa_{s + D(H) - 1}(Q; F_p) for all s >= 0, exact evaluation kappa_t(H; F_p) = D(H) + t for every finite abelian p-group H and t >= 0, and non-homocyclic lower bound kappa_t(Q; K) >= m_r t + D*(Q) when char(K) does not divide m_r; (2) cyclotomic-Fourier criterion yielding explicit integral I_t-identities, a sphere-packing volume bound, a {+1,-1}-weighted binary covering-radius criterion, and the hyperplane-Fourier identity c_E = (-1)^{|E|+1}; (3) universal Hamming-simplex lower bound kappa_t(C_2^r; K) >= 2t + r + m - 1 (r >= 2^m - 1 - m, m >= 3, char(K) != 2) via an exact 4t x 4t integer determinant |det(M_{m,t})| = 2^{2t^2 + (m-3)t + 1}, determining exact kappa_1(C_2^r; K) = min{N >= 1 : 2^r(N+1) < 2^N} = r + m(r) + 1 for every r >= 1 (exponentially reducing the excess above r + 1 from Theta(r) in D_2(C_2^r) to floor(log_2 r) + O(1)); (4) complete computer-free evaluation of kappa_t(C_2^4; K) for every t >= 0 and every field K (5 at t=0; 2t+6 if char(K) != 2; t+5 if char(K) = 2), proving D(C_2^4 + H) <= 2D(H) + 4 for every nontrivial odd p-group H (strictly beating Freeze-Schmid's 2D(H) + 5 and giving D*(G) <= D(G) <= D*(G) + 1 whenever rank(H) <= 4); and (5) general rank-r integral hierarchy at length 2t + c_r with c_r <= ceil(sqrt((2 ln 2) r) 2^{r/2}), exponentially improving Freeze-Schmid's Omega(2^r) disjoint-blocks barrier.",
-    "short_description": "Proves kappa_t(H; F_p)=D(H)+t, exact kappa_1(C_2^r; K) for all r >= 1 via a 4t x 4t simplex determinant, complete kappa_t(C_2^4; K) giving D(C_2^4 + H) <= 2D(H) + 4, and O(sqrt(r) 2^{r/2}) higher-rank bounds.",
+    "summary": "Develops a computer-free algebraic and coding-theoretic framework for degree-t zero-sum incidence identities extending Pop, Rad, and Turcas (arXiv:2611.20197v1) in five directions: (1) iterated characteristic-p transfer kappa_s(Q + H; F_p) <= kappa_{s + D(H) - 1}(Q; F_p) for all s >= 0, exact evaluation kappa_t(H; F_p) = D(H) + t for every finite abelian p-group H and t >= 0, and non-homocyclic lower bound kappa_t(Q; K) >= m_r t + D*(Q) when char(K) does not divide m_r; (2) cyclotomic-Fourier criterion yielding explicit integral I_t-identities, a sphere-packing volume bound, a {+1,-1}-weighted binary covering-radius criterion, and the hyperplane-Fourier identity c_E = (-1)^{|E|+1}; (3) universal Hamming-simplex lower bound kappa_t(C_2^r; K) >= 2t + r + m - 1 (r >= 2^m - 1 - m, m >= 3, char(K) != 2) via an exact 4t x 4t integer determinant |det(M_{m,t})| = 2^{2t^2 + (m-3)t + 1}, determining exact kappa_1(C_2^r; K) = min{N >= 1 : 2^r(N+1) < 2^N} = r + m(r) + 1 for every r >= 1 (exponentially reducing the excess above r + 1 from Theta(r) in D_2(C_2^r) to floor(log_2 r) + O(1)); (4) complete computer-free evaluation of kappa_t(C_2^4; K) for every t >= 0 and every field K (5 at t=0; 2t+6 if char(K) != 2; t+5 if char(K) = 2), proving D(C_2^4 + H) <= 2D(H) + 4 for every nontrivial odd p-group H (strictly beating Freeze-Schmid's 2D(H) + 5 and giving D*(G) <= D(G) <= D*(G) + 1 whenever rank(H) <= 4); and (5) general rank-r integral hierarchy at length 2t + c_r with c_r <= ceil(sqrt((2 ln 2) r) 2^{r/2}), exponentially improving Freeze-Schmid's Omega(2^r) disjoint-blocks barrier. Version 2.0 adds a complete end-to-end machine-checked Lean 4 formalization (DavenportIncidence, 8,240 lines across 11 files, 0 sorry, 0 native_decide, 53 audited declarations depending solely on standard axioms).",
+    "short_description": "Proves kappa_t(H; F_p)=D(H)+t, exact kappa_1(C_2^r; K) via a 4t x 4t simplex determinant, complete kappa_t(C_2^4; K) with D(C_2^4 + H) <= 2D(H) + 4, and O(sqrt(r) 2^{r/2}) bounds, verified end-to-end in Lean 4.",
     "theorem": "For finite abelian groups: (1) $\\kappa_s(Q \\oplus H; \\mathbb{F}_p) \\le \\kappa_{s+D(H)-1}(Q; \\mathbb{F}_p)$ and $\\kappa_t(H; \\mathbb{F}_p) = D(H) + t$ for every $p$-group $H$ and $t \\ge 0$. (2) For $r \\ge 2^m - 1 - m$, $m \\ge 3$, $t \\ge 1$, and $\\operatorname{char}(K) \\neq 2$, $\\kappa_t(C_2^r; K) \\ge 2t + r + m - 1$ via $|\\det(M_{m,t})| = 2^{2t^2+(m-3)t+1}$, giving $\\kappa_1(C_2^r; K) = \\min\\{N \\ge 1 : 2^r(N+1) < 2^N\\} = r + m(r) + 1$ for every $r \\ge 1$. (3) $\\kappa_0(C_2^4; K) = 5$, $\\kappa_t(C_2^4; K) = 2t + 6$ ($\\operatorname{char}(K) \\neq 2, t \\ge 1$), and $t + 5$ ($\\operatorname{char}(K) = 2$), whence $D(C_2^4 \\oplus H) \\le 2D(H) + 4$ for every nontrivial odd $p$-group $H$. (4) For every $r \\ge 2$, $D(C_2^r \\oplus H) \\le 2(D(H) - 1) + c_r$ with $c_r \\le \\lceil \\sqrt{(2\\ln 2)r}\\, 2^{r/2} \\rceil$.",
-    "claim_note": "Cross-Family Checked (Pure-Neon algebraic proof + Blind Anthropic Claude Opus Co-Lead audit returning PASS_WITH_MINOR_REVISIONS with all 15 revisions integrated + direct verification of Pop-Rad-Turcas, Freeze-Schmid, and Plagne-Schmid citations). Finite checks across all five theorems (4t x 4t determinants for 3 <= m <= 6, 1 <= t <= 5, direct group-sum separator verification on all 2^N subsets of U_{3,1}, U_{3,2}, U_{3,3}, U_{4,1}, exhaustive short-zero-free GL_4(F_2)-orbits, short-zero lifting, and exact c_r for 2 <= r <= 12) pass without floats, ast.Div, or asserts in verify_davenport_incidence.py (SHA-256 e276b866ab33570c506386a341e46210f3a82d7b5709318f7d932f44b9880aac) under prlimit --as=235000000 in normal and -O modes with byte-identical stdout (SHA-256 ee81950188f2f3c3bdbc58acc1d4d8d9a147a6636203e79dbb93938d63d8fc03). Independent human specialist peer review remains pending.",
-    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent cross-family adversarial auditing, exposition, and exact verification scripting. Finite algebraic checks, determinants, group-sum separator tests, orbit certificates, and exact c_r values are verified without floating-point arithmetic by verify_davenport_incidence.py. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "claim_note": "Version 2.0 machine-checks every main lemma, theorem, exact 4t x 4t determinant evaluation, exact threshold determination, and corollary end-to-end in Lean 4 (DavenportIncidence, 8,240 lines across 11 files under Lean v4.37.0-rc1 + Mathlib 31ce06ea, 6,877 Lake jobs, 0 sorry, 0 native_decide, 53 audited declarations depending solely on [propext, Classical.choice, Quot.sound], master theorem davenport_incidence_master). Alongside Lean 4, the Pure-Neon algebraic proof passed a Blind Anthropic Claude Opus Co-Lead audit (PASS_WITH_MINOR_REVISIONS, all 15 revisions integrated), and finite checks pass without floats, ast.Div, or asserts in verify_davenport_incidence.py (SHA-256 e276b866ab33570c506386a341e46210f3a82d7b5709318f7d932f44b9880aac) under prlimit --as=235000000 in normal and -O modes with byte-identical stdout (SHA-256 ee81950188f2f3c3bdbc58acc1d4d8d9a147a6636203e79dbb93938d63d8fc03). Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent cross-family adversarial auditing, Lean 4 formalization, exposition, and exact verification scripting. Every lemma, theorem, and corollary is machine-checked end-to-end in Lean 4 (DavenportIncidence, 0 sorry, standard axioms only), alongside zero-float verification of finite instances by verify_davenport_incidence.py. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
     "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/davenport-incidence-identities",
     "source": "literature",
     "source_url": "https://arxiv.org/abs/2611.20197",
     "sourceCredit": "C. G. Pop, G. C. Rad, and G. C. Turcas (arXiv:2611.20197v1, Nov 2026); M. Freeze and W. A. Schmid (Discrete Math. 310, 2010); A. Plagne and W. A. Schmid (Des. Codes Cryptogr. 61, 2011); J. E. Olson (J. Number Theory 1, 1969)",
     "result_type": "exact_values",
-    "assurance": "exact_computation",
+    "assurance": "lean_full",
     "subject_area": "11B75 Other combinatorial number theory",
     "subject": "Davenport constant, zero-sum incidence identity, elementary abelian 2-group, Hamming code, simplex code, covering radius",
-    "importance_reason": "Resolves exact degree-1 incidence thresholds kappa_1(C_2^r; K) for every rank r >= 1 and exact all-degree thresholds kappa_t(H; F_p) and kappa_t(C_2^4; K) completely without computer search, strictly beats Freeze-Schmid's exact disjoint-blocks bound for C_2^4 + H (pinning D(C_{2p^a}^4) to within 1 of D* uniformly), and exponentially lowers the higher-rank C_2^r + H additive barrier from Omega(2^r) to O(sqrt(r) 2^{r/2}).",
+    "importance_reason": "Resolves exact degree-1 incidence thresholds kappa_1(C_2^r; K) for every rank r >= 1 and exact all-degree thresholds kappa_t(H; F_p) and kappa_t(C_2^4; K) completely without computer search, strictly beats Freeze-Schmid's exact disjoint-blocks bound for C_2^4 + H (pinning D(C_{2p^a}^4) to within 1 of D* uniformly), and exponentially lowers the higher-rank C_2^r + H additive barrier from Omega(2^r) to O(sqrt(r) 2^{r/2}), now verified end-to-end in Lean 4.",
     "scope": "partial",
     "status_before": "open_problem",
     "remainsOpen": "Closing the gap between 2t + r + m(r) - 1 and 2t + c_r for r >= 5 and t >= 2, deciding D(C_{2p^a}^4) between 8p^a - 3 and 8p^a - 2, and constructing integral hierarchies for composite rank-three quotients such as C_5^3 and C_6^3 remain open.",
     "proofSource": "paper.tex",
-    "keywords": "Davenport constant, zero-sum incidence identity, elementary abelian 2-group, Hamming code, simplex code, covering radius",
+    "keywords": "Davenport constant, zero-sum incidence identity, elementary abelian 2-group, Hamming code, simplex code, covering radius, Lean 4",
     "references": [
       {
         "label": "C. G. Pop, G. C. Rad, and G. C. Turcas, Integral zero-sum incidence identities and Davenport constants in rank three, arXiv:2611.20197v1 (2026)",
@@ -140,20 +140,20 @@ const papers: ResearchPaper[] = [
     ],
     "files": [
       {
-        "label": "Preprint PDF (v1.0, Zenodo)",
-        "url": "https://zenodo.org/records/25364066/files/davenport-incidence-identities.pdf?download=1"
+        "label": "Preprint PDF (v2.0, Zenodo)",
+        "url": "https://zenodo.org/records/25393943/files/davenport-incidence-identities.pdf?download=1"
       },
       {
-        "label": "Source & Verifier Archive (v1.0, Zenodo)",
-        "url": "https://zenodo.org/records/25364066/files/davenport-incidence-identities-sources.tar.gz?download=1"
+        "label": "LaTeX sources, Lean 4 formalization, and zero-float verifier (Zenodo)",
+        "url": "https://zenodo.org/records/25393943/files/davenport-incidence-identities-sources.tar.gz?download=1"
       },
       {
-        "label": "GitHub Release Directory",
-        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/davenport-incidence-identities"
+        "label": "Lean 4 Formalization (GitHub)",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/davenport-incidence-identities/verify/lean4"
       },
       {
-        "label": "Standalone Python Verifier",
-        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/davenport-incidence-identities/verify_davenport_incidence.py"
+        "label": "Record metadata (JSON)",
+        "url": "https://zenodo.org/records/25393943/files/metadata.json?download=1"
       }
     ],
     "certificateSha256": "e276b866ab33570c506386a341e46210f3a82d7b5709318f7d932f44b9880aac"
