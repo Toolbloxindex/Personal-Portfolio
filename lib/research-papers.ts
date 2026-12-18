@@ -1554,37 +1554,41 @@ const papers: ResearchPaper[] = [
   {
     "slug": "transposition-diamond-norm-133-200",
     "title": "A Uniform 0.6578 Transposition Bound for Trace-Annihilating Quantum Perturbations and Unitary Maximizer Classification",
-    "date": "2026-12-17",
-    "published_at": "2026-12-17T20:52:43.794390Z",
-    "edition": "2.0",
-    "doi": "10.5281/zenodo.25344657",
-    "previousDoi": "10.5281/zenodo.25294622",
-    "pdfUrl": "https://zenodo.org/records/25344657/files/transposition-diamond-norm-133-200.pdf?download=1",
+    "date": "2026-12-18",
+    "published_at": "2026-12-18T01:49:27.871941Z",
+    "edition": "3.0",
+    "doi": "10.5281/zenodo.25365219",
+    "previousDoi": "10.5281/zenodo.25344657",
+    "pdfUrl": "https://zenodo.org/records/25365219/files/transposition-diamond-norm-133-200.pdf?download=1",
     "domain": "physics",
     "impact": "major",
-    "summary": "Version 2.0 upgrade (superseding v1.0 Zenodo 25294622, 133/200 = 0.665): sharpens the universal diamond-norm transposition submultiplicativity constant for trace-annihilating quantum perturbations (IQOQI Open Quantum Problem 37 / Cha-Lee arXiv:2602.17748v3 Problem 1) to 2/pi <= alpha_CPTP^* <= alpha_HPTA^* <= 3289/5000 = 0.6578 < 2/3 < 1/sqrt(2), slashing Cha-Lee's 1/sqrt(2) (~0.70711) and Zixuan He's sqrt(899/1800) (~0.70671) by more than 0.0489 and closing over 69.95% of the gap to 2/pi. Establishes exact operator characterizations alpha_CPTP(d) = beta_1(d) and alpha_HPTA(d) = beta(d) including singular marginals, proves the exact unitary and rank-two ratio k_d = cot(pi/(2d))/d via the skew-Toeplitz sign matrix, derives exact diamond-norm formulas for individual unitary differences, and completely classifies all maximizing unitary channels for d >= 3 as precisely those whose implementing unitary has spectrum equal to a rotated regular d-gon. Combines a Hahn-Banach marginal identity, quadratic leading-vector discrepancy inequality, and weighted product-unitary second moment certified by two degree-8 rational Bernstein polynomials on [0, 0.1065] and [0.1065, 0.2]; tightens finite-dimensional bounds for d = 3, 4, 5, 6 to 0.63275 < 2/pi, 0.64568, 0.65122, and 0.65402 (with exact qubit constant 1/2); enlarges the triangle-inequality Holevo-Werner range to eps < 2500/3289 (transparently contrasted with the direct eps < 1 swap converse); and sharpens shared-marginal negativity continuity to C = 0.6578.",
-    "short_description": "Version 2.0 sharpens the universal transposition bound (IQOQI Problem 37) to 0.6578 (closing > 69.95% of the gap to 2/pi), improves d = 3..6 bounds, and classifies all maximizing unitary channels.",
+    "summary": "Version 3.0 upgrade (adding a complete 18,779-line zero-sorry Lean 4 formalization; supersedes v2.0 Zenodo 25344657 and v1.0 Zenodo 25294622): sharpens the universal diamond-norm transposition submultiplicativity constant for trace-annihilating quantum perturbations (IQOQI Open Quantum Problem 37 / Cha-Lee arXiv:2602.17748v3 Problem 1) to 2/pi <= alpha_CPTP^* <= alpha_HPTA^* <= 3289/5000 = 0.6578 < 2/3 < 1/sqrt(2), slashing Cha-Lee's 1/sqrt(2) (~0.70711) and Zixuan He's sqrt(899/1800) (~0.70671) by more than 0.0489 and closing over 69.95% of the gap to 2/pi. Establishes exact operator characterizations alpha_CPTP(d) = beta_1(d) and alpha_HPTA(d) = beta(d) including singular marginals, proves the exact unitary and rank-two ratio k_d = cot(pi/(2d))/d via the skew-Toeplitz sign matrix, derives exact diamond-norm formulas for individual unitary differences, and completely classifies all maximizing unitary channels for d >= 3 as precisely those whose implementing unitary has spectrum equal to a rotated regular d-gon. Combines a Hahn-Banach marginal identity, quadratic leading-vector discrepancy inequality, and weighted product-unitary second moment certified by two degree-8 rational Bernstein polynomials on [0, 0.1065] and [0.1065, 0.2]; tightens finite-dimensional bounds for d = 3, 4, 5, 6 to 0.63275 < 2/pi, 0.64568, 0.65122, and 0.65402 (with exact qubit constant 1/2); enlarges the triangle-inequality Holevo-Werner range to eps < 2500/3289 (transparently contrasted with the direct eps < 1 swap converse); and sharpens shared-marginal negativity continuity to C = 0.6578. Every theorem, reduction, classification, adaptive cover, and Bernstein bound is formally machine-checked end to end in Lean 4 (74/74 audited declarations using only standard axioms).",
+    "short_description": "Version 3.0 adds a complete 18,779-line zero-sorry Lean 4 formalization of the universal 0.6578 transposition bound (IQOQI Problem 37, > 69.95% gap closure), d = 3..6 bounds, and unitary maximizer classification.",
     "theorem": "For every dimension $d \\ge 2$ with $k_d = d^{-1}\\cot(\\pi/(2d))$: (1) $k_d = \\alpha_{\\mathrm{unitary}}(d) \\le \\alpha_{\\mathrm{CPTP}}(d) = \\beta_1(d) \\le \\alpha_{\\mathrm{HPTA}}(d) = \\beta(d) < 3289/5000 = 0.6578$, hence $2/\\pi \\le \\alpha_{\\mathrm{CPTP}}^* \\le \\alpha_{\\mathrm{HPTA}}^* \\le 0.6578 < 2/3 < 1/\\sqrt{2}$; (2) for $d \\ge 3$, a non-identity unitary channel $\\mathrm{Ad}_U$ attains $k_d$ iff $\\sigma(U)$ is a rotated regular $d$-gon, with exact individual norms $\\|\\Theta_d \\circ (\\mathrm{id} - \\mathrm{Ad}_U)\\|_\\diamond = 2\\lambda_{\\max}(\\Sigma_{\\sin})$ and $\\|\\mathrm{id} - \\mathrm{Ad}_U\\|_\\diamond = 2\\sqrt{1 - \\nu^2}$; (3) $\\beta(2) = 1/2$ (exact), $\\beta(3) < 0.63275 < 2/\\pi$, $\\beta(4) < 0.64568$, $\\beta(5) < 0.65122$, and $\\beta(6) < 0.65402$; and (4) the triangle-inequality Holevo-Werner converse holds for $\\varepsilon < 2500/3289$ (while the direct swap test gives $d(1-\\varepsilon) \\le g^n$ for all $\\varepsilon < 1$), and shared-marginal states obey $\\|(\\rho_1 - \\rho_2)^\\Gamma\\|_1 \\le \\min\\{C d, \\sqrt{r_\\Gamma/2}\\}\\|\\rho_1 - \\rho_2\\|_1$.",
-    "claim_note": "Version 2.0 tri-family independently audited upgrade (three distinct AI families; supersedes v1.0 Zenodo 25294622 under concept DOI 10.5281/zenodo.25294621). Tightens the universal transposition diamond-norm interval from [2/pi, 133/200] (v1.0) and [2/pi, sqrt(899/1800)] (He, Zenodo 24666457) to [2/pi, 0.6578], closing over 69.95% of the gap from 1/sqrt(2) to 2/pi while leaving the exact optimal constants alpha_CPTP^* and alpha_HPTA^* open inside [2/pi, 0.6578]. Every rational arctangent enclosure, exact cotangent comparison, free-word cyclic trace reduction, d^6-monomial tensor contraction check (d = 2..6), scalar quadratic certificate, adaptive finite-d interval cover, degree-8 rational Bernstein certificate (13-node exact Newton reconstruction), and cyclotomic modulo-Phi_{4d} fixed-witness SDP check is certified without floating-point arithmetic, ast.Div, or asserts by verify_transposition_alpha.py (619 lines, SHA-256 7496a284fa8a4d7f2a6029a6e30692e0efa1ab6ba071c89f38a7a68812e96bc3), replayed standalone under prlimit --as=235000000:235000000 in normal and -O modes with byte-identical 19-line, 1,092-byte stdout (SHA-256 dddf2a5e72e334458345f1e66c88bde8a1d64b43d19a894d8d09f3c7afaa6caf). Independent human specialist peer review remains pending.",
-    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent tri-family adversarial auditing, exposition, and exact verification scripting. Every finite rational enclosure, tensor identity, adaptive cover, cyclotomic SDP check, and degree-8 Bernstein certificate is certified without floating-point arithmetic by verify_transposition_alpha.py (0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "claim_note": "Version 3.0 upgrade (tri-family audited + complete zero-sorry Lean 4 formalization; supersedes v2.0 Zenodo 25344657 and v1.0 Zenodo 25294622 under concept DOI 10.5281/zenodo.25294621). Tightens the universal transposition diamond-norm interval from [2/pi, 133/200] (v1.0) and [2/pi, sqrt(899/1800)] (He, Zenodo 24666457) to [2/pi, 0.6578], closing over 69.95% of the gap from 1/sqrt(2) to 2/pi while leaving the exact optimal constants alpha_CPTP^* and alpha_HPTA^* open inside [2/pi, 0.6578]. Every theorem, reduction, classification, adaptive finite-d interval cover (188 dyadic intervals via pure-kernel decide), weighted second moment, degree-8 rational Bernstein bound, and corollary is formally verified end to end in Lean 4 (leanprover/lean4:v4.37.0-rc1 + Mathlib, 18,779 lines across 14 files in verify/lean4/, zero sorry, zero warnings under -DwarningAsError=true, all 74 audited declarations depending exclusively on [propext, Classical.choice, Quot.sound]). Independently, verify_transposition_alpha.py (619 lines, SHA-256 7496a284fa8a4d7f2a6029a6e30692e0efa1ab6ba071c89f38a7a68812e96bc3) replays standalone under prlimit --as=235000000:235000000 in normal and -O modes with byte-identical 19-line, 1,092-byte stdout (SHA-256 dddf2a5e72e334458345f1e66c88bde8a1d64b43d19a894d8d09f3c7afaa6caf). Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent tri-family adversarial auditing, Lean 4 formalization, exposition, and exact verification scripting. Every result is formally machine-checked in Lean 4 (18,779 lines, 0 sorry, 74/74 standard-axiom declarations) and independently certified without floating-point arithmetic by verify_transposition_alpha.py (0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
     "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/transposition-diamond-norm-133-200",
     "source": "literature",
     "source_url": "https://arxiv.org/abs/2602.17748",
     "sourceCredit": "H. Cha and J. Lee (arXiv:2602.17748v3, Sep 2026; IQOQI Open Quantum Problem 37); Z. He (Zenodo 24666457, Nov 2026); H.-C. Cheng and P.-C. Liu (arXiv:2606.06246); A. S. Holevo and R. F. Werner (Phys. Rev. A 63, 2001); A. Muller-Hermes, D. Reeb, and M. M. Wolf (J. Math. Phys. 57, 2016)",
     "result_type": "bound",
-    "assurance": "exact_computation",
+    "assurance": "lean_full",
     "subject_area": "81P45 Quantum information, communication, networks",
     "subject": "Diamond norm, transposition map, partial transpose, trace-annihilating maps, unitary channels, Holevo-Werner converse, negativity continuity",
-    "importance_reason": "Tightens the dimension-uniform transposition submultiplicativity constant for trace-annihilating quantum perturbations (IQOQI Open Quantum Problem 37) to 0.6578 (closing over 69.95% of the gap from 1/sqrt(2) to 2/pi via a weighted product-unitary second moment), improves finite-dimensional bounds for d = 3..6 including beta(3) < 0.63275 < 2/pi, and completely classifies all maximizing unitary channels for d >= 3 as rotated regular d-gons.",
+    "importance_reason": "Tightens the dimension-uniform transposition submultiplicativity constant for trace-annihilating quantum perturbations (IQOQI Open Quantum Problem 37) to 0.6578 (closing over 69.95% of the gap from 1/sqrt(2) to 2/pi via a weighted product-unitary second moment), improves finite-dimensional bounds for d = 3..6 including beta(3) < 0.63275 < 2/pi, completely classifies all maximizing unitary channels for d >= 3 as rotated regular d-gons, and is verified end to end in Lean 4 (18,779 lines, 0 sorry).",
     "scope": "partial",
     "status_before": "open_problem",
     "remainsOpen": "Determining the exact universal constants alpha_CPTP^* and alpha_HPTA^* inside [2/pi, 0.6578] (in particular whether alpha_CPTP^* = alpha_HPTA^* = 2/pi and whether higher-rank perturbations can beat k_d in any finite dimension d >= 3) remains open.",
     "proofSource": "paper.tex",
-    "keywords": "quantum information, diamond norm, transposition map, partial transpose, trace-annihilating maps, Holevo-Werner converse, negativity, IQOQI Open Quantum Problem 37",
+    "keywords": "quantum information, diamond norm, transposition map, partial transpose, trace-annihilating maps, Holevo-Werner converse, negativity, IQOQI Open Quantum Problem 37, Lean 4 formalization",
     "references": [
       {
         "label": "Cha and Lee (v3, Sep 2026), Refining transposition bounds from traceless quantum perturbations, arXiv:2602.17748",
         "url": "https://arxiv.org/abs/2602.17748"
+      },
+      {
+        "label": "Correia (17 Dec 2026), Version 2.0 (0.6578 bound & unitary classification), Zenodo 10.5281/zenodo.25344657",
+        "url": "https://doi.org/10.5281/zenodo.25344657"
       },
       {
         "label": "Correia (16 Dec 2026), Version 1.0 (133/200 bound), Zenodo 10.5281/zenodo.25294622",
@@ -1609,19 +1613,23 @@ const papers: ResearchPaper[] = [
     ],
     "files": [
       {
-        "label": "Preprint PDF (v2.0, Zenodo)",
-        "url": "https://zenodo.org/records/25344657/files/transposition-diamond-norm-133-200.pdf?download=1"
+        "label": "Preprint PDF (v3.0, Zenodo)",
+        "url": "https://zenodo.org/records/25365219/files/transposition-diamond-norm-133-200.pdf?download=1"
       },
       {
-        "label": "Source & Verifier Archive (v2.0, Zenodo)",
-        "url": "https://zenodo.org/records/25344657/files/transposition-diamond-norm-133-200-sources.tar.gz?download=1"
+        "label": "Source & Verifier Archive (v3.0, Zenodo)",
+        "url": "https://zenodo.org/records/25365219/files/transposition-diamond-norm-133-200-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Lean 4 Formalization (18,779 LOC, 0 sorry)",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/transposition-diamond-norm-133-200/verify/lean4"
       },
       {
         "label": "GitHub Release Directory",
         "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/transposition-diamond-norm-133-200"
       },
       {
-        "label": "Standalone Python Verifier (v2.0)",
+        "label": "Standalone Python Verifier (v3.0)",
         "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/transposition-diamond-norm-133-200/verify_transposition_alpha.py"
       }
     ],
