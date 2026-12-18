@@ -381,6 +381,7 @@ export const LEAN4_VERIFIED_SLUGS = new Set<string>([
   "refined-bmv-lower-bound-three-letters-44",
   "transposition-diamond-norm-133-200",
   "sierksma-tverberg-4-2-planar",
+  "santa-claus-clp-gap-13-4",
 ]);
 
 /** Results independently audited across all three model families (OpenAI + Google + Anthropic). */
