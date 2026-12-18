@@ -33,6 +33,77 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "as-appt-spectral-thresholds",
+    "title": "Spectral Thresholds, Absolute Separability, Maximal Witness Negativity, and Volumes of Absolutely PPT States",
+    "date": "2026-12-17",
+    "published_at": "2026-12-17T23:54:21.120083Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25362643",
+    "pdfUrl": "https://zenodo.org/records/25362643/files/as-appt-spectral-thresholds.pdf?download=1",
+    "domain": "physics",
+    "impact": "major",
+    "summary": "Establishes five major results connecting IQOQI Open Quantum Problem 15 (absolutely separable vs absolutely PPT spectra on C^m x C^n, 3 <= m <= n, d = mn), extremal entanglement witnesses, spectral volumes, and maximum purity thresholds. First, proves a simultaneous Schmidt-basis upper bound on total negativity N(W) <= sum_{i<j} sqrt(t_i t_j) and largest negative magnitude alpha(W) <= sqrt(t_1 t_2) for every unit-trace block-positive operator, yielding an explicit m x m PSD sufficient test for AS that matches the necessary APPT test on all one-outlier three-level spectra (A, B^{[h-1]}, C^{[d-h]}) (r <= h <= d - s), proving every three-level AKW purity counterexample of Tran (arXiv:2611.01492v1) and Jung (Zenodo 24733682) is absolutely separable, together with the exact witness tradeoff max_W(p alpha + q N). Second, characterizes equality at maximal witness negativity N(W) = (m-1)/2 as convex combinations of partial transposes of maximally entangled projectors on orthogonal m-dimensional subspaces (always decomposable), resolving Conjectures 12 and 13 of Song and Chen (arXiv:2508.11308v2) for all m >= 2. Third, proves matrix-level local coincidence (Y^Gamma >= 0 implies Y separable) near every mI - S (||S||_infty <= 1), yielding local AS = APPT coincidence in a ratio band lambda_1/lambda_d <= (m+1)/(m-1) + eps_{m,n}, plus quantitative witness stability ||W||_infty <= 1/m + 7 sqrt(delta) (2DG >= 49 m E^2 implies AS) proving V_AS/V_CAS = V_APPT/V_CAS = beta_m(1 + O_m(d^-1)) with beta_m = r^r s^(s-1)/(r!(s-1)!) and first-order APPT loss gamma_m > 0. Fourth, determines exact maximum purity and unique ordered maximizers of AS and APPT for all 4 <= m <= 10 and n >= m via an exact float-free polyhedral certificate (transitions 14, 19, 23, 27, 31, 35 for m = 4..9; isolated quartic-root maximizers at m = 10, n = 38, 39, 40 with h = 148, 154, 161, switching to c at n = 41). Fifth, proves the exact eventual purity threshold n_0(m) = 1 + floor((m^2 + 5m + 7)/4) for all sufficiently large m, for both APPT and AS.",
+    "short_description": "Proves AS=APPT on one-outlier spectra, resolves Song-Chen Conjectures 12-13, proves exact AS/APPT asymptotic volumes, solves purity for m<=10, and proves n_0(m) = 1 + floor((m^2+5m+7)/4) for large m.",
+    "theorem": "For bipartite systems $\\mathbb{C}^m \\otimes \\mathbb{C}^n$ ($3 \\le m \\le n$, $d = mn$, $r = m(m-1)/2$, $s = m(m+1)/2$): (1) Any unit-trace block-positive $W$ satisfies $N(W) \\le \\sum_{i<j}\\sqrt{t_i t_j}$ and $\\alpha(W) \\le \\sqrt{t_1 t_2}$ in a common Schmidt basis, so $M(A, B, C) \\succeq 0$ implies $\\mathrm{AS}_{m,n}$ and coincides with $\\mathrm{APPT}_{m,n}$ on all three-level spectra $(A, B^{[h-1]}, C^{[d-h]})$ ($r \\le h \\le d-s$). (2) $N(W) = (m-1)/2$ holds iff $W$ is a convex combination of partial transposes of maximally entangled projectors on orthogonal $m$-dimensional subspaces, resolving Conjectures~12 and~13 of Song and Chen (arXiv:2508.11308v2) for all $m \\ge 2$. (3) Every $X = mI - S$ ($\\|S\\|_\\infty \\le 1$) has a Hermitian neighborhood where PPT implies separable, giving $\\mathrm{AS} = \\mathrm{APPT}$ on $\\lambda_1/\\lambda_d \\le (m+1)/(m-1) + \\varepsilon_{m,n}$; quantitative stability $\\|W\\|_\\infty \\le 1/m + 7\\sqrt{\\delta}$ gives $V_{\\mathrm{AS}}/V_{\\mathrm{CAS}} = V_{\\mathrm{APPT}}/V_{\\mathrm{CAS}} = \\beta_m(1 + O_m(d^{-1}))$ with $\\beta_m = r^r s^{s-1}/(r!(s-1)!)$ and $V_{\\mathrm{APPT}}/V_U = 1 - \\gamma_m/d + o_m(d^{-1})$. (4) For $4 \\le m \\le 9$, $\\mathrm{AS}_{m,n}$ and $\\mathrm{APPT}_{m,n}$ share the unique purity maximizer switching from $o$ to $c$ at $n = 14, 19, 23, 27, 31, 35$; for $m = 10$, $o$ wins for $n \\le 37$, $c$ wins for $n \\ge 41$, and unique isolated quartic-root spectra on $(3, 4)$ win at $n = 38, 39, 40$ ($h = 148, 154, 161$). (5) For all sufficiently large $m$, $n_0(m) = 1 + \\lfloor (m^2 + 5m + 7)/4 \\rfloor$ for both $\\mathrm{APPT}$ and $\\mathrm{AS}$.",
+    "claim_note": "Cross-family independently audited proof with standalone exact rational/polyhedral verification. Every finite certificate for 4 <= m <= 10, polynomial identity for Theorem 4, 154 witness Gram/swap checks, and 18 rational LDL^T checks is verified without floats, ast.Div, or asserts by verify_as_appt.py (SHA-256 a9383459820b8e56d466b9d49b131a0138b9c42596f9138d2806226332e3ab9d), replayed standalone under prlimit --as=235000000:235000000 in normal and -O modes with byte-identical stdout (SHA-256 218b35fd2ca27e108989fb721a9ab28c768117fdd1648cd5e78f047766510f74). Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent cross-family adversarial auditing, exposition, and exact verification scripting. All finite algebraic, polynomial, rational LDL^T, and polyhedral certificates are checked without floating-point arithmetic by verify_as_appt.py. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/as-appt-spectral-thresholds",
+    "source": "literature",
+    "source_url": "https://oqp.iqoqi.oeaw.ac.at/separability-from-spectrum",
+    "sourceCredit": "IQOQI Open Quantum Problem 15 (Knill / Werner); R. Hildebrand (Phys. Rev. A 76, 2007); Z. Song and L. Chen (arXiv:2508.11308v2, 2025); J. Ahiable, N. B. T. Kothakonda, and A. Winter (arXiv:2608.03390, 2026); A. T. Tran (arXiv:2611.01306 and arXiv:2611.01492v1, 2026); H. C. Jung (Zenodo 24733682, 25233763, 25192969, 2026)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "exact_computation",
+    "subject_area": "81P40 Quantum coherence, entanglement, quantum correlations",
+    "subject": "absolute separability, absolutely PPT states, entanglement witnesses, maximum purity, Song-Chen conjectures, spectral volume",
+    "importance_reason": "Resolves Song-Chen Conjectures 12 and 13 for all m >= 2, proves AS=APPT on all one-outlier 3-level spectra (certifying absolute separability of all Tran/Jung AKW counterexamples), establishes matrix-level local coincidence and exact asymptotic simplex volumes V_AS/V_CAS = V_APPT/V_CAS = beta_m(1 + O_m(d^-1)), settles exact maximum purity for all 4 <= m <= 10 and all n >= m, and proves the exact eventual threshold n_0(m) = 1 + floor((m^2 + 5m + 7)/4) for all sufficiently large m.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Global equality AS_{m,n} = APPT_{m,n} in IQOQI Open Quantum Problem 15 remains open, as do effective lower bounds on the first m of validity in Theorem 4 and intermediate finite dimensions for m >= 11.",
+    "proofSource": "paper.tex",
+    "keywords": "absolute separability, absolutely PPT states, entanglement witnesses, maximum purity, Song-Chen conjectures, spectral volume",
+    "references": [
+      {
+        "label": "IQOQI Vienna Open Quantum Problem 15: Separability from spectrum",
+        "url": "https://oqp.iqoqi.oeaw.ac.at/separability-from-spectrum"
+      },
+      {
+        "label": "Z. Song and L. Chen, Spectral characterizations of entanglement witnesses, arXiv:2508.11308v2 (2025)",
+        "url": "https://arxiv.org/abs/2508.11308"
+      },
+      {
+        "label": "A. T. Tran, Purity maxima, absolute separability, and spectral volumes of absolutely PPT states, arXiv:2611.01492v1 (2026)",
+        "url": "https://arxiv.org/abs/2611.01492"
+      },
+      {
+        "label": "J. Ahiable, N. B. T. Kothakonda, and A. Winter, The geometry of absolute separability and other convex matrix properties from spectrum, arXiv:2608.03390 (2026)",
+        "url": "https://arxiv.org/abs/2608.03390"
+      },
+      {
+        "label": "H. C. Jung, Three-eigenvalue counterexamples to the purity formula for absolutely PPT states, Zenodo 24733682 (2026)",
+        "url": "https://doi.org/10.5281/zenodo.24733682"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25362643/files/as-appt-spectral-thresholds.pdf?download=1"
+      },
+      {
+        "label": "Source & Verifier Archive (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25362643/files/as-appt-spectral-thresholds-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/as-appt-spectral-thresholds"
+      },
+      {
+        "label": "Standalone Python Verifier",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/as-appt-spectral-thresholds/verify_as_appt.py"
+      }
+    ],
+    "certificateSha256": "a9383459820b8e56d466b9d49b131a0138b9c42596f9138d2806226332e3ab9d"
+  },
+  {
     "slug": "gmas-complex-balanced-stability",
     "title": "Structural Linear and Global Stability of Complex-Balanced Equilibria in Generalized Mass-Action Systems",
     "date": "2026-12-17",

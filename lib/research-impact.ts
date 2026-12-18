@@ -134,6 +134,7 @@ export const MAJOR_SLUGS = new Set<string>([
   "transposition-diamond-norm-133-200",
   "multibit-courtade-kumar-bounds",
   "gmas-complex-balanced-stability",
+  "as-appt-spectral-thresholds",
 ]);
 
 /**
@@ -430,6 +431,7 @@ export const PHYSICS_SLUGS = new Set<string>([
   "refined-bmv-lower-bound-three-letters-44",
   "transposition-diamond-norm-133-200",
   "two-qudit-stabilizer-purity-stability",
+  "as-appt-spectral-thresholds",
 ]);
 
 export const BIOLOGY_SLUGS = new Set<string>([
@@ -448,6 +450,7 @@ export const BIOLOGY_SLUGS = new Set<string>([
   "ahmed-shiu-directed-cycle-singular-locus",
   "crawford-kahrl-gedeon-genetic-network-distinguishability",
   "phylogenetic-arity-stability",
+  "crnt-planar-hilbert-limit-cycles",
   "gmas-complex-balanced-stability",
 ]);
 
