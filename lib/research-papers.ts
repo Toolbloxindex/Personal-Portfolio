@@ -33,6 +33,73 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "strong-edge-coloring-finite-degree",
+    "title": "Explicit Finite-Degree Bounds for the Strong Chromatic Index of General and Bipartite Graphs",
+    "date": "2026-12-19",
+    "published_at": "2026-12-19T06:48:46.341930Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25408224",
+    "pdfUrl": "https://zenodo.org/records/25408224/files/strong-edge-coloring-finite-degree.pdf?download=1",
+    "domain": "math",
+    "impact": "major",
+    "summary": "Establishes completely explicit, threshold-free upper bounds on the strong chromatic index chi'_s(G) = chi(L(G)^2) for both general and bipartite finite simple graphs without relying on unrefereed external preprints. First, for every integer d >= 5 and every graph with Delta(G) <= d, proves chi'_s(G) <= min{2d^2 - 3d + 1_{d <= 16}, floor(191 d^2 / 100)}. This sets new unrestricted finite-degree records of 36 at d = 5 (beating Zang 2015's 37), 55 at d = 6 (beating Runze Wang arXiv:2609.33945's 57), and 78 at d = 7 (beating Fouquet-Jolivet 84), removes the girth-5 restriction from Zang's 2d^2 - 3d + 2 for all d >= 5 via an elementary precoloring-pair construction around a root maximizing exterior removal, drops to 2d^2 - 3d on 17 <= d <= 33 via simultaneous reserved stars, four-resource iterative rounding, and two-round deterministic precoloring (certified across all 6,154 parameter triples), and achieves floor(1.91 d^2) uniformly for all d >= 34 via a self-contained minimum-degree 4-cycle conflict count, exact order-statistic bin-occupancy weighting under conditional negative association, and a direct log-derivative lower-tail bound certified across 100 exact rational LLL bands ending in [1216, infinity). Second, for every bipartite graph with part degree bounds a, b >= 2, an elementary middle-column degeneracy proof gives chi'_s(G) <= 2ab - 2a - 2b + 4, and paired with 95 bipartite LLL bands proves chi'_s(G) <= min{2d^2 - 4d + 4, floor(19 d^2 / 10)} for symmetric bipartite d >= 4, establishing the first unrestricted bipartite records 20, 26, 34, 52, 74 for (4, 4), (4, 5), (5, 5), (6, 6), (7, 7) and floor(1.90 d^2) uniformly from d = 39. Also proves vertex-minimal reductions at 2d^2 - 3d (4 <= d <= 7), a closed-neighborhood partition bound 2d^2 - 4d + 4 (giving 20 at d = 4), and depth-4 bipartite edge balls forcing exactly 2(d - 1) single-component exterior Kempe transfers (6, 8, 10, 12 for d = 4, 5, 6, 7).",
+    "short_description": "Proves explicit threshold-free strong chromatic index bounds: 36, 55, 78 at d = 5, 6, 7 and floor(1.91 d^2) from d = 34 (general); 2ab - 2a - 2b + 4 (20, 26, 34) and floor(1.90 d^2) from d = 39 (bipartite).",
+    "theorem": "For every integer $d \\ge 5$ and every finite simple graph $G$ with $\\Delta(G) \\le d$, $\\chi'_s(G) \\le \\min\\{2d^2 - 3d + \\mathbf{1}_{d \\le 16},\\, \\lfloor 191 d^2 / 100 \\rfloor\\}$ (yielding $36, 55, 78$ at $d = 5, 6, 7$ and $\\lfloor 1.91 d^2 \\rfloor$ uniformly for all $d \\ge 34$). For every bipartite graph with part maximum degrees $a, b \\ge 2$, $\\chi'_s(G) \\le 2ab - 2a - 2b + 4$, and for symmetric bipartite $\\Delta(G) \\le d \\ge 4$, $\\chi'_s(G) \\le \\min\\{2d^2 - 4d + 4,\\, \\lfloor 19 d^2 / 10 \\rfloor\\}$ (yielding $20, 26, 34, 52, 74$ for $(4, 4), (4, 5), (5, 5), (6, 6), (7, 7)$ and $\\lfloor 1.90 d^2 \\rfloor$ uniformly for all $d \\ge 39$). Moreover, vertex-minimal reductions hold at $2d^2 - 3d$ ($4 \\le d \\le 7$) and depth-$4$ bipartite edge balls require exactly $2(d - 1)$ single-component exterior Kempe transfers.",
+    "claim_note": "Cross-Family Checked (self-contained analytical proofs + dual independent hostile audits [Striker R3 PASS_WITH_MINOR_FIXES and Cold-Start Blind Adversarial Referee MINOR_REVISION, both independently identifying and confirming the integrated 2-sentence d = 18 high-row fractional load fix and m = 4, l = 1 parity note] + standalone zero-float, zero-solver Python 3.10+ suite bash verify/replay.sh across 8 modules passing in 34.24s, certifying all 6,154 star-packing triples, all 195 exact rational LLL bands, 597,309 constructively colored edges across 65,579 bipartite + 134 regular graphs, exact Kempe transfers 6, 8, 10, 12, and an independent zero-shared-code clean-room verifier). Independent human specialist peer review and proof-assistant formalization remain pending.",
+    "aiUse": "AI mathematical reasoning tools across multiple model families assisted with proof discovery, independent adversarial auditing, exposition, and exact-arithmetic verification scripting. All theorems are proved completely and self-containedly without relying on unrefereed external preprints, and all finite censuses and interval certificates are replayed without floats or solvers by verify/replay.sh. Independent human specialist peer review and proof-assistant formalization remain pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/strong-edge-coloring-finite-degree",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/1806.07012",
+    "sourceCredit": "J.-L. Fouquet and J.-L. Jolivet (Ars Combin. 1983); R. J. Faudree, A. Gyarfas, R. H. Schelp, and Z. Tuza (Discrete Math. 1989); P. Horak (1990); L. D. Andersen (Discrete Math. 1992); R. A. Brualdi and J. J. Quinn Massey (Discrete Math. 1993); P. Horak, H. Qing, and W. T. Trotter (JGT 1993); M. Molloy and B. Reed (JCTB 1997); D. W. Cranston (Discrete Math. 2006); C. Zang (arXiv:1510.00785, 2015); H. Bruhn and F. Joos (CPC 2018); M. Huang, M. Santana, and G. Yu (EJC 2018); E. Hurley, R. de Joannis de Verclos, and R. J. Kang (Adv. Comb. 2022); E. Davey et al. (arXiv:2607.17421, 2026); R. Wang (arXiv:2609.33945, 2026); R. Luo, G. Yu, and X. Zhou (arXiv:2611.10883, 2026); X. Hu, J. Kong, and Y. Xue (arXiv:2611.25381, 2026); F. Garcia, B. Lidicky, and A. Methuku (Hexagon 2612.03776v1, Dec 2026)",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "05C15 Coloring of graphs and hypergraphs, 05C70 Edge subsets with special properties",
+    "subject": "Strong chromatic index, strong edge-coloring, Erdos-Nesetril conjecture, Brualdi-Quinn conjecture, bipartite graphs, Lovasz local lemma",
+    "importance_reason": "Advances unrestricted finite-degree strong edge-coloring across every degree d >= 5 (general: 36, 55, 78 at d = 5, 6, 7; 2d^2 - 3d on 17..33; floor(1.91 d^2) uniformly from d = 34) and every bipartite (a, b) >= (2, 2) (2ab - 2a - 2b + 4 via an elementary middle-column degeneracy proof giving 20, 26, 34, 52, 74 and floor(1.90 d^2) from d = 39), completely threshold-free with zero unspecified Delta_0.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Closing the remaining single color at general d = 4 (21 to 20, the Erdos-Nesetril conjecture at Delta = 4), narrowing finite-degree general and bipartite bounds toward 5d^2/4 and ab at moderate degrees, and deriving an explicit finite threshold for asymptotic large-Delta theorems remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "strong chromatic index, strong edge-coloring, Erdos-Nesetril conjecture, Brualdi-Quinn conjecture, bipartite graphs, Lovasz local lemma",
+    "references": [
+      {
+        "label": "M. Huang, M. Santana, and G. Yu, Strong chromatic index of graphs with maximum degree four, Electron. J. Combin. 25(3), 2018",
+        "url": "https://arxiv.org/abs/1806.07012"
+      },
+      {
+        "label": "C. Zang, The strong chromatic index of graphs with maximum degree Delta, arXiv:1510.00785 (2015)",
+        "url": "https://arxiv.org/abs/1510.00785"
+      },
+      {
+        "label": "R. Wang, Strong edge coloring of graphs with maximum degree 6, arXiv:2609.33945 (2026)",
+        "url": "https://arxiv.org/abs/2609.33945"
+      },
+      {
+        "label": "R. Luo, G. Yu, and X. Zhou, The Brualdi-Quinn conjecture on strong edge-coloring holds fractionally and asymptotically, arXiv:2611.10883 (2026)",
+        "url": "https://arxiv.org/abs/2611.10883"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25408224/files/strong-edge-coloring-finite-degree.pdf?download=1"
+      },
+      {
+        "label": "Source & Verifier Archive (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25408224/files/strong-edge-coloring-finite-degree-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/strong-edge-coloring-finite-degree"
+      },
+      {
+        "label": "Standalone Zero-Float Verification Suite",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/strong-edge-coloring-finite-degree/verify"
+      }
+    ],
+    "certificateSha256": "1519b42cb36b657da6137c5eac12c088c1ab33223fd53aecb76f1a5a028b9bbf"
+  },
+  {
     "slug": "rota-basis-four-row-types",
     "title": "Four Row Types in Rota's Basis Conjecture: Rank-Four-Multiple Cores, Odd-Rank Regimes, and Universal Two-Fold Decompositions",
     "date": "2026-12-19",
@@ -3198,33 +3265,34 @@ const papers: ResearchPaper[] = [
   {
     "slug": "randomized-online-makespan-1913",
     "title": "A 1.913-Competitive Randomized Online Algorithm for Makespan Minimization on Identical Machines",
-    "date": "2026-12-16",
-    "published_at": "2026-12-16T08:34:08.258645Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25277658",
-    "pdfUrl": "https://zenodo.org/records/25277658/files/randomized-online-makespan-1913.pdf?download=1",
+    "date": "2026-12-19",
+    "published_at": "2026-12-19T06:51:46.987559Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25408312",
+    "previousDoi": "10.5281/zenodo.25277658",
+    "pdfUrl": "https://zenodo.org/records/25408312/files/randomized-online-makespan-1913.pdf?download=1",
     "domain": "cs",
     "impact": "major",
     "selectedHighlight": true,
-    "summary": "Breaks Susanne Albers's 24-year-old STOC 2002 upper bound (1.916) for non-preemptive randomized online makespan minimization on m identical parallel machines against an oblivious adversary, proving R_m <= 1913/1000 = 1.913 for every m >= 10,000 (-0.003, nearly doubling the randomization gain over Fleischer-Wahl 1.9201 and crossing Albers's noted 1.915 simple-bias barrier). The algorithm mixes two deterministic virtual schedules A (probability 11/20, rank fraction k = floor(0.30m)/m, cap 1.805v) and B (probability 9/20, rank fraction l = floor(0.39m)/m), coupling B's load cap to the top (1 - k)m load sum lambda of updated schedule A via cap_B = min(Cv, max(Dv, D*lambda/(1 - kX))). Monotonicity of lambda protects earlier higher-rank placements in B even when OPT subsequently grows. Analyzed via a variable-omitted-excess potential F_j, synchronized critical-crossing charging of jobs crossing in A without crossing in B, and a zero-float adaptive ODE interval cover (188 direct + 88 joint outer intervals, 6,299 inner boxes). Also provides an explicit finite-rounding refinement of Jianan Lin's November 2026 branching construction (arXiv:2611.38209v1, valid for m >= 10^8), certifying R_m >= 9896104151/6250000000 - 1/m = 1.58337666416 - 1/m for every m >= 10,000.",
-    "short_description": "Breaks Albers's 24-year 1.916 randomized online makespan bound to 1.913 for all m >= 10,000 via coupled-cap mixtures, plus finite lower bound >= 1.583376.",
+    "summary": "Breaks Susanne Albers's 24-year-old STOC 2002 upper bound (1.916) for non-preemptive randomized online makespan minimization on m identical parallel machines against an oblivious adversary, proving R_m <= 1913/1000 = 1.913 for every m >= 10,000 (-0.003, nearly doubling the randomization gain over Fleischer-Wahl 1.9201 and crossing Albers's noted 1.915 simple-bias barrier). The algorithm mixes two deterministic virtual schedules A (probability 11/20, rank fraction k = floor(0.30m)/m, cap 1.805v) and B (probability 9/20, rank fraction l = floor(0.39m)/m), coupling B's load cap to the top (1 - k)m load sum lambda of updated schedule A via cap_B = min(Cv, max(Dv, D*lambda/(1 - kX))). Monotonicity of lambda protects earlier higher-rank placements in B even when OPT subsequently grows. Analyzed via a variable-omitted-excess potential F_j, synchronized critical-crossing charging of jobs crossing in A without crossing in B, and a zero-float adaptive ODE interval cover (188 direct + 88 joint outer intervals). Also provides an explicit finite-rounding refinement of Jianan Lin's November 2026 branching construction (arXiv:2611.38209v1, valid for m >= 10^8), certifying R_m >= 9896104151/6250000000 - 1/m = 1.58337666416 - 1/m for every m >= 10,000. In v2.0, both theorems and their asymptotic corollary are machine-checked end-to-end in Lean 4 (verify/lean4/, 46 files, 11,328 lines, 6,703 Lake jobs, pure-kernel rfl with zero native_decide, standard axioms only).",
+    "short_description": "Breaks Albers's 24-year 1.916 randomized online makespan bound to 1.913 for all m >= 10,000 via coupled-cap mixtures, plus finite lower bound >= 1.583376 (v2.0: complete Lean 4 formalization).",
     "theorem": "For non-preemptive randomized online makespan minimization on $m$ identical parallel machines against an oblivious adversary, every $m \\ge 10{,}000$ satisfies $R_m \\le 1913/1000 = 1.913$ (improving Albers, STOC 2002, $1.916$) and $R_m \\ge 9896104151/6250000000 - 1/m = 1.58337666416 - 1/m$ (explicit finite-rounding refinement of Lin, arXiv:2611.38209v1).",
-    "claim_note": "All parameter inequalities, the complete 276-interval zero-float ODE cover (188 direct + 88 joint outer intervals, 6,299 inner boxes at scale 10^-13), the finite-rounding lower-bound box certificate, 740 exact integer offline packings and online collision checks for m in {53, 128, 255, 256}, exhaustive potential-step checks on small sorted vectors, and exact online simulations at m in {10000, 10003} are independently verified without floating-point arithmetic or assert statements by verify_randomized_makespan.py (SHA-256 99cc0e98aaf8649b301cc6544553a39c4282ed2425d15e67971998852cc9c3a5), independently replayed under prlimit --as=235000000:235000000 in normal (6.27s, 14,016 KiB) and -O (6.32s, 14,036 KiB) modes with 203,515 checks and 0 failures, plus six adversarial OPT = 1000 stress tests at m = 10,000. Independent human specialist peer review remains pending.",
-    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent adversarial auditing, exposition, and exact verification scripting. Every parameter check, ODE interval enclosure, offline packing check, and online simulation is independently verified without floating-point arithmetic by verify_randomized_makespan.py (203,515 checks, 0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "claim_note": "Lean 4 Machine-Checked (v2.0, verify/lean4/): 46 Lean files, 11,328 lines under leanprover/lean4:v4.37.0-rc1 + Mathlib (31ce06ea), -DwarningAsError=true, autoImplicit = false, 6,703 Lake build jobs, 0 errors, 0 warnings, 0 sorry, 0 admit, 0 custom axioms, 0 native_decide (all 276 outer intervals and 5,417 certified inner boxes checked purely inside the Lean kernel by rfl), with all 14 audited declarations (thm_upper_1913, alg1913_competitive, lem_reduce, lem_start_unified, lem_capB, lem_B_start_extra, assertion1_minA_lt_X, assertion2_no_joint_min, thm_lower_158337, lb_yao_ratio_bound, cor_asymptotic_bounds, Cert.allOuterEntries_valid, Cert.allOuterEntries_covers, Cert.checkATerminal_ok) depending exclusively on standard axioms [propext, Classical.choice, Quot.sound], alongside standalone zero-float Python verifier verify_randomized_makespan.py (203,515 checks, 0 failures). Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent adversarial auditing, exposition, exact verification scripting, and end-to-end Lean 4 formalization (46 files, 11,328 lines, 0 sorry, 0 native_decide, standard axioms only). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
     "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/randomized-online-makespan-1913",
     "source": "literature",
     "source_url": "https://arxiv.org/abs/2611.38209",
     "sourceCredit": "S. Albers (STOC 2002 / J. Algorithms 2002); R. Fleischer and M. Wahl (J. Scheduling 2000); B. Chen, A. van Vliet, and G. J. Woeginger (ORL 1994); T. Sgall (STACS 1997); J. Lin (arXiv:2611.38209v1, 27 Nov 2026)",
     "result_type": "bound",
-    "assurance": "exact_computation",
+    "assurance": "lean_full",
     "subject_area": "68 Computer Science",
     "subject": "Online scheduling and makespan minimization",
-    "importance_reason": "Breaks Susanne Albers's 24-year-old STOC 2002 randomized online makespan upper bound (1.916) down to 1.913 for all m >= 10,000 via coupled-cap mixtures and zero-float ODE covers, plus a finite-rounding lower bound >= 1.58337666416 - 1/m.",
+    "importance_reason": "Breaks Susanne Albers's 24-year-old STOC 2002 randomized online makespan upper bound (1.916) down to 1.913 for all m >= 10,000 via coupled-cap mixtures and zero-float ODE covers, plus a finite-rounding lower bound >= 1.58337666416 - 1/m, completely machine-checked end-to-end in Lean 4.",
     "scope": "partial",
     "status_before": "open_problem",
     "remainsOpen": "Closing the large-m randomized online makespan gap [1.58337666416, 1.913] (via multi-schedule mixtures beyond two coupled virtual schedules or deeper randomized branching adversaries) and tightening small-m bounds below m = 10,000 remain open.",
     "proofSource": "paper.tex",
-    "keywords": "online scheduling, makespan minimization, randomized online algorithms, competitive ratio, coupled load caps, oblivious adversary",
+    "keywords": "online scheduling, makespan minimization, randomized online algorithms, competitive ratio, coupled load caps, oblivious adversary, Lean 4",
     "references": [
       {
         "label": "Albers (STOC 2002 / J. Algorithms 2002), On randomized online scheduling",
@@ -3245,15 +3313,23 @@ const papers: ResearchPaper[] = [
     ],
     "files": [
       {
-        "label": "LaTeX sources and standalone zero-float verifier",
-        "url": "https://zenodo.org/records/25277658/files/randomized-online-makespan-1913-sources.tar.gz?download=1"
+        "label": "Preprint PDF (v2.0, Lean 4 Verified, Zenodo)",
+        "url": "https://zenodo.org/records/25408312/files/randomized-online-makespan-1913.pdf?download=1"
+      },
+      {
+        "label": "LaTeX sources, Lean 4 formalization & zero-float verifier (v2.0, Zenodo)",
+        "url": "https://zenodo.org/records/25408312/files/randomized-online-makespan-1913-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Lean 4 Formalization (GitHub verify/lean4)",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/randomized-online-makespan-1913/verify/lean4"
       },
       {
         "label": "Record metadata (JSON)",
-        "url": "https://zenodo.org/records/25277658/files/metadata.json?download=1"
+        "url": "https://zenodo.org/records/25408312/files/metadata.json?download=1"
       }
     ],
-    "certificateSha256": "99cc0e98aaf8649b301cc6544553a39c4282ed2425d15e67971998852cc9c3a5"
+    "certificateSha256": "3d9d08b5b2b6c566ead7a3cc6e67709b0664690601e9c6e6ee03b2572fb5038b"
   },
   {
     "slug": "online-allocation-barriers-adwords",

@@ -142,6 +142,7 @@ export const MAJOR_SLUGS = new Set<string>([
   "woodall-strict-quarter-bound",
   "santa-claus-19-5-quasi-polynomial",
   "rota-basis-four-row-types",
+  "strong-edge-coloring-finite-degree",
 ]);
 
 /**
@@ -393,6 +394,7 @@ export const LEAN4_VERIFIED_SLUGS = new Set<string>([
   "pfr-shear-polarization-bounded-torsion",
   "chromatic-zeros-below-367-cubic-594",
   "woodall-strict-quarter-bound",
+  "randomized-online-makespan-1913",
 ]);
 
 /** Results independently audited across all three model families (OpenAI + Google + Anthropic). */
