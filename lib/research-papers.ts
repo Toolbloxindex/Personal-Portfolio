@@ -33,6 +33,73 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "borodin-kostochka-degree-279",
+    "title": "The Borodin-Kostochka Inequality from Maximum Degree 279",
+    "date": "2026-12-19",
+    "published_at": "2026-12-19T08:09:30.187960Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25409837",
+    "pdfUrl": "https://zenodo.org/records/25409837/files/borodin-kostochka-degree-279.pdf?download=1",
+    "domain": "math",
+    "impact": "major",
+    "summary": "Proves unconditionally and self-containedly that the 1977 Borodin-Kostochka inequality chi(G) <= max{omega(G), Delta(G) - 1} holds for every finite simple graph with maximum degree Delta(G) >= 279, cutting 471 degrees (62.8%) off the prior December 2026 threshold of 750 (following Reed 1999 at 10^14, Liu-Sun-Wang-Zeng 2026 at 5.3e6, and Chen Oct/Dec 2026 at 1,000 and 750). Every lemma is proved from first principles without relying on unrefereed external preprints. Three refinements drive the reduction: (1) a sharp two-outsider clique restriction for cliques of order m >= 10 showing that two outsiders each seeing at least four clique vertices and sharing a neighbor there must be adjacent and miss the exact same single vertex, limiting every center of a selected clique (m >= 147) to at most one external neighbor of multiplicity at least four and yielding a deficit-two mixture of private pairs and multiplicity-at-most-two triples after omitting at most three centers; (2) a split-event dual-rate asymmetric Lovasz local lemma (splitting clique failures by non-representative set A, color count o, and winner set W on fixed support X = B_1(K) cup B_1(W) with budgets lambda = 1.48 and Lambda = 4.35), coupled with a supermodular increasing-differences exterior-blocking comparison and exact logarithmic-derivative polynomial division at scale 2^416; and (3) a full generating-function leftover analysis at X = 113/100 using first-two-arrival order statistics across bin sizes 2..11, a sharpened matching recursion up to r_0 = floor(305q/1000) = 84 via phi'(y) = (y - 1)(2y^2 + 2y - 1)/(2y^2(y + 1)) >= 0, and a bivariate cut Fourier modulus bound D_N(t_x) D_N(t_y) for dense neighborhoods (128 <= a <= 145). An elementary local-lemma independent-set induction on (k - 1)-clique intersections (|C_Q| >= k - 5, (k - 5)^2 - 16k = (k - 1)(k - 25) > 0 for k >= 26) lifts the base case D = 279 to all Delta >= 279.",
+    "short_description": "Proves the 1977 Borodin-Kostochka conjecture chi(G) <= max{omega(G), Delta(G) - 1} for every finite simple graph with Delta(G) >= 279, cutting 471 degrees (62.8%) off the prior December 2026 threshold of 750.",
+    "theorem": "For every finite simple graph $G$ with maximum degree $\\Delta(G) \\ge 279$ and clique number $\\omega(G)$, $\\chi(G) \\le \\max\\{\\omega(G),\\, \\Delta(G) - 1\\}$.",
+    "claim_note": "Cross-Family Checked (100% self-contained proofs + triple independent audit: Coordinator direct audit, Striker R3 hostile audit [PASS_WITH_MINOR_FIXES, catching a false intermediate step in Section 6.2 and supplying the exact 1-line calculus proof phi'(y) >= 0, integrated into manuscript], and Cold-Start Blind Adversarial Referee [ACCEPT, writing an independent zero-shared-code zero-float verifier verify_bk279_blind.py matching every Section 9 table ceiling digit-for-digit and tightening p = 2 family rate to 4,033,744] + standalone zero-float, zero-solver Python 3.10+ suite bash verify/replay.sh across 7 modules passing in 200.4s, 81.2 MiB peak RSS). Independent human specialist peer review and proof-assistant formalization remain pending.",
+    "aiUse": "AI mathematical reasoning tools across multiple model families assisted with proof discovery, independent adversarial auditing, exposition, and exact-arithmetic verification scripting. Every lemma is proved completely and self-containedly without relying on unrefereed external preprints, and all finite inequalities at D = 279 (plus lower boundary checks through D = 278) are replayed without floating-point arithmetic or solvers by verify/replay.sh. Independent human specialist peer review and proof-assistant formalization remain pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/borodin-kostochka-degree-279",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2611.05423",
+    "sourceCredit": "O. V. Borodin and A. V. Kostochka (JCTB 1977); P. Erdos and L. Lovasz (1975); B. Reed (JCTB 1999); Z. Dvorak, R. J. Kang, and D. Miksanik (arXiv:2603.14427, Mar 2026); F. Liu, S. Sun, Y. Wang, and J. Zeng (arXiv:2603.16670v3, 2026); L. Chen (Zenodo 23653610, Oct 2026; arXiv:2611.05423v5, Dec 2026)",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "05C15 Coloring of graphs and hypergraphs, 05C35 Extremal problems in graph theory, 05C69 Vertex subsets with special properties",
+    "subject": "Borodin-Kostochka conjecture, Brooks theorem, chromatic number, clique number, Lovasz local lemma, generating functions",
+    "importance_reason": "Cuts 471 full degrees (62.8%) off the December 2026 threshold of 750 for the 49-year-old Borodin-Kostochka conjecture (Delta >= 279 vs 750, 1,000, 5.3e6, and Reed's 10^14) through a 100% self-contained proof combining sharp two-outsider clique restrictions, deficit-two mixtures, a dual-rate split-event LLL, exact polynomial-division potential counts, and a bivariate cut Fourier leftover bound.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Closing the remaining finite maximum-degree gap 9 <= Delta <= 278 for the ordinary Borodin-Kostochka conjecture (and lowering the correspondence-coloring threshold below 3 * 10^9) remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "Borodin-Kostochka conjecture, Brooks theorem, chromatic number, clique number, Lovasz local lemma, generating functions",
+    "references": [
+      {
+        "label": "O. V. Borodin and A. V. Kostochka, On an upper bound of a graph's chromatic number, depending on the graph's degree and density, JCTB 23 (1977), 247-250",
+        "url": "https://doi.org/10.1016/0095-8956(77)90037-5"
+      },
+      {
+        "label": "B. Reed, A strengthening of Brooks' theorem, JCTB 76 (1999), 136-149",
+        "url": "https://doi.org/10.1006/jctb.1998.1891"
+      },
+      {
+        "label": "F. Liu, S. Sun, Y. Wang, and J. Zeng, On the Borodin-Kostochka conjecture for graphs with large maximum degree, arXiv:2603.16670v3 (2026)",
+        "url": "https://arxiv.org/abs/2603.16670"
+      },
+      {
+        "label": "L. Chen, The Borodin-Kostochka inequality from degree 750, arXiv:2611.05423v5 (Dec 2026)",
+        "url": "https://arxiv.org/abs/2611.05423"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25409837/files/borodin-kostochka-degree-279.pdf?download=1"
+      },
+      {
+        "label": "Source & Verifier Archive (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25409837/files/borodin-kostochka-degree-279-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/borodin-kostochka-degree-279"
+      },
+      {
+        "label": "Standalone Zero-Float Verification Suite",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/borodin-kostochka-degree-279/verify"
+      }
+    ],
+    "certificateSha256": "c13524e9551e9a6f4000cc504b07f96719693686cf76319d7e934aa590b85fd9"
+  },
+  {
     "slug": "strong-edge-coloring-finite-degree",
     "title": "Explicit Finite-Degree Bounds for the Strong Chromatic Index of General and Bipartite Graphs",
     "date": "2026-12-19",
