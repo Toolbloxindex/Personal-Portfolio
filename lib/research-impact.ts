@@ -144,6 +144,7 @@ export const MAJOR_SLUGS = new Set<string>([
   "rota-basis-four-row-types",
   "strong-edge-coloring-finite-degree",
   "borodin-kostochka-degree-279",
+  "dp-borodin-kostochka-degree-473",
 ]);
 
 /**
