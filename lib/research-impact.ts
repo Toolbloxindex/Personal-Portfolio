@@ -147,6 +147,7 @@ export const MAJOR_SLUGS = new Set<string>([
   "borodin-kostochka-degree-279",
   "dp-reed-locally-sparse-coloring",
   "hard-core-z2-critical-fugacity",
+  "grothendieck-werner-cubic-bell-locality",
 ]);
 
 /**

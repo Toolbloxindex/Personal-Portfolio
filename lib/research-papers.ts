@@ -33,6 +33,89 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "grothendieck-werner-cubic-bell-locality",
+    "title": "Spherical Profiles for Grothendieck Constants of Orders Three and Four and a Cubic Local Model for Two-Qubit Werner States",
+    "date": "2026-12-19",
+    "published_at": "2026-12-19T13:38:36.240301Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25418786",
+    "pdfUrl": "https://zenodo.org/records/25418786/files/grothendieck-werner-cubic-bell-locality.pdf?download=1",
+    "domain": "physics",
+    "impact": "major",
+    "summary": "Simultaneously shatters four live December 2026 benchmarks in quantum information theory and functional analysis using 100% freshly generated spherical profile mixtures and a new odd cubic Bell response, with every finite certificate verified in exact integer and rational arithmetic without floating-point operations. First, proves K_G(3) < 1.44514021 (equivalently v_proj > 0.69197438 for projective measurements on the two-qubit Werner state, beating Pokutta December 2026 1.445215237167) and K_G(4) < 1.5188984 (beating Team Marseille December 2026 1.5189856861370) via exact integer Legendre and Hopf-coordinate Jacobi recurrences through degrees 851 and 381. Second, introduces an odd cubic projective response g(t) = 3t/(2s) - t^3/(2s^3) (s = sqrt(3/5)) paired with four explicit degree-three-orthogonal sphere partition families (pair, split pair, trine, and regular tetrahedron) certified across a 935-box nearest-face subdivision to achieve a simultaneous local model for arbitrary countably additive POVMs against projectives up to visibility v = 0.6393 (+0.0350 above Goel December 2026 23247/38470 = 0.604289). Third, feeds this intermediate model into a two-sided extension with a south cap and 32 adjustable angular transfer sectors certified across 216 height intervals to establish a simultaneous local model for arbitrary countably additive POVMs on both parties up to visibility v_POVM = 588039/1000000 = 0.588039 (+0.027084 above Goel December 2026 general-POVM benchmark 627669/1118930 = 0.560955, and exceeding even Goel coplanar benchmark 0.57519236).",
+    "short_description": "Proves K_G(3) < 1.44514021, K_G(4) < 1.5188984, and two-qubit Werner locality up to v_POVM >= 0.588039 (and 0.6393 against projectives) via a cubic Bell model.",
+    "theorem": "All terminating decimals denote exact rational numbers. (1) $K_G(3) < 1.44514021$ (equivalently $v_{\\mathrm{proj}} > 0.69197438$) and $K_G(4) < 1.5188984$. (2) For every $v \\le 0.6393$, the two-qubit Werner state $\\rho_W(v)$ admits a simultaneous local model for all countably additive POVMs on arbitrary measurable outcome spaces on one party against all projective measurements on the other. (3) For every $v \\le 588039/1000000 = 0.588039$, $\\rho_W(v)$ admits a simultaneous local model for all countably additive POVMs on arbitrary measurable outcome spaces on both parties.",
+    "claim_note": "Cross-Family Checked (100% self-contained proofs + triple independent audit: Coordinator direct audit, Striker R3 hostile audit [PASS, 0 bugs, 0 gaps, 0 floats, 69,021 audited runtime divisions, independent quadrature matches, and 319 adversarial balanced tetrahedra], and Cold-Start Blind Adversarial Referee [ACCEPT, zero-shared-code zero-float verify_grothendieck_werner_blind.py matching all 8/8 order-3/4 directed integers digit-for-digit, verifying all 935 cubic boxes, 216 height intervals, Section 9 ceilings, and 600 adversarial exact-rational 3- and 4-outcome POVMs up to 1000:1 radii] + standalone zero-float Python 3.10+ suite bash verify/replay.sh). Independent human specialist peer review and proof-assistant formalization remain pending.",
+    "aiUse": "AI mathematical reasoning tools across multiple model families assisted with proof discovery, independent adversarial auditing, exposition, and exact-arithmetic verification scripting. Every functional-analytic, harmonic-analytic, geometric, and measure-theoretic step is proved self-containedly, and all finite certificates are replayed without floating-point arithmetic or external solvers by verify/replay.sh. Independent human specialist peer review and proof-assistant formalization remain pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/grothendieck-werner-cubic-bell-locality",
+    "source": "literature",
+    "source_url": "https://doi.org/10.5281/zenodo.25349545",
+    "sourceCredit": "A. Grothendieck (Bol. Soc. Mat. Sao Paulo 1953); J.-L. Krivine (Adv. Math. 1979); R. F. Werner (Phys. Rev. A 1989); J. Barrett (Phys. Rev. A 2002); A. Acin, N. Gisin, and B. Toner (Phys. Rev. A 2006); M. Oszmaniec, L. Guerini, P. Wittek, and A. Acin (PRL 2017); F. Hirsch, M. T. Quintino, T. Vertesi, M. Navascues, and N. Brunner (Quantum 2017); S. Designolle et al. (PRR 2023; arXiv:2409.03739); Team Marseille (Hexagon:2612.01243v2, Dec 2026); S. Pokutta (Dec 2026); D. Goel (Hexagon:2612.01720v1, Zenodo 25349545, Dec 2026)",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "81P40 Quantum coherence, entanglement, quantum correlations, 46B07 Local theory of Banach spaces, 33C55 Spherical harmonics",
+    "subject": "Grothendieck constant, Werner state, Bell locality, local hidden-variable model, positive-operator-valued measure, spherical harmonics, Chebyshev polynomials",
+    "importance_reason": "Simultaneously shatters four live December 2026 benchmarks across quantum information theory and functional analysis: K_G(3) < 1.44514021, K_G(4) < 1.5188984, two-qubit Werner POVM-vs-projective locality >= 0.6393 (+0.0350), and arbitrary two-sided POVM locality >= 0.588039 (+0.0271, surpassing even the coplanar benchmark 0.5752) via a new odd cubic Bell response with exact degree-3 harmonic cancellation.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Determining the exact values of K_G(3), K_G(4), v_proj, and v_POVM (and closing the remaining gap between our lower bounds and known Bell-violation upper bounds such as v_POVM >= 0.60 or above) remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "Grothendieck constant, Werner state, Bell locality, local hidden-variable model, positive-operator-valued measure, spherical harmonics, Chebyshev polynomials",
+    "references": [
+      {
+        "label": "A. Acin, N. Gisin, and B. Toner, Grothendieck constant and noisy entangled states (PRA 73, 2006)",
+        "url": "https://doi.org/10.1103/PhysRevA.73.062105"
+      },
+      {
+        "label": "J. Barrett, Nonsequential POVMs on entangled mixed states (PRA 65, 2002)",
+        "url": "https://doi.org/10.1103/PhysRevA.65.042302"
+      },
+      {
+        "label": "F. Hirsch et al., Better LHV models for two-qubit Werner states (Quantum 1, 2017)",
+        "url": "https://doi.org/10.22331/q-2017-04-25-3"
+      },
+      {
+        "label": "S. Designolle, T. Vertesi, and S. Pokutta, Better bounds on finite-order Grothendieck constants (2024)",
+        "url": "https://arxiv.org/abs/2409.03739"
+      },
+      {
+        "label": "D. Goel, Werner and isotropic states separate steering from general-measurement nonlocality (Dec 2026)",
+        "url": "https://doi.org/10.5281/zenodo.25349545"
+      },
+      {
+        "label": "Team Marseille, The real Grothendieck constant of order four exceeds 3/2 (Dec 2026)",
+        "url": "https://hexagonmath.org/pdf/2612.01243v2"
+      },
+      {
+        "label": "S. Pokutta, Grothendieck constant bounds via latitude profiles (Dec 2026)",
+        "url": "https://lemmata.iol.berlin/grothendieck-lower-bounds/"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25418786/files/grothendieck-werner-cubic-bell-locality.pdf?download=1"
+      },
+      {
+        "label": "Source & Verifier Archive (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25418786/files/grothendieck-werner-cubic-bell-locality-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/grothendieck-werner-cubic-bell-locality"
+      },
+      {
+        "label": "Standalone Replay Script (verify/replay.sh)",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/grothendieck-werner-cubic-bell-locality/verify/replay.sh"
+      },
+      {
+        "label": "Independent Clean-Room Verifier (verify/verify_grothendieck_werner_blind.py)",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/grothendieck-werner-cubic-bell-locality/verify/verify_grothendieck_werner_blind.py"
+      }
+    ],
+    "certificateSha256": "9432b913b5e425900008b528e2a0e70f926aad292f17e5b0297c342db0d51e09"
+  },
+  {
     "slug": "hard-core-z2-critical-fugacity",
     "title": "Improved Uniqueness and Phase-Coexistence Bounds for the Hard-Core Lattice Gas on the Square Lattice",
     "date": "2026-12-19",
