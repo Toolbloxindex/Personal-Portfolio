@@ -33,6 +33,73 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "santa-claus-19-5-quasi-polynomial",
+    "title": "A Constructive (19/5 + eps)-Approximation for Restricted Santa Claus in Quasi-Polynomial Time and Exact Barriers",
+    "date": "2026-12-19",
+    "published_at": "2026-12-19T03:58:01.110881Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25404285",
+    "pdfUrl": "https://zenodo.org/records/25404285/files/santa-claus-19-5-quasi-polynomial.pdf?download=1",
+    "domain": "cs",
+    "impact": "major",
+    "summary": "Gives the first sub-4 constructive sub-exponential approximation algorithm for the Restricted Santa Claus (restricted max-min fair allocation) problem: for every fixed eps > 0, a deterministic (19/5 + eps)-approximation (3.8 + eps) running in quasi-polynomial time N^{O_eps(log N)} without solving the Configuration LP. This simultaneously breaks Polacek and Svensson's (ICALP 2012 / ACM TALG 2016) 14-year-old 4 + eps quasi-polynomial barrier and strictly beats Cheng and Mao's (ICALP 2019) non-constructive 99/26 (about 3.8077) exponential local-search integrality gap ratio by 1/130. The algorithm introduces sparse-stack local search separating single layers (one 1-minimal proposal against one blocker, costing at most 3) from branching layers (g-minimal proposals with no pivotal blocker, multiplying prefix branching weight by at least 1 + 1/(16K) after arbitrary releases) paired with a 13-knot piecewise-linear continuous price certified over all real item sizes by exact finite polytope vertex enumeration (94 continuous edge vertices and 160 subadditivity vertices). Four companion theorems establish exact structural boundaries: (1) 19/5 is strictly optimal for any additive item-size price (even discontinuous) in this two-inequality local template via an elementary k-round finite contradiction; (2) a gated pivotal-priority reset tower realizes N^{Omega(log N)} legal transitions even when free moves and pivotal singles have strict priority and newly pivotal stored proposals convert immediately; (3) Cheng and Mao disjoint-path batching yields a polynomial-time 3.9-approximation whenever at least 1/10 of old blockers are good (unconditionally when no thin item lies in (7/10, 1)), whereas four-strand crossed branches (4/259, 2^t stable states), non-submodular occupied-plus-free pairs ([1, 1, 1, 2]), lazy-subset virtual-flip infeasibility, and fixed-triple rank collapse (1/1413) block direct polynomial < 4 extensions; and (4) the 13/4 topological schedule LP remains exact across arbitrarily many pricing phases (dual (1/4, 3/8, 3/8, 1/2, 1/2, 1)), accompanied by optimal incidence price h(x) = 2x/(1 + x) and weighted conjugate Laplacian bound W/Lambda <= 9/5.",
+    "short_description": "Gives the first sub-4 constructive quasi-polynomial algorithm for Restricted Santa Claus: (19/5 + eps) = 3.8 + eps in N^{O_eps(log N)} time without CLP solving, plus exact 19/5, N^{Omega(log N)}, and batching barriers.",
+    "theorem": "For every fixed $\\varepsilon > 0$, there is a deterministic $(19/5 + \\varepsilon)$-approximation ($3.8 + \\varepsilon$) for Restricted Santa Claus running in quasi-polynomial time $N^{O_\\varepsilon(\\log N)}$ without solving the Configuration LP, strictly improving both Polacek and Svensson's $4 + \\varepsilon$ quasi-polynomial barrier and Cheng and Mao's non-constructive $99/26$ local-search ratio. Moreover: (a) $19/5$ is strictly optimal for any additive item-size price (even discontinuous) in the two-inequality local template; (b) a gated pivotal-priority reset tower forces $2^{d(d-1)} = N^{\\Omega(\\log N)}$ legal sequential transitions; (c) Cheng and Mao batching yields a polynomial-time $3.9$-approximation whenever at least $1/10$ of old blockers are good (unconditionally without thin items in $(7/10, 1)$), while crossed branches, non-submodular occupied-plus-free pairs, lazy-subset gadgets, and fixed-triple rank cuts obstruct direct polynomial $< 4$ extensions; and (d) the $13/4$ topological schedule LP remains exact across arbitrarily many pricing phases.",
+    "claim_note": "Cross-Family Checked (exact mathematical proofs + exact finite continuous polytope vertex certificates [94 edge vertices, 160 subadditivity vertices] + dual independent hostile audits [Striker R3 PASS and Cold-Start Blind Referee ACCEPT, 0 bugs, 0 gaps] + standalone zero-float, zero-solver Python 3.9+ suite bash verify/replay.sh across 13 modules with 0 floats and 0 scratch paths, passing in 47.7s including an independent clean-room cell-by-cell Gaussian-elimination LP vertex verifier across all 127 sorted continuous cells and symbolic k-round sharpness verification). Independent human specialist peer review and proof-assistant formalization remain pending.",
+    "aiUse": "AI mathematical reasoning tools across multiple model families assisted with proof development, independent adversarial auditing, exposition, and exact rational verification scripting. Every theorem is proved by exact mathematical arguments and finite rational polytope vertex certificates, independently replayed without floats or external solvers by verify/replay.sh. Independent human specialist peer review and proof-assistant formalization remain pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/santa-claus-19-5-quasi-polynomial",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/1905.06084",
+    "sourceCredit": "N. Bansal and M. Sviridenko (STOC 2006); I. Bezakova and V. Dani (2005); A. Asadpour, U. Feige, and A. Saberi (ACM TALG 2012); L. Polacek and O. Svensson (ICALP 2012 / ACM TALG 2016); C. Annamalai (SODA 2016 / Combinatorica 2018); K. Jansen and L. Rohwedder (arXiv:1807.03626); S.-W. Cheng and Y. Mao (ICALP 2019, arXiv:1905.06084); S. Davies, T. Rothvoss, and Y. Zhang (SODA 2020, arXiv:1807.07189v4); P. Haxell and T. Szabo (FOCS 2023 / Combinatorica 2025); K. Boehmer and C.-C. Huang (arXiv:2611.15392, 2026); T. Correia (Zenodo 25384559, 2026)",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "68W25 Approximation algorithms, 90C27 Combinatorial optimization",
+    "subject": "Restricted Santa Claus, max-min fair allocation, quasi-polynomial local search, piecewise-linear pricing, configuration LP",
+    "importance_reason": "Breaks the 14-year-old 4 + eps quasi-polynomial approximation barrier of Polacek and Svensson (ICALP 2012) for Restricted Santa Claus for the first time, achieving a deterministic (19/5 + eps) = 3.8 + eps approximation in N^{O_eps(log N)} time without solving the Configuration LP and strictly beating Cheng and Mao's non-constructive 99/26 local-search ratio, paired with exact 19/5 price optimality, a gated pivotal-priority N^{Omega(log N)} lower bound, conditional polynomial 3.9 + batching barriers, and an all-phase 13/4 topological schedule barrier.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Achieving an unconditional polynomial-time approximation strictly below 4 (matching or improving Cheng and Mao's 4 + delta), pushing constructive quasi-polynomial algorithms below 19/5 via non-additive or joint pricing, and narrowing the general CLP integrality gap inside [2, 13/4] remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "Restricted Santa Claus, max-min fair allocation, configuration LP, quasi-polynomial local search, piecewise-linear pricing, lower bounds",
+    "references": [
+      {
+        "label": "S.-W. Cheng and Y. Mao, Restricted max-min allocation: approximation and integrality gap, ICALP 2019 / arXiv:1905.06084",
+        "url": "https://arxiv.org/abs/1905.06084"
+      },
+      {
+        "label": "L. Polacek and O. Svensson, Quasi-polynomial local search for restricted max-min fair allocation, ACM TALG 12(2), 2016",
+        "url": "https://arxiv.org/abs/1205.1373"
+      },
+      {
+        "label": "T. Correia, A Configuration LP Integrality Gap of 13/4 for the Santa Claus Problem (v2.0, Lean 4 verified), Zenodo 25384559 (Dec 2026)",
+        "url": "https://doi.org/10.5281/zenodo.25384559"
+      },
+      {
+        "label": "S. Davies, T. Rothvoss, and Y. Zhang, A tale of Santa Claus, hypergraphs and matroids, SODA 2020 / arXiv:1807.07189v4",
+        "url": "https://arxiv.org/abs/1807.07189"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25404285/files/santa-claus-19-5-quasi-polynomial.pdf?download=1"
+      },
+      {
+        "label": "Source & Verifier Archive (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25404285/files/santa-claus-19-5-quasi-polynomial-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/santa-claus-19-5-quasi-polynomial"
+      },
+      {
+        "label": "Standalone Zero-Float Verification Suite",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/santa-claus-19-5-quasi-polynomial/verify"
+      }
+    ],
+    "certificateSha256": "97ab1bfbc67ad61f43e450bced033ace91d7a8fb577ea8e040f89e0e4d776265"
+  },
+  {
     "slug": "woodall-strict-quarter-bound",
     "title": "A Strict Quarter Bound for Packing Dijoins and Tree-Peeling Strengthenings",
     "date": "2026-12-19",

@@ -140,6 +140,7 @@ export const MAJOR_SLUGS = new Set<string>([
   "woodall-tau3-binary-paving-dijoins",
   "ryser-5-partite-matching-two",
   "woodall-strict-quarter-bound",
+  "santa-claus-19-5-quasi-polynomial",
 ]);
 
 /**
