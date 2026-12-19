@@ -33,6 +33,93 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "lebesgue-universal-cover-08382",
+    "title": "Two Irregular Pentagon Tests and a 0.8382 Lower Bound for Lebesgue's Universal Covering Problem",
+    "date": "2026-12-19",
+    "published_at": "2026-12-19T14:44:12.516102Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25420203",
+    "pdfUrl": "https://zenodo.org/records/25420203/files/lebesgue-universal-cover-08382.pdf?download=1",
+    "domain": "math",
+    "impact": "major",
+    "summary": "Proves the strict lower bound 4191/5000 = 0.8382 < a_E <= a_S for Lebesgue's 1914 universal covering problem under full Euclidean isometries E(2) (translations, rotations, and reflections), improving the strongest prior public lower bound of 0.8372 (Blanco Gomez, December 2026) by +0.0010, Tomar (November 2026: 0.8366) by +0.0016, and Brass and Sharifi (2005: 0.832) by +0.0062, removing more than 14.5% of the reported gap [0.8372, 0.844081119339]. Uses eight unit-diameter test bodies: the disk D, the regular Reuleaux polygons R_3, R_5, R_7, R_9, R_11, and two mirror-symmetric 320-vertex polygons P_770, P_850 derived from irregular Reuleaux pentagons (with an exact extension to completely asymmetric diameter-1 convex polygons). Retains signed mixed bilinear terms across all 14 local pose parameters inside weighted inscribed-polygon fan bounds, certifies positivity via exact sign-elimination recursion, and reuses six shared 8-parameter auxiliary trees across 4,430 link leaves (359,725 polygon leaves, 1,208,424 fans). Separately certifies an explicit placement showing all nine regular bodies D, R_3..R_17 fit simultaneously in area strictly less than 0.838086, explaining why leaving regular polygons is essential.",
+    "short_description": "Proves 0.8382 < a_E <= a_S for Lebesgue's 1914 universal covering problem under full isometries E(2), beating 0.8372 and cutting >14.5% off the gap.",
+    "theorem": "Under full Euclidean isometries $\\mathrm{E}(2)$, the minimum area $a_E$ of a compact convex planar universal cover for sets of diameter at most $1$ satisfies $0.8382 = 4191/5000 < a_E \\le a_S$, with a uniform positive excess realized by eight unit-diameter bodies ($D, R_3, R_5, R_7, R_9, R_{11}, P_{770}, P_{850}$ and their completely asymmetric extensions $\\widehat{P}_{770}, \\widehat{P}_{850}$). Separately, all nine regular bodies $D, R_3, \\dots, R_{17}$ fit simultaneously in area $< 0.838086$.",
+    "claim_note": "Cross-Family Checked (100% self-contained proofs + triple independent audit: Coordinator direct audit, Striker R3 hostile audit [PASS, 0 bugs, 0 gaps, 0 floats, 0 true / divisions, 93.9 s, 207.3 MiB RSS], and Cold-Start Blind Adversarial Referee [ACCEPT, zero-shared-code pure-integer verify_lebesgue_blind.py replaying tree.xz in 96.7 s, checking all-pairs dist^2 <= S^2 for P_770/P_850, asymmetric Q_770/Q_850, 2,049 R_3 cutoff directions, and all 8 Section 8 decimal enclosures to the last digit] + unified pure-integer suite bash verify/replay.sh). Independent human specialist peer review and proof-assistant formalization remain pending.",
+    "aiUse": "AI mathematical reasoning tools across multiple model families assisted with proof discovery, independent adversarial auditing, exposition, and pure-integer verification scripting. Every geometric, combinatorial, and rounding-error lemma is proved self-containedly, and the complete 359,725-leaf tree certificate (tree.xz, 18.7 MB) is replayed entirely in integer arithmetic without floats or external solvers by verify/replay.sh. Independent human specialist peer review and proof-assistant formalization remain pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/lebesgue-universal-cover-08382",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2608.30538",
+    "sourceCredit": "J. Pal (Danske Mat.-Fys. Medd. 1920); P. Brass and M. Sharifi (IJCGA 2005); J. C. Baez, K. Bagdasaryan, and P. Gibbs (JOCG 2015); P. Gibbs (arXiv:1810.10089); J. Xie (arXiv:2606.04458); S. Zeng (arXiv:2609.01284); U. Mishra (arXiv:2608.30538); T. S. Tomar (Hexagon:2611.00382v2); R. Pinho (Dec 2026); R. Blanco Gomez (Dec 2026); S. Tiruviluamala (Dec 2026)",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "52C15 Packing and covering in 2 dimensions, 52A40 Inequalities and extremum problems involving convexity in convex geometry",
+    "subject": "Lebesgue universal covering problem, convex cover, constant width, Reuleaux polygon, branch and bound, exact integer arithmetic",
+    "importance_reason": "Raises the full-isometry lower bound for Lebesgue's 112-year-old universal covering problem to 0.8382 (+0.0010 above Blanco Gomez Dec 11, 2026: 0.8372, >14.5% of the remaining gap) using two irregular pentagon-derived tests, signed mixed bilinear fan bounds, and acyclic shared 8-parameter auxiliary trees, while proving all 9 regular bodies D, R_3..R_17 fit inside < 0.838086.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Determining the exact values of a_E and a_S and closing the remaining interval (0.8382, 0.844081119339) remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "Lebesgue universal covering problem, convex cover, constant width, Reuleaux polygon, branch and bound, exact integer arithmetic",
+    "references": [
+      {
+        "label": "P. Brass and M. Sharifi, A lower bound for Lebesgue's universal cover problem (IJCGA 15, 2005)",
+        "url": "https://www.cs.cmu.edu/~mehrbod/UC05.pdf"
+      },
+      {
+        "label": "J. C. Baez, K. Bagdasaryan, and P. Gibbs, The Lebesgue universal covering problem (JOCG 6, 2015)",
+        "url": "https://arxiv.org/abs/1502.01251"
+      },
+      {
+        "label": "P. Gibbs, An upper bound for Lebesgue's covering problem (2018)",
+        "url": "https://arxiv.org/abs/1810.10089"
+      },
+      {
+        "label": "U. Mishra, Curves of constant width and a lower bound for Lebesgue's universal covering problem (2026)",
+        "url": "https://arxiv.org/abs/2608.30538"
+      },
+      {
+        "label": "S. Zeng, An exact hierarchy for Lebesgue's universal covering constant (2026)",
+        "url": "https://arxiv.org/abs/2609.01284"
+      },
+      {
+        "label": "T. S. Tomar, A lower bound of 0.8366 for Lebesgue's universal covering problem (Nov 2026)",
+        "url": "https://hexagonmath.org/pdf/2611.00382v2"
+      },
+      {
+        "label": "R. Blanco Gomez, Lower bound 0.8372 for entry 13b (Dec 2026)",
+        "url": "https://github.com/RobertoBlanco-lab/lebesgue-c13b-lower"
+      },
+      {
+        "label": "S. Tiruviluamala, Upper bound 0.844081119339 for entry 13b (Dec 2026)",
+        "url": "https://github.com/teorth/optimizationproblems/pull/1219"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25420203/files/lebesgue-universal-cover-08382.pdf?download=1"
+      },
+      {
+        "label": "Source & Verifier Archive (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25420203/files/lebesgue-universal-cover-08382-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/lebesgue-universal-cover-08382"
+      },
+      {
+        "label": "Standalone Replay Script (verify/replay.sh)",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/lebesgue-universal-cover-08382/verify/replay.sh"
+      },
+      {
+        "label": "Independent Clean-Room Verifier (verify/verify_lebesgue_blind.py)",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/lebesgue-universal-cover-08382/verify/verify_lebesgue_blind.py"
+      }
+    ],
+    "certificateSha256": "9b12bf8033375a5c8364a3dac9518824398b48d34c1e34b3ecb8e124624c3919"
+  },
+  {
     "slug": "grothendieck-werner-cubic-bell-locality",
     "title": "Spherical Profiles for Grothendieck Constants of Orders Three and Four and a Cubic Local Model for Two-Qubit Werner States",
     "date": "2026-12-19",

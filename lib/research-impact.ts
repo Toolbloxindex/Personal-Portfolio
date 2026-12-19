@@ -148,6 +148,7 @@ export const MAJOR_SLUGS = new Set<string>([
   "dp-reed-locally-sparse-coloring",
   "hard-core-z2-critical-fugacity",
   "grothendieck-werner-cubic-bell-locality",
+  "lebesgue-universal-cover-08382",
 ]);
 
 /**
