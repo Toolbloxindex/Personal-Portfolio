@@ -1,0 +1,13 @@
+## Proof
+
+Complete any planar set of diameter at most $1$ to a compact convex body $K$ of constant width $1$ ($h_K(n) + h_K(-n) = 1$, unique opposite support points differing by $n$). Both constructions exploit zeros of the $\pi/3$-antiperiodic alternating support sum $g_K(t) = \sum_{m \in \{u, -v, w\}} h_K(R_t m) - 3/2$:
+
+1. **Full Euclidean isometries $E(2)$ ($a_E < 0.8440809854371$).** Using two independently selected sign-bracketed alignment zeros at angles $\delta_U = 2\arctan(4944443244921/10^{14})$ and $\delta_L = 2\arctan(21122/10^5)$, the explicit compact convex set $\Omega$ improves Tiruviluamala's PR 1219 (`0.844081119339`) by $1.339019 \times 10^{-7}$ (crossing `0.8440810`). Signed affine LP-dual obstructions ($3$ projected diameter rows at the upper chord $RU$, $6$ rows at the deepened lower chord $E_1 E_2$) eliminate both double-exit cases, and a translation-free triple projection test eliminates all $512$ closed relative-rotation cells linking the two alignments (minimum excess $7.229 \times 10^{-4} > 10^{-4}$). All $4{,}096$ cells along $\Gamma$ confirm convexity and $\operatorname{Area}(\Omega) \in [0.844080985437041\ldots, 0.844080985437083\ldots] < 0.8440809854371$.
+2. **Proper motions $SE(2)$ alone ($a_S < 0.84413770843518655$, zero reflections).** Remove two disjoint triangles of exact total area $h_S x_S = 11025/10^{18} = 1.1025 \times 10^{-14}$ from the slant endpoints of Sprague's 1936 cover (unrounded area in $(0.84413770843519757, 0.84413770843519758)$) to form $\Omega_S$. Using exclusively proper motions ($\det = +1$ everywhere), any body failing to fit inside $\Omega_S$ satisfies $g_K'(0) > 0$ and $g_K(\pi/6 + m\epsilon) < 0$ across all $1{,}024$ cut cells, forcing at least three simple zeros per period $\pi/3$. Hence two consecutive simple zeros sit at relative proper rotation in $\{\pi/3, \pi, 5\pi/3\} + [-\pi/9, \pi/9]$ with opposite derivative signs. Seven exact integer normal triples exclude all $1{,}536$ proper-motion cells (minimum excess $2.618 \times 10^{-4} > 10^{-4}$), proving strictly that Sprague's 90-year-old cover is not optimal even under $SE(2)$ alone.
+
+## Verification
+
+Triple independent zero-float verification under `ulimit -v 1600000`:
+
+1. **Primary exact integer verifier (`verify/certificate/verify.py`):** Exited `0` in `6.84 s` (`12,964 KiB` peak RSS); `0` floats; `12/12` adversarial controls rejected.
+2. **Independent clean-room 80-digit blind referee (`verify/verify_leb_upper_blind.py`):** Zero shared code or imports; explicit `det = +1` checks on every `SE(2)` motion; exited `0` in `19.33 s` (`26,128 KiB` peak RSS); `9/9` adversarial controls rejected.

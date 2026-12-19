@@ -33,6 +33,144 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "grothendieck-real-17740",
+    "title": "A Lower Bound Above 1.774 for the Real Grothendieck Constant",
+    "date": "2026-12-19",
+    "published_at": "2026-12-19T16:36:10.634799Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25422849",
+    "pdfUrl": "https://zenodo.org/records/25422849/files/grothendieck-real-17740.pdf?download=1",
+    "domain": "math",
+    "impact": "major",
+    "summary": "Proves K_G^R >= 62500/35231 > 1.774005847123272 for the unrestricted infinite-dimensional real Grothendieck constant (1953), surpassing 1.774 and improving Kawane's December 2026 archived lower bound (10^15 / 563933885555270 = 1.773257514...) by 1486784720437500/1986795472199771737 > 0.000748, over 11.6% of the open gap [1.773258, 1.779666]. Introduces a weighted degree-1 Gaussian projection inequality exploiting exact linear-Gaussian tails with a disagreement-dependent weight, valid regardless of dependence. Combines a reoptimized degree-21 odd Hermite operator with fourteen new fibre forms certified via two-observable conditioning across 880 exact cube-relaxation plans (575 unique knot panels) and 197 gap-free continuum segments with 106,932 strictly positive rational Schur-complement pivots. Zero floats, zero external solvers.",
+    "short_description": "Proves K_G^R >= 62500/35231 > 1.774005847123272 (+0.000748 vs Kawane Dec 2026, >11.6% gap) via a weighted degree-1 Gaussian projection inequality and 106,932 exact rational pivots.",
+    "theorem": "The unrestricted infinite-dimensional real Grothendieck constant satisfies $K_G^{\\mathbb{R}} \\ge \\frac{62500}{35231} > 1.774005847123272$.",
+    "claim_note": "Cross-Family Checked (100% self-contained proofs + triple independent zero-float audit: Coordinator audit, Striker R3 hostile audit [PASS, 98.68 s, 419,448 KiB peak RSS, 106,932 pivots, min lower endpoint > 5.8e-14, 18/18 controls rejected], and Cold-Start Blind Adversarial Referee [ACCEPT, clean-room verify_kg_blind.py at H = 2^384, 0 shared code, 946 input + 105,986 segment = 106,932 pivots in 1,282.74 s, 141,180 KiB RSS, 10/10 controls rejected in 8.99 s] + unified suite bash verify/replay.sh). Independent human specialist peer review and proof-assistant formalization remain pending.",
+    "aiUse": "AI mathematical reasoning tools across multiple model families assisted with operator optimization, discovery of the weighted Gaussian projection inequality, certificate construction, proof drafting, independent adversarial auditing, and exact-arithmetic verification scripting. Every elementary-function enclosure, fibre cap, continuum segment, and 106,932 positive rational pivots are verified with zero floating-point arithmetic and zero external solvers by verify/replay.sh. Independent human specialist peer review and proof-assistant formalization remain pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/grothendieck-real-17740",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2610.10477",
+    "sourceCredit": "S. Heilman, C. S. Jones, and G. Malavolta (arXiv:2610.10477, Oct 2026); A. Gu (Dec 2026); S. Kawane (Zenodo 25249485 / 25312359, Dec 2026); N. Tiruviluamala (opt-certs-2026-12 C_10a_v2, Dec 2026)",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "46 Functional analysis",
+    "subject": "Banach spaces, Grothendieck constant, and Gaussian projection games",
+    "importance_reason": "Advances the unrestricted 1953 real Grothendieck constant K_G^R cleanly past 1.774 to 62500/35231 > 1.774005847123272 (+0.000748, >11.6% of the open gap) via a new weighted degree-1 Gaussian projection inequality.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Closing the remaining interval [62500/35231, 1.7796664745) for K_G^R remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "real Grothendieck constant, Gaussian Hilbert space, Hermite projection game, Ornstein-Uhlenbeck semigroup, exact rational arithmetic",
+    "references": [
+      {
+        "label": "Heilman, Jones, and Malavolta (2026), Lower bounds for Grothendieck's constant via Hermite games",
+        "url": "https://arxiv.org/abs/2610.10477"
+      },
+      {
+        "label": "Kawane (Dec 2026), Certified lower bound for the real Grothendieck constant",
+        "url": "https://zenodo.org/records/25249485"
+      },
+      {
+        "label": "Tao et al., Optimization Constants table 10a: Real Grothendieck constant",
+        "url": "https://teorth.github.io/optimizationproblems/constants/10a.html"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25422849/files/grothendieck-real-17740.pdf?download=1"
+      },
+      {
+        "label": "LaTeX sources archive (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25422849/files/grothendieck-real-17740-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/grothendieck-real-17740"
+      },
+      {
+        "label": "Unified Zero-Float Replay Script (verify/replay.sh)",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/grothendieck-real-17740/verify/replay.sh"
+      },
+      {
+        "label": "Clean-Room Blind Referee Verifier (verify_kg_blind.py)",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/grothendieck-real-17740/verify/verify_kg_blind.py"
+      }
+    ],
+    "certificateSha256": "22693e79056ad1db5ae5516523ee64b2d1b3fea000da6fad89441f61568aa023"
+  },
+  {
+    "slug": "lebesgue-universal-cover-upper-08440809-sprague",
+    "title": "Two Smaller Convex Covers for Lebesgue's Universal Covering Problem",
+    "date": "2026-12-19",
+    "published_at": "2026-12-19T16:35:57.926809Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25422842",
+    "pdfUrl": "https://zenodo.org/records/25422842/files/lebesgue-universal-cover-upper-08440809-sprague.pdf?download=1",
+    "domain": "math",
+    "impact": "major",
+    "summary": "Constructs two explicit compact convex universal covers advancing Lebesgue's 1914 problem across both planar motion groups simultaneously: a_E < 0.8440809854371 under full Euclidean isometries E(2) (crossing 0.8440810 and beating Tiruviluamala PR 1219, 0.844081119339, by 1.339019e-7) via two independently selected alignment angles and signed affine LP-dual obstructions linking their failure cases, and a_S < 0.84413770843518655 under proper motions SE(2) alone (zero reflections), removing two disjoint triangles of exact total area 11025/10^18 = 1.1025e-14 from Sprague's 1936 cover (unrounded area in (0.84413770843519757, 0.84413770843519758)). The proper-motion proof forces at least three simple zeros per period pi/3, hence two consecutive simple zeros at relative rotation in {pi/3, pi, 5pi/3} + [-pi/9, pi/9], excluded uniformly across all 1,536 proper-motion cells by seven integer triples. Together with our lower bound a_E > 0.8382 (Zenodo 25420203), we hold both sides of Lebesgue's 1914 constant.",
+    "short_description": "Proves a_E < 0.8440809854371 (-1.34e-7 vs PR 1219) and first strict proper-motion break below Sprague 1936: a_S < 0.84413770843518655 (zero reflections, exact 11025/10^18 cut).",
+    "theorem": "For planar sets of diameter at most $1$, the infima of areas of compact convex universal covers satisfy $a_E < 0.8440809854371$ under full Euclidean isometries $E(2)$ and $a_S < 0.84413770843518655 < \\operatorname{Area}(\\text{Sprague})$ under proper motions $SE(2)$ alone (zero reflections).",
+    "claim_note": "Cross-Family Checked (100% self-contained proofs + triple independent zero-float audit: Coordinator audit, Striker R3 hostile audit [PASS on both a_E and a_S, 6.84 s, 12,964 KiB RSS, 12/12 adversarial controls rejected], and Cold-Start Blind Adversarial Referee [ACCEPT on both, clean-room 80-digit verify_leb_upper_blind.py in 19.33 s, 26,128 KiB RSS, 0 shared code, explicit det = +1 check on every SE(2) motion, 9/9 controls rejected] + unified suite bash verify/replay.sh). Independent human specialist peer review and proof-assistant formalization remain pending.",
+    "aiUse": "AI mathematical reasoning tools across multiple model families assisted with parameter search, discovery of the two-alignment-angle linking obstruction and consecutive-zeros proper-motion argument, proof drafting, independent adversarial auditing, and exact-arithmetic verification scripting. Every geometric lemma, affine LP-dual certificate, determinant check, continuous cell exhaustion, and area enclosure is verified with zero floating-point arithmetic and zero external solvers by verify/replay.sh. Independent human specialist peer review and proof-assistant formalization remain pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/lebesgue-universal-cover-upper-08440809-sprague",
+    "source": "literature",
+    "source_url": "https://github.com/teorth/optimizationproblems/pull/1219",
+    "sourceCredit": "R. Sprague (Math. Z. 41, 1936, 445-452); J. C. Baez, K. Bagdasaryan, and P. Gibbs (arXiv:1502.01251); P. Gibbs (arXiv:1810.10089); N. Tiruviluamala (PR 1219, Dec 2026); T. Correia (Zenodo 25420203, Dec 2026)",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "52 Convex and discrete geometry",
+    "subject": "Universal convex covers and Lebesgue's covering problem",
+    "importance_reason": "Improves the full-isometry upper bound a_E past 0.8440810 (-1.339e-7 below Dec 19 PR 1219) AND gives the first strict reduction below Sprague's 1936 cover under proper motions SE(2) alone (zero reflections, exact 11025/10^18 cut).",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Closing the remaining intervals (0.8382, 0.8440809854371) for a_E and (0.8382, 0.84413770843518655) for a_S remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "Lebesgue universal covering problem, convex cover, constant width, Sprague cover, proper motions, exact integer arithmetic",
+    "references": [
+      {
+        "label": "Sprague (1936), Uber ein elementares Deckungsproblem, Math. Z. 41, 445-452",
+        "url": "https://doi.org/10.1007/BF01180434"
+      },
+      {
+        "label": "Tiruviluamala (Dec 2026), Upper bound 0.844081119339 for Lebesgue's universal covering problem (PR 1219)",
+        "url": "https://github.com/teorth/optimizationproblems/pull/1219"
+      },
+      {
+        "label": "Correia (19 Dec 2026), Two irregular pentagon tests and a 0.8382 lower bound for Lebesgue's universal covering problem",
+        "url": "https://doi.org/10.5281/zenodo.25420203"
+      },
+      {
+        "label": "Tao et al., Optimization Constants table 13b: Lebesgue's universal covering problem",
+        "url": "https://teorth.github.io/optimizationproblems/constants/13b.html"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25422842/files/lebesgue-universal-cover-upper-08440809-sprague.pdf?download=1"
+      },
+      {
+        "label": "LaTeX sources archive (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25422842/files/lebesgue-universal-cover-upper-08440809-sprague-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/lebesgue-universal-cover-upper-08440809-sprague"
+      },
+      {
+        "label": "Unified Zero-Float Replay Script (verify/replay.sh)",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/lebesgue-universal-cover-upper-08440809-sprague/verify/replay.sh"
+      },
+      {
+        "label": "Clean-Room 80-Digit Blind Referee Verifier (verify_leb_upper_blind.py)",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/lebesgue-universal-cover-upper-08440809-sprague/verify/verify_leb_upper_blind.py"
+      }
+    ],
+    "certificateSha256": "f42704d1788a9afaaef85097ac584830e90ac8a77f614e5e22c5136fd9bcba71"
+  },
+  {
     "slug": "moser-worm-two-hexagons-02439-02485",
     "title": "Two Rational Hexagons for Moser's Worm Problem: Upper Bounds 0.243900 and 0.24849",
     "date": "2026-12-19",
