@@ -103,23 +103,23 @@ const papers: ResearchPaper[] = [
     "slug": "woodall-strict-quarter-bound",
     "title": "A Strict Quarter Bound for Packing Dijoins and Tree-Peeling Strengthenings",
     "date": "2026-12-19",
-    "published_at": "2026-12-19T01:54:40.747900Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25402610",
-    "pdfUrl": "https://zenodo.org/records/25402610/files/woodall-strict-quarter-bound.pdf?download=1",
+    "published_at": "2026-12-19T04:34:32.933686Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25404975",
+    "pdfUrl": "https://zenodo.org/records/25404975/files/woodall-strict-quarter-bound.pdf?download=1",
     "domain": "math",
     "impact": "major",
     "summary": "Advances Woodall's 1976 dijoin packing conjecture by proving unconditionally that every finite unweighted digraph D with minimum directed cut size tau(D) >= 4 satisfies nu(D) >= floor(tau(D)/4) + 1. In particular, minimum directed cut sizes 8, 12, 16 suffice for 3, 4, 5 pairwise arc-disjoint dijoins, strictly improving Peng and Wu's December 14, 2026 universal bound ceil(tau(D)/4) (Hexagon 2612.01911v1, Zenodo 25174328) at every multiple of four and lowering the universal three-dijoin threshold from nine to eight. The proof is completely self-contained and computer-free: in a minimum-order counterexample, mixed two-edge-cut contractions establish 3-edge-connectivity; if a nontrivial three-edge cut exists, an inclusion-minimal shore Q is cut off and its two exits are named after coloring D/Q via a fill-and-empty lifting lemma, reducing all head-containing low patterns to demand at most one, after which multi-root-set branchings, truncated supermodular uncrossing, simultaneous nonterminal cubic removals, and a disjoint degree-two terminal budget yield 4B >= 4C* + M > 4C*; without nontrivial three-edge cuts, the global single-root calculation closes directly with 4B >= 4C* + 3a + 2b. Three companion theorems establish: (1) a self-contained elementary unimodular tree-peeling theorem (k - 1 disjoint spanning trees and k hits per dicut imply k disjoint dijoins, giving nu >= s + 1 for 2s-edge-connected digraphs, nu >= 3 at tau >= 3 with at most 5 disjoint 3-edge shores, a local t >= 5 shortcut, and a mixed independent-set extension reaching density (5/3)(n - 1) + 1 < 2n - 2); (2) strength and d-edge-connected linear bounds nu >= ceil((1/2 - 1/(2 sigma(G))) tau) and nu >= floor((1/2 - 1/d) tau) + 1 for d >= 4 (giving floor(3 tau/10) + 1 at d = 5 and floor(tau/3) + 1 at d = 6); and (3) an exact vertex-parity realization theorem with circular-flow barrier 1 - 2/phi_c(G) plus an explicit 234-vertex, 459-edge digraph of tau = nu = 7 with zero nontrivial 3-edge cuts and universal single-root dual ratio 47/24 < 2.",
     "short_description": "Proves the unconditional universal strict quarter bound nu(D) >= floor(tau(D)/4) + 1 for Woodall's conjecture (tau >= 8 => nu >= 3), plus tree-peeling, d-edge-connected bounds, and a tau = 7 barrier.",
     "theorem": "Every finite unweighted digraph $D$ having a dicut with $\\tau(D) \\ge 4$ satisfies $\\nu(D) \\ge \\lfloor \\tau(D)/4 \\rfloor + 1$ (so $\\tau(D) \\ge 8 \\implies \\nu(D) \\ge 3$, $\\tau(D) \\ge 12 \\implies \\nu(D) \\ge 4$). Moreover: (a) $k - 1$ disjoint spanning trees and $k$ hits per dicut guarantee $k$ disjoint dijoins (giving $\\nu \\ge s + 1$ for $2s$-edge-connected digraphs and a mixed independent-set extension down to $m = \\frac{5}{3}(n - 1) + 1$); (b) $d$-edge-connected digraphs ($d \\ge 4$) satisfy $\\nu(D) \\ge \\lfloor (\\frac{1}{2} - \\frac{1}{d})\\tau(D) \\rfloor + 1$ ($\\lfloor 3\\tau/10 \\rfloor + 1$ at $d = 5$, $\\lfloor \\tau/3 \\rfloor + 1$ at $d = 6$); and (c) an explicit $234$-vertex, $459$-edge digraph has $\\tau = \\nu = 7$, zero nontrivial $3$-edge cuts, and single-root dual ratio $47/24 < 2$ for every root.",
-    "claim_note": "Cross-Family Checked (100% computer-free self-contained analytic proofs + dual independent hostile audits [PASS and ACCEPT] + standalone 3-stage zero-float Python verification suite bash verify/replay.sh across 12 Python modules with 0 floats, 0 ast.Div, and 0 external solvers, passing in 22.4s including an independent zero-shared-code clean-room stress audit across all 25 terminal coincidence modes and exact Gomory-Hu certification of the 234-vertex barrier). Independent human specialist peer review and proof-assistant formalization remain pending.",
-    "aiUse": "AI mathematical reasoning tools across multiple model families assisted with proof development, independent adversarial auditing, exposition, and verification scripting. Every theorem is proved completely and analytically without computer assistance, while every auxiliary test and barrier construction is independently replayed without floats or external solvers by verify/replay.sh. Independent human specialist peer review and proof-assistant formalization remain pending, and the author takes full responsibility for the content as published.",
+    "claim_note": "Lean 4 Machine-Checked (Edition v2.0, Zenodo 10.5281/zenodo.25404975, superseding v1.0 25402610, adds a complete end-to-end pure-kernel Lean 4 formalization of Theorems 1-4, Corollary 2.1, and all supporting lemmas including D_234 in verify/lean4/: 18,488 lines across 13 files under leanprover/lean4:v4.37.0-rc1 and Mathlib 31ce06eaadf4a200c0e1407c5f10953cf606b8f8, 6,673 Lake build jobs, -DwarningAsError=true, autoImplicit = false, 0 errors, 0 warnings, 0 sorry, 0 admit, 0 custom axioms, 0 native_decide, with WoodallStrictQuarter/Audit.lean certifying all 62/62 exported declarations depend exclusively on [propext, Classical.choice, Quot.sound]) + Cross-Family Audited (dual independent hostile audits [PASS and ACCEPT] + standalone 3-stage zero-float Python verification suite bash verify/replay.sh across 12 modules, 0 floats, 0 ast.Div, passing in 22.4s). Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools across multiple model families assisted with proof development, independent adversarial auditing, Lean 4 formalization, exposition, and verification scripting. Every theorem, corollary, proposition, and barrier construction is proved completely and analytically without computer assistance and is formally machine-checked end-to-end in Lean 4 (verify/lean4/, 18,488 lines across 13 files, 0 sorry, 0 native_decide, 62/62 standard-axiom declarations), while every auxiliary test and barrier check is independently replayed without floats or external solvers by verify/replay.sh. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
     "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/woodall-strict-quarter-bound",
     "source": "literature",
     "source_url": "https://doi.org/10.5281/zenodo.25174328",
     "sourceCredit": "D. R. Woodall (1978); C. L. Lucchesi and D. H. Younger (1978); J. Edmonds (1973); W. T. Tutte and C. St. J. A. Nash-Williams (1961); A. Schrijver (1980, 1982); F. Jaeger (1979); P. D. Seymour (1981); L. A. Goddyn, M. Tarsi, and C.-Q. Zhang (1998); L. M. Lovasz, C. Thomassen, Y. Wu, and C.-Q. Zhang (2013); A. Abdi, G. Cornuejols, and M. Zlatin (2023); G. Cornuejols, S. Liu, and R. Ravi (2025); A. Abdi, M. Dalirrooyfard, and M. Neuwohner (2025, 2026); Q. Peng and P. Wu (Hexagon 2612.01911v1, Zenodo 25174328, Dec 14, 2026)",
     "result_type": "bound",
-    "assurance": "written_reviewed",
+    "assurance": "lean_full",
     "subject_area": "05C20 Directed graphs, 05C70 Edge subsets with special properties",
     "subject": "Woodall's conjecture, dijoin packing, directed cuts, spanning trees, laminar uncrossing, unimodular transshipment",
     "importance_reason": "Establishes the first unconditional universal bound strictly improving Peng and Wu's December 14, 2026 quarter bound ceil(tau/4) for Woodall's 1976 conjecture on every multiple of four (nu(D) >= floor(tau(D)/4) + 1, lowering the universal three-dijoin threshold from tau >= 9 to tau >= 8) via a 100% computer-free fill-and-empty minimal-shore proof, alongside self-contained unimodular spanning-tree peeling, d-edge-connected linear bounds (floor(3 tau/10) + 1 at d = 5, floor(tau/3) + 1 at d = 6), and an exact 234-vertex tau = 7 barrier.",
@@ -148,23 +148,27 @@ const papers: ResearchPaper[] = [
     ],
     "files": [
       {
-        "label": "Preprint PDF (v1.0, Zenodo)",
-        "url": "https://zenodo.org/records/25402610/files/woodall-strict-quarter-bound.pdf?download=1"
+        "label": "Preprint PDF (v2.0, Lean 4 Verified, Zenodo)",
+        "url": "https://zenodo.org/records/25404975/files/woodall-strict-quarter-bound.pdf?download=1"
       },
       {
-        "label": "Source & Verifier Archive (v1.0, Zenodo)",
-        "url": "https://zenodo.org/records/25402610/files/woodall-strict-quarter-bound-sources.tar.gz?download=1"
+        "label": "Source & Verifier Archive (v2.0, Zenodo)",
+        "url": "https://zenodo.org/records/25404975/files/woodall-strict-quarter-bound-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Lean 4 Formalization (18,488 lines, 0 sorry, 62/62 standard axioms)",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/woodall-strict-quarter-bound/verify/lean4"
       },
       {
         "label": "GitHub Release Directory",
         "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/woodall-strict-quarter-bound"
       },
       {
-        "label": "Standalone Zero-Float Verification Suite",
+        "label": "Standalone Zero-Float Python Verification Suite",
         "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/woodall-strict-quarter-bound/verify"
       }
     ],
-    "certificateSha256": "99c71d174df5a640dce0da5e22ee39704953fa07dc1a0142310f96f5855ebf7a"
+    "certificateSha256": "e9da747549a90661c57ed0a1f0024f25ab7f3ce1fabbe851aaa10ff3f5f2e9d4"
   },
   {
     "slug": "ryser-5-partite-matching-two",
