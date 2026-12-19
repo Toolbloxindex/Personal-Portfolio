@@ -149,6 +149,7 @@ export const MAJOR_SLUGS = new Set<string>([
   "hard-core-z2-critical-fugacity",
   "grothendieck-werner-cubic-bell-locality",
   "lebesgue-universal-cover-08382",
+  "erdos-minimum-overlap-36",
   "grothendieck-real-17740",
   "lebesgue-universal-cover-upper-08440809-sprague",
   "moser-worm-two-hexagons-02439-02485",

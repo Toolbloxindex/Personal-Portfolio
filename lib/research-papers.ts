@@ -33,6 +33,73 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "erdos-minimum-overlap-36",
+    "title": "Two Strict Improvements for Erdős's Minimum Overlap Constant",
+    "date": "2026-12-19",
+    "published_at": "2026-12-19T17:33:54.336139Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25424685",
+    "pdfUrl": "https://zenodo.org/records/25424685/files/erdos-minimum-overlap-36.pdf?download=1",
+    "domain": "math",
+    "impact": "major",
+    "summary": "Establishes simultaneous strict improvements on both sides of Erdős's 1955 minimum overlap constant (Problem 36, C_1b): 1522739567/4000000000 = 0.38068489175 < c <= 6770999828756422981116783067178460171/17778424443623249800088419431249608704 < 0.380854886788634381. The lower bound also holds for every finite M(n)/n and improves PR 1244 (0.38068352) by +5487/4000000000 = +1.37175e-6 (~0.8% of the open gap) using a two-shift cubic-Bernstein subadditivity correction (4,948 pair cuts across 112 guards) paired with weighted Fourier inequalities across 1,383 leaves. The upper bound improves PR 1281 by ~5.89874e-17 via an explicit rational step function on N = 3,506,176 cells (Q = 2^53), with all 7,012,351 overlap knots verified exactly by integer convolution (unique max K_{-1286862}). Transparently discloses the one-token Striker R3 soundness fix verify.py:143 (ceil(18*error) -> ceil(18*BASE*error)); certificate passes intact with margin 10,558,217e-18 > 0.",
+    "short_description": "Improves both sides of Erdős Problem 36: 0.38068489175 < c <= 0.380854886788634381 (+1.37e-6 lower via 4,948 cubic-Bernstein pair cuts; -5.9e-17 upper on 3.5M cells), zero-float triple-verified.",
+    "theorem": "For the Erdős minimum overlap constant $c = \\lim_{n \\to \\infty} M(n)/n = C_{1b}$, $\\frac{1522739567}{4000000000} = 0.38068489175 < c \\le \\frac{6770999828756422981116783067178460171}{17778424443623249800088419431249608704} < 0.380854886788634381$, and $M(n)/n > 0.38068489175$ for all $n \\ge 1$.",
+    "claim_note": "Cross-Family Checked (Edition v1.0, Zenodo 10.5281/zenodo.25424685; triple independent zero-float audit: Coordinator direct review, Striker R3 hostile audit [caught missing *BASE scale at verify.py:143 ceil(18*error)->ceil(18*BASE*error); patched certificate PASS in 43.14 s, 656,240 KiB RSS, min margin 10,558,217e-18 > 0; standalone 5-prime 151-bit CRT C NTT upper checker PASS on all 7,012,351 knots; 18/18 controls rejected], and Cold-Start Blind Referee [ACCEPT on both bounds, clean-room verify_overlap_blind.py, 0 shared code, 107.95 s, 707,440 KiB RSS, min margin 10,558,217.11e-18, all 7,012,351 knots, 10/10 controls rejected]). Independent human specialist peer review and proof-assistant formalization remain pending.",
+    "aiUse": "AI mathematical reasoning tools across multiple model families assisted with dual optimization, cubic pair-cut subadditivity construction, step-function optimization, proof drafting, independent adversarial auditing, and exact verification scripting. During hostile auditing, Striker R3 caught a missing scale factor BASE = 2^80 at verify.py:143 (ceil(18*error) corrected to ceil(18*BASE*error)); the certificate passes completely after this fix (margin 10,558,217e-18 > 0, independently reproduced at 10,558,217.11e-18). Every Fourier inequality, cubic pair cut, box cover, and all 7,012,351 overlap knots are verified with zero floating-point arithmetic by verify/replay.sh. Independent human specialist peer review and proof-assistant formalization remain pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/erdos-minimum-overlap-36",
+    "source": "literature",
+    "source_url": "https://teorth.github.io/optimizationproblems/constants/1b.html",
+    "sourceCredit": "P. Erdős (1955); J. K. Haugland (arXiv:1609.08000); E. P. White (arXiv:2201.05704); J. Kim and M. Pilanci (arXiv:2606.31182); N. Tiruviluamala (PR 1244 / PR 1281, Dec 2026); T. Tao et al. (Optimization Constants 1b)",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "11 Number theory",
+    "subject": "Additive combinatorics, Erdős minimum overlap constant, and Fourier duality",
+    "importance_reason": "Simultaneously tightens both endpoints of Erdős's 1955 minimum overlap problem (C_1b), introducing a two-shift cubic-Bernstein subadditivity cut (4,948 pair cuts) that advances the lower bound by +1.37e-6 (for every finite M(n)/n as well) alongside an exact 3.5M-cell upper bound.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Closing the remaining interval (0.38068489175, 0.380854886788634381] for Erdős's minimum overlap constant remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "Erdos minimum overlap problem, Problem 36, autocorrelation, Fourier duality, subadditivity, exact integer arithmetic",
+    "references": [
+      {
+        "label": "Tao et al., Optimization Constants table 1b: Erdős's minimum overlap constant",
+        "url": "https://teorth.github.io/optimizationproblems/constants/1b.html"
+      },
+      {
+        "label": "Tiruviluamala (Dec 2026), Lower bound 0.38068352 for C_1b (PR 1244)",
+        "url": "https://github.com/teorth/optimizationproblems/pull/1244"
+      },
+      {
+        "label": "Tiruviluamala (Dec 2026), Upper bound for C_1b (PR 1281)",
+        "url": "https://github.com/teorth/optimizationproblems/pull/1281"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25424685/files/erdos-minimum-overlap-36.pdf?download=1"
+      },
+      {
+        "label": "LaTeX sources archive (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25424685/files/erdos-minimum-overlap-36-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/erdos-minimum-overlap-36"
+      },
+      {
+        "label": "Unified Zero-Float Replay Script (verify/replay.sh)",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/erdos-minimum-overlap-36/verify/replay.sh"
+      },
+      {
+        "label": "Clean-Room Blind Verifier (verify_overlap_blind.py)",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/erdos-minimum-overlap-36/verify/verify_overlap_blind.py"
+      }
+    ],
+    "certificateSha256": "d89f9e7e7d11308d6237f9a007ff5d58dbc749c2ee0ab7a4d085c09852120f79"
+  },
+  {
     "slug": "grothendieck-real-17740",
     "title": "A Real Grothendieck Lower Bound Above 1.7745 via Degree-1 and Degree-2 Weighted Gaussian Projections",
     "date": "2026-12-19",
