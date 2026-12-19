@@ -139,6 +139,7 @@ export const MAJOR_SLUGS = new Set<string>([
   "matroid-prophet-four-rates-second-offer",
   "woodall-tau3-binary-paving-dijoins",
   "ryser-5-partite-matching-two",
+  "woodall-strict-quarter-bound",
 ]);
 
 /**
