@@ -4134,33 +4134,34 @@ const papers: ResearchPaper[] = [
   {
     "slug": "chromatic-zeros-below-367-cubic-594",
     "title": "Chromatic and Antiferromagnetic Potts Zeros Below 3.67(Delta - 1) and Below 5.94 for Subcubic Graphs",
-    "date": "2026-12-16",
-    "published_at": "2026-12-16T02:01:26.203410Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25264265",
-    "pdfUrl": "https://zenodo.org/records/25264265/files/chromatic-zeros-below-367-cubic-594.pdf?download=1",
+    "date": "2026-12-19",
+    "published_at": "2026-12-19T02:34:19.892497Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25403100",
+    "previousDoi": "10.5281/zenodo.25264265",
+    "pdfUrl": "https://zenodo.org/records/25403100/files/chromatic-zeros-below-367-cubic-594.pdf?download=1",
     "domain": "math",
     "impact": "major",
     "selectedHighlight": true,
-    "summary": "Proves new complex zero-free regions for the chromatic polynomial and the multivariate real antiferromagnetic Potts partition function (w_e in [-1, 0]) on finite simple graphs of maximum degree Delta: |q| < 3.67(Delta - 1) general (3.67 D weighted), |q| < 3.65(Delta - 1) triangle-free (3.65 max(D, 6 p_*) weighted), |q| < 5.94 for subcubic graphs (Delta <= 3, clearing the |q| = 6 threshold), |q| < 9.63 (Delta <= 4), |q| < 13.32 (Delta <= 5), and |q| < 16.99 (Delta <= 6). Introduces a single distinguished-color external field with an exact second-order multiaffine recursion retaining pairwise interaction factors beta_ij, coupled with 32- to 64-direction support-function polygons and an overlap-saving large-field extension.",
+    "summary": "Proves new complex zero-free regions for the chromatic polynomial and the multivariate real antiferromagnetic Potts partition function (w_e in [-1, 0]) on finite simple graphs of maximum degree Delta: |q| < 3.67(Delta - 1) general (3.67 D weighted), |q| < 3.65(Delta - 1) triangle-free (3.65 max(D, 6 p_*) weighted), |q| < 5.94 for subcubic graphs (Delta <= 3, clearing the |q| = 6 threshold), |q| < 9.63 (Delta <= 4), |q| < 13.32 (Delta <= 5), and |q| < 16.99 (Delta <= 6). Introduces a single distinguished-color external field with an exact second-order multiaffine recursion retaining pairwise interaction factors beta_ij, coupled with 32- to 64-direction support-function polygons and an overlap-saving large-field extension. Edition v2.0 is completely machine-checked end-to-end in Lean 4 (37 files, 29,329 lines, 0 sorry, 0 native_decide, standard axioms only).",
     "short_description": "Proves complex chromatic and antiferromagnetic Potts zero-free bounds |q| < 3.67(Delta - 1) general, 3.65(Delta - 1) triangle-free, and 5.94 < 6 for subcubic graphs.",
     "theorem": "For every finite simple graph $G = (V, E)$ with real antiferromagnetic Potts edge weights $w_e = -p_e \\in [-1, 0]$ and maximum degree $\\Delta \\ge 3$, every complex zero of $Z_G(q)$ satisfies $|q| < 3.67(\\Delta - 1)$ (and $Z_G(q) \\neq 0$ whenever $|q| \\ge 3.67\\,D$ in terms of the weighted remaining-degree parameter $D$), and $|q| < 3.65(\\Delta - 1)$ if $G$ is triangle-free (and $Z_G(q) \\neq 0$ whenever $|q| \\ge 3.65\\max(D, 6p_*)$). For small maximum degrees, all complex zeros satisfy $|q| < 5.94$ ($\\Delta \\le 3$, clearing $|q| = 6$ for all subcubic graphs), $|q| < 9.63$ ($\\Delta \\le 4$), $|q| < 13.32$ ($\\Delta \\le 5$), and $|q| < 16.99$ ($\\Delta \\le 6$).",
-    "claim_note": "Self-contained analytic proofs (distinguished-color field identities, continuous and discrete overlap-saving large-field extension, exact second-order multiaffine recursion retaining beta_ij, directional support-function polygons, independent-activation lower curvature bound, simultaneous induction, and discrete Argument Principle exterior extension) certified by standalone 349-line zero-float Python script verify_chromatic_zeros_new.py (SHA-256 e46476cb97a0f3680181ba22169cbe3c814284cd9e252ad339031da240356f83) independently replayed under prlimit --as=235000000:235000000 (both normal and -O) in 16.33s with 8,138 exact checks across 216 contiguous phase intervals, 0 failures, and peak RSS 14,624 KiB. Two-family independently audited (including machine-precision algebraic stress tests < 5e-15 on K_3, K_4, diamonds, and random weighted graphs). Independent human specialist peer review remains pending.",
-    "aiUse": "AI mathematical reasoning tools assisted with proof discovery, independent two-family adversarial auditing, exposition, and exact verification scripting. Every finite interval enclosure, trigonometric bound, polygon recursion step, and final acceptance inequality is independently verified with zero floating-point arithmetic by verify_chromatic_zeros_new.py (8,138 exact checks, 0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "claim_note": "Edition 2.0 is completely machine-checked end-to-end in Lean 4 (verify/lean4, 37 Lean files, 29,329 lines, leanprover/lean4:v4.37.0-rc1 and Mathlib 31ce06ea, -DwarningAsError=true, 5,961 Lake build jobs, 0 errors, 0 warnings, 0 sorry, 0 custom axioms, 0 native_decide, pure kernel decide +kernel certification of all 216 phase bins, 23/23 audited declarations depending exclusively on standard axioms propext, Classical.choice, and Quot.sound), alongside the standalone 349-line zero-float Python verifier verify_chromatic_zeros_new.py (8,138 exact checks across 216 bins, 0 failures, 16.33s). Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof discovery, independent adversarial auditing, exposition, exact Python verification scripting, and complete Lean 4 formalization. All theorems and all 216 phase-bin certificates are machine-checked in Lean 4 without sorry, custom axioms, or native_decide, and independently replayed without floating-point arithmetic by verify_chromatic_zeros_new.py. Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
     "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/chromatic-zeros-below-367-cubic-594",
     "source": "literature",
     "source_url": "https://arxiv.org/abs/2505.04366",
     "sourceCredit": "A. D. Sokal, Combin. Probab. Comput. 10 (2001), 41-77; M. Jenssen, V. Patel, and G. Regts, J. Combin. Theory Ser. B 169 (2024), 233-252; F. Bencs and G. Regts, Comb. Theory 5 (2025), Paper No. 8 (arXiv:2505.04366); T. Correia, Zenodo 25260609 (2026)",
     "result_type": "bound",
-    "assurance": "exact_computation",
+    "assurance": "lean_full",
     "subject_area": "05 Combinatorics",
     "subject": "Chromatic polynomials, Potts model, and complex zero-free regions",
-    "importance_reason": "Lowers the universal complex zero-free bound for chromatic and real antiferromagnetic Potts partition functions to 3.67(Delta - 1) general and 3.65(Delta - 1) triangle-free, and shatters the |q| = 6 barrier for all subcubic graphs at 5.94 via a distinguished-color field and second-order polygonal recursion.",
+    "importance_reason": "Lowers the universal complex zero-free bound for chromatic and real antiferromagnetic Potts partition functions to 3.67(Delta - 1) general and 3.65(Delta - 1) triangle-free, and shatters the |q| = 6 barrier for all subcubic graphs at 5.94 via a distinguished-color field and second-order polygonal recursion, now completely machine-checked in Lean 4.",
     "scope": "partial",
     "status_before": "open_problem",
     "remainsOpen": "Determining the sharp asymptotic chromatic zero-free constant (conjectured near the complete-bipartite barrier) and the exact subcubic zero modulus supremum M_3 in [3, 5.94] remains open.",
     "proofSource": "paper.tex",
-    "keywords": "chromatic polynomial, Potts model, zero-free region, maximum degree, subcubic graphs, support functions, computer-assisted proof",
+    "keywords": "chromatic polynomial, Potts model, zero-free region, maximum degree, subcubic graphs, support functions, Lean 4 formalization",
     "references": [
       {
         "label": "Sokal (2001), Bounds on the complex zeros of (di)chromatic polynomials and Potts-model partition functions",
@@ -4181,12 +4182,16 @@ const papers: ResearchPaper[] = [
     ],
     "files": [
       {
-        "label": "LaTeX sources and 349-line standalone zero-float verifier",
-        "url": "https://zenodo.org/records/25264265/files/chromatic-zeros-below-367-cubic-594-sources.tar.gz?download=1"
+        "label": "LaTeX sources and 349-line standalone zero-float verifier (v2.0)",
+        "url": "https://zenodo.org/records/25403100/files/chromatic-zeros-below-367-cubic-594-sources.tar.gz?download=1"
       },
       {
-        "label": "Record metadata (JSON)",
-        "url": "https://zenodo.org/records/25264265/files/metadata.json?download=1"
+        "label": "Record metadata (JSON, v2.0)",
+        "url": "https://zenodo.org/records/25403100/files/metadata.json?download=1"
+      },
+      {
+        "label": "Lean 4 Formalization (verify/lean4, GitHub)",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/chromatic-zeros-below-367-cubic-594/verify/lean4"
       }
     ]
   },

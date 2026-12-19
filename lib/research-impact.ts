@@ -389,6 +389,7 @@ export const LEAN4_VERIFIED_SLUGS = new Set<string>([
   "egz-below-4-product-codes",
   "davenport-incidence-identities",
   "pfr-shear-polarization-bounded-torsion",
+  "chromatic-zeros-below-367-cubic-594",
 ]);
 
 /** Results independently audited across all three model families (OpenAI + Google + Anthropic). */
