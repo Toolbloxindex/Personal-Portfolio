@@ -149,6 +149,7 @@ export const MAJOR_SLUGS = new Set<string>([
   "hard-core-z2-critical-fugacity",
   "grothendieck-werner-cubic-bell-locality",
   "lebesgue-universal-cover-08382",
+  "moser-worm-two-hexagons-02439-02485",
   "generalized-sidon-weighted-collisions",
 ]);
 
@@ -356,6 +357,7 @@ export const LEAN4_VERIFIED_SLUGS = new Set<string>([
   "ivanov-viola-symmetric-mod-correlation",
   "herr-rehn-schurmann-core-points",
   "amarilli-paperman-constrained-shuffle-finite-star",
+  "poset-neighbors-above-0311",
   "constantinescu-wattenhofer-k-crossing-recognition",
   "dolega-multivariate-qt-kostka",
   "bona-lackner-sagan-skew-merged-lis",

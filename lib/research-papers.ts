@@ -33,6 +33,77 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "moser-worm-two-hexagons-02439-02485",
+    "title": "Two Rational Hexagons for Moser's Worm Problem: Upper Bounds 0.243900 and 0.24849",
+    "date": "2026-12-19",
+    "published_at": "2026-12-19T15:46:03.506081Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25421571",
+    "pdfUrl": "https://zenodo.org/records/25421571/files/moser-worm-two-hexagons-02439-02485.pdf?download=1",
+    "domain": "math",
+    "impact": "major",
+    "summary": "Constructs two explicit rational convex hexagons advancing Moser's 1966 worm problem across both planar motion groups simultaneously: M_E < 2439/10000 = 0.243900 under full Euclidean isometries E(2), removing over 33% of the open gap [0.239, 0.246332237201] below Keller (September 2026), and M_S < 24849/100000 = 0.24849 under proper motions SE(2) alone (zero reflections), removing over 53% of the open gap [0.2414, 0.256700468785] below Blanco Gomez (18 December 2026, Zenodo 25376725). Introduces a six-way signed support-obstruction test at each placement node, permitting negative weights on competing obstructions at the same orientation while maintaining a strict shortest-path bound. Independently verified in exact integer and rational arithmetic with zero floating-point operations across 723,328 leaves (E.xz) and 142,785 leaves (S.xz, 0 reflections) in under two minutes and 32 MiB RSS.",
+    "short_description": "Proves M_E < 0.243900 (-33% gap) and proper-motion M_S < 0.24849 (-53% gap, zero reflections) for Moser's 1966 worm problem via two rational hexagons and a six-way signed obstruction test.",
+    "theorem": "There exist explicit rational convex hexagons $K_E$ and $K_S$ covering every rectifiable planar curve of length at most $1$ under full Euclidean isometries $E(2)$ and proper motions $SE(2)$, respectively, yielding $M_E < \\frac{2439}{10000} = 0.243900$ and $M_S < \\frac{24849}{100000} = 0.24849$.",
+    "claim_note": "Cross-Family Checked (100% self-contained proofs + triple independent zero-float audit: Coordinator audit, Striker R3 hostile audit [PASS, 61.85 s, 32,120 KiB peak RSS, 19/19 negative tests rejected], and Cold-Start Blind Adversarial Referee [ACCEPT, clean-room verify_moser_blind.py in 125.85 s, 50,204 KiB self RSS, 0 shared code, 129/129 exact adversarial unit worms, 8/8 negative tests rejected] + unified suite bash verify/replay.sh). Independent human specialist peer review and proof-assistant formalization remain pending.",
+    "aiUse": "AI mathematical reasoning tools across multiple model families assisted with candidate shape search, certificate tree construction, proof drafting, independent adversarial auditing, and exact-arithmetic verification scripting. Every geometric lemma, area enclosure, placement matrix, order split, signed support-obstruction leaf test, and XZ exhaustion check is verified without floating-point arithmetic or external solvers by verify/replay.sh. Independent human specialist peer review and proof-assistant formalization remain pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/moser-worm-two-hexagons-02439-02485",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2609.21968",
+    "sourceCredit": "E. Keller (arXiv:2609.21968, Sep 2026); T. S. Tomar (Hexagon:2611.00475v2, Nov 2026); R. Blanco Gomez (Zenodo 25376725, 18 Dec 2026); A. Gu (moser-worm-cover, 2026); N. Tiruviluamala (moser-worm-cover-c13a, 2026)",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "52 Convex and discrete geometry",
+    "subject": "Universal convex covers and Moser's worm problem",
+    "importance_reason": "Removes over 33% of the open gap for Moser's 1966 worm problem under full Euclidean isometries E(2) and over 53% of the open gap under proper motions SE(2) (without reflections) via a novel six-way signed support-obstruction test.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Closing the remaining intervals [0.239, 0.243900) for M_E and [0.2414, 0.24849) for M_S remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "Moser worm problem, convex cover, planar isometries, proper motions, branch and bound, exact integer arithmetic",
+    "references": [
+      {
+        "label": "Keller (2026), On Moser's worm problem",
+        "url": "https://arxiv.org/pdf/2609.21968"
+      },
+      {
+        "label": "Blanco Gomez (18 Dec 2026), Upper bound 0.256700468785 for Moser's worm problem under proper motions",
+        "url": "https://doi.org/10.5281/zenodo.25376725"
+      },
+      {
+        "label": "Tomar (2026), A 0.2414 lower bound for Moser's worm problem under proper motions",
+        "url": "https://hexagonmath.org/2611.00475v2"
+      },
+      {
+        "label": "Tao et al., Optimization Constants table 13a: Moser's worm problem",
+        "url": "https://teorth.github.io/optimizationproblems/constants/13a.html"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25421571/files/moser-worm-two-hexagons-02439-02485.pdf?download=1"
+      },
+      {
+        "label": "LaTeX sources archive (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25421571/files/moser-worm-two-hexagons-02439-02485-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/moser-worm-two-hexagons-02439-02485"
+      },
+      {
+        "label": "Unified Zero-Float Replay Script (verify/replay.sh)",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/moser-worm-two-hexagons-02439-02485/verify/replay.sh"
+      },
+      {
+        "label": "Clean-Room Blind Referee Verifier (verify_moser_blind.py)",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/moser-worm-two-hexagons-02439-02485/verify/verify_moser_blind.py"
+      }
+    ],
+    "certificateSha256": "3652dffb5cbfbe44ab97705b8851aa5d5ee994a42b54ee2ff6c46256e7ccd7c0"
+  },
+  {
     "slug": "generalized-sidon-weighted-collisions",
     "title": "Moment-Conditioned Paired Kernels and Improved Upper Bounds for Generalized Sidon Sets",
     "date": "2026-12-19",
@@ -4957,33 +5028,33 @@ const papers: ResearchPaper[] = [
   {
     "slug": "poset-neighbors-above-0311",
     "title": "A Strict 311/1000 Balance Bound for Neighbors in Expected Rank Order",
-    "date": "2026-12-16",
-    "published_at": "2026-12-16T01:29:20.554324Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25263498",
-    "pdfUrl": "https://zenodo.org/records/25263498/files/poset-neighbors-above-0311.pdf?download=1",
+    "date": "2026-12-19",
+    "published_at": "2026-12-19T15:40:02.554144Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25421444",
+    "pdfUrl": "https://zenodo.org/records/25421444/files/poset-neighbors-above-0311.pdf?download=1",
     "domain": "math",
     "impact": "major",
     "selectedHighlight": true,
-    "summary": "Proves that in any nondecreasing expected-rank ordering of any finite nonchain poset, some consecutive pair occurs in each relative order with probability strictly greater than 311/1000 = 0.311, crossing the 3/10 barrier and improving our earlier 29/100 neighbor bound via a half-integer piecewise-linear two-sided waiting-time gap bound, a shifted ideal-weight displacement recurrence capping |i - h_i| <= 0.967967, and 63 exact multivariate binomial-orthant prefix certificates. Also proves the exact sharp threshold 1/3 for all nonchains of width 2, height <= 2, and size n <= 9 (162,245 reduced nonchains), pinning the universal expected-rank neighbor infimum inside [311/1000, 1/3].",
-    "short_description": "Proves that consecutive pairs in expected-rank order achieve balance strictly above 311/1000 in every finite nonchain, and sharp 1/3 for width 2, height <= 2, and n <= 9.",
+    "summary": "Proves that in any nondecreasing expected-rank ordering of any finite nonchain poset, some consecutive pair occurs in each relative order with probability strictly greater than 311/1000 = 0.311, crossing the 3/10 barrier and improving our earlier 29/100 neighbor bound via a half-integer piecewise-linear two-sided waiting-time gap bound, a shifted ideal-weight displacement recurrence capping |i - h_i| <= 0.967967, and 63 exact multivariate binomial-orthant prefix certificates. Also proves the exact sharp threshold 1/3 for all nonchains of width 2, height <= 2, and size n <= 9 (162,245 reduced nonchains), pinning the universal expected-rank neighbor infimum inside [311/1000, 1/3]. Edition v2.0 adds a complete end-to-end pure-kernel Lean 4 formalization (41,994 lines across 35 files, zero sorry, zero native_decide, 35/35 declarations on [propext, Classical.choice, Quot.sound]).",
+    "short_description": "Proves that consecutive pairs in expected-rank order achieve balance strictly above 311/1000 in every finite nonchain, and sharp 1/3 for width 2, height <= 2, and n <= 9 (v2.0: full Lean 4).",
     "theorem": "For every finite nonchain poset $P$ and every ordering $\\sigma = (x_1, \\dots, x_n)$ with nondecreasing expected ranks $h_{x_1} \\le \\cdots \\le h_{x_n}$, the neighbor balance $N(P, \\sigma) = \\max_{1 \\le i < n} \\min\\{\\Pr(x_i \\triangleleft x_{i+1}), \\Pr(x_{i+1} \\triangleleft x_i)\\}$ satisfies $N(P, \\sigma) > 311/1000 = 0.311$. Moreover, $N(P, \\sigma) \\ge 1/3$ holds for every finite nonchain of width two, height at most two, or size $n \\le 9$, with equality attained in all three classes and at every size $n \\ge 3$, pinning the universal expected-rank neighbor infimum inside $[311/1000, 1/3]$.",
-    "claim_note": "Self-contained analytic proofs (exponential spacings, half-integer piecewise-linear two-sided waiting-time gap inequality, tau = 1/4 shifted ideal-weight displacement recurrence, delayed-gap bounds, width-2 and height-2 proofs) combined with standalone zero-float exact Python verifier verify_poset_neighbors_030.py (SHA-256 808be14b2fde501b518ffc697f614c121f663be4e59c83c212a67026aea7d6a4) independently replayed under prlimit --as=235000000:235000000 in 19.90s with 7,878,433 exact integer/Fraction checks, 0 failures, and peak RSS 14,796 KiB (63 multivariate binomial-orthant prefix certificates over 1,549 deadline orders / 3,565 positive leaves, plus exhaustive n <= 9 census of 162,245 reduced nonchains). No computer-assisted result from external preprints is assumed. Two-family independently audited. Independent human specialist peer review remains pending.",
-    "aiUse": "AI mathematical reasoning tools assisted with proof discovery, independent two-family adversarial auditing, exposition, and exact verification scripting. Every finite rational grid, displacement recurrence, 63-row multivariate binomial-orthant certificate, and complete census through nine elements is independently verified in exact integer and rational arithmetic by verify_poset_neighbors_030.py (7,878,433 checks, 0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
+    "claim_note": "Lean 4 Machine-Checked (Edition v2.0, Zenodo 10.5281/zenodo.25421444, superseding v1.0 25263498, adds a complete end-to-end pure-kernel Lean 4 formalization of Theorems 1 and 2 and every supporting pillar including Alexandrov-Fenchel, Kahn-Saks log-concavity, exponential spacings, marked insertion, displacement recurrences, all 63 multivariate binomial-orthant prefix certificates, and the complete n <= 9 census in verify/lean4/: 41,994 lines across 35 files under leanprover/lean4:v4.37.0-rc1 and Mathlib 31ce06eaadf4a200c0e1407c5f10953cf606b8f8, -DwarningAsError=true, autoImplicit = false, 0 errors, 0 warnings, 0 sorry, 0 admit, 0 custom axioms, 0 native_decide, with PosetNeighbors0311/Audit.lean certifying all 35/35 declarations depend exclusively on [propext, Classical.choice, Quot.sound]) + Cross-Family Audited (standalone zero-float exact Python verifier verify_poset_neighbors_030.py, SHA-256 808be14b2fde501b518ffc697f614c121f663be4e59c83c212a67026aea7d6a4, 7,878,433 checks, 0 failures, 19.90s, peak RSS 14,796 KiB). Independent human specialist peer review remains pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof discovery, independent two-family adversarial auditing, Lean 4 formalization, exposition, and exact verification scripting. Edition v2.0 formally verifies Theorems 1 and 2 and all supporting pillars end to end in pure-kernel Lean 4 (41,994 lines, 35 files, 35/35 audited declarations on [propext, Classical.choice, Quot.sound]). Every finite rational grid, displacement recurrence, 63-row multivariate binomial-orthant certificate, and complete census through nine elements is also independently verified in exact integer and rational arithmetic by verify_poset_neighbors_030.py (7,878,433 checks, 0 failures). Independent human specialist peer review remains pending, and the author takes full responsibility for the content as published.",
     "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/poset-neighbors-above-0311",
     "source": "literature",
     "source_url": "https://doi.org/10.5281/zenodo.25260430",
     "sourceCredit": "J. Kahn and M. Saks, Order 1 (1984), 113-126; G. Brightwell, S. Felsner, and W. T. Trotter, Order 12 (1995), 327-349; A. Haqi, arXiv:2608.12678 (2026); M. Bai and S. H. Chan, Hexagon 2612.01981v2 (2026); S. Heilman, Hexagon 2612.02085v2 (2026); T. Correia, Zenodo 25260430 (2026)",
     "result_type": "bound",
-    "assurance": "exact_computation",
+    "assurance": "lean_full",
     "subject_area": "06 Order, lattices, ordered algebraic structures",
     "subject": "Order theory, linear extensions, and the 1/3-2/3 conjecture",
-    "importance_reason": "Crosses the 3/10 barrier all the way to 311/1000 for the strictly stronger consecutive expected-rank neighbor balance constant N(P, sigma) across all finite nonchains, and settles exact 1/3 for width 2, height <= 2, and all n <= 9.",
+    "importance_reason": "Crosses the 3/10 barrier all the way to 311/1000 for the strictly stronger consecutive expected-rank neighbor balance constant N(P, sigma) across all finite nonchains, and settles exact 1/3 for width 2, height <= 2, and all n <= 9 (now end-to-end verified in pure-kernel Lean 4).",
     "scope": "partial",
     "status_before": "open_problem",
     "remainsOpen": "Closing the remaining interval [311/1000, 1/3] to determine whether the universal expected-rank neighbor infimum equals 1/3 across all finite nonchains remains open.",
     "proofSource": "paper.tex",
-    "keywords": "finite posets, linear extensions, 1/3-2/3 conjecture, balance constant, expected rank, log-concavity, computer-assisted proof",
+    "keywords": "finite posets, linear extensions, 1/3-2/3 conjecture, balance constant, expected rank, Lean 4",
     "references": [
       {
         "label": "Kahn and Saks (1984), Balancing poset extensions, Order 1, 113-126",
@@ -5008,14 +5079,23 @@ const papers: ResearchPaper[] = [
     ],
     "files": [
       {
-        "label": "LaTeX sources and standalone zero-float verifier",
-        "url": "https://zenodo.org/records/25263498/files/poset-neighbors-above-0311-sources.tar.gz?download=1"
+        "label": "Preprint PDF (v2.0, Lean 4 Verified, Zenodo)",
+        "url": "https://zenodo.org/records/25421444/files/poset-neighbors-above-0311.pdf?download=1"
+      },
+      {
+        "label": "LaTeX sources and standalone zero-float verifier (v2.0, Zenodo)",
+        "url": "https://zenodo.org/records/25421444/files/poset-neighbors-above-0311-sources.tar.gz?download=1"
+      },
+      {
+        "label": "Lean 4 Formalization (41,994 lines, 35 files, 0 sorry, 35/35 standard axioms)",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/poset-neighbors-above-0311/verify/lean4"
       },
       {
         "label": "Record metadata (JSON)",
-        "url": "https://zenodo.org/records/25263498/files/metadata.json?download=1"
+        "url": "https://zenodo.org/records/25421444/files/metadata.json?download=1"
       }
-    ]
+    ],
+    "certificateSha256": "f32aba7ca6e77c384583fa3f1f464662a4aa2a96bba4f3c0d88234158a7672f2"
   },
   {
     "slug": "oriented-percolation-d234-exact",
