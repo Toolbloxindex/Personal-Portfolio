@@ -149,6 +149,7 @@ export const MAJOR_SLUGS = new Set<string>([
   "hard-core-z2-critical-fugacity",
   "grothendieck-werner-cubic-bell-locality",
   "lebesgue-universal-cover-08382",
+  "generalized-sidon-weighted-collisions",
 ]);
 
 /**

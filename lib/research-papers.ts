@@ -33,6 +33,85 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "generalized-sidon-weighted-collisions",
+    "title": "Moment-Conditioned Paired Kernels and Improved Upper Bounds for Generalized Sidon Sets",
+    "date": "2026-12-19",
+    "published_at": "2026-12-19T14:51:10.230038Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25420365",
+    "pdfUrl": "https://zenodo.org/records/25420365/files/generalized-sidon-weighted-collisions.pdf?download=1",
+    "domain": "math",
+    "impact": "major",
+    "summary": "Proves unconditional explicit upper bounds F_2(g, N) <= sqrt(q_g N) + b_g < a_g sqrt(N) + b_g for generalized Sidon sets B_2[g] valid for every integer N >= 1 and all seven multiplicities g = 2..8 (leading constants 2.2053961, 2.8328121, 3.3303266 < 10/3, 3.7372533, 4.1236398, 4.4733099, and 4.7945358), improving Costa (September 2026, Figshare 33549037) by 3.36% to 4.67% across all seven multiplicities and beating even the provisional C_1a >= 1.44 peak transfer sqrt(4g/1.44) for g = 2, 3, 4 (and registered 1.43 through g = 5). Introduces complementary rounding pairs (v(t), v(1-t)) with exact moment-conditioning variance debits and a 16-fold refined weighted difference-length collision lemma retaining integer multiplicities. Also establishes improved lower bounds on Costa's mixed autoconvolution constants C_g^mix for g = 2..8 (exceeding 1.44 for g = 2, 3, 4) and proves ||f*f||_infty <= 1.502665 implies int (f*f)^2 > 1.2350203. All 19 certificates are checked by exact integer LDL^T enclosures with zero floating-point arithmetic.",
+    "short_description": "Improves generalized Sidon B_2[g] upper bounds for all g = 2..8 by 3.36% to 4.67% (every N >= 1) and C_g^mix via moment-conditioned paired kernels.",
+    "theorem": "For every integer $N \\ge 1$ and $g \\in \\{2, \\dots, 8\\}$, $F_2(g, N) \\le \\sqrt{q_g N} + b_g < a_g \\sqrt{N} + b_g$ with $(a_2, \\dots, a_8) = (2.2053961, 2.8328121, 3.3303266, 3.7372533, 4.1236398, 4.4733099, 4.7945358)$ (in particular $\\Lambda_4 < 10/3$ unconditionally). Also $C_2^{\\mathrm{mix}} > 1.6123017$, $C_3^{\\mathrm{mix}} > 1.4891176$, $C_4^{\\mathrm{mix}} > 1.4411575$, $C_5^{\\mathrm{mix}} > 1.4251068$, $C_6^{\\mathrm{mix}} > 1.4086874$, $C_7^{\\mathrm{mix}} > 1.3990768$, $C_8^{\\mathrm{mix}} > 1.3910037$, and $\\|f * f\\|_\\infty \\le 1.502665 \\implies \\int (f * f)^2 > 1.2350203$.",
+    "claim_note": "Cross-Family Checked (100% self-contained proofs + triple independent audit: Coordinator direct audit, Striker R3 hostile audit [PASS, 0 bugs, 0 gaps, 0 floats, 48.93 s], and Cold-Start Blind Adversarial Referee [ACCEPT, clean-room zero-float verify_sidon_blind.py in 159.7 s, 27.4 MiB VmHWM, matching all 10 rational q values, all C_g^mix for g = 2..8, trade.json, standalone non-circularity of g2cap/g2short, and 2,191 discrete B_2[g] sets with 0 violations] + standalone zero-float suite bash verify/replay.sh). Independent human specialist peer review and proof-assistant formalization remain pending.",
+    "aiUse": "AI mathematical reasoning tools across multiple model families assisted with proof discovery, independent adversarial auditing, exposition, and exact-arithmetic verification scripting. Every harmonic-analytic, combinatorial, finite-N, and integer LDL^T step is proved self-containedly, and all 19 certificates are replayed without floating-point arithmetic or external solvers by verify/replay.sh. Independent human specialist peer review and proof-assistant formalization remain pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/generalized-sidon-weighted-collisions",
+    "source": "literature",
+    "source_url": "https://doi.org/10.6084/m9.figshare.33549037.v1",
+    "sourceCredit": "J. Cilleruelo, I. Z. Ruzsa, and C. Trujillo (J. Number Theory 2002); J. Cilleruelo, I. Z. Ruzsa, and C. Vinuesa (Adv. Math. 2010); M. Matolcsi and C. Vinuesa (JMAA 2010); A. Rechnitzer (arXiv:2602.07292); P. Ivanisvili and J. Xie (arXiv:2605.05193); S. Costa (Figshare 33549037, Sep 2026); T. S. Tomar (Hexagon:2611.00395v1)",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "11B75 Other combinatorial number theory, 11B13 Additive bases, 42A85 Convolution, factorization",
+    "subject": "generalized Sidon sets, B2[g] sets, autocorrelation inequality, autoconvolution, Toeplitz matrices, LDL decomposition, additive combinatorics",
+    "importance_reason": "Shatters Costa's September 2026 generalized Sidon set bounds across all seven multiplicities g = 2..8 by 3.36% to 4.67% for every integer N >= 1 (beating even the provisional C_1a >= 1.44 peak transfer for g = 2, 3, 4, proving Lambda_4 < 10/3 unconditionally) and improves all seven mixed autoconvolution constants C_g^mix via moment-conditioned paired kernels and weighted difference-length collisions.",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Improving the scalar first autoconvolution peak C_1a, Erdos minimum overlap constant, and the asymptotic large-g coefficient remains open.",
+    "proofSource": "paper.tex",
+    "keywords": "generalized Sidon sets, B2[g] sets, autocorrelation inequality, autoconvolution, Toeplitz matrices, LDL decomposition, additive combinatorics",
+    "references": [
+      {
+        "label": "J. Cilleruelo, I. Z. Ruzsa, and C. Trujillo, Upper and lower bounds for finite B_h[g] sequences (JNT 97, 2002)",
+        "url": "https://doi.org/10.1006/jnth.2001.2767"
+      },
+      {
+        "label": "J. Cilleruelo, I. Z. Ruzsa, and C. Vinuesa, Generalized Sidon sets (Adv. Math. 225, 2010)",
+        "url": "https://arxiv.org/abs/0909.5024"
+      },
+      {
+        "label": "M. Matolcsi and C. Vinuesa, Improved bounds on the supremum of autoconvolutions (JMAA 372, 2010)",
+        "url": "https://arxiv.org/abs/0907.1379"
+      },
+      {
+        "label": "A. Rechnitzer, Generalized Sidon sets and autoconvolution constants (2026)",
+        "url": "https://arxiv.org/abs/2602.07292"
+      },
+      {
+        "label": "P. Ivanisvili and J. Xie, On the first autocorrelation inequality (May 2026)",
+        "url": "https://arxiv.org/abs/2605.05193"
+      },
+      {
+        "label": "S. Costa, Improved bounds for generalized Sidon sets (Sep 2026)",
+        "url": "https://doi.org/10.6084/m9.figshare.33549037.v1"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25420365/files/generalized-sidon-weighted-collisions.pdf?download=1"
+      },
+      {
+        "label": "Source & Verifier Archive (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25420365/files/generalized-sidon-weighted-collisions-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/generalized-sidon-weighted-collisions"
+      },
+      {
+        "label": "Standalone Replay Script (verify/replay.sh)",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/generalized-sidon-weighted-collisions/verify/replay.sh"
+      },
+      {
+        "label": "Independent Clean-Room Verifier (verify/verify_sidon_blind.py)",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/generalized-sidon-weighted-collisions/verify/verify_sidon_blind.py"
+      }
+    ],
+    "certificateSha256": "5f6d02f2fe37562da6e6bebd0501b49ecdcfc8dcc256ccbfd2fe30cf5459eb52"
+  },
+  {
     "slug": "lebesgue-universal-cover-08382",
     "title": "Two Irregular Pentagon Tests and a 0.8382 Lower Bound for Lebesgue's Universal Covering Problem",
     "date": "2026-12-19",
