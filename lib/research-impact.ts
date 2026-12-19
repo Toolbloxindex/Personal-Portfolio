@@ -141,6 +141,7 @@ export const MAJOR_SLUGS = new Set<string>([
   "ryser-5-partite-matching-two",
   "woodall-strict-quarter-bound",
   "santa-claus-19-5-quasi-polynomial",
+  "rota-basis-four-row-types",
 ]);
 
 /**

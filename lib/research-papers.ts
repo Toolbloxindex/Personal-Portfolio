@@ -33,6 +33,73 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "rota-basis-four-row-types",
+    "title": "Four Row Types in Rota's Basis Conjecture: Rank-Four-Multiple Cores, Odd-Rank Regimes, and Universal Two-Fold Decompositions",
+    "date": "2026-12-19",
+    "published_at": "2026-12-19T05:32:40.680617Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25406096",
+    "pdfUrl": "https://zenodo.org/records/25406096/files/rota-basis-four-row-types.pdf?download=1",
+    "domain": "math",
+    "impact": "major",
+    "summary": "Develops a self-contained, computer-free matroid-partition framework for Rota's 1989 basis conjecture with four distinct basis row types (up to parallelism) in arbitrary finite matroids, allowing parallel elements and non-representability. Because dominant profiles (2p >= n) reduce inductively to smaller ranks, calling 2p < n a core, we prove four main theorems: (1) every core of rank n = 4m >= 8 (across all-even, mixed, and all-odd parities), every all-even multiplicity profile in every even rank, and every balanced profile (m, m, m, m) (m >= 2, including all odd m >= 3) satisfy Rota's basis conjecture; (2) at even rank n = 2r, every core with p >= u + t succeeds except possibly (r - 1, r - 1, 1, 1) for odd r, which reduces to the width-3 rank-6 equal-quota problem and succeeds whenever those three bases admit a proper tight set (proved via a new self-contained rank-5 balanced three-basis theorem), while even-d nested-group and odd-d three-group interval-rounding criteria close 6,309/6,440 (98.0%) of all even-rank cores through rank 60 (including infinite all-odd families at n = 2 mod 4 such as (11j, 9j, 11j, 3j)); (3) at odd rank n = 2r + 1, integral-flow singleton selection resolves all cores with p > u + t and t + 1 + (r mod 2) <= u <= floor(r/2), small-type grouping resolves infinite u = t families such as (5j - 3, 5j - 4, 3, 3), and probabilistic circuit confinement with a 2/n!! double-factorial bound proves (2k, 2k - 1, 1, 1) for every k >= 2 (closing 3,966/6,360 = 62.4% of odd-rank cores through rank 60); and (4) doubling every row decomposes every four-type profile in every rank (even or odd) into 2n rainbow bases, accompanied by a scaled three-type classification and three explicit matroid obstructions (rational rank-6 0/216 fixed-column, binary rank-4 4 < 6 pair-union, and rank-9 uniform-restriction 5 < 6).",
+    "short_description": "Proves Rota's basis conjecture for all rank-4m four-type cores, all balanced (m,m,m,m), 98.0% of even-rank cores, (2k,2k-1,1,1), and universal 2-fold four-type decompositions in arbitrary matroids.",
+    "theorem": "Let $M$ be an arbitrary finite matroid (allowing parallel elements and non-representability) of rank $n$ with four basis types of positive multiplicities $p \\ge q_0 \\ge u \\ge t > 0$ summing to $n$. Calling $2p < n$ a core (as $2p \\ge n$ reduces inductively to smaller ranks): (1) every core of rank $n = 4m \\ge 8$ (all parities), every all-even profile, and every balanced $(m, m, m, m)$ ($m \\ge 2$) satisfy Rota's basis conjecture; (2) at even rank $2r$, every core with $p \\ge u + t$ succeeds except possibly odd-$r$ $(r - 1, r - 1, 1, 1)$ (reducing to width-$3$ rank-$6$, resolved whenever a proper tight set exists via a new rank-$5$ balanced three-basis proof), while nested-group and odd-$d$ three-group constructions resolve $98.0\\%$ ($6{,}309/6{,}440$) of even-rank cores through rank $60$; (3) at odd rank $2r + 1$, integral-flow selection, grouping, and probabilistic circuit confinement resolve $p > u + t$ with $t + 1 + (r \\bmod 2) \\le u \\le \\lfloor r/2 \\rfloor$, infinite $u = t$ families, and $(2k, 2k - 1, 1, 1)$ for all $k \\ge 2$; and (4) doubling every row decomposes every four-type profile in every rank into $2n$ rainbow bases, paired with a scaled three-type classification and three exact structural obstructions.",
+    "claim_note": "Cross-Family Checked (100% computer-free pure matroid-theoretic proofs + dual independent hostile audits [Striker R3 PASS and Cold-Start Blind Referee ACCEPT, 0 bugs, 0 gaps] + standalone zero-float, zero-solver Python 3.10+ suite bash verify/replay.sh across 10 modules passing in 17.1s, certifying 160 one-copy and 105 even/two-fold squares across binary, graphic, parallel, R_10, and non-representable Vamos V_8 extensions, 192 width-3 rank-6 lifts, 75 tight-set splits, 7,680 contraction tests, exact core census through rank 60, and an independent clean-room matroid-oracle verifier across 73 one-copy + 36 two-fold squares, 3,306 exact double-factorial tuples, 71 rank-5 instances, and all three obstructions). Independent human specialist peer review and proof-assistant formalization remain pending.",
+    "aiUse": "AI mathematical reasoning tools across multiple model families assisted with proof development, independent adversarial auditing, exposition, and exact-integer verification scripting. Every theorem, lemma, and obstruction is proved completely analytically without computer assistance for arbitrary finite matroids, and independently stress-tested without floats or solvers by verify/replay.sh. Independent human specialist peer review and proof-assistant formalization remain pending, and the author takes full responsibility for the content as published.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/rota-basis-four-row-types",
+    "source": "literature",
+    "source_url": "https://arxiv.org/abs/2508.05601",
+    "sourceCredit": "R. Huang and G.-C. Rota (Discrete Math. 1994); M. Wild (Adv. Math. 1994); W. Chan (Discrete Math. 1995); J. Geelen and P. J. Humphries (SIAM J. Discrete Math. 2006); J. Geelen and K. Webb (SIAM J. Discrete Math. 2007); D. G. Glynn (SIAM J. Discrete Math. 2010); S. Dong and J. Geelen (Combinatorica 2019); M. Bucic, M. Kwan, A. Pokrovskiy, and B. Sudakov (IMRN 2020); M. Kirchweger, M. Scheucher, and S. Szeider (SAT 2022); R. Montgomery and L. Sauermann (arXiv:2508.05601, 2025); A. Uyar (Rank 5, Dec 2026); E. Ercan (arXiv:2612.11180, Dec 2026); Y.-c. Lin (Hexagon 2612.01759v1 & 2612.01862v1, Dec 2026)",
+    "result_type": "proof_of_conjecture",
+    "assurance": "written_reviewed",
+    "subject_area": "05B35 Combinatorial aspects of matroids and geometric lattices, 05C70 Edge subsets with special properties",
+    "subject": "Rota's basis conjecture, matroid theory, rainbow bases, matroid partition, symmetric basis exchange, four row types",
+    "importance_reason": "Establishes the first general one-copy framework for Rota's 1989 basis conjecture with four distinct basis row types in arbitrary finite matroids (including parallel elements and non-representable matroids), proving all cores of rank divisible by 4, all all-even and balanced (m, m, m, m) profiles, 98.0% of even-rank cores through rank 60, infinite odd-rank families including (2k, 2k - 1, 1, 1), and a universal k = 2 two-fold four-type decomposition across every rank (dropping the arbitrary-matroid 2n^5 threshold to 2).",
+    "scope": "partial",
+    "status_before": "open_problem",
+    "remainsOpen": "Closing the remaining 2.0% of even-rank four-type cores (notably the odd-r family (r - 1, r - 1, 1, 1) via the width-3 rank-6 tight-set-free case), closing the remaining odd-rank cores (such as (m + 1, m, m, m)), and extending the row-type framework to five or more arbitrary basis types remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "Rota's basis conjecture, matroid theory, rainbow bases, matroid partition, symmetric basis exchange, four row types",
+    "references": [
+      {
+        "label": "R. Huang and G.-C. Rota, On the relations of various conjectures on Latin squares and straightening coefficients, Discrete Math. 128 (1994), 225-236",
+        "url": "https://doi.org/10.1016/0012-365X(94)90114-7"
+      },
+      {
+        "label": "R. Montgomery and L. Sauermann, Asymptotic Rota's basis conjecture, arXiv:2508.05601 (2025)",
+        "url": "https://arxiv.org/abs/2508.05601"
+      },
+      {
+        "label": "E. Ercan, Linear saturation for Rota's basis conjecture in every rank, and two copies in almost every even rank, arXiv:2612.11180 (2026)",
+        "url": "https://arxiv.org/abs/2612.11180"
+      },
+      {
+        "label": "Y.-c. Lin, Rota's basis conjecture for three repeated bases, Hexagon 2612.01862v1 (14 December 2026)",
+        "url": "https://hexagonmath.org"
+      }
+    ],
+    "files": [
+      {
+        "label": "Preprint PDF (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25406096/files/rota-basis-four-row-types.pdf?download=1"
+      },
+      {
+        "label": "Source & Verifier Archive (v1.0, Zenodo)",
+        "url": "https://zenodo.org/records/25406096/files/rota-basis-four-row-types-sources.tar.gz?download=1"
+      },
+      {
+        "label": "GitHub Release Directory",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/rota-basis-four-row-types"
+      },
+      {
+        "label": "Standalone Zero-Float Verification Suite",
+        "url": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/rota-basis-four-row-types/verify"
+      }
+    ],
+    "certificateSha256": "17079bb09dd30fc3db0f589f64d51aa832741ab01b46198c318be978b2ba2df4"
+  },
+  {
     "slug": "santa-claus-19-5-quasi-polynomial",
     "title": "A Constructive (19/5 + eps)-Approximation for Restricted Santa Claus in Quasi-Polynomial Time and Exact Barriers",
     "date": "2026-12-19",
