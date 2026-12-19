@@ -101,19 +101,19 @@ const papers: ResearchPaper[] = [
   },
   {
     "slug": "grothendieck-real-17740",
-    "title": "A Real Grothendieck Lower Bound Above 1.7745 via Degree-1 and Degree-2 Weighted Gaussian Projections",
+    "title": "A Real Grothendieck Lower Bound Above 1.774575 via Cubic Hermite Projections and Piecewise Disagreement Weights",
     "date": "2026-12-19",
-    "published_at": "2026-12-19T17:23:09.266411Z",
-    "edition": "2.0",
-    "doi": "10.5281/zenodo.25424364",
-    "pdfUrl": "https://zenodo.org/records/25424364/files/grothendieck-real-17740.pdf?download=1",
+    "published_at": "2026-12-19T18:30:10.370527Z",
+    "edition": "3.0",
+    "doi": "10.5281/zenodo.25426249",
+    "pdfUrl": "https://zenodo.org/records/25426249/files/grothendieck-real-17740.pdf?download=1",
     "domain": "math",
     "impact": "major",
-    "summary": "Edition v2.0 (superseding v1.0, 62500/35231 > 1.774005847, Zenodo 25422849) proves K_G^R >= 1000000/563539 > 1.774500078965253 for the unrestricted infinite-dimensional real Grothendieck constant (1953), surpassing 1.7745 and improving Kawane's December 2026 archived lower bound (10^15 / 563933885555270 = 1.773257514...) by 39488555527000000/31779873793193130053 > 0.001242565, closing more than 19.38% of the open gap [1.773258, 1.779666]. Combines a degree-25 odd Hermite operator, complementary degree-1 and degree-2 weighted Gaussian projections via theta = (sqrt(2)/sigma)||Pi_2^Y A||_2 in [0, 2], odd sign observable b(Y) = sgn u(Y), 44 fibre forms (2,590 intervals, 1,960 unique Gaussian panels), 625 gap-free continuum rectangles covering [0, 1] x [0, 2], and 440,933 strictly positive rational Schur-complement pivots. Zero floats, zero external solvers.",
-    "short_description": "v2.0: Proves K_G^R >= 1000000/563539 > 1.774500078965253 (+0.001243 vs Kawane Dec 2026, >19.38% gap) via degree-1 and degree-2 weighted Gaussian projections and 440,933 exact rational pivots.",
-    "theorem": "The unrestricted infinite-dimensional real Grothendieck constant satisfies $K_G^{\\mathbb{R}} \\ge \\frac{1000000}{563539} > 1.774500078965253$.",
-    "claim_note": "Cross-Family Checked (Edition v2.0, Zenodo 10.5281/zenodo.25424364, superseding v1.0 25422849; 100% self-contained proofs + triple independent zero-float audit: Coordinator audit, Striker R3 hostile audit [PASS, 139.46 s, 478,560 KiB RSS, 440,933 pivots, min lower endpoint ~2.00e-10, 21/21 adversarial mutations rejected], and Cold-Start Blind Referee [ACCEPT, 100% exhaustive clean-room verify_kg17745_blind.py at S = 2^320, 0 shared code, all 1,960 panels / 44 forms / 2,590 intervals / 625 rectangles / 440,933 pivots in 292.29 s, 57,760 KiB RSS, 8/8 controls rejected] + unified suite bash verify/replay.sh). Independent human specialist peer review and proof-assistant formalization remain pending.",
-    "aiUse": "AI mathematical reasoning tools across multiple model families assisted with operator optimization, discovery of the degree-1 and degree-2 weighted Gaussian projection inequalities, certificate construction, proof drafting, independent adversarial auditing, and exact-arithmetic verification scripting. Every elementary-function enclosure, fibre cap (44 forms, 2,590 intervals), continuum rectangle (625 cells), and 440,933 positive rational pivots are verified with zero floating-point arithmetic and zero external solvers by verify/replay.sh. Independent human specialist peer review and proof-assistant formalization remain pending, and the author takes full responsibility for the content as published.",
+    "summary": "Edition v3.0 (superseding v1.0 62500/35231 > 1.774005847, Zenodo 25422849, and v2.0 1000000/563539 > 1.774500078965253, Zenodo 25424364) proves K_G^R >= 1000000000000/563515105477 > 1.774575322437057 for the unrestricted infinite-dimensional real Grothendieck constant (1953), improving v2.0 by +0.000075243471 and Kawane Dec 2026 by +0.001317808366, closing over 20.5574% of the open gap [1.773258, 1.779666]. Advances to a degree-27 odd Hermite operator and introduces piecewise-affine tangent lower bounds for d(u) = 1 - exp(-l(u)^2/2), a joint N = 7 Ornstein-Uhlenbeck rotation bound for (K, H), and a cubic Hermite projection inequality (c_2 = 31, c_4 = 213, 275/3 < 92) across 37 fibre forms (17 cubic, 2,442 intervals, 5,955 unique panels), 1,039 gap-free continuum rectangles covering [0, 1] x [0, 2], and 860,636 strictly positive rational Schur-complement pivots. Zero floats, zero external solvers.",
+    "short_description": "v3.0: Proves K_G^R >= 10^12/563515105477 > 1.774575322 (+0.001318 vs Kawane Dec 2026, >20.55% gap) via cubic Hermite projections, piecewise weights, and 860,636 exact pivots.",
+    "theorem": "The unrestricted infinite-dimensional real Grothendieck constant satisfies $K_G^{\\mathbb{R}} \\ge \\frac{1000000000000}{563515105477} > 1.774575322437057$.",
+    "claim_note": "Cross-Family Checked (Edition v3.0, Zenodo 10.5281/zenodo.25426249, superseding v2.0 25424364 and v1.0 25422849; 100% self-contained proofs + triple independent zero-float audit: Primary replay [PASS, 132.85 s, 436,460 KiB RSS, 860,636 pivots], Striker R3 hostile audit [PASS, 20/20 adversarial mutations rejected], and Cold-Start Blind Referee [ACCEPT, 100% exhaustive clean-room verify_kg177457_blind.py at S = 2^352, 0 shared code, all 5,955 panels / 37 forms (37/37 exact cap matches) / 2,442 intervals / 1,039 rectangles / 860,636 pivots, peak 171,500 KiB VmHWM, 7/7 negative control categories rejected] + unified suite bash verify/replay.sh). Independent human specialist peer review and proof-assistant formalization remain pending.",
+    "aiUse": "AI mathematical reasoning tools across multiple model families assisted with operator optimization, discovery of the cubic Hermite projection inequality, piecewise disagreement weights, and joint rotation bound, certificate construction, proof drafting, independent adversarial auditing, and exact-arithmetic verification scripting. Every elementary-function enclosure, fibre cap (37 forms, 2,442 intervals, 5,955 panels), continuum rectangle (1,039 cells), and 860,636 positive rational pivots are verified with zero floating-point arithmetic and zero external solvers by verify/replay.sh. Independent human specialist peer review and proof-assistant formalization remain pending, and the author takes full responsibility for the content as published.",
     "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/grothendieck-real-17740",
     "source": "literature",
     "source_url": "https://arxiv.org/abs/2610.10477",
@@ -122,10 +122,10 @@ const papers: ResearchPaper[] = [
     "assurance": "written_reviewed",
     "subject_area": "46 Functional analysis",
     "subject": "Banach spaces, Grothendieck constant, and Gaussian projection games",
-    "importance_reason": "Edition v2.0 pushes the unrestricted 1953 real Grothendieck constant K_G^R cleanly past 1.7745 to 1000000/563539 > 1.774500078965253 (+0.001243, closing >19.38% of the open gap) via complementary degree-1 and degree-2 weighted Gaussian projections.",
+    "importance_reason": "Edition v3.0 pushes the unrestricted 1953 real Grothendieck constant K_G^R past 1.774575 to 10^12/563515105477 > 1.774575322437057 (+0.001318, closing >20.5574% of the open gap) via a new cubic Hermite projection inequality, piecewise disagreement weights, and joint N = 7 rotation bound.",
     "scope": "partial",
     "status_before": "open_problem",
-    "remainsOpen": "Closing the remaining interval [1000000/563539, 1.7796664745) for K_G^R remains open.",
+    "remainsOpen": "Closing the remaining interval [1000000000000/563515105477, 1.7796664745) for K_G^R remains open.",
     "proofSource": "paper.tex",
     "keywords": "real Grothendieck constant, Gaussian Hilbert space, Hermite projection game, Ornstein-Uhlenbeck semigroup, exact rational arithmetic",
     "references": [
@@ -144,12 +144,12 @@ const papers: ResearchPaper[] = [
     ],
     "files": [
       {
-        "label": "Preprint PDF (v2.0, Zenodo)",
-        "url": "https://zenodo.org/records/25424364/files/grothendieck-real-17740.pdf?download=1"
+        "label": "Preprint PDF (v3.0, Zenodo)",
+        "url": "https://zenodo.org/records/25426249/files/grothendieck-real-17740.pdf?download=1"
       },
       {
-        "label": "LaTeX sources archive (v2.0, Zenodo)",
-        "url": "https://zenodo.org/records/25424364/files/grothendieck-real-17740-sources.tar.gz?download=1"
+        "label": "LaTeX sources archive (v3.0, Zenodo)",
+        "url": "https://zenodo.org/records/25426249/files/grothendieck-real-17740-sources.tar.gz?download=1"
       },
       {
         "label": "GitHub Release Directory",
@@ -160,11 +160,11 @@ const papers: ResearchPaper[] = [
         "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/grothendieck-real-17740/verify/replay.sh"
       },
       {
-        "label": "100% Exhaustive Clean-Room Verifier (verify_kg17745_blind.py)",
-        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/grothendieck-real-17740/verify/verify_kg17745_blind.py"
+        "label": "100% Exhaustive Clean-Room Verifier (verify_kg177457_blind.py)",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/grothendieck-real-17740/verify/verify_kg177457_blind.py"
       }
     ],
-    "certificateSha256": "bd155671b651dab0dcadb45f9bf1496479fbba06a3b88855565630a36240e168"
+    "certificateSha256": "6e4f396c53539370ea7a3447567388adb27bd32f5eb9b2a20dfff6203c24a667"
   },
   {
     "slug": "lebesgue-universal-cover-upper-08440809-sprague",
