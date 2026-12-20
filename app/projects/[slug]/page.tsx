@@ -74,7 +74,7 @@ export default async function ProjectDetail({
           <div className="prose">
             {project.body.map((section) => (
               <section key={section.heading}>
-                <h3>{section.heading}</h3>
+                <h2>{section.heading}</h2>
                 {section.paragraphs.map((paragraph) => (
                   <p key={paragraph}>
                     <RichText text={paragraph} />

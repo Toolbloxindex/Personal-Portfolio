@@ -10,8 +10,8 @@
   --bg-hover: #282424;
   --text: #f2eded;
   --text-2: #b8b2b2;
-  --text-3: #7f7a7a;
-  --text-4: #4a4545;
+  --text-3: #8d8787;
+  --text-4: #868080;
   --border: #3d3838;
   --border-strong: #4a4545;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -740,6 +740,7 @@ textarea {
   max-width: 62ch;
 }
 
+.prose section > h2,
 .prose h3 {
   font-size: 1rem;
   font-weight: 600;
@@ -767,6 +768,7 @@ textarea {
   margin-top: 0;
 }
 
+.prose section + section > h2,
 .prose section + section h3 {
   margin-top: 34px;
 }
@@ -916,13 +918,24 @@ textarea {
   color: var(--text-3);
 }
 
-.lightbox {
+.lightbox[open] {
   position: fixed;
   inset: 0;
-  z-index: 60;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
   display: flex;
   align-items: center;
   justify-content: center;
+  background: transparent;
+}
+
+.lightbox::backdrop {
   background: rgba(19, 16, 16, 0.94);
   backdrop-filter: blur(8px);
 }
@@ -933,14 +946,20 @@ textarea {
   align-items: center;
   justify-content: center;
   width: 100%;
-  max-height: 100dvh;
-  padding: 0;
+  height: 100%;
+  padding: 16px 0 max(16px, env(safe-area-inset-bottom));
 }
 
 .lightbox-figure img {
-  width: 100vw;
-  height: calc(100dvh - 56px);
+  width: 100%;
+  min-height: 0;
+  flex: 1;
   object-fit: contain;
+}
+
+.lightbox-figure .gallery-caption {
+  flex-shrink: 0;
+  padding-inline: 20px;
 }
 
 .lightbox-close {
@@ -1001,6 +1020,23 @@ textarea {
   color: var(--text);
   border-color: var(--border-strong);
   background: var(--bg-hover);
+}
+
+@media (max-width: 640px) {
+  .lightbox-figure {
+    padding-top: 76px;
+  }
+
+  .lightbox-prev,
+  .lightbox-next {
+    top: 20px;
+    transform: none;
+  }
+
+  .lightbox-next {
+    left: 68px;
+    right: auto;
+  }
 }
 
 .gallery-videos {

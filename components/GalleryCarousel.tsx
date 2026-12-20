@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import type { ProjectImage } from "@/lib/data";
 
@@ -18,28 +18,31 @@ function Lightbox({
 }) {
   const total = images.length;
   const image = images[index];
+  const dialog = useRef<HTMLDialogElement>(null);
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-      if (e.key === "ArrowRight" && total > 1) onIndex((index + 1) % total);
-      if (e.key === "ArrowLeft" && total > 1) onIndex((index - 1 + total) % total);
-    };
-    document.addEventListener("keydown", onKey);
+  useLayoutEffect(() => {
+    const viewer = dialog.current;
+    if (!viewer) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    viewer.showModal();
     return () => {
-      document.removeEventListener("keydown", onKey);
+      viewer.close();
       document.body.style.overflow = prevOverflow;
     };
-  }, [onClose, onIndex, index, total]);
+  }, []);
 
   return createPortal(
-    <div
+    <dialog
+      ref={dialog}
       className="lightbox"
-      role="dialog"
-      aria-modal="true"
       aria-label={image.caption || "Project screenshot"}
+      onCancel={onClose}
+      onKeyDown={(e) => {
+        if (total < 2 || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
+        e.preventDefault();
+        onIndex((index + (e.key === "ArrowRight" ? 1 : -1) + total) % total);
+      }}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -84,7 +87,7 @@ function Lightbox({
           </button>
         </>
       )}
-    </div>,
+    </dialog>,
     document.body
   );
 }
