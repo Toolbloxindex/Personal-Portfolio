@@ -114,6 +114,15 @@ export type Project = {
   videoBeforeImages?: boolean;
   youtube?: ProjectVideo[];
   icon?: { src: string; alt: string; large?: boolean };
+  socialImage?: { src: string; width: number; height: number; alt: string };
+  software?: {
+    repoUrl: string;
+    licenseUrl?: string;
+    version?: string;
+    programmingLanguage?: string[];
+    operatingSystem?: string;
+    applicationCategory?: string;
+  };
   small?: boolean;
   startup?: boolean;
 };
@@ -453,6 +462,21 @@ images: [
     year: "2026",
     role: "Design & build",
     small: true,
+    primaryLink: { label: "Watch the demo", href: "#demo" },
+    socialImage: {
+      src: "/images/RouteKey/og-card.jpg",
+      width: 1200,
+      height: 630,
+      alt: "RouteKey global GPS-free driving video geolocation on OpenStreetMap",
+    },
+    software: {
+      repoUrl: "https://github.com/Toolbloxindex/ROUTEKEY",
+      licenseUrl: "https://github.com/Toolbloxindex/ROUTEKEY/blob/main/LICENSE",
+      version: "1.0.0",
+      programmingLanguage: ["Python", "Rust"],
+      operatingSystem: "macOS (Apple Silicon and Intel), Linux",
+      applicationCategory: "DeveloperApplication",
+    },
     summary: "Global GPS-free driving video geolocation from OpenStreetMap road geometry: drops any clean driving clip onto its exact route with zero GPS or HUD reading.",
     stack: ["Python", "Rust", "PyTorch", "OpenCV", "Numba", "FAISS", "OpenStreetMap", "FastAPI"],
     skills: [
@@ -465,7 +489,8 @@ images: [
       "User Interface Design",
     ],
     links: [
-      { label: "github", href: "https://github.com/Toolbloxindex/routekey", external: true },
+      { label: "sample clips", href: "https://github.com/Toolbloxindex/ROUTEKEY/releases/tag/v1.0.0", external: true },
+      { label: "github", href: "https://github.com/Toolbloxindex/ROUTEKEY", external: true },
     ],
     body: [
       {
@@ -486,11 +511,16 @@ images: [
         heading: "Outcome",
         paragraphs: [
           "Across 27 real-world driving videos spanning Germany (KITTI), California (comma2k19), the UK (left-hand wide-angle dashcams) and Portugal (sky-pitched smartphone footage), RouteKey solves **16/19 (84.2%) geometrically unique drives** (**14/15, 93.3%** on the core 20-drive benchmark), scales to multi-million-edge national shards like Portugal (**2.38M edges, 99.6% lock**), and records **0/27 (0.0%) false locks** on wrong-country maps.",
-          "Open-sourced under the MIT license on [GitHub](https://github.com/Toolbloxindex/routekey) with benchmarks, architecture docs and a local web workbench.",
+          "Open-sourced under the MIT license on [GitHub](https://github.com/Toolbloxindex/ROUTEKEY) with benchmarks, architecture docs, four zero-GPS downloadable sample clips and a local web workbench.",
         ],
       },
     ],
     videos: [
+      {
+        src: "/videos/routekey/zero-clue-demo.mp4",
+        caption: "Zero-clue Worldwide Auto Discovery: drop a stripped clip with no location hint, rank 554 regions globally, and lock onto the exact Karlsruhe street over 2.1M edges",
+        poster: "/videos/routekey/zero-clue-poster.jpg",
+      },
       {
         src: "/videos/routekey/demo.mp4",
         caption: "Live 8x trajectory playback and PINPOINT LOCK (3.1 m error, 100.0% overlap) on the 477k-edge Karlsruhe regional shard",

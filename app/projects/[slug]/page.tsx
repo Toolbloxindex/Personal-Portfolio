@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/app/research/JsonLd";
 import { Gallery } from "@/components/Gallery";
 import { RichText } from "@/components/RichText";
 import { projects } from "@/lib/data";
+import { siteAuthor, siteName, siteOrigin, siteUrl, socialImage as defaultSocialImage } from "@/lib/site-metadata";
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
@@ -18,9 +20,42 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
   if (!project) return {};
+  const url = siteUrl(`/projects/${project.slug}`);
+  const firstGalleryImage = project.gallery?.[0]?.images?.[0];
+  const ogImage = project.socialImage
+    ? {
+        url: new URL(project.socialImage.src, siteOrigin).href,
+        width: project.socialImage.width,
+        height: project.socialImage.height,
+        alt: project.socialImage.alt,
+      }
+    : firstGalleryImage
+      ? {
+          url: new URL(firstGalleryImage.src, siteOrigin).href,
+          width: firstGalleryImage.width,
+          height: firstGalleryImage.height,
+          alt: firstGalleryImage.caption || project.title,
+        }
+      : defaultSocialImage;
+  const fullTitle = `${project.title} · ${siteName}`;
   return {
     title: project.title,
     description: project.summary,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "article",
+      url,
+      title: fullTitle,
+      description: project.summary,
+      siteName,
+      images: [ogImage],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: fullTitle,
+      description: project.summary,
+      images: [ogImage],
+    },
   };
 }
 
@@ -35,9 +70,55 @@ export default async function ProjectDetail({
   const project = projects[index];
   const prev = projects[index - 1];
   const next = projects[index + 1];
+  const pageUrl = siteUrl(`/projects/${project.slug}`);
+  const softwareJsonLd = project.software
+    ? {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareSourceCode",
+            "@id": `${pageUrl}#source`,
+            name: project.title,
+            description: project.summary,
+            codeRepository: project.software.repoUrl,
+            ...(project.software.programmingLanguage
+              ? { programmingLanguage: project.software.programmingLanguage }
+              : {}),
+            ...(project.software.licenseUrl ? { license: project.software.licenseUrl } : {}),
+            ...(project.software.version ? { version: project.software.version } : {}),
+            author: siteAuthor,
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": `${pageUrl}#application`,
+            name: project.title,
+            url: pageUrl,
+            description: project.summary,
+            applicationCategory: project.software.applicationCategory || "DeveloperApplication",
+            ...(project.software.operatingSystem
+              ? { operatingSystem: project.software.operatingSystem }
+              : {}),
+            ...(project.software.version ? { softwareVersion: project.software.version } : {}),
+            ...(project.software.licenseUrl ? { license: project.software.licenseUrl } : {}),
+            ...(project.socialImage
+              ? { image: new URL(project.socialImage.src, siteOrigin).href }
+              : {}),
+            downloadUrl: project.software.repoUrl,
+            isAccessibleForFree: true,
+            offers: {
+              "@type": "Offer",
+              price: "0",
+              priceCurrency: "USD",
+            },
+            author: siteAuthor,
+          },
+        ],
+      }
+    : null;
 
   return (
     <main id="main" className="main container">
+      {softwareJsonLd && <JsonLd value={softwareJsonLd} />}
       <Link href="/projects" className="crumb">
         ← All projects
       </Link>
