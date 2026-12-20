@@ -136,11 +136,12 @@ export default async function ProjectDetail({
             )}
         </dl>
         </div>
-        {(project.gallery || project.videos || project.youtube) && (
+        {(project.gallery || project.videos || project.audio || project.youtube) && (
           <Gallery
             note={project.galleryNote}
             groups={project.gallery ?? []}
             videos={project.videos}
+            audio={project.audio}
             videoBeforeImages={project.videoBeforeImages}
             youtube={project.youtube}
           />

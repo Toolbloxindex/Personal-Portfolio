@@ -111,6 +111,7 @@ export type Project = {
   gallery?: GalleryGroup[];
   galleryNote?: string;
   videos?: ProjectVideo[];
+  audio?: { src: string; caption: string };
   videoBeforeImages?: boolean;
   youtube?: ProjectVideo[];
   icon?: { src: string; alt: string; large?: boolean };
@@ -373,6 +374,76 @@ images: [
       {
         src: "/videos/Veblen/veblenAd.mp4",
         caption: "Promo ad",
+      },
+    ],
+  },
+  {
+    slug: "chronos",
+    title: "Chronos",
+    year: "2026",
+    role: "Design & build",
+    small: true,
+    summary: "Can you tell when a video was recorded from the hum in the room? I built a local tool that checks the sound and the flicker of electric lights against years of power grid records.",
+    stack: ["Python", "C++", "Metal", "NumPy", "SciPy", "FFmpeg", "PyTorch", "JavaScript"],
+    skills: [
+      "Signal Processing",
+      "Computer Vision",
+      "Time Series Analysis",
+      "GPU Programming",
+      "Experiment Design",
+      "Data Visualization",
+      "UI Design",
+    ],
+    links: [
+      { label: "github", href: "https://github.com/Toolbloxindex/Chronos-OSINT", external: true },
+      { label: "field report", href: "https://github.com/Toolbloxindex/Chronos-OSINT/blob/main/REPORT.md", external: true },
+    ],
+    body: [
+      {
+        heading: "Context",
+        paragraphs: [
+          "The recording I kept coming back to was a few minutes of people talking in an English pub. I wanted to know if a phone sitting in a room that noisy could still pick up enough electrical hum to tell me when it was there.",
+          "If the British grid ran at exactly 50 Hz all day, every minute would look the same. In practice the frequency drifts slightly as demand and supply change. A microphone can catch those changes in the hum of a motor. A camera can pick them up in the flicker of a light.",
+        ],
+      },
+      {
+        heading: "What I did",
+        paragraphs: [
+          "I built Chronos to follow those small changes through a recording and look for the same pattern in historical grid measurements. You can drop in a file, choose a stretch without cuts and see how closely the two curves line up. The search runs on your computer without using the file’s creation date.",
+          "I made the pendulum video below as a test I could check. I used a real stretch of the Irish grid to drive the light and sound, so I knew exactly what time Chronos should find.",
+          "Then I took [Toby Cottrell’s pub recording](https://archive.org/details/aporee_39464_45112) and cut it in two. I ran each piece separately without telling Chronos where the cut was. It placed the first at **12:48:53 UTC** and the second at **12:51:53 UTC** on 12 March 2018. I’d cut the file exactly three minutes in.",
+        ],
+      },
+      {
+        heading: "Outcome",
+        paragraphs: [
+          "The date agrees with Toby’s record. The two pieces agree with each other, too. I still can’t verify the exact second he pressed record.",
+          "Length made a big difference. On 88 research recordings with electrical hum, 31 landed within five seconds using a minute of audio. With two minutes that rose to **73 out of 88**. Mixing in crowd noise at equal volume brought it down to 55.",
+          "The hardest part was deciding when to leave the answer blank. Across 33 ordinary public iPhone videos, Chronos withheld every timestamp. That’s the limit I’d want to know about before trying it on a clip from my camera roll.",
+        ],
+      },
+    ],
+    videos: [
+      {
+        src: "/videos/chronos/pendulum.mp4",
+        poster: "/videos/chronos/pendulum.png",
+        caption: "24 seconds of simulated hum and flicker driven by the Irish grid on 14 July 2015 at 08:42:17 UTC.",
+      },
+    ],
+    audio: {
+      src: "/audio/chronos/pub.wav",
+      caption: "The Mole Trap Public House, recorded by Toby Cottrell on a Samsung S6 Edge. First three minutes, converted to mono.",
+    },
+    gallery: [
+      {
+        label: "Chronos",
+        images: [
+          { src: "/images/Chronos/analyzer.png", caption: "The analyzer with the full research archive installed", width: 1920, height: 1484 },
+          { src: "/images/Chronos/examples.png", caption: "The pendulum film and the pub recording, both included in the download", width: 1350, height: 819 },
+          { src: "/images/Chronos/pub-reading.png", caption: "The pub recording in orange over the British grid measurements", width: 1920, height: 1353 },
+          { src: "/images/Chronos/pendulum-reading.png", caption: "The time recovered from the pendulum film", width: 1920, height: 1353 },
+          { src: "/images/Chronos/crowd.png", caption: "Mixing crowd noise into the same 88 microphone recordings", width: 1920, height: 1203 },
+        ],
       },
     ],
   },
@@ -834,6 +905,9 @@ export const skillGroups: SkillGroup[] = [
     category: "Engineering & Development",
     items: [
       "Full-stack Development",
+      "Python",
+      "Digital Signal Processing",
+      "Computer Vision",
       "TypeScript",
       "JavaScript",
       "Java",
