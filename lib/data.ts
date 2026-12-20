@@ -377,6 +377,111 @@ images: [
     ],
   },
   {
+    slug: "routekey",
+    title: "RouteKey",
+    year: "2026",
+    role: "Design & build",
+    small: true,
+    summary: "Global GPS-free driving video geolocation from OpenStreetMap road geometry: drops any clean driving clip onto its exact route with zero GPS or HUD reading.",
+    stack: ["Python", "Rust", "PyTorch", "OpenCV", "Numba", "FAISS", "OpenStreetMap", "FastAPI"],
+    skills: [
+      "Computer Vision",
+      "Visual Odometry",
+      "Geospatial Algorithms",
+      "Rust",
+      "Python",
+      "System Design",
+      "User Interface Design",
+    ],
+    links: [
+      { label: "github", href: "https://github.com/Toolbloxindex/routekey", external: true },
+    ],
+    body: [
+      {
+        heading: "Context",
+        paragraphs: [
+          "I wanted to see how much location information is embedded purely in the geometry of a drive. Even when GPS metadata, EXIF tags and dashcam HUD overlays are stripped, a sequence of turns, speeds and road curvature acts like a fingerprint on the road network.",
+        ],
+      },
+      {
+        heading: "What I did",
+        paragraphs: [
+          "Built a local-first geolocation workbench that takes any clean driving video (dashcam, smartphone or action camera) and recovers its route on OpenStreetMap without GPS, EXIF coordinates or HUD text reading. A zero-shot camera calibrator estimates focal length and radial distortion, then hybrid epipolar visual odometry (SIFT, USAC_MAGSAC essential-matrix rotation, ground-plane homography speed and a metric depth fallback on pitched mounts) extracts metric vehicle motion.",
+          "To scale globally without forcing multi-gigabyte map downloads, a StreetCLIP geographic prior ranks 554 Geofabrik regions worldwide, streams only the top candidate extract, compiles it locally with a native Rust PBF compiler, and matches the trajectory through a 3-channel retrieval index (structural anchors, scale-invariant turn pairs and triples, and FAISS corridor signatures) into a Numba JIT bidirectional beam verifier.",
+          "It runs locally on Apple Silicon (MPS), Linux (CUDA) and CPU, with configurable storage budgets, per-map deletion, and a dark telemetry interface for live trajectory playback across Dark vector and Satellite basemaps.",
+        ],
+      },
+      {
+        heading: "Outcome",
+        paragraphs: [
+          "Across 27 real-world driving videos spanning Germany (KITTI), California (comma2k19), the UK (left-hand wide-angle dashcams) and Portugal (sky-pitched smartphone footage), RouteKey solves **16/19 (84.2%) geometrically unique drives** (**14/15, 93.3%** on the core 20-drive benchmark), scales to multi-million-edge national shards like Portugal (**2.38M edges, 99.6% lock**), and records **0/27 (0.0%) false locks** on wrong-country maps.",
+          "Open-sourced under the MIT license on [GitHub](https://github.com/Toolbloxindex/routekey) with benchmarks, architecture docs and a local web workbench.",
+        ],
+      },
+    ],
+    videos: [
+      {
+        src: "/videos/routekey/demo.mp4",
+        caption: "Live 8x trajectory playback and PINPOINT LOCK (3.1 m error, 100.0% overlap) on the 477k-edge Karlsruhe regional shard",
+        poster: "/videos/routekey/demo-poster.jpg",
+      },
+    ],
+    videoBeforeImages: true,
+    gallery: [
+      {
+        label: "Workbench",
+        images: [
+          { src: "/images/RouteKey/1-karlsruhe-satellite-match.png", caption: "Satellite basemap lock (3.1 m symmetric error, 100.0% overlap)", width: 1440, height: 900 },
+          { src: "/images/RouteKey/2-dark-vector-match.png", caption: "Dark vector basemap and synchronized dashcam replay", width: 1440, height: 900 },
+          { src: "/images/RouteKey/3-auto-discovery.png", caption: "Zero-clue Worldwide Auto Discovery with storage tiers", width: 1440, height: 900 },
+          { src: "/images/RouteKey/4-manual-maps.png", caption: "Manual map search, regional shards and cache management", width: 1440, height: 900 },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "instagram-unreeled",
+    title: "Instagram Unreeled",
+    year: "2026",
+    role: "Design & build",
+    small: true,
+    summary: "A userscript that turns Instagram into a distraction-free messenger: no Reels, no Explore, no feed. Just messages, stories and your profile.",
+    stack: [],
+    links: [
+      { label: "github", href: "https://github.com/Toolbloxindex/instagram-unreeled", external: true },
+    ],
+    body: [
+      {
+        heading: "Context",
+        paragraphs: [
+          "I was tired of getting hooked on Reels after checking my messages. Instagram is a very important networking tool, but it's terribly addictive, and as of now it's not possible to turn Reels off.",
+        ],
+      },
+      {
+        heading: "What I did",
+        paragraphs: [
+          "Built a small userscript that runs on instagram.com and keeps only what I actually use: **Direct Messages, Stories and my profile**. Reels, Explore, Search and the Home feed are blocked, and Reel links redirect to the inbox. A simple bottom bar replaces Instagram's own: Messages, Account, Stories.",
+          "It works on iPhone and iPad through Safari, and on desktop in Chrome, Edge, Firefox and Safari. Everything runs locally in the browser, with no data sent anywhere.",
+          "Open-sourced it on [GitHub](https://github.com/Toolbloxindex/instagram-unreeled) with install guides for every platform.",
+        ],
+      },
+      {
+        heading: "Outcome",
+        paragraphs: [
+          "I found it very useful: my Instagram usage has gone down, and I can still reply to messages and keep up with friends' stories.",
+          "If you find it interesting or useful, give it a star on [GitHub](https://github.com/Toolbloxindex/instagram-unreeled) or contribute. ⭐️",
+        ],
+      },
+    ],
+    videos: [
+      {
+        src: "/videos/instagram-unreeled/demo.mp4",
+        caption: "Messages, Stories and profile on iPhone Safari",
+        poster: "/videos/instagram-unreeled/demo-poster.jpg",
+      },
+    ],
+  },
+  {
     slug: "why-not-you",
     title: "WHY NOT YOU?",
     year: "2026",
@@ -432,48 +537,6 @@ images: [
           { src: "/images/Short%20Film/Francisco%20Working%20out.png", caption: "Francisco working out", width: 1920, height: 1080 },
           { src: "/images/Short%20Film/movie%20poster%20A3.png", caption: "Movie poster", width: 3508, height: 4961 },
         ],
-      },
-    ],
-  },
-  {
-    slug: "instagram-unreeled",
-    title: "Instagram Unreeled",
-    year: "2026",
-    role: "Design & build",
-    small: true,
-    summary: "A userscript that turns Instagram into a distraction-free messenger: no Reels, no Explore, no feed. Just messages, stories and your profile.",
-    stack: [],
-    links: [
-      { label: "github", href: "https://github.com/Toolbloxindex/instagram-unreeled", external: true },
-    ],
-    body: [
-      {
-        heading: "Context",
-        paragraphs: [
-          "I was tired of getting hooked on Reels after checking my messages. Instagram is a very important networking tool, but it's terribly addictive, and as of now it's not possible to turn Reels off.",
-        ],
-      },
-      {
-        heading: "What I did",
-        paragraphs: [
-          "Built a small userscript that runs on instagram.com and keeps only what I actually use: **Direct Messages, Stories and my profile**. Reels, Explore, Search and the Home feed are blocked, and Reel links redirect to the inbox. A simple bottom bar replaces Instagram's own: Messages, Account, Stories.",
-          "It works on iPhone and iPad through Safari, and on desktop in Chrome, Edge, Firefox and Safari. Everything runs locally in the browser, with no data sent anywhere.",
-          "Open-sourced it on [GitHub](https://github.com/Toolbloxindex/instagram-unreeled) with install guides for every platform.",
-        ],
-      },
-      {
-        heading: "Outcome",
-        paragraphs: [
-          "I found it very useful: my Instagram usage has gone down, and I can still reply to messages and keep up with friends' stories.",
-          "If you find it interesting or useful, give it a star on [GitHub](https://github.com/Toolbloxindex/instagram-unreeled) or contribute. ⭐️",
-        ],
-      },
-    ],
-    videos: [
-      {
-        src: "/videos/instagram-unreeled/demo.mp4",
-        caption: "Messages, Stories and profile on iPhone Safari",
-        poster: "/videos/instagram-unreeled/demo-poster.jpg",
       },
     ],
   },
