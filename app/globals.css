@@ -1062,11 +1062,6 @@ textarea {
   background: var(--bg-raised);
 }
 
-.gallery-audio {
-  width: min(100%, 680px);
-  color-scheme: dark;
-}
-
 .gallery-group[id] {
   scroll-margin-top: 100px;
 }

@@ -111,7 +111,6 @@ export type Project = {
   gallery?: GalleryGroup[];
   galleryNote?: string;
   videos?: ProjectVideo[];
-  audio?: { src: string; caption: string };
   videoBeforeImages?: boolean;
   youtube?: ProjectVideo[];
   icon?: { src: string; alt: string; large?: boolean };
@@ -396,6 +395,7 @@ images: [
       "UI Design",
     ],
     links: [
+      { label: "download", href: "https://github.com/Toolbloxindex/Chronos-OSINT/releases/latest", external: true },
       { label: "github", href: "https://github.com/Toolbloxindex/Chronos-OSINT", external: true },
       { label: "field report", href: "https://github.com/Toolbloxindex/Chronos-OSINT/blob/main/REPORT.md", external: true },
       { label: "source clip", href: "/videos/chronos/vigo.mp4", external: false },
@@ -434,10 +434,6 @@ images: [
         caption: "I open a silent video in Chronos, run the search and compare the light in the room with the European grid. Footage by Samuel Fernández-Menduiña and Fernando Pérez-González, ENF Moving Video Database, CC BY 4.0. First 90 seconds, resized and muted.",
       },
     ],
-    audio: {
-      src: "/audio/chronos/pub.wav",
-      caption: "The Mole Trap Public House, recorded by Toby Cottrell on a Samsung S6 Edge. First three minutes, converted to mono.",
-    },
     gallery: [
       {
         label: "Chronos",

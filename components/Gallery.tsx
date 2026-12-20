@@ -1,4 +1,4 @@
-import type { GalleryGroup, Project, ProjectVideo } from "@/lib/data";
+import type { GalleryGroup, ProjectVideo } from "@/lib/data";
 import { GalleryCarousel } from "./GalleryCarousel";
 
 function youtubeId(url: string) {
@@ -10,14 +10,12 @@ export function Gallery({
   note,
   groups,
   videos,
-  audio,
   videoBeforeImages,
   youtube,
 }: {
   note?: string;
   groups: GalleryGroup[];
   videos?: ProjectVideo[];
-  audio?: Project["audio"];
   videoBeforeImages?: boolean;
   youtube?: ProjectVideo[];
 }) {
@@ -58,21 +56,6 @@ export function Gallery({
         />
       ))}
       {!videoBeforeImages && videoGroup}
-      {audio && (
-        <div className="gallery-group" id="recording">
-          <h2 className="gallery-head">Field recording</h2>
-          <figure className="gallery-video-wrap">
-            <audio
-              controls
-              preload="metadata"
-              src={audio.src}
-              className="gallery-audio"
-              aria-label={audio.caption}
-            />
-            <figcaption className="gallery-caption">{audio.caption}</figcaption>
-          </figure>
-        </div>
-      )}
       {youtube && youtube.length > 0 && (
         <div className="gallery-group">
           <h2 className="gallery-head">Watch</h2>
