@@ -397,6 +397,7 @@ images: [
     links: [
       { label: "github", href: "https://github.com/Toolbloxindex/Chronos-OSINT", external: true },
       { label: "field report", href: "https://github.com/Toolbloxindex/Chronos-OSINT/blob/main/REPORT.md", external: true },
+      { label: "video license", href: "https://creativecommons.org/licenses/by/4.0/", external: true },
     ],
     body: [
       {
@@ -410,8 +411,8 @@ images: [
         heading: "What I did",
         paragraphs: [
           "I built Chronos to follow those small changes through a recording and look for the same pattern in historical grid measurements. You can drop in a file, choose a stretch without cuts and see how closely the two curves line up. The search runs on your computer without using the file’s creation date.",
-          "I made the pendulum video below as a test I could check. I used a real stretch of the Irish grid to drive the light and sound, so I knew exactly what time Chronos should find.",
-          "Then I took [Toby Cottrell’s pub recording](https://archive.org/details/aporee_39464_45112) and cut it in two. I ran each piece separately without telling Chronos where the cut was. It placed the first at **12:48:53 UTC** and the second at **12:51:53 UTC** on 12 March 2018. I’d cut the file exactly three minutes in.",
+          "I took 90 seconds of [real camera footage](https://doi.org/10.5281/zenodo.3549379) and stripped out the audio. For most of the clip you’re looking at an orange wall and a stool. A person walks past about a minute in. The changes in light were enough to place it on **8 May 2019 at 18:05:05 UTC**, about 15 seconds from the camera’s filename time.",
+          "I cut [Toby Cottrell’s pub recording](https://archive.org/details/aporee_39464_45112) in two. I ran each piece separately without telling Chronos where the cut was. It placed the first at **12:48:53 UTC** and the second at **12:51:53 UTC** on 12 March 2018. I’d cut the file exactly three minutes in.",
         ],
       },
       {
@@ -425,9 +426,9 @@ images: [
     ],
     videos: [
       {
-        src: "/videos/chronos/pendulum.mp4",
-        poster: "/videos/chronos/pendulum.png",
-        caption: "24 seconds of simulated hum and flicker driven by the Irish grid on 14 July 2015 at 08:42:17 UTC.",
+        src: "/videos/chronos/vigo.mp4",
+        poster: "/videos/chronos/vigo.png",
+        caption: "Light on a wall. Video and still by Samuel Fernández-Menduiña and Fernando Pérez-González, ENF Moving Video Database, CC BY 4.0. First 90 seconds, resized and muted.",
       },
     ],
     audio: {
@@ -439,9 +440,9 @@ images: [
         label: "Chronos",
         images: [
           { src: "/images/Chronos/analyzer.png", caption: "The analyzer with the full research archive installed", width: 1920, height: 1484 },
-          { src: "/images/Chronos/examples.png", caption: "The pendulum film and the pub recording, both included in the download", width: 1350, height: 819 },
+          { src: "/images/Chronos/vigo-examples.png", caption: "The silent camera recording and the pub audio, both included in the download", width: 1350, height: 879 },
           { src: "/images/Chronos/pub-reading.png", caption: "The pub recording in orange over the British grid measurements", width: 1920, height: 1353 },
-          { src: "/images/Chronos/pendulum-reading.png", caption: "The time recovered from the pendulum film", width: 1920, height: 1353 },
+          { src: "/images/Chronos/vigo-reading.png", caption: "The time estimated from light alone, with the audio track removed", width: 1920, height: 1353 },
           { src: "/images/Chronos/crowd.png", caption: "Mixing crowd noise into the same 88 microphone recordings", width: 1920, height: 1203 },
         ],
       },
