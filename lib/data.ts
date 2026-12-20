@@ -383,6 +383,7 @@ images: [
     year: "2026",
     role: "Design & build",
     small: true,
+    primaryLink: { label: "Watch the demo", href: "#demo" },
     summary: "Can you tell when a video was recorded from the hum in the room? I built a local tool that checks the sound and the flicker of electric lights against years of power grid records.",
     stack: ["Python", "C++", "Metal", "NumPy", "SciPy", "FFmpeg", "PyTorch", "JavaScript"],
     skills: [
@@ -397,6 +398,7 @@ images: [
     links: [
       { label: "github", href: "https://github.com/Toolbloxindex/Chronos-OSINT", external: true },
       { label: "field report", href: "https://github.com/Toolbloxindex/Chronos-OSINT/blob/main/REPORT.md", external: true },
+      { label: "source clip", href: "/videos/chronos/vigo.mp4", external: false },
       { label: "video license", href: "https://creativecommons.org/licenses/by/4.0/", external: true },
     ],
     body: [
@@ -411,7 +413,7 @@ images: [
         heading: "What I did",
         paragraphs: [
           "I built Chronos to follow those small changes through a recording and look for the same pattern in historical grid measurements. You can drop in a file, choose a stretch without cuts and see how closely the two curves line up. The search runs on your computer without using the file’s creation date.",
-          "I took 90 seconds of [real camera footage](https://doi.org/10.5281/zenodo.3549379) and stripped out the audio. For most of the clip you’re looking at an orange wall and a stool. A person walks past about a minute in. The changes in light were enough to place it on **8 May 2019 at 18:05:05 UTC**, about 15 seconds from the camera’s filename time.",
+          "I took 90 seconds of [camera footage](https://doi.org/10.5281/zenodo.3549379) and stripped out the audio. For most of the clip you’re looking at an orange wall and a stool. A person walks past about a minute in. From the light alone, Chronos put the start at **8 May 2019 at 18:05:05 UTC**, about 15 seconds later than the time in the filename.",
           "I cut [Toby Cottrell’s pub recording](https://archive.org/details/aporee_39464_45112) in two. I ran each piece separately without telling Chronos where the cut was. It placed the first at **12:48:53 UTC** and the second at **12:51:53 UTC** on 12 March 2018. I’d cut the file exactly three minutes in.",
         ],
       },
@@ -424,11 +426,12 @@ images: [
         ],
       },
     ],
+    videoBeforeImages: true,
     videos: [
       {
-        src: "/videos/chronos/vigo.mp4",
-        poster: "/videos/chronos/vigo.png",
-        caption: "Light on a wall. Video and still by Samuel Fernández-Menduiña and Fernando Pérez-González, ENF Moving Video Database, CC BY 4.0. First 90 seconds, resized and muted.",
+        src: "/videos/chronos/walkthrough.mp4",
+        poster: "/videos/chronos/walkthrough.png",
+        caption: "I open a silent video in Chronos, run the search and compare the light in the room with the European grid. Footage by Samuel Fernández-Menduiña and Fernando Pérez-González, ENF Moving Video Database, CC BY 4.0. First 90 seconds, resized and muted.",
       },
     ],
     audio: {
