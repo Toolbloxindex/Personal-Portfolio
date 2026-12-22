@@ -11,20 +11,31 @@ export function Gallery({
   groups,
   videos,
   videoBeforeImages,
+  videoLayout,
   youtube,
 }: {
   note?: string;
   groups: GalleryGroup[];
   videos?: ProjectVideo[];
   videoBeforeImages?: boolean;
+  videoLayout?: "row";
   youtube?: ProjectVideo[];
 }) {
+  const isRow = videoLayout === "row" && videos && videos.length > 1;
   const videoGroup = videos && videos.length > 0 && (
     <div className="gallery-group" id="demo">
       <h2 className="gallery-head">Demo</h2>
-      <div className="gallery-videos">
+      <div className={`gallery-videos${isRow ? " gallery-videos-row" : ""}`}>
         {videos.map((video) => (
-          <figure key={video.src} className="gallery-video-wrap">
+          <figure
+            key={video.src}
+            className="gallery-video-wrap"
+            style={
+              isRow && video.aspectRatio
+                ? { flex: `${video.aspectRatio} 1 0%` }
+                : undefined
+            }
+          >
             <video
               src={video.src}
               poster={video.poster}

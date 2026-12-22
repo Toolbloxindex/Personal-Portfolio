@@ -223,6 +223,7 @@ export default async function ProjectDetail({
             groups={project.gallery ?? []}
             videos={project.videos}
             videoBeforeImages={project.videoBeforeImages}
+            videoLayout={project.videoLayout}
             youtube={project.youtube}
           />
         )}

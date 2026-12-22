@@ -1062,6 +1062,39 @@ textarea {
   background: var(--bg-raised);
 }
 
+.gallery-videos-row {
+  flex-flow: row nowrap;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.gallery-videos-row .gallery-video-wrap {
+  min-width: 0;
+  align-items: flex-start;
+}
+
+.gallery-videos-row .gallery-video {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  display: block;
+}
+
+.gallery-videos-row .gallery-caption {
+  max-width: none;
+}
+
+@media (max-width: 720px) {
+  .gallery-videos-row {
+    flex-flow: column nowrap;
+  }
+
+  .gallery-videos-row .gallery-video-wrap {
+    flex: none !important;
+    width: 100%;
+  }
+}
+
 .gallery-group[id] {
   scroll-margin-top: 100px;
 }

@@ -95,6 +95,7 @@ export type ProjectVideo = {
   src: string;
   caption: string;
   poster?: string;
+  aspectRatio?: number;
 };
 
 export type Project = {
@@ -112,6 +113,7 @@ export type Project = {
   galleryNote?: string;
   videos?: ProjectVideo[];
   videoBeforeImages?: boolean;
+  videoLayout?: "row";
   youtube?: ProjectVideo[];
   icon?: { src: string; alt: string; large?: boolean };
   socialImage?: { src: string; width: number; height: number; alt: string };
@@ -436,10 +438,18 @@ images: [
       },
     ],
     videoBeforeImages: true,
+    videoLayout: "row",
     videos: [
+      {
+        src: "/videos/chronos/pub-demo.mp4",
+        poster: "/videos/chronos/pub-demo.png",
+        aspectRatio: 1920 / 1080,
+        caption: "Audio from an English pub (The Mole Trap, recorded by Toby Cottrell): isolating the 100 Hz and 200 Hz harmonics of the UK power grid, tracking the frequency fingerprint and matching it to 12 March 2018 at 12:48:53 UTC in Chronos.",
+      },
       {
         src: "/videos/chronos/walkthrough.mp4",
         poster: "/videos/chronos/walkthrough.png",
+        aspectRatio: 1180 / 854,
         caption: "I open a silent video in Chronos, run the search and compare the light in the room with the European grid. Footage by Samuel Fernández-Menduiña and Fernando Pérez-González, ENF Moving Video Database, CC BY 4.0. First 90 seconds, resized and muted.",
       },
     ],
