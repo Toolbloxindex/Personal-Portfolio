@@ -63,11 +63,6 @@ export default function RootLayout({
         <Header />
         {children}
         <Footer />
-        <script
-          defer
-          src="https://static.cloudflareinsights.com/beacon.min.js"
-          data-cf-beacon='{"token": "c915a94ec17245f7a33af1d19f5208f5"}'
-        />
       </body>
     </html>
   );
