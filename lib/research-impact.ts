@@ -154,6 +154,7 @@ export const MAJOR_SLUGS = new Set<string>([
   "lebesgue-universal-cover-upper-08440809-sprague",
   "moser-worm-two-hexagons-02439-02485",
   "generalized-sidon-weighted-collisions",
+  "ea-shannon-exponential-separation",
 ]);
 
 /**
@@ -462,6 +463,7 @@ export const PHYSICS_SLUGS = new Set<string>([
   "transposition-diamond-norm-133-200",
   "two-qudit-stabilizer-purity-stability",
   "as-appt-spectral-thresholds",
+  "ea-shannon-exponential-separation",
 ]);
 
 export const BIOLOGY_SLUGS = new Set<string>([

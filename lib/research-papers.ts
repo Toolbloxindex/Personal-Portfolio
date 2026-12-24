@@ -33,6 +33,73 @@ export type ResearchPaper = Pick<ProofClassification,
 
 const papers: ResearchPaper[] = [
   {
+    "slug": "ea-shannon-exponential-separation",
+    "title": "Exponential Separations, Exact Duality, Sub-Banach Extension, and Noncommutative Generalization of the Schatten-Norm Bounds on Entanglement-Assisted Shannon Capacity",
+    "date": "2026-12-24",
+    "published_at": "2026-12-24T13:49:11.982697Z",
+    "edition": "1.0",
+    "doi": "10.5281/zenodo.25603202",
+    "pdfUrl": "https://zenodo.org/records/25603202/files/ea-shannon-exponential-separation.pdf?download=1",
+    "domain": "physics",
+    "impact": "major",
+    "summary": "Building beyond Yinan Li (arXiv:2612.15316), proves six structural and quantitative advances on the Schatten p-norm graph parameters O_p(G) bounding entanglement-assisted Shannon capacity Theta_*(G): (1) a generalized non-Hermitian fitting-matrix bound for all p in (0, infinity); (2) an explicit exponential separation theta(H_{10m,2m}) = Omega(|V|^alpha / sqrt(log |V|)) (alpha > 0.09546, rate R(delta) > 0.10087) versus Theta_*(H_{10m,2m}) <= O_p(H_{10m,2m}) = O_p(log |V|) for every finite p >= 1 on connected, co-connected, vertex-transitive Hamming graphs, giving the first strict separations O_p < theta for arbitrary p >= 2 (witnessed at H_{40,8} for p=2 and H_{50,10} for p=3), an Omega(log |V|) threshold barrier, unbounded polynomial supermultiplicativity of Theta_*, and unbounded two-sided incomparability; (3) a 109-vertex separating graph G_{109} = Q^-(5,3) - K_3 beating the 112-vertex threshold; (4) exact duality O_p^+(G) = tilde-theta_{p/(p-1)}(G) with sandwiched Renyi Lovasz theta and lim_{p->infinity} O_p(G) = theta(G) whenever theta(G) = chi_bar_f(G); (5) sub-Banach Schatten subadditivity for all 0 < p < 1 via a Moore-Penrose pseudoinverse isometry placing O_p in Zuiddam's asymptotic spectrum; and (6) a noncommutative operator-system extension O(S) bounding Theta_*(S) with O(C I_k) = k^2 and exponential noncommutative separations.",
+    "short_description": "Proves an exponential separation theta(G) >= 2^{Omega(Theta_*(G))} on Hamming graphs H_{10m,2m}, all-p separations O_p < theta, a 109-vertex witness, exact O_p^+ Renyi duality, 0<p<1 spectrum, and O(S).",
+    "theorem": "For $G_m = H_{10m,2m}$ ($|V| = 2^{10m-1}$), $L = 5^{20}/(2^{16}\\cdot 9^9) > 15/4$, and $\\alpha = (\\log_2 L)/20 > 0.09546$: $\\vartheta(G_m) \\ge 1 + \\frac{15}{16\\sqrt{2m}} L^{(m-1)/2} = \\Omega(|V|^\\alpha/\\sqrt{\\log |V|})$ while $\\Theta_*(G_m) \\le O_p(G_m) \\le (10m + (6m)^{p/(p+1)})^{p+1}/(4m)^p = O_p(\\log |V|)$ for all $p \\in [1, \\infty)$; $G_{109} = Q^-(5,3) - K_3$ satisfies $O(G_{109}) \\le (95+3\\sqrt{21})/4 < 2971/109 \\le \\vartheta(G_{109})$; $O_p^+(G) = \\widetilde{\\vartheta}_{p/(p-1)}(G)$ for all $p \\in [1,\\infty)$; Schatten subadditivity holds for all $p \\in (0, \\infty)$; and noncommutative $O(\\mathcal{S})$ satisfies $\\Theta_*(\\mathcal{S}) \\le O(\\mathcal{S})$ and $O(\\mathbb{C}I_k) = k^2$.",
+    "claim_note": "Cross-Family Checked (Edition v1.0, Zenodo 10.5281/zenodo.25603202, 13 pp AMS amsart house style; triple independent zero-float audit: primary verify_ea_shannon_op.py PASS under prlimit 235 MB with normal/-O byte-identical output, Striker R3 hostile audit [all 6 theorems sound, 2,450 adversarial non-commuting matrix trials on 0<p<1 subadditivity with 0 violations, 10/10 mutations caught], and Cold-Start Blind Referee [all 6 theorems sound, clean-room zero-import zero-float zero-ast.Div verify_ea_shannon_blind.py SHA-256 52694534a64d35f30a60a3588585abfcf88ba872790a5c83782677215656ba68, all 154 integer + 27 conference SRGs on |V|<=111 screened, >1,100 adversarial matrix/optimization checks on Theorems 1,4,5,6 with 0 counterexamples, 7/7 negative controls rejected]). Independent human specialist peer review and proof-assistant formalization remain pending.",
+    "aiUse": "AI mathematical reasoning tools assisted with proof development, independent adversarial auditing, exposition, and exact verification scripting. Every finite algebraic identity, exact Krawtchouk spectrum, Karamata prefix-sum majorization check, exhaustive strongly regular graph parameter screen on |V| <= 111, and concrete integer witness is certified in zero-float exact rational arithmetic by verify/replay.sh (verify_ea_shannon_op.py + clean-room verify_ea_shannon_blind.py). Independent human specialist peer review and proof-assistant formalization remain pending, and the author takes full responsibility for the mathematical content.",
+    "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/ea-shannon-exponential-separation",
+    "source": "arxiv",
+    "source_url": "https://arxiv.org/abs/2612.15316",
+    "sourceCredit": "Y. Li (arXiv:2612.15316, Dec 2026); N. Mghirbi and S. Douglas (Oct 2026); L. Lovász (1979); W. Haemers (1979); S. Beigi (2010, 2013); R. Duan, S. Severini, and A. Winter (2013); D. Stahlke (2016); J. Zuiddam (2019); Y. Li and J. Zuiddam (2021)",
+    "result_type": "bound",
+    "assurance": "written_reviewed",
+    "subject_area": "81 Quantum theory",
+    "subject": "Quantum zero-error information theory, entanglement-assisted Shannon capacity, and Schatten-norm graph spectra",
+    "importance_reason": "Upgrades the constant-factor separation between entanglement-assisted Shannon capacity and Lovász theta to an explicit exponential separation theta(G) >= 2^{Omega(Theta_*(G))} across all finite p >= 1, establishes exact sandwiched-Rényi duality for O_p^+, proves sub-Banach Schatten subadditivity for 0 < p < 1, lowers the separating vertex count to 109, and generalizes O(G) to quantum channels.",
+    "scope": "full",
+    "status_before": "open_problem",
+    "remainsOpen": "Determining whether O_p(G) remains entanglement-assisted cohomomorphism monotone for 0 < p < 1 (paralleling whether the complex fractional Haemers bound upper bounds alpha_*(G)), determining the minimum vertex count for Theta_*(G) < theta(G) below 109, and deciding whether lim_{p->infinity} O_p(G) = theta(G) for graphs with theta(G) < theta_1(G) remain open.",
+    "proofSource": "paper.tex",
+    "keywords": "entanglement-assisted Shannon capacity, Lovasz theta function, Schatten norms, Krawtchouk polynomials, sandwiched Renyi divergence, asymptotic spectrum of graphs, noncommutative graphs",
+    "certificateSha256": "484a4f545c31a75889d03dce39e2589f1dd10d67737caaf4324992691afc3bc1",
+    "files": [
+      {
+        "label": "Preprint PDF (Zenodo v1.0)",
+        "url": "https://zenodo.org/records/25603202/files/ea-shannon-exponential-separation.pdf?download=1"
+      },
+      {
+        "label": "LaTeX Source (paper.tex)",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/ea-shannon-exponential-separation/paper.tex"
+      },
+      {
+        "label": "Deterministic Replay Harness (verify/replay.sh)",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/ea-shannon-exponential-separation/verify/replay.sh"
+      },
+      {
+        "label": "Primary Exact Verifier (verify_ea_shannon_op.py)",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/ea-shannon-exponential-separation/verify/verify_ea_shannon_op.py"
+      },
+      {
+        "label": "Clean-Room Blind Verifier (verify_ea_shannon_blind.py)",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/ea-shannon-exponential-separation/verify/verify_ea_shannon_blind.py"
+      }
+    ],
+    "references": [
+      {
+        "label": "Y. Li, Entanglement-assisted Shannon capacity can be smaller than the Lovász theta function (arXiv:2612.15316)",
+        "url": "https://arxiv.org/abs/2612.15316"
+      },
+      {
+        "label": "R. Duan, S. Severini, A. Winter, Zero-error communication via quantum channels, noncommutative graphs, and a quantum Lovász number (IEEE TIT 2013)",
+        "url": "https://doi.org/10.1109/TIT.2012.2221677"
+      },
+      {
+        "label": "Y. Li, J. Zuiddam, Quantum asymptotic spectra of graphs and non-commutative graphs, and quantum Shannon capacities (IEEE TIT 2021)",
+        "url": "https://doi.org/10.1109/TIT.2020.3032687"
+      }
+    ]
+  },
+  {
     "slug": "erdos-minimum-overlap-36",
     "title": "Two Strict Improvements for Erdős's Minimum Overlap Constant",
     "date": "2026-12-19",
@@ -168,59 +235,55 @@ const papers: ResearchPaper[] = [
   },
   {
     "slug": "lebesgue-universal-cover-upper-08440809-sprague",
-    "title": "Two Smaller Convex Covers for Lebesgue's Universal Covering Problem",
-    "date": "2026-12-19",
-    "published_at": "2026-12-19T16:35:57.926809Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25422842",
-    "pdfUrl": "https://zenodo.org/records/25422842/files/lebesgue-universal-cover-upper-08440809-sprague.pdf?download=1",
+    "title": "Cut-Dependent Alignment Angles and Two Smaller Convex Covers for Lebesgue's Universal Covering Problem",
+    "date": "2026-12-24",
+    "published_at": "2026-12-24T13:20:17.650470Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25602381",
+    "pdfUrl": "https://zenodo.org/records/25602381/files/lebesgue-universal-cover-upper-08440809-sprague.pdf?download=1",
     "domain": "math",
     "impact": "major",
-    "summary": "Constructs two explicit compact convex universal covers advancing Lebesgue's 1914 problem across both planar motion groups simultaneously: a_E < 0.8440809854371 under full Euclidean isometries E(2) (crossing 0.8440810 and beating Tiruviluamala PR 1219, 0.844081119339, by 1.339019e-7) via two independently selected alignment angles and signed affine LP-dual obstructions linking their failure cases, and a_S < 0.84413770843518655 under proper motions SE(2) alone (zero reflections), removing two disjoint triangles of exact total area 11025/10^18 = 1.1025e-14 from Sprague's 1936 cover (unrounded area in (0.84413770843519757, 0.84413770843519758)). The proper-motion proof forces at least three simple zeros per period pi/3, hence two consecutive simple zeros at relative rotation in {pi/3, pi, 5pi/3} + [-pi/9, pi/9], excluded uniformly across all 1,536 proper-motion cells by seven integer triples. Together with our lower bound a_E > 0.8382 (Zenodo 25420203), we hold both sides of Lebesgue's 1914 constant.",
-    "short_description": "Proves a_E < 0.8440809854371 (-1.34e-7 vs PR 1219) and first strict proper-motion break below Sprague 1936: a_S < 0.84413770843518655 (zero reflections, exact 11025/10^18 cut).",
-    "theorem": "For planar sets of diameter at most $1$, the infima of areas of compact convex universal covers satisfy $a_E < 0.8440809854371$ under full Euclidean isometries $E(2)$ and $a_S < 0.84413770843518655 < \\operatorname{Area}(\\text{Sprague})$ under proper motions $SE(2)$ alone (zero reflections).",
-    "claim_note": "Cross-Family Checked (100% self-contained proofs + triple independent zero-float audit: Coordinator audit, Striker R3 hostile audit [PASS on both a_E and a_S, 6.84 s, 12,964 KiB RSS, 12/12 adversarial controls rejected], and Cold-Start Blind Adversarial Referee [ACCEPT on both, clean-room 80-digit verify_leb_upper_blind.py in 19.33 s, 26,128 KiB RSS, 0 shared code, explicit det = +1 check on every SE(2) motion, 9/9 controls rejected] + unified suite bash verify/replay.sh). Independent human specialist peer review and proof-assistant formalization remain pending.",
-    "aiUse": "AI mathematical reasoning tools across multiple model families assisted with parameter search, discovery of the two-alignment-angle linking obstruction and consecutive-zeros proper-motion argument, proof drafting, independent adversarial auditing, and exact-arithmetic verification scripting. Every geometric lemma, affine LP-dual certificate, determinant check, continuous cell exhaustion, and area enclosure is verified with zero floating-point arithmetic and zero external solvers by verify/replay.sh. Independent human specialist peer review and proof-assistant formalization remain pending, and the author takes full responsibility for the content as published.",
+    "summary": "Edition v2.0 (superseding v1.0, Zenodo 25422842) constructs explicit compact convex universal covers proving a_S < 844137708434651418369097/10^24 under proper motions SE(2) alone (strictly det = +1, zero reflections) and a_E < 844080985437035556235718/10^24 under full Euclidean isometries E(2). Under SE(2), intersecting Sprague's 1936 cover with two disjoint 121-line convex corner envelopes (242 cuts total) excises exact rational area 5.461525e-13 (49.5376x larger than v1.0's 11025/10^18 break), certified via cut-dependent sign transfer across 484 exact LP duals and 1,152 angular cells without assuming simple or isolated zeros. Under E(2), refining all six parameters and both signed affine LP-dual certificates reduces v1.0's cover area by a further 3.310068e-14 (-1.339020e-7 below PR 1219) across 256 order-9 curve cells and 512 rotation cells. Zero floats, zero external solvers.",
+    "short_description": "v2.0: Proves a_S < 0.844137708434651418369097 under SE(2) (49.5x bigger Sprague 1936 break, 242 cuts, zero reflections) and a_E < 0.844080985437035556235718 under E(2), triple zero-float verified.",
+    "theorem": "For Lebesgue's universal covering problem, $a_S < 0.844137708434651418369097$ under proper motions $SE(2)$ alone (zero reflections) and $a_E < 0.844080985437035556235718$ under full Euclidean isometries $E(2)$.",
+    "claim_note": "Cross-Family Checked (Edition v2.0, Zenodo 10.5281/zenodo.25602381, superseding v1.0 25422842; triple independent zero-float audit: Primary replay [PASS, 4.56 s, 14,768 KiB RSS], Striker R3 hostile audit [PASS, 24/24 breaking adversarial mutations rejected, strictly det = +1 everywhere], and Cold-Start Blind Referee [ACCEPT, clean-room verify_leb_step3_blind.py at S = 2^320, 0 shared code, 0 floats, 0 ast.Div, 14.42 s main + 23.20 s negative controls, 48,904 KiB peak RSS, 13,148 strict inequalities, explicit det = +1 checks, 13/13 negative controls including illegal reflection det = -1 rejected]). Independent human specialist peer review and proof-assistant formalization remain pending.",
+    "aiUse": "AI mathematical reasoning tools across multiple model families assisted with parameter optimization, discovery of the cut-dependent sign-transfer mechanism and two-alignment-angle linking obstruction, proof drafting, independent adversarial auditing, and exact verification scripting. Every geometric lemma, corner-cut convexity check, affine LP-dual certificate, determinant check (det = +1 throughout SE(2)), continuous cell exhaustion, and area enclosure is verified with zero floating-point arithmetic by verify/replay.sh. Independent human specialist peer review and proof-assistant formalization remain pending, and the author takes full responsibility for the content as published.",
     "repository": "https://github.com/Toolbloxindex/solved-problems/tree/main/research/lebesgue-universal-cover-upper-08440809-sprague",
     "source": "literature",
-    "source_url": "https://github.com/teorth/optimizationproblems/pull/1219",
-    "sourceCredit": "R. Sprague (Math. Z. 41, 1936, 445-452); J. C. Baez, K. Bagdasaryan, and P. Gibbs (arXiv:1502.01251); P. Gibbs (arXiv:1810.10089); N. Tiruviluamala (PR 1219, Dec 2026); T. Correia (Zenodo 25420203, Dec 2026)",
+    "source_url": "https://teorth.github.io/optimizationproblems/constants/13b.html",
+    "sourceCredit": "H. Lebesgue (1914); R. Sprague (Math. Z. 41, 1936); N. Tiruviluamala (PR 1219, Dec 2026); T. Tao et al. (Optimization Constants 13b)",
     "result_type": "bound",
     "assurance": "written_reviewed",
     "subject_area": "52 Convex and discrete geometry",
-    "subject": "Universal convex covers and Lebesgue's covering problem",
-    "importance_reason": "Improves the full-isometry upper bound a_E past 0.8440810 (-1.339e-7 below Dec 19 PR 1219) AND gives the first strict reduction below Sprague's 1936 cover under proper motions SE(2) alone (zero reflections, exact 11025/10^18 cut).",
+    "subject": "Lebesgue universal covering problem, convex covers, and proper-motion geometry",
+    "importance_reason": "Edition v2.0 expands our proper-motion SE(2) break below Sprague's 90-year-old 1936 cover by 49.5376x via 242 corner cuts and cut-dependent sign transfer (zero reflections, zero simple-zero assumptions) while further tightening the full E(2) upper bound.",
     "scope": "partial",
     "status_before": "open_problem",
-    "remainsOpen": "Closing the remaining intervals (0.8382, 0.8440809854371) for a_E and (0.8382, 0.84413770843518655) for a_S remains open.",
+    "remainsOpen": "Closing the remaining interval (0.8382, 0.844080985437035556235718) for a_E and finding the exact infimum a_S remain open.",
     "proofSource": "paper.tex",
     "keywords": "Lebesgue universal covering problem, convex cover, constant width, Sprague cover, proper motions, exact integer arithmetic",
     "references": [
       {
         "label": "Sprague (1936), Uber ein elementares Deckungsproblem, Math. Z. 41, 445-452",
-        "url": "https://doi.org/10.1007/BF01180434"
-      },
-      {
-        "label": "Tiruviluamala (Dec 2026), Upper bound 0.844081119339 for Lebesgue's universal covering problem (PR 1219)",
-        "url": "https://github.com/teorth/optimizationproblems/pull/1219"
-      },
-      {
-        "label": "Correia (19 Dec 2026), Two irregular pentagon tests and a 0.8382 lower bound for Lebesgue's universal covering problem",
-        "url": "https://doi.org/10.5281/zenodo.25420203"
+        "url": "https://doi.org/10.1007/BF01180433"
       },
       {
         "label": "Tao et al., Optimization Constants table 13b: Lebesgue's universal covering problem",
         "url": "https://teorth.github.io/optimizationproblems/constants/13b.html"
+      },
+      {
+        "label": "Tiruviluamala (Dec 2026), Upper bound 0.844081119339 for Lebesgue's universal covering problem (PR 1219)",
+        "url": "https://github.com/teorth/optimizationproblems/pull/1219"
       }
     ],
     "files": [
       {
-        "label": "Preprint PDF (v1.0, Zenodo)",
-        "url": "https://zenodo.org/records/25422842/files/lebesgue-universal-cover-upper-08440809-sprague.pdf?download=1"
+        "label": "Preprint PDF (v2.0, Zenodo)",
+        "url": "https://zenodo.org/records/25602381/files/lebesgue-universal-cover-upper-08440809-sprague.pdf?download=1"
       },
       {
-        "label": "LaTeX sources archive (v1.0, Zenodo)",
-        "url": "https://zenodo.org/records/25422842/files/lebesgue-universal-cover-upper-08440809-sprague-sources.tar.gz?download=1"
+        "label": "LaTeX sources archive (v2.0, Zenodo)",
+        "url": "https://zenodo.org/records/25602381/files/lebesgue-universal-cover-upper-08440809-sprague-sources.tar.gz?download=1"
       },
       {
         "label": "GitHub Release Directory",
@@ -231,11 +294,11 @@ const papers: ResearchPaper[] = [
         "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/lebesgue-universal-cover-upper-08440809-sprague/verify/replay.sh"
       },
       {
-        "label": "Clean-Room 80-Digit Blind Referee Verifier (verify_leb_upper_blind.py)",
-        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/lebesgue-universal-cover-upper-08440809-sprague/verify/verify_leb_upper_blind.py"
+        "label": "Clean-Room Blind Verifier (verify_leb_step3_blind.py)",
+        "url": "https://github.com/Toolbloxindex/solved-problems/blob/main/research/lebesgue-universal-cover-upper-08440809-sprague/verify/verify_leb_step3_blind.py"
       }
     ],
-    "certificateSha256": "f42704d1788a9afaaef85097ac584830e90ac8a77f614e5e22c5136fd9bcba71"
+    "certificateSha256": "5a541aa15b188bf423cf6c76a31c894811b0e0fc76ab7ec94cd97a7444e74fae"
   },
   {
     "slug": "moser-worm-two-hexagons-02439-02485",
@@ -7511,10 +7574,10 @@ const papers: ResearchPaper[] = [
     "slug": "bunkbed-exact-counterexamples-54v",
     "title": "Exact Uniform Counterexamples to the Bunkbed Conjecture on 54 Vertices, 57 Planar Vertices, and 397 Vertices with Random Posts",
     "date": "2026-12-12",
-    "published_at": "2026-12-12T06:45:05.534316Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25114707",
-    "pdfUrl": "https://zenodo.org/records/25114707/files/bunkbed-exact-counterexamples-54v.pdf?download=1",
+    "published_at": "2026-12-24T13:03:07.390798Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25601973",
+    "pdfUrl": "https://zenodo.org/records/25601973/files/bunkbed-exact-counterexamples-54v.pdf?download=1",
     "domain": "math",
     "impact": "major",
     "selectedHighlight": true,
@@ -7562,7 +7625,7 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "LaTeX sources and verification suite",
-        "url": "https://zenodo.org/records/25114707/files/bunkbed-exact-counterexamples-54v-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25601973/files/bunkbed-exact-counterexamples-54v-sources.tar.gz?download=1"
       },
       {
         "label": "Lean 4 verification",
@@ -7574,7 +7637,7 @@ const papers: ResearchPaper[] = [
       },
       {
         "label": "Record metadata (JSON)",
-        "url": "https://zenodo.org/records/25114707/files/metadata.json?download=1"
+        "url": "https://zenodo.org/records/25601973/files/metadata.json?download=1"
       }
     ]
   },
@@ -7835,10 +7898,10 @@ const papers: ResearchPaper[] = [
     "slug": "pfr-optimal-log-torsion",
     "title": "Optimal Logarithmic Exponents for the Bounded-Torsion Polynomial Freiman-Ruzsa Conjecture, the U^3(F_p^n) Inverse Theorem, and a Six-Variable Ternary Bound",
     "date": "2026-12-12",
-    "published_at": "2026-12-12T02:12:21.201788Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25110264",
-    "pdfUrl": "https://zenodo.org/records/25110264/files/pfr-optimal-log-torsion.pdf?download=1",
+    "published_at": "2026-12-24T13:18:27.381438Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25602333",
+    "pdfUrl": "https://zenodo.org/records/25602333/files/pfr-optimal-log-torsion.pdf?download=1",
     "domain": "math",
     "impact": "flagship",
     "summary": "Proves optimal Theta(log m) bounded-torsion PFR bounds for every integer modulus m >= 2, sets a six-variable F_3^n world record 3 K^{15.94}, and proves a direct Bogolyubov-free U^3(F_p^n) inverse theorem with eta^{O(log p)} correlation, verified end-to-end in Lean 4.",
@@ -7885,7 +7948,7 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "LaTeX sources and verification suite",
-        "url": "https://zenodo.org/records/25110264/files/pfr-optimal-log-torsion-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25602333/files/pfr-optimal-log-torsion-sources.tar.gz?download=1"
       },
       {
         "label": "Lean 4 verification",
@@ -7897,7 +7960,7 @@ const papers: ResearchPaper[] = [
       },
       {
         "label": "Record metadata (JSON)",
-        "url": "https://zenodo.org/records/25110264/files/metadata.json?download=1"
+        "url": "https://zenodo.org/records/25602333/files/metadata.json?download=1"
       }
     ]
   },
@@ -7905,10 +7968,10 @@ const papers: ResearchPaper[] = [
     "slug": "mub6-heron-rotation-positivstellensatz",
     "title": "A Sharp Rational Heron-Rotation Positivstellensatz and Uniform Quantitative Obstruction for Six-Dimensional Mutually Unbiased Bases",
     "date": "2026-12-11",
-    "published_at": "2026-12-11T15:11:45.838027Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25094893",
-    "pdfUrl": "https://zenodo.org/records/25094893/files/mub6-heron-rotation-positivstellensatz.pdf?download=1",
+    "published_at": "2026-12-24T13:08:21.737319Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25602181",
+    "pdfUrl": "https://zenodo.org/records/25602181/files/mub6-heron-rotation-positivstellensatz.pdf?download=1",
     "summary": "Upgrades Hao-Yu Sun's qualitative MUB6 obstruction to a sharp 175-term exact rational Positivstellensatz h(w)+h(g)+h(w_tilde) <= -3 + (71889/365) Phi_F and the first public zero-float uniform gap F(psi) > 1/6 + 1/60,000,000 over the six-parameter unitary family F_6.",
     "short_description": "A 175-term exact rational Positivstellensatz upgrades Sun's qualitative MUB6 obstruction to a sharp polynomial inequality and a public uniform quantitative gap across a six-parameter unitary family.",
     "theorem": "Let $h(x) = 12 - 12 s_2(x) - s_2(x)^2 - 48|e_3(x)|$ denote the Heron spectral polynomial on zero-sum vectors in $[-1, 1]^3$, and let $F_k(w_k, g_k, \\tilde{w}_k) = w_k^2 + g_k^2 + \\tilde{w}_k^2 - 2 w_k g_k \\tilde{w}_k - 1$ measure the Bloch-rotation defect with $\\Phi_F = \\max_k |F_k|$. First, for every zero-sum triple $(w, g, \\tilde{w}) \\in Z^3$ with $\\Phi_F < 1/3$, we prove the sharp degree-five Positivstellensatz inequality $h(w) + h(g) + h(\\tilde{w}) \\le -3 + \\frac{71889}{365}\\Phi_F$, certified by an explicit $175$-term exact rational identity in $\\mathbb{Q}[a,b,c,d,e,f]$ and attained sharply at $-3$ by an explicit $\\mathbb{Q}(\\sqrt{2})$ witness when $\\Phi_F = 0$. Second, across the six-real-parameter unitary family $\\mathcal{F}_6$ strictly containing the two-parameter Zauner-Szöllősi MUB locus $T(\\alpha)$ (requiring only spectral Heron admissibility $h(g) \\ge 0$), every unit vector $|\\psi\\rangle \\in \\mathbb{C}^6$ and every fourth orthonormal basis $B_3$ satisfy the public zero-float uniform collision bound $F(\\psi) \\ge 1/6 + \\delta_{\\mathrm{sharp}} > 1/6 + 1/60{,}000{,}000$ (with $\\delta_{\\mathrm{sharp}} > 1/56{,}413{,}927$), $\\overline{D}^2 \\le 99{,}999{,}999/100{,}000{,}000$, and $\\overline{L}_1 \\le 1/\\sqrt{6} - 1/600{,}000{,}000$. Two explicit structural separations show that the MUB-locus floor drops more than tenfold on $\\mathcal{F}_6 \\setminus T(\\alpha)$ and that $h(g) \\ge 0$ is strictly necessary.",
@@ -7958,11 +8021,11 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "LaTeX sources and verification suite",
-        "url": "https://zenodo.org/records/25094893/files/mub6-heron-rotation-positivstellensatz-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25602181/files/mub6-heron-rotation-positivstellensatz-sources.tar.gz?download=1"
       },
       {
         "label": "Record metadata (JSON)",
-        "url": "https://zenodo.org/records/25094893/files/metadata.json?download=1"
+        "url": "https://zenodo.org/records/25602181/files/metadata.json?download=1"
       }
     ]
   },
@@ -7970,10 +8033,10 @@ const papers: ResearchPaper[] = [
     "slug": "bunkbed-w4-minor-free-planar-records",
     "title": "The Planar Bunkbed Problem: Unconditional Proof for W4-Minor-Free Multigraphs and 25-Vertex Planar Counterexamples",
     "date": "2026-12-11",
-    "published_at": "2026-12-11T15:07:50.083212Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25094755",
-    "pdfUrl": "https://zenodo.org/records/25094755/files/bunkbed-w4-minor-free-planar-records.pdf?download=1",
+    "published_at": "2026-12-24T13:12:27.751348Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25602282",
+    "pdfUrl": "https://zenodo.org/records/25602282/files/bunkbed-w4-minor-free-planar-records.pdf?download=1",
     "summary": "Unconditionally proves the Strong, Complete, and Alternate Bunkbed Conjectures for all W_4-minor-free multigraphs (resolving outerplanar and series-parallel graphs via exact invariant cones) and sets unified 25-vertex, 48-edge planar counterexample records.",
     "short_description": "Exact polyhedral invariant cones prove the bunkbed conjecture for all four-wheel-minor-free planar multigraphs while pure-fan substitutions set new 25-vertex planar counterexample records.",
     "theorem": "We establish a two-sided exact resolution of the Planar Bunkbed Problem with zero floating-point arithmetic. First, via vertex-gluing, SPQR spine reduction, an exact zero-leak $16$-dimensional orthogonal channel reduction $\\mathcal{B}_{16}$ of the $52$-state two-cut partition space, a $12$-facet/$14$-ray cone $\\mathcal{K}_{K_4}$, and a strictly extreme $51$-ray integer cone $\\mathcal{K}_{W_4}$, we prove generalized $C_2$-bunkbed percolation (unconditionally implying the Strong, Complete, and Alternate Bunkbed Conjectures) for every finite $W_4$-minor-free multigraph. This settles all outerplanar graphs (open since Linusson's 2019 retraction), all series-parallel / $K_4$-minor-free graphs, and all $2$-sums of $K_4$'s, cycles, and edges, sharpening Denart's minimal forbidden minor condition to $W_4$. Second, for pure-fan substitutions $G(n_0, \\dots, n_5)$ into Hollom's hypergraph, we prove planarity, exact treewidth $4$ with a $K_{2,2,2}$ minor, the exact $52$-term multilinear $p \\to 0$ asymptotic $\\Delta_{\\mathrm{lim}}$, and the exact non-asymptotic identity $\\Delta_{\\mathrm{alt}}(G(n)) = \\Delta_{\\mathrm{lim}}(n-1)/2^{|E|}$. Exhaustive search certifies $\\min_{|V| \\le 24} \\Delta_{\\mathrm{lim}} = +58$ and yields the unified $25$-vertex, $48$-edge planar counterexample $G(3,6,5,3,5,5)$ setting new records for weighted bond percolation ($\\Delta \\approx -6.68 \\times 10^{-95}$, beating the $28$-vertex, $54$-edge record of Gladkov, Pak, and Zimin) and the Alternate Bunkbed Model ($-113/2^{47}$).",
@@ -8023,11 +8086,11 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "LaTeX sources and verification suite",
-        "url": "https://zenodo.org/records/25094755/files/bunkbed-w4-minor-free-planar-records-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25602282/files/bunkbed-w4-minor-free-planar-records-sources.tar.gz?download=1"
       },
       {
         "label": "Record metadata (JSON)",
-        "url": "https://zenodo.org/records/25094755/files/metadata.json?download=1"
+        "url": "https://zenodo.org/records/25602282/files/metadata.json?download=1"
       }
     ]
   },
@@ -8035,10 +8098,10 @@ const papers: ResearchPaper[] = [
     "slug": "one-third-two-thirds-height3-thresholds",
     "title": "Sharp Height-3, Bounded-Height, and Extremal-Layer Thresholds for the 1/3-2/3 Conjecture",
     "date": "2026-12-11",
-    "published_at": "2026-12-11T15:05:51.962362Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25094715",
-    "pdfUrl": "https://zenodo.org/records/25094715/files/one-third-two-thirds-height3-thresholds.pdf?download=1",
+    "published_at": "2026-12-24T13:13:34.657976Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25602330",
+    "pdfUrl": "https://zenodo.org/records/25602330/files/one-third-two-thirds-height3-thresholds.pdf?download=1",
     "summary": "Proves delta(P) > 1/3 for all height-3 posets with n >= 54 (n >= 53 isolated-free, 34x tighter than 1804), sharp antichain window sum b(b+1)/2 yielding n >= 23 h^2 (8.7x tighter than 201 h^2), and the first explicit logarithmic extremal-layer cutoff.",
     "short_description": "A unified geometric order- and chain-polytope method sharpens the 1/3-2/3 Conjecture height-3 cutoff to 53 elements, tightens the bounded-height bound 8.7-fold, and proves a logarithmic extremal-layer threshold.",
     "theorem": "Via a unified geometric $L^1$ order- and chain-polytope method certified in exact rational arithmetic, we establish three explicit unconditional thresholds for the $1/3$-$2/3$ Conjecture. First, every isolated-free height-$3$ poset on $n \\ge 53$ elements and every poset of height at most $3$ on $n \\ge 54$ elements satisfies $\\delta(P) > 1/3$, sharpening the best prior explicit height-$3$ cutoff ($n \\ge 1804$, implicit in Aires, Chan, Pak, and Panova) by a factor of $34$ and narrowing minimal height-$3$ counterexamples, combined with Gupta's order-$14$ census, to $15 \\le n \\le 52$ and exactly $640$ layer-size triples up to duality (peaking uniquely at $(10, 32, 10)$). Second, for every antichain $B$ of size $b$ in any finite poset $P$, the scaled order-polytope half-windows satisfy the sharp inequality $\\sum_{x \\in B} a_x \\ge b(b+1)/2$ (attained on ordinal sums), which coupled with conditional $L^1$-dispersion implies $\\delta(P) > 1/3$ whenever $w(P)(w(P)+1) \\ge 23n$, and in particular whenever $n \\ge 23 h^2$ for height $h$ ($8.7\\times$ tighter than $201 h^2$, optimal integer constant among one-dimensional log-concave $L^1$ bounds). Third, we prove the exact sharp mode-at-$0$ log-concave $L^1$ tail constant $c_1^{(0)}(1/3) = 9/25$ and deduce the first explicit logarithmic extremal-layer cutoff: any isolated-free poset on $n$ elements with $m \\ge 1 + \\log_{60/47}(n/2) \\approx 1 + 4.0951\\ln(n/2)$ minimal or maximal elements satisfies $\\delta(P) > 1/3$.",
@@ -8088,11 +8151,11 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "LaTeX sources and verification suite",
-        "url": "https://zenodo.org/records/25094715/files/one-third-two-thirds-height3-thresholds-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25602330/files/one-third-two-thirds-height3-thresholds-sources.tar.gz?download=1"
       },
       {
         "label": "Record metadata (JSON)",
-        "url": "https://zenodo.org/records/25094715/files/metadata.json?download=1"
+        "url": "https://zenodo.org/records/25602330/files/metadata.json?download=1"
       }
     ]
   },
@@ -8100,10 +8163,10 @@ const papers: ResearchPaper[] = [
     "slug": "hard-core-complex-zero-free-records",
     "title": "Certified Complex Zero-Free Regions for the Bounded-Degree Hard-Core Lattice Gas via Stieltjes-Cauchy Log-Ratio Transfer and Invariant Lenses",
     "date": "2026-12-11",
-    "published_at": "2026-12-11T15:05:02.385546Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25094688",
-    "pdfUrl": "https://zenodo.org/records/25094688/files/hard-core-complex-zero-free-records.pdf?download=1",
+    "published_at": "2026-12-24T13:13:08.399985Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25602319",
+    "pdfUrl": "https://zenodo.org/records/25602319/files/hard-core-complex-zero-free-records.pdf?download=1",
     "summary": "Proves Stieltjes-Cauchy finite-degree transfer for the bounded-degree hard-core partition function, certifying universal RHP semidisk 41/25 = 1.64, all-degree imaginary-axis records, universal cardioid, optimal-corner wedge at e, and first explicit complex width around [0, lambda_c(Delta)).",
     "short_description": "A universal Stieltjes-Cauchy transfer principle certifies strictly larger complex zero-free semidisks, imaginary-axis intervals, cardioids, wedges, and uniqueness neighborhoods for bounded-degree hard-core models.",
     "theorem": "For every finite simple graph $G \\in \\mathcal{G}_\\Delta$ of maximum degree at most $\\Delta = d + 1 \\ge 3$ and rescaled fugacity $\\Lambda = d\\lambda$, we prove via an exact keyhole-contour Stieltjes-Cauchy integral identity that every compact intersection of origin-tangent disks centered in $\\{\\operatorname{Re}(c) \\ge 0\\}$ is strictly invariant under $\\psi_d(w) = d\\log(1 + w/d)$ for every $d > 0$, transferring limiting exponential-map trapping uniformly to every finite degree $\\Delta \\ge 3$. Certified entirely with zero-float 56-bit outward dyadic arithmetic, this establishes five new quantitative records: (1) a universal right-half-plane semidisk $\\{\\operatorname{Re}(\\Lambda) \\ge 0,\\ |\\Lambda| \\le 41/25 = 1.64\\}$ for all $\\Delta \\ge 3$ ($+19.32\\%$ over $7\\pi/16$, $+7.06\\%$ over BCSV23 Theorem 8.1, and $+4.41\\%$ over $\\pi/2$); (2) direct finite-degree imaginary-axis records beating $\\tan(\\pi/(2(\\Delta-1)))$ for every $\\Delta \\ge 3$ ($33/20$, $61/75$, $107/200$, $2/5$ for $\\Delta = 3, 4, 5, 6$ and $41/(25(\\Delta-1))$ for $\\Delta \\ge 6$); (3) a closed-form universal cardioid $\\Omega_{\\mathrm{disk}}$ dominating BCSV23 Theorem 8.1 on $[0, \\pi/2]$ and improving BCSV23 Theorems 6.1 and 7.1 at $135^\\circ$, $150^\\circ$, and $165^\\circ$ ($+44.4\\%$, $+87.7\\%$, $+46.5\\%$); (4) an all-degree linear wedge $0 \\le r \\le e - (e/\\sqrt{3})\\theta - 9\\theta^{3/2}$ attaining the exact optimal limiting corner slope $e/\\sqrt{3}$ at $\\Lambda = e$; and (5) the first explicit closed-form complex neighborhood $|\\arg \\lambda| \\le \\frac{1}{20}\\left(\\frac{\\Delta - 2}{2(\\Delta - 1)}\\right)^{3/2}(1 - |\\lambda|/\\lambda_c(\\Delta))^{3/2}$ enclosing $[0, \\lambda_c(\\Delta))$.",
@@ -8153,11 +8216,11 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "LaTeX sources and verification suite",
-        "url": "https://zenodo.org/records/25094688/files/hard-core-complex-zero-free-records-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25602319/files/hard-core-complex-zero-free-records-sources.tar.gz?download=1"
       },
       {
         "label": "Record metadata (JSON)",
-        "url": "https://zenodo.org/records/25094688/files/metadata.json?download=1"
+        "url": "https://zenodo.org/records/25602319/files/metadata.json?download=1"
       }
     ]
   },
@@ -8165,11 +8228,11 @@ const papers: ResearchPaper[] = [
     "slug": "sendov-critical-gap-world-record",
     "title": "Quantitative Sendov Critical-Gap Bounds: Exact Rouche-Balayage Asymptotics, Certified Finite-Degree Witnesses, and a Matching Dual Barrier",
     "date": "2026-12-11",
-    "published_at": "2026-12-11T15:00:49.546013Z",
-    "edition": "2.0",
-    "doi": "10.5281/zenodo.25094553",
+    "published_at": "2026-12-24T13:06:50.989396Z",
+    "edition": "3.0",
+    "doi": "10.5281/zenodo.25602088",
     "previousDoi": "10.5281/zenodo.25093247",
-    "pdfUrl": "https://zenodo.org/records/25094553/files/sendov-critical-gap-world-record.pdf?download=1",
+    "pdfUrl": "https://zenodo.org/records/25602088/files/sendov-critical-gap-world-record.pdf?download=1",
     "summary": "Zero-float Rouche-balayage certificates verified end-to-end in pure-kernel Lean 4 prove c_n < 231/1000 for all large n (limsup <= 0.230979), unconditionally refuting Miller Conjecture 13 (c = 0.233), setting new records c_30 < 0.282 and c_9 < 1/3, and proving a matching dual barrier c_bal >= 0.230105.",
     "short_description": "Pure-kernel Lean 4 proofs and zero-float Rouche-balayage certificates establish c_n < 231/1000 for all large degrees, refuting Miller Conjecture 13 and setting new finite-degree records.",
     "theorem": "Let $c_n := \\inf_{0 < a < 1} (1 - r_n(a))/(a(1 - a))$ denote Miller's critical-gap constants for Sendov's conjecture, where $r_n(a)$ is the maximal distance from a zero $a \\in [0, 1]$ to the nearest critical point over monic degree-$n$ complex polynomials with all zeros in the closed unit disk. First, via an explicit Rouché-antiderivative family with five conjugate critical pairs outside the shifted unit circle, we prove unconditionally with zero floating-point arithmetic that $c_n < 231/1000$ for every integer $n \\ge 495{,}926{,}561{,}231{,}892{,}393$ and $\\inf_{n \\ge 2} c_n \\le \\limsup_{n \\to \\infty} c_n \\le 29545/127912 \\approx 0.230979$, refuting $c = 0.233$ (and every $c \\ge 231/1000$) in Miller's Conjecture 13 and improving Hughes's bound $7600/26477 \\approx 0.287042$ by more than $0.056$. Second, exact integer Schur-Cohn witnesses certify $c_{30} \\le 235458217/835523196 \\approx 0.281809 < 141/500$ and $c_9 \\le 739995707/2224539591 \\approx 0.332651 < 1/3$. Third, we prove an all-large-degree 3-critical-point bound $c_n^{(3\\text{-crit})} < 2667/10000$ for all $n \\ge 2{,}397{,}560$ ($\\limsup \\le 31971/119878 \\approx 0.266696$). Fourth, an exact 18-point rational dual measure certifies the matching single-arc Rouché-balayage barrier $c_{\\mathrm{bal}} \\ge 5977559/25977559 \\approx 0.230105 > 23/100$, trapping its optimum inside an interval of width $< 0.000875$.",
@@ -8215,7 +8278,7 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "LaTeX sources and verification suite",
-        "url": "https://zenodo.org/records/25094553/files/sendov-critical-gap-world-record-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25602088/files/sendov-critical-gap-world-record-sources.tar.gz?download=1"
       },
       {
         "label": "Lean 4 verification",
@@ -8227,7 +8290,7 @@ const papers: ResearchPaper[] = [
       },
       {
         "label": "Record metadata (JSON)",
-        "url": "https://zenodo.org/records/25094553/files/metadata.json?download=1"
+        "url": "https://zenodo.org/records/25602088/files/metadata.json?download=1"
       }
     ]
   },
@@ -8308,10 +8371,10 @@ const papers: ResearchPaper[] = [
     "slug": "rota-basis-explicit-packing",
     "title": "Explicit All-Rank Packing Bounds for Rota's Basis Conjecture via Exponential-Potential Konig-Bucket Transfer",
     "date": "2026-12-11",
-    "published_at": "2026-12-11T13:43:58.120107Z",
-    "edition": "1.0",
-    "doi": "10.5281/zenodo.25092467",
-    "pdfUrl": "https://zenodo.org/records/25092467/files/rota-basis-explicit-packing.pdf?download=1",
+    "published_at": "2026-12-24T13:09:58.457462Z",
+    "edition": "2.0",
+    "doi": "10.5281/zenodo.25602221",
+    "pdfUrl": "https://zenodo.org/records/25602221/files/rota-basis-explicit-packing.pdf?download=1",
     "summary": "Exponential-Potential Konig-Bucket Transfer establishes explicit zero-threshold all-rank packing bounds for Rota's basis conjecture, including ceil(n/4), floor(n/3) - 1, and n/2 - (2/3) n^{3/4} (ln n)^{1/4} for every rank n >= 2.",
     "short_description": "Exponential-Potential Konig-Bucket Transfer proves explicit zero-threshold all-rank packing bounds approaching n/2 for Rota's basis conjecture across every matroid rank.",
     "theorem": "Let $\\mathcal{B} = (B_1, \\dots, B_n)$ be any $n$-tuple of bases in a rank-$n$ matroid $M$, and let $t(\\mathcal{B})$ denote the maximum number of pairwise disjoint transversal bases packable in $\\mathcal{B}$. Via a single-shot lexicographic maximization of volume and an exponential deficit potential coupled to König's edge-colouring theorem and a sharpened discrete exchange cascade, we prove unconditionally for all finite ranks with zero asymptotic thresholds: $t(\\mathcal{B}) \\ge \\lceil n/4 \\rceil$ and $t(\\mathcal{B}) \\ge \\lfloor n/3 \\rfloor - 1$ for every $n \\ge 1$, $t(\\mathcal{B}) \\ge \\frac{n}{2} - \\frac{2}{3} n^{3/4} (\\ln n)^{1/4}$ for every $n \\ge 2$, and the sharp two-term refinement $t(\\mathcal{B}) \\ge \\frac{n}{2} - (2/27)^{1/4} n^{3/4} (\\ln n)^{1/4} - n^{3/4} (\\ln n)^{-3/4}$ for every $n \\ge 1800$ (holding for all $n \\ge 2$ with second-order constant $11/10$). We also prove an exact discrete geometric-bucket bound (yielding $4{,}141$ at $n = 10^4$, $44{,}731$ at $n = 10^5$, and $468{,}540$ at $n = 10^6$) and certify sharp half-rank and rank-$5$ obstructions.",
@@ -8361,11 +8424,11 @@ const papers: ResearchPaper[] = [
     "files": [
       {
         "label": "LaTeX sources and verification suite",
-        "url": "https://zenodo.org/records/25092467/files/rota-basis-explicit-packing-sources.tar.gz?download=1"
+        "url": "https://zenodo.org/records/25602221/files/rota-basis-explicit-packing-sources.tar.gz?download=1"
       },
       {
         "label": "Record metadata (JSON)",
-        "url": "https://zenodo.org/records/25092467/files/metadata.json?download=1"
+        "url": "https://zenodo.org/records/25602221/files/metadata.json?download=1"
       }
     ]
   },
