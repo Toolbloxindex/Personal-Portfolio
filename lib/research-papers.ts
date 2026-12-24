@@ -10776,13 +10776,17 @@ const papers: ResearchPaper[] = [
     "importance_reason": "Proves the unweighted equality of Gog and Magog pentagon counts for every parameter triple in Gangl's Conjecture 6.6.",
     "scope": "full",
     "status_before": "conjecture",
-    "remainsOpen": "Theorem 1 proves the unweighted equality in Gangl's Conjecture 6.6 over its entire stated domain. The stronger joint-statistic conjecture recorded by Fischer remains open here.",
+    "remainsOpen": "Theorem 1 proves the unweighted equality in Gangl's Conjecture 6.6 over its entire stated domain. Independently, Moritz Gangl posted a proof of the same unweighted conjecture in arXiv:2612.28892 (17 December 2026), citing this preprint and Lean 4 formalization in his section on independent work; this preprint remains archived on Zenodo and GitHub without separate journal submission. The stronger joint-statistic conjecture recorded by Fischer remains open here.",
     "proofSource": "PROOF.md",
     "keywords": "Gog pentagons, Magog pentagons, alternating sign matrices, alternating sign triangles, constant terms, enumerative combinatorics",
     "references": [
       {
         "label": "Moritz Gangl (2025), Definitions 2.6 and 6.5 and Conjecture 6.6, p. 24",
         "url": "https://arxiv.org/pdf/2309.15043v2#page=24"
+      },
+      {
+        "label": "Moritz Gangl (17 December 2026), ASMs and ASTs with prescribed zero boundaries (arXiv:2612.28892; independent proof of Conjecture 6.6)",
+        "url": "https://arxiv.org/abs/2612.28892"
       },
       {
         "label": "Ilse Fischer (2019), §8, pp. 20–21 of the preprint",
