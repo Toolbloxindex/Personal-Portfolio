@@ -143,7 +143,7 @@ export const projects: Project[] = [
     },
     role: "Independent STEM research",
     summary:
-      "An autonomous multi-agent STEM lab at TU Delft: 857 results, 68 Major Breakthroughs, 742k lines of Lean 4, open-sourced as OpenStriker.",
+      "An independent autonomous multi-agent STEM lab: 857 results, 68 Major Breakthroughs, 742k lines of Lean 4, open-sourced as OpenStriker.",
     primaryLink: { label: "Agentic Research", href: "/research" },
     stack: ["Python", "Lean 4", "C / C++", "LaTeX (amsart)", "Bash / systemd", "Zenodo API"],
     skills: [
@@ -177,7 +177,7 @@ export const projects: Project[] = [
       {
         heading: "How it started",
         paragraphs: [
-          "I started down this rabbit hole after seeing OpenAI's work applying frontier models to problems around Navier-Stokes and the Riemann hypothesis. Seeing AI actually make traction on serious open math made me want to test how far I could push a multi-agent research setup of my own at TU Delft.",
+          "I started down this rabbit hole after seeing OpenAI's work applying frontier models to problems around Navier-Stokes and the Riemann hypothesis. Seeing AI actually make traction on serious open math made me want to test how far I could push a multi-agent research setup of my own.",
           "It stopped being a small sidequest pretty quickly. Once you run agents on hard math and science, you realize the hard part isn't getting a model to write a proof. Models will happily produce a confident, convincing proof that is completely wrong. The real engineering problem is building a system that actually catches mistakes before they go out, instead of letting an agent talk itself into believing its own work.",
         ],
       },
@@ -233,13 +233,13 @@ export const projects: Project[] = [
             height: 1080,
           },
           {
-            src: "/images/OpenStriker/verification-pipeline.png",
+            src: "/images/OpenStriker/pipeline-16x9.png",
             caption: "Four independent verification barriers from problem scouting to blocking release gates",
             width: 2560,
             height: 1440,
           },
           {
-            src: "/images/OpenStriker/crises-to-gates.png",
+            src: "/images/OpenStriker/crises-to-gates-16x9.png",
             caption: "Five real production failures and the exit-code-blocking OpenStriker gate each one created",
             width: 2560,
             height: 1440,
@@ -250,37 +250,31 @@ export const projects: Project[] = [
         label: "29-Day Empirical Audit",
         images: [
           {
-            src: "/images/OpenStriker/lead-eras-timeline.png",
+            src: "/images/OpenStriker/lead-eras-16x9.png",
             caption: "Three lab leads and four restructures vs. daily publications and cumulative Majors (0 -> 68)",
             width: 2560,
             height: 1440,
           },
           {
-            src: "/images/OpenStriker/quality-evolution.png",
+            src: "/images/OpenStriker/quality-evolution-16x9.png",
             caption: "How each harness upgrade shifted output quality: Notes 97.9% -> 0.0%, Majors 0.0% -> 91.7%",
             width: 2560,
             height: 1440,
           },
           {
-            src: "/images/OpenStriker/source-and-domain-impact.png",
+            src: "/images/OpenStriker/source-domain-16x9.png",
             caption: "Source inversion (Open Literature 97.1% vs MathOverflow 0.0%) and 3.7x non-math STEM leverage",
             width: 2560,
             height: 1440,
           },
           {
-            src: "/images/OpenStriker/effort-and-lean-scale.png",
+            src: "/images/OpenStriker/effort-lean-16x9.png",
             caption: "Blinded 2.3x compute efficiency bakeoff and top 10 pure-kernel Lean 4 projects (742k LOC, 0 sorry)",
             width: 2560,
             height: 1440,
           },
           {
-            src: "/images/OpenStriker/erdos36-bug-catch.png",
-            caption: "Real pre-publication catch on Erdos Problem #36 (verify.py:143 missing * BASE) and clean-room rebuild",
-            width: 2560,
-            height: 1440,
-          },
-          {
-            src: "/images/OpenStriker/verification-and-outreach.png",
+            src: "/images/OpenStriker/kills-outreach-16x9.png",
             caption: "Adversarial review verdicts, 12+ honest moonshot kills, and anonymized external scientist outcomes",
             width: 2560,
             height: 1440,
