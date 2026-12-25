@@ -134,7 +134,7 @@ export const projects: Project[] = [
     slug: "solved-problems",
     title: "Agentic STEM Research",
     year: "2026",
-    icon: { src: "/images/OpenStriker/logo.png", alt: "OpenStriker logo", large: true },
+    icon: { src: "/images/OpenStriker/logo-v2.png", alt: "OpenStriker logo", large: true },
     socialImage: {
       src: "/images/OpenStriker/cover-v4.png",
       width: 2560,
@@ -155,6 +155,7 @@ export const projects: Project[] = [
       "Scientific Writing & Publishing",
     ],
     links: [
+      { label: "Research catalog (/research)", href: "/research", external: false },
       { label: "OpenStriker harness (MIT)", href: "https://github.com/Toolbloxindex/OpenStriker", external: true },
       {
         label: "December 2026 empirical data report",
