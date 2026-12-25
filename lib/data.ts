@@ -241,8 +241,8 @@ export const projects: Project[] = [
             height: 1440,
           },
           {
-            src: "/images/OpenStriker/lab-architecture-v5.png",
-            caption: "How the lab architecture evolved in 29 days: from v1 through five restructures to v6 (OpenStriker)",
+            src: "/images/OpenStriker/lab-architecture-v6.png",
+            caption: "How the lab architecture evolved: from v1 through five restructures to v6 (OpenStriker)",
             width: 2560,
             height: 1440,
           },
@@ -252,14 +252,14 @@ export const projects: Project[] = [
         label: "29-Day Empirical Audit",
         images: [
           {
-            src: "/images/OpenStriker/attempts-cvr-v5.png",
-            caption: "Fewer problems, far more breakthroughs: Major Breakthrough conversion rate across v1 to v5 (0% -> 44.4% while cutting attempts 22x from v2 to v5)",
+            src: "/images/OpenStriker/attempts-cvr-v6.png",
+            caption: "Problems attempted and published across lab versions v1 to v5 (conversion rose from 10.7% in v2 to 78.2% in v5)",
             width: 2560,
             height: 1440,
           },
           {
-            src: "/images/OpenStriker/quality-evolution-v3.png",
-            caption: "How each harness upgrade shifted output quality: Notes 97.9% -> 0.0%, Majors 0.0% -> 91.7%",
+            src: "/images/OpenStriker/quality-evolution-v4.png",
+            caption: "How output quality evolved across lab versions v1 to v5 (from 100% Notes in v2 to 57% Major and 43% Flagship in v5)",
             width: 2560,
             height: 1440,
           },
