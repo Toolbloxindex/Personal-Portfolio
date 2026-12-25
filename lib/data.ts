@@ -233,13 +233,19 @@ export const projects: Project[] = [
             height: 1080,
           },
           {
-            src: "/images/OpenStriker/pipeline-16x9.png",
+            src: "/images/OpenStriker/agent-mesh-v2.png",
+            caption: "Two-Lead isolation and cross-family verification mesh separating discovery from adversarial audits",
+            width: 2560,
+            height: 1440,
+          },
+          {
+            src: "/images/OpenStriker/pipeline-v2.png",
             caption: "Four independent verification barriers from problem scouting to blocking release gates",
             width: 2560,
             height: 1440,
           },
           {
-            src: "/images/OpenStriker/crises-to-gates-16x9.png",
+            src: "/images/OpenStriker/crises-to-gates-v2.png",
             caption: "Five real production failures and the exit-code-blocking OpenStriker gate each one created",
             width: 2560,
             height: 1440,
@@ -250,31 +256,31 @@ export const projects: Project[] = [
         label: "29-Day Empirical Audit",
         images: [
           {
-            src: "/images/OpenStriker/lead-eras-16x9.png",
+            src: "/images/OpenStriker/lead-eras-v2.png",
             caption: "Three lab leads and four restructures vs. daily publications and cumulative Majors (0 -> 68)",
             width: 2560,
             height: 1440,
           },
           {
-            src: "/images/OpenStriker/quality-evolution-16x9.png",
+            src: "/images/OpenStriker/quality-evolution-v2.png",
             caption: "How each harness upgrade shifted output quality: Notes 97.9% -> 0.0%, Majors 0.0% -> 91.7%",
             width: 2560,
             height: 1440,
           },
           {
-            src: "/images/OpenStriker/source-domain-16x9.png",
+            src: "/images/OpenStriker/source-domain-v2.png",
             caption: "Source inversion (Open Literature 97.1% vs MathOverflow 0.0%) and 3.7x non-math STEM leverage",
             width: 2560,
             height: 1440,
           },
           {
-            src: "/images/OpenStriker/effort-lean-16x9.png",
-            caption: "Blinded 2.3x compute efficiency bakeoff and top 10 pure-kernel Lean 4 projects (742k LOC, 0 sorry)",
+            src: "/images/OpenStriker/verification-lean-v2.png",
+            caption: "1.56M lines of verification code across 362 directories, zooming into the top 10 pure-kernel Lean 4 proofs",
             width: 2560,
             height: 1440,
           },
           {
-            src: "/images/OpenStriker/kills-outreach-16x9.png",
+            src: "/images/OpenStriker/kills-outreach-v2.png",
             caption: "Adversarial review verdicts, 12+ honest moonshot kills, and anonymized external scientist outcomes",
             width: 2560,
             height: 1440,
@@ -285,7 +291,7 @@ export const projects: Project[] = [
         label: "Lab Architecture Genealogy (v1 to v6)",
         images: [
           {
-            src: "/images/OpenStriker/lab-evolution.png",
+            src: "/images/OpenStriker/lab-evolution-v2.png",
             caption: "Six architectures in 29 days: GPT-6.2 Astra -> Claude Opus 5.5 -> Gemini 4 Neon -> OpenStriker",
             width: 2690,
             height: 3991,

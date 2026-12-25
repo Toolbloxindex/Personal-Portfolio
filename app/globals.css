@@ -1676,9 +1676,14 @@ textarea {
     align-items: center;
   }
 
+  .project-head .page-title {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
   .project-head-icon {
     order: 0;
-    flex-basis: auto;
+    flex: 0 0 auto;
     margin-inline-start: auto;
     margin-bottom: 0;
   }
