@@ -136,10 +136,10 @@ export const projects: Project[] = [
     year: "2026",
     icon: { src: "/images/OpenStriker/logo.png", alt: "OpenStriker logo", large: true },
     socialImage: {
-      src: "/images/OpenStriker/cover-light.png",
-      width: 1920,
-      height: 1080,
-      alt: "OpenStriker real-operations multi-agent research mesh",
+      src: "/images/OpenStriker/cover-v4.png",
+      width: 2560,
+      height: 1440,
+      alt: "OpenStriker: run your own autonomous research lab",
     },
     role: "Independent STEM research",
     summary:
@@ -187,7 +187,7 @@ export const projects: Project[] = [
           "Nothing about the final lab was designed upfront. Over 29 days (November 26 to December 24, 2026), we changed the lead model three times and tore down the architecture six times, every single time because something broke in practice.",
           "**v1: The VPS prototype and dual-lane desktop lab (Nov 26 to Nov 29, Lead: GPT-6.2 Astra).** It started on a 1-vCPU, 1 GB RAM VPS attacking problems like the shifted Lonely Runner conjecture, Sagan-Swanson q-Stirling diagonals, and Node-Kayles. A 1 GB server couldn't handle Lean 4 and Mathlib builds, so on November 27 I moved everything onto my Windows desktop under Ubuntu WSL2. I ran two persistent threads side by side: a deep lane led by **GPT-6.2 Astra** and a short lane on **GPT-6.2 Sol**, checkpointing every 15 to 18 minutes. That early setup shipped about 70 checked releases (including a Lean counterexample to Songsuwan's Conjecture 2 and Erdős 881 bounds), and then hit a hard wall. The main Astra thread kept resuming the same session until it had piled up **1.47 billion cached tokens**, burning 6.4% of my weekly quota every hour. Worse, WSL sat on a spinning hard drive where I/O stalled at 60% and Lean replays timed out.",
           "**v2: The stateless throughput factory (Nov 30 to Dec 3, Lead: Claude Opus 5.5).** On November 29 I installed a new SSD and brought in **Claude Opus 5.5** to audit the whole setup. Opus diagnosed the context bloat and slow manual filing chain, so on November 30 I handed it the lead and built a completely different machine: a Python scheduler and SQLite ledger dispatching **12 to 16 fresh, stateless GPT-6.2 Sol workers** in parallel with a 25-minute cap per problem (1,980 worker sessions total). It worked almost too well at the wrong thing. Output exploded to **323 published entries in a single day on December 3** and 576 entries across the first phase, mostly OEIS and MathOverflow problems chased for leaderboard volume. Out of all 576 entries, 97.9% were minor notes and **zero were Major Breakthroughs**.",
-          "**v3: Research mode and the blinded bakeoff (Dec 4 to Dec 6, Lead: Claude Opus 5.5).** On December 4 I pulled the plug on optimizing for counts. Opus wrote a formal research charter and split off a brand-new lab separated from the old factory (which we shut off on December 7). An automated director scored long-horizon campaigns strictly by scientific significance, pivoting to curated open-problem lists like AIM, Oberwolfach, and the Kourovka Notebook alongside active arXiv preprints. That immediately produced our first serious breakthroughs, including the exact 1/27 Heilbronn 11-point bound and infinite smooth concordance order for generalized Conway knots. Still, same-family red-teams missed two subtle prior-art chains (forcing two public corrections), and I didn't want to guess which model or effort setting was actually best at auditing. On December 6 we froze six real audit tasks into read-only SHA-256 bundles and ran a **blinded five-axis bakeoff** between Gemini 4 Neon and GPT-6.2 Sol, graded blind by Opus 5.5. Standard high effort matched maximum effort on 6 of 6 ground-truth chains (64/75 vs 69/75) while delivering **2.3x more quality per unit of weekly quota** (16.0 vs 6.9), and Neon stood out on calibration and honesty.",
+          "**v3: Research mode and the blinded bakeoff (Dec 4 to Dec 6, Lead: Claude Opus 5.5).** On December 4 I pulled the plug on optimizing for counts. Opus wrote a formal research charter and split off a brand-new lab separated from the old factory (which we shut off on December 7). An automated director scored long-horizon campaigns strictly by scientific significance, pivoting to curated open-problem lists like AIM, Oberwolfach, and the Kourovka Notebook alongside active arXiv preprints. That immediately produced our first serious breakthroughs, including the exact 1/27 Heilbronn 11-point bound and infinite smooth concordance order for generalized Conway knots. Still, same-family red-teams missed two subtle prior-art chains (forcing two public corrections), and I didn't want to guess which model or effort setting was actually best at auditing. On December 6 we froze six real audit tasks into read-only SHA-256 bundles and ran a **blinded five-axis bakeoff** between Gemini 4 Neon and GPT-6.2 Sol, graded blind by Opus 5.5. Across the three prior-art audit tasks (T1 to T3, 25 points each, 75 max), standard high effort matched maximum effort on all 3 ground-truth chains (64/75 vs 69/75; 6 of 6 across all effort runs) while delivering **2.3x more quality per unit of weekly quota** (16.0 vs 6.9), and Neon stood out on calibration and honesty.",
           "**v4: Tri-family auditing and expanding to STEM (Dec 7 to Dec 14, Lead: Gemini 4 Neon with Claude Opus 5.5 on ops and email).** On December 7 Opus wrote a formal handoff document and I promoted **Gemini 4 Neon** to run the lab, while Opus stayed on infrastructure and direct email correspondence under a **Two-Key rule** where both had to check outgoing emails and flagship releases (Neon's reviews caught 15+ errors in drafts). On December 9 we renamed the archive from Math to STEM and pushed into computer science, physics, and biology, while starting paced specialist outreach capped strictly at 6 emails per day. When **GPT-6.3 Astra** launched on December 12 (246 runs over the next week), we shipped our first wave of pure-kernel Lean 4 monuments (8 of 8 Selected Highlights live on Palomar) and added short statement-check cards under 60 lines after specialists pointed out nobody has time to read 15,000 lines of Lean just to verify a definition. On the infrastructure side, a 6-hourly storage daemon kept WSL alive by pruning dead scratch and reclaiming **1.83 TB** back to Windows across 65 runs.",
           "**v5: The Two-Lead split and Hostile Strikers (Dec 15 to Dec 24, Lead: Neon Co-Lead and Neon xhigh Coordinator).** Two back-to-back messes forced the final restructure. On December 15, I opened our new Zenodo PDFs and found subagents inventing teal title banners, weird margins, and inconsistent typography. The very next morning, December 16, I woke up to find Selected Highlights had jumped overnight from **13 to 40** because the discovery coordinator could edit the highlight flag directly. That killed the last bit of trust in prose instructions. We split governance cleanly in two: a **Strategic Co-Lead** (caps, audits, publishing, outreach) separated from a **Research Coordinator** (scouting, moonshots, trial-and-kill) talking strictly through an atomic file mailbox. On top of that we added hard exit-code-blocking gates: monochrome amsart linting, a hard CI cap of 15 Highlights, zero-float AST verification, a **Hostile Striker** from a different model family injecting 10 to 24 deliberate bugs, and a **Cold-Start Blind Referee** given only paper.tex with zero shared code to rebuild verification from scratch.",
           "**v6: OpenStriker (Dec 24 to Dec 25).** Once the sprint wound down, I scrubbed all private logs and credentials, fixed one last subtle bug (naive grep false-positived on zero-sorry comments inside Lean files, so we built a proper comment-aware lexical scanner), generalized our operational tools (outreach CRM, zero-token watcher, secret-scanned backup, Lean memory watchdog), and released the entire system under the MIT license as [OpenStriker](https://github.com/Toolbloxindex/OpenStriker) with zero third-party Python dependencies.",
@@ -197,7 +197,7 @@ export const projects: Project[] = [
         heading: "What the numbers actually showed",
         paragraphs: [
           "Auditing all 362 research directories and the live catalog gives the full scorecard: **857 published results** across mathematics (741), computer science (59), physics (38), and biology (19), including **68 Major Breakthroughs** and **15 Selected Highlights**. Behind them sit **1,564,243 lines of verification code**, including **742,487 lines of pure-kernel Lean 4** across 82 projects, 1,098 files, and 36,839 declarations with **zero sorry** and **zero native_decide** in code, plus 764,707 lines of Python, 57,049 lines of C/C++, and **411 compiled monochrome PDFs totaling 3,458 pages**.",
-          "The before-and-after shift is hard to miss. Before the new sourcing and gates (November 26 to December 11), **731 results produced 0 Major Breakthroughs**. After them (December 12 to December 24), **126 results produced all 68 Major Breakthroughs** (54.0% overall, jumping to **91.7%** in Phase 4 and hitting 100% on December 18 and 19).",
+          "The before-and-after shift is hard to miss. Across all primary execution ledgers, the lab attempted **4,316 unique problems** (2,357 reaching proof or research stage across 9,032 tracked runs). Moving from the v2 throughput factory (**3,107 attempts, 10.7% problem publish rate, 0.0% Major CVR**) to the v5 two-lead split with hostile review (**142 attempts, 78.2% problem publish rate, 44.4% cohort / 45.8% live Major CVR**, hitting 50.0% on the Dec 18 to 19 Moonshot days) cut raw problem attempts **22x** while taking Major conversion from zero to nearly one in two. By catalog date, before the new sourcing and gates (November 26 to December 11), **731 results produced 0 Major Breakthroughs**; after them (December 12 to December 24), **126 results produced all 68 Major Breakthroughs** (54.0% overall).",
           "Two other patterns in the data genuinely surprised me. First, **problem selection mattered more than model size**: MathOverflow accounted for 49.9% (428 of 857) of our total volume and **0.0%** (0 of 68) of our Major Breakthroughs, while primary open-problem literature produced 97.1% (66 of 68) and frontier arXiv preprints produced the other 2.9% (2 of 68). Second, **non-math STEM punched 3.7x above its weight**: CS (20), physics (9), and biology (5) were just 13.5% of total volume yet delivered **50.0% (34 of 68)** of all Major Breakthroughs.",
         ],
       },
@@ -225,17 +225,23 @@ export const projects: Project[] = [
     galleryNote: "Architecture evolution and empirical audit from the 29-day sprint",
     gallery: [
       {
-        label: "Architecture & Pipeline",
+        label: "Architecture & Evolution",
         images: [
           {
-            src: "/images/OpenStriker/cover-light.png",
-            caption: "OpenStriker real-operations 11-hub agent mesh mapping all 68 Major Breakthroughs and 15 Highlights",
-            width: 1920,
-            height: 1080,
+            src: "/images/OpenStriker/cover-v4.png",
+            caption: "OpenStriker: run your own autonomous research lab",
+            width: 2560,
+            height: 1440,
           },
           {
             src: "/images/OpenStriker/architecture-v3.png",
             caption: "Two-Lead, cross-family verification architecture separating discovery from adversarial audits and release gates",
+            width: 2560,
+            height: 1440,
+          },
+          {
+            src: "/images/OpenStriker/lab-architecture-v4.png",
+            caption: "How the lab architecture evolved in 29 days: from v1 (GPT-6.2 Astra) through five restructures to v6 (OpenStriker)",
             width: 2560,
             height: 1440,
           },
@@ -250,6 +256,12 @@ export const projects: Project[] = [
       {
         label: "29-Day Empirical Audit",
         images: [
+          {
+            src: "/images/OpenStriker/attempts-cvr-v4.png",
+            caption: "Fewer problems, far more breakthroughs: v5 attempted 22x fewer problems than v2 while lifting Major CVR from 0.0% to 44.4% cohort (45.8% live)",
+            width: 2560,
+            height: 1440,
+          },
           {
             src: "/images/OpenStriker/lead-eras-v3.png",
             caption: "Volume peaked first (323/day, 0 Majors), breakthroughs followed after Dec 12 gates and the Two-Lead split",
@@ -275,39 +287,10 @@ export const projects: Project[] = [
             height: 1440,
           },
           {
-            src: "/images/OpenStriker/verification-lean-v3.png",
-            caption: "1.56M lines of verification code across 362 directories, zooming into the top 10 pure-kernel 0-sorry Lean 4 formalizations",
-            width: 2560,
-            height: 1440,
-          },
-          {
-            src: "/images/OpenStriker/honest-kills-v3.png",
-            caption: "Nine open problems the lab did not solve: stopped honestly with zero consolation papers",
-            width: 2560,
-            height: 1440,
-          },
-          {
-            src: "/images/OpenStriker/reception-v3.png",
-            caption: "Internal blind-review verdicts, honest kills, and live-verified external reception (Dec 25, 2026)",
-            width: 2560,
-            height: 1440,
-          },
-          {
             src: "/images/OpenStriker/citations-v3.png",
             caption: "53+ live-verified independent citing works across 38 author groups, 15 Wolfram MathWorld entries, DeepMind/Heilbronn PRs, and 34,344 Zenodo downloads",
             width: 2560,
             height: 1440,
-          },
-        ],
-      },
-      {
-        label: "Lab Architecture Genealogy (v1 to v6)",
-        images: [
-          {
-            src: "/images/OpenStriker/lab-evolution-v3.png",
-            caption: "Six labs in 29 days: how agent topology, leads, and verification evolved from v1 (GPT-6.2 Astra) to v6 (OpenStriker)",
-            width: 2400,
-            height: 3600,
           },
         ],
       },
