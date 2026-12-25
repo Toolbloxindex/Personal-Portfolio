@@ -276,8 +276,8 @@ export const projects: Project[] = [
             height: 1440,
           },
           {
-            src: "/images/OpenStriker/citations-v3.png",
-            caption: "53+ live-verified independent citing works across 38 author groups, 15 Wolfram MathWorld entries, DeepMind/Heilbronn PRs, and 34,344 Zenodo downloads",
+            src: "/images/OpenStriker/citations-v4.png",
+            caption: "How others cite and reuse the work: 53 independent citing works, 15 Wolfram MathWorld entries, and 3 merged PRs in DeepMind formal-conjectures and the Heilbronn site",
             width: 2560,
             height: 1440,
           },
