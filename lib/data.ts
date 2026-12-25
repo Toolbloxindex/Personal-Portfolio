@@ -240,8 +240,8 @@ export const projects: Project[] = [
             height: 1440,
           },
           {
-            src: "/images/OpenStriker/lab-architecture-v4.png",
-            caption: "How the lab architecture evolved in 29 days: from v1 (GPT-6.2 Astra) through five restructures to v6 (OpenStriker)",
+            src: "/images/OpenStriker/lab-architecture-v5.png",
+            caption: "How the lab architecture evolved in 29 days: from v1 through five restructures to v6 (OpenStriker)",
             width: 2560,
             height: 1440,
           },
