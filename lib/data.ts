@@ -245,12 +245,6 @@ export const projects: Project[] = [
             width: 2560,
             height: 1440,
           },
-          {
-            src: "/images/OpenStriker/crises-to-gates-v3.png",
-            caption: "Five production failures and the exit-code-blocking OpenStriker gates they created",
-            width: 2560,
-            height: 1440,
-          },
         ],
       },
       {
@@ -263,20 +257,14 @@ export const projects: Project[] = [
             height: 1440,
           },
           {
-            src: "/images/OpenStriker/lead-eras-v3.png",
-            caption: "Volume peaked first (323/day, 0 Majors), breakthroughs followed after Dec 12 gates and the Two-Lead split",
-            width: 2560,
-            height: 1440,
-          },
-          {
             src: "/images/OpenStriker/quality-evolution-v3.png",
             caption: "How each harness upgrade shifted output quality: Notes 97.9% -> 0.0%, Majors 0.0% -> 91.7%",
             width: 2560,
             height: 1440,
           },
           {
-            src: "/images/OpenStriker/source-dots-v3.png",
-            caption: "All 857 published results grouped by problem source: MathOverflow 0/428 Majors vs Open Literature 66/283",
+            src: "/images/OpenStriker/source-dots-v4.png",
+            caption: "Research problem sources: all 857 published results grouped by source (MathOverflow 0/428 Majors vs Open Literature 66/283)",
             width: 2560,
             height: 1440,
           },
