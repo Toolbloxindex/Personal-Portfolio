@@ -134,32 +134,163 @@ export const projects: Project[] = [
     slug: "solved-problems",
     title: "Agentic STEM Research",
     year: "2026",
+    icon: { src: "/images/OpenStriker/logo.png", alt: "OpenStriker Folded OS logo", large: true },
+    socialImage: {
+      src: "/images/OpenStriker/cover-dark.png",
+      width: 1920,
+      height: 1080,
+      alt: "OpenStriker real-operations multi-agent research mesh",
+    },
     role: "Independent STEM research",
-    summary: "I’m building an autonomous research lab to explore how AI agents can tackle open conjectures across mathematics, physics, biology, and computer science.",
+    summary:
+      "What started as a sidequest on a tiny 1-vCPU server turned into a 29-day autonomous STEM research lab at TU Delft. Across three AI leads and six full restructures, the lab produced 857 published results, 68 Major Breakthroughs, 742,487 lines of pure-kernel Lean 4 (0 sorry), a joint arXiv paper, and 5 active journal submissions, before I open-sourced the full harness as OpenStriker (MIT).",
     primaryLink: { label: "Agentic Research", href: "/research" },
-    stack: ["Python", "Lean"],
+    stack: ["Python", "Lean 4", "C / C++", "LaTeX (amsart)", "Bash / systemd", "Zenodo API"],
+    skills: [
+      "Multi-Agent Systems",
+      "Formal Verification (Lean 4)",
+      "Adversarial Auditing",
+      "Exact Symbolic Computation",
+      "Research Engineering",
+      "Scientific Writing & Publishing",
+    ],
     links: [
+      { label: "OpenStriker harness (MIT)", href: "https://github.com/Toolbloxindex/OpenStriker", external: true },
+      {
+        label: "December 2026 empirical data report",
+        href: "https://github.com/Toolbloxindex/OpenStriker/blob/main/REPORT.md",
+        external: true,
+      },
       { label: "Source and verification code", href: "https://github.com/Toolbloxindex/solved-problems", external: true },
       { label: "Selected papers on Zenodo", href: "https://zenodo.org/communities/tomas-correia-research", external: true },
+      { label: "Palomar Registry entries (44)", href: "https://palomar-registry.org/?q=Correia", external: true },
+      { label: "Joint arXiv preprint (2612.27195)", href: "https://arxiv.org/abs/2612.27195", external: true },
     ],
+    software: {
+      repoUrl: "https://github.com/Toolbloxindex/OpenStriker",
+      licenseUrl: "https://github.com/Toolbloxindex/OpenStriker/blob/main/LICENSE",
+      programmingLanguage: ["Python", "Lean 4", "Bash"],
+      operatingSystem: "Linux, macOS",
+      applicationCategory: "DeveloperApplication",
+    },
     body: [
       {
         heading: "How it started",
         paragraphs: [
-          "I decided to go on a sidequest after seeing the work of [@1337isnot1337](https://github.com/1337isnot1337/solved-conjectures). I wanted to understand how people outside professional mathematics were using AI to prove and disprove major conjectures, so I dug into how they worked and which models performed best on math at the time.",
+          "I started down this rabbit hole after seeing OpenAI's work applying frontier models to problems around Navier-Stokes and the Riemann hypothesis. Seeing AI actually make traction on serious open math made me want to test how far I could push a multi-agent research setup of my own at TU Delft.",
+          "It stopped being a small sidequest pretty quickly. Once you run agents on hard math and science, you realize the hard part isn't getting a model to write a proof. Models will happily produce a confident, convincing proof that is completely wrong. The real engineering problem is building a system that actually catches mistakes before they go out, instead of letting an agent talk itself into believing its own work.",
         ],
       },
       {
-        heading: "Building the lab",
+        heading: "Six versions of the lab in 29 days",
         paragraphs: [
-          "I took a leap and decided to build my own autonomous research lab, starting with a custom multi-agent harness and expanding across mathematics, mathematical physics, mathematical biology, and theoretical computer science. I’m refining the workflow to get better results while keeping model usage in check. That means deciding which problems to pursue, how much time to spend on each one, which model to use, how many agents to assign, and how those agents should collaborate and log their work.",
-          "It’s far more intricate than I imagined. The project is still in progress, and I’ll share updates as it develops.",
+          "Nothing about the final lab was designed upfront. Over 29 days (November 26 to December 24, 2026), we changed the lead model three times and tore down the architecture six times, every single time because something broke in practice.",
+          "**v1: The VPS prototype and dual-lane desktop lab (Nov 26 to Nov 29, Lead: GPT-6.2 Astra).** It started on a 1-vCPU, 1 GB RAM VPS attacking problems like the shifted Lonely Runner conjecture, Sagan-Swanson q-Stirling diagonals, and Node-Kayles. A 1 GB server couldn't handle Lean 4 and Mathlib builds, so on November 27 I moved everything onto my Windows desktop under Ubuntu WSL2. I ran two persistent threads side by side: a deep lane led by **GPT-6.2 Astra** and a short lane on **GPT-6.2 Sol**, checkpointing every 15 to 18 minutes. That early setup shipped about 70 checked releases (including a Lean counterexample to Songsuwan's Conjecture 2 and Erdős 881 bounds), and then hit a hard wall. The main Astra thread kept resuming the same session until it had piled up **1.47 billion cached tokens**, burning 6.4% of my weekly quota every hour. Worse, WSL sat on a spinning hard drive where I/O stalled at 60% and Lean replays timed out.",
+          "**v2: The stateless throughput factory (Nov 30 to Dec 3, Lead: Claude Opus 5.5).** On November 29 I installed a new SSD and brought in **Claude Opus 5.5** to audit the whole setup. Opus diagnosed the context bloat and slow manual filing chain, so on November 30 I handed it the lead and built a completely different machine: a Python scheduler and SQLite ledger dispatching **12 to 16 fresh, stateless GPT-6.2 Sol workers** in parallel with a 25-minute cap per problem (1,980 worker sessions total). It worked almost too well at the wrong thing. Output exploded to **323 published entries in a single day on December 3** and 576 entries across the first phase, mostly OEIS and MathOverflow problems chased for leaderboard volume. Out of all 576 entries, 97.9% were minor notes and **zero were Major Breakthroughs**.",
+          "**v3: Research mode and the blinded bakeoff (Dec 4 to Dec 6, Lead: Claude Opus 5.5).** On December 4 I pulled the plug on optimizing for counts. Opus wrote a formal research charter and split off a brand-new lab separated from the old factory (which we shut off on December 7). An automated director scored long-horizon campaigns strictly by scientific significance, pivoting to curated open-problem lists like AIM, Oberwolfach, and the Kourovka Notebook alongside active arXiv preprints. That immediately produced our first serious breakthroughs, including the exact 1/27 Heilbronn 11-point bound and infinite smooth concordance order for generalized Conway knots. Still, same-family red-teams missed two subtle prior-art chains (forcing two public corrections), and I didn't want to guess which model or effort setting was actually best at auditing. On December 6 we froze six real audit tasks into read-only SHA-256 bundles and ran a **blinded five-axis bakeoff** between Gemini 4 Neon and GPT-6.2 Sol, graded blind by Opus 5.5. Standard high effort matched maximum effort on 6 of 6 ground-truth chains (64/75 vs 69/75) while delivering **2.3x more quality per unit of weekly quota** (16.0 vs 6.9), and Neon stood out on calibration and honesty.",
+          "**v4: Tri-family auditing and expanding to STEM (Dec 7 to Dec 14, Lead: Gemini 4 Neon with Claude Opus 5.5 on ops and email).** On December 7 Opus wrote a formal handoff document and I promoted **Gemini 4 Neon** to run the lab, while Opus stayed on infrastructure and direct email correspondence under a **Two-Key rule** where both had to check outgoing emails and flagship releases (Neon's reviews caught 15+ errors in drafts). On December 9 we renamed the archive from Math to STEM and pushed into computer science, physics, and biology, while starting paced specialist outreach capped strictly at 6 emails per day. When **GPT-6.3 Astra** launched on December 12 (246 runs over the next week), we shipped our first wave of pure-kernel Lean 4 monuments (8 of 8 Selected Highlights live on Palomar) and added short statement-check cards under 60 lines after specialists pointed out nobody has time to read 15,000 lines of Lean just to verify a definition. On the infrastructure side, a 6-hourly storage daemon kept WSL alive by pruning dead scratch and reclaiming **1.83 TB** back to Windows across 65 runs.",
+          "**v5: The Two-Lead split and Hostile Strikers (Dec 15 to Dec 24, Lead: Neon Co-Lead and Neon xhigh Coordinator).** Two back-to-back messes forced the final restructure. On December 15, I opened our new Zenodo PDFs and found subagents inventing teal title banners, weird margins, and inconsistent typography. The very next morning, December 16, I woke up to find Selected Highlights had jumped overnight from **13 to 40** because the discovery coordinator could edit the highlight flag directly. That killed the last bit of trust in prose instructions. We split governance cleanly in two: a **Strategic Co-Lead** (caps, audits, publishing, outreach) separated from a **Research Coordinator** (scouting, moonshots, trial-and-kill) talking strictly through an atomic file mailbox. On top of that we added hard exit-code-blocking gates: monochrome amsart linting, a hard CI cap of 15 Highlights, zero-float AST verification, a **Hostile Striker** from a different model family injecting 10 to 24 deliberate bugs, and a **Cold-Start Blind Referee** given only paper.tex with zero shared code to rebuild verification from scratch.",
+          "**v6: OpenStriker (Dec 24 to Dec 25).** Once the sprint wound down, I scrubbed all private logs and credentials, fixed one last subtle bug (naive grep false-positived on zero-sorry comments inside Lean files, so we built a proper comment-aware lexical scanner), generalized our operational tools (outreach CRM, zero-token watcher, secret-scanned backup, Lean memory watchdog), and released the entire system under the MIT license as [OpenStriker](https://github.com/Toolbloxindex/OpenStriker) with zero third-party Python dependencies.",
         ],
       },
       {
-        heading: "Reading the research notes",
+        heading: "What the numbers actually showed",
         paragraphs: [
-          "Each note links the original problem, gives the mathematical argument, and includes code you can run. I record what was checked and whether earlier work or independent review is known.",
+          "Auditing all 362 research directories and the live catalog gives the full scorecard: **857 published results** across mathematics (741), computer science (59), physics (38), and biology (19), including **68 Major Breakthroughs** and **15 Selected Highlights**. Behind them sit **1,564,243 lines of verification code**, including **742,487 lines of pure-kernel Lean 4** across 82 projects, 1,098 files, and 36,839 declarations with **zero sorry** and **zero native_decide** in code, plus 764,707 lines of Python, 57,049 lines of C/C++, and **411 compiled monochrome PDFs totaling 3,458 pages**.",
+          "The before-and-after shift is hard to miss. Before the new sourcing and gates (November 26 to December 11), **698 results produced 0 Major Breakthroughs**. After them (December 12 to December 24), **159 results produced all 68 Major Breakthroughs** (42.8% overall, jumping to **91.7%** in Phase 4 and hitting 100% on December 18 and 19).",
+          "Two other patterns in the data genuinely surprised me. First, **problem selection mattered more than model size**: MathOverflow accounted for 49.9% (428 of 857) of our total volume and **0.0%** (0 of 68) of our Major Breakthroughs, while primary open-problem literature produced 97.1% (66 of 68) and frontier arXiv preprints produced the other 2.9% (2 of 68). Second, **non-math STEM punched 3.7x above its weight**: CS (20), physics (9), and biology (5) were just 13.5% of total volume yet delivered **50.0% (34 of 68)** of all Major Breakthroughs.",
+        ],
+      },
+      {
+        heading: "Real catches and honest kills",
+        paragraphs: [
+          "The only reason to believe a checking pipeline works is seeing it kill things you wanted to publish. On Erdős Problem #36, an exact zero-float script had already passed its own checks, yet still hid a scaling bug on line 143 of verify.py (a missing multiplication by BASE = 2^80). Our independent Hostile Striker caught it before upload; we patched it, ran a clean-room blind rebuild that passed 18/18 checks and rejected 10/10 injected mutations, and disclosed the catch openly in Zenodo 25424685.",
+          "Across 115 logged formal adversarial reviews, 106 passed and 9 were held back before publication (4 for prior art, 4 where no new universal record fell, and 1 where the improvement was too small). Beyond those holds, we self-withdrew 23 early Palomar entries during quality tightening and killed **12+ ambitious moonshots** cleanly with zero consolation papers, including Quantum AS = APPT (after 69,071 trials), Log-Rank, Erdős-Gyárfás, Ramsey bounds R(3,3,3,3) >= 52 and R(3,3,3,3,3) >= 163, Vizing's Conjecture, Metric UFLP, and Classic 1D Online Bin Packing.",
+        ],
+      },
+      {
+        heading: "Contact with working scientists",
+        paragraphs: [
+          "To find out whether any of this held up outside our own checks, I sent 64 paced, plain-text emails across 65 papers directly to domain specialists. That led to **2 active human co-authorships** (including [arXiv:2612.27195](https://arxiv.org/abs/2612.27195)), **2 independent citations** in external papers (including [arXiv:2612.28892](https://arxiv.org/abs/2612.28892)), **5 active peer-reviewed journal submissions** (with zero math objections so far), **44 permanent entries** in the [Palomar Registry](https://palomar-registry.org/?q=Correia), a math.OC arXiv endorsement, and 17+ real technical exchanges. The fastest green light came back in 25 minutes from MIT, and one of the most useful replies came from a specialist who sent back an explicit exponential lower-bound obstruction to an auxiliary section of our Erdős-Szekeres preprint.",
+        ],
+      },
+      {
+        heading: "Reading the archive",
+        paragraphs: [
+          "Everything is open on the [research catalog](https://www.tomdco.com/research) and in [solved-problems](https://github.com/Toolbloxindex/solved-problems), with links to the original problem, full proof PDFs, runnable verification code, and explicit status. **Independent human specialist peer review is still pending on most preprints**, so every result is meant to be inspected, re-run, and challenged directly.",
+        ],
+      },
+    ],
+    galleryNote: "Architecture evolution and empirical audit from the 29-day sprint",
+    gallery: [
+      {
+        label: "Architecture & Lab Evolution",
+        images: [
+          {
+            src: "/images/OpenStriker/cover-dark.png",
+            caption: "OpenStriker real-operations 11-hub agent mesh mapping all 68 Major Breakthroughs and 15 Highlights",
+            width: 1920,
+            height: 1080,
+          },
+          {
+            src: "/images/OpenStriker/lab-evolution.png",
+            caption: "Six architectures in 29 days: GPT-6.2 Astra -> Claude Opus 5.5 -> Gemini 4 Neon -> OpenStriker",
+            width: 2690,
+            height: 3991,
+          },
+          {
+            src: "/images/OpenStriker/verification-pipeline.png",
+            caption: "End-to-end adversarial verification pipeline from problem scouting to blocking release gates",
+            width: 4287,
+            height: 1468,
+          },
+          {
+            src: "/images/OpenStriker/crises-to-gates.png",
+            caption: "Five real production failures and the exit-code-blocking OpenStriker gate each one created",
+            width: 3027,
+            height: 2076,
+          },
+        ],
+      },
+      {
+        label: "29-Day Empirical Audit",
+        images: [
+          {
+            src: "/images/OpenStriker/lead-eras-timeline.png",
+            caption: "Three lab leads and four restructures vs. daily publications and cumulative Majors (0 -> 68)",
+            width: 2867,
+            height: 1588,
+          },
+          {
+            src: "/images/OpenStriker/quality-evolution.png",
+            caption: "How each harness upgrade shifted output quality: Notes 97.9% -> 0.0%, Majors 0.0% -> 91.7%",
+            width: 2759,
+            height: 1747,
+          },
+          {
+            src: "/images/OpenStriker/source-and-domain-impact.png",
+            caption: "Source inversion (Open Literature 97.1% vs MathOverflow 0.0%) and 3.7x non-math STEM leverage",
+            width: 2789,
+            height: 1705,
+          },
+          {
+            src: "/images/OpenStriker/effort-and-lean-scale.png",
+            caption: "Blinded 2.3x compute efficiency bakeoff and top 10 pure-kernel Lean 4 projects (742k LOC, 0 sorry)",
+            width: 3097,
+            height: 1522,
+          },
+          {
+            src: "/images/OpenStriker/erdos36-bug-catch.png",
+            caption: "Real pre-publication catch on Erdos Problem #36 (verify.py:143 missing * BASE) and clean-room rebuild",
+            width: 3337,
+            height: 1232,
+          },
+          {
+            src: "/images/OpenStriker/verification-and-outreach.png",
+            caption: "Adversarial review verdicts, 12+ honest moonshot kills, and anonymized external scientist outcomes",
+            width: 3335,
+            height: 1393,
+          },
         ],
       },
     ],
