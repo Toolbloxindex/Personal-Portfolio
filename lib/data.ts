@@ -257,8 +257,8 @@ export const projects: Project[] = [
         label: "29-Day Empirical Audit",
         images: [
           {
-            src: "/images/OpenStriker/attempts-cvr-v4.png",
-            caption: "Fewer problems, far more breakthroughs: v5 attempted 22x fewer problems than v2 while lifting Major CVR from 0.0% to 44.4% cohort (45.8% live)",
+            src: "/images/OpenStriker/attempts-cvr-v5.png",
+            caption: "Fewer problems, far more breakthroughs: Major Breakthrough conversion rate across v1 to v5 (0% -> 44.4% while cutting attempts 22x from v2 to v5)",
             width: 2560,
             height: 1440,
           },
