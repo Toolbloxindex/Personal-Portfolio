@@ -132,7 +132,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "solved-problems",
-    title: "Agentic STEM Research",
+    title: "OpenStriker",
     year: "2026",
     icon: { src: "/images/OpenStriker/logo-v2.png", alt: "OpenStriker logo", large: true },
     socialImage: {
@@ -141,9 +141,9 @@ export const projects: Project[] = [
       height: 1440,
       alt: "OpenStriker: run your own autonomous research lab",
     },
-    role: "Independent STEM research",
+    role: "Agentic STEM Research",
     summary:
-      "An independent autonomous multi-agent STEM lab: 857 results, 68 Major Breakthroughs, 742k lines of Lean 4, open-sourced as OpenStriker.",
+      "An independent autonomous multi-agent STEM lab: 857 results, 68 Major Breakthroughs, 742k lines of Lean 4, open-sourced under MIT.",
     primaryLink: { label: "Agentic Research", href: "/research" },
     stack: ["Python", "Lean 4", "C / C++", "LaTeX (amsart)", "Bash / systemd", "Zenodo API"],
     skills: [
@@ -512,9 +512,9 @@ images: [
     slug: "chronos",
     title: "Chronos",
     year: "2026",
+    icon: { src: "/images/Chronos/logo.png", alt: "Chronos logo", large: true },
     role: "Design & build",
     small: true,
-    primaryLink: { label: "Watch the demo", href: "#demo" },
     summary: "Can you tell when a video was recorded from the hum in the room? I built a local tool that checks the sound and the flicker of electric lights against years of power grid records.",
     stack: ["Python", "C++", "Metal", "NumPy", "SciPy", "FFmpeg", "PyTorch", "JavaScript"],
     skills: [
@@ -593,7 +593,6 @@ images: [
     year: "2026",
     role: "Design & build",
     small: true,
-    primaryLink: { label: "Watch the demo", href: "#demo" },
     socialImage: {
       src: "/images/RouteKey/og-card.jpg",
       width: 1200,
