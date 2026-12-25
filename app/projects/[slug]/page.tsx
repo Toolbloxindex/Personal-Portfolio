@@ -192,12 +192,11 @@ export default async function ProjectDetail({
             {project.links.length > 0 && (
               <div className="spec-row">
                 <dt>Links</dt>
-              <dd>
-                <span className="spec-links">
-                  {project.links.map((link, i) => (
-                    <span key={link.label}>
-                      {i > 0 && " · "}
+                <dd>
+                  <span className="spec-links">
+                    {project.links.map((link) => (
                       <a
+                        key={link.label}
                         href={link.href}
                         target={link.external ? "_blank" : undefined}
                         rel={link.external ? "noopener noreferrer" : undefined}
@@ -209,11 +208,10 @@ export default async function ProjectDetail({
                           </span>
                         )}
                       </a>
-                    </span>
-                  ))}
-                </span>
-              </dd>
-            </div>
+                    ))}
+                  </span>
+                </dd>
+              </div>
             )}
         </dl>
         </div>
