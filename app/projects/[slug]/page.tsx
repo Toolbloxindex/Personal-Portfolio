@@ -8,8 +8,21 @@ import { RichText } from "@/components/RichText";
 import { projects } from "@/lib/data";
 import { siteAuthor, siteName, siteOrigin, siteUrl, socialImage as defaultSocialImage } from "@/lib/site-metadata";
 
+const projectSlugAliases: Record<string, string> = {
+  "solved-problems": "openstriker",
+};
+
+function resolveProjectIndex(slug: string): { index: number; isAlias: boolean } {
+  const canonicalSlug = projectSlugAliases[slug] ?? slug;
+  const index = projects.findIndex((p) => p.slug === canonicalSlug);
+  return { index, isAlias: slug in projectSlugAliases };
+}
+
 export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
+  return [
+    ...projects.map((project) => ({ slug: project.slug })),
+    ...Object.keys(projectSlugAliases).map((slug) => ({ slug })),
+  ];
 }
 
 export async function generateMetadata({
@@ -18,8 +31,9 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const project = projects.find((p) => p.slug === slug);
-  if (!project) return {};
+  const { index, isAlias } = resolveProjectIndex(slug);
+  if (index === -1) return {};
+  const project = projects[index];
   const url = siteUrl(`/projects/${project.slug}`);
   const firstGalleryImage = project.gallery?.[0]?.images?.[0];
   const ogImage = project.socialImage
@@ -42,6 +56,7 @@ export async function generateMetadata({
     title: project.title,
     description: project.summary,
     alternates: { canonical: url },
+    ...(isAlias ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       type: "article",
       url,
@@ -65,7 +80,7 @@ export default async function ProjectDetail({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const index = projects.findIndex((p) => p.slug === slug);
+  const { index } = resolveProjectIndex(slug);
   if (index === -1) notFound();
   const project = projects[index];
   const prev = projects[index - 1];

@@ -131,7 +131,7 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "solved-problems",
+    slug: "openstriker",
     title: "OpenStriker",
     year: "2026",
     icon: { src: "/images/OpenStriker/logo-v2.png", alt: "OpenStriker logo", large: true },
