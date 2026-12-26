@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ProjectList } from "@/components/ProjectList";
-import { majorProjects, sideProjects } from "@/lib/data";
+import { learningProjects, majorProjects, sideProjects } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -21,6 +21,10 @@ export default function Projects() {
       <section className="exp-block">
         <h2 className="section-head">Side Projects</h2>
         <ProjectList items={sideProjects} />
+      </section>
+      <section className="exp-block">
+        <h2 className="section-head">Learning Projects</h2>
+        <ProjectList items={learningProjects} />
       </section>
     </main>
   );

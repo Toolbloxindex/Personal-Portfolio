@@ -107,6 +107,7 @@ export type Project = {
   primaryLink?: { label: string; href: string };
   stack: string[];
   skills?: string[];
+  linksLabel?: string;
   links: { label: string; href: string; external: boolean }[];
   body: ProjectSection[];
   gallery?: GalleryGroup[];
@@ -129,7 +130,7 @@ export type Project = {
   startup?: boolean;
 };
 
-export const projects: Project[] = [
+export const majorProjects: Project[] = [
   {
     slug: "openstriker",
     title: "OpenStriker",
@@ -508,6 +509,9 @@ images: [
       },
     ],
   },
+];
+
+export const sideProjects: Project[] = [
   {
     slug: "chronos",
     title: "Chronos",
@@ -941,9 +945,84 @@ images: [
   },
 ];
 
-export const majorProjects: Project[] = projects.filter((p) => !p.small);
+const fccRepo = "https://github.com/Toolbloxindex/FCC-Projects";
+const learningCredentials = {
+  web: "https://www.freecodecamp.org/certification/toolbloxindex/responsive-web-design",
+  javascript: "https://www.freecodecamp.org/certification/toolbloxindex/javascript-algorithms-and-data-structures",
+  java: "https://www.codecademy.com/profiles/core1710733758/certificates/d3f89367b558583e361640f778191345",
+};
 
-export const sideProjects: Project[] = projects.filter((p) => p.small);
+export const learningProjects: Project[] = [
+  {
+    slug: "learning-to-code",
+    title: "How I Learned to Code",
+    year: "2024",
+    role: "Independent study",
+    summary: "My first freeCodeCamp project was a survey for Ron's Coffee Shop. My fifth was a portfolio to show off the others.",
+    stack: ["HTML", "CSS", "JavaScript", "Python", "TypeScript", "React Native", "Java"],
+    linksLabel: "GitHub",
+    links: [
+      { label: "FCC Projects", href: fccRepo, external: true },
+      { label: "Roulette simulator", href: "https://github.com/Toolbloxindex/Fibonnaci-Sequence-Simulations-Dozens", external: true },
+      { label: "Movie Finder", href: "https://github.com/Toolbloxindex/Movie-Finder-App", external: true },
+      { label: "Fintech Investing App", href: "https://github.com/Toolbloxindex/Fintech-Investing-App", external: true },
+    ],
+    body: [
+      {
+        heading: "A summer of HTML and CSS",
+        paragraphs: [
+          `I started teaching myself to code with freeCodeCamp's [Responsive Web Design](${learningCredentials.web}) course. I got to pick the subjects, so I wrote technical documentation for Starship and designed a landing page for the Apple Vision Pro.`,
+        ],
+      },
+      {
+        heading: "Trying to beat the house",
+        paragraphs: [
+          "I thought I could crack online roulette by sizing my bets with the Fibonacci sequence. I wrote a Python script to simulate 100,000 sessions. Most ended in profit, but a few big losses wiped out all the gains and then some.",
+        ],
+      },
+      {
+        heading: "Getting ready for Veblen and TU Delft",
+        paragraphs: [
+          `Later, to prepare for [Veblen](/projects/veblen), I spent two months earning freeCodeCamp's [Legacy JavaScript Algorithms and Data Structures](${learningCredentials.javascript}) certification. Building a cash register taught me why edge cases matter. A drawer full of money can still be one penny short of making exact change.`,
+          "I spent another two months following React Native tutorials. I learned to work with APIs by building Movie Finder and a fintech investing app. I could search for a film and open its details, or tap a coin and explore its price history.",
+          `Before starting at TU Delft, I worked through Codecademy's [Learn Java](${learningCredentials.java}) course.`,
+        ],
+      },
+    ],
+    gallery: [
+      {
+        label: "Responsive Web Design",
+        images: [
+          { src: "/images/Learning/starship.webp", caption: "Starship technical documentation", width: 1440, height: 960 },
+          { src: "/images/Learning/vision-pro.webp", caption: "Apple Vision Pro landing page", width: 1440, height: 960 },
+          { src: "/images/Learning/steve-jobs.webp", caption: "Steve Jobs tribute page", width: 1440, height: 960 },
+          { src: "/images/Learning/coffee-survey.webp", caption: "Ron's Coffee Shop survey", width: 1440, height: 960 },
+          { src: "/images/Learning/first-portfolio.webp", caption: "My first portfolio", width: 1440, height: 960 },
+        ],
+      },
+      {
+        label: "React Native · sample data",
+        images: [
+          { src: "/images/Learning/movie-finder.webp", caption: "Movie Finder · Search", width: 860, height: 1864 },
+          { src: "/images/Learning/movie-details.webp", caption: "Movie Finder · Details", width: 860, height: 1864 },
+          { src: "/images/Learning/fintech-home.webp", caption: "Fintech · Home", width: 860, height: 1864 },
+          { src: "/images/Learning/fintech.webp", caption: "Fintech · Markets", width: 860, height: 1864 },
+          { src: "/images/Learning/bitcoin.webp", caption: "Fintech · Bitcoin", width: 860, height: 1864 },
+        ],
+      },
+      {
+        label: "Certificates",
+        images: [
+          { src: "/images/Learning/responsive-web-design.webp", caption: "Responsive Web Design", width: 1824, height: 1223 },
+          { src: "/images/Learning/javascript.webp", caption: "Legacy JavaScript Algorithms and Data Structures", width: 1824, height: 1223 },
+          { src: "/images/Learning/java.webp", caption: "Learn Java", width: 1764, height: 1389 },
+        ],
+      },
+    ],
+  },
+];
+
+export const projects = [...majorProjects, ...sideProjects, ...learningProjects];
 
 export type Role = {
   period: string;
@@ -1146,7 +1225,7 @@ export const certifications: Certification[] = [
     links: [
       {
         label: "credential",
-        href: "https://www.codecademy.com/profiles/core1710733758/certificates/d3f89367b558583e361640f778191345",
+        href: learningCredentials.java,
       },
     ],
   },
@@ -1180,9 +1259,9 @@ export const certifications: Certification[] = [
     links: [
       {
         label: "credential",
-        href: "https://www.linkedin.com/in/tom%C3%A1s-correia-367810278/details/certifications/",
+        href: learningCredentials.javascript,
       },
-      { label: "projects", href: "https://github.com/Toolbloxindex/FCC-Projects" },
+      { label: "projects", href: fccRepo },
     ],
   },
   {
@@ -1195,9 +1274,9 @@ export const certifications: Certification[] = [
     links: [
       {
         label: "credential",
-        href: "https://www.freecodecamp.org/certification/toolbloxindex/responsive-web-design",
+        href: learningCredentials.web,
       },
-      { label: "projects", href: "https://github.com/Toolbloxindex/FCC-Projects" },
+      { label: "projects", href: fccRepo },
     ],
   },
 ];

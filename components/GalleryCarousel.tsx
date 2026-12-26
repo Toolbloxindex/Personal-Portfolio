@@ -234,7 +234,19 @@ export function GalleryCarousel({
   const scroller = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [revealed, setRevealed] = useState(EAGER_SLIDES);
+  const [canScroll, setCanScroll] = useState(false);
   const imageHeight = useCarouselHeight(images);
+
+  useEffect(() => {
+    const row = scroller.current;
+    if (!row) return;
+    const observer = new ResizeObserver(() => {
+      setCanScroll(row.scrollWidth > row.clientWidth + 1);
+    });
+    observer.observe(row);
+    for (const slide of row.children) observer.observe(slide);
+    return () => observer.disconnect();
+  }, [images]);
 
   const revealFrom = (index: number) => {
     setRevealed((r) => Math.max(r, index + 2));
@@ -258,22 +270,24 @@ export function GalleryCarousel({
         <h2>
           {label} ⬩ {images.length}
         </h2>
-        <div className="gallery-nav">
-          <button
-            type="button"
-            aria-label="Scroll left"
-            onClick={() => scrollBySlide(-1)}
-          >
-            ←
-          </button>
-          <button
-            type="button"
-            aria-label="Scroll right"
-            onClick={() => scrollBySlide(1)}
-          >
-            →
-          </button>
-        </div>
+        {canScroll && (
+          <div className="gallery-nav">
+            <button
+              type="button"
+              aria-label="Scroll left"
+              onClick={() => scrollBySlide(-1)}
+            >
+              ←
+            </button>
+            <button
+              type="button"
+              aria-label="Scroll right"
+              onClick={() => scrollBySlide(1)}
+            >
+              →
+            </button>
+          </div>
+        )}
       </div>
       <div
         ref={scroller}

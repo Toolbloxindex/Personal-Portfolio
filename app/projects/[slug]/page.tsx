@@ -206,7 +206,7 @@ export default async function ProjectDetail({
             )}
             {project.links.length > 0 && (
               <div className="spec-row">
-                <dt>Links</dt>
+                <dt>{project.linksLabel ?? "Links"}</dt>
                 <dd>
                   <span className="spec-links">
                     {project.links.map((link) => (
