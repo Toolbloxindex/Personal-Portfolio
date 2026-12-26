@@ -72,7 +72,7 @@ export const hero = {
 
 export const now = [
   { label: "currently", text: "studying Computer Science at TU Delft" },
-  { label: "in progress", text: "developing an agentic STEM research laboratory" },
+  { label: "outside class", text: "reading and working on side projects" },
 ];
 
 export type ProjectSection = { heading: string; paragraphs: string[] };
