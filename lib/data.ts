@@ -955,10 +955,10 @@ const learningCredentials = {
 export const learningProjects: Project[] = [
   {
     slug: "learning-to-code",
-    title: "How I Learned to Code",
+    title: "Learning to Code",
     year: "2024",
     role: "Independent study",
-    summary: "My first freeCodeCamp project was a survey for Ron's Coffee Shop. My fifth was a portfolio to show off the others.",
+    summary: "I taught myself to code by building websites, a roulette simulator and two mobile apps. I worked out the logic myself and wrote everything from scratch, without AI.",
     stack: ["HTML", "CSS", "JavaScript", "Python", "TypeScript", "React Native", "Java"],
     linksLabel: "GitHub",
     links: [
@@ -971,7 +971,7 @@ export const learningProjects: Project[] = [
       {
         heading: "A summer of HTML and CSS",
         paragraphs: [
-          `I started teaching myself to code with freeCodeCamp's [Responsive Web Design](${learningCredentials.web}) course. I got to pick the subjects, so I wrote technical documentation for Starship and designed a landing page for the Apple Vision Pro.`,
+          `I spent the summer working through freeCodeCamp's [Responsive Web Design](${learningCredentials.web}) course. I started with a survey for Ron's Coffee Shop, then built a tribute page for Steve Jobs, a technical guide to SpaceX's Starship and a landing page for Apple Vision Pro. By the fifth project, I had something to put in my first portfolio.`,
         ],
       },
       {
@@ -981,11 +981,16 @@ export const learningProjects: Project[] = [
         ],
       },
       {
-        heading: "Getting ready for Veblen and TU Delft",
+        heading: "Preparing for Veblen",
         paragraphs: [
-          `Later, to prepare for [Veblen](/projects/veblen), I spent two months earning freeCodeCamp's [Legacy JavaScript Algorithms and Data Structures](${learningCredentials.javascript}) certification. Building a cash register taught me why edge cases matter. A drawer full of money can still be one penny short of making exact change.`,
-          "I spent another two months following React Native tutorials. I learned to work with APIs by building Movie Finder and a fintech investing app. I could search for a film and open its details, or tap a coin and explore its price history.",
-          `Before starting at TU Delft, I worked through Codecademy's [Learn Java](${learningCredentials.java}) course.`,
+          `Later, I spent two months earning freeCodeCamp's [Legacy JavaScript Algorithms and Data Structures](${learningCredentials.javascript}) certification. Building a cash register taught me why edge cases matter. A drawer full of money can still be one penny short of making exact change.`,
+          "Before building [Veblen](/projects/veblen), I spent another two months following React Native tutorials. I learned to work with APIs by building Movie Finder to look up films and a fintech investing app to track market prices.",
+        ],
+      },
+      {
+        heading: "Java for TU Delft",
+        paragraphs: [
+          `I took Codecademy's [Learn Java](${learningCredentials.java}) course to get comfortable with Java before my first semester at TU Delft. One of the exercises had me manipulating images with two-dimensional arrays.`,
         ],
       },
     ],
