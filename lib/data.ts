@@ -1003,6 +1003,12 @@ export const learningProjects: Project[] = [
           { src: "/images/Learning/steve-jobs.webp", caption: "Steve Jobs tribute page", width: 1440, height: 960 },
           { src: "/images/Learning/coffee-survey.webp", caption: "Ron's Coffee Shop survey", width: 1440, height: 960 },
           { src: "/images/Learning/first-portfolio.webp", caption: "My first portfolio", width: 1440, height: 960 },
+          { src: "/images/Learning/vision-pro-chips.webp", caption: "Apple Vision Pro · M2 and R1 chips", width: 1440, height: 960 },
+          { src: "/images/Learning/vision-pro-cinema.webp", caption: "Apple Vision Pro · Cinema", width: 1440, height: 960 },
+          { src: "/images/Learning/vision-pro-workspace.webp", caption: "Apple Vision Pro · Workspace", width: 1440, height: 960 },
+          { src: "/images/Learning/starship-mission.webp", caption: "Starship · Launch, refuel, land, reuse", width: 1440, height: 960 },
+          { src: "/images/Learning/starship-raptor.webp", caption: "Starship · Raptor engine", width: 1620, height: 1080 },
+          { src: "/images/Learning/starship-overview.webp", caption: "Starship · Vehicle overview", width: 1536, height: 1024 },
         ],
       },
       {
