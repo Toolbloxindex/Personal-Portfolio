@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import { profile } from "./data";
+import { hero, profile } from "./data";
 
 export const siteOrigin = "https://www.tomdco.com";
 export const siteName = profile.name;
+export const homeTitle = `${siteName} · ${profile.title}`;
+export const homeDescription = hero.bio;
 export const citationAuthor = "Correia, Tomás";
 export const orcidId = "0009-0002-4052-0142";
 export const orcidUrl = `https://orcid.org/${orcidId}`;
@@ -61,8 +63,7 @@ export const siteStructuredData = {
     {
       ...siteAuthor,
       jobTitle: "Computer Science Student and Independent STEM Researcher",
-      description:
-        "Tomás Correia is a founder, full-stack developer, and Computer Science student at Delft University of Technology (TU Delft) building an autonomous AI-assisted STEM research laboratory.",
+      description: homeDescription,
       image: socialImage.url,
       mainEntityOfPage: siteUrl("/"),
     },
@@ -71,8 +72,7 @@ export const siteStructuredData = {
       "@id": `${siteOrigin}/#website`,
       url: siteOrigin,
       name: siteName,
-      description:
-        "Personal website and Agentic Research catalog of Tomás Correia at Delft University of Technology (TU Delft), publishing Lean 4 proofs and computer-verified results across mathematics, physics, biology, and computer science.",
+      description: homeDescription,
       inLanguage: "en",
       author: { "@id": `${siteOrigin}/#person` },
       publisher: { "@id": `${siteOrigin}/#person` },

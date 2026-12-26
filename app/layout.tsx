@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { siteAlternateTypes, siteName, siteOrigin, socialImage } from "@/lib/site-metadata";
+import { homeDescription, homeTitle, siteAlternateTypes, siteName, siteOrigin, socialImage } from "@/lib/site-metadata";
 import "./globals.css";
 
 const inter = Inter({
@@ -11,31 +11,27 @@ const inter = Inter({
   display: "swap",
 });
 
-const defaultTitle = "Tomás Correia · Founder & Full-Stack Developer";
-const defaultDescription =
-  "Tomás Correia is a founder and full-stack developer in Delft, NL. Founded Veblen at sixteen and BookHero at seventeen; now studying Computer Science at TU Delft and leading an autonomous STEM research lab.";
-
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
   title: {
-    default: defaultTitle,
+    default: homeTitle,
     template: "%s · Tomás Correia",
   },
-  description: defaultDescription,
+  description: homeDescription,
   authors: [{ name: siteName, url: siteOrigin }],
   robots: { index: true, follow: true },
   alternates: { types: siteAlternateTypes },
   openGraph: {
     type: "website",
     siteName,
-    title: defaultTitle,
-    description: defaultDescription,
+    title: homeTitle,
+    description: homeDescription,
     images: [socialImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: defaultTitle,
-    description: defaultDescription,
+    title: homeTitle,
+    description: homeDescription,
     images: [socialImage],
   },
 };

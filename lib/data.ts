@@ -1,7 +1,7 @@
 export const profile = {
   name: "Tomás Correia",
   handle: "tomas-correia",
-  title: "Founder & Full-Stack Developer",
+  title: "Building for Human Progress",
   tagline: "Toward a future of abundance.",
   location: "Delft, NL",
   timezone: "UTC+1",
@@ -67,7 +67,7 @@ export const hero = {
   timezone: "UTC+1",
   tagline: "Toward a future of abundance.",
   motto: "Driven by the pursuit of human progress.",
-  bio: "Founder and full-stack developer. Founded a fintech platform at sixteen and a booking product at seventeen; now studying Computer Science at TU Delft.",
+  bio: "Deeply curious about the universe and life. Tech optimist. Hardcore. Passionate learner and builder.",
 };
 
 export const now = [

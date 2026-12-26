@@ -4,15 +4,10 @@ import Image from "next/image";
 import { JsonLd } from "@/app/research/JsonLd";
 import { ProjectList } from "@/components/ProjectList";
 import { contact, hero, keySkills, majorProjects, now, portrait, profile } from "@/lib/data";
-import { pageMetadata, siteStructuredData } from "@/lib/site-metadata";
-
-const homeTitle = "Tomás Correia · Founder & Full-Stack Developer";
-const homeDescription =
-  "Tomás Correia is a founder, full-stack developer, and Computer Science student at TU Delft building an autonomous AI-assisted STEM research laboratory.";
-const homeBaseMetadata = pageMetadata("/", homeTitle, homeDescription);
+import { homeDescription, homeTitle, pageMetadata, siteStructuredData } from "@/lib/site-metadata";
 
 export const metadata: Metadata = {
-  ...homeBaseMetadata,
+  ...pageMetadata("/", homeTitle, homeDescription),
   title: { absolute: homeTitle },
 };
 
